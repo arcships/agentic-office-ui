@@ -40,6 +40,7 @@
 | `src/upstream/components/extend/docx-viewer.tsx` | `apps/v4/components/extend/docx-viewer.tsx` | copied (#215) |
 | `src/upstream/components/extend/docx-annotation-card.tsx` | `apps/v4/components/extend/docx-annotation-card.tsx` | copied (#215) |
 | `src/upstream/components/extend/pptx-viewer.tsx` | `apps/v4/components/extend/pptx-viewer.tsx` | copied (#215) |
+| `src/upstream/components/extend/csv-viewer.tsx` | `apps/v4/components/extend/csv-viewer.tsx` | copied (#215) |
 | `src/upstream/components/extend/xlsx-viewer.tsx` | `apps/v4/components/extend/xlsx-viewer.tsx` | copied (#215) |
 | `src/upstream/components/extend/xlsx-controls.tsx` | `apps/v4/components/extend/xlsx-controls.tsx` | copied (#215) |
 | `src/upstream/components/extend/xlsx-pivot-controls.tsx` | `apps/v4/components/extend/xlsx-pivot-controls.tsx` | copied (#215) |

@@ -1,18 +1,20 @@
 import * as React from "react";
 
+import { CsvViewerRoute } from "./routes/CsvViewerRoute";
 import { DocxViewerRoute } from "./routes/DocxViewerRoute";
 import { PdfViewerRoute } from "./routes/PdfViewerRoute";
 import { PptxViewerRoute } from "./routes/PptxViewerRoute";
 import { XlsxViewerRoute } from "./routes/XlsxViewerRoute";
 
 /** Query contract shared with `tools/parity-fixtures/routes.json`. */
-export type RouteId = "pdf-viewer" | "docx-viewer" | "pptx-viewer" | "xlsx-viewer";
+export type RouteId = "pdf-viewer" | "docx-viewer" | "pptx-viewer" | "xlsx-viewer" | "csv-viewer";
 
 const routes: Record<RouteId, React.ComponentType> = {
   "pdf-viewer": PdfViewerRoute,
   "docx-viewer": DocxViewerRoute,
   "pptx-viewer": PptxViewerRoute,
   "xlsx-viewer": XlsxViewerRoute,
+  "csv-viewer": CsvViewerRoute,
 };
 
 export function RouteApp(): React.ReactElement {

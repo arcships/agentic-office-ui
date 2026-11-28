@@ -26,6 +26,8 @@ input exactly as a user would.
   `apps/demo/public/samples/deck-structure.pptx`.
 - `tools/extend-reference/public/fixtures/xlsx-viewer.xlsx` — copy of
   `apps/demo/public/samples/financial-model.xlsx`.
+- `tools/extend-reference/public/fixtures/csv-viewer.csv` — the same sample
+  text as `apps/demo/src/pages/CsvViewerPage.vue` (`sales-pipeline.csv`).
 
 The reference and subject must be captured with the same fixture bytes, locale,
 theme, zoom and viewport. The host box is the subject page's 24px/17px padding
@@ -40,6 +42,8 @@ These are intentionally not normalized by the reference:
   toolbar overflow.
 - XLSX: subject authoring ribbon/formula/status chrome vs upstream viewer
   `XlsxViewerPreview`, which has only the viewer toolbar.
+- CSV: Glide canvas reference vs our DOM table; compare structure/behaviour,
+  not pixels (#178 ADR).
 
 Findings go through the #212 discovery -> issue -> fix -> post-fix verification
 flow; this document only defines the reference inputs.
