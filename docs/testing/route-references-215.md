@@ -11,9 +11,12 @@ Reference routes for L3 visual audits. All use the pinned upstream source at
 | PPTX viewer | `/route.html?route=pptx-viewer&theme={theme}&zoom=100&height=708&doc=/fixtures/pptx-viewer.pptx` | `/#/pptx-viewer?theme={theme}` |
 | XLSX viewer | `/route.html?route=xlsx-viewer&theme={theme}&height=626&doc=/fixtures/xlsx-viewer.xlsx` | `/#/xlsx-viewer?theme={theme}` |
 
-Reference product region: `[data-slot="component-preview"]`. Subject regions:
-`[data-testid="docx-viewer"]`, `[data-testid="pptx-viewer"]`,
-`[data-testid="xlsx-viewer"]`.
+Reference ready selector / product region: `[data-slot="component-preview"]`.
+Subject ready selectors / regions: `[data-testid="docx-viewer"]`,
+`[data-testid="pptx-viewer"]`, `[data-testid="xlsx-viewer"]`. Wait for the
+subject's document-ready state (`Document ready`, `Slides ready`, or a rendered
+grid) before capture; the fixture is loaded through the page's own sample/file
+input exactly as a user would.
 
 ## Fixtures
 
