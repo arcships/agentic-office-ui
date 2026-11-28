@@ -52,6 +52,14 @@
 | `src/upstream/registry/new-york-v4/ui/badge.tsx` | `apps/v4/registry/new-york-v4/ui/badge.tsx` | copied (#215) |
 | `src/upstream/registry/new-york-v4/ui/context-menu.tsx` | `apps/v4/registry/new-york-v4/ui/context-menu.tsx` | copied (#215) |
 | `src/upstream/registry/new-york-v4/ui/tabs.tsx` | `apps/v4/registry/new-york-v4/ui/tabs.tsx` | copied (#215) |
+| `src/upstream/components/extend/file-system.tsx` | `apps/v4/components/extend/file-system.tsx` | copied (#215) |
+| `src/upstream/components/extend/schema-builder.tsx` | `apps/v4/components/extend/schema-builder.tsx` | copied (#215) |
+| `src/upstream/components/extend/document-scroll-content.tsx` | `apps/v4/components/extend/document-scroll-content.tsx` | copied (#215) |
+| `src/upstream/components/ui/command.tsx` | `apps/v4/components/ui/command.tsx` | copied (#215) |
+| `src/upstream/components/ui/dialog.tsx` | `apps/v4/components/ui/dialog.tsx` | copied (#215) |
+| `src/upstream/components/ui/collapsible.tsx` | `apps/v4/components/ui/collapsible.tsx` | copied (#215) |
+| `src/upstream/registry/new-york-v4/ui/command.tsx` | `apps/v4/registry/new-york-v4/ui/command.tsx` | copied (#215) |
+| `src/upstream/registry/new-york-v4/ui/dialog.tsx` | `apps/v4/registry/new-york-v4/ui/dialog.tsx` | copied (#215) |
 | `src/styles/extend-globals.css` | `apps/v4/app/globals.css` | adapted (import graph only) |
 | `src/styles/extend-shadcn-tailwind.css` | `apps/v4/app/shadcn-tailwind.css` | copied (provenance header added) |
 | `src/lib/cn.ts` | `apps/v4/lib/utils.ts` | adapted |

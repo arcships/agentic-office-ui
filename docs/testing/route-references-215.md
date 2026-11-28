@@ -44,6 +44,8 @@ These are intentionally not normalized by the reference:
   `XlsxViewerPreview`, which has only the viewer toolbar.
 - CSV: Glide canvas reference vs our DOM table; compare structure/behaviour,
   not pixels (#178 ADR).
+- File system / schema builder: @pierre/trees + dnd-kit/diffs references;
+  structural/behavioural comparison only, no pixel gate.
 
 Findings go through the #212 discovery -> issue -> fix -> post-fix verification
 flow; this document only defines the reference inputs.
