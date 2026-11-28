@@ -2015,7 +2015,10 @@ defineExpose({
   --pdf-muted: #737373;
   --pdf-link: #1d4ed8;
   --pdf-page-bg: #fff;
-  --pdf-page-shadow: 0 3px 14px rgb(0 0 0 / 20%);
+  /* The pinned upstream PDF page has a flat edge with a 1px hairline; the
+     viewer must not add a drop shadow (#213). Hosts may still override this
+     custom property. */
+  --pdf-page-shadow: none;
   /* Upstream softens the page raster with `blur-[0.35px]`; a filter does not
      change the image box, so the page geometry contract stays intact. */
   --pdf-page-softening: blur(0.35px);
@@ -2031,7 +2034,7 @@ defineExpose({
   --pdf-panel-bg: #111827;
   --pdf-muted: #94a3b8;
   --pdf-link: #93c5fd;
-  --pdf-page-shadow: 0 3px 14px rgb(0 0 0 / 60%);
+  --pdf-page-shadow: none;
   /* Upstream does not invert page content in dark mode (#199). The legacy
      `--pdf-dark-page-filter` hook still lets a host opt into a filter. */
   --pdf-page-filter: var(--pdf-dark-page-filter, var(--pdf-page-softening));

@@ -45,6 +45,16 @@ test("PDF viewer exposes dark mode, fluid height and container breakpoints", () 
   );
   assert.match(
     viewer,
+    /--pdf-page-shadow:\s*none/,
+    "the PDF page has no extra drop shadow (#213)",
+  );
+  assert.doesNotMatch(
+    viewer,
+    /--pdf-page-shadow:\s*0 3px 14px/,
+    "the old page drop shadow literal must be gone (#213)",
+  );
+  assert.match(
+    viewer,
     /filter: var\(--pdf-page-filter\)/,
     "the page image applies the softening token without changing its box",
   );
