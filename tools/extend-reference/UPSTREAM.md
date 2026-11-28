@@ -57,6 +57,7 @@
 | `src/upstream/components/extend/document-scroll-content.tsx` | `apps/v4/components/extend/document-scroll-content.tsx` | copied (#215) |
 | `src/upstream/components/ui/command.tsx` | `apps/v4/components/ui/command.tsx` | copied (#215) |
 | `src/upstream/components/ui/dialog.tsx` | `apps/v4/components/ui/dialog.tsx` | copied (#215) |
+| `src/upstream/registry/new-york-v4/ui/collapsible.tsx` | `apps/v4/registry/new-york-v4/ui/collapsible.tsx` | copied (#215) |
 | `src/upstream/components/ui/collapsible.tsx` | `apps/v4/components/ui/collapsible.tsx` | copied (#215) |
 | `src/upstream/registry/new-york-v4/ui/command.tsx` | `apps/v4/registry/new-york-v4/ui/command.tsx` | copied (#215) |
 | `src/upstream/registry/new-york-v4/ui/dialog.tsx` | `apps/v4/registry/new-york-v4/ui/dialog.tsx` | copied (#215) |
