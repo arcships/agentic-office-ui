@@ -31,6 +31,7 @@ import { toOfficeLimits } from "./limits"
 import { readPptxSpeakerNotes } from "./notes"
 import { resolvePptxExternalMediaUrl } from "./media-policy"
 import { applyPptxObjectMarkers } from "./browser/renderer-markers"
+import { applyPptxTextLayoutDefaults } from "./browser/text-layout"
 import { parsePptxPlaybackDocument } from "./browser/playback-parser"
 import { createPptxPlaybackController } from "./browser/controller"
 import type {
@@ -234,6 +235,9 @@ export function createPptxDocumentSession(
       options.onSlideChange?.(index)
     },
     onSlideRendered(index, element) {
+      // PowerPoint's 1.15em line box is a slide-root default: explicit
+      // paragraph lnSpc stays inline on the paragraph and still wins.
+      applyPptxTextLayoutDefaults(element)
       const slide = viewer.presentationData?.slides[index]
       if (!slide) return
       // A superseded open parses a deck without ever installing it; only the
