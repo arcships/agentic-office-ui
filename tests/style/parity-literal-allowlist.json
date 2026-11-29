@@ -43,6 +43,34 @@
       "reason": "The upstream FileThumbnail/card hover and active transitions are Tailwind duration-150 utilities. The 0.8 token layer intentionally has no transition-duration token, so 150ms is the parity value and stays literal until a duration token lands.",
       "reviewBy": "2027-05-21",
       "source": "upstream"
+    },
+    {
+      "id": "xlsx-zoom-cluster-ring-shadow",
+      "file": "packages/vue-xlsx/src/components/XlsxZoomCluster.vue",
+      "rule": "declaration-property-unit-disallowed-list",
+      "property": "box-shadow",
+      "value": "px",
+      "count": 4,
+      "upstreamPath": "tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx, apps/v4/registry/new-york-v4/ui/select.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#226",
+      "reason": "The zoom cluster moved out of XlsxToolbar.vue unchanged: the upstream SelectTrigger's shadow-xs offset and its 1px inner-ring pseudo element are upstream pixel geometry for the xlsx-toolbar surface, and the token layer has no ring/shadow scale that reproduces the computed box-shadow.",
+      "reviewBy": "2027-05-21",
+      "source": "upstream"
+    },
+    {
+      "id": "xlsx-zoom-cluster-ring-radius",
+      "file": "packages/vue-xlsx/src/components/XlsxZoomCluster.vue",
+      "rule": "declaration-property-unit-disallowed-list",
+      "property": "border-radius",
+      "value": "px",
+      "count": 1,
+      "upstreamPath": "tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx, apps/v4/registry/new-york-v4/ui/select.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#226",
+      "reason": "The zoom cluster moved out of XlsxToolbar.vue unchanged: the 1px ring-clip radius is derived from the upstream rounded-lg SelectTrigger, so it stays literal for xlsx-toolbar pixel parity.",
+      "reviewBy": "2027-05-21",
+      "source": "upstream"
     }
   ]
 }

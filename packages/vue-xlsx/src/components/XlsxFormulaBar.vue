@@ -1,6 +1,7 @@
 <template>
   <div
     class="xlsx-formula-bar"
+    :class="{ 'xlsx-formula-bar--editor': isEditorChrome }"
     :style="barStyle"
     :data-formula-reference-count="formulaReferenceRanges.length || undefined"
     :data-formula-reference-ranges="formulaReferenceRangeList || undefined"
@@ -109,11 +110,24 @@ import {
   useFormulaReferenceEditing,
 } from "../composables/useFormulaReferenceEditing";
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   controller: XlsxViewerController;
   isDark?: boolean;
   readOnly?: boolean;
-}>();
+  /**
+   * `viewer` (default) keeps the accepted `/xlsx-viewer` composition: a name
+   * box, the `fx` glyph and the formula input as three separate controls.
+   * `editor` is the upstream `EditorToolbar` formula row: one bordered group
+   * whose name box, `fx` and input are separated by dividers inside it.
+   */
+  variant?: "viewer" | "editor";
+}>(), {
+  isDark: false,
+  readOnly: undefined,
+  variant: "viewer",
+});
+
+const isEditorChrome = computed(() => props.variant === "editor");
 
 const formulaInputRef = ref<HTMLInputElement | null>(null);
 const m = useXlsxMessages();
@@ -290,15 +304,30 @@ async function commitNameBoxText(text: string) {
   return true;
 }
 
-const barStyle = computed<CSSProperties>(() => ({
-  alignItems: "center",
-  backgroundColor: props.isDark ? "#27272a" : "#f8f9fa",
-  borderBottom: `1px solid ${props.isDark ? "#3f3f46" : "#e4e4e7"}`,
-  display: "flex",
-  flexShrink: "0",
-  gap: "1px",
-  padding: "4px 8px",
-}));
+const barStyle = computed<CSSProperties>(() => {
+  if (isEditorChrome.value) {
+    // Upstream `EditorToolbar` formula row: `border-t bg-background px-2 py-1`
+    // around one group, so the row paints no band colour of its own.
+    return {
+      alignItems: "center",
+      backgroundColor: props.isDark ? "#18181b" : "#ffffff",
+      borderBottom: `1px solid ${props.isDark ? "#3f3f46" : "#e4e4e7"}`,
+      display: "flex",
+      flexShrink: "0",
+      gap: "0",
+      padding: "0 8px",
+    };
+  }
+  return {
+    alignItems: "center",
+    backgroundColor: props.isDark ? "#27272a" : "#f8f9fa",
+    borderBottom: `1px solid ${props.isDark ? "#3f3f46" : "#e4e4e7"}`,
+    display: "flex",
+    flexShrink: "0",
+    gap: "1px",
+    padding: "4px 8px",
+  };
+});
 
 // ── Formula reference highlighting ────────────────────────────────────
 // The references are parsed from the draft at the caret, never from the
@@ -496,6 +525,68 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+/*
+ * Editor formula row (upstream `EditorToolbar`): the row itself is one bordered
+ * group. The name box, the `fx` glyph and the input sit inside that border and
+ * are separated by 1px dividers instead of carrying borders of their own, which
+ * is the difference from the accepted `/xlsx-viewer` composition below.
+ */
+.xlsx-formula-bar--editor {
+  border: var(--office-border-width) solid var(--office-input);
+  border-radius: var(--office-radius-lg);
+  block-size: 2rem;
+  margin: 4px 0;
+  padding: 0;
+}
+
+.xlsx-formula-bar--editor:focus-within {
+  border-color: color-mix(in oklab, var(--office-ring) 45%, var(--office-input));
+}
+
+.xlsx-formula-bar--editor .xlsx-formula-bar__name-box-wrap {
+  flex: none;
+  align-self: stretch;
+  border-inline-end: var(--office-border-width) solid var(--office-border);
+}
+
+.xlsx-formula-bar--editor .xlsx-formula-bar__name-box {
+  border: 0;
+  border-radius: 0;
+  block-size: 100%;
+  inline-size: 5.75rem;
+  padding: 0 10px;
+  background: transparent;
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-xs);
+}
+
+.xlsx-formula-bar--editor .xlsx-formula-bar__fx {
+  align-self: stretch;
+  block-size: auto;
+  inline-size: 2.25rem;
+  border-inline-end: var(--office-border-width) solid var(--office-border);
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+}
+
+.xlsx-formula-bar--editor .xlsx-formula-bar__field {
+  align-self: stretch;
+}
+
+.xlsx-formula-bar--editor .xlsx-formula-bar__formula-input {
+  border: 0;
+  border-radius: 0;
+  block-size: 100%;
+  padding: 0 10px;
+  background: transparent;
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-xs);
+}
+
+.xlsx-formula-bar--editor .xlsx-formula-bar__formula-input:focus {
+  border-color: transparent;
+}
+
 .xlsx-formula-bar__name-box {
   background: transparent;
   border: 1px solid rgba(128, 128, 128, 0.2);

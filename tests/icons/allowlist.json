@@ -129,6 +129,16 @@
       "issue": "#160",
       "reason": "xlsx-toolbar 的缩放、搜索、⋯ 触发器与上游 Hugeicons 字形一致（64/64 case 0px）；Lucide 的 search/plus 笔画几何不同。",
       "reviewBy": "2027-05-21"
+    },
+    {
+      "file": "packages/vue-xlsx/src/components/XlsxZoomCluster.vue",
+      "iconPackages": ["@hugeicons/core-free-icons"],
+      "track": "office-chrome",
+      "surface": "xlsx-toolbar",
+      "upstreamSource": "tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx",
+      "issue": "#226",
+      "reason": "缩放簇从 XlsxToolbar.vue 抽成独立组件，供 viewer 行与 editor 行共用；⊖/⊕ 仍是上游 xlsx-toolbar 的 Hugeicons 字形（换 Lucide 会改变笔画并破坏 xlsx-toolbar 的 0px L1 结果）。",
+      "reviewBy": "2027-05-21"
     }
   ]
 }

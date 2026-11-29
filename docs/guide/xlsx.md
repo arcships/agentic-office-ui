@@ -34,6 +34,7 @@ const controller = useXlsxViewerController({
 | `height` | `string` | `100%` | 查看器高度 |
 | `minHeight` | `string \| number` | 无 | 可选最小高度（数字按 px）；不传时组件不设置最小高度 |
 | `readOnly` | `boolean` | `false` | 禁止编辑 |
+| `chromeVariant` | `string` | `"viewer"` | chrome 组合：`"viewer"`（`/xlsx-viewer` 的 app 行、ribbon、公式栏）或 `"editor"`（上游 `EditorToolbar` 组合，见下文） |
 | `showDefaultToolbar` | `boolean` | `true` | 默认工具栏 |
 | `showRibbon` | `boolean` | `true` | 功能区 |
 | `showFormulaBar` | `boolean` | `true` | 公式栏 |
@@ -47,13 +48,34 @@ const controller = useXlsxViewerController({
 | `locale` | `string` | `"en"` | 界面文案与数字/日期默认区域；内置 `"en"`、`"zh-CN"` |
 | `documentLocale` | `string` | 跟随 `locale` | 单独覆盖数字/日期区域 |
 
-事件包括 `cellDoubleClick`、`upload`、`fileDrop`、`update:readOnly`、`tabChange`、`update:activeTabIndex`、`load-deferred`、`deferred-resumed` 和 `deferred-cancel`。打印时 `@page` 尺寸取自活动工作表的 `pageSetup` 纸张与方向；图表工作表使用 16:9 的自适应高度。
+事件包括 `cellDoubleClick`、`upload`、`fileDrop`、`update:readOnly`、`toggleTheme`、`tabChange`、`update:activeTabIndex`、`load-deferred`、`deferred-resumed` 和 `deferred-cancel`。打印时 `@page` 尺寸取自活动工作表的 `pageSetup` 纸张与方向；图表工作表使用 16:9 的自适应高度。
 
 ### 拖放导入
 
 将本地工作簿拖到查看器上会直接加载：先按 `.xlsx`、`.xls`、`.xlsm`、`.xlsb`、`.xltx`、`.xltm` 和 `.csv` 判断类型（`isSupportedXlsxFileName()` 与 `XLSX_FILE_ACCEPT` 可用于自建上传入口），命中的文件交给 `controller.loadFile(file)`。该入口与 `file` 选项共用大小上限、URL 规则、延迟解析阈值和 Worker 路径，因此拖放不会绕过任何加载限制。
 
 `XlsxViewer` 在加载开始时同时抛出 `fileDrop(file)` 事件，宿主可据此更新自己的文件名和状态区。拖入时查看器根元素出现虚线轮廓；拖离、放下或拖拽在窗口其他位置结束后都会清除，不依赖会一直累加的 `dragover` 计数。不支持的扩展名不会加载，查看器上方显示本地化的拒绝提示（`xlsx.viewer.unsupportedDrop`）。
+
+## 编辑器 chrome 组合（issue #226）
+
+`chromeVariant="editor"` 把 chrome 换成上游 `EditorToolbar`（`/xlsx-editor` 参照页）的组合，`"viewer"`（默认）保留 `/xlsx-viewer` 的既有编排；两者共用同一个控制器、网格与作者功能，只有 chrome 的分组不同：
+
+| 区域 | `viewer`（默认） | `editor` |
+|---|---|---|
+| app 行 | 48 px + 1 px 分隔线；缩放、查找、⋯ | 44 px + 1 px 分隔线；工作簿主题切换、⋯ |
+| 工具栏 | 完整 ribbon：文本命令（剪切/复制/粘贴/粘贴为）、插入删除行列、格式化、名称管理器、页面设置、只读开关 | glyph 行：撤销/重做、剪贴板与行列结构图标、字体与对齐、数字格式、`Merge & center` 下拉、边框；第二行末尾是工作表簇（新增/删除/工作表选择）与缩放簇 |
+| 公式栏 | 名称框、`fx`、输入框各自独立 | 一个带边框的组：名称框 + 分隔线 + `fx` + 分隔线 + 输入框 |
+| 页面设置、名称管理器、数字格式对话框 | ribbon 文本按钮 | app 行的 ⋯ 菜单（`xlsx-toolbar-page-setup`、`xlsx-toolbar-names`、`xlsx-toolbar-number-format`） |
+| 只读开关 | ribbon 上的复选框 | 不下发；由宿主页面自己控制（demo 页面标题栏的“只读”） |
+
+`XlsxToolbar`、`XlsxRibbon`、`XlsxFormulaBar` 都接受同一个 `variant`（`"viewer"` / `"editor"`），`XlsxViewer` 通过 `chromeVariant` 一次转发给三者。编辑器 app 行的主题切换抛出 `toggleTheme`，由宿主翻转自己传给 `isDark` 的值（上游 `onIsDarkChange` 的等价物）。
+
+已知且接受的组合差异（参照页 `/xlsx-editor` 的 `tools/extend-reference` 截图）：
+
+- 上游编辑器没有剪贴板 / 插入删除行列 / 图表、批注、超链接、表格、条件格式、数据验证、冻结窗格这些命令；本仓库保留它们并把剪贴板与结构簇放在格式化行之后（`order`），因此第二行比参照页更长，但不丢功能。
+- 工作表标签条（灰底轨道 + 白色胶囊）由 L1 `xlsx-sheet-tabs` 面单独负责，不在本 issue 内调整。
+- 字体下拉显示工作簿实际的 `Calibri`，参照页展示的是它自己的默认 `Arial` 状态值；数字格式簇用 `$`/`%` 图标代替上游的“增加/减少小数位”。
+- `/xlsx-viewer` 的公式栏与状态栏保持既有（已接受的）差异，`/xlsx-editor` 不渲染状态栏，与参照页一致。
 
 ## 网格渲染模式
 

@@ -22,14 +22,18 @@
       :is-dark="isDark ?? false"
       :search="surfaceSearch"
       :show-upload="showUpload"
+      :variant="chromeVariant"
       @search-close="viewerRef?.focus()"
       @upload="emit('upload')"
+      @toggle-theme="emit('toggleTheme')"
+      @authoring="openAuthoring"
     />
     <XlsxRibbon
       v-if="showRibbon"
       :controller="controller"
       :is-dark="isDark ?? false"
       :read-only="effectiveReadOnly"
+      :variant="chromeVariant"
       @authoring="openAuthoring"
       @update:read-only="onReadOnlyChange"
     />
@@ -38,6 +42,7 @@
       :controller="controller"
       :is-dark="isDark ?? false"
       :read-only="effectiveReadOnly"
+      :variant="chromeVariant"
     />
     <div
       v-if="controller.calculationStatus"
@@ -318,6 +323,14 @@ const props = withDefaults(
      * and the controller's selection.
      */
     renderMode?: XlsxGridRenderMode;
+    /**
+     * Chrome composition. `viewer` (default) keeps the accepted `/xlsx-viewer`
+     * app row, ribbon and formula bar. `editor` renders the upstream editor
+     * chrome: a 44px app bar with the workbook theme toggle and the actions
+     * menu, a glyph ribbon row plus the sheet/zoom row, and the one-container
+     * formula row.
+     */
+    chromeVariant?: "viewer" | "editor";
     showDefaultToolbar?: boolean;
     showRibbon?: boolean;
     showFormulaBar?: boolean;
@@ -377,6 +390,7 @@ const props = withDefaults(
     selectionColor: undefined,
     selectionFillColor: undefined,
     renderMode: "canvas",
+    chromeVariant: "viewer",
     showDefaultToolbar: true,
     showRibbon: true,
     showFormulaBar: true,
@@ -395,6 +409,8 @@ const props = withDefaults(
 const emit = defineEmits<{
   cellDoubleClick: [cell: XlsxCellAddress];
   upload: [];
+  /** Editor app bar asked for the workbook theme to flip (host owns the theme). */
+  toggleTheme: [];
   /**
    * A supported workbook was dropped on the viewer. The controller has already
    * started loading it through the same pipeline as the file picker; hosts

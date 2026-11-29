@@ -816,6 +816,22 @@ export interface OfficeXlsxMessages {
     pageBreaks: string
     /** Trigger for the workbook actions (overflow) menu. */
     moreActions: string
+    /** Editor app bar: switch the workbook to the dark theme. */
+    useDarkWorkbook: string
+    /** Editor app bar: switch the workbook back to the light theme. */
+    useLightWorkbook: string
+    /** Editor app bar overflow: open the page setup dialog. */
+    pageSetup: string
+    /** Editor app bar overflow: open the defined-name manager. */
+    nameManager: string
+    /** Editor app bar overflow: open the number format dialog. */
+    numberFormatDialog: string
+    /** Editor sheet row: add a worksheet. */
+    addSheet: string
+    /** Editor sheet row: delete the active worksheet. */
+    removeSheet: string
+    /** Editor sheet row: active worksheet selector. */
+    activeSheet: string
   }
   statusBar: {
     /** Accessible label of the selected cell/range address. */
@@ -889,6 +905,8 @@ export interface OfficeXlsxMessages {
     borderColor: string
     merge: string
     mergeAndCenter: string
+    /** Split-button menu entry: merge each row of the selection across its columns. */
+    mergeAcross: string
     unmerge: string
     readOnlyTitle: string
     numberFormats: {
@@ -2451,6 +2469,14 @@ export const officeMessagesEn: OfficeMessages = {
       printPreview: "Print preview",
       pageBreaks: "Page break preview",
       moreActions: "Open workbook actions",
+      useDarkWorkbook: "Use dark workbook theme",
+      useLightWorkbook: "Use light workbook theme",
+      pageSetup: "Page setup",
+      nameManager: "Name manager",
+      numberFormatDialog: "Number format…",
+      addSheet: "Add sheet",
+      removeSheet: "Remove sheet",
+      activeSheet: "Active sheet",
     },
     statusBar: {
       range: "Selected range",
@@ -2518,6 +2544,7 @@ export const officeMessagesEn: OfficeMessages = {
       borderColor: "Border color",
       merge: "Merge",
       mergeAndCenter: "Merge & center",
+      mergeAcross: "Merge across",
       unmerge: "Unmerge",
       readOnlyTitle: "Read-only mode",
       numberFormats: {
@@ -3960,6 +3987,14 @@ export const officeMessagesZhCN: OfficeMessages = {
       export: "导出 XLSX",
       printPreview: "打印预览",
       pageBreaks: "分页预览",
+      useDarkWorkbook: "使用深色工作簿主题",
+      useLightWorkbook: "使用浅色工作簿主题",
+      pageSetup: "页面设置",
+      nameManager: "名称管理器",
+      numberFormatDialog: "数字格式…",
+      addSheet: "新增工作表",
+      removeSheet: "删除工作表",
+      activeSheet: "活动工作表",
       moreActions: "打开工作簿操作",
     },
     statusBar: {
@@ -4028,6 +4063,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       borderColor: "边框颜色",
       merge: "合并",
       mergeAndCenter: "合并并居中",
+      mergeAcross: "跨列合并",
       unmerge: "取消合并",
       readOnlyTitle: "只读模式",
       numberFormats: {

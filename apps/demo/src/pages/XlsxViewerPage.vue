@@ -49,6 +49,7 @@
         @upload="openFilePicker"
         @file-drop="onViewerFileDrop"
         @update:read-only="onReadOnlyChange"
+        @toggle-theme="isDark = !isDark"
       />
       <div v-else class="empty"><p>请选择工作簿、拖入本地文件或输入地址。</p></div>
     </div>
@@ -126,7 +127,7 @@ const XlsxViewerWrapper = defineComponent({
     deferLoadingAboveBytes: { type: Number, default: 0 },
     urlPolicy: { type: Object as PropType<XlsxUrlPolicy>, required: true },
   },
-  emits: ["controller-ready", "diagnostic", "update:readOnly", "upload", "file-drop"],
+  emits: ["controller-ready", "diagnostic", "update:readOnly", "upload", "file-drop", "toggle-theme"],
   setup(props, { emit }) {
     const controller: XlsxViewerController = useXlsxViewerController({
       file: props.file,
@@ -143,6 +144,7 @@ const XlsxViewerWrapper = defineComponent({
       controller,
       readOnly: props.readOnly,
       isDark: props.isDark,
+      chromeVariant: props.editor ? "editor" : "viewer",
       showDefaultToolbar: true,
       showRibbon: props.editor,
       showFormulaBar: true,
@@ -151,6 +153,7 @@ const XlsxViewerWrapper = defineComponent({
       style: { height: "100%" },
       onUpload: () => emit("upload"),
       onFileDrop: (file: File) => emit("file-drop", file),
+      onToggleTheme: () => emit("toggle-theme"),
       "onUpdate:readOnly": (value: boolean) => emit("update:readOnly", value),
     })
   },
@@ -173,7 +176,9 @@ const inputError = ref<XlsxLoadError | null>(null)
 const controller = shallowRef<XlsxViewerController | null>(null)
 const fileInputRef = ref<HTMLInputElement | null>(null)
 const readOnly = ref(false)
-const isDark = readDemoTheme() === "dark"
+// The workbook theme toggle in the editor app bar flips this, like the pinned
+// reference's `onIsDarkChange`; the page chrome keeps the URL-driven theme.
+const isDark = ref(readDemoTheme() === "dark")
 const useWorker = ref(true)
 const sourceKind = ref("未选择")
 const loadCounter = ref(0)

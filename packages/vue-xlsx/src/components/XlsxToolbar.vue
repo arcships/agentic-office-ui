@@ -10,61 +10,18 @@
       data-testid="xlsx-toolbar"
     >
       <template #trailing>
-        <div
-          class="xlsx-toolbar__zoom"
-          role="group"
-          :aria-label="m.xlsx.toolbar.zoomGroup"
-        >
-          <OfficeIconButton
-            class="xlsx-toolbar__icon-button"
-            :label="m.common.zoom.out"
-            size="icon-sm"
-            data-testid="xlsx-zoom-out"
-            :disabled="!controller.canZoomOut"
-            @click="controller.zoomOut()"
-          >
-            <HugeIcon :icon="CircleMinusIcon" class="xlsx-toolbar__icon" />
-          </OfficeIconButton>
-          <!--
-            The resting SelectTrigger is painted here and a real <select>
-            covers it: the upstream row shows the closed trigger, while the
-            keyboard/native listbox behaviour stays with the platform control.
-          -->
-          <span class="xlsx-toolbar__zoom-select-wrap">
-            <button
-              type="button"
-              class="xlsx-toolbar__zoom-trigger"
-              tabindex="-1"
-              aria-hidden="true"
-            >
-              <span class="xlsx-toolbar__zoom-value">{{ zoomPercent }}%</span>
-              <OfficeIcon name="chevron-down" class="xlsx-toolbar__zoom-icon" />
-            </button>
-            <select
-              class="office-ui xlsx-toolbar__zoom-native xlsx-toolbar__zoom-select"
-              :aria-label="m.common.zoom.level"
-              :value="zoomPercent"
-              data-testid="xlsx-zoom-select"
-              @change="onZoomChange"
-            >
-              <option v-for="z in zoomPresets" :key="z" :value="z">{{ z }}%</option>
-            </select>
-          </span>
-          <OfficeIconButton
-            class="xlsx-toolbar__icon-button"
-            :label="m.common.zoom.in"
-            size="icon-sm"
-            data-testid="xlsx-zoom-in"
-            :disabled="!controller.canZoomIn"
-            @click="controller.zoomIn()"
-          >
-            <HugeIcon :icon="CirclePlusIcon" class="xlsx-toolbar__icon" />
-          </OfficeIconButton>
-        </div>
+        <!--
+          Editor chrome: the zoom and search clusters move to the editor toolbar
+          (upstream `EditorToolbar` keeps only the workbook theme toggle and the
+          actions menu in its 44px app bar), so the two rows never duplicate them.
+        -->
+        <template v-if="!isEditorChrome">
+          <XlsxZoomCluster :controller="controller" />
 
-        <OfficeToolbarSeparator class="xlsx-toolbar__separator" />
+          <OfficeToolbarSeparator class="xlsx-toolbar__separator" />
+        </template>
 
-        <div class="xlsx-toolbar__search-wrap">
+        <div v-if="!isEditorChrome" class="xlsx-toolbar__search-wrap">
           <OfficeIconButton
             class="xlsx-toolbar__icon-button"
             :label="m.xlsx.toolbar.search"
@@ -143,7 +100,22 @@
           </div>
         </div>
 
-        <OfficeToolbarSeparator class="xlsx-toolbar__separator" />
+        <OfficeToolbarSeparator v-if="!isEditorChrome" class="xlsx-toolbar__separator" />
+
+        <!-- Upstream `EditorToolbar` app bar: workbook theme toggle, separator, ⋯ menu. -->
+        <template v-if="isEditorChrome">
+          <OfficeIconButton
+            class="xlsx-toolbar__icon-button"
+            :label="themeToggleLabel"
+            size="icon-sm"
+            data-testid="xlsx-workbook-theme"
+            :aria-pressed="isDark ? 'true' : 'false'"
+            @click="emit('toggleTheme')"
+          >
+            <HugeIcon :icon="isDark ? Sun03Icon : Moon02Icon" class="xlsx-toolbar__icon" />
+          </OfficeIconButton>
+          <OfficeToolbarSeparator class="xlsx-toolbar__separator" />
+        </template>
 
         <div ref="actionsRoot" class="xlsx-toolbar__actions-wrap">
           <OfficeIconButton
@@ -209,10 +181,10 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { formatOfficeMessage } from "@arcships/office-interaction";
 import type { XlsxViewerController } from "@arcships/xlsx-core";
 import {
-  CircleMinusIcon,
-  CirclePlusIcon,
+  Moon02Icon,
   MoreHorizontalIcon,
   Search01Icon,
+  Sun03Icon,
 } from "@hugeicons/core-free-icons";
 import {
   HugeIcon,
@@ -226,24 +198,46 @@ import {
 } from "@arcships/vue-ui";
 import { useXlsxSearch, type XlsxSearchOptions, type XlsxSurfaceSearch } from "../composables/useXlsxSearch";
 import { useXlsxMessages } from "../i18n";
+import XlsxZoomCluster from "./XlsxZoomCluster.vue";
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   controller: XlsxViewerController;
   isDark?: boolean;
   search?: XlsxSurfaceSearch;
   showUpload?: boolean;
-}>();
+  /**
+   * `viewer` (default) is the upstream `/xlsx-viewer` app row: zoom, search and
+   * the workbook actions menu. `editor` is the upstream `EditorToolbar` app bar:
+   * a 44 px strip with the workbook theme toggle and the actions menu only; the
+   * zoom cluster moves into the editor toolbar row and the authoring commands the
+   * upstream app bar keeps in its menu land here too.
+   */
+  variant?: "viewer" | "editor";
+}>(), {
+  isDark: false,
+  search: undefined,
+  showUpload: false,
+  variant: "viewer",
+});
 
 const emit = defineEmits<{
   searchClose: [];
   upload: [];
+  toggleTheme: [];
+  /** Authoring dialog the app-bar overflow opens (editor chrome only). */
+  authoring: [kind: "names" | "numberFormat" | "pageSetup"];
 }>();
 
-/** Upstream `ZOOM_OPTIONS` in `xlsx-viewer.tsx`. */
-const zoomPresets = [10, 25, 50, 75, 100, 125, 150, 175, 200, 400];
-const toolbarClasses = computed(() =>
-  props.isDark ? "xlsx-toolbar xlsx-toolbar--dark" : "xlsx-toolbar",
+const isEditorChrome = computed(() => props.variant === "editor");
+const themeToggleLabel = computed(() =>
+  props.isDark ? m.value.xlsx.toolbar.useLightWorkbook : m.value.xlsx.toolbar.useDarkWorkbook,
 );
+const toolbarClasses = computed(() => {
+  const classes = ["xlsx-toolbar"];
+  if (props.isDark) classes.push("xlsx-toolbar--dark");
+  if (isEditorChrome.value) classes.push("xlsx-toolbar--editor");
+  return classes.join(" ");
+});
 const m = useXlsxMessages();
 const searchOpen = ref(false);
 const findBarRef = ref<InstanceType<typeof OfficeFindBar> | null>(null);
@@ -439,6 +433,31 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
       run: () => controller.setPageBreakPreview(!controller.isPageBreakPreview),
     });
   }
+  // The editor app bar owns the authoring commands its toolbar row no longer
+  // shows: upstream `EditorToolbar` keeps them out of the format row entirely.
+  if (isEditorChrome.value) {
+    actions.push({
+      testId: "xlsx-toolbar-page-setup",
+      label: m.value.xlsx.toolbar.pageSetup,
+      icon: "layout-grid",
+      disabled: Boolean(controller.isEditingLocked),
+      run: () => emit("authoring", "pageSetup"),
+    });
+    actions.push({
+      testId: "xlsx-toolbar-names",
+      label: m.value.xlsx.toolbar.nameManager,
+      icon: "list",
+      disabled: Boolean(controller.isEditingLocked),
+      run: () => emit("authoring", "names"),
+    });
+    actions.push({
+      testId: "xlsx-toolbar-number-format",
+      label: m.value.xlsx.toolbar.numberFormatDialog,
+      icon: "hash",
+      disabled: Boolean(controller.isEditingLocked) || !controller.activeCell,
+      run: () => emit("authoring", "numberFormat"),
+    });
+  }
   return actions;
 });
 
@@ -584,125 +603,14 @@ defineExpose({ openSearch, closeSearch, openActions, closeActions });
   opacity: 0.8;
 }
 
-.xlsx-toolbar__zoom {
-  display: flex;
-  flex: none;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: var(--office-ui-space-1, 0.25rem);
-}
-
-/* Upstream `SelectTrigger size="sm" className="w-[84px] min-w-[84px]"`. */
-.xlsx-toolbar__zoom-select-wrap {
-  position: relative;
-  display: inline-flex;
-  flex: none;
-  inline-size: 84px;
-  min-inline-size: 84px;
-  block-size: 28px;
-}
-
-.xlsx-toolbar__zoom-trigger {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  inline-size: 100%;
-  block-size: 100%;
-  margin: 0;
-  padding: 0 9px;
-  border: 1px solid var(--office-input);
-  border-radius: var(--office-radius-lg);
-  background: light-dark(
-    var(--office-background),
-    color-mix(in oklab, var(--office-input) 32%, transparent)
-  );
-  /* Upstream is `not-dark:bg-clip-padding`: in light the translucent border
-   * paints over the row, in dark over the trigger's own fill. */
-  background-clip: padding-box;
-  color: var(--office-foreground);
-  font: inherit;
-  font-size: var(--office-text-sm);
-  line-height: var(--office-leading-sm);
-  text-align: start;
-  box-shadow:
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    color-mix(in oklab, black 5%, transparent) 0 1px 2px 0;
-  cursor: pointer;
-}
-
-.xlsx-toolbar__zoom-trigger::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: calc(var(--office-radius-lg) - 1px);
-  box-shadow: 0 1px 0 0 color-mix(in srgb, black 4%, transparent);
-  pointer-events: none;
-}
-
-/* Upstream swaps the light 1px bottom inset for a 1px top inset in dark. */
-[data-office-theme="dark"] .xlsx-toolbar__zoom-trigger {
-  background-clip: border-box;
-}
-
-[data-office-theme="dark"] .xlsx-toolbar__zoom-trigger::before {
-  /* `oklab` keeps the same rounding as the reference's
-   * `--alpha(var(--color-white) / 6%)` inset line; `srgb` lands 1/255 lower. */
-  box-shadow: 0 -1px 0 0 color-mix(in oklab, white 6%, transparent);
-}
-
-.xlsx-toolbar__zoom-value {
-  flex: 1 1 0%;
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.xlsx-toolbar__zoom-icon {
-  flex: none;
-  margin-inline-end: -4px;
-  opacity: 0.8;
-}
-
-/* Below the `sm` breakpoint the upstream trigger is `min-h-8 text-base` with the
- * `size-4.5` chevron, and only shrinks to `sm:min-h-7 text-sm size-4` at >=640px. */
-@media (max-width: 639.98px) {
-  .xlsx-toolbar__zoom-select-wrap {
-    block-size: 2rem;
-  }
-
-  .xlsx-toolbar__zoom-trigger {
-    font-size: var(--office-text-base);
-    line-height: var(--office-leading-base);
-  }
-
-  .xlsx-toolbar__zoom-icon {
-    inline-size: 1.125rem;
-    block-size: 1.125rem;
-  }
-}
-
-/* The native listbox covers the painted trigger so the platform control keeps
- * its keyboard behaviour without changing the captured row. */
-.xlsx-toolbar__zoom-native {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: transparent;
-  font: inherit;
-  appearance: none;
-  outline: none;
-  cursor: pointer;
+/*
+ * Editor app bar (upstream `EditorToolbar`): `min-h-11` = 44 px with a single 1 px
+ * rule, an empty flexible leading spacer and the theme/actions cluster on the
+ * right. The viewer row keeps its own 48 px metrics.
+ */
+.xlsx-toolbar--editor.office-toolbar {
+  min-block-size: 2.75rem;
+  padding: 0 var(--office-ui-space-3, 0.75rem);
 }
 
 .xlsx-toolbar__search-wrap {
@@ -926,7 +834,6 @@ defineExpose({ openSearch, closeSearch, openActions, closeActions });
     min-width: 44px;
   }
 
-  .xlsx-toolbar__zoom-select,
   .xlsx-toolbar__search-panel input:not([type="checkbox"]),
   .xlsx-toolbar__search-result {
     min-height: 44px;
