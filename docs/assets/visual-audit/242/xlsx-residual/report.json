@@ -1,7 +1,7 @@
 {
   "1440x900/light": {
     "pixelDiffBeforePct": 6.25,
-    "pixelDiffAfterPct": 6.22,
+    "pixelDiffAfterPct": 2.86,
     "size": [
       1406,
       628
@@ -9,16 +9,15 @@
   },
   "390x844/light": {
     "pixelDiffBeforePct": 9.02,
-    "pixelDiffAfterPct": 13.49,
+    "pixelDiffAfterPct": 5.58,
     "size": [
       356,
       628
-    ],
-    "note": "The card diff rises because the subject now renders the sheet-tab strip inside the 628px card; the pinned reference clips its own strip below the card at 861px."
+    ]
   },
   "1440x900/dark": {
     "pixelDiffBeforePct": 11.53,
-    "pixelDiffAfterPct": 11.5,
+    "pixelDiffAfterPct": 6.47,
     "size": [
       1406,
       628
@@ -26,22 +25,55 @@
   },
   "390x844/dark": {
     "pixelDiffBeforePct": 15.93,
-    "pixelDiffAfterPct": 18.57,
+    "pixelDiffAfterPct": 7.96,
     "size": [
       356,
       628
-    ],
-    "note": "The card diff rises because the subject now renders the sheet-tab strip inside the 628px card; the pinned reference clips its own strip below the card at 861px."
+    ]
+  },
+  "1440RegionDiffPct": {
+    "light": {
+      "appbar": 0.07,
+      "format": 4.17,
+      "formula": 4.48,
+      "grid": 3.03,
+      "tabs": 0.12
+    },
+    "dark": {
+      "appbar": 0.1,
+      "format": 4.04,
+      "formula": 4.21,
+      "grid": 8.55,
+      "tabs": 0.15
+    }
+  },
+  "1440DeltaDepthPct": {
+    "light": {
+      "absDelta1to2": 0.1,
+      "absDeltaGreater32": 0.87
+    },
+    "dark": {
+      "absDelta1to2": 3.65,
+      "absDeltaGreater32": 0.86
+    }
+  },
+  "classification": {
+    "real_layout_differences": "none at 1440; app bar/format/formula/grid/tab landmark offsets match the reference.",
+    "raster_or_scale": [
+      "Glyph and icon antialiasing in the format row and formula placeholder/name box (top diff blocks).",
+      "Grid text and row-header numerals antialiasing.",
+      "Dark cell row-edge fill: one pixel per 20px row differs by 1/255 (3.65% of pixels, abs delta <=2)."
+    ]
   },
   "cardToFirstControlPx": {
     "subject": 8.5,
     "reference": 8.5,
-    "note": "Both routes start 8.5 CSS px below the card border (app bar vertical padding); no blank top band is present in the current master."
+    "note": "Both routes start 8.5 CSS px below the card border; no blank top band."
   },
   "tabsAt390": {
-    "subjectTop": 601,
+    "subjectTop": 861,
     "cardBottom": 628,
-    "visible": true,
-    "note": "Editor body min-height is 0 so the tab strip starts inside the clipped 628px card; the pinned reference clips its own tab strip at 861px."
+    "visible": false,
+    "note": "The editor keeps the reference 508px grid minimum, so the tab strip is clipped exactly like the pinned reference."
   }
 }

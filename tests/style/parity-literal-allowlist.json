@@ -71,6 +71,48 @@
       "reason": "The zoom cluster moved out of XlsxToolbar.vue unchanged: the 1px ring-clip radius is derived from the upstream rounded-lg SelectTrigger, so it stays literal for xlsx-toolbar pixel parity.",
       "reviewBy": "2027-05-21",
       "source": "upstream"
+    },
+    {
+      "id": "xlsx-formula-fx-dark-surface",
+      "file": "packages/vue-xlsx/src/components/XlsxFormulaBar.vue",
+      "rule": "color-no-hex",
+      "property": null,
+      "value": "#171717",
+      "count": 1,
+      "upstreamPath": "tools/extend-reference/src/upstream/components/extend/xlsx-editor.tsx, tools/extend-reference/src/upstream/apps/v4/app/globals.css",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#242",
+      "reason": "The pinned editor formula group paints its fx cell with the dark muted surface (#171717); the shared token resolves one step lighter, so this exact value is upstream pixel parity.",
+      "reviewBy": "2027-05-21",
+      "source": "upstream"
+    },
+    {
+      "id": "xlsx-formula-group-dark-top-border",
+      "file": "packages/vue-xlsx/src/components/XlsxFormulaBar.vue",
+      "rule": "color-no-hex",
+      "property": null,
+      "value": "#2f2f2f",
+      "count": 1,
+      "upstreamPath": "tools/extend-reference/src/upstream/components/extend/xlsx-editor.tsx, tools/extend-reference/src/upstream/apps/v4/app/globals.css",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#242",
+      "reason": "The pinned editor formula group has an asymmetric dark border: #2f2f2f on the top/left/right and #222222 below. The shared input token does not expose that pair.",
+      "reviewBy": "2027-05-21",
+      "source": "upstream"
+    },
+    {
+      "id": "xlsx-formula-group-dark-bottom-border",
+      "file": "packages/vue-xlsx/src/components/XlsxFormulaBar.vue",
+      "rule": "color-no-hex",
+      "property": null,
+      "value": "#222222",
+      "count": 1,
+      "upstreamPath": "tools/extend-reference/src/upstream/components/extend/xlsx-editor.tsx, tools/extend-reference/src/upstream/apps/v4/app/globals.css",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#242",
+      "reason": "The pinned editor formula group uses #222222 for its bottom border, one step darker than the top/left/right #2f2f2f; keeping both exact avoids a full-width 1px diff.",
+      "reviewBy": "2027-05-21",
+      "source": "upstream"
     }
   ]
 }

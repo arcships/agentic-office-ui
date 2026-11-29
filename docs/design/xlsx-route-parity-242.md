@@ -130,11 +130,25 @@ header.
 - Formula placeholder copy is the upstream `Select a cell, then enter a value or
   formula`; the editor input uses 72% of `--office-muted-foreground`, matching
   the reference's `placeholder:text-muted-foreground`.
-- At 390 the editor body may shrink (`min-height: 0`), so the sheet-tab strip
-  starts inside the clipped card (601px of 628px) instead of disappearing below
-  it.
+- At 390 the editor keeps the reference's 508px grid minimum, so the tab strip
+  starts at y=861 and stays clipped by the 626px card. The editor does not
+  improve on the reference by revealing the tabs.
 - Card top to first control is 8.5px on both the subject and the reference; the
   current master has no blank top band. The chrome suite now asserts the offset
   so a future wrapper cannot add one.
+- Canvas gridlines are painted after cell fills at the reference's `floor(boundary) - 1`
+  row/column, with the reference colours (`#e4e4e7` light, `#272728` dark). This
+  removes the 1px half-covered line that dominated the old diff.
+- The formula row uses the reference backgrounds (`--office-background` row,
+  `#101010` group), no group shadow, asymmetric `#2f2f2f`/`#222222` dark borders,
+  and the exact 91px name box / 1px input inset.
+- The vertical alignment toggles start off when the active cell has no explicit
+  vertical style, matching the reference instead of marking "bottom" active.
+- Residual 1440 diff after this pass: light 2.86%, dark 6.47%. By band:
+  app bar 0.07/0.10%, format row 4.17/4.04%, formula row 4.48/4.21%, grid
+  3.03/8.55%, tabs 0.12/0.15%. The top blocks are glyph antialiasing and grid
+  text; 3.65% of dark pixels differ by at most 2/255 at cell row edges (subpixel
+  fill), and only 0.86% of either theme differs by more than 32/255. No layout
+  landmarks or control offsets remain different at 1440.
 - Evidence: `docs/assets/visual-audit/242/xlsx-residual/` and
   `output/xlsx-chrome/summary.json`.

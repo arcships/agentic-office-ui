@@ -469,7 +469,9 @@ const fontSizeValue = computed(() => {
 
 const alignmentState = computed(() => ({
   horizontal: typeof activeAlignment.value.horizontal === "string" ? activeAlignment.value.horizontal : "general",
-  vertical: typeof activeAlignment.value.vertical === "string" ? activeAlignment.value.vertical : "bottom",
+  // The reference leaves every vertical toggle off when the style has no
+  // explicit vertical alignment; do not mark "bottom" active by default.
+  vertical: typeof activeAlignment.value.vertical === "string" ? activeAlignment.value.vertical : undefined,
 }));
 
 type NumberFormatKey = "general" | "number" | "currency" | "percent" | "date" | "text";

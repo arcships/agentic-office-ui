@@ -379,12 +379,11 @@ def editor_geometry_case(page: Page, base_url: str, theme: str, out_root: Path) 
 
 
 def editor_mobile_tabs_case(page: Page, base_url: str, theme: str, out_root: Path) -> dict[str, Any]:
-    """At 390 the editable grid must keep its sheet tabs on screen.
+    """At 390 the editable grid must keep the reference's clipped tab strip.
 
-    The lean editor chrome is taller than the viewer's, so the fixed 360px body
-    minimum used to push the tab strip below the clipped card. The editor body
-    now shrinks instead; this checks the strip's top actually lands inside the
-    card.
+    The pinned editor holds a 508px grid minimum, so the sheet tabs start at
+    y=861 and are clipped by the 626px card. Do not "improve" this by shrinking
+    the body; the 1:1 contract keeps the tabs off screen at phone widths.
     """
     page.goto(f"{base_url}?theme={theme}#/xlsx-editor", wait_until="networkidle")
     page.wait_for_selector('[data-testid="xlsx-viewer-page"]')
@@ -397,8 +396,11 @@ def editor_mobile_tabs_case(page: Page, base_url: str, theme: str, out_root: Pat
     geometry = chrome_geometry(page)
     label = f"xlsx-editor-390-{theme}"
     assert geometry["card"] is not None and geometry["tabs"] is not None, f"{label}: card and tabs render"
-    assert geometry["tabs"]["top"] < geometry["card"]["bottom"], (
-        f"{label}: sheet tabs start inside the card ({geometry})"
+    assert abs(geometry["grid"]["height"] - 508) < 1, (
+        f"{label}: the editor keeps the reference 508px grid minimum ({geometry})"
+    )
+    assert geometry["tabs"]["top"] >= geometry["card"]["bottom"], (
+        f"{label}: the reference clips the tab strip below the card ({geometry})"
     )
     assert geometry["tabs"]["height"] >= 56, f"{label}: the full tab strip height is laid out ({geometry})"
     assert all(geometry["pivots"]), f"{label}: the pivot command group stays in the wrapped row ({geometry})"

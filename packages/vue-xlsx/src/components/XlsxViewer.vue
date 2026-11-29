@@ -998,11 +998,13 @@ defineExpose({
   touch-action: pan-x pan-y;
 }
 
-/* The editor chrome is taller than the viewer's; at 390px the fixed 360px body
- * minimum pushed the sheet tabs below the card. Let the grid shrink inside the
- * 640px editor surface so the tabs stay visible, like the viewer route. */
-.xlsx-viewer--editor .xlsx-viewer__body {
-  min-height: 0;
+/* The pinned editor keeps a 25-row (508px) grid minimum at phone widths, so its
+ * tab strip starts at y=861 and is clipped by the 626px route card. Keep that
+ * reference behaviour instead of shrinking the body to reveal the tabs. */
+@media (max-width: 639.98px) {
+  .xlsx-viewer--editor .xlsx-viewer__body {
+    min-height: 508px;
+  }
 }
 
 .xlsx-viewer__loading,

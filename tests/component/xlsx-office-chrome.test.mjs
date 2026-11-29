@@ -594,7 +594,7 @@ test("the editor formula row is one container around the name box, fx and input"
   const source = readComponent("XlsxFormulaBar");
   assert.match(
     source,
-    /\.xlsx-formula-bar--editor \.xlsx-formula-bar__group \{[^}]*border: var\(--office-border-width\) solid var\(--office-input\)/,
+    /\.xlsx-formula-bar--editor \.xlsx-formula-bar__group \{[^}]*border: var\(--office-border-width\) solid light-dark\(var\(--office-input\), #2f2f2f\)/,
     "the editor row wraps its inputs in one bordered group",
   );
   assert.match(
@@ -627,7 +627,7 @@ test("the lean editor row keeps the upstream pivot group and muted placeholder",
   assert.match(viewer, /'xlsx-viewer--editor': chromeVariant === 'editor'/, "the editor root carries its chrome marker");
   assert.match(
     viewer,
-    /\.xlsx-viewer--editor \.xlsx-viewer__body \{[^}]*min-height: 0/,
-    "the editor body can shrink so the sheet tabs stay visible at 390",
+    /@media \(max-width: 639\.98px\) \{\s*\.xlsx-viewer--editor \.xlsx-viewer__body \{\s*min-height: 508px/,
+    "the editor keeps the reference 508px grid minimum at phone widths",
   );
 });
