@@ -577,8 +577,17 @@ test("the editor formula row is one container around the name box, fx and input"
     const root = nodesWithClass(mounted.root, "xlsx-formula-bar")[0];
     assert.ok(root, "the formula row renders");
     assert.ok(classesOf(root).includes("xlsx-formula-bar--editor"), "the row marks the editor variant");
-    assert.ok(findByTestId(mounted.root, "xlsx-name-box"), "the name box stays inside the container");
-    assert.ok(findByTestId(mounted.root, "xlsx-formula-input"), "the input stays inside the container");
+    const nameBox = findByTestId(mounted.root, "xlsx-name-box");
+    const input = findByTestId(mounted.root, "xlsx-formula-input");
+    assert.ok(nameBox, "the name box stays inside the container");
+    assert.ok(input, "the input stays inside the container");
+    // Issue #226 blocker: host page CSS styles bare `.page` inputs (36px
+    // min-height + shadow), which overflowed this 32px row and painted over the
+    // grid's column-header band. Both fields opt out of that chrome, and the
+    // field clips whatever a native control's intrinsic height is.
+    for (const [label, field] of [["name box", nameBox], ["formula input", input]]) {
+      assert.ok(classesOf(field).includes("office-ui"), `${label} carries the office-ui scope class`);
+    }
   } finally {
     mounted.app.unmount();
   }
@@ -587,5 +596,15 @@ test("the editor formula row is one container around the name box, fx and input"
     source,
     /\.xlsx-formula-bar--editor \{[^}]*border: var\(--office-border-width\) solid var\(--office-input\)/,
     "the editor row is the bordered group itself",
+  );
+  assert.match(
+    source,
+    /--xlsx-formula-editor-field-block-size: calc\(2rem - 2 \* var\(--office-border-width\)\)/,
+    "the editor fields fill the group's content box",
+  );
+  assert.match(
+    source,
+    /\.xlsx-formula-bar--editor \.xlsx-formula-bar__field \{[^}]*overflow: hidden/,
+    "the editor field clips its native control so it cannot paint over the grid",
   );
 });
