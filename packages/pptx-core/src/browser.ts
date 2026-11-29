@@ -32,6 +32,7 @@ import { readPptxSpeakerNotes } from "./notes"
 import { resolvePptxExternalMediaUrl } from "./media-policy"
 import { applyPptxObjectMarkers } from "./browser/renderer-markers"
 import { applyPptxTextLayoutDefaults } from "./browser/text-layout"
+import { applyPptxVideoPosters } from "./browser/media-placeholders"
 import { parsePptxPlaybackDocument } from "./browser/playback-parser"
 import { createPptxPlaybackController } from "./browser/controller"
 import type {
@@ -246,6 +247,16 @@ export function createPptxDocumentSession(
         ? renderPlaybackDocument?.slides[index]?.objects
         : currentPlaybackDocument?.slides[index]?.objects
       applyPptxObjectMarkers(element, slide.slidePath, objects)
+      const archive = viewer.presentationData === renderPresentation ? renderArchive : currentArchive
+      if (archive) {
+        void applyPptxVideoPosters(
+          element,
+          slide,
+          archive,
+          posterUrls,
+          () => element.isConnected && viewer.presentationData?.slides[index] === slide,
+        ).catch(() => undefined)
+      }
     },
   })
   let viewer = createViewer(baseLimits)
@@ -253,6 +264,7 @@ export function createPptxDocumentSession(
   let currentLimits = baseLimits
   let currentDocument: PptxPreviewDocument | null = null
   let currentArchive: PptxFiles | null = null
+  let renderArchive: PptxFiles | null = null
   let currentPlaybackDocument: PptxPlaybackDocument | null = null
   // The parsed deck is available before the first render, so `onSlideRendered`
   // can mirror hyperlink metadata that the renderer itself does not surface.
@@ -270,10 +282,13 @@ export function createPptxDocumentSession(
   const playbackControllers = new Set<ReturnType<typeof createPptxPlaybackController>>()
   const searchCache = new Map<string, TextSearchResult>()
   const mediaUrls = new Map<string, string>()
+  const posterUrls = new Map<string, string>()
 
   const releaseMediaUrls = () => {
     for (const url of mediaUrls.values()) URL.revokeObjectURL(url)
     mediaUrls.clear()
+    for (const url of posterUrls.values()) URL.revokeObjectURL(url)
+    posterUrls.clear()
   }
 
   const resolveMediaSource = async (item: PptxMediaItem): Promise<string | undefined> => {
@@ -388,6 +403,9 @@ export function createPptxDocumentSession(
         task.assertCurrent()
         renderPlaybackDocument = playbackDocument
         renderPresentation = presentation
+        // `currentArchive` is installed after the first render succeeds; the
+        // render callback still needs the archive it belongs to.
+        renderArchive = files
         const initialSlide = Math.min(
           Math.max(Math.trunc(openOptions.initialSlide ?? 0), 0),
           Math.max(presentation.slides.length - 1, 0),
@@ -459,6 +477,7 @@ export function createPptxDocumentSession(
           currentPlaybackDocument = null
           renderPlaybackDocument = null
           renderPresentation = null
+          renderArchive = null
           searchCache.clear()
           releaseMediaUrls()
           for (const controller of playbackControllers) controller.dispose()
@@ -571,6 +590,7 @@ export function createPptxDocumentSession(
       currentPlaybackDocument = null
       renderPlaybackDocument = null
       renderPresentation = null
+      renderArchive = null
       for (const controller of playbackControllers) controller.dispose()
       playbackControllers.clear()
       searchCache.clear()
