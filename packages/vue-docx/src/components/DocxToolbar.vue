@@ -1196,9 +1196,10 @@ function onImport(): void {
 }
 .docx-toolbar-page-label {
   white-space: nowrap;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--office-foreground, #111827);
+  /* Upstream `text-sm` (0.875rem = 14 px) in the primary text colour. */
+  font-size: var(--office-text-sm);
+  line-height: var(--office-leading-base);
+  color: var(--office-foreground);
 }
 
 .docx-toolbar-topbar__leading {
