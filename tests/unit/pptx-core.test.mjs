@@ -9,7 +9,7 @@ import { createTsModuleLoader } from "./ts-source-loader.mjs";
 const requireFromPptxCore = createRequire(
   new URL("../../packages/pptx-core/package.json", import.meta.url),
 );
-const { strToU8, zipSync } = await import(
+const { strToU8, unzipSync, zipSync } = await import(
   new URL(`file://${requireFromPptxCore.resolve("fflate")}`).href
 );
 
@@ -41,6 +41,7 @@ const loadSource = createTsModuleLoader(
   typescript,
 );
 const trackPlayer = await import(loadSource("browser/track-player.ts"));
+const textLayout = await import(loadSource("browser/text-layout.ts"));
 
 test("PPTX core root stays browser-free and exposes fixed safe defaults", () => {
   assert.equal(Object.isFrozen(DEFAULT_PPTX_PREVIEW_LIMITS), true);
@@ -65,6 +66,61 @@ test("PPTX core root stays browser-free and exposes fixed safe defaults", () => 
   const source = readFileSync(new URL("../../packages/pptx-core/dist/index.js", import.meta.url), "utf8");
   assert.doesNotMatch(source, /@aiden0z\/pptx-renderer/);
   assert.doesNotMatch(source, /\b(?:window|document|DOMParser|Worker)\b/);
+});
+
+test("PPTX structure fixture keeps the reference placeholder text metrics", () => {
+  // The fixture is the same deck the upstream reference renders. Its title
+  // slide subtitle is a 20pt Calibri placeholder whose text box is 6400800 EMU
+  // wide with 91440 EMU side insets: 652.8 CSS px at the 960px intrinsic slide
+  // width the renderer lays out in. The viewer scales that layout to its 816px
+  // stage cap, so the same box paints 554.88px wide; the ratio to the slide is
+  // 0.68 either way. Keep those two coordinate spaces explicit: the painted
+  // box is the layout box scaled with the slide, not a second layout at the
+  // stage width.
+  const bytes = new Uint8Array(readFileSync(
+    new URL("../../apps/demo/public/samples/deck-structure.pptx", import.meta.url),
+  ));
+  const parts = unzipSync(bytes);
+  const decode = (name) => new TextDecoder().decode(parts[name]);
+  const presentation = decode("ppt/presentation.xml");
+  const slide = decode("ppt/slides/slide1.xml");
+  const size = presentation.match(/<p:sldSz cx="(\d+)" cy="(\d+)"/u);
+  assert.ok(size, "fixture slide size");
+  const subtitle = slide.match(
+    /<p:ph type="subTitle" idx="1"\/>[\s\S]*?<a:off x="(\d+)" y="(\d+)"\/><a:ext cx="(\d+)" cy="(\d+)"\/>[\s\S]*?<a:bodyPr lIns="(\d+)" tIns="(\d+)" rIns="(\d+)" bIns="(\d+)"/u,
+  );
+  const title = slide.match(
+    /<p:ph type="ctrTitle"\/>[\s\S]*?<a:off x="(\d+)" y="(\d+)"\/><a:ext cx="(\d+)" cy="(\d+)"\/>[\s\S]*?<a:bodyPr lIns="(\d+)" tIns="(\d+)" rIns="(\d+)" bIns="(\d+)"/u,
+  );
+  assert.ok(subtitle, "fixture subtitle placeholder");
+  assert.ok(title, "fixture title placeholder");
+  assert.match(slide, /Masters, layouts, placeholders, SmartArt, video and CJK metrics/u);
+
+  const emuPerCssPixel = 9_525;
+  const slideWidth = Number(size[1]);
+  const [, , , widthEmu, , leftInset, , rightInset] = subtitle.map(Number);
+  const contentWidth = (widthEmu - leftInset - rightInset) / emuPerCssPixel;
+  assert.equal(Math.round(slideWidth / emuPerCssPixel), 960);
+  assert.equal(Number(contentWidth.toFixed(2)), 652.8);
+  assert.equal(Number((contentWidth / (slideWidth / emuPerCssPixel)).toFixed(2)), 0.68);
+  assert.equal(Number((contentWidth * (816 / 960)).toFixed(2)), 554.88);
+
+  const [, , , titleWidthEmu, , titleLeftInset, , titleRightInset] = title.map(Number);
+  assert.equal(Number(((titleWidthEmu - titleLeftInset - titleRightInset) / emuPerCssPixel).toFixed(2)), 796.8);
+  const titleRun = slide.match(/<a:rPr[^>]*sz="3600"[^>]*\/>/u);
+  assert.ok(titleRun, "fixture title run");
+  assert.match(titleRun[0], /\bb="1"/u);
+  assert.doesNotMatch(titleRun[0], /\bspc=/u, "title keeps default tracking");
+
+  const fontSize = (20 * 96) / 72;
+  const lineHeight = fontSize * textLayout.PPTX_SINGLE_LINE_HEIGHT;
+  assert.equal(textLayout.PPTX_SINGLE_LINE_HEIGHT, 1.15);
+  assert.equal(Number(lineHeight.toFixed(2)), 30.67);
+  assert.equal(Number((((36 * 96) / 72) * textLayout.PPTX_SINGLE_LINE_HEIGHT).toFixed(2)), 55.2);
+
+  const root = { style: {} };
+  textLayout.applyPptxTextLayoutDefaults(root);
+  assert.equal(root.style.lineHeight, "1.15");
 });
 
 test("PPTX Morph grades strong identity ahead of name/text geometry matches", () => {
