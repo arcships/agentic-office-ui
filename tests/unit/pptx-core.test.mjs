@@ -42,6 +42,7 @@ const loadSource = createTsModuleLoader(
 );
 const trackPlayer = await import(loadSource("browser/track-player.ts"));
 const textLayout = await import(loadSource("browser/text-layout.ts"));
+const mediaPlaceholders = await import(loadSource("browser/media-placeholders.ts"));
 
 test("PPTX core root stays browser-free and exposes fixed safe defaults", () => {
   assert.equal(Object.isFrozen(DEFAULT_PPTX_PREVIEW_LIMITS), true);
@@ -139,6 +140,24 @@ test("PPTX structure fixture keeps the reference placeholder geometry", () => {
   assert.equal(root.style.fontSize, "14px");
   assert.equal(root.style.lineHeight, "1.15");
   assert.equal(paragraph.style.fontSize, "", "run size stays on the spans, not the paragraph");
+});
+
+test("PPTX video placeholders resolve the slide poster for browse mode", () => {
+  assert.equal(mediaPlaceholders.resolvePptxMediaPath("../media/poster.png"), "ppt/media/poster.png");
+  assert.equal(mediaPlaceholders.resolvePptxMediaPath("ppt/media/poster.png"), "ppt/media/poster.png");
+  const slide = {
+    rels: new Map([
+      ["rIdPoster", { type: "image", target: "../media/poster.png", targetMode: undefined }],
+      ["rIdVideo", { type: "video", target: "https://example.test/video.mp4", targetMode: "External" }],
+    ]),
+  };
+  assert.equal(
+    mediaPlaceholders.videoPosterPath({ nodeType: "picture", isVideo: true, blipEmbed: "rIdPoster" }, slide),
+    "ppt/media/poster.png",
+  );
+  assert.equal(mediaPlaceholders.videoPosterPath({ nodeType: "picture", blipEmbed: "rIdPoster" }, slide), undefined);
+  assert.equal(mediaPlaceholders.videoPosterPath({ nodeType: "picture", isVideo: true, blipEmbed: "rIdVideo" }, slide), undefined);
+  assert.equal(mediaPlaceholders.videoPosterPath({ nodeType: "shape", isVideo: true, blipEmbed: "rIdPoster" }, slide), undefined);
 });
 
 test("PPTX Morph grades strong identity ahead of name/text geometry matches", () => {
