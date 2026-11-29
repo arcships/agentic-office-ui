@@ -23,7 +23,14 @@
       :source="source"
       :is-dark="isDark"
       :autoplay="false"
-      height="calc(100vh - 190px)"
+      :default-sidebar-open="false"
+      :loading="loadingDefault"
+      :show-fullscreen-control="false"
+      :show-notes-toggle="false"
+      :show-present-toggle="false"
+      :show-search="false"
+      :show-view-mode="false"
+      height="710px"
       @action="status = `动作：${$event.kind}`"
       @capability="status = `发现 ${$event.discovered} 项播放能力，严格执行 ${$event.strict} 项`"
       @load-error="status = $event.message"
@@ -39,18 +46,44 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue"
+import { onMounted, ref } from "vue"
 import { PptxViewer } from "@arcships/vue-pptx"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
+const DEFAULT_SAMPLE = "/samples/deck-structure.pptx"
 const source = ref<File | null>(null)
 const isDark = readDemoTheme() === "dark"
 const mode = ref<"browse" | "present">("browse")
 const fileName = ref("")
-const status = ref("请选择一个 PowerPoint 文件。")
+const loadingDefault = ref(true)
+const status = ref("正在加载默认演示文稿…")
+let userSelected = false
+
+// The reference route opens its fixture immediately. Fetch the same deck so a
+// cold `/pptx-viewer` capture matches without an upload step; an explicit user
+// upload always wins the race.
+onMounted(async () => {
+  try {
+    const response = await fetch(DEFAULT_SAMPLE)
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    if (userSelected) return
+    const blob = await response.blob()
+    const file = new File([blob], "deck-structure.pptx", {
+      type: blob.type || "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    })
+    source.value = file
+    fileName.value = file.name
+  } catch {
+    if (!userSelected) status.value = "无法加载默认演示文稿。"
+  } finally {
+    if (!userSelected) loadingDefault.value = false
+  }
+})
 
 function onFileChange(event: Event): void {
   const file = (event.target as HTMLInputElement).files?.[0] ?? null
+  userSelected = true
+  loadingDefault.value = false
   source.value = file
   fileName.value = file?.name ?? ""
   if (!file) status.value = "请选择一个 PowerPoint 文件。"
@@ -59,6 +92,8 @@ function onFileChange(event: Event): void {
 // The viewer opens the dropped deck itself; the page mirrors its name and the
 // loading status that follows through the load events above.
 function onDropFile(file: File): void {
+  userSelected = true
+  loadingDefault.value = false
   fileName.value = file.name
   status.value = "正在加载…"
 }
@@ -78,9 +113,9 @@ function onDropFile(file: File): void {
 .pptx-demo__mode { background: var(--muted); border-radius: 8px; padding: 3px; }
 .pptx-demo__mode button { background: transparent; border: 0; border-radius: 6px; color: var(--muted-foreground); cursor: pointer; font: inherit; padding: 6px 10px; }
 .pptx-demo__mode button[aria-pressed="true"] { background: var(--background); color: var(--foreground); font-weight: 600; }
-.pptx-demo :deep(.pptx-viewer) { border: 1px solid var(--border); border-radius: 10px; flex: 1; }
+.pptx-demo :deep(.pptx-viewer) { border: 1px solid var(--border); border-radius: 12px; flex: 1; font-family: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-feature-settings: normal; }
 @media (max-width: 640px) {
-  .pptx-demo { padding: 12px; }
+  .pptx-demo { padding: 24px; }
   .pptx-demo__header { align-items: flex-start; flex-direction: column; gap: 10px; }
 }
 </style>

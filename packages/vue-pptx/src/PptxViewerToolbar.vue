@@ -632,8 +632,8 @@ defineExpose({ closeActions })
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: var(--office-text-base);
-  line-height: var(--office-leading-base);
+  font-size: var(--office-text-sm);
+  line-height: var(--office-leading-sm);
   font-weight: 400;
   cursor: pointer;
 }
@@ -718,8 +718,8 @@ defineExpose({ closeActions })
   background-clip: padding-box;
   color: var(--office-foreground);
   font: inherit;
-  font-size: var(--office-text-base);
-  line-height: var(--office-leading-base);
+  font-size: var(--office-text-sm);
+  line-height: var(--office-leading-sm);
   text-align: start;
   box-shadow:
     0 0 0 0 transparent,

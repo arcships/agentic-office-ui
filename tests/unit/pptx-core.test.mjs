@@ -132,9 +132,13 @@ test("PPTX structure fixture keeps the reference placeholder geometry", () => {
   assert.equal(Number(lineHeight.toFixed(2)), 30.67);
   assert.equal(Number((((36 * 96) / 72) * textLayout.PPTX_SINGLE_LINE_HEIGHT).toFixed(2)), 55.2);
 
-  const root = { style: {} };
+  const paragraph = { style: { fontSize: "36pt" } };
+  const root = { style: {}, querySelectorAll: () => [paragraph] };
+  assert.equal(textLayout.PPTX_ROOT_FONT_SIZE, 14);
   textLayout.applyPptxTextLayoutDefaults(root);
+  assert.equal(root.style.fontSize, "14px");
   assert.equal(root.style.lineHeight, "1.15");
+  assert.equal(paragraph.style.fontSize, "", "run size stays on the spans, not the paragraph");
 });
 
 test("PPTX Morph grades strong identity ahead of name/text geometry matches", () => {

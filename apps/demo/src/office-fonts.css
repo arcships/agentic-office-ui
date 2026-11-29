@@ -1,12 +1,15 @@
-/* Calibri is not installed on the Linux CI/desktop hosts. The upstream
-   reference resolves Calibri through Carlito; alias the same metric-compatible
-   face so DOCX/PPTX text runs measure and wrap identically. */
+/* Calibri is not installed on the Linux CI/desktop hosts. The pinned upstream
+   viewer resolves Calibri through the Carlito build bundled in
+   `@extend-ai/office-fonts`; use that same build for the upright faces so
+   DOCX/PPTX text runs share its vertical metrics, wrap points and baseline.
+   The italic face is not used for layout fixtures, so it stays on @fontsource.
+   Carlito is SIL OFL 1.1; see public/fonts/Carlito-LICENSE.txt. */
 @font-face {
   font-family: "Calibri";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("@fontsource/carlito/files/carlito-latin-400-normal.woff2") format("woff2");
+  src: url("/fonts/carlito-400-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "Calibri";
@@ -20,5 +23,5 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("@fontsource/carlito/files/carlito-latin-700-normal.woff2") format("woff2");
+  src: url("/fonts/carlito-700-normal.woff2") format("woff2");
 }

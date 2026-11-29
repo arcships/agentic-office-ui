@@ -1,8 +1,27 @@
 diff --git a/dist/aiden0z-pptx-renderer.es.js b/dist/aiden0z-pptx-renderer.es.js
-index 20f36798d2dec5764eb57584c274a0c290f07ddc..2ea799296f1fe5262a1632faa452bc7ea6d24ea4 100644
 --- a/dist/aiden0z-pptx-renderer.es.js
 +++ b/dist/aiden0z-pptx-renderer.es.js
-@@ -3414,6 +3414,7 @@ function Ec(t, n, e, o, s) {
+@@ -2942,7 +2942,7 @@
+   return Eh[n] ?? [t.trim()];
+ }
+ function mn(t) {
+-  const n = Array.isArray(t) ? t.flatMap(tr) : tr(t), o = n.some(
++  const n = Array.isArray(t) ? t.flatMap(tr) : tr(t), o = wh.has(mo(n[0] ?? "")) ? [...n.slice(0, 1), ...kh, ...n.slice(1)] : n.some(
+     (r) => wh.has(mo(r))
+   ) ? [...n, ...kh] : n, s = /* @__PURE__ */ new Set();
+   return o.filter((r) => {
+@@ -3219,7 +3219,9 @@
+     A && (t.textPatternCss = A);
+   }
+   const p = [], $ = [n.attr("lang"), n.attr("altLang")];
+-  for (const A of ["latin", "ea", "cs"]) {
++  const ea = /^(?:ja|ko|zh)(?:-|$)/i.test($[0] ?? $[1] ?? "");
++  t.language = $[0] ?? $[1];
++  for (const A of ea ? ["ea", "latin", "cs"] : ["latin", "ea", "cs"]) {
+     const S = n.child(A);
+     if (!S.exists()) continue;
+     const w = S.attr("typeface");
+@@ -3414,6 +3416,7 @@
    })).filter((m) => m.visible).map((m) => m.index), h = d[0], u = d[d.length - 1], x = d.length === 1 ? d[0] : void 0;
    for (const [m, b] of t.paragraphs.entries()) {
      const M = document.createElement("div");
@@ -10,7 +29,15 @@ index 20f36798d2dec5764eb57584c274a0c290f07ddc..2ea799296f1fe5262a1632faa452bc7e
      M.style.width = "100%", M.style.minWidth = "0px", M.style.maxWidth = "100%", M.style.boxSizing = "border-box", M.style.overflowWrap = "anywhere";
      const L = b.level;
      s != null && s.isVerticalText && (M.style.wordBreak = "keep-all");
-@@ -12076,22 +12077,32 @@ function up(t, n, e) {
+@@ -3596,6 +3599,7 @@
+           O.style.maskImage = Ft, O.style.webkitMaskImage = Ft;
+         } else D.textNoFill && D.textOutlineColor ? (O.style.color = "transparent", O.style.webkitTextStrokeWidth = `${Y}px`, O.style.webkitTextStrokeColor = D.textOutlineColor, O.style.paintOrder = "stroke fill") : D.textNoFill ? O.style.color = "transparent" : D.textOutlineColor && (O.style.webkitTextStrokeWidth = `${Y}px`, O.style.webkitTextStrokeColor = D.textOutlineColor, O.style.paintOrder = "stroke fill");
+       }
++      D.language && (O.lang = D.language);
+       const Dt = ((g = T.properties) == null ? void 0 : g.child("latin").exists()) || ((f = T.properties) == null ? void 0 : f.child("ea").exists()) || ((y = T.properties) == null ? void 0 : y.child("cs").exists()) ? D.fontFamilyStack ?? D.fontFamily : (s == null ? void 0 : s.cellTextFontFamily) ?? D.fontFamilyStack ?? D.fontFamily;
+       if (Dt) {
+         const Y = Array.isArray(Dt) ? Dt.map((Bt) => In(Bt, e)) : In(Dt, e);
+@@ -12076,22 +12080,32 @@
    }
  }
  function yo(t, n) {
@@ -50,3 +77,12 @@ index 20f36798d2dec5764eb57584c274a0c290f07ddc..2ea799296f1fe5262a1632faa452bc7e
  }
  function fp(t) {
    const n = document.createElement("div");
+@@ -12895,7 +12909,7 @@
+   }
+   createListSlideItem(n, e, o) {
+     const s = document.createElement("div");
+-    s.dataset.slideIndex = String(n), s.style.cssText = "width: fit-content; margin: 0 auto 20px;";
++    s.dataset.slideIndex = String(n), s.style.cssText = "width: fit-content; margin: 0 auto 24px;";
+     const i = document.createElement("div");
+     if (i.style.cssText = `
+       width: ${e}px;

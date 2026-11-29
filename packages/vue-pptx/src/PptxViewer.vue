@@ -8,7 +8,7 @@
       'pptx-viewer--presenter': presenterVisible,
     }"
     :style="rootStyle"
-    :data-state="state"
+    :data-state="displayedState"
     :data-office-theme="isDark || isPresent ? 'dark' : 'light'"
     :data-encrypted="isEncryptedError ? 'true' : undefined"
     :data-file-drop-active="isDragOver ? 'true' : undefined"
@@ -35,7 +35,7 @@
       :hidden-slide="Boolean(activeSlide?.hidden)"
       :zoom="zoom"
       :zoom-options="PPTX_ZOOM_OPTIONS"
-      :show-view-mode="true"
+      :show-view-mode="showViewMode"
       :view-mode="isSorter ? 'sorter' : 'single'"
       :show-present-toggle="showPresentToggle"
       :show-notes-toggle="showNotesToggle"
@@ -100,7 +100,7 @@
       <OfficeLiveStatus
         test-id="pptx-live-status"
         :message="liveStatusMessage"
-        :busy="state === 'loading'"
+        :busy="displayedState === 'loading'"
       />
       <aside
         v-if="sidebarVisible && !isPresent && !isSorter && document"
@@ -108,7 +108,7 @@
         class="pptx-viewer__sidebar"
         :aria-label="m.pptx.viewer.sidebar"
         data-testid="pptx-sidebar"
-        :style="{ '--pptx-thumbnail-item-height': `${thumbnailItemHeight}px` }"
+        :style="{ '--pptx-thumbnail-item-height': `${thumbnailItemHeight}px`, '--pptx-thumbnail-aspect': slideAspectRatio }"
         @scroll.passive="onSidebarScroll"
       >
         <div
@@ -146,7 +146,7 @@
         tabindex="-1"
       >
         <main ref="stageScrollRef" class="pptx-viewer__stage-wrap">
-          <div v-if="state === 'empty'" class="pptx-viewer__message">
+          <div v-if="displayedState === 'empty'" class="pptx-viewer__message">
             <OfficeEmptyState
               icon="file-text"
               data-testid="pptx-empty"
@@ -154,7 +154,7 @@
               <slot name="empty">{{ m.pptx.viewer.empty }}</slot>
             </OfficeEmptyState>
           </div>
-          <div v-else-if="state === 'waiting'" class="pptx-viewer__message">
+          <div v-else-if="displayedState === 'waiting'" class="pptx-viewer__message">
             <OfficeLoadingState
               :title="m.pptx.viewer.waiting"
               data-testid="pptx-waiting"
@@ -162,15 +162,12 @@
               <slot name="waiting">{{ m.common.chrome.loadingDescription }}</slot>
             </OfficeLoadingState>
           </div>
-          <div v-else-if="state === 'loading'" class="pptx-viewer__message">
-            <OfficeLoadingState
-              :title="m.pptx.viewer.loading"
-              data-testid="pptx-loading"
-            >
-              <slot name="loading">{{ m.common.chrome.loadingDescription }}</slot>
-            </OfficeLoadingState>
+          <div v-else-if="displayedState === 'loading'" class="pptx-viewer__message pptx-viewer__message--loading" data-testid="pptx-loading">
+            <slot name="loading">
+              <OfficeSpinner :label="m.pptx.viewer.loading" />
+            </slot>
           </div>
-          <div v-else-if="state === 'cancelled'" class="pptx-viewer__message">
+          <div v-else-if="displayedState === 'cancelled'" class="pptx-viewer__message">
             <OfficeErrorState
               :title="m.pptx.viewer.cancelled"
               icon="circle-x"
@@ -197,7 +194,7 @@
               data-testid="pptx-encrypted"
             />
           </div>
-          <div v-else-if="state === 'error'" class="pptx-viewer__message pptx-viewer__message--error">
+          <div v-else-if="displayedState === 'error'" class="pptx-viewer__message pptx-viewer__message--error">
             <OfficeErrorState
               :title="m.common.chrome.errorTitle"
               :error="error?.message"
@@ -394,6 +391,7 @@ import {
   OfficeEmptyState,
   OfficeErrorState,
   OfficeLoadingState,
+  OfficeSpinner,
 } from "@arcships/vue-ui"
 import type { OfficeMenuEntry, ViewerKeyCommand } from "@arcships/vue-ui"
 import type { OfficeLocale, OfficeMessagesOverride } from "@arcships/office-interaction"
@@ -448,6 +446,10 @@ const props = withDefaults(defineProps<{
   showPlaybackControls?: boolean
   showSearch?: boolean
   showSidebar?: boolean
+  /** Open the thumbnail sidebar before the user toggles it. */
+  defaultSidebarOpen?: boolean
+  /** Browse layout switch (single/sorter) in the actions menu. */
+  showViewMode?: boolean
   showToolbar?: boolean
   showWarnings?: boolean
   /** Toolbar toggle for the speaker-notes / presenter rail. */
@@ -457,6 +459,8 @@ const props = withDefaults(defineProps<{
   /** Toolbar button that enters / leaves fullscreen in browse mode. */
   showFullscreenControl?: boolean
   /** Built-in link menu (open link / copy link) on right click. */
+  /** Force the loading surface while the host fetches a source. */
+  loading?: boolean
   showContextMenu?: boolean
   /**
    * `built-in` opens approved links and copies them from the context menu;
@@ -491,14 +495,17 @@ const props = withDefaults(defineProps<{
   showPlaybackControls: true,
   showSearch: true,
   showSidebar: true,
+  defaultSidebarOpen: true,
   showToolbar: true,
   showWarnings: true,
   showNotesToggle: true,
   showPresentToggle: true,
   showFullscreenControl: true,
+  showViewMode: true,
+  loading: false,
   showContextMenu: true,
   linkHandling: "built-in" as "built-in" | "host",
-  thumbnailWidth: 148,
+  thumbnailWidth: 127,
   viewMode: null,
   defaultViewMode: "single" as "single" | "sorter",
   locale: "en",
@@ -539,9 +546,10 @@ type ViewerState = "empty" | "waiting" | "loading" | "ready" | "cancelled" | "er
 const THUMBNAIL_CHROME_PX = 48
 const THUMBNAIL_MIN_CANVAS_PX = 84
 const SIDEBAR_OVERSCAN_ROWS = 3
+const SIDEBAR_INSET_PX = 12
 const SIDEBAR_FALLBACK_VIEWPORT_PX = 640
-/** Upstream percentage presets; the viewer clamps its session zoom to 50–200. */
-const PPTX_ZOOM_OPTIONS = [50, 75, 100, 125, 150, 200]
+/** Upstream percentage presets; the viewer clamps its session zoom to 25–400. */
+const PPTX_ZOOM_OPTIONS = [25, 50, 75, 100, 125, 150, 175, 200, 300, 400]
 
 const m = providePptxMessages(() => props.locale, () => props.messages)
 
@@ -659,6 +667,9 @@ const state = computed<ViewerState>(() => {
     default: return "empty"
   }
 })
+
+/** Host-forced loading surface (for example while a default fixture fetches). */
+const displayedState = computed<ViewerState>(() => props.loading ? "loading" : state.value)
 
 const warnings = computed<readonly PptxPreviewWarning[]>(() =>
   props.showWarnings ? document.value?.warnings ?? [] : [])
@@ -939,8 +950,8 @@ const nextSlide = computed(() => {
 // visible rows instead of the deck length.
 // The upstream toolbar's first control toggles the rail; `show-sidebar` is the
 // initial/host-controlled value.
-const sidebarVisible = ref(props.showSidebar)
-watch(() => props.showSidebar, (visible) => { sidebarVisible.value = visible })
+const sidebarVisible = ref(props.showSidebar && props.defaultSidebarOpen)
+watch(() => props.showSidebar, (visible) => { sidebarVisible.value = visible && props.defaultSidebarOpen })
 
 function toggleSidebar(): void {
   sidebarVisible.value = !sidebarVisible.value
@@ -952,12 +963,14 @@ const sidebarViewportHeight = ref(SIDEBAR_FALLBACK_VIEWPORT_PX)
 const thumbnailItemHeight = computed(() => {
   const slideshow = document.value
   const ratio = slideshow && slideshow.width > 0 ? slideshow.height / slideshow.width : 9 / 16
-  return Math.max(THUMBNAIL_MIN_CANVAS_PX, Math.round(props.thumbnailWidth * ratio)) + THUMBNAIL_CHROME_PX
+  // Upstream sidebar rows are exactly 8px top padding + canvas + 8px gap +
+  // 16px label + 8px row padding + 8px trailing gap.
+  return Math.round((props.thumbnailWidth * ratio + THUMBNAIL_CHROME_PX) * 100) / 100
 })
 const sidebarWindow = computed(() => {
   const count = document.value?.slides.length ?? 0
   const itemHeight = thumbnailItemHeight.value
-  const firstVisible = Math.floor(Math.max(0, sidebarScrollTop.value) / itemHeight)
+  const firstVisible = Math.floor(Math.max(0, sidebarScrollTop.value - SIDEBAR_INSET_PX) / itemHeight)
   const visibleRows = Math.ceil(sidebarViewportHeight.value / itemHeight) + 1
   const start = Math.max(0, Math.min(firstVisible, Math.max(count - 1, 0)) - SIDEBAR_OVERSCAN_ROWS)
   const end = Math.max(start, Math.min(count, start + visibleRows + SIDEBAR_OVERSCAN_ROWS * 2))
@@ -1516,7 +1529,7 @@ async function onStageClick(event: MouseEvent): Promise<void> {
 }
 
 async function setZoom(value: number): Promise<void> {
-  await pptxDocument.setZoom(Math.min(200, Math.max(50, value)))
+  await pptxDocument.setZoom(Math.min(400, Math.max(25, value)))
 }
 
 function runSearch(): void {
@@ -1579,11 +1592,11 @@ function onViewerKeyCommand(command: ViewerKeyCommand): boolean {
       void invoke(() => goToSlide(Math.max((document.value?.slides.length ?? 1) - 1, 0)))
       return true
     case "zoom-in":
-      if (zoom.value >= 200) return false
+      if (zoom.value >= 400) return false
       run(() => setZoom(zoom.value + 25))
       return true
     case "zoom-out":
-      if (zoom.value <= 50) return false
+      if (zoom.value <= 25) return false
       run(() => setZoom(zoom.value - 25))
       return true
     case "zoom-reset":

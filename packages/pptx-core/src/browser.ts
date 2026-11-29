@@ -515,8 +515,20 @@ export function createPptxDocumentSession(
       const slideIndex = viewer.currentSlideIndex
       try {
         if (renderMode === "list") {
+          // A font-load refresh must not move the reader: the renderer's
+          // `goToSlide` uses `block: center`, which scrolls the 24px viewport
+          // padding away on short viewports. Re-render the list and restore the
+          // scroll position the host already had.
+          const scrollContainer = options.scrollContainer
+          const scrollTop = scrollContainer?.scrollTop
+          const scrollLeft = scrollContainer?.scrollLeft
           await viewer.renderList(listOptions)
-          await viewer.goToSlide(slideIndex, { behavior: "instant", block: "center" })
+          if (scrollContainer && scrollTop !== undefined && scrollLeft !== undefined) {
+            scrollContainer.scrollTop = scrollTop
+            scrollContainer.scrollLeft = scrollLeft
+          } else {
+            await viewer.goToSlide(slideIndex, { behavior: "instant", block: "center" })
+          }
         } else {
           await viewer.renderSlide(slideIndex)
         }
