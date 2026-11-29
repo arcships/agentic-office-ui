@@ -155,7 +155,7 @@
   box-shadow: 0 0 0 2px var(--office-ring);
 }
 .pptx-viewer__sorter-spacer { pointer-events: none; }
-.pptx-viewer__stage { box-sizing: border-box; inline-size: 100%; margin-inline: auto; min-height: 1px; padding: 0; }
+.pptx-viewer__stage { box-sizing: border-box; inline-size: min(100%, 816px); margin-inline: auto; min-height: 1px; padding: 0; }
 .pptx-stage { box-sizing: border-box; min-height: 1px; position: relative; touch-action: pan-x pan-y; }
 .pptx-stage__object-outline { border: 2px solid #2563eb; box-sizing: border-box; pointer-events: none; position: absolute; z-index: 12; }
 .pptx-stage__object-outline-label { background: #2563eb; border-radius: 2px; color: #fff; font-size: 11px; left: -2px; max-width: 280px; overflow: hidden; padding: 1px 4px; position: absolute; text-overflow: ellipsis; top: -20px; white-space: nowrap; }
@@ -434,4 +434,10 @@
     margin: 0 !important;
     padding: 0 !important;
   }
+}
+
+/* The PPTX core's page card carries a legacy drop shadow; the upstream viewer
+   paints a flat slide on the background. Keep the geometry, drop the shadow. */
+.pptx-stage__content [style*="box-shadow"] {
+  box-shadow: none !important;
 }
