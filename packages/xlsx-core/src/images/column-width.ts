@@ -37,6 +37,12 @@ export const MIN_ROW_HEIGHT_PX = 16;
 const DEFAULT_COL_WIDTH_EMU = 64 * EMU_PER_PIXEL;
 const DEFAULT_ROW_HEIGHT_EMU = 20 * EMU_PER_PIXEL;
 const DEFAULT_COLUMN_CHARACTER_WIDTH_PX = 7;
+/**
+ * Excel's fallback digit width in points: the widest digit of the default font,
+ * rounded. Calibri 11 pt measures 5.59 pt, so documents without a captured
+ * measurement still lay out with Excel's 6 pt grid.
+ */
+const DEFAULT_COLUMN_DIGIT_WIDTH_PT = 6;
 
 // ── Gridline thickness ─────────────────────────────────────────────────────
 
@@ -64,15 +70,14 @@ export function measureColumnCharacterWidthPx(fontFamily?: string | null, fontSi
     : 11;
 
   const fontSizePx = normalizedSizePt * (96 / 72);
-  const font = `${fontSizePx}px "${normalizedFamily}"`;
+  // Calibri is metrically identical to Carlito, so ask for the free face when
+  // the host substitutes one: otherwise the measured advance falls back to the
+  // host's generic sans (≈12 % wider on Linux) and every column drifts.
+  const font = `${fontSizePx}px ${JSON.stringify(normalizedFamily)}${metricCompatibleSuffix(normalizedFamily)}`;
   let width = DEFAULT_COLUMN_CHARACTER_WIDTH_PX;
 
   try {
-    const context = typeof document !== "undefined"
-      ? document.createElement("canvas").getContext("2d")
-      : typeof OffscreenCanvas !== "undefined"
-        ? new OffscreenCanvas(32, 32).getContext("2d")
-        : null;
+    const context = resolveFontMeasureContext();
     if (context) {
       context.font = font;
       width = Math.max(1, context.measureText("0").width);
@@ -82,6 +87,54 @@ export function measureColumnCharacterWidthPx(fontFamily?: string | null, fontSi
   }
 
   return width;
+}
+
+/**
+ * Widest digit of the workbook's default font, in points.
+ *
+ * Excel sizes columns in characters of the default font and the stored
+ * `<col width>` is in points, so the conversion needs the digit advance at the
+ * font's point size (not its pixel size) — exactly what the upstream viewer
+ * measures with `measureOfficeDigitWidthPt`.
+ */
+export function measureOfficeDigitWidthPt(fontFamily?: string | null, fontSizePt?: number | null) {
+  const normalizedFamily = typeof fontFamily === "string" && fontFamily.trim().length > 0
+    ? fontFamily.trim()
+    : "Calibri";
+  const normalizedSizePt = typeof fontSizePt === "number" && Number.isFinite(fontSizePt) && fontSizePt > 0
+    ? fontSizePt
+    : 11;
+
+  const font = `${normalizedSizePt}px ${JSON.stringify(normalizedFamily)}${metricCompatibleSuffix(normalizedFamily)}`;
+  let width = DEFAULT_COLUMN_DIGIT_WIDTH_PT;
+  try {
+    const context = resolveFontMeasureContext();
+    if (context) {
+      context.font = font;
+      width = Math.max(1, Math.round(Math.max(...Array.from("0123456789", (digit) => context.measureText(digit).width))));
+    }
+  } catch {
+    width = DEFAULT_COLUMN_DIGIT_WIDTH_PT;
+  }
+
+  return width;
+}
+
+/** Shared font-measurement surface: the document, else an offscreen canvas. */
+function resolveFontMeasureContext(): CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null {
+  if (typeof document !== "undefined") {
+    return document.createElement("canvas").getContext("2d");
+  }
+  if (typeof OffscreenCanvas !== "undefined") {
+    return new OffscreenCanvas(32, 32).getContext("2d");
+  }
+  return null;
+}
+
+/** `, "Carlito"` for the Calibri metric clone, empty for every other family. */
+function metricCompatibleSuffix(family: string) {
+  const normalized = family.toLowerCase();
+  return normalized === "calibri" || normalized === "carlito" ? ', "Carlito"' : "";
 }
 
 // ── Column/row sizing ──────────────────────────────────────────────────────
@@ -107,6 +160,47 @@ export function resolveWorksheetDefaultColumnWidthPixels(
   return Number.isFinite(width) && width > 0
     ? sheetColumnWidthToPixels(width, columnCharacterWidthPx)
     : fallbackPx;
+}
+
+/**
+ * Stored `<col width>` → CSS pixels, Excel's way.
+ *
+ * `digitWidthPt` is the widest digit of the default font measured in points;
+ * the stored width is a count of those digits, so the character cell is
+ * `width * digitWidthPt` points and points convert to pixels with 4/3. This is
+ * the conversion the reference viewer paints the grid with, and it is what makes
+ * `width="18"` a 144 px column instead of 132.
+ */
+export function resolveOfficeColumnWidthPixels(width: number, digitWidthPt = DEFAULT_COLUMN_DIGIT_WIDTH_PT) {
+  if (!Number.isFinite(width) || width <= 0) {
+    return MIN_COL_WIDTH_PX;
+  }
+
+  const digitWidth = Math.max(1, digitWidthPt);
+  return Math.max(0, Math.floor((256 * width + Math.floor(128 / digitWidth)) / 256 * digitWidth) * (4 / 3));
+}
+
+/**
+ * Default column width of a sheet, Excel's way.
+ *
+ * An explicit `<sheetFormatPr defaultColWidth>` is a stored character width and
+ * goes through {@link resolveOfficeColumnWidthPixels}; without one Excel pads
+ * `baseColWidth` characters by five points, which is the 70.67 px gutter
+ * columns the reference renders for a `baseColWidth="8"` sheet.
+ */
+export function resolveOfficeDefaultColumnWidthPixels(
+  format: { baseColWidth?: number | null; defaultColWidth?: number | null } | null | undefined,
+  digitWidthPt = DEFAULT_COLUMN_DIGIT_WIDTH_PT,
+) {
+  const explicitDefaultWidth = Number(format?.defaultColWidth ?? Number.NaN);
+  if (Number.isFinite(explicitDefaultWidth) && explicitDefaultWidth > 0) {
+    return resolveOfficeColumnWidthPixels(explicitDefaultWidth, digitWidthPt);
+  }
+
+  const digitWidth = Math.max(1, digitWidthPt);
+  const baseWidth = Number(format?.baseColWidth ?? Number.NaN);
+  const characters = Number.isFinite(baseWidth) && baseWidth > 0 ? baseWidth : 8;
+  return (characters * digitWidth + 5) * (4 / 3);
 }
 
 export function resolveWorksheetDefaultRowHeightPixels(

@@ -17,7 +17,7 @@ import {
   resolveChartTypeOption,
   resizeImageRect,
   resolveRenderedSheetAxisPixels,
-  resolveSheetColumnWidthPixels,
+  resolveOfficeColumnWidthPixels,
   resolveSheetColumnWidthPx,
   resolveSheetRowHeightPixels,
   resolveSheetRowHeightPx,
@@ -317,7 +317,7 @@ export function createChartImageDomain(ctx: XlsxControllerContext) {
     const showGridLines = ctx.activeSheet.value?.showGridLines ?? true;
     if (width !== undefined && width !== null) {
       return resolveRenderedSheetAxisPixels(
-        resolveSheetColumnWidthPixels(width, sheetState?.columnWidthCharacterWidthPx),
+        resolveOfficeColumnWidthPixels(width, sheetState?.columnDigitWidthPt),
         showGridLines
       );
     }

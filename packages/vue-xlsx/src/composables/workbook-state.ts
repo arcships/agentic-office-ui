@@ -10,13 +10,13 @@ import {
   normalizeWorkbookTableMetadata,
   pxToSheetColumnWidth,
   resolveContentSheetAxisPixels,
-  resolveWorksheetDefaultColumnWidthPixels,
+  resolveOfficeColumnWidthPixels,
+  resolveOfficeDefaultColumnWidthPixels,
   resolveWorksheetDefaultRowHeightPixels,
   resolveWorksheetHiddenCols,
   resolveWorksheetHiddenRows,
   resolveWorksheetMergeMetadata,
   resolveWorksheetPrintState,
-  resolveSheetColumnWidthPixels,
   resolveSheetRowHeightPixels,
   revokeWorkbookImageAssets,
   safeCalculate,
@@ -53,7 +53,6 @@ import {
 } from "@arcships/xlsx-core";
 import type { UseXlsxViewerControllerOptions } from "@arcships/xlsx-core";
 import {
-  DEFAULT_COL_WIDTH,
   DEFAULT_ROW_HEIGHT,
   DEFAULT_ZOOM_SCALE,
   DEFAULT_ZOOM_TAB_KEY,
@@ -207,6 +206,7 @@ export function buildSheetList(
     cellStyleIds?: Record<string, number>;
     cellTextLayouts?: Record<string, { shrinkToFit?: boolean; textRotation?: number }>;
     columnWidthCharacterWidthPx?: number;
+    columnDigitWidthPt?: number;
     colWidthOverridesPx?: Record<number, number>;
     colStyleIds?: Record<number, number>;
     conditionalFormatRules?: XlsxConditionalFormatRule[];
@@ -259,11 +259,12 @@ export function buildSheetList(
       const printState = resolveWorksheetPrintState(sheetState, worksheet);
       const mergeMetadata = resolveWorksheetMergeMetadata(worksheet);
       const effectiveSheetState = { ...sheetState, ...mergeMetadata };
-      const defaultColWidthPx = resolveWorksheetDefaultColumnWidthPixels(
-        worksheet,
-        sheetState?.columnWidthCharacterWidthPx,
-        sheetState?.defaultColWidthPx ?? DEFAULT_COL_WIDTH
-      );
+      // The parsed sheet state is authoritative for the default width: the
+      // engine reports Excel's synthetic 8.43 for sheets without an explicit
+      // `defaultColWidth`, while the XML's `baseColWidth` is what Excel lays out.
+      // Without a parsed state Excel's own default (8 characters) applies.
+      const defaultColWidthPx = sheetState?.defaultColWidthPx
+        ?? resolveOfficeDefaultColumnWidthPixels(null, sheetState?.columnDigitWidthPt);
       const defaultRowHeightPx = resolveWorksheetDefaultRowHeightPixels(
         worksheet,
         sheetState?.defaultRowHeightPx ?? DEFAULT_ROW_HEIGHT
@@ -354,7 +355,7 @@ export function buildSheetList(
       const colWidths = visibleCols.map((col) => {
         const width = worksheet.getColumnWidth(col);
         return width !== undefined && width !== null
-          ? resolveSheetColumnWidthPixels(width, sheetState?.columnWidthCharacterWidthPx)
+          ? resolveOfficeColumnWidthPixels(width, sheetState?.columnDigitWidthPt)
           : sheetState?.colWidthOverridesPx?.[col] ?? defaultColWidthPx;
       });
 
@@ -368,6 +369,7 @@ export function buildSheetList(
         cellStyleIds: sheetState?.cellStyleIds,
         cellTextLayouts: hasCellTextLayouts(sheetState?.cellTextLayouts),
         columnWidthCharacterWidthPx: sheetState?.columnWidthCharacterWidthPx,
+        columnDigitWidthPt: sheetState?.columnDigitWidthPt,
         richTextCells: hasRichTextCells(sheetState?.richTextCells),
         colWidthOverridesPx: sheetState?.colWidthOverridesPx ?? {},
         colStyleIds: sheetState?.colStyleIds ?? {},

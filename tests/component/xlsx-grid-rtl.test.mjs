@@ -12,10 +12,10 @@ import {
 const { XlsxGrid } = await importFromDemo("@arcships/vue-xlsx");
 
 const HEADER_HEIGHT = 24;
-const ROW_HEADER_WIDTH = 48;
+const ROW_HEADER_WIDTH = 40;
 const COL_WIDTH = 80;
 const ROW_HEIGHT = 24;
-const BODY_WIDTH = 592;
+const BODY_WIDTH = 600;
 const BODY_HEIGHT = 456;
 const SCROLL_X = 150;
 // The grid fills sheets up to at least 50 display columns.

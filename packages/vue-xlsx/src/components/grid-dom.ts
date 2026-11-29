@@ -1,5 +1,6 @@
 import type { CSSProperties } from "vue";
 import type { XlsxCellTextRun } from "@arcships/xlsx-core";
+import { cellFontStack } from "./grid-paint";
 import { RICH_TEXT_VERTICAL_ALIGN_SCALE } from "./rich-text-layout";
 
 /**
@@ -146,7 +147,7 @@ export function canvasCellStyleToCss(
       ? options.hyperlinkColor ?? GRID_DOM_LINK_COLOR
       : style.color,
     display: "flex",
-    fontFamily: `${JSON.stringify(style.fontFamily)}, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`,
+    fontFamily: cellFontStack(style.fontFamily),
     fontSize: `${fontSizePx}px`,
     fontStyle: style.fontStyle,
     fontWeight: style.fontWeight,

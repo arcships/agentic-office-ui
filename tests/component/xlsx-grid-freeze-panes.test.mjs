@@ -309,8 +309,8 @@ test("XLSX frozen extent reports the pinned display columns and rows", () => {
 // the DOM overlays land.
 
 const HEADER_HEIGHT = 24;
-const ROW_HEADER_WIDTH = 48;
-const BODY_WIDTH = 592;
+const ROW_HEADER_WIDTH = 40;
+const BODY_WIDTH = 600;
 const BODY_HEIGHT = 456;
 const SCROLL_X = 150;
 const SCROLL_Y = 100;

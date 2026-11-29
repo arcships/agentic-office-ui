@@ -225,6 +225,68 @@ export function resolveCellTextLayout(
   };
 }
 
+/**
+ * Font stack of a workbook font family, for the canvas and the DOM renderer.
+ *
+ * Calibri and Carlito share metrics, so naming both keeps the advance width
+ * Excel expects when a host only installs one of them; the system stack after
+ * them only decides which glyphs a host with neither face shows.
+ */
+export function cellFontStack(family: string): string {
+  const name = JSON.stringify(family);
+  const metricClone = family.toLowerCase() === "calibri" || family.toLowerCase() === "carlito"
+    ? ', "Carlito"'
+    : "";
+  return `${name}${metricClone}, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+}
+
+/**
+ * Font family of a cell: its own workbook font, else the workbook's Normal style
+ * font (Calibri for every Office workbook), else the theme's minor Latin font,
+ * else the viewer's UI stack.
+ *
+ * Using the workbook font is what makes an unstyled cell measure like Excel
+ * instead of like the host's generic sans-serif, which is ~10 % wider.
+ */
+export function resolveCellFontFamily(
+  fontName: unknown,
+  sheet: {
+    namedCellStyleByName?: Record<string, { font?: unknown } | undefined>;
+    styleById?: Record<number, { font?: unknown } | undefined>;
+    themePalette?: { minorLatinFont?: string };
+  } | null | undefined,
+): string {
+  const name = typeof fontName === "string" ? fontName.trim() : "";
+  if (name) return name;
+  const asFont = (value: unknown) => (value && typeof value === "object" ? value as { name?: unknown } : undefined);
+  for (const font of [asFont(sheet?.namedCellStyleByName?.Normal?.font), asFont(sheet?.styleById?.[0]?.font)]) {
+    const normal = typeof font?.name === "string" ? font.name.trim() : "";
+    if (normal) return normal;
+  }
+  const themeFont = sheet?.themePalette?.minorLatinFont;
+  return typeof themeFont === "string" && themeFont.trim() ? themeFont.trim() : "Segoe UI";
+}
+
+/** Value kinds `resolveGeneralAlignment` distinguishes. */
+export type CellValueKind = "boolean" | "error" | "number" | "text";
+
+export type CellHorizontalAlignment = "center" | "left" | "right";
+
+/**
+ * Excel's *General* horizontal alignment, used when a cell has no explicit
+ * `alignment/@horizontal`.
+ *
+ * Excel reads the value type: numbers right-align, booleans and error values
+ * centre, text (and anything the engine cannot type) left-aligns. Renderers
+ * only pass a kind they actually know, so an untyped Worker row keeps the
+ * previous left alignment instead of being guessed from its display string.
+ */
+export function resolveGeneralAlignment(kind: CellValueKind): CellHorizontalAlignment {
+  if (kind === "number") return "right";
+  if (kind === "boolean" || kind === "error") return "center";
+  return "left";
+}
+
 /** Axis-aligned bounds of a `width × height` box rotated by `degrees`. */
 export function resolveRotatedTextBounds(width: number, height: number, degrees: number): {
   height: number;

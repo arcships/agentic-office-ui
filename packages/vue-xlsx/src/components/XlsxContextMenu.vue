@@ -52,7 +52,7 @@ import type { XlsxAuthoringDialogKind } from "./authoring-dialog";
 const DEFAULT_ROW_HEIGHT = 24;
 const DEFAULT_COL_WIDTH = 80;
 const HEADER_HEIGHT = 24;
-const ROW_HEADER_WIDTH = 48;
+const ROW_HEADER_WIDTH = 40;
 const SHORTCUT_COPY = "Ctrl+C";
 const SHORTCUT_CUT = "Ctrl+X";
 const SHORTCUT_PASTE = "Ctrl+V";

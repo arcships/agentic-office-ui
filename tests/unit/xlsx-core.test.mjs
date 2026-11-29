@@ -343,6 +343,51 @@ test("XLSX styles expose number formats for custom and built-in ids", () => {
   );
 });
 
+test("XLSX stored column widths use Excel's point-based grid conversion", () => {
+  // The reference viewer lays the grid out from `<col width>` counts of the
+  // default font's digit: width × digitWidth(pt) points, then × 4/3 to pixels.
+  // Without a canvas the digit falls back to Excel's 6 pt, which is what these
+  // assertions pin.
+  assert.equal(core.measureOfficeDigitWidthPt(undefined, undefined), 6, "no canvas keeps Excel's 6 pt digit");
+
+  assert.equal(core.resolveOfficeColumnWidthPixels(18, 6), 144, 'width="18" is a 144 px column');
+  assert.equal(core.resolveOfficeColumnWidthPixels(8.43, 6), 68, "a stored default width goes through the same conversion");
+  assert.equal(
+    core.resolveOfficeDefaultColumnWidthPixels({ baseColWidth: 8 }, 6),
+    (8 * 6 + 5) * (4 / 3),
+    'a sheet with only baseColWidth="8" gets the 70.67 px Excel gutter column',
+  );
+  assert.equal(
+    core.resolveOfficeDefaultColumnWidthPixels({ defaultColWidth: 8.43, baseColWidth: 8 }, 6),
+    68,
+    "an explicit defaultColWidth wins over baseColWidth",
+  );
+  assert.equal(
+    core.resolveOfficeDefaultColumnWidthPixels({}, 6),
+    (8 * 6 + 5) * (4 / 3),
+    "a sheet without either attribute falls back to Excel's 8-character default",
+  );
+});
+
+test("XLSX sheet state carries the office column metrics of the fixture", () => {
+  const bytes = bytesFromFile("financial-model.xlsx");
+  const archive = unzipSync(bytes);
+  const state = core.parseSheetState(archive, "xl/worksheets/sheet1.xml", {});
+  assert.ok(state, "the worksheet parses");
+  assert.equal(state.columnDigitWidthPt, 6, "the default font's digit width is recorded in points");
+  assert.equal(
+    state.defaultColWidthPx,
+    (8 * 6 + 5) * (4 / 3),
+    "row 5+ columns use the baseColWidth default instead of the engine's synthetic 8.43",
+  );
+  assert.equal(state.colWidthOverridesPx[0], 144, 'the fixture width="18" columns are 144 px');
+  assert.deepEqual(
+    [0, 1, 2, 3].map((col) => state.colWidthOverridesPx[col]),
+    [144, 144, 144, 144],
+    "every explicit column width uses the office conversion",
+  );
+});
+
 test("XLSX export keeps chart parts, chart relationships and chart edits", () => {
   const bytes = bytesFromFile("charts-images.xlsx");
   const workbook = wasm.Workbook.fromBytes(bytes);

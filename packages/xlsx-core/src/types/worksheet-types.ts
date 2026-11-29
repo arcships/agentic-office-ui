@@ -552,6 +552,11 @@ export interface XlsxSheetData {
   /** Repeated rows/columns from `_xlnm.Print_Titles`. */
   printTitles: XlsxPrintTitles;
   columnWidthCharacterWidthPx?: number;
+  /**
+   * Widest digit of the workbook's default font, in points. A stored column
+   * width counts those digits, so every stored-width conversion needs it.
+   */
+  columnDigitWidthPt?: number;
   defaultColWidthPx: number;
   defaultRowHeightPx: number;
   freezePanes: XlsxFreezePanes | null;

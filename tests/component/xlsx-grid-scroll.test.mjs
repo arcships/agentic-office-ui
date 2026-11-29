@@ -265,7 +265,7 @@ test("XlsxGrid renders a real scroll surface and coalesces scroll painting by an
   // The scroll space must span every row and column, otherwise the browser
   // has no scrollbar range to drag.
   assert.ok(
-    Number.parseFloat(scrollSpace.props.style.width) >= 48 + 50 * 80,
+    Number.parseFloat(scrollSpace.props.style.width) >= 40 + 50 * 80,
     `scroll width ${scrollSpace.props.style.width} grid=${JSON.stringify({ first: grid.props["data-first-column-width"], cols: grid.props["data-display-column-count"], rows: grid.props["data-display-row-count"], rh: grid.props["data-first-row-height"] })} resize=${Boolean(resizeCallback)}`,
   );
   assert.ok(
@@ -542,7 +542,7 @@ test("XlsxViewer Ctrl/Cmd+wheel zoom keeps the cell under the cursor anchored", 
     deltaMode: 0,
     ctrlKey: true,
     metaKey: false,
-    clientX: 248,
+    clientX: 240,
     clientY: 84,
     defaultPrevented: false,
     preventDefault() { this.defaultPrevented = true; },

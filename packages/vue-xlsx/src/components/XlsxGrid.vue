@@ -384,6 +384,7 @@ import {
   AUTOFIT_SCAN_LIMIT,
   MAX_CANVAS_DIMENSION_PX,
   cellKey,
+  cellFontStack,
   estimateAutofitTextWidth,
   intersectsViewport,
   readDevicePixelRatio,
@@ -391,7 +392,9 @@ import {
   resolveAutofitRowHeight,
   resolveAxisResizeSize,
   resolveCanvasPixelRatio,
+  resolveCellFontFamily,
   resolveCellTextLayout,
+  resolveGeneralAlignment,
   resolveOverflowTextWidth,
   resolvePaintedReferenceRange,
   resolveRotatedTextBounds,
@@ -400,6 +403,7 @@ import {
   resolveShrinkToFitFontSize,
   sheetCellKey,
   type AutofitCellText,
+  type CellHorizontalAlignment,
 } from "./grid-paint";
 import {
   FILL_HANDLE_SIZE_PX,
@@ -2240,6 +2244,38 @@ function drawSparkline(ctx: CanvasRenderingContext2D, sparkline: XlsxSparkline, 
 }
 
 /**
+ * Excel's General alignment of one cell: numbers right, booleans and errors
+ * centred, text left.
+ *
+ * Only the engine's value handle knows the type, so the rule runs while the
+ * worksheet is open for the frame; rows painted from Worker batches (no handle)
+ * keep the previous left alignment instead of guessing from the display string.
+ */
+function resolveCellGeneralAlignment(
+  cell: XlsxCellAddress,
+  worksheet: ActiveWorksheet | null,
+): CellHorizontalAlignment {
+  if (!worksheet || typeof worksheet.getCalculatedValueAt !== "function") return "left";
+  let value: { is_boolean?: boolean; is_error?: boolean; is_number?: boolean; free?: () => void } | null = null;
+  try {
+    value = worksheet.getCalculatedValueAt(cell.row, cell.col);
+    if (value?.is_number) return resolveGeneralAlignment("number");
+    if (value?.is_boolean) return resolveGeneralAlignment("boolean");
+    if (value?.is_error) return resolveGeneralAlignment("error");
+    return resolveGeneralAlignment("text");
+  } catch {
+    return "left";
+  } finally {
+    value?.free?.();
+  }
+}
+
+/** Font family of cells that carry no explicit font (see `resolveCellFontFamily`). */
+function defaultCellFontFamily(sheet: XlsxSheetData | null | undefined): string {
+  return resolveCellFontFamily(undefined, sheet);
+}
+
+/**
  * Fills a caller-owned style object. The paint loop styles every visible cell on
  * every frame, so returning fresh objects (the previous `base` / `resolvedStyle`
  * / `context` trio) was the largest remaining per-cell allocation; the default
@@ -2251,6 +2287,7 @@ function resolveCanvasCellStyleInto(
   value: string,
   workbookStyle: XlsxResolvedCellStyle | undefined,
   tableHeaderCells: ReadonlySet<number>,
+  generalAlignment: CellHorizontalAlignment = "left",
 ): CanvasCellStyle {
   const sheet = activeSheet.value;
   const font = asStyleRecord(workbookStyle?.font);
@@ -2258,9 +2295,9 @@ function resolveCanvasCellStyleInto(
   const alignment = asStyleRecord(workbookStyle?.alignment);
   const fillStyle = resolveWorkbookFillStyle(fill, sheet?.themePalette);
   const fontColor = resolveWorkbookColor(asStyleRecord(font?.color), sheet?.themePalette);
-  const horizontalAlignment = alignment?.horizontal === "center" || alignment?.horizontal === "right"
+  const horizontalAlignment: CellHorizontalAlignment = alignment?.horizontal === "center" || alignment?.horizontal === "right"
     ? alignment.horizontal
-    : "left";
+    : alignment?.horizontal === "left" ? "left" : generalAlignment;
   // RTL mirrors horizontal alignment the way Excel does: general/left text
   // starts at the cell's right edge and right-aligned text at its left edge.
   target.alignment = isRightToLeft.value && horizontalAlignment !== "center"
@@ -2269,7 +2306,10 @@ function resolveCanvasCellStyleInto(
   target.backgroundColor = fillStyle.backgroundColor || (props.isDark ? "#18181b" : "#ffffff");
   target.border = asStyleRecord(workbookStyle?.border) as Record<string, Record<string, unknown>> | undefined;
   target.color = fontColor || (props.isDark ? "#e4e4e7" : "#18181b");
-  target.fontFamily = typeof font?.name === "string" && font.name.trim() ? font.name : "Segoe UI";
+  // An unstyled cell paints with the workbook's Normal font — Excel's Calibri
+  // 11 by default — not the viewer's UI stack, which would fall back to the
+  // host's sans-serif at a different advance width.
+  target.fontFamily = resolveCellFontFamily(font?.name, sheet);
   target.fontSizePx = Math.max(8, (typeof font?.size === "number" ? font.size * 4 / 3 : 12) * gridZoomFactor(zoomScale.value));
   target.fontStyle = font?.italic ? "italic" : "normal";
   target.fontWeight = font?.bold ? "700" : "400";
@@ -2431,7 +2471,7 @@ function wrapCellText(ctx: CanvasRenderingContext2D, value: string, width: numbe
  */
 function baseCellFont(style: CanvasCellStyle, fontSizePx = style.fontSizePx): string {
   const size = Math.max(1, Math.round(fontSizePx * 10) / 10);
-  return `${style.fontStyle} ${style.fontWeight} ${size}px ${JSON.stringify(style.fontFamily)}, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+  return `${style.fontStyle} ${style.fontWeight} ${size}px ${cellFontStack(style.fontFamily)}`;
 }
 
 /**
@@ -2446,8 +2486,8 @@ function richTextRunFont(
   const fontSizePx = Math.max(1, cellFontSizePx * richTextFontScale(font));
   const fontWeight = font?.bold ? "700" : style.fontWeight;
   const fontStyle = font?.italic ? "italic" : style.fontStyle;
-  const family = font?.name?.trim() ? JSON.stringify(font.name) : JSON.stringify(style.fontFamily);
-  return `${fontStyle} ${fontWeight} ${Math.round(fontSizePx)}px ${family}, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+  const family = font?.name?.trim() ? font.name : style.fontFamily;
+  return `${fontStyle} ${fontWeight} ${Math.round(fontSizePx)}px ${cellFontStack(family)}`;
 }
 
 interface RichTextDrawLayout {
@@ -3387,6 +3427,7 @@ function buildDomCellModel(
     value,
     resolveCellWorkbookStyle(cell, context.worksheet, context.sheet),
     context.tableHeaderCells,
+    resolveCellGeneralAlignment(cell, context.worksheet),
   );
   const conditional = conditionalVisual(cell, value);
   const cellKeyValue = cellKey(cell.row, cell.col);
@@ -4165,6 +4206,7 @@ function paintBody(worksheet: ActiveWorksheet | null) {
       value,
       resolveCellWorkbookStyle(cell, worksheet, sheet),
       tableHeaderCells,
+      resolveCellGeneralAlignment(cell, worksheet),
     );
     const conditional = conditionalVisual(cell, value);
     const cellKeyValue = cellKey(cell.row, cell.col);
@@ -4302,6 +4344,7 @@ function paintFrozenPanes(
       value,
       resolveCellWorkbookStyle(cell, worksheet, sheet),
       tableHeaderCells,
+      resolveCellGeneralAlignment(cell, worksheet),
     );
     const state = paintState;
     state.style = style;
@@ -5744,6 +5787,14 @@ watch(
   { flush: "post" },
 );
 
+// The workbook's Normal font arrives with the sheet, so load and repaint when the
+// cell font family changes (first load, or a workbook with its own default).
+watch(
+  () => defaultCellFontFamily(activeSheet.value),
+  () => { void repaintAfterCellFonts(); },
+  { flush: "post" },
+);
+
 watch(
   () => [activeSheet.value?.name, activeCell.value?.row, activeCell.value?.col],
   () => { validationDropdownOpen.value = false; },
@@ -5815,6 +5866,40 @@ function bindDevicePixelRatioWatch(): void {
   else if (typeof dprMediaQuery.addListener === "function") dprMediaQuery.addListener(dprMediaListener);
 }
 
+/**
+ * Repaints once the web fonts that back the cell text are usable.
+ *
+ * Cell text is painted into a canvas, and a canvas keeps whatever face was
+ * installed when it drew: a first paint that lands before the host's Calibri /
+ * Carlito `@font-face` arrives keeps the fallback's advance widths (≈10 % wider on
+ * Linux) until something unrelated repaints the grid. Asking the font set for the
+ * workbook's own families makes the browser load them, then one paint picks up
+ * the real metrics. Resolves immediately when the host has no font set.
+ */
+async function repaintAfterCellFonts(): Promise<void> {
+  const fonts = (globalThis as { document?: Document }).document?.fonts;
+  if (!fonts || typeof fonts.load !== "function") return;
+  // Bold, italic and bold-italic cells can all be on screen, so ask for the four
+  // faces of the family rather than the regular weight alone.
+  const family = JSON.stringify(defaultCellFontFamily(activeSheet.value));
+  const requests: Array<Promise<unknown>> = [];
+  for (const weight of ["400", "700"]) {
+    for (const style of ["normal", "italic"]) {
+      try {
+        requests.push(fonts.load(`${style} ${weight} 12px ${family}`));
+      } catch {
+        // An unparsable font string only means the host has no such face.
+      }
+    }
+  }
+  try {
+    await Promise.allSettled(requests);
+  } catch {
+    return;
+  }
+  schedulePaint();
+}
+
 onMounted(() => {
   const container = containerRef.value;
   if (!container) return;
@@ -5827,8 +5912,8 @@ onMounted(() => {
   resizeObs.observe(container);
   schedulePaint();
   if (cutRange.value) scheduleCutAnts();
+  void repaintAfterCellFonts();
 });
-
 onUnmounted(() => {
   resizeObs?.disconnect();
   unbindDevicePixelRatioWatch();
