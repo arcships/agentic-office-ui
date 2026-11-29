@@ -140,6 +140,7 @@ const XlsxViewerWrapper = defineComponent({
       readOnly: props.readOnly,
       isDark: props.isDark,
       showDefaultToolbar: true,
+      showStatusBar: false,
       showUpload: true,
       style: { height: "100%" },
       onUpload: () => emit("upload"),
