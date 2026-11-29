@@ -144,9 +144,20 @@ header.
   and the exact 91px name box / 1px input inset.
 - The vertical alignment toggles start off when the active cell has no explicit
   vertical style, matching the reference instead of marking "bottom" active.
-- Residual 1440 diff after this pass: light 2.86%, dark 6.47%. By band:
-  app bar 0.07/0.10%, format row 4.17/4.04%, formula row 4.48/4.21%, grid
-  3.03/8.55%, tabs 0.12/0.15%. The top blocks are glyph antialiasing and grid
+- Merge & Center now uses the upstream `text-xs font-medium` metrics
+  (12px/16px, weight 500, normal letter spacing). The DOM label goes from
+  102x20 to 91x16, exactly the reference's 91x16; the 129x28 split button and
+  chevron position stay unchanged.
+- The disabled formula input keeps `opacity: 1` inside editor chrome. The demo
+  host's `input:disabled { opacity: 0.5 }` was dimming the placeholder; pixel
+  contrast now matches exactly: light darkest 146 (was 200), dark lightest 97
+  (was 56), with the same computed `0.72` muted token in both themes.
+- The row-header gutter uses `#E4E4E7` light and `#2F2F32` dark (was
+  `#D4D4D8`/`#27272A`), matching the reference canvas pixels
+  `[228,228,231]` / `[47,47,50]`.
+- Residual 1440 diff after this pass: light 2.80%, dark 6.31%. By band:
+  app bar 0.07/0.10%, format row 3.47/3.22%, formula row 4.39/4.13%, grid
+  3.08/8.48%, tabs 0.12/0.15%. The top blocks are glyph antialiasing and grid
   text; 3.65% of dark pixels differ by at most 2/255 at cell row edges (subpixel
   fill), and only 0.86% of either theme differs by more than 32/255. No layout
   landmarks or control offsets remain different at 1440.

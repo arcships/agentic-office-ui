@@ -4516,7 +4516,7 @@ function paintRowHeaders() {
 
   const bgColor = props.isDark ? "#18181b" : "#f4f4f5";
   const textColor = props.isDark ? "#a1a1aa" : "#71717a";
-  const borderColor = props.isDark ? "#27272a" : "#d4d4d8";
+  const borderColor = props.isDark ? "#2f2f32" : "#e4e4e7";
   const dividerColor = props.isDark ? "#71717a" : "#a1a1aa";
 
   ctx.fillStyle = bgColor;
@@ -4584,7 +4584,7 @@ function paintCorner() {
 
   resizeCanvas(canvas, ROW_HEADER_WIDTH, HEADER_HEIGHT);
   const bgColor = props.isDark ? "#18181b" : "#f4f4f5";
-  const borderColor = props.isDark ? "#27272a" : "#d4d4d8";
+  const borderColor = props.isDark ? "#2f2f32" : "#e4e4e7";
 
   ctx.fillStyle = bgColor;
   ctx.fillRect(0, 0, ROW_HEADER_WIDTH, HEADER_HEIGHT);

@@ -266,6 +266,15 @@ def chrome_geometry(page: Page) -> dict[str, Any]:
           const grid = document.querySelector('[data-testid="xlsx-grid"]');
           const tabs = document.querySelector('[data-testid="xlsx-sheet-tabs"]');
           const formulaInput = document.querySelector('[data-testid="xlsx-formula-input"]');
+          const mergeLabel = document.querySelector('.xlsx-editor-ribbon__merge-label');
+          const rowHeader = document.querySelector('.xlsx-grid__row-header');
+          const gutterPixel = (() => {
+            if (!rowHeader) return null;
+            const context = rowHeader.getContext('2d');
+            return context
+              ? [...context.getImageData(rowHeader.width - 1, Math.floor(rowHeader.height / 2), 1, 1).data]
+              : null;
+          })();
           const pivots = ['insert-pivot', 'pivot-fields'].map((name) =>
             document.querySelector(`[data-testid="xlsx-ribbon-${name}"]`)
           );
@@ -293,6 +302,14 @@ def chrome_geometry(page: Page) -> dict[str, Any]:
             formula: box(formula),
             formulaStyle: formula ? getComputedStyle(formula).blockSize : null,
             placeholder: formulaInput?.placeholder ?? null,
+            formulaInputOpacity: formulaInput ? getComputedStyle(formulaInput).opacity : null,
+            mergeLabel: mergeLabel ? {
+              width: mergeLabel.getBoundingClientRect().width,
+              fontSize: getComputedStyle(mergeLabel).fontSize,
+              lineHeight: getComputedStyle(mergeLabel).lineHeight,
+              fontWeight: getComputedStyle(mergeLabel).fontWeight,
+            } : null,
+            gutterPixel,
             header: box(header),
             grid: box(grid),
             tabs: box(tabs),
@@ -332,6 +349,23 @@ def editor_geometry_case(page: Page, base_url: str, theme: str, out_root: Path) 
         f"{label}: the formula placeholder uses the upstream copy ({editor['placeholder']!r})"
     )
     assert all(editor["pivots"]), f"{label}: the pivot command group renders after merge ({editor})"
+    merge_label = editor["mergeLabel"]
+    assert merge_label is not None and merge_label["fontSize"] == "12px", (
+        f"{label}: merge label keeps the upstream 12px type ({merge_label})"
+    )
+    assert merge_label["lineHeight"] == "16px" and merge_label["fontWeight"] == "500", (
+        f"{label}: merge label keeps the upstream 16px line box and weight ({merge_label})"
+    )
+    assert abs(merge_label["width"] - 91) < 1, (
+        f"{label}: merge label is 91px wide like the reference ({merge_label})"
+    )
+    assert editor["formulaInputOpacity"] == "1", (
+        f"{label}: disabled formula input keeps full opacity ({editor['formulaInputOpacity']})"
+    )
+    expected_gutter = [47, 47, 50, 255] if theme == "dark" else [228, 228, 231, 255]
+    assert editor["gutterPixel"] == expected_gutter, (
+        f"{label}: row-header gutter uses the reference divider ({editor['gutterPixel']})"
+    )
     assert editor["formula"] is not None, f"{label}: the formula row renders"
     for control in editor["controls"]:
         assert control["bottom"] <= editor["formula"]["bottom"] + 0.5, (

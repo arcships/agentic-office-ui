@@ -926,8 +926,11 @@ function selectSheet(value: string): void {
 
 .xlsx-editor-ribbon__merge-label {
   display: none;
-  font-size: var(--office-text-sm);
+  /* Upstream merge trigger is `text-xs font-medium` (12px/16px), not the
+   * 14px OfficeButton size-sm default. The 129px split button is unchanged. */
+  font-size: var(--office-text-xs);
   font-weight: 500;
+  line-height: 1rem;
 }
 
 .xlsx-editor-ribbon__merge-toggle {

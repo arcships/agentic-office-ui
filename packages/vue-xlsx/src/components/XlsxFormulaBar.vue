@@ -569,6 +569,7 @@ onBeforeUnmount(() => {
 .xlsx-formula-bar--editor .xlsx-formula-bar__name-box {
   border: 0;
   border-radius: 0;
+  opacity: 1;
   block-size: var(--xlsx-formula-editor-field-block-size);
   box-sizing: border-box;
   inline-size: calc(5.75rem - var(--office-border-width));
@@ -615,6 +616,12 @@ onBeforeUnmount(() => {
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__formula-input:focus {
   border-color: transparent;
+}
+
+/* The reference disables the field but keeps it at full opacity; the viewer
+ * rule below dims disabled inputs to 0.5, so override it for editor chrome. */
+.xlsx-formula-bar--editor .xlsx-formula-bar__formula-input:disabled {
+  opacity: 1;
 }
 
 /* Upstream Input `placeholder:text-muted-foreground`: 72% of the muted token. */
