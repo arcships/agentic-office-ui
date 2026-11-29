@@ -1,0 +1,50 @@
+{
+  "xlsx-viewer/1440x900/light": {
+    "pixelDiffBeforePct": 38.27,
+    "pixelDiffAfterPct": 6.28,
+    "size": [
+      1406,
+      704
+    ]
+  },
+  "xlsx-viewer/1440x900/dark": {
+    "pixelDiffBeforePct": 91.18,
+    "pixelDiffAfterPct": 10.9,
+    "size": [
+      1406,
+      704
+    ]
+  },
+  "xlsx-viewer/390x844/light": {
+    "pixelDiffBeforePct": 38.15,
+    "pixelDiffAfterPct": 6.84,
+    "size": [
+      356,
+      704
+    ]
+  },
+  "xlsx-editor/1440x900/light": {
+    "pixelDiffBeforePct": 19.1,
+    "pixelDiffAfterPct": 6.25,
+    "size": [
+      1406,
+      628
+    ]
+  },
+  "xlsx-editor/1440x900/dark": {
+    "pixelDiffBeforePct": 82.31,
+    "pixelDiffAfterPct": 11.53,
+    "size": [
+      1406,
+      628
+    ]
+  },
+  "xlsx-editor/390x844/light": {
+    "pixelDiffBeforePct": 33.86,
+    "pixelDiffAfterPct": 9.02,
+    "size": [
+      356,
+      628
+    ]
+  }
+}

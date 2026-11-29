@@ -814,6 +814,8 @@ export interface OfficeXlsxMessages {
     export: string
     printPreview: string
     pageBreaks: string
+    /** Viewer actions menu: switch the workbook to the dark theme. */
+    darkMode: string
     /** Trigger for the workbook actions (overflow) menu. */
     moreActions: string
     /** Editor app bar: switch the workbook to the dark theme. */
@@ -884,6 +886,8 @@ export interface OfficeXlsxMessages {
     strikethrough: string
     textColor: string
     fillColor: string
+    /** Toolbar command: clear the cell fill. */
+    noFill: string
     alignLeft: string
     alignCenter: string
     alignRight: string
@@ -891,7 +895,11 @@ export interface OfficeXlsxMessages {
     alignMiddle: string
     alignBottom: string
     wrapText: string
+    /** Alignment overflow menu trigger. */
+    moreAlignment: string
     numberFormat: string
+    /** Accessible name of the borders trigger (upstream "Cell borders"). */
+    cellBorders: string
     currency: string
     percent: string
     borders: string
@@ -907,7 +915,15 @@ export interface OfficeXlsxMessages {
     mergeAndCenter: string
     /** Split-button menu entry: merge each row of the selection across its columns. */
     mergeAcross: string
+    mergeCells: string
+    mergeCellsOptions: string
     unmerge: string
+    /** Alignment overflow menu entries. */
+    doNotWrap: string
+    shrinkToFit: string
+    doNotShrink: string
+    /** Label of the editor sheet cluster. */
+    sheets: string
     readOnlyTitle: string
     numberFormats: {
       general: string
@@ -2463,19 +2479,20 @@ export const officeMessagesEn: OfficeMessages = {
       zoomGroup: "Workbook zoom",
       search: "Search workbook",
       searchPlaceholder: "Find values",
-      upload: "Upload XLSX",
-      download: "Download source",
+      upload: "Upload",
+      download: "Download",
       export: "Export XLSX",
       printPreview: "Print preview",
       pageBreaks: "Page break preview",
+      darkMode: "Dark mode",
       moreActions: "Open workbook actions",
-      useDarkWorkbook: "Use dark workbook theme",
-      useLightWorkbook: "Use light workbook theme",
+      useDarkWorkbook: "Use dark workbook",
+      useLightWorkbook: "Use light workbook",
       pageSetup: "Page setup",
       nameManager: "Name manager",
       numberFormatDialog: "Number format…",
       addSheet: "Add sheet",
-      removeSheet: "Remove sheet",
+      removeSheet: "Remove active sheet",
       activeSheet: "Active sheet",
     },
     statusBar: {
@@ -2523,6 +2540,7 @@ export const officeMessagesEn: OfficeMessages = {
       strikethrough: "Strikethrough",
       textColor: "Text color",
       fillColor: "Fill color",
+      noFill: "No fill",
       alignLeft: "Align left",
       alignCenter: "Align center",
       alignRight: "Align right",
@@ -2530,7 +2548,9 @@ export const officeMessagesEn: OfficeMessages = {
       alignMiddle: "Align middle",
       alignBottom: "Align bottom",
       wrapText: "Wrap text",
+      moreAlignment: "More alignment",
       numberFormat: "Number format",
+      cellBorders: "Cell borders",
       currency: "Currency",
       percent: "Percent",
       borders: "Borders",
@@ -2543,9 +2563,15 @@ export const officeMessagesEn: OfficeMessages = {
       noBorders: "No border",
       borderColor: "Border color",
       merge: "Merge",
-      mergeAndCenter: "Merge & center",
+      mergeAndCenter: "Merge & Center",
       mergeAcross: "Merge across",
+      mergeCells: "Merge cells",
+      mergeCellsOptions: "Merge cells options",
       unmerge: "Unmerge",
+      doNotWrap: "Do not wrap",
+      shrinkToFit: "Shrink to fit",
+      doNotShrink: "Do not shrink",
+      sheets: "Sheets",
       readOnlyTitle: "Read-only mode",
       numberFormats: {
         general: "General",
@@ -3982,13 +4008,14 @@ export const officeMessagesZhCN: OfficeMessages = {
       zoomGroup: "工作簿缩放",
       search: "搜索工作簿",
       searchPlaceholder: "查找值",
-      upload: "上传 XLSX",
-      download: "下载源文件",
+      upload: "上传",
+      download: "下载",
       export: "导出 XLSX",
       printPreview: "打印预览",
       pageBreaks: "分页预览",
-      useDarkWorkbook: "使用深色工作簿主题",
-      useLightWorkbook: "使用浅色工作簿主题",
+      darkMode: "深色模式",
+      useDarkWorkbook: "使用深色工作簿",
+      useLightWorkbook: "使用浅色工作簿",
       pageSetup: "页面设置",
       nameManager: "名称管理器",
       numberFormatDialog: "数字格式…",
@@ -4042,6 +4069,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       strikethrough: "删除线",
       textColor: "文字颜色",
       fillColor: "填充颜色",
+      noFill: "无填充",
       alignLeft: "左对齐",
       alignCenter: "居中对齐",
       alignRight: "右对齐",
@@ -4049,7 +4077,9 @@ export const officeMessagesZhCN: OfficeMessages = {
       alignMiddle: "垂直居中",
       alignBottom: "底端对齐",
       wrapText: "自动换行",
+      moreAlignment: "更多对齐方式",
       numberFormat: "数字格式",
+      cellBorders: "单元格边框",
       currency: "货币",
       percent: "百分比",
       borders: "边框",
@@ -4064,7 +4094,13 @@ export const officeMessagesZhCN: OfficeMessages = {
       merge: "合并",
       mergeAndCenter: "合并并居中",
       mergeAcross: "跨列合并",
+      mergeCells: "合并单元格",
+      mergeCellsOptions: "合并单元格选项",
       unmerge: "取消合并",
+      doNotWrap: "不自动换行",
+      shrinkToFit: "缩小字体填充",
+      doNotShrink: "不缩小字体",
+      sheets: "工作表",
       readOnlyTitle: "只读模式",
       numberFormats: {
         general: "常规",

@@ -746,7 +746,7 @@ def run_round(browser, round_number: int, scroll_seconds: float) -> dict[str, An
         completed_steps.append("PERF-002-home")
         page.screenshot(path=str(round_dir / "PERF-002-home.png"), full_page=True)
 
-        click_demo_route(page, "#/xlsx-viewer")
+        click_demo_route(page, "#/xlsx-editor")
         wait_xlsx(page, "financial-model.xlsx")
         page.wait_for_load_state("networkidle")
         xlsx_resources = resource_entries(page)

@@ -454,7 +454,7 @@ def run_xlsx(browser, attempt_dir: Path) -> dict[str, object]:
     page = context.new_page()
     evidence = BrowserEvidence(page)
     try:
-        page.goto(f"{BASE_URL}/#/xlsx-viewer", wait_until="networkidle")
+        page.goto(f"{BASE_URL}/#/xlsx-editor", wait_until="networkidle")
         page.locator('[data-testid="xlsx-read-only"]').check()
         page.locator('[data-testid="xlsx-sample-select"]').select_option("charts-images.xlsx")
         page.locator('[data-testid="xlsx-load-sample"]').click()

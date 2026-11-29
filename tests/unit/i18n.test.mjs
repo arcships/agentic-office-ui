@@ -66,7 +66,7 @@ test("office message overrides merge per key without mutating the built-in catal
     docx: { viewer: { emptyTitle: "Nothing open" } },
   })
   assert.equal(resolved.xlsx.toolbar.search, "Search this workbook")
-  assert.equal(resolved.xlsx.toolbar.upload, "Upload XLSX")
+  assert.equal(resolved.xlsx.toolbar.upload, "Upload")
   assert.equal(resolved.docx.viewer.emptyTitle, "Nothing open")
   assert.equal(resolved.docx.viewer.chooseFile, "Choose Word file")
   assert.equal(i18n.officeMessagesEn.xlsx.toolbar.search, "Search workbook")

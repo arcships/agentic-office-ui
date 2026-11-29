@@ -56,26 +56,25 @@ const controller = useXlsxViewerController({
 
 `XlsxViewer` 在加载开始时同时抛出 `fileDrop(file)` 事件，宿主可据此更新自己的文件名和状态区。拖入时查看器根元素出现虚线轮廓；拖离、放下或拖拽在窗口其他位置结束后都会清除，不依赖会一直累加的 `dragover` 计数。不支持的扩展名不会加载，查看器上方显示本地化的拒绝提示（`xlsx.viewer.unsupportedDrop`）。
 
-## 编辑器 chrome 组合（issue #226）
+## 路线 chrome 组合（issue #226 / #242）
 
-`chromeVariant="editor"` 把 chrome 换成上游 `EditorToolbar`（`/xlsx-editor` 参照页）的组合，`"viewer"`（默认）保留 `/xlsx-viewer` 的既有编排；两者共用同一个控制器、网格与作者功能，只有 chrome 的分组不同：
+`/xlsx-viewer` 与 `/xlsx-editor` 的产品区默认组合分别对齐上游 `XlsxWorkbookSurface` 与 `XlsxEditorSurface`：
 
-| 区域 | `viewer`（默认） | `editor` |
+| 区域 | `/xlsx-viewer`（`chromeVariant="viewer"`） | `/xlsx-editor`（`chromeVariant="editor"`） |
 |---|---|---|
-| app 行 | 48 px + 1 px 分隔线；缩放、查找、⋯ | 44 px + 1 px 分隔线；工作簿主题切换、⋯ |
-| 工具栏 | 完整 ribbon：文本命令（剪切/复制/粘贴/粘贴为）、插入删除行列、格式化、名称管理器、页面设置、只读开关 | glyph 行：撤销/重做、剪贴板与行列结构图标、字体与对齐、数字格式、`Merge & center` 下拉、边框；第二行末尾是工作表簇（新增/删除/工作表选择）与缩放簇 |
-| 公式栏 | 名称框、`fx`、输入框各自独立 | 一个带边框的组：名称框 + 分隔线 + `fx` + 分隔线 + 输入框 |
-| 页面设置、名称管理器、数字格式对话框 | ribbon 文本按钮 | app 行的 ⋯ 菜单（`xlsx-toolbar-page-setup`、`xlsx-toolbar-names`、`xlsx-toolbar-number-format`） |
-| 只读开关 | ribbon 上的复选框 | 不下发；由宿主页面自己控制（demo 页面标题栏的“只读”） |
+| app 行 | 48 px：缩放、查找、⋯ | 44 px：工作簿主题切换、⋯ |
+| 工具栏 | 无 ribbon | 上游 `EditorToolbar` 格式行 + 工作表/缩放行；不含本仓库的剪贴板、行列结构、作者功能簇 |
+| 公式栏 | 不渲染 | 一个带边框的 32 px 组：92 px 名称框 + 分隔线 + `fx` + 分隔线 + 输入框；整行 41 px + 1 px 分隔线 |
+| 工作表标签 | 灰底轨道 + 白色活动胶囊 + 灰色非活动文字 | 同左 |
+| 状态栏 | 不渲染 | 不渲染 |
 
-`XlsxToolbar`、`XlsxRibbon`、`XlsxFormulaBar` 都接受同一个 `variant`（`"viewer"` / `"editor"`），`XlsxViewer` 通过 `chromeVariant` 一次转发给三者。编辑器 app 行的主题切换抛出 `toggleTheme`，由宿主翻转自己传给 `isDark` 的值（上游 `onIsDarkChange` 的等价物）。
+`chromeVariant="editor"` 时 `XlsxViewer` 渲染 `XlsxEditorRibbon`（上游格式行）；`XlsxRibbon` 的完整 Excel 功能区仍可由宿主直接挂载，但不是这两条路由的默认产品区。
 
-已知且接受的组合差异（参照页 `/xlsx-editor` 的 `tools/extend-reference` 截图）：
+额外命令（剪贴板、插入删除行列、图表/批注/超链接/表格/条件格式/数据验证/冻结窗格、页面设置、名称管理器、数字格式对话框、打印预览/分页预览）保留在上游本来就有的 app 行 `⋯` 溢出菜单中，位于 Download / Upload 之后；只读开关仍由宿主页面控制。因此默认闭合状态的产品区与参照页一致，额外能力不改变默认布局。
 
-- 上游编辑器没有剪贴板 / 插入删除行列 / 图表、批注、超链接、表格、条件格式、数据验证、冻结窗格这些命令；本仓库保留它们并把剪贴板与结构簇放在格式化行之后（`order`），因此第二行比参照页更长，但不丢功能。
-- 工作表标签条（灰底轨道 + 白色胶囊）由 L1 `xlsx-sheet-tabs` 面单独负责，不在本 issue 内调整。
-- 字体下拉显示工作簿实际的 `Calibri`，参照页展示的是它自己的默认 `Arial` 状态值；数字格式簇用 `$`/`%` 图标代替上游的“增加/减少小数位”。
-- `/xlsx-viewer` 的公式栏与状态栏保持既有（已接受的）差异，`/xlsx-editor` 不渲染状态栏，与参照页一致。
+透视表插入/字段按钮是已登记的产品缺口（`docs/design/viewer-editor-architecture.md` 中 `pivot` 为 `not planned`），因此上游格式行末尾的 pivot 簇不渲染；格式行与工作表/缩放行用显式换行保持上游的两行结构。
+
+完整动作清单、状态矩阵与几何证据见 [design/xlsx-route-parity-242.md](../design/xlsx-route-parity-242.md)。
 
 ## 网格渲染模式
 

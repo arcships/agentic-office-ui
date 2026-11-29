@@ -7,6 +7,7 @@
     :data-formula-reference-ranges="formulaReferenceRangeList || undefined"
     :data-formula-reference-active="activeFormulaReferenceAddress || undefined"
   >
+    <div class="xlsx-formula-bar__group">
     <div class="xlsx-formula-bar__name-box-wrap">
       <input
         class="xlsx-formula-bar__name-box"
@@ -91,6 +92,7 @@
         @compositionstart="onFormulaCompositionStart"
         @compositionend="onFormulaCompositionEnd"
       />
+    </div>
     </div>
   </div>
 </template>
@@ -316,15 +318,14 @@ async function commitNameBoxText(text: string) {
 const barStyle = computed<CSSProperties>(() => {
   if (isEditorChrome.value) {
     // Upstream `EditorToolbar` formula row: `border-t bg-background px-2 py-1`
-    // around one group, so the row paints no band colour of its own.
+    // around one 32px group. The row itself is 41px once the top rule is added.
     return {
-      alignItems: "center",
-      backgroundColor: props.isDark ? "#18181b" : "#ffffff",
-      borderBottom: `1px solid ${props.isDark ? "#3f3f46" : "#e4e4e7"}`,
-      display: "flex",
+      backgroundColor: props.isDark ? "#101010" : "var(--office-background)",
+      borderTop: "1px solid var(--office-border)",
+      borderBottom: "1px solid var(--office-border)",
+      display: "block",
       flexShrink: "0",
-      gap: "0",
-      padding: "0 8px",
+      padding: "4px 8px",
     };
   }
   return {
@@ -535,63 +536,68 @@ onBeforeUnmount(() => {
 
 <style scoped>
 /*
- * Editor formula row (upstream `EditorToolbar`): the row itself is one bordered
- * group. The name box, the `fx` glyph and the input sit inside that border and
- * are separated by 1px dividers instead of carrying borders of their own, which
- * is the difference from the accepted `/xlsx-viewer` composition below.
+ * Editor formula row (upstream `EditorToolbar`): a `border-t bg-background
+ * px-2 py-1` row around one 32px bordered group. The name box, the `fx` glyph
+ * and the input sit inside that group and are separated by 1px dividers
+ * instead of carrying borders of their own, which is the difference from the
+ * `/xlsx-viewer` composition below.
  */
+.xlsx-formula-bar__group { display: contents; }
+
 .xlsx-formula-bar--editor {
-  /* Upstream `EditorToolbar` formula row: `h-8` group, `px-2 py-1` row. The
-   * inner controls fill the group's content box, which is the group height minus
-   * its two 1px borders. */
   --xlsx-formula-editor-field-block-size: calc(2rem - 2 * var(--office-border-width));
-  border: var(--office-border-width) solid var(--office-input);
-  border-radius: var(--office-radius-lg);
-  block-size: 2rem;
-  margin: 4px 0;
-  padding: 0;
+  box-sizing: border-box;
 }
 
-.xlsx-formula-bar--editor:focus-within {
-  border-color: color-mix(in oklab, var(--office-ring) 45%, var(--office-input));
+.xlsx-formula-bar--editor .xlsx-formula-bar__group {
+  display: flex;
+  align-items: stretch;
+  inline-size: 100%;
+  block-size: 2rem;
+  border: var(--office-border-width) solid var(--office-input);
+  border-radius: var(--office-radius-lg);
+  background: light-dark(var(--office-background), #101010);
+  box-shadow: var(--office-shadow-xs);
+  overflow: hidden;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__name-box-wrap {
   flex: none;
   align-self: stretch;
-  border-inline-end: var(--office-border-width) solid var(--office-border);
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__name-box {
   border: 0;
   border-radius: 0;
-  /* The group is 2rem tall with a 1px border: the fields inside are exactly its
-   * content box. A percentage would resolve against the group's auto height and
-   * leave the native control at its intrinsic 36px, which painted its white
-   * background and 1px/2px shadow 3px over the grid's column-header band. */
   block-size: var(--xlsx-formula-editor-field-block-size);
   box-sizing: border-box;
   inline-size: 5.75rem;
-  padding: 0 10px;
+  padding: 0 11px;
   background: transparent;
-  font-family: var(--office-font-mono);
-  font-size: var(--office-text-xs);
+  font-family: inherit;
+  font-size: var(--office-text-sm);
+  line-height: 1.875rem;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__fx {
   align-self: stretch;
   block-size: auto;
+  /* The group's border is 1px; the upstream `GroupText` spans the full 32px
+   * group height, so the box eats one pixel of border on each side. */
+  margin-block: calc(-1 * var(--office-border-width));
   inline-size: 2.25rem;
-  border-inline-end: var(--office-border-width) solid var(--office-border);
+  border-inline: var(--office-border-width) solid var(--office-border);
+  background: var(--office-muted);
   color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
+  font-size: var(--office-text-sm);
+  font-weight: 600;
+  line-height: var(--office-leading-sm);
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__field {
   align-self: stretch;
-  /* Belt and braces: whatever the native control's intrinsic height is, it can
-   * never paint outside this row (and over the grid's header band). */
   overflow: hidden;
+  min-block-size: 0;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__formula-input {
@@ -599,10 +605,11 @@ onBeforeUnmount(() => {
   border-radius: 0;
   block-size: var(--xlsx-formula-editor-field-block-size);
   box-sizing: border-box;
-  padding: 0 10px;
+  padding: 0 11px;
   background: transparent;
-  font-family: var(--office-font-mono);
-  font-size: var(--office-text-xs);
+  font-family: inherit;
+  font-size: var(--office-text-sm);
+  line-height: 1.875rem;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__formula-input:focus {
@@ -656,11 +663,11 @@ onBeforeUnmount(() => {
 }
 .xlsx-formula-bar__name-box-option:hover,
 .xlsx-formula-bar__name-box-option--active { background: #dbeafe; }
-.xlsx-formula-bar__name-box-option-scope { color: #71717a; font-size: 11px; }
+.xlsx-formula-bar__name-box-option-scope { color: var(--office-muted-foreground); font-size: 11px; }
 
 .xlsx-formula-bar__fx {
   align-items: center;
-  color: #71717a;
+  color: var(--office-muted-foreground);
   display: flex;
   flex-shrink: 0;
   font-family: "SF Mono", "Menlo", "Monaco", monospace;

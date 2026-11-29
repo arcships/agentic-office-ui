@@ -81,7 +81,7 @@ def open_case(browser, base_url: str, attempt_dir: Path, mode: str) -> dict:
     page.on("download", lambda download: downloads.append(download.suggested_filename))
 
     try:
-        page.goto(f"{base_url}/#/xlsx-viewer", wait_until="networkidle")
+        page.goto(f"{base_url}/#/xlsx-editor", wait_until="networkidle")
         if mode == "worker":
             page.locator('[data-testid="xlsx-read-only"]').check()
             details = page.locator('[data-testid="xlsx-runtime-details"]')

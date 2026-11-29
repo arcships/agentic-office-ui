@@ -12,7 +12,7 @@
 
 #166 的技术决策是“图标统一 `@lucide/vue`，提供 `OfficeIcon` 适配层”。0.8 为了让
 viewer chrome 与上游 Extend 参考页做 0px 像素对照，`PdfViewerToolbar` / `DocxViewerToolbar` /
-`XlsxToolbar` / `PptxViewerToolbar` / `XlsxRibbon` 直接使用了 `@hugeicons/core-free-icons`
+`XlsxToolbar` / `PptxViewerToolbar` / `XlsxRibbon` / `XlsxEditorRibbon` 直接使用了 `@hugeicons/core-free-icons`
 的数据；#163/#164 的 `FileUpload`、`BoundingBoxCitations`、`LayoutBlocks`、`DocumentSplits`、
 `SignaturePad`、`ESignatureFields` 出于同一原因也直连。于是“统一 Lucide”名不副实。
 
@@ -25,7 +25,7 @@ viewer chrome 与上游 Extend 参考页做 0px 像素对照，`PdfViewerToolbar
 | C. 单一 Lucide | viewer chrome 放弃厂商字形，接受图标 delta | 与 0.8 的像素目标冲突，会让已归档的 parity 基线全部失效 |
 
 关键约束：**例外是文件级的，不是目录级的，也不是“第二个默认”**。新增文件默认拿不到
-Hugeicons；要拿，必须像现有 11 个文件一样，在 ledger 里写清 parity surface、上游快照、
+Hugeicons；要拿，必须像现有 15 个文件一样，在 ledger 里写清 parity surface、上游快照、
 owner issue 和复核日期。
 
 ## 2. 两条轨道
@@ -44,7 +44,7 @@ owner issue 和复核日期。
 机器可读版本是 [`tests/icons/allowlist.json`](../../tests/icons/allowlist.json)；
 下表与它一一对应，`verify-icons.mjs` 会拒绝任何“ledger 有条目、本文档没有行”的漂移。
 
-### 3.1 Viewer chrome（office-chrome，6 个文件）
+### 3.1 Viewer chrome（office-chrome，7 个文件）
 
 | 文件 | parity surface | 上游快照 | issue |
 |---|---|---|---|
@@ -54,12 +54,14 @@ owner issue 和复核日期。
 | `packages/vue-xlsx/src/components/XlsxToolbar.vue` | `xlsx-toolbar` | `tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx` | #160 |
 | `packages/vue-xlsx/src/components/XlsxZoomCluster.vue` | `xlsx-toolbar` | `tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx` | #226 |
 | `packages/vue-xlsx/src/components/XlsxRibbon.vue` | `xlsx-ribbon` | `tools/extend-reference/src/vendor/extend/xlsx-ribbon.tsx` | #170 |
+| `packages/vue-xlsx/src/components/XlsxEditorRibbon.vue` | `xlsx-ribbon` | `tools/extend-reference/src/vendor/extend/xlsx-ribbon.tsx` | #242 |
 
 理由：这些 toolbar/ribbon 的缩放、旋转、侧栏、插入/删除行列、B/I/U/S、文字/填充色字形
 就是上游的 Hugeicons 数据；换成 Lucide 等价图标会改变笔画长度、端帽和点阵几何，
 `pdf-toolbar` 40/40、`docx-toolbar` 32/32、`pptx-toolbar` 40/40、`xlsx-toolbar` 64/64、
 `xlsx-ribbon` 32/32 的 0px 结果会立刻失效（`tools/parity-fixtures/manifest.json` 的 blocking surface）。
-`XlsxRibbon` 另有 `xlsx-office-chrome` 测试断言 29 个 Hugeicons 字形。
+`XlsxRibbon` 另有 `xlsx-office-chrome` 测试断言 29 个 Hugeicons 字形；`XlsxEditorRibbon` 是 #242
+的 lean editor 组合，复用同一批上游字形。
 
 ### 3.2 Extend 对齐组件（extend-parity，6 个文件）
 

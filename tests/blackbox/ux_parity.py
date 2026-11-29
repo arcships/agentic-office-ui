@@ -2278,7 +2278,9 @@ def xlsx_first_column_boundary(page: Page) -> int:
 def run_xlsx_viewer(
     page: Page, attempt_dir: Path, settings: Settings
 ) -> dict[str, object]:
-    goto_ready(page, settings, "/xlsx-viewer", "xlsx-viewer")
+    # The editor route carries the formula bar, format row and undo controls
+    # this workflow drives; the viewer route is chrome-only since #242.
+    goto_ready(page, settings, "/xlsx-editor", "xlsx-viewer")
     grid = page.get_by_test_id("xlsx-grid")
     grid.wait_for(state="visible", timeout=settings.timeout_ms)
     assert int(grid.get_attribute("data-display-row-count") or "0") >= 200
@@ -2349,7 +2351,7 @@ def run_xlsx_viewer(
     first_boundary = xlsx_first_column_boundary(page)
     grid_box = grid.bounding_box()
     assert grid_box
-    resize_x = grid_box["x"] + 48 + first_boundary
+    resize_x = grid_box["x"] + 40 + first_boundary
     resize_y = grid_box["y"] + 12
     page.mouse.move(resize_x, resize_y)
     page.mouse.down()
@@ -2366,8 +2368,8 @@ def run_xlsx_viewer(
     resize_after = xlsx_grid_metrics(page)
     assert resize_after is not None
 
-    search_toggle = page.get_by_test_id("xlsx-search-toggle")
-    search_toggle.click()
+    page.get_by_test_id("xlsx-toolbar-actions").click()
+    page.get_by_test_id("xlsx-toolbar-search").click()
     search_panel = page.get_by_test_id("xlsx-search-panel")
     search_panel.wait_for(state="visible", timeout=settings.timeout_ms)
     search_input = page.get_by_test_id("xlsx-search-input")
@@ -2377,7 +2379,7 @@ def run_xlsx_viewer(
     expect(name_box).to_have_value("A3", timeout=settings.timeout_ms)
     search_input.press("Escape")
 
-    read_only = page.get_by_test_id("xlsx-ribbon-read-only")
+    read_only = page.get_by_test_id("xlsx-read-only")
     read_only.check()
     expect(read_only).to_be_checked(timeout=settings.timeout_ms)
     page.wait_for_function(
@@ -2390,7 +2392,7 @@ def run_xlsx_viewer(
     assert page.get_by_test_id("xlsx-cell-editor").count() == 0, (
         "read-only mode opened a cell editor"
     )
-    read_only = page.get_by_test_id("xlsx-ribbon-read-only")
+    read_only = page.get_by_test_id("xlsx-read-only")
     read_only.uncheck()
     expect(read_only).not_to_be_checked(timeout=settings.timeout_ms)
     page.wait_for_function(
@@ -2531,8 +2533,10 @@ def run_xlsx_viewer(
     }
 
 
-def goto_xlsx_ready(page: Page, settings: Settings) -> None:
-    goto_ready(page, settings, "/xlsx-viewer", "xlsx-viewer")
+def goto_xlsx_ready(page: Page, settings: Settings, route: str = "/xlsx-editor") -> None:
+    # Formula bar, format row and undo live on the editor route; viewer-only
+    # cases pass "/xlsx-viewer" explicitly.
+    goto_ready(page, settings, route, "xlsx-viewer")
     grid = page.get_by_test_id("xlsx-grid")
     grid.wait_for(state="visible", timeout=settings.timeout_ms)
     page.wait_for_function(
@@ -2560,7 +2564,7 @@ def xlsx_cell_position(page: Page, row: int, col: int) -> dict[str, float]:
     first_width = float(grid.get_attribute("data-first-column-width") or "80")
     first_height = float(grid.get_attribute("data-first-row-height") or "24")
     return {
-        "x": 48 + first_width * col + first_width / 2,
+        "x": 40 + first_width * col + first_width / 2,
         "y": 24 + first_height * row + first_height / 2,
     }
 
@@ -2650,7 +2654,7 @@ def run_ux_xlsx_002(
     first_width = xlsx_first_column_boundary(page)
     first_height = float(grid.get_attribute("data-first-row-height") or "24")
     page.mouse.click(
-        grid_box["x"] + 48 + first_width / 2,
+        grid_box["x"] + 40 + first_width / 2,
         grid_box["y"] + 12,
     )
     expect(overlay).to_have_attribute(
@@ -2717,7 +2721,7 @@ def run_ux_xlsx_002(
 def run_ux_xlsx_003(
     page: Page, attempt_dir: Path, settings: Settings
 ) -> dict[str, object]:
-    goto_xlsx_ready(page, settings)
+    goto_xlsx_ready(page, settings, "/xlsx-viewer")
     grid = page.get_by_test_id("xlsx-grid")
     page.screenshot(path=str(attempt_dir / "before.png"), full_page=True)
     reset_xlsx_scroll(page)
@@ -2727,7 +2731,7 @@ def run_ux_xlsx_003(
     before_column_resize = xlsx_grid_metrics(page)
     assert before_column_resize is not None
     first_boundary = xlsx_first_column_boundary(page)
-    column_x = grid_box["x"] + 48 + first_boundary
+    column_x = grid_box["x"] + 40 + first_boundary
     column_y = grid_box["y"] + 12
     page.mouse.move(column_x, column_y)
     page.mouse.down()
@@ -2863,7 +2867,7 @@ def run_ux_xlsx_004(
     expect(name_box).to_have_value("B3", timeout=settings.timeout_ms)
     original_value = formula.input_value()
     assert original_value, "right-click target B3 must contain a value"
-    menu.get_by_role("menuitem", name="清除内容").click()
+    menu.get_by_role("menuitem", name="Clear contents").click()
     expect(formula).to_have_value("", timeout=settings.timeout_ms)
     undo = page.get_by_test_id("xlsx-undo")
     expect(undo).to_be_enabled(timeout=settings.timeout_ms)
@@ -2871,8 +2875,8 @@ def run_ux_xlsx_004(
     expect(formula).to_have_value(original_value, timeout=settings.timeout_ms)
     undo_restored = formula.input_value() == original_value
 
-    search_toggle = page.get_by_test_id("xlsx-search-toggle")
-    search_toggle.click()
+    page.get_by_test_id("xlsx-toolbar-actions").click()
+    page.get_by_test_id("xlsx-toolbar-search").click()
     search_panel = page.get_by_test_id("xlsx-search-panel")
     search_panel.wait_for(state="visible", timeout=settings.timeout_ms)
     search_input = page.get_by_test_id("xlsx-search-input")
@@ -2895,7 +2899,7 @@ def run_ux_xlsx_004(
     expect(name_box).to_have_value(expected_address, timeout=settings.timeout_ms)
     search_input.press("Escape")
 
-    read_only = page.get_by_test_id("xlsx-ribbon-read-only")
+    read_only = page.get_by_test_id("xlsx-read-only")
     read_only.check()
     expect(read_only).to_be_checked(timeout=settings.timeout_ms)
     grid = page.get_by_test_id("xlsx-grid")
@@ -2903,9 +2907,10 @@ def run_ux_xlsx_004(
     grid.click(position=xlsx_cell_position(page, 0, 0), button="right")
     menu = page.get_by_test_id("xlsx-context-menu")
     menu.wait_for(state="visible", timeout=settings.timeout_ms)
-    assert menu.get_by_role("menuitem", name="复制").count() == 1
-    assert menu.get_by_role("menuitem", name="清除内容").count() == 0
-    page.locator(".xlsx-contextmenu-backdrop").click(position={"x": 2, "y": 2})
+    assert menu.get_by_role("menuitem", name="Copy").count() == 1
+    assert menu.get_by_role("menuitem", name="Clear contents").count() == 0
+    page.keyboard.press("Escape")
+    menu.wait_for(state="detached", timeout=settings.timeout_ms)
     grid.click(position=xlsx_cell_position(page, 0, 0))
     page.keyboard.press("Enter")
     assert page.get_by_test_id("xlsx-cell-editor").count() == 0
@@ -3012,10 +3017,10 @@ CASES = (
     ("UX-DOCX-002", "/docx-editor", run_ux_docx_002),
     ("UX-DOCX-003", "/docx-editor", run_ux_docx_003),
     ("UX-DOCX-004", "/docx-editor", run_ux_docx_004),
-    ("UX-XLSX-001", "/xlsx-viewer", run_ux_xlsx_001),
-    ("UX-XLSX-002", "/xlsx-viewer", run_ux_xlsx_002),
+    ("UX-XLSX-001", "/xlsx-editor", run_ux_xlsx_001),
+    ("UX-XLSX-002", "/xlsx-editor", run_ux_xlsx_002),
     ("UX-XLSX-003", "/xlsx-viewer", run_ux_xlsx_003),
-    ("UX-XLSX-004", "/xlsx-viewer", run_ux_xlsx_004),
+    ("UX-XLSX-004", "/xlsx-editor", run_ux_xlsx_004),
 )
 
 
