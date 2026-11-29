@@ -1259,6 +1259,12 @@ onUnmounted(() => {
   color: var(--office-muted-foreground);
 }
 
+.xlsx-sheettabs__tab:not(.xlsx-sheettabs__tab--active) {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--office-muted-foreground) !important;
+}
+
 .xlsx-sheettabs__tab--active {
   color: var(--office-foreground);
   background: light-dark(var(--office-background), var(--office-input));
