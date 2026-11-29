@@ -8,7 +8,7 @@
 | License | MIT (Copyright (c) 2026 CrowdView Inc, dba Extend; Portions Copyright (c) 2023 shadcn) |
 | License copy | [`docs/upstream/licenses/extend-ui-MIT.txt`](../../../docs/upstream/licenses/extend-ui-MIT.txt) |
 | Copied on | 2026-11-20 (last added #170, 2026-11-21) |
-| Local tool versions | react 19.2.7, vite 6.4.3, tailwindcss 4.2.4, @tailwindcss/vite 4.2.4, @hugeicons/react 1.1.10, @hugeicons/core-free-icons 4.4.0 |
+| Local tool versions | react 19.2.7, vite 6.4.3, tailwindcss 4.2.4, @tailwindcss/vite 4.2.4, @hugeicons/react 1.1.10, @hugeicons/core-free-icons 4.4.0, react-resizable-panels 4.27.0 |
 
 ## Copied files
 
@@ -37,6 +37,19 @@
 | `src/vendor/extend/xlsx-sheet-tabs.tsx` | `apps/v4/components/extend/xlsx-viewer.tsx` (+ registry `tabs.tsx`) | adapted (#160) |
 | `src/vendor/extend/xlsx-status-bar.tsx` | `apps/v4/components/extend/file-system.tsx` | adapted (#160) |
 | `src/vendor/extend/xlsx-ribbon.tsx` | `apps/v4/components/extend/xlsx-editor.tsx` (`EditorToolbar` format row) | adapted (#170) |
+| `src/upstream/components/extend/pdf-editor.tsx` | `apps/v4/components/extend/pdf-editor.tsx` | copied (#250) |
+| `src/upstream/components/extend/pdf-editor-panels.tsx` | `apps/v4/components/extend/pdf-editor-panels.tsx` | copied (#250) |
+| `src/upstream/components/extend/pdf-editor-dialogs.tsx` | `apps/v4/components/extend/pdf-editor-dialogs.tsx` | copied (#250) |
+| `src/upstream/components/extend/pdf-editor-properties.tsx` | `apps/v4/components/extend/pdf-editor-properties.tsx` | copied (#250) |
+| `src/upstream/components/extend/pdf-editor-shared.tsx` | `apps/v4/components/extend/pdf-editor-shared.tsx` | copied (#250) |
+| `src/upstream/components/extend/pdf-editor-workspace.tsx` | `apps/v4/components/extend/pdf-editor-workspace.tsx` | copied (#250) |
+| `src/upstream/components/ui/kbd.tsx` | `apps/v4/components/ui/kbd.tsx` | copied (#250) |
+| `src/upstream/components/ui/resizable.tsx` | `apps/v4/components/ui/resizable.tsx` | copied (#250) |
+| `src/upstream/components/ui/switch.tsx` | `apps/v4/components/ui/switch.tsx` | copied (#250) |
+| `src/upstream/components/ui/toast.tsx` | `apps/v4/components/ui/toast.tsx` | copied (#250) |
+| `src/upstream/registry/new-york-v4/ui/kbd.tsx` | `apps/v4/registry/new-york-v4/ui/kbd.tsx` | copied (#250) |
+| `src/upstream/registry/new-york-v4/ui/switch.tsx` | `apps/v4/registry/new-york-v4/ui/switch.tsx` | copied (#250) |
+| `src/upstream/registry/new-york-v4/ui/toast.tsx` | `apps/v4/registry/new-york-v4/ui/toast.tsx` | copied (#250) |
 | `src/upstream/components/extend/docx-viewer.tsx` | `apps/v4/components/extend/docx-viewer.tsx` | copied (#215) |
 | `src/upstream/components/extend/docx-annotation-card.tsx` | `apps/v4/components/extend/docx-annotation-card.tsx` | copied (#215) |
 | `src/upstream/components/extend/pptx-viewer.tsx` | `apps/v4/components/extend/pptx-viewer.tsx` | copied (#215) |

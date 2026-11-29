@@ -98,6 +98,7 @@ toolbar / sheet tabs / status strip 的 markup 与 class 串全部来自固定 c
 | 包 | 组件 | 上游 Extend 文件 | parity surface | 基线 |
 |---|---|---|---|---|
 | `@arcships/vue-pdf` | `PdfViewer` | `apps/v4/components/extend/pdf-viewer.tsx` | `pdf-toolbar`, `pdf-sidebar` | ✅ blocking（#162） |
+| `@arcships/vue-pdf` | `PdfEditor` | `apps/v4/components/extend/pdf-editor.tsx` + panels/dialogs/properties/shared/workspace | L2 `/pdf-editor`（无独立 L1 cell） | ✅ blocking（#250；chrome 0.010%–0.028%，landmarks 0/1/3px） |
 | `@arcships/vue-docx` | `DocxViewer` / `DocxEditor` | `apps/v4/components/extend/docx-viewer.tsx`, `docx-editor.tsx` | `docx-toolbar`, `docx-sidebar` | ✅ blocking（#159：32/32 + 24/24） |
 | `@arcships/vue-xlsx` | `XlsxViewer` | `apps/v4/components/extend/xlsx-viewer.tsx`, `xlsx-editor.tsx` | `xlsx-toolbar`, `xlsx-sheet-tabs`, `xlsx-status-bar`, `xlsx-ribbon` | ✅ blocking（#160：32 + 24 + 8 case；#170：32 case，全部 0px） |
 | `@arcships/vue-pptx` | `PptxViewer` / `PptxStage` | `apps/v4/components/extend/pptx-viewer.tsx` | 无上游可渲染 surface（presenter 布局私有） | 见 [pptx-chrome.md](pptx-chrome.md) |

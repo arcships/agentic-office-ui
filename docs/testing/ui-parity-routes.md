@@ -27,12 +27,14 @@ L2 因此不再由 harness 拼装组件，而是**在同一状态下渲染两个
 | `/xlsx-viewer` | `/docs/components/xlsx-viewer`，`xlsx-viewer-docs.tsx:40` | `apps/demo/src/pages/XlsxViewerPage.vue` | **report-only**（#242；4 个 case × 2 viewport × 2 theme，几何 0px） | #160 / #242 |
 | `/xlsx-editor` | `/docs/components/xlsx-editor`，`xlsx-editor-docs.tsx` | `apps/demo/src/pages/XlsxViewerPage.vue`（`editor`） | **report-only**（#242；lean EditorToolbar；1440 几何 0px，390 的 reference 编辑器 surface 溢出卡片，grid/tabs 地标不参与阻断） | #160 / #242 |
 | `/pptx-viewer` | `/docs/components/pptx-viewer`，`pptx-viewer-demo.tsx:33` | `PptxViewerPage.vue` | 待建：R2 需要 `@extend-ai/react-pptx@0.5.0`（MIT、公开） | #161 |
-| `/pdf-editor` | `/docs/components/pdf-editor`，`pdf-editor-docs.tsx:100` | 无页面 | 无对应页面（先建 demo 路由） | #172 |
+| `/pdf-editor` | `/docs/components/pdf-editor`，`pdf-editor-docs.tsx:100` | `apps/demo/src/pages/PdfEditorPage.vue` | **blocking**（#250；8 个 case，chrome 0.010%–0.028%，landmarks 0/1/3px） | #250 |
 | `/csv` | `/docs/components/csv-tsv-viewer` | 无页面 | 无对应页面（#178 决策后再建） | #178 |
 | `/file-system` | `/docs/components/file-system` | 无页面 | 无对应页面（#179） | #179 |
 | `/schema-builder` | `/docs/components/schema-builder` | 无页面 | 无对应页面（#179） | #179 |
 
 为什么先做 `/pdf-viewer`：PDF 是唯一 **0 个 `@extend-ai/*` import** 的 viewer，依赖全部是公开 Apache-2.0 的 EmbedPDF 插件和 MIT 的 shadcn/base-ui 原语，因此可以真正做到“原样 import 上游 wrapper”，而不是先复制一份近似实现。DOCX/XLSX/PPTX 的 R2 需要安装公开的 MIT runtime 包，工作量与内存更大，留给各自 owner issue。
+
+`/pdf-editor`（#250）沿用同一 R2 策略：参考侧原样 import `pdf-editor.tsx` 及 `pdf-editor-{panels,dialogs,properties,shared,workspace}.tsx`，并补装 14 个 editor 专用 `@embedpdf/plugin-*@2.15.0` 与 `react-resizable-panels@4.27.0`。产品侧由 `packages/vue-pdf/src/components/PdfEditor.vue` 组合现有 `PdfViewer` 光栅管线，默认状态与 docs preview 一致：annotate 模式、fit-width、左右面板关闭、720px 高度。
 
 ## 3. Product region 定义（可复现）
 
@@ -112,6 +114,32 @@ R2 的两个刻意偏离（都记录在 `tools/extend-reference/src/vendor/NOTIC
 
 侧栏没有公开 prop；`PdfViewer` 内部的 `showThumbnails` 默认 `false`，因此不需要再点击 toggle。
 
+### `/pdf-editor`
+
+| 项 | reference | subject |
+|---|---|---|
+| URL | `/route.html?route=pdf-editor&theme={theme}&doc=/fixtures/sample.pdf` | `/?theme={theme}&sample=sample.pdf&locale=en#/pdf-editor` |
+| region | `[data-slot="pdf-editor"]` | `[data-testid="pdf-editor"]` |
+| region 高度 | `720px`（`pdf-editor-preview-client.tsx:18`） | `720px`（`.viewer-container :deep(.pdf-editor-region)`） |
+| 默认状态 | annotate、fit-width、左右面板关闭、无状态栏、英文 | 同左 |
+| ready | `[data-slot="pdf-editor"][data-state="ready"]` 且存在 `[data-pdf-editor-page="1"]` | `[data-testid="pdf-editor-state"][data-state="ready"]` 且存在 `[data-testid="pdf-page-render"]` |
+| 滚动归一 | prepare 把 `[data-slot="pdf-editor-scroll-area"] [data-slot="scroll-area-viewport"]` 滚到 0 | prepare 把 `.pdf-frame-wrap` 滚到 0 |
+
+地标：
+
+| landmark | reference | subject | 容差 |
+|---|---|---|---|
+| `root` | `[data-slot="pdf-editor"]` | `[data-testid="pdf-editor"]` | 0px |
+| `toolbar` | `[data-slot="pdf-editor-toolbar"]` | `[data-slot="pdf-editor-toolbar"]` | 0px |
+| `ribbon` | `[data-slot="pdf-editor-ribbon"]` | `[data-slot="pdf-editor-ribbon"]` | 0px |
+| `viewport` | `[data-slot="pdf-editor-scroll-area"]` | `.pdf-frame-wrap` | 0px |
+| `page1` | `[data-pdf-editor-page="1"]` | `[data-testid="pdf-page-render"]` | 1px |
+| `page1Raster` | `[data-pdf-editor-page="1"] > img` | `[data-testid="pdf-page-image"]` | 3px（参考页面 1px transparent border 使内部 raster 内缩 1px/2px） |
+
+chrome 遮罩：reference `[data-pdf-editor-page]`；subject `[data-testid="pdf-page"], [data-testid="pdf-page-placeholder"]`。
+
+路由级 AA 预算（`routes.json` → `pixelTolerance`）：仅 `maxChannelDelta: 3`。全局 0.1% 像素比例与 2x2 连续块规则不变；只吸收 2x DPR 下同一图标/字体路径的单通道抗锯齿，几何与文本位置仍由 0px/1px/3px 地标门禁。上游 ScrollArea 的 mask 始终存在（即使行不溢出），本实现同样无条件应用，使宽度 ≥640 时也走灰度文本抗锯齿。
+
 ## 6. 差异分类与当前结论
 
 分类规则（只有 `product-component` 阻断；`demo-scaffolding` 必须显式排除；`absent-upstream` 不得伪造对照；`environment` 是已接受的渲染器/宿主差异，不阻断）：
@@ -172,7 +200,7 @@ cases/<route>/<viewport>/<theme>/
   reference-chrome.png subject-chrome.png diff-chrome.png heatmap-chrome.png
 ```
 
-退出码：默认 `--gate-mode off`（report-only）恒为 0，但报告会写 `status: fail`；`ready` 只让 `gateStatus: blocking` 的路由失败（当前仅 `/pdf-viewer`）；`all` 任何路由失败都失败。fixture 字节不一致直接非零退出，因为此时矩阵不可信。`pass-with-diagnostic` 表示被 gate 的检查全部通过，但有一项未 gate 的诊断检查（PDF 的整页像素）失败。
+退出码：默认 `--gate-mode off`（report-only）恒为 0，但报告会写 `status: fail`；`ready` 只让 `gateStatus: blocking` 的路由失败（当前为 `/pdf-viewer` 与 `/pdf-editor`）；`all` 任何路由失败都失败。fixture 字节不一致直接非零退出，因为此时矩阵不可信。`pass-with-diagnostic` 表示被 gate 的检查全部通过，但有一项未 gate 的诊断检查（PDF 的整页像素）失败。
 
 本 issue 的 pilot 证据（1x 缩略图 + 生成矩阵）在
 [`docs/assets/182-route-parity/`](../assets/182-route-parity/)；#199 修复后的证据在
@@ -191,7 +219,7 @@ light/dark reference/subject/diff/heatmap 和 chrome-only 三张，配 `SUMMARY.
 
 1. **PDF 路由已 blocking**（#199）：六个 `product-component` 差异全部 fixed；chrome-only 在 1440/390 × light/dark 均为 0 像素，landmarks 在 0/1/2px 容差内。整页像素保留为诊断，原因见 §6。
 2. **DOCX/XLSX/PPTX 复用同一 harness**：只需在 `tools/extend-reference/src/upstream/` 增加对应公开文件、在 `src/routes/` 加一个 route 组件、在 `routes.json` 加一条 route 记录。R2 的主要成本是安装公开 MIT runtime（分别约 67k/…/… 行）与构建内存，不是 harness 改造。三条路由的 region 高度、选择器与状态可以从 §3 的模板直接推导。
-3. **无上游像素对照的能力**（PDF editor、CSV、FileSystem、SchemaBuilder、PPTX presenter）不在 L2 做像素对照：PDF editor/PPTX presenter 按 `office-reference`，CSV 已实现独立 `CsvViewer` 与 `/csv-viewer` 产品演示但 Glide canvas 与 DOM table 不可像素比较（#178 ADR）。FileSystem / SchemaBuilder 已由 #179 实现为可用组件，但上游视觉依赖 `@pierre/trees` / `@pierre/diffs` 的渲染管线，本仓库不引入，因此同样不建 L1/L2 surface；差异登记在 [components/file-system.md](../components/file-system.md) 与 [components/schema-builder.md](../components/schema-builder.md)。
+3. **PDF editor 已接入 L2**（#250）：`/pdf-editor` 以 blocking 运行 chrome/geometry/console，整页像素保留为诊断，原因与 `/pdf-viewer` 相同。CSV / FileSystem / SchemaBuilder / PPTX presenter 仍不做整页像素对照：CSV 已实现独立 `CsvViewer` 与 `/csv-viewer` 产品演示但 Glide canvas 与 DOM table 不可像素比较（#178 ADR）；FileSystem / SchemaBuilder 已由 #179 实现为可用组件，但上游视觉依赖 `@pierre/trees` / `@pierre/diffs` 的渲染管线，本仓库不引入；差异登记在 [components/file-system.md](../components/file-system.md) 与 [components/schema-builder.md](../components/schema-builder.md)。
 4. **CI**：`.github/workflows/ui-parity.yml` 的 `ui-parity-routes` job（PR / nightly / dispatch）现在以 `--gate-mode ready` 运行：`/pdf-viewer` 的 chrome/geometry/console 回归会阻断，其余路由仍 report-only；artifact `output/ui-parity-routes/` 保留 30 天。
 
 ## 附录：证据清单

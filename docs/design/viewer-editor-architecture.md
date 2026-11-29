@@ -63,7 +63,7 @@
 | 格式 | core | interaction | vue（viewer/editor） | ui / chrome | reference（L1） | 结论 | owner |
 |---|---|---|---|---|---|---|---|
 | **PDF viewer** | done（pdfium worker + render runtime，`vue-pdf/src/pdf/`） | done（page/text/region/visual/native/behavior 引用） | done（`PdfViewer`、`PdfSurface`） | done（`pdf-toolbar`、`pdf-sidebar` 0px） | done（`pdf-toolbar`/`pdf-sidebar` blocking） | public-vendored，已收口 | #162 |
-| **PDF editor** | partial（annotation 映射、表单值；无编辑事务） | partial（引用可用，编辑命令缺失） | missing（无 `PdfEditor`） | partial（`PdfEditorEmptyState` → `OfficeEmptyState`） | missing（无 editor surface） | public-vendored，未实现 | #172 + 新 issue |
+| **PDF editor** | partial（annotation 映射、表单值；无编辑事务） | partial（引用可用，编辑命令缺失） | partial（`PdfEditor.vue` 默认壳 + toolbar/ribbon；编辑命令待补） | partial（`PdfEditorEmptyState` → `OfficeEmptyState`） | done（`/pdf-editor` blocking，#250） | public-vendored，默认壳已实现 | #172 / #250 |
 | **DOCX viewer/editor** | done（port @6f70b92） | done | done（`DocxViewer`/`DocxEditor`/`DocxDocumentSurface`） | done（`docx-toolbar`/`docx-sidebar` 0px） | partial（DOCX chrome 参考是**裁剪 vendored 副本**，不是原文件） | public-partial（需与 0.15.0 对齐） | #159 |
 | **XLSX viewer/editor** | done（worker + duke-sheets wasm + chart 解析/authoring） | done | done（`XlsxViewer` 含 lean editor chrome/sheet tabs/authoring） | done（4 条 surface 96/96，含 `xlsx-ribbon`） | done（L2 `/xlsx-viewer`、`/xlsx-editor` 已接入；report-only，见 #242） | public-vendored（chrome + lean editor 格式行）+ office-reference（page setup）+ product-gap（pivot） | #160 / #170 / #171 / #242 |
 | **PPTX viewer** | done（解析 + playback + 对象索引） | done | done（`PptxViewer`/`PptxStage`/sorter） | done（`pptx-toolbar`/`pptx-sorter` 0px） | done（2 条 blocking；presenter pending） | public-vendored（chrome） | #161 |
@@ -169,7 +169,7 @@
 |---|---|---|
 | core | `vue-pdf/src/pdf/`：render runtime、页布局、页面签名、annotation 映射、outline、参考适配 | 编辑事务（注释增删改、表单写回）、导出 |
 | interaction | page/text/region/visual/native/behavior 六类引用（`pdf-reference-adapter.ts`） | 注释对象引用 |
-| vue | `PdfViewer`（toolbar/搜索/缩略图/outline/打印/旋转/下载）、`PdfSurface`（默认最小嵌入；可选共享 toolbar，默认关闭，见 #172） | `PdfEditor` 及面板 |
+| vue | `PdfViewer`（toolbar/搜索/缩略图/outline/打印/旋转/下载）、`PdfSurface`（默认最小嵌入；可选共享 toolbar，默认关闭，见 #172） | `PdfEditor` 默认壳 + 面板/对话框（#250） |
 | ui | `pdf-toolbar` 40/40、`pdf-sidebar`；`OfficeEmptyState` 来自 `PdfEditorEmptyState` | 面板级组件（字段属性、签名、图章） |
 
 ### 4.4 参考可行性
@@ -177,7 +177,7 @@
 | 能力 | 分类 | 证据 | 缺失项（精确到文件/章节） |
 |---|---|---|---|
 | Viewer chrome | `public-vendored` **done** | `pdf-viewer.tsx:1067`；`tools/parity-fixtures/manifest.json` `pdf-toolbar`/`pdf-sidebar` blocking | 无 |
-| Editor 外壳 + 面板 | `public-vendored` **missing** | `pdf-editor.tsx:4069`、`pdf-editor-panels.tsx:144` 起 8 个 export | 我们缺 `PdfEditor.vue` 及 `PdfEditorPanels.vue`；上游 `pdf-editor-shared.tsx` 的 `PdfEditorToolButton`/`PdfEditorToolbarSeparator`/`PdfEditorPanelHeader` 组件族没有对应物 |
+| Editor 外壳 + 面板 | `public-vendored` **default shell done（#250）** | `pdf-editor.tsx:4069`、`pdf-editor-panels.tsx:144` 起 8 个 export | `PdfEditor.vue` 已对齐默认 annotate/fit-width/720px chrome；面板内容、注释/表单/签名命令仍待实现 |
 | 注释 / 表单 / 签名 / 图章 / 密文 | `public-vendored` **missing** | `pdf-editor.tsx` 中 `AnnotationPluginPackage`、`FormPluginPackage`、`Signature*`、`Stamp*`、`Redaction*` | 缺编辑命令层；`pdf-annotation.ts` 只做只读映射 |
 | 导出 / 打印 | `public-vendored` **partial** | `ExportPluginPackage`、`PrintPluginPackage`（`pdf-editor.tsx:47`） | 只有浏览器打印；无 flatten/export |
 
@@ -547,7 +547,7 @@
 | `docx-editor-toolbar` | `docx-editor.tsx:937`（vendored 或原文件参考） | 新增 | #159 |
 | `xlsx-ribbon` | `xlsx-editor.tsx:1319` 格式行（静态 resting 子集，vendored） | **done（#170）**：32/32 pass、0px、有基线 | #170 |
 | `xlsx-page-setup` | 无上游（office-reference） | 视 #171 | #171 |
-| `pdf-editor-toolbar` / `pdf-editor-panels` | `pdf-editor.tsx:4069`、`pdf-editor-panels.tsx:144` | 新增 | #172 |
+| `pdf-editor-toolbar` / `pdf-editor-panels` | `pdf-editor.tsx:4069`、`pdf-editor-panels.tsx:144` | 默认壳已接入 `/pdf-editor`；面板内容待补 | #250 |
 | `csv-viewer` | `csv-viewer.tsx:622` | **done（#178）**：结构/行为测试；不做 Glide canvas 像素对照 | #178 |
 | `file-system` | `file-system.tsx:1440` | 视 #179 | #179 |
 | `schema-builder` | `schema-builder.tsx:2338` | 视 #179 | #179 |
@@ -570,7 +570,7 @@
 | `/xlsx-viewer` | `/docs/components/xlsx-viewer` | `components/xlsx-viewer-docs.tsx:40` | 同上 + 我们的 props 面板 | P1 |
 | `/pptx-viewer` | `/docs/components/pptx-viewer` | `components/pptx-viewer-demo.tsx:33` | 同上 | P1 |
 | `/pdf-viewer` | `/docs/components/pdf-viewer` | `components/pdf-viewer-docs.tsx:207` | 同上 | P1 |
-| `/pdf-editor` | `/docs/components/pdf-editor` | `components/pdf-editor-docs.tsx:100` | 新建 demo 页 | P3 |
+| `/pdf-editor` | `/docs/components/pdf-editor` | `components/pdf-editor-docs.tsx:100` | 已建 demo 页 + 参考路由；blocking（#250） | #250 |
 | `/csv-viewer` | `/docs/components/csv-tsv-viewer` | `components/csv-viewer-docs.tsx:47` | 产品演示；Glide canvas 与 DOM table 不做像素对照（#178 ADR） | P3 |
 | `/file-system` | `/docs/components/file-system` | `components/file-system-docs.tsx:464` | 视 #179 | P3 |
 | `/schema-builder` | `/docs/components/schema-builder` | `components/schema-builder-demo.tsx:9` | 视 #179 | P3 |
@@ -694,4 +694,4 @@
 - **#178（已实现）**：CSV 不是 `not-used`；采用独立 `CsvViewer`（语义表格 + 行虚拟化，不引入 Glide/papaparse），新增 fixture/测试/demo 和 ADR；`/csv-viewer` 是产品演示而非上游像素 surface。
 - **#179**：FileSystem/SchemaBuilder 的“私有依赖”理由不成立（Apache-2.0）。若不做，写成 “无宿主消费方 + 文件模型/schema 契约缺失”；若做，按 §9.5/§10.5 拆 issue。
 - **#171**（已实现）：上游没有独立 page setup dialog，所以参考是 office-reference（Excel 页面设置），不是上游像素；规格与未做项见 [xlsx-page-setup-reference.md](xlsx-page-setup-reference.md)。
-- **#172**（已实现）：PDF editor 的 toolbar 在 `pdf-editor.tsx` 内是公开的；`PdfSurface` 选择方案 B——增加可选 `showToolbar`（默认 `false`），复用 `PdfViewerToolbar`，layout 组因 `pageLayout` 受控而 disabled。默认足迹、现有事件/expose 不变；`PdfEditor` 本身仍是后续工作，避免出现“editor 有 toolbar、Surface 没有”的双标准。
+- **#172**（已实现）：PDF editor 的 toolbar 在 `pdf-editor.tsx` 内是公开的；`PdfSurface` 选择方案 B——增加可选 `showToolbar`（默认 `false`），复用 `PdfViewerToolbar`，layout 组因 `pageLayout` 受控而 disabled。默认足迹、现有事件/expose 不变；`PdfEditor` 本体由 #250 实现默认壳（annotate/fit-width/720px，L2 blocking），编辑命令层继续后续 issue。

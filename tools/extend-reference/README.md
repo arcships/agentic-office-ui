@@ -45,10 +45,10 @@ pnpm --filter @aou/extend-reference build
 
 | Parameter | Values | Meaning |
 |---|---|---|
-| `route` | `pdf-viewer` | route to render (one entry per pilot route) |
+| `route` | `pdf-viewer`, `pdf-editor`, … | route to render (one entry per pilot route) |
 | `theme` | `light` (default), `dark` | toggles the `.dark` class on `<html>`, same as the docs site |
-| `doc` | URL | PDF fixture; the harness serves `/fixtures/<name>` from `tools/parity-fixtures` |
-| `zoom` | number | initial zoom, passed through as `defaultZoom` |
+| `doc` | URL | document fixture; the harness serves `/fixtures/<name>` from `tools/parity-fixtures` |
+| `zoom` | number | initial zoom for routes that read it (the editor route uses its docs default `fit-width`) |
 
 The route entry imports `src/upstream/**` with the upstream `@/…` specifiers
 aliased to that directory, so the component tree is the pinned one. The pdfium

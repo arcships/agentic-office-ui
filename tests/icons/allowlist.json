@@ -15,6 +15,16 @@
       "reviewBy": "2027-05-21"
     },
     {
+      "file": "packages/vue-pdf/src/components/PdfEditor.vue",
+      "iconPackages": ["@hugeicons/core-free-icons"],
+      "track": "office-chrome",
+      "surface": "pdf-toolbar",
+      "upstreamSource": "tools/extend-reference/src/upstream/components/extend/pdf-editor.tsx",
+      "issue": "#250",
+      "reason": "上游 PDF editor 的 toolbar/ribbon/mode 字形与 pdf-toolbar 同源（SidebarLeft、Undo02、Pen01、Highlighter、Signature、Stamp 等）；换成 Lucide 会改变 L2 /pdf-editor chrome 的笔画几何。",
+      "reviewBy": "2027-05-21"
+    },
+    {
       "file": "packages/vue-pdf/src/components/PdfViewerToolbar.vue",
       "iconPackages": ["@hugeicons/core-free-icons"],
       "track": "office-chrome",

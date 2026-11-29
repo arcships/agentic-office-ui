@@ -1546,6 +1546,136 @@ export interface OfficePdfMessages {
     /** Title of the annotation details dialog. */
     annotationDetails: string
   }
+  editor: {
+    modes: {
+      view: string
+      annotate: string
+      sign: string
+      forms: string
+      redact: string
+    }
+    toolbar: {
+      pagesSidebar: string
+      page: string
+      of: string
+      currentPage: string
+      undo: string
+      redo: string
+      zoomOut: string
+      zoomIn: string
+      zoomLevel: string
+      rotateCounterclockwise: string
+      rotateClockwise: string
+      search: string
+      searchPlaceholder: string
+      searchAction: string
+      detailsPanel: string
+      download: string
+      moreActions: string
+      fitWidth: string
+      fitPage: string
+    }
+    menu: {
+      openPdf: string
+      download: string
+      print: string
+      documentProperties: string
+      security: string
+      keyboardShortcuts: string
+    }
+    tools: {
+      select: string
+      handTool: string
+      zoomToArea: string
+      captureArea: string
+      highlight: string
+      underline: string
+      strikethrough: string
+      squiggly: string
+      pen: string
+      highlighterPen: string
+      textBox: string
+      callout: string
+      stickyNote: string
+      rectangle: string
+      ellipse: string
+      line: string
+      arrow: string
+      polyline: string
+      polygon: string
+      image: string
+      linkArea: string
+      insertTextMark: string
+      replaceTextMark: string
+      rubberStamps: string
+      deleteSelected: string
+      comments: string
+      properties: string
+      redact: string
+      markText: string
+      markArea: string
+      signature: string
+      initials: string
+      textField: string
+      checkbox: string
+      radioButton: string
+      combobox: string
+      listbox: string
+    }
+    hints: {
+      selectTextToHighlight: string
+      selectTextToUnderline: string
+      selectTextToStrikeThrough: string
+      selectTextForSquiggly: string
+      drawFreehand: string
+      drawTranslucentHighlighter: string
+      clickOrDragToAddText: string
+      dragToAddCallout: string
+      clickToAddNote: string
+      clickToAddPoints: string
+      clickPageToPlaceImage: string
+      dragToAddLink: string
+      selectTextInsertionPoint: string
+      selectTextReplacement: string
+    }
+    panels: {
+      pages: string
+      outline: string
+      files: string
+      organize: string
+      comments: string
+      properties: string
+      redactions: string
+      stamps: string
+      signatures: string
+      forms: string
+      closeSidebar: string
+      closeDetails: string
+      document: string
+      file: string
+      pageCount: string
+      mode: string
+      zoom: string
+      rotation: string
+      noComments: string
+      selectAnnotation: string
+    }
+    dialogs: {
+      documentProperties: string
+      keyboardShortcuts: string
+      close: string
+      download: string
+      print: string
+      search: string
+      closePanel: string
+      author: string
+    }
+    badge: {
+      pending: string
+      applyAll: string
+      clear: string
+    }
+  }
   surface: {
     noPdf: string
     opening: string
@@ -3142,6 +3272,136 @@ export const officeMessagesEn: OfficeMessages = {
       openLink: "Open link",
       annotationDetails: "Annotation details",
     },
+    editor: {
+      modes: {
+        view: "View",
+        annotate: "Annotate",
+        sign: "Sign",
+        forms: "Forms",
+        redact: "Redact",
+      },
+      toolbar: {
+        pagesSidebar: "Pages sidebar",
+        page: "Page",
+        of: "of",
+        currentPage: "Current page. Edit page number",
+        undo: "Undo",
+        redo: "Redo",
+        zoomOut: "Zoom out",
+        zoomIn: "Zoom in",
+        zoomLevel: "Zoom level",
+        rotateCounterclockwise: "Rotate counterclockwise",
+        rotateClockwise: "Rotate clockwise",
+        search: "Search",
+        searchPlaceholder: "Search",
+        searchAction: "Search",
+        detailsPanel: "Details panel",
+        download: "Download",
+        moreActions: "More actions",
+        fitWidth: "Fit width",
+        fitPage: "Fit page",
+      },
+      menu: {
+        openPdf: "Open PDF…",
+        download: "Download",
+        print: "Print…",
+        documentProperties: "Document properties…",
+        security: "Security…",
+        keyboardShortcuts: "Keyboard shortcuts",
+      },
+      tools: {
+        select: "Select",
+        handTool: "Hand tool",
+        zoomToArea: "Zoom to area",
+        captureArea: "Capture area as image",
+        highlight: "Highlight",
+        underline: "Underline",
+        strikethrough: "Strikethrough",
+        squiggly: "Squiggly",
+        pen: "Pen",
+        highlighterPen: "Highlighter pen",
+        textBox: "Text box",
+        callout: "Callout",
+        stickyNote: "Sticky note",
+        rectangle: "Rectangle",
+        ellipse: "Ellipse",
+        line: "Line",
+        arrow: "Arrow",
+        polyline: "Polyline",
+        polygon: "Polygon",
+        image: "Image",
+        linkArea: "Link area",
+        insertTextMark: "Insert text mark",
+        replaceTextMark: "Replace text mark",
+        rubberStamps: "Rubber stamps",
+        deleteSelected: "Delete selected",
+        comments: "Comments",
+        properties: "Properties",
+        redact: "Redact · Select text or drag an area",
+        markText: "Mark text",
+        markArea: "Mark area",
+        signature: "Signature",
+        initials: "Initials",
+        textField: "Text field",
+        checkbox: "Checkbox",
+        radioButton: "Radio button",
+        combobox: "Combobox",
+        listbox: "Listbox",
+      },
+      hints: {
+        selectTextToHighlight: "Select text to highlight",
+        selectTextToUnderline: "Select text to underline",
+        selectTextToStrikeThrough: "Select text to strike through",
+        selectTextForSquiggly: "Select text for a squiggly underline",
+        drawFreehand: "Draw freehand",
+        drawTranslucentHighlighter: "Draw a translucent highlighter stroke",
+        clickOrDragToAddText: "Click or drag to add text",
+        dragToAddCallout: "Drag to add a callout with a leader line",
+        clickToAddNote: "Click to add a note",
+        clickToAddPoints: "Click to add points, double-click to finish",
+        clickPageToPlaceImage: "Click the page to place an image",
+        dragToAddLink: "Drag to add a link rectangle",
+        selectTextInsertionPoint: "Select text to mark an insertion point",
+        selectTextReplacement: "Select text to mark it for replacement",
+      },
+      panels: {
+        pages: "Pages",
+        outline: "Outline",
+        files: "Files",
+        organize: "Organize",
+        comments: "Comments",
+        properties: "Properties",
+        redactions: "Redactions",
+        stamps: "Stamps",
+        signatures: "Signatures",
+        forms: "Forms",
+        closeSidebar: "Close sidebar",
+        closeDetails: "Close details",
+        document: "Document",
+        file: "File",
+        pageCount: "Pages",
+        mode: "Mode",
+        zoom: "Zoom",
+        rotation: "Rotation",
+        noComments: "No comments yet.",
+        selectAnnotation: "Select an annotation or form field to edit its properties.",
+      },
+      dialogs: {
+        documentProperties: "Document properties",
+        keyboardShortcuts: "Keyboard shortcuts",
+        close: "Close",
+        download: "Download",
+        print: "Print",
+        search: "Search",
+        closePanel: "Close panel",
+        author: "Author",
+      },
+      badge: {
+        pending: "{count} pending",
+        applyAll: "Apply all",
+        clear: "Clear",
+      },
+    },
     surface: {
       noPdf: "No PDF loaded",
       opening: "Opening PDF…",
@@ -4685,6 +4945,136 @@ export const officeMessagesZhCN: OfficeMessages = {
       linkActions: "链接预览",
       openLink: "打开链接",
       annotationDetails: "批注详情",
+    },
+    editor: {
+      modes: {
+        view: "查看",
+        annotate: "标注",
+        sign: "签名",
+        forms: "表单",
+        redact: "密文",
+      },
+      toolbar: {
+        pagesSidebar: "页面侧栏",
+        page: "第",
+        of: "页，共",
+        currentPage: "当前页。编辑页码",
+        undo: "撤销",
+        redo: "重做",
+        zoomOut: "缩小",
+        zoomIn: "放大",
+        zoomLevel: "缩放级别",
+        rotateCounterclockwise: "逆时针旋转",
+        rotateClockwise: "顺时针旋转",
+        search: "搜索",
+        searchPlaceholder: "搜索",
+        searchAction: "搜索",
+        detailsPanel: "详情面板",
+        download: "下载",
+        moreActions: "更多操作",
+        fitWidth: "适合宽度",
+        fitPage: "适合页面",
+      },
+      menu: {
+        openPdf: "打开 PDF…",
+        download: "下载",
+        print: "打印…",
+        documentProperties: "文档属性…",
+        security: "安全性…",
+        keyboardShortcuts: "键盘快捷键",
+      },
+      tools: {
+        select: "选择",
+        handTool: "抓手工具",
+        zoomToArea: "区域缩放",
+        captureArea: "截取区域为图片",
+        highlight: "高亮",
+        underline: "下划线",
+        strikethrough: "删除线",
+        squiggly: "波浪线",
+        pen: "画笔",
+        highlighterPen: "高亮笔",
+        textBox: "文本框",
+        callout: "标注框",
+        stickyNote: "便签",
+        rectangle: "矩形",
+        ellipse: "椭圆",
+        line: "直线",
+        arrow: "箭头",
+        polyline: "折线",
+        polygon: "多边形",
+        image: "图片",
+        linkArea: "链接区域",
+        insertTextMark: "插入文本标记",
+        replaceTextMark: "替换文本标记",
+        rubberStamps: "图章",
+        deleteSelected: "删除所选",
+        comments: "评论",
+        properties: "属性",
+        redact: "密文 · 选择文本或拖出区域",
+        markText: "标记文本",
+        markArea: "标记区域",
+        signature: "签名",
+        initials: "缩写签名",
+        textField: "文本字段",
+        checkbox: "复选框",
+        radioButton: "单选按钮",
+        combobox: "组合框",
+        listbox: "列表框",
+      },
+      hints: {
+        selectTextToHighlight: "选择要高亮的文本",
+        selectTextToUnderline: "选择要加下划线的文本",
+        selectTextToStrikeThrough: "选择要加删除线的文本",
+        selectTextForSquiggly: "选择要加波浪线的文本",
+        drawFreehand: "自由绘制",
+        drawTranslucentHighlighter: "绘制半透明高亮笔画",
+        clickOrDragToAddText: "单击或拖动添加文本",
+        dragToAddCallout: "拖动添加带引线的标注框",
+        clickToAddNote: "单击添加便签",
+        clickToAddPoints: "单击添加节点，双击完成",
+        clickPageToPlaceImage: "单击页面放置图片",
+        dragToAddLink: "拖动添加链接矩形",
+        selectTextInsertionPoint: "选择文本以标记插入点",
+        selectTextReplacement: "选择文本以标记替换",
+      },
+      panels: {
+        pages: "页面",
+        outline: "大纲",
+        files: "文件",
+        organize: "整理",
+        comments: "评论",
+        properties: "属性",
+        redactions: "密文",
+        stamps: "图章",
+        signatures: "签名",
+        forms: "表单",
+        closeSidebar: "关闭侧栏",
+        closeDetails: "关闭详情",
+        document: "文档",
+        file: "文件",
+        pageCount: "页数",
+        mode: "模式",
+        zoom: "缩放",
+        rotation: "旋转",
+        noComments: "暂无评论。",
+        selectAnnotation: "选择批注或表单字段以编辑属性。",
+      },
+      dialogs: {
+        documentProperties: "文档属性",
+        keyboardShortcuts: "键盘快捷键",
+        close: "关闭",
+        download: "下载",
+        print: "打印",
+        search: "搜索",
+        closePanel: "关闭面板",
+        author: "作者",
+      },
+      badge: {
+        pending: "{count} 项待处理",
+        applyAll: "全部应用",
+        clear: "清除",
+      },
     },
     surface: {
       noPdf: "未加载 PDF",

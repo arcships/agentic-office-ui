@@ -278,6 +278,189 @@
       ]
     },
     {
+      "id": "pdf-editor",
+      "title": "/pdf-editor vs /docs/components/pdf-editor",
+      "gateStatus": "blocking",
+      "ownerIssue": 250,
+      "referenceRoute": "/docs/components/pdf-editor",
+      "referenceSource": "apps/v4/components/pdf-editor-docs.tsx:100 (PdfEditorDemo) -> pdf-editor-preview-client.tsx (h-[720px], defaultMode annotate, defaultZoom fit-width)",
+      "subjectRoute": "#/pdf-editor",
+      "subjectSource": "apps/demo/src/pages/PdfEditorPage.vue -> packages/vue-pdf/src/components/PdfEditor.vue (default-mode annotate, default-zoom fit-width)",
+      "fixture": "sample-pdf",
+      "state": {
+        "mode": "annotate",
+        "zoom": "fit-width",
+        "sidebar": "closed",
+        "statusBar": false,
+        "locale": "en",
+        "note": "Both sides open the editor in its docs default: annotate mode, fit-width page, every side panel closed, no status bar, English copy, and the scroll area pinned to the document top for capture."
+      },
+      "gate": {
+        "fullPagePixels": false,
+        "chromePixels": true,
+        "geometry": true,
+        "consoleErrors": true,
+        "reason": "The page bitmap is produced by the product pinned EmbedPDF 2.14.4 while the reference runs 2.15.0, so its rasterisation is an environment difference (differences.pdf-editor-page-raster-renderer-version). The blocking gate covers the editor shell (chrome-only pixels), geometry landmarks and console errors; full-page pixels stay in the report as a diagnostic. See docs/testing/ui-parity-routes.md."
+      },
+      "reference": {
+        "url": "/route.html?route=pdf-editor&theme={theme}&doc=/fixtures/sample.pdf",
+        "ready": [
+          "[data-slot=\"pdf-editor\"][data-state=\"ready\"]",
+          "[data-pdf-editor-page=\"1\"]"
+        ],
+        "readyFunction": "() => document.querySelector('[data-slot=\"pdf-editor\"]')?.dataset.state === \"ready\" && !!document.querySelector('[data-pdf-editor-page=\"1\"]')",
+        "prepare": [
+          {
+            "action": "evaluate",
+            "reason": "The upstream scroller settles at a few pixels of scroll offset while the page raster mounts (4-12px depending on width). Capture the documented default document top on both sides instead of a transient layout-drift offset; this is a capture-state contract, not a product change.",
+            "script": "() => { const viewport = document.querySelector('[data-slot=\"pdf-editor-scroll-area\"] [data-slot=\"scroll-area-viewport\"]'); if (viewport) viewport.scrollTop = 0; }",
+            "settleMs": 120
+          }
+        ],
+        "regionSelector": "[data-slot=\"pdf-editor\"]",
+        "landmarks": {
+          "root": "[data-slot=\"pdf-editor\"]",
+          "toolbar": "[data-slot=\"pdf-editor-toolbar\"]",
+          "ribbon": "[data-slot=\"pdf-editor-ribbon\"]",
+          "viewport": "[data-slot=\"pdf-editor-scroll-area\"]",
+          "page1": "[data-pdf-editor-page=\"1\"]",
+          "page1Raster": "[data-pdf-editor-page=\"1\"] > img"
+        },
+        "masks": {
+          "chrome": [
+            "[data-pdf-editor-page]"
+          ]
+        }
+      },
+      "subject": {
+        "url": "/?theme={theme}&sample=sample.pdf&locale=en#/pdf-editor",
+        "ready": [
+          "[data-testid=\"pdf-editor-state\"][data-state=\"ready\"]",
+          "[data-testid=\"pdf-page-render\"]"
+        ],
+        "readyFunction": "() => document.querySelector('[data-testid=\"pdf-editor-state\"]')?.dataset.state === \"ready\" && document.querySelectorAll('[data-testid=\"pdf-page-render\"]').length > 0",
+        "prepare": [
+          {
+            "action": "evaluate",
+            "reason": "Pin the editor scroll area to the document top so both sides capture the same scroll state (the reference scroller drifts a few pixels while its page rasters mount).",
+            "script": "() => { const frame = document.querySelector('[data-testid=\"pdf-editor\"] .pdf-frame-wrap'); if (frame) frame.scrollTop = 0; }",
+            "settleMs": 120
+          },
+          {
+            "action": "evaluate",
+            "reason": "The demo nav and page scaffolding are excluded from the product region. Hide them before capture so the editor sits in the same 24px + 1px host shell as the reference route (editor top 25px, inside the viewport).",
+            "script": "() => { const nav = document.querySelector(\".nav\"); if (nav) nav.style.display = \"none\"; const page = document.querySelector('[data-testid=\"pdf-editor-page\"]'); if (!page) return; for (const child of [...page.children]) { if (!child.classList.contains(\"viewer-container\")) child.style.display = \"none\"; } }",
+            "settleMs": 120
+          },
+          {
+            "action": "evaluate",
+            "reason": "The demo page text metrics can leave the editor on a fractional CSS pixel at some widths. Add the remainder to the page top padding so the product region starts on an integer CSS pixel. This is capture scaffolding, not a product change.",
+            "script": "() => { const region = document.querySelector('[data-testid=\"pdf-editor\"]'); const page = document.querySelector('[data-testid=\"pdf-editor-page\"]'); if (!region || !page) return; const top = region.getBoundingClientRect().top; const fraction = top - Math.floor(top); if (fraction > 0.001) { const padding = Number.parseFloat(getComputedStyle(page).paddingTop) || 0; page.style.paddingTop = `${padding + 1 - fraction}px`; } }",
+            "settleMs": 120
+          }
+        ],
+        "defaults": {
+          "mode": "annotate",
+          "zoom": "fit-width",
+          "sidebar": "closed",
+          "statusBar": "hidden",
+          "source": "packages/vue-pdf/src/components/PdfEditor.vue starts with every side panel closed and maps defaultMode annotate to the properties detail panel only after a user mode switch; the initial capture therefore shows the toolbar, ribbon and page canvas. apps/demo/src/pages/PdfEditorPage.vue passes default-mode=\"annotate\" and default-zoom=\"fit-width\"."
+        },
+        "regionSelector": "[data-testid=\"pdf-editor\"]",
+        "regionMarker": "[data-route-region=\"editor\"]",
+        "landmarks": {
+          "root": "[data-testid=\"pdf-editor\"]",
+          "toolbar": "[data-slot=\"pdf-editor-toolbar\"]",
+          "ribbon": "[data-slot=\"pdf-editor-ribbon\"]",
+          "viewport": "[data-testid=\"pdf-editor\"] .pdf-frame-wrap",
+          "page1": "[data-testid=\"pdf-page-render\"]",
+          "page1Raster": "[data-testid=\"pdf-page-image\"]"
+        },
+        "masks": {
+          "chrome": [
+            "[data-testid=\"pdf-page\"]",
+            "[data-testid=\"pdf-page-placeholder\"]"
+          ]
+        }
+      },
+      "region": {
+        "heightPx": 720,
+        "heightSource": "apps/v4/components/pdf-editor-preview-client.tsx:18 (className=\"h-[720px]\")",
+        "widthRule": "100% of the page content box: 24px page padding + 1200px max width + 1px region frame, reproduced identically on both sides",
+        "hostShell": {
+          "paddingPx": 24,
+          "maxWidthPx": 1200,
+          "frameBorderPx": 1
+        }
+      },
+      "landmarkTolerance": {
+        "root": 0,
+        "toolbar": 0,
+        "ribbon": 0,
+        "viewport": 0,
+        "page1": 1,
+        "page1Raster": 3
+      },
+      "exclusions": [
+        {
+          "scope": "reference",
+          "selector": "[data-slot=\"code\"]",
+          "category": "demo-scaffolding",
+          "reason": "The docs page renders a usage code block under the preview; the product region ends at [data-slot=\"pdf-editor\"]."
+        },
+        {
+          "scope": "reference",
+          "selector": "[data-slot=\"component-preview\"]",
+          "category": "demo-scaffolding",
+          "reason": "Docs preview card (rounded border, page margins) wraps the product component; the harness reproduces only its box metrics so both regions receive the same width."
+        },
+        {
+          "scope": "subject",
+          "selector": ".nav",
+          "category": "demo-scaffolding",
+          "reason": "Global demo navigation above the page. The capture hides it so the product region sits in the reference host shell instead of below a sticky nav."
+        },
+        {
+          "scope": "subject",
+          "selector": "[data-testid=\"pdf-editor-page\"] > :not(.viewer-container)",
+          "category": "demo-scaffolding",
+          "reason": "Demo-only page header, sample/status grid and runtime diagnostics; the upstream docs page has none of them."
+        },
+        {
+          "scope": "subject",
+          "selector": "[data-route-region=\"editor\"]",
+          "category": "demo-scaffolding",
+          "reason": "Demo frame (1px border, radius, overflow) that wraps the editor; only its box metrics are reproduced on the reference side."
+        }
+      ],
+      "differences": [
+        {
+          "id": "pdf-editor-page-raster-renderer-version",
+          "category": "environment",
+          "blocking": false,
+          "status": "accepted",
+          "evidence": "packages/vue-pdf/package.json pins @embedpdf/* 2.14.4; the reference app uses @embedpdf/* 2.15.0 (tools/extend-reference/package.json).",
+          "impact": "The page bitmap rasterisation (text hinting, tiling, page-size rounding) can differ even when both sides paint the same PDF bytes. The blocking editor gate therefore covers chrome-only pixels plus geometry, and keeps full-page pixels as a diagnostic."
+        },
+        {
+          "id": "pdf-editor-page-raster-size-rounding",
+          "category": "product-component",
+          "blocking": false,
+          "status": "open",
+          "evidence": "Reference `[data-pdf-editor-page=\"1\"]` is a 1px transparent-border box (border-box), so its inner raster image is inset 1px and 2px smaller (1099.84 x 1556.33); the subject page image is the full 1102 x 1558.5 box. The page1 landmark stays within 1px; the raster landmark needs the documented 3px border/content-box budget and stays masked out of the chrome gate.",
+          "impact": "Sub-pixel rounding of the fit-width page size; stays inside the 1px page landmark budget and is masked out of the chrome gate."
+        }
+      ],
+      "notes": [
+        "First route installation for #250. The reference app vendors the pinned pdf-editor.tsx plus dialogs/panels/properties/shared/workspace and the 25 EmbedPDF 2.15.0 editor plugins; the subject composes PdfEditor.vue over the shipped PdfViewer raster pipeline.",
+        "Chrome-only pixels, landmarks and console errors block; full-page pixels stay diagnostic for the same EmbedPDF version reason as /pdf-viewer."
+      ],
+      "pixelTolerance": {
+        "maxChannelDelta": 3,
+        "reason": "The editor shell is a Vue/DOM composition of the same tokens and icon paths as the upstream React/Tailwind tree; at 2x DPR the remaining differences are single-channel 3-unit anti-aliasing edges. The upstream ScrollArea mask is reproduced unconditionally so text uses grayscale AA like the reference. The global 0.1% ratio and 2x2 contiguous-block allowance stay in force; geometry, layout and landmarks keep the shared 0px/1px/3px budget."
+      }
+    },
+    {
       "id": "xlsx-viewer",
       "title": "/xlsx-viewer vs /docs/components/xlsx-viewer",
       "gateStatus": "report-only",

@@ -3,6 +3,52 @@ import type { PdfPasswordHandler, PdfRenderRuntime } from "./pdf/pdf-render-runt
 import type { PdfPageLayout } from "./pdf/pdf-page-layout"
 import type { OfficeLocale, OfficeMessagesOverride } from "@arcships/office-interaction"
 
+export type PdfZoomLevel = number | "fit-width" | "fit-page"
+
+export type PdfEditorMode = "view" | "annotate" | "sign" | "forms" | "redact"
+
+export type PdfEditorLeftPanel = "thumbnails" | "outline" | "attachments" | "pages"
+
+export type PdfEditorRightPanel =
+  | "properties"
+  | "comments"
+  | "redactions"
+  | "stamps"
+  | "signatures"
+  | "forms"
+
+export interface PdfEditorFeatureFlags {
+  annotate?: boolean
+  forms?: boolean
+  sign?: boolean
+  redact?: boolean
+  stamps?: boolean
+  capture?: boolean
+  print?: boolean
+  fullscreen?: boolean
+  security?: boolean
+}
+
+export interface PdfEditorProps {
+  /** A path, URL, PDF data URL, or raw base64 string. */
+  src?: string
+  /** URL policy for remote sources. Defaults to the current origin. */
+  urlPolicy?: PdfUrlPolicy
+  fileName?: string
+  className?: string
+  defaultZoom?: PdfZoomLevel
+  defaultMode?: PdfEditorMode
+  /** Author written into new annotations. Defaults to "Guest". */
+  annotationAuthor?: string
+  /** Turn individual editing capabilities off. */
+  features?: PdfEditorFeatureFlags
+  showToolbar?: boolean
+  showUpload?: boolean
+  showDownload?: boolean
+  isDark?: boolean
+  locale?: PdfViewerProps["locale"]
+}
+
 export interface PdfViewerProps {
   src?: string
   /** Preferred source input. When both source and src are set, source wins. */
@@ -20,7 +66,11 @@ export interface PdfViewerProps {
   /** Invoked when an encrypted PDF needs a password. */
   onPassword?: PdfPasswordHandler
   fileName?: string
-  defaultZoom?: number
+  defaultZoom?: PdfZoomLevel
+  /** Minimum interactive zoom factor. Defaults to 0.5. */
+  minZoom?: number
+  /** Maximum interactive zoom factor. Defaults to 2. */
+  maxZoom?: number
   /**
    * Page layout: `continuous` scrolling, `single` page at a time, or two-page
    * `spread`s. Defaults to `single`. Switching modes keeps the active page.

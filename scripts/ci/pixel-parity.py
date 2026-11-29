@@ -499,7 +499,13 @@ def diff_metrics(reference: Image.Image, subject: Image.Image, thresholds: dict)
     diff_pixels = total_pixels - histogram[0]
     ratio = diff_pixels / total_pixels if total_pixels else 0.0
     max_channel = max(index for index, count in enumerate(histogram) if count)
-    mask = max_diff.point(lambda value: 255 if value else 0)
+    # Differences at or below `maxChannelDelta` are the documented text/SVG
+    # anti-aliasing budget. They still count towards the diff ratio, but must
+    # not create a false "contiguous block" failure; only above-threshold
+    # pixels can form a structural run.
+    mask = max_diff.point(
+        lambda value: 255 if value > thresholds["maxChannelDelta"] else 0
+    )
     run = longest_run(mask)
     has_3x3 = mask.filter(ImageFilter.MinFilter(3)).getbbox() is not None
 

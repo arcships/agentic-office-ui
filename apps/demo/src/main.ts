@@ -31,6 +31,7 @@ const router = createRouter({
     { path: "/pptx-headless", component: () => import("./pages/PptxHeadlessPage.vue") },
     { path: "/pdf-surface", component: () => import("./pages/PdfSurfacePage.vue") },
     { path: "/pdf-viewer", component: () => import("./pages/PdfViewerPage.vue") },
+    { path: "/pdf-editor", component: () => import("./pages/PdfEditorPage.vue") },
     { path: "/components", component: () => import("./pages/ComponentsPage.vue") },
     { path: "/file-components", component: () => import("./pages/FileComponentsPage.vue") },
     { path: "/file-system", component: () => import("./pages/FileSystemPage.vue") },
