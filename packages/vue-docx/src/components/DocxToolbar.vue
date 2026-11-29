@@ -38,20 +38,6 @@
             @click="controller.setDocumentTheme(controller.documentTheme === 'light' ? 'dark' : 'light')"
           />
 
-        <OfficeToolbarSeparator />
-
-        <OfficeToolbarGroup gap="sm" class="docx-toolbar-zoom">
-          <OfficeZoomControl
-            :model-value="zoomPercent"
-            :options="zoomSelectOptions"
-            :show-fit="false"
-            :native-select="true"
-            select-test-id="editor-zoom"
-            :select-title="m.docx.editor.zoom"
-            :label="m.docx.editor.zoom"
-            @update:model-value="onZoomValue"
-          />
-        </OfficeToolbarGroup>
           <OfficeToolbarSeparator />
           <OfficeIconButton
             variant="ghost"
@@ -120,8 +106,11 @@
       </template>
     </OfficeToolbar>
 
-    <fieldset class="docx-toolbar-shell__formatting" :disabled="readOnly">
+    <div class="docx-toolbar-shell__formatting">
       <OfficeToolbar class="docx-toolbar">
+        <!-- Formatting controls disable as a group in read-only; the zoom
+             cluster stays outside so the reader can still scale the page. -->
+        <fieldset class="docx-toolbar-fields" :disabled="readOnly">
         <!-- Undo/Redo -->
         <OfficeToolbarGroup gap="sm">
           <OfficeButton
@@ -656,8 +645,23 @@
           >⌫</OfficeButton>
           <OfficeButton data-testid="editor-table-delete" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.deleteTable" @click="deleteSelectedTable()">T×</OfficeButton>
         </OfficeToolbarGroup>
+        </fieldset>
+        <OfficeToolbarSeparator />
+
+        <OfficeToolbarGroup gap="sm" class="docx-toolbar-zoom">
+          <OfficeZoomControl
+            :model-value="zoomPercent"
+            :options="zoomSelectOptions"
+            :show-fit="false"
+            :native-select="true"
+            select-test-id="editor-zoom"
+            :select-title="m.docx.editor.zoom"
+            :label="m.docx.editor.zoom"
+            @update:model-value="onZoomValue"
+          />
+        </OfficeToolbarGroup>
       </OfficeToolbar>
-    </fieldset>
+    </div>
 
     <DocxPageSetupDialog
       v-if="pageSetupOpen"
@@ -1225,6 +1229,17 @@ function onImport(): void {
   flex: 0 0 auto;
 }
 .docx-toolbar-shell__formatting {
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+/* `display: contents` keeps the disabled fieldset a DOM-only wrapper: its
+   controls stay flex items of the row, while the zoom cluster sits outside it
+   and keeps working in read-only. */
+.docx-toolbar-fields {
+  display: contents;
   border: 0;
   margin: 0;
   min-inline-size: 0;

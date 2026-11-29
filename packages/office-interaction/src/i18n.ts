@@ -263,6 +263,10 @@ export interface OfficeDocxMessages {
   }
   toolbar: {
     sidebarToggle: string
+    /** Viewer label (upstream `Toggle thumbnails`). */
+    toggleThumbnails: string
+    /** Viewer label for the actions trigger (upstream `Open DOCX actions`). */
+    openActions: string
     pageThumbnails: string
     searchPlaceholder: string
     trackedChanges: string
@@ -1996,6 +2000,8 @@ export const officeMessagesEn: OfficeMessages = {
     },
     toolbar: {
       sidebarToggle: "Toggle page thumbnails",
+      toggleThumbnails: "Toggle thumbnails",
+      openActions: "Open DOCX actions",
       pageThumbnails: "Page thumbnails",
       searchPlaceholder: "Search document",
       trackedChanges: "Tracked changes",
@@ -3536,6 +3542,8 @@ export const officeMessagesZhCN: OfficeMessages = {
     },
     toolbar: {
       sidebarToggle: "显示或隐藏页面缩略图",
+      toggleThumbnails: "显示或隐藏缩略图",
+      openActions: "打开 DOCX 操作",
       pageThumbnails: "页面缩略图",
       searchPlaceholder: "搜索文档",
       trackedChanges: "修订",

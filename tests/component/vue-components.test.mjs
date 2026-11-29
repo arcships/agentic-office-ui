@@ -354,7 +354,8 @@ test("DocxViewer resolves locale and host message overrides for visible copy and
   assert.match(textContent(zh.root), /未打开文档/);
   assert.equal(
     findByTestId(zh.root, "docx-sidebar-toggle").props["aria-label"],
-    "显示或隐藏页面缩略图",
+    // Upstream viewer label (`Toggle thumbnails`); the zh catalog follows it.
+    "显示或隐藏缩略图",
   );
   assert.deepEqual(zh.warnings, []);
   zh.app.unmount();
