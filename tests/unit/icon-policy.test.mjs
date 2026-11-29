@@ -389,7 +389,8 @@ test("the repository ledger matches the real icon imports", () => {
   );
   const chromeFiles = parityFiles.filter((entry) => entry.track === "office-chrome");
 
-  // #180: the viewer chrome subset that motivated the policy is exactly these five.
+  // #180 froze the viewer chrome subset; #226 moved the shared zoom cluster out
+  // of XlsxToolbar into its own component so the editor row can reuse it.
   assert.deepEqual(
     chromeFiles.map((entry) => entry.file).sort(),
     [
@@ -398,6 +399,7 @@ test("the repository ledger matches the real icon imports", () => {
       "packages/vue-pptx/src/PptxViewerToolbar.vue",
       "packages/vue-xlsx/src/components/XlsxRibbon.vue",
       "packages/vue-xlsx/src/components/XlsxToolbar.vue",
+      "packages/vue-xlsx/src/components/XlsxZoomCluster.vue",
     ],
   );
   assert.ok(parityFiles.every((entry) => entry.surface && entry.upstreamSource));

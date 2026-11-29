@@ -30,8 +30,48 @@
 
         <OfficeToolbarSeparator class="xlsx-ribbon__separator" />
 
-        <OfficeToolbarGroup gap="sm" class="xlsx-ribbon__group">
+        <OfficeToolbarGroup gap="sm" class="xlsx-ribbon__group xlsx-ribbon__clipboard">
+          <!--
+            Editor chrome (upstream `EditorToolbar` row): the clipboard commands
+            are glyphs, so the row stays a glyph row instead of mixing text
+            buttons into the icon clusters. The default row keeps its labels.
+          -->
+          <template v-if="isEditorChrome">
+            <OfficeIconButton
+              data-testid="xlsx-ribbon-cut"
+              class="xlsx-ribbon__icon-button"
+              :label="m.xlsx.ribbon.cut"
+              size="icon-sm"
+              :disabled="controlsDisabled || !hasSelection"
+              @click="cutSelection"
+            ><HugeIcon :icon="ScissorIcon" class="xlsx-ribbon__icon" /></OfficeIconButton>
+            <OfficeIconButton
+              data-testid="xlsx-ribbon-copy"
+              class="xlsx-ribbon__icon-button"
+              :label="m.xlsx.ribbon.copy"
+              size="icon-sm"
+              :disabled="controlsDisabled || !hasSelection"
+              @click="copySelection"
+            ><HugeIcon :icon="Copy01Icon" class="xlsx-ribbon__icon" /></OfficeIconButton>
+            <OfficeIconButton
+              data-testid="xlsx-ribbon-paste"
+              class="xlsx-ribbon__icon-button"
+              :label="m.xlsx.ribbon.paste"
+              size="icon-sm"
+              :disabled="controlsDisabled || !hasActiveCell"
+              @click="controller.pasteFromClipboard()"
+            ><HugeIcon :icon="ClipboardPasteIcon" class="xlsx-ribbon__icon" /></OfficeIconButton>
+            <OfficeIconButton
+              data-testid="xlsx-ribbon-paste-special"
+              class="xlsx-ribbon__icon-button"
+              :label="m.xlsx.ribbon.pasteSpecial"
+              size="icon-sm"
+              :disabled="controlsDisabled || !hasSelection"
+              @click="emit('authoring', 'pasteSpecial')"
+            ><HugeIcon :icon="ClipboardIcon" class="xlsx-ribbon__icon" /></OfficeIconButton>
+          </template>
           <OfficeButton
+            v-if="!isEditorChrome"
             data-testid="xlsx-ribbon-cut"
             class="xlsx-ribbon__action-button"
             variant="ghost"
@@ -41,6 +81,7 @@
             @click="cutSelection"
           >{{ m.xlsx.ribbon.cut }}</OfficeButton>
           <OfficeButton
+            v-if="!isEditorChrome"
             data-testid="xlsx-ribbon-copy"
             class="xlsx-ribbon__action-button"
             variant="ghost"
@@ -50,6 +91,7 @@
             @click="copySelection"
           >{{ m.xlsx.ribbon.copy }}</OfficeButton>
           <OfficeButton
+            v-if="!isEditorChrome"
             data-testid="xlsx-ribbon-paste"
             class="xlsx-ribbon__action-button"
             variant="ghost"
@@ -59,6 +101,7 @@
             @click="controller.pasteFromClipboard()"
           >{{ m.xlsx.ribbon.paste }}</OfficeButton>
           <OfficeButton
+            v-if="!isEditorChrome"
             data-testid="xlsx-ribbon-paste-special"
             class="xlsx-ribbon__action-button"
             variant="ghost"
@@ -71,7 +114,7 @@
 
         <OfficeToolbarSeparator class="xlsx-ribbon__separator" />
 
-        <OfficeToolbarGroup gap="sm" class="xlsx-ribbon__group">
+        <OfficeToolbarGroup gap="sm" class="xlsx-ribbon__group xlsx-ribbon__structure">
           <OfficeIconButton
             class="xlsx-ribbon__icon-button"
             data-testid="xlsx-ribbon-insert-row-above"
@@ -298,6 +341,7 @@
             @click="applyStyle(numberFormats.percent)"
           ><span aria-hidden="true">%</span></OfficeIconButton>
           <OfficeButton
+            v-if="!isEditorChrome"
             data-testid="xlsx-ribbon-number-format"
             class="xlsx-ribbon__action-button"
             variant="ghost"
@@ -311,23 +355,52 @@
         <OfficeToolbarSeparator class="xlsx-ribbon__separator" />
 
         <OfficeToolbarGroup gap="sm" class="xlsx-ribbon__group">
-          <OfficeButton
-            data-testid="xlsx-ribbon-merge-center"
-            class="xlsx-ribbon__action-button"
-            variant="ghost"
-            size="sm"
-            :title="m.xlsx.ribbon.mergeAndCenter"
+          <!--
+            Upstream `EditorToolbar` renders one `Merge & Center` dropdown whose
+            menu holds merge, merge across and unmerge, instead of two labels.
+          -->
+          <OfficeDropdownMenu
+            v-if="isEditorChrome"
+            :items="mergeMenuItems"
             :disabled="controlsDisabled || !hasSelection"
-            @click="mergeAndCenter"
-          >{{ m.xlsx.ribbon.mergeAndCenter }}</OfficeButton>
-          <OfficeButton
-            data-testid="xlsx-ribbon-unmerge"
-            class="xlsx-ribbon__action-button"
-            variant="ghost"
-            size="sm"
-            :disabled="controlsDisabled || !hasSelection"
-            @click="controller.unmergeSelection()"
-          >{{ m.xlsx.ribbon.unmerge }}</OfficeButton>
+            :side-offset="4"
+            content-test-id="xlsx-ribbon-merge-menu"
+            :menu-label="m.xlsx.ribbon.mergeAndCenter"
+          >
+            <template #trigger>
+              <button
+                type="button"
+                class="xlsx-ribbon__merge-button"
+                data-testid="xlsx-ribbon-merge-center"
+                :title="m.xlsx.ribbon.mergeAndCenter"
+                :disabled="controlsDisabled || !hasSelection"
+                :aria-label="m.xlsx.ribbon.mergeAndCenter"
+              >
+                <HugeIcon :icon="PathfinderMergeIcon" class="xlsx-ribbon__icon" />
+                <span>{{ m.xlsx.ribbon.mergeAndCenter }}</span>
+                <OfficeIcon name="chevron-down" class="xlsx-ribbon__merge-chevron" />
+              </button>
+            </template>
+          </OfficeDropdownMenu>
+          <template v-else>
+            <OfficeButton
+              data-testid="xlsx-ribbon-merge-center"
+              class="xlsx-ribbon__action-button"
+              variant="ghost"
+              size="sm"
+              :title="m.xlsx.ribbon.mergeAndCenter"
+              :disabled="controlsDisabled || !hasSelection"
+              @click="mergeAndCenter"
+            >{{ m.xlsx.ribbon.mergeAndCenter }}</OfficeButton>
+            <OfficeButton
+              data-testid="xlsx-ribbon-unmerge"
+              class="xlsx-ribbon__action-button"
+              variant="ghost"
+              size="sm"
+              :disabled="controlsDisabled || !hasSelection"
+              @click="controller.unmergeSelection()"
+            >{{ m.xlsx.ribbon.unmerge }}</OfficeButton>
+          </template>
           <select
             data-testid="xlsx-ribbon-border-preset"
             class="office-ui xlsx-ribbon__select xlsx-ribbon__borders"
@@ -356,7 +429,7 @@
 
         <OfficeToolbarSeparator class="xlsx-ribbon__separator" />
 
-        <OfficeToolbarGroup gap="sm" class="xlsx-ribbon__group" data-testid="xlsx-ribbon-authoring">
+        <OfficeToolbarGroup gap="sm" class="xlsx-ribbon__group xlsx-ribbon__authoring" data-testid="xlsx-ribbon-authoring">
           <OfficeIconButton
             class="xlsx-ribbon__icon-button"
             data-testid="xlsx-ribbon-chart"
@@ -416,6 +489,7 @@
             @click="toggleFreeze"
           ><HugeIcon :icon="SnowflakeIcon" class="xlsx-ribbon__icon" /></OfficeIconButton>
           <OfficeButton
+            v-if="!isEditorChrome"
             data-testid="xlsx-ribbon-names"
             class="xlsx-ribbon__action-button"
             variant="ghost"
@@ -425,6 +499,7 @@
             @click="emit('authoring', 'names')"
           >{{ m.xlsx.ribbon.nameManager }}</OfficeButton>
           <OfficeButton
+            v-if="!isEditorChrome"
             data-testid="xlsx-ribbon-page-setup"
             class="xlsx-ribbon__action-button"
             variant="ghost"
@@ -435,10 +510,53 @@
           >{{ m.xlsx.authoring.pageSetup.title }}</OfficeButton>
         </OfficeToolbarGroup>
 
-        <label class="xlsx-ribbon__readonly" :title="m.xlsx.ribbon.readOnlyTitle">
+        <label v-if="!isEditorChrome" class="xlsx-ribbon__readonly" :title="m.xlsx.ribbon.readOnlyTitle">
           <input data-testid="xlsx-ribbon-read-only" type="checkbox" :checked="isReadOnly" @change="emit('update:readOnly', ($event.target as HTMLInputElement).checked)" />
           <span>{{ m.common.readOnly }}</span>
         </label>
+
+        <!--
+          Editor chrome, upstream `EditorToolbar` second line: add/remove sheet,
+          the active-sheet selector and the zoom cluster. The app bar no longer
+          renders zoom, so the row owns it.
+        -->
+        <template v-if="isEditorChrome">
+          <div class="xlsx-ribbon__editor-tail">
+          <OfficeToolbarSeparator class="xlsx-ribbon__separator" />
+          <OfficeToolbarGroup gap="sm" class="xlsx-ribbon__group" data-testid="xlsx-ribbon-sheets">
+            <OfficeIconButton
+              data-testid="xlsx-ribbon-add-sheet"
+              class="xlsx-ribbon__icon-button"
+              :label="m.xlsx.toolbar.addSheet"
+              size="icon-sm"
+              :disabled="controlsDisabled"
+              @click="controller.addSheet()"
+            ><HugeIcon :icon="Add01Icon" class="xlsx-ribbon__icon" /></OfficeIconButton>
+            <OfficeIconButton
+              data-testid="xlsx-ribbon-remove-sheet"
+              class="xlsx-ribbon__icon-button"
+              :label="m.xlsx.toolbar.removeSheet"
+              size="icon-sm"
+              :disabled="controlsDisabled || sheetTabs.length <= 1"
+              @click="controller.removeActiveSheet()"
+            ><HugeIcon :icon="Delete02Icon" class="xlsx-ribbon__icon" /></OfficeIconButton>
+            <span class="xlsx-ribbon__sheet-select-wrap">
+              <select
+                class="office-ui xlsx-ribbon__select xlsx-ribbon__sheet-select"
+                data-testid="xlsx-ribbon-sheet-select"
+                :aria-label="m.xlsx.toolbar.activeSheet"
+                :value="String(controller.activeTabIndex)"
+                :disabled="controlsDisabled"
+                @change="selectSheetTab"
+              >
+                <option v-for="(tab, index) in sheetTabs" :key="`${tab.kind}:${tab.name}:${index}`" :value="String(index)">{{ tab.name }}</option>
+              </select>
+            </span>
+          </OfficeToolbarGroup>
+          <OfficeToolbarSeparator class="xlsx-ribbon__separator" />
+          <XlsxZoomCluster :controller="controller" />
+          </div>
+        </template>
       </OfficeToolbarGroup>
     </OfficeToolbar>
   </OfficeThemeProvider>
@@ -459,6 +577,11 @@ import {
   DeleteRowIcon,
   Grid2X2Icon,
   InsertRowDownIcon,
+  Add01Icon,
+  ClipboardIcon,
+  ClipboardPasteIcon,
+  Copy01Icon,
+  Delete02Icon,
   InsertRowUpIcon,
   Link02Icon,
   PaintBucketIcon,
@@ -472,6 +595,8 @@ import {
   TextItalicIcon,
   TextStrikethroughIcon,
   TextUnderlineIcon,
+  PathfinderMergeIcon,
+  ScissorIcon,
   TextWrapIcon,
   Undo02Icon,
 } from "@hugeicons/core-free-icons";
@@ -488,32 +613,54 @@ import {
 import {
   HugeIcon,
   OfficeButton,
+  OfficeDropdownMenu,
+  OfficeIcon,
   OfficeIconButton,
   OfficeThemeProvider,
   OfficeToolbar,
   OfficeToolbarGroup,
   OfficeToolbarSeparator,
+  type OfficeMenuEntry,
 } from "@arcships/vue-ui";
 import { classifyNumberFormat } from "../composables/cell-input";
 import { DEFAULT_BORDER_COLOR_HEX, XLSX_BORDER_PRESETS } from "../composables/border-presets";
 import { useXlsxMessages } from "../i18n";
 import type { XlsxAuthoringDialogKind } from "./authoring-dialog";
+import XlsxZoomCluster from "./XlsxZoomCluster.vue";
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   controller: XlsxViewerController;
   isDark?: boolean;
   readOnly?: boolean;
-}>();
+  /**
+   * `viewer` (default) is the full workbook ribbon (clipboard labels, name
+   * manager, page setup, read-only switch). `editor` is the upstream `EditorToolbar` row: every
+   * formatting cluster is glyphs, merge is one dropdown, and the commands the
+   * upstream app bar keeps in its overflow menu (name manager, page setup,
+   * number format) plus the read-only switch leave the row. It also appends the
+   * sheet cluster and the zoom cluster the editor app bar no longer shows.
+   */
+  variant?: "viewer" | "editor";
+}>(), {
+  isDark: false,
+  readOnly: undefined,
+  variant: "viewer",
+});
 
 const emit = defineEmits<{
   authoring: [kind: XlsxAuthoringDialogKind];
   "update:readOnly": [value: boolean];
 }>();
 
+const isEditorChrome = computed(() => props.variant === "editor");
+
 const fontSizes = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48];
-const ribbonClasses = computed(() =>
-  props.isDark ? "xlsx-ribbon xlsx-ribbon--dark" : "xlsx-ribbon",
-);
+const ribbonClasses = computed(() => {
+  const classes = ["xlsx-ribbon"];
+  if (props.isDark) classes.push("xlsx-ribbon--dark");
+  if (isEditorChrome.value) classes.push("xlsx-ribbon--editor");
+  return classes.join(" ");
+});
 const m = useXlsxMessages();
 const textColor = ref("#18181b");
 const fillColor = ref("#fff2cc");
@@ -696,6 +843,55 @@ function mergeAndCenter(): void {
   props.controller.mergeAndCenterSelection?.();
 }
 
+/**
+ * Editor merge dropdown (upstream `Merge & Center` split button): merge and
+ * centre, merge across a multi-column selection, and unmerge.
+ */
+const mergeMenuItems = computed<OfficeMenuEntry[]>(() => {
+  const disabled = controlsDisabled.value || !hasSelection.value;
+  return [
+    {
+      type: "item",
+      id: "merge-and-center",
+      label: m.value.xlsx.ribbon.mergeAndCenter,
+      testId: "xlsx-ribbon-merge-and-center",
+      disabled,
+      onSelect: () => mergeAndCenter(),
+    },
+    {
+      type: "item",
+      id: "merge-across",
+      label: m.value.xlsx.ribbon.mergeAcross,
+      testId: "xlsx-ribbon-merge-across",
+      disabled,
+      onSelect: () => {
+        if (isReadOnly.value) return;
+        props.controller.mergeAcrossSelection?.();
+      },
+    },
+    { type: "separator" },
+    {
+      type: "item",
+      id: "unmerge",
+      label: m.value.xlsx.ribbon.unmerge,
+      testId: "xlsx-ribbon-unmerge",
+      disabled,
+      onSelect: () => {
+        if (isReadOnly.value) return;
+        props.controller.unmergeSelection();
+      },
+    },
+  ];
+});
+
+/** Editor sheet row: switch the active tab through the row's own selector. */
+const sheetTabs = computed(() => props.controller.tabs ?? []);
+
+function selectSheetTab(event: Event): void {
+  const value = Number((event.target as HTMLSelectElement).value);
+  if (Number.isFinite(value)) props.controller.setActiveTabIndex(value);
+}
+
 function copySelection(): void {
   if (isReadOnly.value) return;
   void props.controller.copySelectionToClipboard?.();
@@ -786,6 +982,89 @@ function deleteColumn(): void {
 .xlsx-ribbon__size { inline-size: 52px; }
 .xlsx-ribbon__number { inline-size: 92px; }
 .xlsx-ribbon__borders { inline-size: 104px; }
+
+/*
+ * Editor chrome: the merge split button mirrors the upstream `Merge & Center`
+ * trigger (glyph + label + chevron), and the sheet selector is the 150px
+ * `SelectTrigger` of the editor's sheet row.
+ */
+.xlsx-ribbon__merge-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  block-size: 28px;
+  padding: 0 8px;
+  border: var(--office-border-width) solid transparent;
+  border-radius: var(--office-radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.xlsx-ribbon__merge-button:hover:not(:disabled) {
+  background: var(--office-accent);
+}
+
+.xlsx-ribbon__merge-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.xlsx-ribbon__merge-chevron {
+  inline-size: 14px;
+  block-size: 14px;
+  opacity: 0.7;
+}
+
+.xlsx-ribbon__sheet-select-wrap {
+  display: inline-flex;
+  min-inline-size: 150px;
+}
+
+.xlsx-ribbon__sheet-select {
+  inline-size: 150px;
+  min-inline-size: 150px;
+  block-size: 28px;
+}
+
+.xlsx-ribbon--editor {
+  /* Upstream `EditorToolbar` row: 48 px minimum, 8 px cluster gap. */
+  --office-ui-toolbar-min-height: 3rem;
+  border-block-start: 0;
+  border-block-end: var(--office-border-width) solid var(--office-border);
+}
+
+/*
+ * Upstream's first line is the formatting row: undo/redo, font, B/I/U/S,
+ * colours, alignment, number format, merge and borders. The workbook commands
+ * this repository adds on top of the upstream editor (clipboard and row/column
+ * structure) are pushed behind that row with flex `order`, so the visible first
+ * line keeps the reference's order and those clusters wrap onto the second line
+ * next to the authoring, sheet and zoom clusters. The default row keeps its DOM
+ * order (both classes only get an order under `--editor`).
+ */
+.xlsx-ribbon--editor .xlsx-ribbon__controls > .xlsx-ribbon__clipboard,
+.xlsx-ribbon--editor .xlsx-ribbon__controls > .xlsx-ribbon__structure,
+.xlsx-ribbon--editor .xlsx-ribbon__controls > .xlsx-ribbon__clipboard + .xlsx-ribbon__separator,
+.xlsx-ribbon--editor .xlsx-ribbon__controls > .xlsx-ribbon__structure + .xlsx-ribbon__separator {
+  order: 1;
+}
+
+.xlsx-ribbon--editor .xlsx-ribbon__controls > .xlsx-ribbon__authoring,
+.xlsx-ribbon--editor .xlsx-ribbon__controls > .xlsx-ribbon__authoring + .xlsx-ribbon__separator,
+.xlsx-ribbon--editor .xlsx-ribbon__controls > .xlsx-ribbon__editor-tail {
+  order: 2;
+}
+
+.xlsx-ribbon__editor-tail {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--office-ui-space-2, 0.5rem);
+  min-inline-size: 0;
+}
 
 .xlsx-ribbon__text-button span {
   font-size: var(--office-text-sm);

@@ -23,6 +23,7 @@ import {
 const {
   XlsxAuthoringDialog,
   XlsxContextMenu,
+  XlsxFormulaBar,
   XlsxRibbon,
   XlsxSheetTabs,
   XlsxStatusBar,
@@ -42,6 +43,10 @@ const TOOLBAR_SOURCE = readComponent("XlsxToolbar");
 const RIBBON_SOURCE = readComponent("XlsxRibbon");
 
 const CHROME_READINESS = "viewer chrome migration";
+
+// The editor merge dropdown is a Reka `DropdownMenu`; its ref forwarding probes
+// `instanceof Element`, which the host-node renderer does not provide.
+globalThis.Element ??= class Element {};
 
 function classesOf(node) {
   const value = node?.props?.class;
@@ -450,3 +455,137 @@ test("sheet tabs resolve their palette from the shared theme and tokens", async 
   assert.match(source, /var\(--office-/, "the strip resolves shared tokens");
 });
 
+
+// ── Editor chrome (issue #226) ────────────────────────────────────────
+// The `/xlsx-editor` route renders the upstream `EditorToolbar` composition:
+// a 44 px app bar with the workbook theme toggle and the actions menu, a glyph
+// toolbar row whose second line ends with the sheet and zoom clusters, and the
+// one-container formula row. The viewer route keeps its accepted composition,
+// so every assertion below mounts the `editor` variant explicitly.
+
+test("the editor app bar keeps the theme toggle and the workbook menu", async () => {
+  const { controller } = toolbarController();
+  const events = [];
+  const mounted = await mount(XlsxToolbar, {
+    controller,
+    variant: "editor",
+    onToggleTheme: () => events.push("toggle-theme"),
+  });
+  try {
+    const root = findByTestId(mounted.root, "xlsx-toolbar");
+    assert.ok(classesOf(root).includes("xlsx-toolbar--editor"), "the app bar marks the editor variant");
+    assert.ok(classesOf(root).includes("office-toolbar"), "the shared toolbar shell is reused");
+
+    const icons = nodesWithClass(mounted.root, "office-icon-button");
+    assert.equal(icons.length, 2, `the editor app bar is the theme toggle and ⋯ (${icons.length})`);
+    assert.ok(findByTestId(mounted.root, "xlsx-workbook-theme"), "the theme toggle is rendered");
+    assert.ok(findByTestId(mounted.root, "xlsx-toolbar-actions"), "the actions menu trigger is rendered");
+    for (const moved of ["xlsx-zoom-out", "xlsx-zoom-in", "xlsx-search-toggle"]) {
+      assert.equal(findByTestId(mounted.root, moved), undefined, `${moved} moved out of the editor app bar`);
+    }
+
+    // The commands the editor row no longer shows live in this menu.
+    for (const testId of ["xlsx-toolbar-page-setup", "xlsx-toolbar-names", "xlsx-toolbar-number-format"]) {
+      assert.ok(findByTestId(mounted.root, testId), `${testId} is in the editor overflow menu`);
+    }
+    findByTestId(mounted.root, "xlsx-workbook-theme").props.onClick();
+    assert.deepEqual(events, ["toggle-theme"], "the theme toggle reports to the host");
+  } finally {
+    mounted.app.unmount();
+  }
+});
+
+test("the editor ribbon is a glyph row with a merge dropdown and the sheet row", async () => {
+  const { controller } = toolbarController({
+    activeTabIndex: 0,
+    setActiveTabIndex: () => {},
+    addSheet: () => {},
+    removeActiveSheet: () => {},
+    mergeAcrossSelection: () => {},
+    unmergeSelection: () => {},
+  });
+  const mounted = await mount(XlsxRibbon, { controller, variant: "editor" });
+  try {
+    const root = findByTestId(mounted.root, "xlsx-format-toolbar");
+    assert.ok(classesOf(root).includes("xlsx-ribbon--editor"), "the row marks the editor variant");
+
+    // Clipboard commands are glyph buttons instead of text labels.
+    for (const testId of ["xlsx-ribbon-cut", "xlsx-ribbon-copy", "xlsx-ribbon-paste", "xlsx-ribbon-paste-special"]) {
+      const button = findByTestId(mounted.root, testId);
+      assert.ok(button, `${testId} stays reachable`);
+      assert.equal(classesOf(button).includes("xlsx-ribbon__icon-button"), true, `${testId} is an icon button`);
+    }
+
+    // Merge is one dropdown whose menu owns merge across and unmerge.
+    const mergeTrigger = findByTestId(mounted.root, "xlsx-ribbon-merge-center");
+    assert.ok(mergeTrigger, "the merge dropdown trigger keeps its test id");
+    // The menu body is portalled on open, so its entries are pinned in source.
+    for (const entry of ["xlsx-ribbon-merge-and-center", "xlsx-ribbon-merge-across", "xlsx-ribbon-unmerge"]) {
+      assert.match(RIBBON_SOURCE, new RegExp(`testId: "${entry}"`), `${entry} is a merge menu entry`);
+    }
+    assert.match(RIBBON_SOURCE, /content-test-id="xlsx-ribbon-merge-menu"/, "the merge menu carries its test id");
+
+    // A single text button must not survive in the glyph row.
+    const textButtons = nodesWithClass(mounted.root, "xlsx-ribbon__action-button");
+    assert.equal(textButtons.length, 0, `the editor row renders no text command buttons (${textButtons.length})`);
+
+    // Commands the upstream app bar owns are gone from the row, and the
+    // read-only switch stays with the host.
+    for (const removed of [
+      "xlsx-ribbon-names",
+      "xlsx-ribbon-page-setup",
+      "xlsx-ribbon-number-format",
+      "xlsx-ribbon-read-only",
+    ]) {
+      assert.equal(findByTestId(mounted.root, removed), undefined, `${removed} left the editor row`);
+    }
+
+    // The second line ends with the sheet and zoom clusters.
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-add-sheet"), "the sheet row can add a sheet");
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-remove-sheet"), "the sheet row can remove a sheet");
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-sheet-select"), "the sheet row selects the active sheet");
+    assert.ok(findByTestId(mounted.root, "xlsx-zoom-select"), "the sheet row owns the zoom cluster");
+    assert.ok(
+      nodesWithClass(mounted.root, "xlsx-ribbon__controls").length > 0,
+      "the row keeps the shared wrapping cluster container",
+    );
+  } finally {
+    // Not unmounted on purpose: the merge dropdown is a Reka `DropdownMenu` and
+    // its portalled teardown needs a real `Element.parent`, which the host-node
+    // renderer does not model. Each mount owns a fresh host root.
+  }
+});
+
+test("the viewer ribbon keeps the text commands the editor row moves away", async () => {
+  const { controller } = toolbarController();
+  const mounted = await mount(XlsxRibbon, { controller });
+  try {
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-names"), "the default row keeps the name manager");
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-page-setup"), "the default row keeps page setup");
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-read-only"), "the default row keeps the read-only switch");
+    assert.equal(findByTestId(mounted.root, "xlsx-ribbon-sheet-select"), undefined, "no sheet row in the default ribbon");
+    assert.equal(findByTestId(mounted.root, "xlsx-zoom-select"), undefined, "no zoom cluster in the default ribbon");
+  } finally {
+    mounted.app.unmount();
+  }
+});
+
+test("the editor formula row is one container around the name box, fx and input", async () => {
+  const { controller } = toolbarController();
+  const mounted = await mount(XlsxFormulaBar, { controller, variant: "editor" });
+  try {
+    const root = nodesWithClass(mounted.root, "xlsx-formula-bar")[0];
+    assert.ok(root, "the formula row renders");
+    assert.ok(classesOf(root).includes("xlsx-formula-bar--editor"), "the row marks the editor variant");
+    assert.ok(findByTestId(mounted.root, "xlsx-name-box"), "the name box stays inside the container");
+    assert.ok(findByTestId(mounted.root, "xlsx-formula-input"), "the input stays inside the container");
+  } finally {
+    mounted.app.unmount();
+  }
+  const source = readComponent("XlsxFormulaBar");
+  assert.match(
+    source,
+    /\.xlsx-formula-bar--editor \{[^}]*border: var\(--office-border-width\) solid var\(--office-input\)/,
+    "the editor row is the bordered group itself",
+  );
+});

@@ -44,7 +44,7 @@ owner issue 和复核日期。
 机器可读版本是 [`tests/icons/allowlist.json`](../../tests/icons/allowlist.json)；
 下表与它一一对应，`verify-icons.mjs` 会拒绝任何“ledger 有条目、本文档没有行”的漂移。
 
-### 3.1 Viewer chrome（office-chrome，5 个文件）
+### 3.1 Viewer chrome（office-chrome，6 个文件）
 
 | 文件 | parity surface | 上游快照 | issue |
 |---|---|---|---|
@@ -52,6 +52,7 @@ owner issue 和复核日期。
 | `packages/vue-docx/src/components/DocxViewerToolbar.vue` | `docx-toolbar` | `tools/extend-reference/src/vendor/extend/docx-toolbar.tsx` | #159 |
 | `packages/vue-pptx/src/PptxViewerToolbar.vue` | `pptx-toolbar` | `tools/extend-reference/src/vendor/extend/pptx-toolbar.tsx` | #161 |
 | `packages/vue-xlsx/src/components/XlsxToolbar.vue` | `xlsx-toolbar` | `tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx` | #160 |
+| `packages/vue-xlsx/src/components/XlsxZoomCluster.vue` | `xlsx-toolbar` | `tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx` | #226 |
 | `packages/vue-xlsx/src/components/XlsxRibbon.vue` | `xlsx-ribbon` | `tools/extend-reference/src/vendor/extend/xlsx-ribbon.tsx` | #170 |
 
 理由：这些 toolbar/ribbon 的缩放、旋转、侧栏、插入/删除行列、B/I/U/S、文字/填充色字形

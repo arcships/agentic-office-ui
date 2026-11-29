@@ -494,10 +494,12 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   assert.deepEqual(validation.problems, []);
   assert.deepEqual(validation.expired, []);
   assert.equal(document.schemaVersion, 1);
-  assert.equal(validation.entries.length, 3);
+  // #226 moved the shared zoom cluster into its own component and kept the
+  // upstream SelectTrigger ring geometry as two more parity entries.
+  assert.equal(validation.entries.length, 5);
   assert.equal(
     validation.entries.reduce((total, entry) => total + entry.count, 0),
-    22,
+    27,
   );
   for (const entry of validation.entries) {
     assert.ok(entry.file.startsWith("packages/"), `${entry.id} must name component CSS`);
@@ -513,6 +515,8 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
       "pptx-slide-card-transition",
       "pptx-viewer-toolbar-ring-radius",
       "pptx-viewer-toolbar-ring-shadow",
+      "xlsx-zoom-cluster-ring-radius",
+      "xlsx-zoom-cluster-ring-shadow",
     ],
   );
 
