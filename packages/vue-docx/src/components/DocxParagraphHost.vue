@@ -41,6 +41,7 @@ import type {
   DocxTextRange,
   NumberingDefinitionSet,
   ParagraphNode,
+  ParagraphNumberingLabel,
   DocxDocumentTheme,
 } from "@arcships/docx-core"
 import {
@@ -75,8 +76,12 @@ const props = withDefaults(
     editable?: boolean
     documentTheme?: DocxDocumentTheme
     controller?: DocxEditorController
-    numberingLabel?: string
+    numberingLabel?: string | ParagraphNumberingLabel
     numberingDefinitions?: NumberingDefinitionSet
+    /** Zero the space after this paragraph (same-list neighbours collapse it). */
+    suppressSpacingAfter?: boolean
+    /** Zero the space before this paragraph (same-list neighbours collapse it). */
+    suppressSpacingBefore?: boolean
     /** Resolved `w:beforeAutospacing` gap in CSS pixels (0 when unused). */
     autoSpacingBeforePx?: number
     /** Resolved `w:afterAutospacing` gap in CSS pixels (0 when unused). */
@@ -180,6 +185,8 @@ const paragraphStyle = computed<Record<string, any>>(() => {
       numberingDefinitions: props.numberingDefinitions,
       autoSpacingBeforePx: props.autoSpacingBeforePx,
       autoSpacingAfterPx: props.autoSpacingAfterPx,
+      suppressSpacingBefore: props.suppressSpacingBefore,
+      suppressSpacingAfter: props.suppressSpacingAfter,
     }),
     // Keep the shared paragraph typography (alignment/direction) too.
     ...paragraphTypographyStyle(props.paragraph.style),
@@ -303,11 +310,16 @@ const displayHtml = computed(() => {
     paragraphSourceId: props.sourceId,
   }
 
+  const numberingLabel =
+    typeof props.numberingLabel === "string"
+      ? { text: props.numberingLabel }
+      : props.numberingLabel
+
   const vnodes = renderParagraphRuns(
     displayParagraph.value,
     `p-${props.paragraphIndex}`,
     theme,
-    props.numberingLabel ? { label: props.numberingLabel } as any : undefined,
+    numberingLabel,
     props.onInternalLinkClick,
     props.floatingPageOriginPx,
     undefined,

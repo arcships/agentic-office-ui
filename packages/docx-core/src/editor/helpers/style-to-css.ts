@@ -525,6 +525,11 @@ export function numberingMarkerStyle(
     minWidth: markerBoxWidthPx ? `${markerBoxWidthPx}px` : "1.1em",
     marginRight: markerGapPx,
     whiteSpace: "pre",
+    // The marker sits inside the paragraph's hanging indent. `text-indent` is
+    // inherited, so without this reset the paragraph's negative first-line
+    // indent is applied a second time inside the marker box and the number is
+    // painted a whole indent to the left of it.
+    textIndent: 0,
     fontFamily: cssFontFamily(
       numberingLabel.fontFamily ?? numberingLabel.style?.fontFamily,
       {

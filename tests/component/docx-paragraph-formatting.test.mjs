@@ -81,9 +81,19 @@ test("paragraph host applies exact and atLeast line spacing", async () => {
 });
 
 test("paragraph host applies auto line spacing as a true multiple", async () => {
+  // Word's auto rule multiplies the font's own line box, so single spacing
+  // (`w:line="240"`) is not CSS `line-height: 1` (the em square, which renders
+  // ~0.22 em tighter than one Word line). The host maps it to the measured
+  // natural line of the paragraph's font.
   await withParagraph(
     paragraph({ spacing: { lineTwips: 240, lineRule: "auto" } }),
-    (style) => assert.equal(style.lineHeight, 1),
+    (style) => {
+      assert.equal(typeof style.lineHeight, "number");
+      assert.ok(
+        style.lineHeight >= 1.15,
+        `240 twips maps to the font line, got ${style.lineHeight}`,
+      );
+    },
   );
   await withParagraph(
     paragraph({ spacing: { lineTwips: 360, lineRule: "auto" } }),
@@ -249,4 +259,78 @@ test("rendered tabs advance on the document default tab stop", async () => {
   // 420 twips vs 720 twips: the gap to the same first stop differs by 20 px.
   assert.equal(wide - narrow, 48 - 28);
   assert.ok(narrow > 0 && wide > 0);
+});
+
+// Issue #233: golden text-layout case for `demo.docx`.
+//
+// The L3 audit compared the demo document against the pinned upstream viewer
+// and found three text-layout differences: the H1 (the document's `Title`
+// paragraph) rendered `line-height: 1` instead of one Word line, the generated
+// list marker was missing, and the gap between two list items was not collapsed
+// by `w:contextualSpacing`. The assertions below pin the paragraph host values
+// for the fixture those findings were measured on.
+test("demo.docx paragraph hosts match the reference text layout", async () => {
+  const core = await importFromDemo("@arcships/docx-core");
+  const bytes = readFileSync(
+    new URL("../../apps/demo/public/samples/demo.docx", import.meta.url),
+  );
+  const buffer = bytes.buffer.slice(
+    bytes.byteOffset,
+    bytes.byteOffset + bytes.byteLength,
+  );
+  const { model } = await core.importDocxBuffer(buffer, { useWorker: false });
+  const labels = core.buildParagraphNumberingLabels(model);
+
+  async function styleOf(nodeIndex, extraProps = {}) {
+    const node = model.nodes[nodeIndex];
+    assert.equal(node.type, "paragraph");
+    const mounted = await mount(DocxParagraphHost, {
+      paragraph: node,
+      paragraphIndex: nodeIndex,
+      numberingDefinitions: model.metadata.numberingDefinitions,
+      numberingLabel: labels.get(`p:${nodeIndex}`),
+      ...extraProps,
+    });
+    const host = walk(mounted.root).find(
+      (candidate) => candidate.props?.["data-testid"] === "editor-paragraph",
+    );
+    assert.ok(host, "paragraph host should render");
+    try {
+      return { style: host.props.style, html: String(host.props.innerHTML ?? "") };
+    } finally {
+      mounted.app.unmount();
+    }
+  }
+
+  // Title: 26 pt Calibri. Word's `w:line="240" lineRule="auto"` is one natural
+  // Calibri line (2500/2048 em = 1.221), never the raw ratio of 1.
+  const title = await styleOf(0);
+  assert.equal(title.style.lineHeight, 1.221);
+  assert.equal(title.style.marginBottom, "20px");
+  assert.match(String(title.style.borderBottom), /solid/);
+
+  // Normal body text keeps the document's 1.15 auto multiple.
+  const body = await styleOf(1);
+  assert.equal(body.style.lineHeight, 1.15);
+  assert.equal(body.style.marginBottom, "13px");
+
+  // Heading 1: 32 px (480 twips) before, no space after (explicit zero).
+  const heading = await styleOf(2);
+  assert.equal(heading.style.marginTop, "32px");
+  assert.equal(heading.style.marginBottom, "0px");
+
+  // List Number: the generated marker is rendered before the paragraph text,
+  // and the hanging indent keeps the text at the 24 px list indent.
+  const listItem = await styleOf(4);
+  assert.equal(listItem.style.paddingLeft, "24px");
+  assert.equal(listItem.style.textIndent, "-24px");
+  assert.match(listItem.html, /data-docx-numbering-label="true"/);
+  assert.match(listItem.html, />1\.</);
+
+  // `w:contextualSpacing`: the gap between two neighbours of the same list is
+  // dropped (the paginator already budgets the collapsed gap).
+  const collapsed = await styleOf(4, { suppressSpacingAfter: true });
+  assert.equal(collapsed.style.marginBottom, undefined);
+  const betweenGroups = await styleOf(6);
+  assert.equal(betweenGroups.style.marginBottom, "13px");
 });
