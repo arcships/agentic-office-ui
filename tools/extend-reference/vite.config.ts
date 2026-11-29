@@ -28,6 +28,9 @@ export default defineConfig({
       "@": path.join(root, "src/upstream"),
     },
   },
+  worker: {
+    format: "es",
+  },
   build: {
     outDir: "dist",
     emptyOutDir: true,

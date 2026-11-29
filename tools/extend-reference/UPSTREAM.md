@@ -37,6 +37,30 @@
 | `src/vendor/extend/xlsx-sheet-tabs.tsx` | `apps/v4/components/extend/xlsx-viewer.tsx` (+ registry `tabs.tsx`) | adapted (#160) |
 | `src/vendor/extend/xlsx-status-bar.tsx` | `apps/v4/components/extend/file-system.tsx` | adapted (#160) |
 | `src/vendor/extend/xlsx-ribbon.tsx` | `apps/v4/components/extend/xlsx-editor.tsx` (`EditorToolbar` format row) | adapted (#170) |
+| `src/upstream/components/extend/docx-viewer.tsx` | `apps/v4/components/extend/docx-viewer.tsx` | copied (#215) |
+| `src/upstream/components/extend/docx-annotation-card.tsx` | `apps/v4/components/extend/docx-annotation-card.tsx` | copied (#215) |
+| `src/upstream/components/extend/pptx-viewer.tsx` | `apps/v4/components/extend/pptx-viewer.tsx` | copied (#215) |
+| `src/upstream/components/extend/csv-viewer.tsx` | `apps/v4/components/extend/csv-viewer.tsx` | copied (#215) |
+| `src/upstream/components/extend/xlsx-viewer.tsx` | `apps/v4/components/extend/xlsx-viewer.tsx` | copied (#215) |
+| `src/upstream/components/extend/xlsx-controls.tsx` | `apps/v4/components/extend/xlsx-controls.tsx` | copied (#215) |
+| `src/upstream/components/extend/xlsx-pivot-controls.tsx` | `apps/v4/components/extend/xlsx-pivot-controls.tsx` | copied (#215) |
+| `src/upstream/components/extend/xlsx-pivot-header.tsx` | `apps/v4/components/extend/xlsx-pivot-header.tsx` | copied (#215) |
+| `src/upstream/components/extend/workbook-select.tsx` | `apps/v4/components/extend/workbook-select.tsx` | copied (#215) |
+| `src/upstream/components/ui/badge.tsx` | `apps/v4/components/ui/badge.tsx` | copied (#215) |
+| `src/upstream/components/ui/context-menu.tsx` | `apps/v4/components/ui/context-menu.tsx` | copied (#215) |
+| `src/upstream/components/ui/tabs.tsx` | `apps/v4/components/ui/tabs.tsx` | copied (#215) |
+| `src/upstream/registry/new-york-v4/ui/badge.tsx` | `apps/v4/registry/new-york-v4/ui/badge.tsx` | copied (#215) |
+| `src/upstream/registry/new-york-v4/ui/context-menu.tsx` | `apps/v4/registry/new-york-v4/ui/context-menu.tsx` | copied (#215) |
+| `src/upstream/registry/new-york-v4/ui/tabs.tsx` | `apps/v4/registry/new-york-v4/ui/tabs.tsx` | copied (#215) |
+| `src/upstream/components/extend/file-system.tsx` | `apps/v4/components/extend/file-system.tsx` | copied (#215) |
+| `src/upstream/components/extend/schema-builder.tsx` | `apps/v4/components/extend/schema-builder.tsx` | copied (#215) |
+| `src/upstream/components/extend/document-scroll-content.tsx` | `apps/v4/components/extend/document-scroll-content.tsx` | copied (#215) |
+| `src/upstream/components/ui/command.tsx` | `apps/v4/components/ui/command.tsx` | copied (#215) |
+| `src/upstream/components/ui/dialog.tsx` | `apps/v4/components/ui/dialog.tsx` | copied (#215) |
+| `src/upstream/registry/new-york-v4/ui/collapsible.tsx` | `apps/v4/registry/new-york-v4/ui/collapsible.tsx` | copied (#215) |
+| `src/upstream/components/ui/collapsible.tsx` | `apps/v4/components/ui/collapsible.tsx` | copied (#215) |
+| `src/upstream/registry/new-york-v4/ui/command.tsx` | `apps/v4/registry/new-york-v4/ui/command.tsx` | copied (#215) |
+| `src/upstream/registry/new-york-v4/ui/dialog.tsx` | `apps/v4/registry/new-york-v4/ui/dialog.tsx` | copied (#215) |
 | `src/styles/extend-globals.css` | `apps/v4/app/globals.css` | adapted (import graph only) |
 | `src/styles/extend-shadcn-tailwind.css` | `apps/v4/app/shadcn-tailwind.css` | copied (provenance header added) |
 | `src/lib/cn.ts` | `apps/v4/lib/utils.ts` | adapted |

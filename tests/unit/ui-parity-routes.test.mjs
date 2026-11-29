@@ -328,11 +328,13 @@ test("reference dependencies are pinned to the upstream public versions", () => 
   }
   assert.equal(dependencies["pdf-lib"], "1.17.1");
   assert.equal(dependencies["@base-ui/react"], "1.4.1");
-  assert.doesNotMatch(
-    JSON.stringify(dependencies),
-    /@extend-ai\//,
-    "product/reference apps must not depend on private packages",
-  );
+  // The viewer runtimes are public MIT packages pinned by the architecture
+  // audit; they are not private packages. Keep the pins explicit.
+  assert.equal(dependencies["@extend-ai/react-docx"], "0.15.0");
+  assert.equal(dependencies["@extend-ai/react-pptx"], "0.5.0");
+  assert.equal(dependencies["@extend-ai/react-xlsx"], "0.23.0");
+  assert.equal(dependencies["@glideapps/glide-data-grid"], "6.0.4-alpha24");
+  assert.equal(dependencies["@pierre/trees"], "1.0.0-beta.4");
   assert.equal(referencePackage.scripts.build, "node scripts/copy-pdfium.mjs && vite build");
   assert.ok(existsSync(new URL("tools/extend-reference/scripts/copy-pdfium.mjs", ROOT)));
 });

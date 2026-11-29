@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "kind": "visual-audit-report",
+  "generatedAt": "2026-11-29",
+  "reviewer": "dim-visual-auditor (blind)",
+  "root": "/tmp/215-atlas",
+  "coordinateSpace": "overview image pixels = 2x CSS px (docx 2812x1406 / 1406x702; pptx 2784x1420 / 1392x710; xlsx 2812x1256 / 1406x628)",
+  "method": "Read every overview (A, B, AB) and both A/B images of every tile directly. Candidates were then cropped, upscaled and measured with ImageMagick, and the crop re-inspected for the final verdict. No source code, docs, issues or answer keys were consulted.",
+  "cases": [
+    {
+      "case": "docx-viewer",
+      "viewport": "1406x702",
+      "tiles": 10,
+      "tilesReviewed": 10,
+      "unreadableTiles": [],
+      "notes": "AB overview is a plain side-by-side composite; AB tile composites inspected for docx r0c1."
+    },
+    {
+      "case": "pptx-viewer",
+      "viewport": "1392x710",
+      "tiles": 8,
+      "tilesReviewed": 8,
+      "unreadableTiles": [],
+      "notes": "A is full-bleed, B shows an inset card."
+    },
+    {
+      "case": "xlsx-viewer",
+      "viewport": "1406x628",
+      "tiles": 10,
+      "tilesReviewed": 10,
+      "unreadableTiles": [],
+      "notes": "B has no ribbon, so the grid starts much higher."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "docx-page-offset",
+      "category": "layout",
+      "observation": "The document page is not horizontally centred in A: the empty workspace to the right of the page is much wider than the margin on the left. In B the page is centred in the viewport. Both pages are the same width.",
+      "measurement": "A: page x=336..1963 (w=1628), left margin 336 px, right margin 849 px, page centre 1150 vs viewport centre 1406 (+256 px shift). B: page x=590..2221 (w=1632), margins 590/590, centre 1406. Difference in page width only 4 px, so this is placement, not size.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "docx-viewer",
+      "tile": "r0c3",
+      "region": {
+        "x": 0,
+        "y": 100,
+        "w": 2812,
+        "h": 740
+      },
+      "evidence": [
+        "docx-viewer/annotated/docx-page-offset.png",
+        "docx-viewer/overview/A.png",
+        "docx-viewer/overview/B.png",
+        "docx-viewer/tiles/r0c3/A.png",
+        "docx-viewer/tiles/r0c3/B.png"
+      ]
+    },
+    {
+      "id": "docx-page-number-empty",
+      "category": "element",
+      "observation": "A's toolbar shows 'Page [empty rounded control] of 9' - no current page number is rendered. B shows 'Page 1 of 9' with the number as plain text.",
+      "measurement": "A: empty rounded box x\u2248166..214 (w\u224848) between 'Page' (ends x=161) and 'of' (starts x=220); no glyph and no caret inside. B: the digit '1' is drawn at x\u2248185..191 in the same gap.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "docx-viewer",
+      "tile": "r0c0",
+      "region": {
+        "x": 120,
+        "y": 8,
+        "w": 240,
+        "h": 80
+      },
+      "evidence": [
+        "docx-viewer/annotated/docx-page-number-empty.png",
+        "docx-viewer/tiles/r0c0/A.png",
+        "docx-viewer/tiles/r0c0/B.png"
+      ]
+    },
+    {
+      "id": "docx-zoom-chevron",
+      "category": "element",
+      "observation": "The zoom control is a plain text field '100%' in A, while in B the same box contains a chevron at its right edge (dropdown).",
+      "measurement": "Box rect identical (x\u22482426..2628, y\u224820..66). A: ink only for '100%' (2452..2530), then the '+' (2654..2681); no glyph in the right half of the box. B: '100%' at 2445..2510 plus a chevron at x\u22482595..2612 inside the same box.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "docx-viewer",
+      "tile": "r0c3",
+      "region": {
+        "x": 2380,
+        "y": 6,
+        "w": 420,
+        "h": 76
+      },
+      "evidence": [
+        "docx-viewer/annotated/docx-zoom-chevron.png",
+        "docx-viewer/tiles/r0c3/A.png",
+        "docx-viewer/tiles/r0c3/B.png"
+      ]
+    },
+    {
+      "id": "docx-h1-tracking",
+      "category": "typography",
+      "observation": "The H1 'MASTER SERVICES AGREEMENT' is set much wider in A (clear extra letter-spacing between glyphs) than in B, although both start at the same content-left and are the same string. The blue rule under the title also sits closer to the glyphs in A.",
+      "measurement": "A: h1 ink 1126x49 px at x=494..1620, y=292..340; rule y=364..365 (24 px below glyph bottom), x 488..1811. B: h1 ink 910x46 px at x=750..1660, y=293..337; rule y=376..377 (39 px below), x 744..2067. Same content column width (1324 px in both), cap height 49 vs 46 px -> A is ~24% wider at ~equal height (tracking difference).",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "docx-viewer",
+      "tile": "r0c1",
+      "region": {
+        "x": 460,
+        "y": 270,
+        "w": 1250,
+        "h": 120
+      },
+      "evidence": [
+        "docx-viewer/annotated/docx-h1-tracking.png",
+        "docx-viewer/overview/A.png",
+        "docx-viewer/overview/B.png"
+      ]
+    },
+    {
+      "id": "docx-list-markers",
+      "category": "element",
+      "observation": "B adds a generated ordered-list marker in front of each paragraph's own literal number, so items read '1.  1. Scope of Services.1 ...', '2.  1. ...', '3.  1. ...' and '4.  2. Service Levels.1 ...'. A shows a single number per item and hangs continuation lines from the page text margin.",
+      "measurement": "A: first line starts at content-left x=488; continuation lines indented +46 px. B: marker at x=740 (content-left), text starts x=794 (+54 px); markers increment 1,2,3 across the Scope list and continue at 4 in the Service Levels list.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "docx-viewer",
+      "tile": "r1c1",
+      "region": {
+        "x": 470,
+        "y": 680,
+        "w": 1010,
+        "h": 210
+      },
+      "evidence": [
+        "docx-viewer/annotated/docx-list-markers.png",
+        "docx-viewer/tiles/r1c1/A.png",
+        "docx-viewer/tiles/r1c1/B.png"
+      ]
+    },
+    {
+      "id": "docx-list-spacing",
+      "category": "layout",
+      "observation": "Within one list item A's lines are visually tighter than B's, but A inserts a clear blank gap between items; B spaces all list lines evenly. Both blocks occupy the same total height.",
+      "measurement": "A: line pitch 32 px (12 lines), gap item-to-item 53 px top-to-top. B: line pitch 36 px, gap 33 px. Block height 692..1117 (425 px) vs 706..1131 (425 px).",
+      "visualVerdict": "confirmed",
+      "confidence": "medium",
+      "case": "docx-viewer",
+      "tile": "r1c1",
+      "region": {
+        "x": 470,
+        "y": 680,
+        "w": 1010,
+        "h": 340
+      },
+      "evidence": [
+        "docx-viewer/annotated/docx-list-spacing.png",
+        "docx-viewer/tiles/r1c1/A.png",
+        "docx-viewer/tiles/r1c1/B.png"
+      ]
+    },
+    {
+      "id": "docx-heading-spacing",
+      "category": "layout",
+      "observation": "Space around the H2 '1. Scope of Services' differs: A leaves more space above the heading and less between the heading and the paragraph below; in B the heading is closer to the preceding paragraph and further from the following text.",
+      "measurement": "A: previous paragraph bottom 464 -> h2 top 567 = 103 px; h2 bottom 593 -> body 612 = 19 px. B: 482 -> 564 = 82 px; 589 -> 616 = 27 px. Same pattern for '2. Service Levels' (A 111 px above, B 91 px).",
+      "visualVerdict": "confirmed",
+      "confidence": "medium",
+      "case": "docx-viewer",
+      "tile": "r0c0",
+      "region": {
+        "x": 470,
+        "y": 540,
+        "w": 720,
+        "h": 130
+      },
+      "evidence": [
+        "docx-viewer/annotated/docx-heading-spacing.png",
+        "docx-viewer/overview/A.png",
+        "docx-viewer/overview/B.png"
+      ]
+    },
+    {
+      "id": "docx-canvas-tone",
+      "category": "color",
+      "observation": "Measured difference in the workspace background tone around the page.",
+      "measurement": "A #f4f4f5 (244,244,245) vs B #f8f8f8 (248,248,248), delta 4/255.",
+      "visualVerdict": "rejected",
+      "confidence": "low",
+      "case": "docx-viewer",
+      "tile": "r0c3",
+      "region": {
+        "x": 2000,
+        "y": 400,
+        "w": 800,
+        "h": 400
+      },
+      "evidence": [
+        "docx-viewer/overview/A.png",
+        "docx-viewer/overview/B.png"
+      ],
+      "note": "Measured, but indistinguishable in the side-by-side crop; not reported as a visual difference."
+    },
+    {
+      "id": "pptx-no-slide-card",
+      "category": "layout",
+      "observation": "A renders the slide as a full-bleed white surface - no card edge, border, shadow or workspace colour anywhere in the viewport. B renders a white slide card with rounded corners and a drop shadow, inset on a grey workspace.",
+      "measurement": "A: canvas #ffffff at (5,700), (2050,700), (2700,700), (5,1390). B: workspace #f4f4f5; card x=160..2623 (w=2464), top y=144, visible shadow ramp x\u2248136..159, card runs past the bottom of the viewport.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "pptx-viewer",
+      "tile": "r0c0",
+      "region": {
+        "x": 0,
+        "y": 90,
+        "w": 760,
+        "h": 430
+      },
+      "evidence": [
+        "pptx-viewer/annotated/pptx-no-slide-card.png",
+        "pptx-viewer/overview/A.png",
+        "pptx-viewer/overview/B.png"
+      ]
+    },
+    {
+      "id": "pptx-content-scale",
+      "category": "layout",
+      "observation": "At the same '100%' label, the slide content is rendered much larger in B than in A: the title and subtitle are roughly 1.35-1.45x bigger, so B shows only the upper part of the slide while A also reaches the next heading.",
+      "measurement": "Title glyph band: A 63 px tall (ink bbox 885x68 at x=598,y=546), B 86 px (ink bbox 1318x90 at x=374,y=668) -> 1.37x. Subtitle line 1 band 34 vs 49 px -> 1.44x; subtitle line pitch 70 vs 91 px.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "pptx-viewer",
+      "tile": "r0c0",
+      "region": {
+        "x": 340,
+        "y": 520,
+        "w": 1400,
+        "h": 180
+      },
+      "evidence": [
+        "pptx-viewer/annotated/pptx-content-scale.png",
+        "pptx-viewer/tiles/r0c1/A.png",
+        "pptx-viewer/tiles/r0c1/B.png"
+      ]
+    },
+    {
+      "id": "pptx-title-weight",
+      "category": "typography",
+      "observation": "Normalised to the same cap height, B's title is wider and its strokes are distinctly heavier than A's - a bolder weight and/or looser tracking, not only a size difference.",
+      "measurement": "A ink 885x68; B ink 1318x90. Scaled to cap 68 px B measures 1003 px wide vs 885 px for A (+13%).",
+      "visualVerdict": "confirmed",
+      "confidence": "medium",
+      "case": "pptx-viewer",
+      "tile": "r0c1",
+      "region": {
+        "x": 340,
+        "y": 655,
+        "w": 1380,
+        "h": 110
+      },
+      "evidence": [
+        "pptx-viewer/annotated/pptx-title-weight.png",
+        "pptx-viewer/overview/A.png",
+        "pptx-viewer/overview/B.png"
+      ]
+    },
+    {
+      "id": "pptx-subtitle-wrap",
+      "category": "layout",
+      "observation": "The same subtitle text breaks at a different word: A ends line 1 with '... video and CJK' and puts only 'metrics' on line 2; B ends line 1 at '... video and' and puts 'CJK metrics' on line 2.",
+      "measurement": "A: line 1 ink 1207x45, line 2 'metrics' 392x50. B: line 1 ink 1557x51, line 2 'CJK metrics' 362x50.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "pptx-viewer",
+      "tile": "r1c1",
+      "region": {
+        "x": 520,
+        "y": 880,
+        "w": 1750,
+        "h": 380
+      },
+      "evidence": [
+        "pptx-viewer/annotated/pptx-subtitle-wrap.png",
+        "pptx-viewer/tiles/r1c1/A.png",
+        "pptx-viewer/tiles/r1c1/B.png"
+      ]
+    },
+    {
+      "id": "pptx-extra-heading",
+      "category": "content",
+      "observation": "A shows a large second heading block at the bottom of the viewport ('\u7248\u5f0f\u3001SmartArt \u4e0e CJK \u6587\u672c', clipped by the viewport edge). The same area is blank white slide in B - B's larger content scale pushes that block below the fold.",
+      "measurement": "A: ink 1043x64 at x=552..1595, y=1356..1420. B: no ink in y=1280..1420 between x=400..1850 (inside the card).",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "pptx-viewer",
+      "tile": "r1c1",
+      "region": {
+        "x": 400,
+        "y": 1280,
+        "w": 1450,
+        "h": 140
+      },
+      "evidence": [
+        "pptx-viewer/annotated/pptx-extra-heading.png",
+        "pptx-viewer/tiles/r1c1/A.png",
+        "pptx-viewer/overview/B.png"
+      ]
+    },
+    {
+      "id": "pptx-toolbar-overflow",
+      "category": "element",
+      "observation": "B's toolbar has a separator plus a '...' overflow button after the zoom '+'; A's toolbar ends at '+' with empty white space to the right.",
+      "measurement": "A: last ink is the '+' at x=2716..2743, nothing after. B: '+' at 2626..2653, divider at \u22482690, '...' dots at 2720..2739.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "pptx-viewer",
+      "tile": "r0c3",
+      "region": {
+        "x": 2600,
+        "y": 6,
+        "w": 184,
+        "h": 70
+      },
+      "evidence": [
+        "pptx-viewer/annotated/pptx-toolbar-overflow.png",
+        "pptx-viewer/tiles/r0c3/A.png",
+        "pptx-viewer/tiles/r0c3/B.png"
+      ]
+    },
+    {
+      "id": "xlsx-ribbon-missing",
+      "category": "layout",
+      "observation": "B has no formatting ribbon and no formula bar: the sheet grid starts directly under the app header. A shows two toolbar rows (Cut/Copy/Paste..., General/Number format/Merge/Borders...), a name box and an fx formula bar.",
+      "measurement": "A: ribbon rows y=96..245, formula bar y=246..333, column header 336..383, row 1 at 385; rows 1..18 visible. B: header ends y=97, column header 98..143, row 1 at 146; rows 1..25 visible.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "xlsx-viewer",
+      "tile": "r0c0",
+      "region": {
+        "x": 0,
+        "y": 90,
+        "w": 1500,
+        "h": 300
+      },
+      "evidence": [
+        "xlsx-viewer/annotated/xlsx-ribbon-missing.png",
+        "xlsx-viewer/overview/A.png",
+        "xlsx-viewer/overview/B.png"
+      ]
+    },
+    {
+      "id": "xlsx-column-widths",
+      "category": "layout",
+      "observation": "A's row-header gutter and worksheet columns are narrower than B's, so the same viewport fits more columns in A (A..Q) than in B (A..O). Row heights are identical.",
+      "measurement": "Row header: A 0..96 (96 px), B 0..80 (80 px). Data columns A-D: A 264 px pitch, B 288 px. Narrow columns E onwards: A 124 px, B 142 px. Row pitch 40 px in both.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "xlsx-viewer",
+      "tile": "r0c0",
+      "region": {
+        "x": 0,
+        "y": 370,
+        "w": 1320,
+        "h": 110
+      },
+      "evidence": [
+        "xlsx-viewer/annotated/xlsx-column-widths.png",
+        "xlsx-viewer/overview/A.png",
+        "xlsx-viewer/overview/B.png"
+      ]
+    },
+    {
+      "id": "xlsx-number-alignment",
+      "category": "element",
+      "observation": "Numeric cell values are left-aligned in A and right-aligned in B. Text labels ('Starting Customers', 'ARPU', ...) are left-aligned in both, so only the numeric alignment differs.",
+      "measurement": "Cell B2 '120': A ink starts 14 px from the cell's left edge (cell 264 px wide); B ink ends 11 px from the cell's right edge (cell 288 px wide). Same for 180/255/420/456/...",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "xlsx-viewer",
+      "tile": "r0c0",
+      "region": {
+        "x": 90,
+        "y": 380,
+        "w": 900,
+        "h": 90
+      },
+      "evidence": [
+        "xlsx-viewer/annotated/xlsx-number-alignment.png",
+        "xlsx-viewer/tiles/r0c0/A.png",
+        "xlsx-viewer/tiles/r0c0/B.png"
+      ]
+    },
+    {
+      "id": "xlsx-sheet-tabs",
+      "category": "style",
+      "observation": "Sheet tabs are styled differently: A draws three separate white rounded tabs with borders, all in the same (active-looking) style; B draws one segmented control - a grey rounded track where the active 'Assumptions' is a white pill and 'P&L'/'Notes' are grey text.",
+      "measurement": "A: tab strip y=1090..1201 with three separately bordered white cards, all with dark text. B: one grey rounded track (about x 22..300) containing a white active pill for 'Assumptions' and grey inactive labels 'P&L'/'Notes'.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "xlsx-viewer",
+      "tile": "r1c0",
+      "region": {
+        "x": 0,
+        "y": 1070,
+        "w": 620,
+        "h": 180
+      },
+      "evidence": [
+        "xlsx-viewer/annotated/xlsx-sheet-tabs.png",
+        "xlsx-viewer/tiles/r1c0/A.png",
+        "xlsx-viewer/tiles/r1c0/B.png"
+      ]
+    },
+    {
+      "id": "xlsx-status-bar",
+      "category": "element",
+      "observation": "A has a separate status bar across the bottom of the window with the word 'Ready' in it; B has no status bar - only the sheet-tab footer, with no text.",
+      "measurement": "A: separate status bar y=1204..1255 (#fbfbfb) with a rule at 1202; the word 'Ready' sits at x\u22481373..1439 (centred on the viewport centre 1406). B: footer y=1142..1253 holds only the tab control; no status text anywhere.",
+      "visualVerdict": "confirmed",
+      "confidence": "high",
+      "case": "xlsx-viewer",
+      "tile": "r1c3",
+      "region": {
+        "x": 1200,
+        "y": 1180,
+        "w": 1612,
+        "h": 76
+      },
+      "evidence": [
+        "xlsx-viewer/annotated/xlsx-status-bar.png",
+        "xlsx-viewer/tiles/r1c2/A.png",
+        "xlsx-viewer/tiles/r1c2/B.png",
+        "xlsx-viewer/overview/A.png"
+      ]
+    },
+    {
+      "id": "xlsx-cell-font-size",
+      "category": "typography",
+      "observation": "Cell text is slightly larger in A than in B (both labels and numbers), visible when the two header rows are compared side by side.",
+      "measurement": "'Starting Customers': A ink 204x23 px, B 186x21 px (~10%). 'Driver' header: A 83x21, B 74x20 (~9%). Row heights identical (40 px).",
+      "visualVerdict": "confirmed",
+      "confidence": "medium",
+      "case": "xlsx-viewer",
+      "tile": "r0c0",
+      "region": {
+        "x": 90,
+        "y": 405,
+        "w": 760,
+        "h": 65
+      },
+      "evidence": [
+        "xlsx-viewer/annotated/xlsx-cell-font-size.png",
+        "xlsx-viewer/overview/A.png",
+        "xlsx-viewer/overview/B.png"
+      ]
+    },
+    {
+      "id": "xlsx-gridline-tone",
+      "category": "color",
+      "observation": "Measured difference in gridline colour.",
+      "measurement": "Row borders: A (217,217,217) vs B (228,228,231), delta 11-14/255.",
+      "visualVerdict": "needs-more-evidence",
+      "confidence": "low",
+      "case": "xlsx-viewer",
+      "tile": "r0c2",
+      "region": {
+        "x": 1400,
+        "y": 400,
+        "w": 900,
+        "h": 600
+      },
+      "evidence": [
+        "xlsx-viewer/overview/A.png",
+        "xlsx-viewer/overview/B.png"
+      ],
+      "note": "Measured 11-14/255 darker in A; in the side-by-side crop the tone difference is marginal and could come from line positioning/anti-aliasing, so it is not asserted as a visual difference."
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "confirmed": 19,
+    "needsMoreEvidence": 1,
+    "rejected": 1,
+    "byCase": {
+      "docx-viewer": {
+        "confirmed": 7,
+        "needsMoreEvidence": 0,
+        "rejected": 1
+      },
+      "pptx-viewer": {
+        "confirmed": 6,
+        "needsMoreEvidence": 0,
+        "rejected": 0
+      },
+      "xlsx-viewer": {
+        "confirmed": 6,
+        "needsMoreEvidence": 1,
+        "rejected": 0
+      }
+    }
+  }
+}
