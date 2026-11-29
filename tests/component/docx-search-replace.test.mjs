@@ -348,6 +348,7 @@ function installDomEnvironment(t) {
 async function mountEditor(t) {
   installDomEnvironment(t);
   let controller;
+  let editorView;
   const Harness = vue.defineComponent({
     setup() {
       controller = useDocxEditor({
@@ -357,6 +358,7 @@ async function mountEditor(t) {
         },
       });
       return () => vue.h(DocxEditor, {
+        ref: (instance) => { editorView = instance },
         editor: controller,
         editable: true,
         showToolbar: true,
@@ -366,10 +368,16 @@ async function mountEditor(t) {
   });
   const mounted = await mount(Harness);
   await waitFor(
-    () => findByTestId(mounted.root, "editor-find-toggle"),
-    "the editor toolbar renders its find toggle",
+    () => editorView?.toggleFind,
+    "the editor exposes the find entry point to its host",
   );
-  return { ...mounted, get controller() { return controller; } };
+  return {
+    ...mounted,
+    get controller() { return controller; },
+    openFind() {
+      editorView.toggleFind();
+    },
+  };
 }
 
 function inputEvent(value) {
@@ -379,7 +387,7 @@ function inputEvent(value) {
 test("the editor find bar opens, searches and replaces all through the toolbar", async (t) => {
   const mounted = await mountEditor(t);
   try {
-    findByTestId(mounted.root, "editor-find-toggle").props.onClick();
+    mounted.openFind();
     await vue.nextTick();
 
     const searchInput = findByTestId(mounted.root, "docx-editor-search-input");
@@ -520,7 +528,7 @@ test("Replace in the find bar rewrites the active result", async () => {
   });
   const mounted = await mount(Harness);
   try {
-    findByTestId(mounted.root, "editor-find-toggle").props.onClick();
+    find.toggleFind();
     await vue.nextTick();
     findByTestId(mounted.root, "docx-editor-search-input").props.onInput(inputEvent("needle"));
     await waitFor(

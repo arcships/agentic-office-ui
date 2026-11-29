@@ -6,6 +6,30 @@
         <p class="desc">直接选择文字并编辑格式；支持撤销、缩放、缩略图、导入和导出。OpenDocument 文本只能只读查看，不能编辑或导出。</p>
       </div>
       <div class="controls control-panel product-actions">
+        <button data-testid="docx-editor-load-sample" type="button" :disabled="editor?.isImporting" @click="loadSample">
+          打开示例
+        </button>
+        <!-- Host-side actions: the reference editor toolbar has no slot for
+             these, so they live on the page and drive the editor API. -->
+        <button data-testid="editor-find-toggle" type="button" @click="editorRef?.toggleFind()">
+          查找
+        </button>
+        <label class="select-label">
+          修订显示
+          <select
+            data-testid="editor-revision-display"
+            :value="editor.revisionDisplay"
+            @change="editor.setRevisionDisplay(($event.target as HTMLSelectElement).value as 'inline' | 'balloons' | 'none')"
+          >
+            <option value="inline">行内</option>
+            <option value="balloons">批注框</option>
+            <option value="none">不显示</option>
+          </select>
+        </label>
+        <button data-testid="editor-accept-all-changes" type="button" @click="editor.acceptAllTrackedChanges()">接受全部</button>
+        <button data-testid="editor-reject-all-changes" type="button" @click="editor.rejectAllTrackedChanges()">拒绝全部</button>
+        <button data-testid="editor-new" type="button" @click="editor.newDocument()">新建</button>
+        <span class="host-file-name">{{ editor.fileName }}</span>
         <label class="toggle-label">
           <input data-testid="editor-readonly" type="checkbox" :checked="isReadOnly" @change="isReadOnly = ($event.target as HTMLInputElement).checked" />
           只读
@@ -15,12 +39,15 @@
 
     <div class="editor-container product-surface">
       <DocxEditorViewer
+        ref="editorRef"
         v-if="editor"
         :editor="editor"
         :editable="!isReadOnly"
+        :can-toggle-read-only="true"
         :show-toolbar="true"
+        @update:editable="isReadOnly = !$event"
         :is-dark="isDark"
-        style="height: 76vh;"
+        style="height: 702px;"
       />
       <div v-else class="empty"><p>编辑器正在初始化……</p></div>
     </div>
@@ -174,11 +201,25 @@ const starterModel: DocModel = {
 }
 
 // ── Editor ───────────────────────────────────────────────────────────
+const editorRef = ref<InstanceType<typeof DocxEditorViewer>>()
 const editor = useDocxEditor({
   starterModel,
   initialFileName: "quarterly-planning-brief.docx",
   initialDocumentTheme: "light",
 })
+
+// The reference editor route opens the shared fixture through the page's own
+// file input; the demo needs the same entry point so the product region is
+// compared against the same document, not against the starter model.
+async function loadSample(): Promise<void> {
+  const response = await fetch("/samples/demo.docx")
+  if (!response.ok) return
+  const buffer = await response.arrayBuffer()
+  const file = new File([buffer], "demo.docx", {
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  })
+  await editor.importDocxFile(file)
+}
 
 type PageState = "idle" | "loading" | "ready" | "error"
 

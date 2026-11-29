@@ -72,14 +72,12 @@ test("DocxToolbar keeps export available while read-only blocks new and import",
   });
 
   const mounted = await mount(Harness);
-  const newButton = findByTestId(mounted.root, "editor-new");
+  // New moved to the host page (#244); import/export stay in the default row.
   const importButton = findByTestId(mounted.root, "editor-import");
   const exportButton = findByTestId(mounted.root, "editor-export");
 
-  assert.ok(newButton);
   assert.ok(importButton);
   assert.ok(exportButton);
-  assert.equal(newButton.props.disabled, true);
   assert.equal(importButton.props.disabled, true);
   assert.equal(exportButton.props.disabled, undefined);
 

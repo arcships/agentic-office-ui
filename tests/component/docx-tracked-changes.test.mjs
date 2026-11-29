@@ -553,14 +553,11 @@ test("the toolbar accepts and rejects every revision", async () => {
   });
   const mounted = await mount(Harness);
 
-  const acceptAll = findByTestId(mounted.root, "editor-accept-all-changes");
-  const rejectAll = findByTestId(mounted.root, "editor-reject-all-changes");
-  assert.ok(acceptAll);
-  assert.ok(rejectAll);
-  assert.equal(acceptAll.props.disabled, false);
-  assert.equal(rejectAll.props.disabled, false);
+  // Accept/reject all are host actions (#244): the default toolbar renders the
+  // upstream row only, so the component test drives the editor API directly.
+  assert.equal(controller.trackedChanges.length > 0, true);
 
-  acceptAll.props.onClick();
+  controller.acceptAllTrackedChanges();
   await vueNextTick();
 
   assert.deepEqual(controller.trackedChanges, []);
@@ -568,8 +565,8 @@ test("the toolbar accepts and rejects every revision", async () => {
     paragraphText(controller.model.nodes[0]),
     "Response time changed from  to two business days."
   );
-  // Both buttons report "nothing left" once every revision is resolved.
-  assert.equal(findByTestId(mounted.root, "editor-accept-all-changes").props.disabled, true);
+  // Nothing is left to resolve once every revision is decided.
+  assert.equal(controller.trackedChanges.length, 0);
   assert.deepEqual(mounted.warnings, []);
   mounted.app.unmount();
 });

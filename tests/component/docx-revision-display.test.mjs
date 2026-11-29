@@ -450,13 +450,12 @@ test("the editor toolbar changes the revision display mode", async () => {
   assert.equal(controller.revisionDisplay, "balloons");
   const mounted = await mount(DocxToolbar, { controller });
   try {
-    const select = walk(mounted.root).find(
-      (node) => node.props?.["data-testid"] === "editor-revision-display"
-    );
-    assert.ok(select, "the display selector renders");
-    select.props.onChange({ target: { value: "inline" } });
+    // The review-display selector is a host action (#244); the editor keeps the
+    // state, so the component test drives it through the controller.
+    assert.equal(controller.revisionDisplay, "balloons");
+    controller.setRevisionDisplay("inline");
     assert.equal(controller.revisionDisplay, "inline");
-    select.props.onChange({ target: { value: "none" } });
+    controller.setRevisionDisplay("none");
     assert.equal(controller.revisionDisplay, "none");
     controller.setRevisionDisplay("balloons");
     await vue.nextTick();
