@@ -112,6 +112,11 @@ header.
   24px, formula row 42px total, fields 30px with no host shadow.
 - Component gates: xlsx unit 289/289, xlsx component 502/502, style guard
   0 new, icon policy PASS, `pnpm build` clean.
+- Blackbox coverage after #242: workflows that drive the formula bar, format
+  row, undo or the read-only ribbon now target `#/xlsx-editor` (the same page
+  component with editor chrome); viewer-only checks stay on `#/xlsx-viewer`.
+  The editor app-bar overflow exposes Search so those workflows keep the same
+  capability without adding a resting control upstream does not have.
 - L1 `xlsx-sheet-tabs` remains 24/24: the production component already matched
   the segmented reference; the route divergence came from the demo host's
   `.page` control rule, so no baseline recapture was needed (evidence above

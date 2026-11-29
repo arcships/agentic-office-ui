@@ -11,9 +11,11 @@
     >
       <template #trailing>
         <!--
-          Editor chrome: the zoom and search clusters move to the editor toolbar
+          Editor chrome: the zoom cluster moves into the editor toolbar row
           (upstream `EditorToolbar` keeps only the workbook theme toggle and the
-          actions menu in its 44px app bar), so the two rows never duplicate them.
+          actions menu in its 44px app bar). The search panel is still available
+          from the app-bar overflow, so the editor keeps the capability without
+          adding a resting control upstream does not have.
         -->
         <template v-if="!isEditorChrome">
           <XlsxZoomCluster :controller="controller" />
@@ -21,8 +23,9 @@
           <OfficeToolbarSeparator class="xlsx-toolbar__separator" />
         </template>
 
-        <div v-if="!isEditorChrome" class="xlsx-toolbar__search-wrap">
+        <div v-if="!isEditorChrome || searchOpen" class="xlsx-toolbar__search-wrap">
           <OfficeIconButton
+            v-if="!isEditorChrome"
             class="xlsx-toolbar__icon-button"
             :label="m.xlsx.toolbar.search"
             size="icon-sm"
@@ -482,6 +485,7 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
     // resting product region matches the reference; the dialog commands stay
     // near the top so they remain reachable without scrolling a long menu.
     actions.push(
+      { testId: "xlsx-toolbar-search", label: m.value.xlsx.toolbar.search, icon: "search", disabled: controlsDisabled.value, run: () => openSearch() },
       { testId: "xlsx-toolbar-page-setup", label: m.value.xlsx.toolbar.pageSetup, icon: "layout-grid", disabled: Boolean(controller.isEditingLocked), run: () => emit("authoring", "pageSetup") },
       { testId: "xlsx-toolbar-names", label: m.value.xlsx.toolbar.nameManager, icon: "list", disabled: Boolean(controller.isEditingLocked), run: () => emit("authoring", "names") },
       { testId: "xlsx-toolbar-number-format", label: m.value.xlsx.toolbar.numberFormatDialog, icon: "hash", disabled: Boolean(controller.isEditingLocked) || !controller.activeCell, run: () => emit("authoring", "numberFormat") },

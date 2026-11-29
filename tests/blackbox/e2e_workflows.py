@@ -346,7 +346,7 @@ def docx_reference_roundtrip(page: Page, attempt_dir: Path) -> dict[str, object]
 
 
 def xlsx_workflow(page: Page, attempt_dir: Path) -> dict[str, object]:
-    navigate_ready(page, "/xlsx-viewer")
+    navigate_ready(page, "/xlsx-editor")
     page.wait_for_function(
         "() => document.querySelector('[data-testid=\"xlsx-grid\"]')?.getBoundingClientRect().height > 0",
         timeout=30_000,
