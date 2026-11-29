@@ -205,7 +205,8 @@ test("DOCX editor mirrors its status bar into the shared live region", () => {
 test("PPTX and XLSX viewers use the same shared live region", () => {
   const pptx = read(PPTX_VIEWER_PATH);
   assert.match(pptx, /import \{[^}]*OfficeLiveStatus[^}]*\} from "@arcships\/vue-ui"/);
-  assert.match(pptx, /<OfficeLiveStatus\s+test-id="pptx-live-status"\s+:message="liveStatusMessage"\s+:busy="state === 'loading'"/);
+  // `displayedState` also marks the host-forced loading surface (`loading` prop).
+  assert.match(pptx, /<OfficeLiveStatus\s+test-id="pptx-live-status"\s+:message="liveStatusMessage"\s+:busy="displayedState === 'loading'"/);
   const pptxMessage = computedBody(PPTX_VIEWER_PATH, "liveStatusMessage");
   assert.match(pptxMessage, /m\.value\.pptx\.viewer\.live\.empty/);
   assert.match(pptxMessage, /m\.value\.pptx\.viewer\.live\.loading/);
