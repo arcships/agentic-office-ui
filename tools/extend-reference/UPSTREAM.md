@@ -61,6 +61,12 @@
 | `src/upstream/components/ui/collapsible.tsx` | `apps/v4/components/ui/collapsible.tsx` | copied (#215) |
 | `src/upstream/registry/new-york-v4/ui/command.tsx` | `apps/v4/registry/new-york-v4/ui/command.tsx` | copied (#215) |
 | `src/upstream/registry/new-york-v4/ui/dialog.tsx` | `apps/v4/registry/new-york-v4/ui/dialog.tsx` | copied (#215) |
+| `src/upstream/components/extend/docx-editor.tsx` | `apps/v4/components/extend/docx-editor.tsx` | copied (#215) |
+| `src/upstream/components/extend/document-preview-card.tsx` | `apps/v4/components/extend/document-preview-card.tsx` | copied (#215) |
+| `src/upstream/components/ui/color-picker.tsx` | `apps/v4/components/ui/color-picker.tsx` | copied (#215) |
+| `src/upstream/components/ui/toggle.tsx` | `apps/v4/components/ui/toggle.tsx` | copied (#215) |
+| `src/upstream/components/ui/group.tsx` | `apps/v4/components/ui/group.tsx` | copied (#215) |
+| `src/upstream/lib/color-picker-utils.ts` | `apps/v4/lib/color-picker-utils.ts` | copied (#215) |
 | `src/styles/extend-globals.css` | `apps/v4/app/globals.css` | adapted (import graph only) |
 | `src/styles/extend-shadcn-tailwind.css` | `apps/v4/app/shadcn-tailwind.css` | copied (provenance header added) |
 | `src/lib/cn.ts` | `apps/v4/lib/utils.ts` | adapted |

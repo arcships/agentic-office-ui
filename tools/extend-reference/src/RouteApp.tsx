@@ -1,7 +1,9 @@
 import * as React from "react";
 
 import { CsvViewerRoute } from "./routes/CsvViewerRoute";
+import { FileComponentsRoute } from "./routes/FileComponentsRoute";
 import { FileSystemRoute } from "./routes/FileSystemRoute";
+import { DocxEditorRoute } from "./routes/DocxEditorRoute";
 import { DocxViewerRoute } from "./routes/DocxViewerRoute";
 import { PdfViewerRoute } from "./routes/PdfViewerRoute";
 import { PptxViewerRoute } from "./routes/PptxViewerRoute";
@@ -9,14 +11,16 @@ import { SchemaBuilderRoute } from "./routes/SchemaBuilderRoute";
 import { XlsxViewerRoute } from "./routes/XlsxViewerRoute";
 
 /** Query contract shared with `tools/parity-fixtures/routes.json`. */
-export type RouteId = "pdf-viewer" | "docx-viewer" | "pptx-viewer" | "xlsx-viewer" | "csv-viewer" | "file-system" | "schema-builder";
+export type RouteId = "pdf-viewer" | "docx-viewer" | "docx-editor" | "pptx-viewer" | "xlsx-viewer" | "csv-viewer" | "file-components" | "file-system" | "schema-builder";
 
 const routes: Record<RouteId, React.ComponentType> = {
   "pdf-viewer": PdfViewerRoute,
   "docx-viewer": DocxViewerRoute,
+  "docx-editor": DocxEditorRoute,
   "pptx-viewer": PptxViewerRoute,
   "xlsx-viewer": XlsxViewerRoute,
   "csv-viewer": CsvViewerRoute,
+  "file-components": FileComponentsRoute,
   "file-system": FileSystemRoute,
   "schema-builder": SchemaBuilderRoute,
 };
