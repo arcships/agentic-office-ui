@@ -145,7 +145,7 @@ const XlsxViewerWrapper = defineComponent({
       isDark: props.isDark,
       showDefaultToolbar: true,
       showRibbon: props.editor,
-      showFormulaBar: props.editor,
+      showFormulaBar: true,
       showStatusBar: false,
       showUpload: true,
       style: { height: "100%" },
