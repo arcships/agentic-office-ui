@@ -30,9 +30,10 @@
 | [design/xlsx-page-setup-reference.md](design/xlsx-page-setup-reference.md) | XLSX 页面设置参考：Excel 对话框四选项卡、0.8 采用子集、未做项的产品理由与交互验收（#171） |
 | [design/csv-viewer-adr.md](design/csv-viewer-adr.md) | CSV 独立 block 的 A/B/C 决策、API、与 Glide 上游的精确视觉差异和后续边界（#178） |
 | [design/viewer-editor-architecture.md](design/viewer-editor-architecture.md) | PDF/DOCX/XLSX/PPTX/CSV/FileSystem/SchemaBuilder 的上游组件树、包边界、层映射、参考可行性分类与 L1/L2 验收计划（#185） |
+| [design/pdf-editor-route-parity-250.md](design/pdf-editor-route-parity-250.md) | `/pdf-editor` 参考/产品路由安装、默认 chrome 清单、四组 L2 指标与已分类环境差异（#250） |
 | [design/chart-internals-reference.md](design/chart-internals-reference.md) | OOXML/Excel 图表内部几何、LibreOffice/ONLYOFFICE/ECharts 对照、chart geometry provider 合同与 exact/approximate/provider 边界（#184） |
 | [testing/ui-parity-ci.md](testing/ui-parity-ci.md) | `ui-parity` / 样式 guard / axe 门禁：job、阈值、基线审批与最终开关（#165） |
-| [testing/ui-parity-routes.md](testing/ui-parity-routes.md) | L2 产品路由 parity：`/pdf-viewer` blocking（#199）、region/landmark 定义、R2 reference 构建、差异分类与 gate 合同 |
+| [testing/ui-parity-routes.md](testing/ui-parity-routes.md) | L2 产品路由 parity：`/pdf-viewer` 与 `/pdf-editor` blocking（#199/#250）、region/landmark 定义、R2 reference 构建、差异分类与 gate 合同 |
 | [testing/visual-audit.md](testing/visual-audit.md) | L3 视觉差异审计：vision 盲评、tile/coverage、DOM/组件确认、证据上传与修复后视觉验收（#212） |
 | [testing/visual-audit-calibration.md](testing/visual-audit-calibration.md) | L3 校准：PDF 旧 pair 的 text-only vs vision 结果、幻觉/漏报、locale 混淆与生产审计前置条件（#212） |
 | [testing/route-references-215.md](testing/route-references-215.md) | DOCX/PPTX/XLSX viewer 的 #215 reference route、fixture、URL、region 与已知组合差异 |

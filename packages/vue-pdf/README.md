@@ -21,6 +21,27 @@ import "@arcships/vue-pdf/style.css"
 </template>
 ```
 
+## 编辑外壳
+
+```vue
+<script setup lang="ts">
+import { PdfEditor } from "@arcships/vue-pdf"
+import "@arcships/vue-pdf/style.css"
+</script>
+
+<template>
+  <PdfEditor
+    src="/samples/attention.pdf"
+    file-name="attention-is-all-you-need.pdf"
+    class="h-[720px]"
+    default-mode="annotate"
+    default-zoom="fit-width"
+  />
+</template>
+```
+
+`PdfEditor` 默认渲染上游 `/docs/components/pdf-editor` 的 annotate 布局：48px 工具栏、45px ribbon（<640px 为 97px + 49px）、左右面板关闭、`fit-width` 页面画布。它复用 `PdfViewer` 的 PDFium/EmbedPDF 光栅管线；注释、表单、签名和导出命令仍在分期实现。L2 `/pdf-editor` 与上游参考的 chrome/geometry/console 门禁见 `docs/design/pdf-editor-route-parity-250.md`。
+
 ## 本地化
 
 `PdfViewer` 与 `PdfSurface` 都接受 `locale`（默认 `"en"`，内置 `"zh-CN"`）与 `messages` 覆盖。用户可见文案和 aria-label 来自 `@arcships/office-interaction` 的共享消息目录：

@@ -21,6 +21,11 @@ export type {
 // PDF viewer
 export { default as PdfViewer } from "./components/PdfViewer.vue"
 /**
+ * Editable PDF shell: upstream toolbar/ribbon, page canvas, side panels and
+ * dialogs on top of the shipped PDFium raster pipeline.
+ */
+export { default as PdfEditor } from "./components/PdfEditor.vue"
+/**
  * Minimal embeddable PDF renderer with vertical scroll through all pages.
  * Toolbar-free by default — hosts own all controls. Set `showToolbar` to render
  * the shared `PdfViewerToolbar` (page, zoom, rotate, sidebar, search, download,
@@ -185,4 +190,12 @@ export type {
   PdfPageLayoutRow,
 } from "./pdf/pdf-page-layout"
 
-export type { PdfViewerProps } from "./types"
+export type {
+  PdfEditorFeatureFlags,
+  PdfEditorLeftPanel,
+  PdfEditorMode,
+  PdfEditorProps,
+  PdfEditorRightPanel,
+  PdfViewerProps,
+  PdfZoomLevel,
+} from "./types"

@@ -48,7 +48,7 @@ import {
   type PdfPageLayout,
 } from "../pdf/pdf-page-layout"
 import { currentRenderDpr, watchDevicePixelRatio } from "../pdf/pdf-device-pixel-ratio"
-import type { PdfViewerProps } from "../types"
+import type { PdfViewerProps, PdfZoomLevel } from "../types"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 import {
   DocumentViewerSidebar,
@@ -83,6 +83,8 @@ const props = withDefaults(defineProps<PdfViewerProps>(), {
   onPassword: undefined,
   fileName: undefined,
   defaultZoom: 1,
+  minZoom: 0.5,
+  maxZoom: 2,
   pageLayout: null,
   defaultPageLayout: "single" as PdfPageLayout,
   className: "",
@@ -101,6 +103,9 @@ const emit = defineEmits<{
   "document-load-success": [numPages: number]
   "document-load-error": [error: PdfLoadError]
   "active-page-change": [pageNumber: number]
+  "zoom-change": [zoom: number]
+  "rotation-change": [rotation: PdfRotation]
+  "page-count-change": [numPages: number]
   /** The toolbar page-layout control changed; hosts can drive the prop. */
   "update:pageLayout": [layout: PdfPageLayout]
   diagnostic: [event: PdfDiagnostic]
@@ -112,7 +117,20 @@ const emit = defineEmits<{
 const m = providePdfMessages(() => props.locale, () => props.messages)
 
 const zoomOptions = [0.5, 0.75, 1, 1.25, 1.5, 2]
-const zoom = ref(Math.min(2, Math.max(0.5, props.defaultZoom)))
+const MIN_ZOOM_LIMIT = 0.1
+const MAX_ZOOM_LIMIT = 8
+
+function clampZoom(value: number): number {
+  const lower = Math.max(MIN_ZOOM_LIMIT, Number.isFinite(props.minZoom) ? props.minZoom : 0.5)
+  const upper = Math.min(MAX_ZOOM_LIMIT, Number.isFinite(props.maxZoom) ? props.maxZoom : 2)
+  return Math.min(upper, Math.max(lower, value))
+}
+
+function isFitZoom(value: PdfZoomLevel | undefined): value is "fit-width" | "fit-page" {
+  return value === "fit-width" || value === "fit-page"
+}
+
+const zoom = ref(isFitZoom(props.defaultZoom) ? 1 : clampZoom(props.defaultZoom))
 const rotation = ref<PdfRotation>(0)
 /** Pixel ratio the current page bitmap was rendered at; re-renders on display change. */
 const renderDpr = ref(currentRenderDpr())
@@ -1320,10 +1338,51 @@ function nextPaint(): Promise<void> {
 }
 
 function applyZoom(next: number | undefined): void {
-  if (next === undefined || next === zoom.value) return
+  if (next === undefined) return
+  const clamped = clampZoom(next)
+  if (clamped === zoom.value) return
+  fitMode = null
   const anchor = measureAnchor()
-  pendingAnchor = anchor ? { ...anchor, zoom: next, rotation: rotation.value } : undefined
-  zoom.value = next
+  pendingAnchor = anchor ? { ...anchor, zoom: clamped, rotation: rotation.value } : undefined
+  zoom.value = clamped
+}
+
+/** Fit modes derive the zoom from the scroll frame every time it is measured. */
+let fitMode: "fit-width" | "fit-page" | null = isFitZoom(props.defaultZoom) ? props.defaultZoom : null
+
+function computeFitZoom(mode: "fit-width" | "fit-page"): number | null {
+  const frame = frameRef.value
+  const page = renderDocument.value?.pages[0]
+  if (!frame || !page || !page.width || !page.height) return null
+  const availableWidth = Math.max(1, frame.clientWidth - 48)
+  const availableHeight = Math.max(1, frame.clientHeight - 48)
+  const widthZoom = availableWidth / page.width
+  return mode === "fit-width"
+    ? widthZoom
+    : Math.min(widthZoom, availableHeight / page.height)
+}
+
+function applyFitZoom(): void {
+  if (!fitMode) return
+  const next = computeFitZoom(fitMode)
+  if (next === null) return
+  const clamped = clampZoom(next)
+  if (Math.abs(clamped - zoom.value) < 0.0005) return
+  zoom.value = clamped
+}
+
+function applyInitialZoom(): void {
+  if (fitMode) {
+    applyFitZoom()
+    return
+  }
+  const next = clampZoom(props.defaultZoom as number)
+  if (next !== zoom.value) zoom.value = next
+}
+
+function setFitMode(mode: "fit-width" | "fit-page" | null): void {
+  fitMode = mode
+  if (mode) applyFitZoom()
 }
 
 const touchGestures = createTouchGestureTracker({
@@ -1566,7 +1625,7 @@ async function load(): Promise<void> {
   dropError.value = ""
   downloadError.value = ""
   rotation.value = 0
-  zoom.value = Math.min(2, Math.max(0.5, props.defaultZoom))
+  zoom.value = isFitZoom(props.defaultZoom) ? 1 : clampZoom(props.defaultZoom)
   await releaseCurrentDocument()
   if (requestId !== latestRequestId || unmounted) return
   if (!source) {
@@ -1610,6 +1669,9 @@ async function load(): Promise<void> {
     activePage.value = 1
     verifiedBlob.value = verified.blob
     loadedFileName.value = verified.fileName
+    // Fit-width/fit-page need the measured scroll frame and the page size, so
+    // the default zoom resolves here instead of before the document opens.
+    applyInitialZoom()
     await renderCurrentPage(requestId, task.signal, true)
     task.assertCurrent()
     emit("document-load-success", openedDocument.pageCount)
@@ -1678,6 +1740,11 @@ watch([zoom, rotation, renderDpr], () => {
   void renderPrintPages(latestRequestId)
 })
 watch([renderDocument, rotation], syncPrintPageSize, { immediate: true })
+watch(zoom, (value) => emit("zoom-change", value))
+watch(rotation, (value) => emit("rotation-change", value))
+watch(numPages, (value) => emit("page-count-change", value))
+
+let frameResizeObserver: ResizeObserver | undefined
 
 onMounted(() => {
   setupPrintDetection()
@@ -1688,6 +1755,10 @@ onMounted(() => {
   element.addEventListener("pointermove", onTouchPointerMove, { passive: true })
   element.addEventListener("pointerup", onTouchPointerUp)
   element.addEventListener("pointercancel", onTouchPointerCancel)
+  if (typeof ResizeObserver === "function") {
+    frameResizeObserver = new ResizeObserver(() => applyFitZoom())
+    frameResizeObserver.observe(element)
+  }
 })
 
 onBeforeUnmount(() => {
@@ -1696,6 +1767,8 @@ onBeforeUnmount(() => {
   stopPrintDetection = undefined
   stopDprWatch?.()
   stopDprWatch = undefined
+  frameResizeObserver?.disconnect()
+  frameResizeObserver = undefined
   touchGestures.reset()
   const frame = frameRef.value
   frame?.removeEventListener("pointerdown", onTouchPointerDown)
@@ -1724,7 +1797,21 @@ defineExpose({
   setActivePage,
   clearSelection,
   getSelectionState: () => selectionState.value,
+  getZoom: () => zoom.value,
+  setZoom: (value: number) => applyZoom(value),
+  setFitMode,
+  zoomBy: (direction: 1 | -1) => stepZoom(direction),
+  getRotation: () => rotation.value,
+  rotateBy,
+  getPageCount: () => numPages.value,
+  getActivePage: () => activePage.value,
+  download: handleDownload,
   print: printAllPages,
+  search: async (query: string) => {
+    searchDraft.value = query
+    await submitSearch()
+    return searchResult.value
+  },
 })
 </script>
 
@@ -1735,6 +1822,8 @@ defineExpose({
     :style="viewerMinHeightStyle"
     :data-office-theme="props.isDark ? 'dark' : 'light'"
     :data-file-drop-active="isDragOver ? 'true' : undefined"
+    :data-zoom="zoom"
+    :data-fit-mode="fitMode ?? undefined"
     data-testid="pdf-viewer"
     tabindex="0"
     @keydown="onViewerKeydown"

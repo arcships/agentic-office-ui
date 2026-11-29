@@ -390,11 +390,13 @@ test("the repository ledger matches the real icon imports", () => {
   const chromeFiles = parityFiles.filter((entry) => entry.track === "office-chrome");
 
   // #180 froze the viewer chrome subset; #226 moved the shared zoom cluster out
-  // of XlsxToolbar into its own component so the editor row can reuse it.
+  // of XlsxToolbar into its own component so the editor row can reuse it; #250
+  // adds the PDF editor shell, which shares the PDF toolbar glyph set.
   assert.deepEqual(
     chromeFiles.map((entry) => entry.file).sort(),
     [
       "packages/vue-docx/src/components/DocxViewerToolbar.vue",
+      "packages/vue-pdf/src/components/PdfEditor.vue",
       "packages/vue-pdf/src/components/PdfViewerToolbar.vue",
       "packages/vue-pptx/src/PptxViewerToolbar.vue",
       "packages/vue-xlsx/src/components/XlsxEditorRibbon.vue",

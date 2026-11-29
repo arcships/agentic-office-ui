@@ -155,23 +155,23 @@ adapted/copied 文件必须在文件顶部（前 15 行内）包含：
 | `apps/v4/components/ui/collapsible.tsx` | 折叠 | — | not-used | DocumentViewerSidebar 只有 inline/overlay 两种模式 |
 | `apps/v4/components/ui/command.tsx` | 命令面板 | — | not-used | 搜索弹层使用普通 input + 列表，过滤权归还宿主 |
 | `apps/v4/components/ui/group.tsx` | 分段按钮组 | — | not-used | OfficeToolbarGroup 覆盖工具栏分组 |
-| `apps/v4/components/ui/kbd.tsx` | 快捷键标记 | — | not-used | 用 aria-keyshortcuts + tooltip 表达 |
-| `apps/v4/components/ui/resizable.tsx` | 面板拖拽 | — | not-used | 侧栏宽度用 ResizeObserver |
+| `apps/v4/components/ui/kbd.tsx` | 快捷键标记 | `tools/extend-reference/src/upstream/components/ui/kbd.tsx` | reference-only | #250：PDF editor 快捷键对话框；参考侧原样 vendor |
+| `apps/v4/components/ui/resizable.tsx` | 面板拖拽 | `tools/extend-reference/src/upstream/components/ui/resizable.tsx` | reference-only | #250：PDF editor workspace；参考侧原样 vendor |
 | `apps/v4/components/ui/sidebar.tsx` | 应用外壳侧栏 | — | not-used | 属于应用外壳，不是文档 viewer primitive |
-| `apps/v4/components/ui/switch.tsx` | Switch | — | not-used | 设置项使用带标签的 Toggle |
-| `apps/v4/components/ui/toast.tsx` | 旧版 toast | — | not-used | 上游已被 sonner 取代，本地使用 vue-sonner |
+| `apps/v4/components/ui/switch.tsx` | Switch | `tools/extend-reference/src/upstream/components/ui/switch.tsx` | reference-only | #250：PDF editor 属性面板使用；参考侧原样 vendor |
+| `apps/v4/components/ui/toast.tsx` | Toast | `tools/extend-reference/src/upstream/components/ui/toast.tsx` | reference-only | #250：PDF editor 通知使用；参考侧原样 vendor |
 
 ### 文档组件（#158–#164）
 
 | Extend 文件 | 用途 | 我们的目标文件 | 状态 | 备注 |
 |---|---|---|---|---|
 | `apps/v4/components/extend/pdf-viewer.tsx` | PDF viewer：toolbar、页码、缩放、搜索、侧栏、下载、打印 | `packages/vue-pdf/src/components/PdfViewer.vue` | reference-only | #158 定义共用 chrome，#162 对齐 PDF |
-| `apps/v4/components/extend/pdf-editor.tsx` | PDF editor 工作区组合 | `packages/vue-pdf/src/components/PdfEditor.vue` | reference-only | #162 计划中的编辑外壳 |
-| `apps/v4/components/extend/pdf-editor-workspace.tsx` | 可编辑工作区与页面布局 | `packages/vue-pdf/src/components/PdfEditor.vue` | reference-only | 与 pdf-editor.tsx 同一目标 |
-| `apps/v4/components/extend/pdf-editor-panels.tsx` | 签名、表单、批注侧栏 | `packages/vue-pdf/src/components/PdfEditorPanels.vue` | reference-only | #162 |
-| `apps/v4/components/extend/pdf-editor-dialogs.tsx` | 打印、截取、安全、属性对话框 | `packages/vue-pdf/src/components/PdfEditorDialogs.vue` | reference-only | #162 |
-| `apps/v4/components/extend/pdf-editor-properties.tsx` | 表单字段与文档属性面板 | `packages/vue-pdf/src/components/PdfEditorProperties.vue` | reference-only | #162 |
-| `apps/v4/components/extend/pdf-editor-shared.tsx` | 共享 context、feature flag、颜色预设 | `packages/vue-pdf/src/components/PdfEditor.vue` | reference-only | #162 |
+| `apps/v4/components/extend/pdf-editor.tsx` | PDF editor 工作区组合 | `packages/vue-pdf/src/components/PdfEditor.vue` | reference-only | #250 已实现 subject shell（默认 annotate/fit-width/720px），参考侧原样 vendor |
+| `apps/v4/components/extend/pdf-editor-workspace.tsx` | 可编辑工作区与页面布局 | `packages/vue-pdf/src/components/PdfEditor.vue` | reference-only | #250：与 pdf-editor.tsx 同一目标；参考侧原样 vendor |
+| `apps/v4/components/extend/pdf-editor-panels.tsx` | 签名、表单、批注侧栏 | `packages/vue-pdf/src/components/PdfEditor.vue` | reference-only | #250：默认面板关闭；面板内容后续 issue |
+| `apps/v4/components/extend/pdf-editor-dialogs.tsx` | 打印、截取、安全、属性对话框 | `packages/vue-pdf/src/components/PdfEditor.vue` | reference-only | #250：属性/快捷键对话框与 More 菜单入口 |
+| `apps/v4/components/extend/pdf-editor-properties.tsx` | 表单字段与文档属性面板 | `packages/vue-pdf/src/components/PdfEditor.vue` | reference-only | #250：属性面板基础壳 |
+| `apps/v4/components/extend/pdf-editor-shared.tsx` | 共享 context、feature flag、颜色预设 | `packages/vue-pdf/src/components/PdfEditor.vue` | reference-only | #250：toolbar/ribbon 壳复用其尺寸与图标清单 |
 | `apps/v4/components/extend/document-viewer-sidebar.tsx` | inline/overlay 文档侧栏、skeleton、动画 | `packages/vue-ui/src/components/chrome/DocumentViewerSidebar.vue` | reference-only | 规范组件由 #158 在 `components/chrome/` 实现；#163 只记录缩略图条集成 seam，不重复实现 |
 | `apps/v4/components/extend/file-upload.tsx` | 拖拽区、accept chips、文件列表、ready/error | `packages/vue-ui/src/components/FileUpload.vue` | adapted | #163 用 scoped CSS + `--office-*` token 重写；Hugeicons 提供与参考一致的 glyph 数据 |
 | `apps/v4/components/extend/file-upload.tsx` | FileUpload 默认 accept 列表与图标定义 | `packages/vue-ui/src/components/file-upload-defaults.ts` | adapted | #163 抽到模块级，供 `defineProps()` 默认值引用；不渲染标记 |
@@ -215,13 +215,14 @@ adapted/copied 文件必须在文件顶部（前 15 行内）包含：
 | `apps/v4/registry/new-york-v4/blocks/docx-layout-blocks.tsx` | DOCX + layout blocks 组合 | `packages/vue-ui/src/components/LayoutBlocks.vue` | adapted | #164：`#viewer` slot 可接入 DOCX surface；block 面板共用 |
 | `apps/v4/registry/new-york-v4/blocks/excel-editor.tsx` | Excel editor block 组合 | `packages/vue-xlsx/src/components/XlsxViewer.vue` | reference-only | #160 |
 | `apps/v4/registry/new-york-v4/blocks/pdf-dropzone.tsx` | PDF 拖拽上传 block | `packages/vue-ui/src/components/FileUpload.vue` | reference-only | #163 |
-| `apps/v4/registry/new-york-v4/blocks/pdf-editor-block.tsx` | PDF editor block 组合 | `packages/vue-pdf/src/components/PdfViewer.vue` | reference-only | #162 |
+| `apps/v4/registry/new-york-v4/blocks/pdf-editor-block.tsx` | PDF editor block 组合 | `apps/demo/src/pages/PdfEditorPage.vue` | reference-only | #250：`/pdf-editor` demo 路由 |
 
 ### 目录级约定与参考快照（#155、#157、#158）
 
 | Extend 文件 | 用途 | 我们的目标文件 | 状态 | 备注 |
 |---|---|---|---|---|
 | `apps/v4/registry/new-york-v4/ui/*.tsx` | 所有 primitive 共用的 token 样式规则 | `packages/vue-ui/src/styles/ui.css` | adapted | Tailwind utility 改写为 `office-*` class，只读取 `--office-*` token |
+| `apps/v4 pinned PDF editor route tree (pdf-editor.tsx + editor panels/dialogs/properties/shared/workspace + ui primitives)` | `/pdf-editor` L2 参考路由的上游整树 | `tools/extend-reference/src/upstream/` | copied | #250：pinned 正文 + 来源头；参考 app 追加 14 个 editor `@embedpdf/plugin-*@2.15.0` 与 `react-resizable-panels@4.27.0` |
 | `apps/v4/components/ui/*.tsx` | primitive 目录约定 | `packages/vue-ui/src/components/ui/` | adapted | 该目录下任何 `.vue` / `.ts` / `.css` 都源自对应 Extend primitive，必须带来源头 |
 | `apps/v4/components/ui/*.tsx` | 共用 Office chrome 目录约定 | `packages/vue-ui/src/components/chrome/` | reference-only | #158 的 toolbar/sidebar/status/state 组件是独立实现，按 Extend PDF/DOCX chrome 尺寸与 token 对齐，不复制上游代码（因此不加来源头）；像素证据见 `document-sidebar` 与 `office-*` surface |
 | `apps/v4 vendored reference snapshot (components)` | #155/#157 像素对照 harness 复制的上游组件 | `tools/extend-reference/src/vendor/` | adapted | 类名与结构对齐上游；改动清单见 `vendor/NOTICE.md`（render-prop 换成原生元素、去掉 border-beam 依赖、弹层改为可测量的静态 markup） |

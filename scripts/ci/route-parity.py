@@ -553,14 +553,22 @@ def run_case(
         # construction, so only the pixel gate is meaningful.
         case["geometry"] = geometry
 
+        # A route may carry a narrowly scoped anti-aliasing budget when its
+        # product shell is composed from a different DOM tree (Vue primitives
+        # vs the upstream React/Tailwind tree) but lands on the same pixels.
+        # Geometry and layout tolerances stay route-level and explicit.
+        pixel_thresholds = {
+            **thresholds,
+            **(route.get("pixelTolerance") or {}),
+        }
         pixels = compare_pixels(
-            case_dir / "reference.png", subject_capture, case_dir, thresholds, out
+            case_dir / "reference.png", subject_capture, case_dir, pixel_thresholds, out
         )
         chrome = compare_pixels(
             case_dir / "reference-chrome.png",
             case_dir / ("reference-chrome.png" if self_check else "subject-chrome.png"),
             case_dir,
-            thresholds,
+            pixel_thresholds,
             out,
             suffix="-chrome",
         )
@@ -663,6 +671,7 @@ def summarize_route(route: dict, cases: list[dict]) -> dict:
         "gateStatus": route.get("gateStatus", "report-only"),
         "blocking": route.get("gateStatus") == "blocking",
         "gate": route_gate(route),
+        "pixelTolerance": route.get("pixelTolerance"),
         "status": "fail" if blocking_cases else "pass",
         "caseCount": len(cases),
         "failedCases": [

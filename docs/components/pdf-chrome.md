@@ -171,6 +171,11 @@ inline；状态栏 32px；coarse pointer 下 10 个可见控件均 ≥44px。
 分支仍覆盖默认 host-toolbar 版本；Surface toolbar 的 390px 换行合同由 §5 的 L1
 `pdf-toolbar` parity 与 `tests/component/pdf-surface-toolbar.test.mjs` 覆盖。
 
+`PdfEditor`（#250）不复用 viewer toolbar：它按上游 `pdf-editor.tsx` 渲染 48px 工具栏 +
+45px ribbon（390 为 97px 工具栏 + 49px ribbon），默认 annotate/fit-width、左右面板关闭。
+L2 `/pdf-editor` 与参考路由的 chrome/geometry/console 门禁见
+[`docs/design/pdf-editor-route-parity-250.md`](../design/pdf-editor-route-parity-250.md)。
+
 ## 7. 验证
 
 ```bash

@@ -437,18 +437,18 @@
     {
       "upstreamFile": "apps/v4/components/ui/kbd.tsx",
       "purpose": "Keyboard shortcut chip.",
-      "target": "",
-      "status": "not-used",
-      "issues": ["#158"],
-      "notes": "Shortcuts are exposed through aria-keyshortcuts and tooltips."
+      "target": "tools/extend-reference/src/upstream/components/ui/kbd.tsx",
+      "status": "reference-only",
+      "issues": ["#250"],
+      "notes": "PDF editor shortcuts dialog; the reference route vendors the upstream re-export."
     },
     {
       "upstreamFile": "apps/v4/components/ui/resizable.tsx",
       "purpose": "Panel resize handles.",
-      "target": "",
-      "status": "not-used",
-      "issues": ["#158"],
-      "notes": "Sidebar width measurement uses ResizeObserver on our side."
+      "target": "tools/extend-reference/src/upstream/components/ui/resizable.tsx",
+      "status": "reference-only",
+      "issues": ["#250"],
+      "notes": "PDF editor workspace; the reference route vendors the upstream implementation."
     },
     {
       "upstreamFile": "apps/v4/components/ui/sidebar.tsx",
@@ -461,18 +461,18 @@
     {
       "upstreamFile": "apps/v4/components/ui/switch.tsx",
       "purpose": "Switch primitive used by the XLSX viewer settings.",
-      "target": "",
-      "status": "not-used",
-      "issues": ["#160"],
-      "notes": "Settings use Toggle with an explicit label instead."
+      "target": "tools/extend-reference/src/upstream/components/ui/switch.tsx",
+      "status": "reference-only",
+      "issues": ["#250"],
+      "notes": "PDF editor property panels; the reference route vendors the upstream re-export."
     },
     {
       "upstreamFile": "apps/v4/components/ui/toast.tsx",
       "purpose": "Legacy toast primitive.",
-      "target": "",
-      "status": "not-used",
-      "issues": ["#157"],
-      "notes": "Superseded by sonner.tsx upstream and vue-sonner locally."
+      "target": "tools/extend-reference/src/upstream/components/ui/toast.tsx",
+      "status": "reference-only",
+      "issues": ["#250"],
+      "notes": "PDF editor notices; the reference route vendors the upstream re-export."
     },
     {
       "upstreamFile": "apps/v4/registry/new-york-v4/ui/*.tsx",
@@ -518,23 +518,26 @@
     {
       "upstreamFile": "apps/v4/components/extend/pdf-editor-panels.tsx",
       "purpose": "Signature, form, and annotation side panels.",
-      "target": "packages/vue-pdf/src/components/PdfEditorPanels.vue",
+      "target": "packages/vue-pdf/src/components/PdfEditor.vue",
       "status": "reference-only",
-      "issues": ["#162"]
+      "issues": ["#250"],
+      "notes": "Default panels are closed; panel bodies follow in later editor work."
     },
     {
       "upstreamFile": "apps/v4/components/extend/pdf-editor-dialogs.tsx",
       "purpose": "Print, capture, security, and property dialogs.",
-      "target": "packages/vue-pdf/src/components/PdfEditorDialogs.vue",
+      "target": "packages/vue-pdf/src/components/PdfEditor.vue",
       "status": "reference-only",
-      "issues": ["#162"]
+      "issues": ["#250"],
+      "notes": "Properties/shortcuts dialogs plus More-menu entry points."
     },
     {
       "upstreamFile": "apps/v4/components/extend/pdf-editor-properties.tsx",
       "purpose": "Form field and document property inspector.",
-      "target": "packages/vue-pdf/src/components/PdfEditorProperties.vue",
+      "target": "packages/vue-pdf/src/components/PdfEditor.vue",
       "status": "reference-only",
-      "issues": ["#162"]
+      "issues": ["#250"],
+      "notes": "Basic properties panel shell; field-level editors follow."
     },
     {
       "upstreamFile": "apps/v4/components/extend/pdf-editor-shared.tsx",
@@ -849,9 +852,10 @@
     {
       "upstreamFile": "apps/v4/registry/new-york-v4/blocks/pdf-editor-block.tsx",
       "purpose": "PDF editor block composition.",
-      "target": "packages/vue-pdf/src/components/PdfViewer.vue",
+      "target": "apps/demo/src/pages/PdfEditorPage.vue",
       "status": "reference-only",
-      "issues": ["#162"]
+      "issues": ["#250"],
+      "notes": "The /pdf-editor demo route is the host composition."
     },
     {
       "upstreamFile": "apps/v4/components/ui/*.tsx",
@@ -885,6 +889,14 @@
       "status": "copied",
       "issues": ["#182"],
       "notes": "R2 reference for /pdf-viewer. Files are the pinned upstream bodies with only an attribution header prepended, except lib/pdf-thumbnail-utils.ts, whose pdfium wasm URL points at the harness origin (same @embedpdf/pdfium@2.15.0 file copied at build time) instead of jsDelivr. See tools/extend-reference/src/vendor/NOTICE.md."
+    },
+    {
+      "upstreamFile": "apps/v4 pinned PDF editor route tree (pdf-editor.tsx + editor panels/dialogs/properties/shared/workspace + ui primitives)",
+      "purpose": "L2 route reference: the upstream PDF editor wrapper and the public primitives it imports, rendered at its own route instead of a hand-written cell composition.",
+      "target": "tools/extend-reference/src/upstream/",
+      "status": "copied",
+      "issues": ["#250"],
+      "notes": "R2 reference for /pdf-editor. Files are the pinned upstream bodies with only an attribution header prepended. The reference app adds the 14 editor-only @embedpdf/plugin-*@2.15.0 packages and react-resizable-panels@4.27.0; see tools/extend-reference/UPSTREAM.md and docs/design/pdf-editor-route-parity-250.md."
     }
   ],
   "urlChecks": [

@@ -50,7 +50,11 @@ export const ICON_TRACKS = Object.freeze([
 ]);
 
 /** Vendored upstream snapshots that anchor a parity exception. */
-export const UPSTREAM_SNAPSHOT_PREFIX = "tools/extend-reference/src/vendor/";
+export const UPSTREAM_SNAPSHOT_PREFIXES = [
+  "tools/extend-reference/src/vendor/",
+  "tools/extend-reference/src/upstream/",
+];
+export const UPSTREAM_SNAPSHOT_PREFIX = UPSTREAM_SNAPSHOT_PREFIXES[0];
 
 /** Scoped icon packages, matched by their `@scope/` prefix. */
 const THIRD_PARTY_ICON_SCOPES = Object.freeze([
@@ -381,11 +385,14 @@ export function validateIconAllowlist(data, options = {}) {
         );
         valid = false;
       }
-      if (!nonEmptyString(upstreamSource) || !upstreamSource.startsWith(UPSTREAM_SNAPSHOT_PREFIX)) {
+      const snapshotRoot = nonEmptyString(upstreamSource)
+        ? UPSTREAM_SNAPSHOT_PREFIXES.find((prefix) => upstreamSource.startsWith(prefix))
+        : undefined;
+      if (!snapshotRoot) {
         fail(
           "ICON_ALLOWLIST_UPSTREAM",
           label,
-          `parity entries must point at a pinned snapshot under ${UPSTREAM_SNAPSHOT_PREFIX}`,
+          `parity entries must point at a pinned snapshot under ${UPSTREAM_SNAPSHOT_PREFIXES.join(" or ")}`,
         );
         valid = false;
       } else if (!existsSync(path.join(root, upstreamSource))) {

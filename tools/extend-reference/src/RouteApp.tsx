@@ -5,6 +5,7 @@ import { FileComponentsRoute } from "./routes/FileComponentsRoute";
 import { FileSystemRoute } from "./routes/FileSystemRoute";
 import { DocxEditorRoute } from "./routes/DocxEditorRoute";
 import { DocxViewerRoute } from "./routes/DocxViewerRoute";
+import { PdfEditorRoute } from "./routes/PdfEditorRoute";
 import { PdfViewerRoute } from "./routes/PdfViewerRoute";
 import { PptxViewerRoute } from "./routes/PptxViewerRoute";
 import { SchemaBuilderRoute } from "./routes/SchemaBuilderRoute";
@@ -12,10 +13,11 @@ import { XlsxEditorRoute } from "./routes/XlsxEditorRoute";
 import { XlsxViewerRoute } from "./routes/XlsxViewerRoute";
 
 /** Query contract shared with `tools/parity-fixtures/routes.json`. */
-export type RouteId = "pdf-viewer" | "docx-viewer" | "docx-editor" | "pptx-viewer" | "xlsx-viewer" | "xlsx-editor" | "csv-viewer" | "file-components" | "file-system" | "schema-builder";
+export type RouteId = "pdf-viewer" | "pdf-editor" | "docx-viewer" | "docx-editor" | "pptx-viewer" | "xlsx-viewer" | "xlsx-editor" | "csv-viewer" | "file-components" | "file-system" | "schema-builder";
 
 const routes: Record<RouteId, React.ComponentType> = {
   "pdf-viewer": PdfViewerRoute,
+  "pdf-editor": PdfEditorRoute,
   "docx-viewer": DocxViewerRoute,
   "docx-editor": DocxEditorRoute,
   "pptx-viewer": PptxViewerRoute,

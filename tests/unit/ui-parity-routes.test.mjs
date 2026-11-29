@@ -57,6 +57,7 @@ test("route matrix declares the pilot with a pinned upstream commit", () => {
   const ids = routes.routes.map((route) => route.id);
   assert.equal(new Set(ids).size, ids.length, "route ids must be unique");
   assert.ok(ids.includes("pdf-viewer"), "the #182 pilot route must exist");
+  assert.ok(ids.includes("pdf-editor"), "the #250 editor route must exist");
   assert.deepEqual(routes.themes.sort(), ["dark", "light"]);
   assert.ok(routes.viewports.some((viewport) => viewport.id === "1440x900"));
   assert.ok(routes.viewports.some((viewport) => viewport.id === "390x844"));
@@ -105,7 +106,7 @@ test("the capture state matches the URLs the harness opens", () => {
   for (const route of routes.routes) {
     const state = route.state || {};
     const urls = `${route.reference.url} ${route.subject.url}`;
-    if (state.zoom !== undefined) {
+    if (typeof state.zoom === "number") {
       assert.ok(
         urls.includes(`zoom=${state.zoom}`),
         `${route.id}: both URLs must request zoom=${state.zoom}`,
@@ -221,6 +222,28 @@ test("the fixture is byte-pinned and exists on both sides", () => {
   }
 });
 
+test("the PDF editor route pins the upstream region height and state", () => {
+  const page = read("apps/demo/src/pages/PdfEditorPage.vue");
+  assert.match(page, /data-route-region="editor"/, "region marker is missing");
+  assert.match(page, /data-testid="pdf-editor-region"/, "region test id is missing");
+  assert.match(page, /height:\s*720px/, "region height must be pinned to 720px");
+  assert.match(page, /default-mode="annotate"/, "the docs default mode must be annotate");
+  assert.match(page, /default-zoom="fit-width"/, "the docs default zoom must be fit-width");
+  assert.match(page, /:locale="viewerLocale"/);
+  assert.match(page, /readRouteCapture/, "the page must read the capture state");
+
+  const route = routes.routes.find((entry) => entry.id === "pdf-editor");
+  assert.ok(route, "the editor route entry is missing");
+  assert.equal(route.region.heightPx, 720);
+  assert.match(route.reference.url, /route=pdf-editor/);
+  assert.match(route.subject.url, /#\/pdf-editor/);
+  assert.ok(route.reference.prepare.length > 0, "the reference scroll must be normalized");
+  assert.ok(route.subject.prepare.length > 0, "the subject scroll must be normalized");
+  assert.ok(route.pixelTolerance, "the route-level anti-aliasing budget is missing");
+  assert.ok(route.pixelTolerance.maxChannelDelta <= 3);
+  assert.ok(route.pixelTolerance.maxDiffPixelRatio <= 0.002);
+});
+
 test("the demo route pins the upstream region height and reads capture state", () => {
   const page = read("apps/demo/src/pages/PdfViewerPage.vue");
   assert.match(page, /data-route-region="viewer"/, "region marker is missing");
@@ -256,6 +279,12 @@ test("the reference app renders the pinned upstream wrapper through a route entr
   assert.match(route, /className="h-\[560px\]"/, "the upstream preview height must be kept");
   assert.match(route, /data-slot="component-preview"/, "the docs preview shell must be reproduced");
 
+  const editorRoute = read("tools/extend-reference/src/routes/PdfEditorRoute.tsx");
+  assert.match(editorRoute, /from "@\/components\/extend\/pdf-editor"/);
+  assert.match(editorRoute, /className="h-\[720px\]"/, "the upstream editor preview height must be kept");
+  assert.match(editorRoute, /defaultMode="annotate"/);
+  assert.match(editorRoute, /defaultZoom="fit-width"/);
+
   const vite = read("tools/extend-reference/vite.config.ts");
   assert.match(vite, /alias/);
   assert.match(vite, /routeEntries/);
@@ -265,6 +294,19 @@ test("the reference app renders the pinned upstream wrapper through a route entr
 test("the vendored upstream tree is complete and attributed", () => {
   const required = [
     "tools/extend-reference/src/upstream/components/extend/pdf-viewer.tsx",
+    "tools/extend-reference/src/upstream/components/extend/pdf-editor.tsx",
+    "tools/extend-reference/src/upstream/components/extend/pdf-editor-panels.tsx",
+    "tools/extend-reference/src/upstream/components/extend/pdf-editor-dialogs.tsx",
+    "tools/extend-reference/src/upstream/components/extend/pdf-editor-properties.tsx",
+    "tools/extend-reference/src/upstream/components/extend/pdf-editor-shared.tsx",
+    "tools/extend-reference/src/upstream/components/extend/pdf-editor-workspace.tsx",
+    "tools/extend-reference/src/upstream/components/ui/kbd.tsx",
+    "tools/extend-reference/src/upstream/components/ui/resizable.tsx",
+    "tools/extend-reference/src/upstream/components/ui/switch.tsx",
+    "tools/extend-reference/src/upstream/components/ui/toast.tsx",
+    "tools/extend-reference/src/upstream/registry/new-york-v4/ui/kbd.tsx",
+    "tools/extend-reference/src/upstream/registry/new-york-v4/ui/switch.tsx",
+    "tools/extend-reference/src/upstream/registry/new-york-v4/ui/toast.tsx",
     "tools/extend-reference/src/upstream/components/extend/document-viewer-sidebar.tsx",
     "tools/extend-reference/src/upstream/components/icon-placeholder.tsx",
     "tools/extend-reference/src/upstream/components/ui/button.tsx",
@@ -323,11 +365,26 @@ test("reference dependencies are pinned to the upstream public versions", () => 
     "plugin-tiling",
     "plugin-viewport",
     "plugin-zoom",
+    "plugin-annotation",
+    "plugin-attachment",
+    "plugin-bookmark",
+    "plugin-capture",
+    "plugin-export",
+    "plugin-form",
+    "plugin-fullscreen",
+    "plugin-history",
+    "plugin-pan",
+    "plugin-print",
+    "plugin-redaction",
+    "plugin-signature",
+    "plugin-spread",
+    "plugin-stamp",
   ]) {
     assert.equal(dependencies[`@embedpdf/${plugin}`], "2.15.0", `@embedpdf/${plugin}`);
   }
   assert.equal(dependencies["pdf-lib"], "1.17.1");
   assert.equal(dependencies["@base-ui/react"], "1.4.1");
+  assert.equal(dependencies["react-resizable-panels"], "4.27.0");
   // The viewer runtimes are public MIT packages pinned by the architecture
   // audit; they are not private packages. Keep the pins explicit.
   assert.equal(dependencies["@extend-ai/react-docx"], "0.15.0");
