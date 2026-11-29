@@ -13,7 +13,7 @@
       :model="model"
       :controller="controller"
       :editable="editable"
-      :surface-padding="surfacePadding"
+      :surface-padding-block-px="surfacePaddingBlockPx"
       :layout-options="layoutOptions"
       :theme="theme"
       :zoom-scale="effectiveZoomScale"
@@ -143,8 +143,8 @@ const props = withDefaults(
     model: DocModel
     controller?: DocxEditorController
     editable?: boolean
-  /** Padding of the page scroll container (the editor insets 16 px). */
-  surfacePadding?: string
+  /** Block padding of the page scroll container (the editor insets 16 px). */
+  surfacePaddingBlockPx?: number
     layoutOptions?: LayoutOptions
     theme?: DocxDocumentTheme
     /** Controlled zoom factor. 1 = 100%. */

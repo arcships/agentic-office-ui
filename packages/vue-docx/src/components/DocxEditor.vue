@@ -96,7 +96,7 @@
         :editable="editable && !controller.viewOnlyReason"
         :theme="isDarkTheme ? 'dark' : 'light'"
         :zoom-scale="zoomPercent"
-        surface-padding="16px"
+        :surface-padding-block-px="16"
         :locale="locale"
         :messages="messages"
         :render-comment-card="renderCommentCard"
