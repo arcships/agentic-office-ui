@@ -3610,7 +3610,7 @@ function paintDomGrid(worksheet: ActiveWorksheet | null): void {
     return;
   }
 
-  const gridColor = props.isDark ? "#3f3f46" : "#d9d9d9";
+  const gridColor = props.isDark ? "#3f3f46" : "#e4e4e7";
   const selectionFill = props.selectionFillColor || (props.isDark ? "rgba(37, 99, 235, 0.15)" : "rgba(37, 99, 235, 0.08)");
   const selectionColor = props.selectionColor || "#2563eb";
   const gridLines = sheet.showGridLines !== false;
@@ -4047,7 +4047,7 @@ function paintBody(worksheet: ActiveWorksheet | null) {
   updatePaintedMergeRegions(props.controller.isWorkerBacked ? sheet.mergedRegions : worksheet?.mergedRegions);
 
   const bgColor = props.isDark ? "#18181b" : "#ffffff";
-  const gridColor = props.isDark ? "#3f3f46" : "#d9d9d9";
+  const gridColor = props.isDark ? "#3f3f46" : "#e4e4e7";
   const textColor = props.isDark ? "#e4e4e7" : "#18181b";
   const selFill = props.selectionFillColor || (props.isDark ? "rgba(37, 99, 235, 0.15)" : "rgba(37, 99, 235, 0.08)");
   const selBorder = props.selectionColor || "#2563eb";
