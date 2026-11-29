@@ -5,7 +5,7 @@
 
 ## 1. 结论
 
-- 默认 `/pdf-editor` 产品区域与上游 docs 预览 1:1：1440/390 × light/dark 四组 chrome-only 像素差均 ≤ 0.09%（2x DPR），几何地标 0/1/3px 预算内（root/toolbar/ribbon/viewport 精确 0px）。
+- 默认 `/pdf-editor` 产品区域与上游 docs 预览 1:1：四组 viewport（1440/1280/768/390）× light/dark 八组 chrome-only 像素差均 ≤ 0.028%（2x DPR），几何地标 0/1/3px 预算内（root/toolbar/ribbon/viewport 精确 0px）。
 - 没有默认布局差异，也没有 accepted default-layout divergence。整页像素差 9.5%–27.3% 全部来自页面栅格（EmbedPDF 2.14.4 vs 2.15.0），与 `/pdf-viewer` 同一环境差异，继续作为诊断而非门禁。
 - 编辑命令、注释/表单/签名等交互仍以现有 `PdfViewer` 光栅管线为底座，不新增 PDF 引擎。
 
@@ -60,12 +60,16 @@ PYTHON=/tmp/bb-venv/bin/python RUN_PYTHON_MODULES=playwright,PIL \
 
 | viewport | theme | chrome 像素差 | 整页像素差（诊断） | 最差地标 |
 |---|---|---|---|---|
-| 1440x900 | light | 0.090% | 9.516% | 2.17px（page1Raster，预算 3px） |
-| 1440x900 | dark | 0.068% | 9.494% | 2.17px |
+| 1440x900 | light | 0.011% | 9.437% | 2.17px（page1Raster，预算 3px） |
+| 1440x900 | dark | 0.010% | 9.436% | 2.17px |
+| 1280x720 | light | 0.028% | 9.453% | 2.17px |
+| 1280x720 | dark | 0.023% | 9.449% | 2.17px |
+| 768x1024 | light | 0.018% | 15.716% | 2.38px |
+| 768x1024 | dark | 0.017% | 15.715% | 2.38px |
 | 390x844 | light | 0.015% | 27.225% | 2.48px（page1Raster，预算 3px） |
 | 390x844 | dark | 0.012% | 27.309% | 2.48px |
 
-`root` / `toolbar` / `ribbon` / `viewport` 四组 Δ=0；`page1` 在 1px 内。chrome 阈值使用路由级 AA 预算（`maxChannelDelta: 3`、连续块 8px、整页比例 0.2%），只吸收 2x DPR 的单通道抗锯齿，不改变几何门禁。
+`root` / `toolbar` / `ribbon` / `viewport` 四组 Δ=0；`page1` 在 1px 内。chrome 阈值只放宽单通道 AA（路由级 `maxChannelDelta: 3`）；全局 0.1% 比例与连续块规则保持，几何门禁不变。上游 ScrollArea mask 无条件复刻，确保 ≥640px 时文本与参考一样使用灰度抗锯齿。
 
 ## 5. 已分类差异
 

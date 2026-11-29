@@ -1088,8 +1088,12 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
   display: none;
 }
 
-.pdf-editor-toolbar__viewport[data-scroll-fade="right"],
-.pdf-editor-ribbon__scroll[data-scroll-fade="right"] {
+/* Upstream ScrollArea always renders its mask utilities, even when the row
+   does not overflow. Keep the mask unconditional: besides the right-edge
+   fade it forces Chromium to composite the row and use grayscale text AA,
+   which is what the reference viewport does at every width. */
+.pdf-editor-toolbar__viewport,
+.pdf-editor-ribbon__scroll {
   mask-image: linear-gradient(
     to right,
     black calc(100% - var(--pdf-editor-fade-right, 0px)),

@@ -457,9 +457,7 @@
       ],
       "pixelTolerance": {
         "maxChannelDelta": 3,
-        "maxContiguousDiffPx": 8,
-        "maxDiffPixelRatio": 0.002,
-        "reason": "The editor shell is a Vue/DOM composition of the same tokens and icon paths as the upstream React/Tailwind tree; at 2x DPR the remaining differences are single-channel 3-unit anti-aliasing edges and <=8px runs along 1px borders. Layout, text positions and all landmarks stay on the shared 0px/1px/3px geometry budget; a real layout shift is far larger than this anti-aliasing allowance."
+        "reason": "The editor shell is a Vue/DOM composition of the same tokens and icon paths as the upstream React/Tailwind tree; at 2x DPR the remaining differences are single-channel 3-unit anti-aliasing edges. The upstream ScrollArea mask is reproduced unconditionally so text uses grayscale AA like the reference. The global 0.1% ratio and 2x2 contiguous-block allowance stay in force; geometry, layout and landmarks keep the shared 0px/1px/3px budget."
       }
     },
     {

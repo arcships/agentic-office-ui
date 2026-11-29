@@ -241,7 +241,7 @@ test("the PDF editor route pins the upstream region height and state", () => {
   assert.ok(route.subject.prepare.length > 0, "the subject scroll must be normalized");
   assert.ok(route.pixelTolerance, "the route-level anti-aliasing budget is missing");
   assert.ok(route.pixelTolerance.maxChannelDelta <= 3);
-  assert.ok(route.pixelTolerance.maxDiffPixelRatio <= 0.002);
+  assert.equal(route.pixelTolerance.maxDiffPixelRatio, undefined, "the global pixel ratio must not be relaxed");
 });
 
 test("the demo route pins the upstream region height and reads capture state", () => {

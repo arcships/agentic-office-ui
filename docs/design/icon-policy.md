@@ -60,7 +60,7 @@ owner issue 和复核日期。
 理由：这些 toolbar/ribbon 的缩放、旋转、侧栏、插入/删除行列、B/I/U/S、文字/填充色字形
 就是上游的 Hugeicons 数据；换成 Lucide 等价图标会改变笔画长度、端帽和点阵几何，
 `pdf-toolbar` 40/40、`docx-toolbar` 32/32、`pptx-toolbar` 40/40、`xlsx-toolbar` 64/64、
-`xlsx-ribbon` 32/32 的 0px 结果会立刻失效（`tools/parity-fixtures/manifest.json` 的 blocking surface）。`PdfEditor`（#250）是 L2 `/pdf-editor` 路由级例外：上游 `pdf-editor.tsx` 的 toolbar/ribbon/mode 字形与 `pdf-toolbar` 同源，chrome 0.012%–0.090% 依赖同一份 icon data；其快照位于 `tools/extend-reference/src/upstream/`，`verify-icons` 同时接受 `src/vendor/` 与 `src/upstream/` 两个 pinned 根。
+`xlsx-ribbon` 32/32 的 0px 结果会立刻失效（`tools/parity-fixtures/manifest.json` 的 blocking surface）。`PdfEditor`（#250）是 L2 `/pdf-editor` 路由级例外：上游 `pdf-editor.tsx` 的 toolbar/ribbon/mode 字形与 `pdf-toolbar` 同源，chrome 0.010%–0.028% 依赖同一份 icon data；其快照位于 `tools/extend-reference/src/upstream/`，`verify-icons` 同时接受 `src/vendor/` 与 `src/upstream/` 两个 pinned 根。
 `XlsxRibbon` 另有 `xlsx-office-chrome` 测试断言 29 个 Hugeicons 字形；`XlsxEditorRibbon` 是 #242
 的 lean editor 组合，复用同一批上游字形。
 

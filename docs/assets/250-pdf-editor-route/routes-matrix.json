@@ -3,7 +3,7 @@
   "harness": "extend-ui-route-parity",
   "referenceCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
   "deviceScaleFactor": 2,
-  "generatedAt": "2026-11-29T19:05:19Z",
+  "generatedAt": "2026-11-29T19:33:18Z",
   "thresholds": {
     "geometryTolerancePx": 0,
     "maxChannelDelta": 2,
@@ -25,21 +25,23 @@
     },
     "pixelTolerance": {
       "maxChannelDelta": 3,
-      "maxContiguousDiffPx": 8,
-      "maxDiffPixelRatio": 0.002,
-      "reason": "The editor shell is a Vue/DOM composition of the same tokens and icon paths as the upstream React/Tailwind tree; at 2x DPR the remaining differences are single-channel 3-unit anti-aliasing edges and <=8px runs along 1px borders. Layout, text positions and all landmarks stay on the shared 0px/1px/3px geometry budget; a real layout shift is far larger than this anti-aliasing allowance."
+      "reason": "The editor shell is a Vue/DOM composition of the same tokens and icon paths as the upstream React/Tailwind tree; at 2x DPR the remaining differences are single-channel 3-unit anti-aliasing edges. The upstream ScrollArea mask is reproduced unconditionally so text uses grayscale AA like the reference. The global 0.1% ratio and 2x2 contiguous-block allowance stay in force; geometry, layout and landmarks keep the shared 0px/1px/3px budget."
     },
     "status": "pass",
-    "caseCount": 4,
+    "caseCount": 8,
     "failedCases": [],
     "diagnosticCases": [
       "1440x900/light: pixels",
       "1440x900/dark: pixels",
       "390x844/light: pixels",
-      "390x844/dark: pixels"
+      "390x844/dark: pixels",
+      "1280x720/light: pixels",
+      "1280x720/dark: pixels",
+      "768x1024/light: pixels",
+      "768x1024/dark: pixels"
     ],
     "worstDiffRatio": 0.273086,
-    "worstChromeDiffRatio": 0.0009,
+    "worstChromeDiffRatio": 0.000277,
     "worstGeometryDeltaPx": 2.484,
     "region": {
       "heightPx": 720,
@@ -785,11 +787,11 @@
           "status": "fail",
           "reasons": [
             "max channel delta 255 > 3",
-            "diff ratio 0.09516 > 0.002",
+            "diff ratio 0.09437 > 0.001",
             "contiguous diff run 8px (3x3 block: True) exceeds the 2x2 anti-aliasing allowance"
           ],
-          "diffPixels": 315161,
-          "diffRatio": 0.095157,
+          "diffPixels": 312549,
+          "diffRatio": 0.094369,
           "maxChannelDelta": 255,
           "maxContiguousRunPx": 8,
           "has3x3Block": true,
@@ -885,7 +887,7 @@
                   255
                 ],
                 "hex": "#ffffff",
-                "share": 75.49
+                "share": 75.5
               },
               {
                 "rgb": [
@@ -911,8 +913,8 @@
         "chrome": {
           "status": "pass-with-antialiasing",
           "reasons": [],
-          "diffPixels": 2980,
-          "diffRatio": 0.0009,
+          "diffPixels": 368,
+          "diffRatio": 0.000111,
           "maxChannelDelta": 3,
           "maxContiguousRunPx": 0,
           "has3x3Block": false,
@@ -1677,11 +1679,11 @@
           "status": "fail",
           "reasons": [
             "max channel delta 255 > 3",
-            "diff ratio 0.09494 > 0.002",
+            "diff ratio 0.09436 > 0.001",
             "contiguous diff run 8px (3x3 block: True) exceeds the 2x2 anti-aliasing allowance"
           ],
-          "diffPixels": 314448,
-          "diffRatio": 0.094942,
+          "diffPixels": 312522,
+          "diffRatio": 0.094361,
           "maxChannelDelta": 255,
           "maxContiguousRunPx": 8,
           "has3x3Block": true,
@@ -1803,8 +1805,8 @@
         "chrome": {
           "status": "pass-with-antialiasing",
           "reasons": [],
-          "diffPixels": 2267,
-          "diffRatio": 0.000684,
+          "diffPixels": 341,
+          "diffRatio": 0.000103,
           "maxChannelDelta": 3,
           "maxContiguousRunPx": 0,
           "has3x3Block": false,
@@ -2569,7 +2571,7 @@
           "status": "fail",
           "reasons": [
             "max channel delta 255 > 3",
-            "diff ratio 0.27225 > 0.002",
+            "diff ratio 0.27225 > 0.001",
             "contiguous diff run 8px (3x3 block: True) exceeds the 2x2 anti-aliasing allowance"
           ],
           "diffPixels": 266586,
@@ -3445,7 +3447,7 @@
           "status": "fail",
           "reasons": [
             "max channel delta 255 > 3",
-            "diff ratio 0.27309 > 0.002",
+            "diff ratio 0.27309 > 0.001",
             "contiguous diff run 8px (3x3 block: True) exceeds the 2x2 anti-aliasing allowance"
           ],
           "diffPixels": 267406,
@@ -3625,6 +3627,3574 @@
                 ],
                 "hex": "#171717",
                 "share": 1.49
+              }
+            ]
+          }
+        },
+        "gate": {
+          "fullPagePixels": false,
+          "chromePixels": true,
+          "geometry": true,
+          "consoleErrors": true
+        },
+        "failures": [],
+        "diagnosticFailures": [
+          "pixels"
+        ]
+      },
+      {
+        "route": "pdf-editor",
+        "viewport": "1280x720",
+        "theme": "light",
+        "status": "pass-with-diagnostic",
+        "errors": [],
+        "reference": {
+          "region": {
+            "document": {
+              "x": 65,
+              "y": 25,
+              "width": 1150,
+              "height": 720
+            },
+            "viewportBox": {
+              "x": 65,
+              "y": 25,
+              "width": 1150,
+              "height": 720
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "landmarks": {
+            "root": {
+              "selector": "[data-slot=\"pdf-editor\"]",
+              "box": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 720
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "toolbar": {
+              "selector": "[data-slot=\"pdf-editor-toolbar\"]",
+              "box": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 48
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "ribbon": {
+              "selector": "[data-slot=\"pdf-editor-ribbon\"]",
+              "box": {
+                "x": 65,
+                "y": 73,
+                "width": 1150,
+                "height": 45
+              },
+              "offset": {
+                "x": 0,
+                "y": 48
+              },
+              "style": {
+                "backgroundColor": "oklab(0 0 0 / 0.012)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "viewport": {
+              "selector": "[data-slot=\"pdf-editor-scroll-area\"]",
+              "box": {
+                "x": 65,
+                "y": 118,
+                "width": 1150,
+                "height": 627
+              },
+              "offset": {
+                "x": 0,
+                "y": 93
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1": {
+              "selector": "[data-pdf-editor-page=\"1\"]",
+              "box": {
+                "x": 89.078,
+                "y": 142,
+                "width": 1101.844,
+                "height": 1558.328
+              },
+              "offset": {
+                "x": 24.078,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "1px",
+                "borderTopColor": "rgba(0, 0, 0, 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1Raster": {
+              "selector": "[data-pdf-editor-page=\"1\"] > img",
+              "box": {
+                "x": 90.078,
+                "y": 143,
+                "width": 1099.844,
+                "height": 1556.328
+              },
+              "offset": {
+                "x": 25.078,
+                "y": 118
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          },
+          "screenshot": "cases/pdf-editor/1280x720/light/reference.png"
+        },
+        "subject": {
+          "region": {
+            "document": {
+              "x": 65,
+              "y": 25,
+              "width": 1150,
+              "height": 720
+            },
+            "viewportBox": {
+              "x": 65,
+              "y": 25,
+              "width": 1150,
+              "height": 720
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "landmarks": {
+            "root": {
+              "selector": "[data-testid=\"pdf-editor\"]",
+              "box": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 720
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "toolbar": {
+              "selector": "[data-slot=\"pdf-editor-toolbar\"]",
+              "box": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 48
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "ribbon": {
+              "selector": "[data-slot=\"pdf-editor-ribbon\"]",
+              "box": {
+                "x": 65,
+                "y": 73,
+                "width": 1150,
+                "height": 45
+              },
+              "offset": {
+                "x": 0,
+                "y": 48
+              },
+              "style": {
+                "backgroundColor": "oklab(0 0 0 / 0.012)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "viewport": {
+              "selector": "[data-testid=\"pdf-editor\"] .pdf-frame-wrap",
+              "box": {
+                "x": 65,
+                "y": 118,
+                "width": 1150,
+                "height": 627
+              },
+              "offset": {
+                "x": 0,
+                "y": 93
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "24px",
+                "paddingRight": "24px",
+                "paddingBottom": "24px",
+                "paddingLeft": "24px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1": {
+              "selector": "[data-testid=\"pdf-page-render\"]",
+              "box": {
+                "x": 89,
+                "y": 142,
+                "width": 1102,
+                "height": 1558.5
+              },
+              "offset": {
+                "x": 24,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1Raster": {
+              "selector": "[data-testid=\"pdf-page-image\"]",
+              "box": {
+                "x": 89,
+                "y": 142,
+                "width": 1102,
+                "height": 1558.5
+              },
+              "offset": {
+                "x": 24,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgb(255, 255, 255)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          },
+          "screenshot": "cases/pdf-editor/1280x720/light/subject.png"
+        },
+        "geometry": {
+          "status": "pass",
+          "worstDeltaPx": 2.172,
+          "failures": [],
+          "landmarks": [
+            {
+              "landmark": "root",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 720
+              },
+              "subject": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 720
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "toolbar",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 48
+              },
+              "subject": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 48
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "ribbon",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 65,
+                "y": 73,
+                "width": 1150,
+                "height": 45
+              },
+              "subject": {
+                "x": 65,
+                "y": 73,
+                "width": 1150,
+                "height": 45
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklab(0 0 0 / 0.012)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklab(0 0 0 / 0.012)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "viewport",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 65,
+                "y": 118,
+                "width": 1150,
+                "height": 627
+              },
+              "subject": {
+                "x": 65,
+                "y": 118,
+                "width": 1150,
+                "height": 627
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "24px",
+                "paddingRight": "24px",
+                "paddingBottom": "24px",
+                "paddingLeft": "24px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "page1",
+              "status": "pass",
+              "tolerancePx": 1,
+              "deltaOffset": {
+                "x": -0.078,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0.156,
+                "height": 0.172
+              },
+              "reference": {
+                "x": 89.078,
+                "y": 142,
+                "width": 1101.844,
+                "height": 1558.328
+              },
+              "subject": {
+                "x": 89,
+                "y": 142,
+                "width": 1102,
+                "height": 1558.5
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "1px",
+                "borderTopColor": "rgba(0, 0, 0, 0)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "page1Raster",
+              "status": "pass",
+              "tolerancePx": 3,
+              "deltaOffset": {
+                "x": -1.078,
+                "y": -1
+              },
+              "deltaSize": {
+                "width": 2.156,
+                "height": 2.172
+              },
+              "reference": {
+                "x": 90.078,
+                "y": 143,
+                "width": 1099.844,
+                "height": 1556.328
+              },
+              "subject": {
+                "x": 89,
+                "y": 142,
+                "width": 1102,
+                "height": 1558.5
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgb(255, 255, 255)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          ]
+        },
+        "pixels": {
+          "status": "fail",
+          "reasons": [
+            "max channel delta 255 > 3",
+            "diff ratio 0.09453 > 0.001",
+            "contiguous diff run 8px (3x3 block: True) exceeds the 2x2 anti-aliasing allowance"
+          ],
+          "diffPixels": 313097,
+          "diffRatio": 0.094534,
+          "maxChannelDelta": 255,
+          "maxContiguousRunPx": 8,
+          "has3x3Block": true,
+          "regions": [
+            {
+              "x": 256,
+              "y": 592,
+              "width": 1632,
+              "height": 352,
+              "diffPixels": 77388,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 256,
+              "y": 1088,
+              "width": 1792,
+              "height": 144,
+              "diffPixels": 68247,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 256,
+              "y": 1248,
+              "width": 1792,
+              "height": 128,
+              "diffPixels": 67624,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 256,
+              "y": 1392,
+              "width": 1776,
+              "height": 48,
+              "diffPixels": 27761,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 1232,
+              "y": 448,
+              "width": 496,
+              "height": 80,
+              "diffPixels": 7520,
+              "maxChannelDelta": 255
+            }
+          ],
+          "regionGridPx": 16,
+          "width": 2300,
+          "height": 1440,
+          "screenshot": "cases/pdf-editor/1280x720/light/diff.png",
+          "heatmap": "cases/pdf-editor/1280x720/light/heatmap.png",
+          "compare": null,
+          "caseDir": "cases/pdf-editor/1280x720/light",
+          "bands": {
+            "splitDevicePx": 96,
+            "aboveSplitRatio": 0,
+            "belowSplitRatio": 0.096238
+          },
+          "dominantColors": {
+            "reference": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 75.9
+              },
+              {
+                "rgb": [
+                  252,
+                  252,
+                  252
+                ],
+                "hex": "#fcfcfc",
+                "share": 11.52
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "hex": "#000000",
+                "share": 2.76
+              }
+            ],
+            "subject": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 75.49
+              },
+              {
+                "rgb": [
+                  252,
+                  252,
+                  252
+                ],
+                "hex": "#fcfcfc",
+                "share": 11.57
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "hex": "#000000",
+                "share": 2.53
+              }
+            ]
+          }
+        },
+        "chrome": {
+          "status": "pass-with-antialiasing",
+          "reasons": [],
+          "diffPixels": 916,
+          "diffRatio": 0.000277,
+          "maxChannelDelta": 3,
+          "maxContiguousRunPx": 0,
+          "has3x3Block": false,
+          "regions": [],
+          "regionGridPx": 16,
+          "width": 2300,
+          "height": 1440,
+          "screenshot": "cases/pdf-editor/1280x720/light/diff-chrome.png",
+          "heatmap": null,
+          "compare": null,
+          "caseDir": "cases/pdf-editor/1280x720/light",
+          "dominantColors": {
+            "reference": [
+              {
+                "rgb": [
+                  252,
+                  252,
+                  252
+                ],
+                "hex": "#fcfcfc",
+                "share": 91.74
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 6.31
+              },
+              {
+                "rgb": [
+                  242,
+                  242,
+                  242
+                ],
+                "hex": "#f2f2f2",
+                "share": 0.87
+              }
+            ],
+            "subject": [
+              {
+                "rgb": [
+                  252,
+                  252,
+                  252
+                ],
+                "hex": "#fcfcfc",
+                "share": 91.74
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 6.31
+              },
+              {
+                "rgb": [
+                  242,
+                  242,
+                  242
+                ],
+                "hex": "#f2f2f2",
+                "share": 0.87
+              }
+            ]
+          }
+        },
+        "gate": {
+          "fullPagePixels": false,
+          "chromePixels": true,
+          "geometry": true,
+          "consoleErrors": true
+        },
+        "failures": [],
+        "diagnosticFailures": [
+          "pixels"
+        ]
+      },
+      {
+        "route": "pdf-editor",
+        "viewport": "1280x720",
+        "theme": "dark",
+        "status": "pass-with-diagnostic",
+        "errors": [],
+        "reference": {
+          "region": {
+            "document": {
+              "x": 65,
+              "y": 25,
+              "width": 1150,
+              "height": 720
+            },
+            "viewportBox": {
+              "x": 65,
+              "y": 25,
+              "width": 1150,
+              "height": 720
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "landmarks": {
+            "root": {
+              "selector": "[data-slot=\"pdf-editor\"]",
+              "box": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 720
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "toolbar": {
+              "selector": "[data-slot=\"pdf-editor-toolbar\"]",
+              "box": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 48
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "ribbon": {
+              "selector": "[data-slot=\"pdf-editor-ribbon\"]",
+              "box": {
+                "x": 65,
+                "y": 73,
+                "width": 1150,
+                "height": 45
+              },
+              "offset": {
+                "x": 0,
+                "y": 48
+              },
+              "style": {
+                "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.012)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "viewport": {
+              "selector": "[data-slot=\"pdf-editor-scroll-area\"]",
+              "box": {
+                "x": 65,
+                "y": 118,
+                "width": 1150,
+                "height": 627
+              },
+              "offset": {
+                "x": 0,
+                "y": 93
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1": {
+              "selector": "[data-pdf-editor-page=\"1\"]",
+              "box": {
+                "x": 89.078,
+                "y": 142,
+                "width": 1101.844,
+                "height": 1558.328
+              },
+              "offset": {
+                "x": 24.078,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "1px",
+                "borderTopColor": "rgba(0, 0, 0, 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1Raster": {
+              "selector": "[data-pdf-editor-page=\"1\"] > img",
+              "box": {
+                "x": 90.078,
+                "y": 143,
+                "width": 1099.844,
+                "height": 1556.328
+              },
+              "offset": {
+                "x": 25.078,
+                "y": 118
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          },
+          "screenshot": "cases/pdf-editor/1280x720/dark/reference.png"
+        },
+        "subject": {
+          "region": {
+            "document": {
+              "x": 65,
+              "y": 25,
+              "width": 1150,
+              "height": 720
+            },
+            "viewportBox": {
+              "x": 65,
+              "y": 25,
+              "width": 1150,
+              "height": 720
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "landmarks": {
+            "root": {
+              "selector": "[data-testid=\"pdf-editor\"]",
+              "box": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 720
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "toolbar": {
+              "selector": "[data-slot=\"pdf-editor-toolbar\"]",
+              "box": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 48
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "ribbon": {
+              "selector": "[data-slot=\"pdf-editor-ribbon\"]",
+              "box": {
+                "x": 65,
+                "y": 73,
+                "width": 1150,
+                "height": 45
+              },
+              "offset": {
+                "x": 0,
+                "y": 48
+              },
+              "style": {
+                "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.012)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "viewport": {
+              "selector": "[data-testid=\"pdf-editor\"] .pdf-frame-wrap",
+              "box": {
+                "x": 65,
+                "y": 118,
+                "width": 1150,
+                "height": 627
+              },
+              "offset": {
+                "x": 0,
+                "y": 93
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "24px",
+                "paddingRight": "24px",
+                "paddingBottom": "24px",
+                "paddingLeft": "24px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1": {
+              "selector": "[data-testid=\"pdf-page-render\"]",
+              "box": {
+                "x": 89,
+                "y": 142,
+                "width": 1102,
+                "height": 1558.5
+              },
+              "offset": {
+                "x": 24,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1Raster": {
+              "selector": "[data-testid=\"pdf-page-image\"]",
+              "box": {
+                "x": 89,
+                "y": 142,
+                "width": 1102,
+                "height": 1558.5
+              },
+              "offset": {
+                "x": 24,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgb(255, 255, 255)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          },
+          "screenshot": "cases/pdf-editor/1280x720/dark/subject.png"
+        },
+        "geometry": {
+          "status": "pass",
+          "worstDeltaPx": 2.172,
+          "failures": [],
+          "landmarks": [
+            {
+              "landmark": "root",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 720
+              },
+              "subject": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 720
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "toolbar",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 48
+              },
+              "subject": {
+                "x": 65,
+                "y": 25,
+                "width": 1150,
+                "height": 48
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "ribbon",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 65,
+                "y": 73,
+                "width": 1150,
+                "height": 45
+              },
+              "subject": {
+                "x": 65,
+                "y": 73,
+                "width": 1150,
+                "height": 45
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.012)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.012)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "viewport",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 65,
+                "y": 118,
+                "width": 1150,
+                "height": 627
+              },
+              "subject": {
+                "x": 65,
+                "y": 118,
+                "width": 1150,
+                "height": 627
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "24px",
+                "paddingRight": "24px",
+                "paddingBottom": "24px",
+                "paddingLeft": "24px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "page1",
+              "status": "pass",
+              "tolerancePx": 1,
+              "deltaOffset": {
+                "x": -0.078,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0.156,
+                "height": 0.172
+              },
+              "reference": {
+                "x": 89.078,
+                "y": 142,
+                "width": 1101.844,
+                "height": 1558.328
+              },
+              "subject": {
+                "x": 89,
+                "y": 142,
+                "width": 1102,
+                "height": 1558.5
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "1px",
+                "borderTopColor": "rgba(0, 0, 0, 0)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "page1Raster",
+              "status": "pass",
+              "tolerancePx": 3,
+              "deltaOffset": {
+                "x": -1.078,
+                "y": -1
+              },
+              "deltaSize": {
+                "width": 2.156,
+                "height": 2.172
+              },
+              "reference": {
+                "x": 90.078,
+                "y": 143,
+                "width": 1099.844,
+                "height": 1556.328
+              },
+              "subject": {
+                "x": 89,
+                "y": 142,
+                "width": 1102,
+                "height": 1558.5
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgb(255, 255, 255)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          ]
+        },
+        "pixels": {
+          "status": "fail",
+          "reasons": [
+            "max channel delta 255 > 3",
+            "diff ratio 0.09449 > 0.001",
+            "contiguous diff run 8px (3x3 block: True) exceeds the 2x2 anti-aliasing allowance"
+          ],
+          "diffPixels": 312952,
+          "diffRatio": 0.09449,
+          "maxChannelDelta": 255,
+          "maxContiguousRunPx": 8,
+          "has3x3Block": true,
+          "regions": [
+            {
+              "x": 48,
+              "y": 224,
+              "width": 2224,
+              "height": 1216,
+              "diffPixels": 291162,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 256,
+              "y": 592,
+              "width": 1632,
+              "height": 352,
+              "diffPixels": 77388,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 256,
+              "y": 1088,
+              "width": 1792,
+              "height": 144,
+              "diffPixels": 68247,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 256,
+              "y": 1248,
+              "width": 1792,
+              "height": 128,
+              "diffPixels": 67624,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 256,
+              "y": 1392,
+              "width": 1776,
+              "height": 48,
+              "diffPixels": 27761,
+              "maxChannelDelta": 255
+            }
+          ],
+          "regionGridPx": 16,
+          "width": 2300,
+          "height": 1440,
+          "screenshot": "cases/pdf-editor/1280x720/dark/diff.png",
+          "heatmap": "cases/pdf-editor/1280x720/dark/heatmap.png",
+          "compare": null,
+          "caseDir": "cases/pdf-editor/1280x720/dark",
+          "bands": {
+            "splitDevicePx": 96,
+            "aboveSplitRatio": 0,
+            "belowSplitRatio": 0.09546
+          },
+          "dominantColors": {
+            "reference": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 69.59
+              },
+              {
+                "rgb": [
+                  13,
+                  13,
+                  13
+                ],
+                "hex": "#0d0d0d",
+                "share": 11.42
+              },
+              {
+                "rgb": [
+                  10,
+                  10,
+                  10
+                ],
+                "hex": "#0a0a0a",
+                "share": 6.05
+              }
+            ],
+            "subject": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 69.19
+              },
+              {
+                "rgb": [
+                  13,
+                  13,
+                  13
+                ],
+                "hex": "#0d0d0d",
+                "share": 11.51
+              },
+              {
+                "rgb": [
+                  10,
+                  10,
+                  10
+                ],
+                "hex": "#0a0a0a",
+                "share": 6.05
+              }
+            ]
+          }
+        },
+        "chrome": {
+          "status": "pass-with-antialiasing",
+          "reasons": [],
+          "diffPixels": 771,
+          "diffRatio": 0.000233,
+          "maxChannelDelta": 3,
+          "maxContiguousRunPx": 0,
+          "has3x3Block": false,
+          "regions": [],
+          "regionGridPx": 16,
+          "width": 2300,
+          "height": 1440,
+          "screenshot": "cases/pdf-editor/1280x720/dark/diff-chrome.png",
+          "heatmap": null,
+          "compare": null,
+          "caseDir": "cases/pdf-editor/1280x720/dark",
+          "dominantColors": {
+            "reference": [
+              {
+                "rgb": [
+                  13,
+                  13,
+                  13
+                ],
+                "hex": "#0d0d0d",
+                "share": 91.74
+              },
+              {
+                "rgb": [
+                  10,
+                  10,
+                  10
+                ],
+                "hex": "#0a0a0a",
+                "share": 6.02
+              },
+              {
+                "rgb": [
+                  23,
+                  23,
+                  23
+                ],
+                "hex": "#171717",
+                "share": 0.82
+              }
+            ],
+            "subject": [
+              {
+                "rgb": [
+                  13,
+                  13,
+                  13
+                ],
+                "hex": "#0d0d0d",
+                "share": 91.74
+              },
+              {
+                "rgb": [
+                  10,
+                  10,
+                  10
+                ],
+                "hex": "#0a0a0a",
+                "share": 6.02
+              },
+              {
+                "rgb": [
+                  23,
+                  23,
+                  23
+                ],
+                "hex": "#171717",
+                "share": 0.81
+              }
+            ]
+          }
+        },
+        "gate": {
+          "fullPagePixels": false,
+          "chromePixels": true,
+          "geometry": true,
+          "consoleErrors": true
+        },
+        "failures": [],
+        "diagnosticFailures": [
+          "pixels"
+        ]
+      },
+      {
+        "route": "pdf-editor",
+        "viewport": "768x1024",
+        "theme": "light",
+        "status": "pass-with-diagnostic",
+        "errors": [],
+        "reference": {
+          "region": {
+            "document": {
+              "x": 25,
+              "y": 25,
+              "width": 718,
+              "height": 720
+            },
+            "viewportBox": {
+              "x": 25,
+              "y": 25,
+              "width": 718,
+              "height": 720
+            },
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            }
+          },
+          "landmarks": {
+            "root": {
+              "selector": "[data-slot=\"pdf-editor\"]",
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 720
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "toolbar": {
+              "selector": "[data-slot=\"pdf-editor-toolbar\"]",
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 48
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "ribbon": {
+              "selector": "[data-slot=\"pdf-editor-ribbon\"]",
+              "box": {
+                "x": 25,
+                "y": 73,
+                "width": 718,
+                "height": 45
+              },
+              "offset": {
+                "x": 0,
+                "y": 48
+              },
+              "style": {
+                "backgroundColor": "oklab(0 0 0 / 0.012)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "viewport": {
+              "selector": "[data-slot=\"pdf-editor-scroll-area\"]",
+              "box": {
+                "x": 25,
+                "y": 118,
+                "width": 718,
+                "height": 627
+              },
+              "offset": {
+                "x": 0,
+                "y": 93
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1": {
+              "selector": "[data-pdf-editor-page=\"1\"]",
+              "box": {
+                "x": 49.156,
+                "y": 142,
+                "width": 669.672,
+                "height": 947.125
+              },
+              "offset": {
+                "x": 24.156,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "1px",
+                "borderTopColor": "rgba(0, 0, 0, 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1Raster": {
+              "selector": "[data-pdf-editor-page=\"1\"] > img",
+              "box": {
+                "x": 50.156,
+                "y": 143,
+                "width": 667.672,
+                "height": 945.125
+              },
+              "offset": {
+                "x": 25.156,
+                "y": 118
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          },
+          "screenshot": "cases/pdf-editor/768x1024/light/reference.png"
+        },
+        "subject": {
+          "region": {
+            "document": {
+              "x": 25,
+              "y": 25,
+              "width": 718,
+              "height": 720
+            },
+            "viewportBox": {
+              "x": 25,
+              "y": 25,
+              "width": 718,
+              "height": 720
+            },
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            }
+          },
+          "landmarks": {
+            "root": {
+              "selector": "[data-testid=\"pdf-editor\"]",
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 720
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "toolbar": {
+              "selector": "[data-slot=\"pdf-editor-toolbar\"]",
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 48
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "ribbon": {
+              "selector": "[data-slot=\"pdf-editor-ribbon\"]",
+              "box": {
+                "x": 25,
+                "y": 73,
+                "width": 718,
+                "height": 45
+              },
+              "offset": {
+                "x": 0,
+                "y": 48
+              },
+              "style": {
+                "backgroundColor": "oklab(0 0 0 / 0.012)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "viewport": {
+              "selector": "[data-testid=\"pdf-editor\"] .pdf-frame-wrap",
+              "box": {
+                "x": 25,
+                "y": 118,
+                "width": 718,
+                "height": 627
+              },
+              "offset": {
+                "x": 0,
+                "y": 93
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "24px",
+                "paddingRight": "24px",
+                "paddingBottom": "24px",
+                "paddingLeft": "24px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1": {
+              "selector": "[data-testid=\"pdf-page-render\"]",
+              "box": {
+                "x": 49,
+                "y": 142,
+                "width": 670,
+                "height": 947.5
+              },
+              "offset": {
+                "x": 24,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1Raster": {
+              "selector": "[data-testid=\"pdf-page-image\"]",
+              "box": {
+                "x": 49,
+                "y": 142,
+                "width": 670,
+                "height": 947.5
+              },
+              "offset": {
+                "x": 24,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgb(255, 255, 255)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          },
+          "screenshot": "cases/pdf-editor/768x1024/light/subject.png"
+        },
+        "geometry": {
+          "status": "pass",
+          "worstDeltaPx": 2.375,
+          "failures": [],
+          "landmarks": [
+            {
+              "landmark": "root",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 720
+              },
+              "subject": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 720
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "toolbar",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 48
+              },
+              "subject": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 48
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklch(1 0 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "ribbon",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 25,
+                "y": 73,
+                "width": 718,
+                "height": 45
+              },
+              "subject": {
+                "x": 25,
+                "y": 73,
+                "width": 718,
+                "height": 45
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklab(0 0 0 / 0.012)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklab(0 0 0 / 0.012)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.269 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "viewport",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 25,
+                "y": 118,
+                "width": 718,
+                "height": 627
+              },
+              "subject": {
+                "x": 25,
+                "y": 118,
+                "width": 718,
+                "height": 627
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "24px",
+                "paddingRight": "24px",
+                "paddingBottom": "24px",
+                "paddingLeft": "24px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "page1",
+              "status": "pass",
+              "tolerancePx": 1,
+              "deltaOffset": {
+                "x": -0.156,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0.328,
+                "height": 0.375
+              },
+              "reference": {
+                "x": 49.156,
+                "y": 142,
+                "width": 669.672,
+                "height": 947.125
+              },
+              "subject": {
+                "x": 49,
+                "y": 142,
+                "width": 670,
+                "height": 947.5
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "1px",
+                "borderTopColor": "rgba(0, 0, 0, 0)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "page1Raster",
+              "status": "pass",
+              "tolerancePx": 3,
+              "deltaOffset": {
+                "x": -1.156,
+                "y": -1
+              },
+              "deltaSize": {
+                "width": 2.328,
+                "height": 2.375
+              },
+              "reference": {
+                "x": 50.156,
+                "y": 143,
+                "width": 667.672,
+                "height": 945.125
+              },
+              "subject": {
+                "x": 49,
+                "y": 142,
+                "width": 670,
+                "height": 947.5
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.269 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0 0 0 / 0.08)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgb(255, 255, 255)",
+                "color": "rgb(17, 17, 17)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(17, 17, 17)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          ]
+        },
+        "pixels": {
+          "status": "fail",
+          "reasons": [
+            "max channel delta 255 > 3",
+            "diff ratio 0.15716 > 0.001",
+            "contiguous diff run 8px (3x3 block: True) exceeds the 2x2 anti-aliasing allowance"
+          ],
+          "diffPixels": 324989,
+          "diffRatio": 0.157164,
+          "maxChannelDelta": 255,
+          "maxContiguousRunPx": 8,
+          "has3x3Block": true,
+          "regions": [
+            {
+              "x": 176,
+              "y": 944,
+              "width": 1088,
+              "height": 496,
+              "diffPixels": 166163,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 176,
+              "y": 688,
+              "width": 1088,
+              "height": 240,
+              "diffPixels": 70996,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 160,
+              "y": 448,
+              "width": 1008,
+              "height": 224,
+              "diffPixels": 37866,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 464,
+              "y": 352,
+              "width": 800,
+              "height": 80,
+              "diffPixels": 9902,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 176,
+              "y": 352,
+              "width": 272,
+              "height": 64,
+              "diffPixels": 3556,
+              "maxChannelDelta": 255
+            }
+          ],
+          "regionGridPx": 16,
+          "width": 1436,
+          "height": 1440,
+          "screenshot": "cases/pdf-editor/768x1024/light/diff.png",
+          "heatmap": "cases/pdf-editor/768x1024/light/heatmap.png",
+          "compare": null,
+          "caseDir": "cases/pdf-editor/768x1024/light",
+          "bands": {
+            "splitDevicePx": 96,
+            "aboveSplitRatio": 0,
+            "belowSplitRatio": 0.158428
+          },
+          "dominantColors": {
+            "reference": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 69.74
+              },
+              {
+                "rgb": [
+                  252,
+                  252,
+                  252
+                ],
+                "hex": "#fcfcfc",
+                "share": 13.03
+              },
+              {
+                "rgb": [
+                  242,
+                  242,
+                  242
+                ],
+                "hex": "#f2f2f2",
+                "share": 1.46
+              }
+            ],
+            "subject": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 70.22
+              },
+              {
+                "rgb": [
+                  252,
+                  252,
+                  252
+                ],
+                "hex": "#fcfcfc",
+                "share": 13.12
+              },
+              {
+                "rgb": [
+                  242,
+                  242,
+                  242
+                ],
+                "hex": "#f2f2f2",
+                "share": 1.45
+              }
+            ]
+          }
+        },
+        "chrome": {
+          "status": "pass-with-antialiasing",
+          "reasons": [],
+          "diffPixels": 368,
+          "diffRatio": 0.000178,
+          "maxChannelDelta": 3,
+          "maxContiguousRunPx": 0,
+          "has3x3Block": false,
+          "regions": [],
+          "regionGridPx": 16,
+          "width": 1436,
+          "height": 1440,
+          "screenshot": "cases/pdf-editor/768x1024/light/diff-chrome.png",
+          "heatmap": null,
+          "compare": null,
+          "caseDir": "cases/pdf-editor/768x1024/light",
+          "dominantColors": {
+            "reference": [
+              {
+                "rgb": [
+                  252,
+                  252,
+                  252
+                ],
+                "hex": "#fcfcfc",
+                "share": 91.04
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 6.18
+              },
+              {
+                "rgb": [
+                  242,
+                  242,
+                  242
+                ],
+                "hex": "#f2f2f2",
+                "share": 1.4
+              }
+            ],
+            "subject": [
+              {
+                "rgb": [
+                  252,
+                  252,
+                  252
+                ],
+                "hex": "#fcfcfc",
+                "share": 91.04
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 6.18
+              },
+              {
+                "rgb": [
+                  242,
+                  242,
+                  242
+                ],
+                "hex": "#f2f2f2",
+                "share": 1.4
+              }
+            ]
+          }
+        },
+        "gate": {
+          "fullPagePixels": false,
+          "chromePixels": true,
+          "geometry": true,
+          "consoleErrors": true
+        },
+        "failures": [],
+        "diagnosticFailures": [
+          "pixels"
+        ]
+      },
+      {
+        "route": "pdf-editor",
+        "viewport": "768x1024",
+        "theme": "dark",
+        "status": "pass-with-diagnostic",
+        "errors": [],
+        "reference": {
+          "region": {
+            "document": {
+              "x": 25,
+              "y": 25,
+              "width": 718,
+              "height": 720
+            },
+            "viewportBox": {
+              "x": 25,
+              "y": 25,
+              "width": 718,
+              "height": 720
+            },
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            }
+          },
+          "landmarks": {
+            "root": {
+              "selector": "[data-slot=\"pdf-editor\"]",
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 720
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "toolbar": {
+              "selector": "[data-slot=\"pdf-editor-toolbar\"]",
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 48
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "ribbon": {
+              "selector": "[data-slot=\"pdf-editor-ribbon\"]",
+              "box": {
+                "x": 25,
+                "y": 73,
+                "width": 718,
+                "height": 45
+              },
+              "offset": {
+                "x": 0,
+                "y": 48
+              },
+              "style": {
+                "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.012)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "viewport": {
+              "selector": "[data-slot=\"pdf-editor-scroll-area\"]",
+              "box": {
+                "x": 25,
+                "y": 118,
+                "width": 718,
+                "height": 627
+              },
+              "offset": {
+                "x": 0,
+                "y": 93
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1": {
+              "selector": "[data-pdf-editor-page=\"1\"]",
+              "box": {
+                "x": 49.156,
+                "y": 142,
+                "width": 669.672,
+                "height": 947.125
+              },
+              "offset": {
+                "x": 24.156,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "1px",
+                "borderTopColor": "rgba(0, 0, 0, 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1Raster": {
+              "selector": "[data-pdf-editor-page=\"1\"] > img",
+              "box": {
+                "x": 50.156,
+                "y": 143,
+                "width": 667.672,
+                "height": 945.125
+              },
+              "offset": {
+                "x": 25.156,
+                "y": 118
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          },
+          "screenshot": "cases/pdf-editor/768x1024/dark/reference.png"
+        },
+        "subject": {
+          "region": {
+            "document": {
+              "x": 25,
+              "y": 25,
+              "width": 718,
+              "height": 720
+            },
+            "viewportBox": {
+              "x": 25,
+              "y": 25,
+              "width": 718,
+              "height": 720
+            },
+            "viewport": {
+              "width": 768,
+              "height": 1024
+            }
+          },
+          "landmarks": {
+            "root": {
+              "selector": "[data-testid=\"pdf-editor\"]",
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 720
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "toolbar": {
+              "selector": "[data-slot=\"pdf-editor-toolbar\"]",
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 48
+              },
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "style": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "ribbon": {
+              "selector": "[data-slot=\"pdf-editor-ribbon\"]",
+              "box": {
+                "x": 25,
+                "y": 73,
+                "width": 718,
+                "height": 45
+              },
+              "offset": {
+                "x": 0,
+                "y": 48
+              },
+              "style": {
+                "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.012)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "viewport": {
+              "selector": "[data-testid=\"pdf-editor\"] .pdf-frame-wrap",
+              "box": {
+                "x": 25,
+                "y": 118,
+                "width": 718,
+                "height": 627
+              },
+              "offset": {
+                "x": 0,
+                "y": 93
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "24px",
+                "paddingRight": "24px",
+                "paddingBottom": "24px",
+                "paddingLeft": "24px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1": {
+              "selector": "[data-testid=\"pdf-page-render\"]",
+              "box": {
+                "x": 49,
+                "y": 142,
+                "width": 670,
+                "height": 947.5
+              },
+              "offset": {
+                "x": 24,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            "page1Raster": {
+              "selector": "[data-testid=\"pdf-page-image\"]",
+              "box": {
+                "x": 49,
+                "y": 142,
+                "width": 670,
+                "height": 947.5
+              },
+              "offset": {
+                "x": 24,
+                "y": 117
+              },
+              "style": {
+                "backgroundColor": "rgb(255, 255, 255)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          },
+          "screenshot": "cases/pdf-editor/768x1024/dark/subject.png"
+        },
+        "geometry": {
+          "status": "pass",
+          "worstDeltaPx": 2.375,
+          "failures": [],
+          "landmarks": [
+            {
+              "landmark": "root",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 720
+              },
+              "subject": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 720
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "toolbar",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 48
+              },
+              "subject": {
+                "x": 25,
+                "y": 25,
+                "width": 718,
+                "height": 48
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklch(0.145 0 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "8px",
+                "paddingRight": "12px",
+                "paddingBottom": "8px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "ribbon",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 25,
+                "y": 73,
+                "width": 718,
+                "height": 45
+              },
+              "subject": {
+                "x": 25,
+                "y": 73,
+                "width": 718,
+                "height": 45
+              },
+              "referenceStyle": {
+                "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.012)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.012)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "6px",
+                "paddingRight": "12px",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklch(0.97 0 0)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "viewport",
+              "status": "pass",
+              "tolerancePx": 0,
+              "deltaOffset": {
+                "x": 0,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0,
+                "height": 0
+              },
+              "reference": {
+                "x": 25,
+                "y": 118,
+                "width": 718,
+                "height": 627
+              },
+              "subject": {
+                "x": 25,
+                "y": 118,
+                "width": 718,
+                "height": 627
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "24px",
+                "paddingRight": "24px",
+                "paddingBottom": "24px",
+                "paddingLeft": "24px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "page1",
+              "status": "pass",
+              "tolerancePx": 1,
+              "deltaOffset": {
+                "x": -0.156,
+                "y": 0
+              },
+              "deltaSize": {
+                "width": 0.328,
+                "height": 0.375
+              },
+              "reference": {
+                "x": 49.156,
+                "y": 142,
+                "width": 669.672,
+                "height": 947.125
+              },
+              "subject": {
+                "x": 49,
+                "y": 142,
+                "width": 670,
+                "height": 947.5
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "1px",
+                "borderTopColor": "rgba(0, 0, 0, 0)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            },
+            {
+              "landmark": "page1Raster",
+              "status": "pass",
+              "tolerancePx": 3,
+              "deltaOffset": {
+                "x": -1.156,
+                "y": -1
+              },
+              "deltaSize": {
+                "width": 2.328,
+                "height": 2.375
+              },
+              "reference": {
+                "x": 50.156,
+                "y": 143,
+                "width": 667.672,
+                "height": 945.125
+              },
+              "subject": {
+                "x": 49,
+                "y": 142,
+                "width": 670,
+                "height": 947.5
+              },
+              "referenceStyle": {
+                "backgroundColor": "rgba(0, 0, 0, 0)",
+                "color": "oklch(0.97 0 0)",
+                "fontSize": "16px",
+                "lineHeight": "24px",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.06)",
+                "borderTopLeftRadius": "0px"
+              },
+              "subjectStyle": {
+                "backgroundColor": "rgb(255, 255, 255)",
+                "color": "rgb(229, 231, 235)",
+                "fontSize": "16px",
+                "lineHeight": "normal",
+                "paddingTop": "0px",
+                "paddingRight": "0px",
+                "paddingBottom": "0px",
+                "paddingLeft": "0px",
+                "borderTopWidth": "0px",
+                "borderTopColor": "rgb(229, 231, 235)",
+                "borderTopLeftRadius": "0px"
+              }
+            }
+          ]
+        },
+        "pixels": {
+          "status": "fail",
+          "reasons": [
+            "max channel delta 255 > 3",
+            "diff ratio 0.15715 > 0.001",
+            "contiguous diff run 8px (3x3 block: True) exceeds the 2x2 anti-aliasing allowance"
+          ],
+          "diffPixels": 324962,
+          "diffRatio": 0.15715,
+          "maxChannelDelta": 255,
+          "maxContiguousRunPx": 8,
+          "has3x3Block": true,
+          "regions": [
+            {
+              "x": 48,
+              "y": 224,
+              "width": 1344,
+              "height": 1216,
+              "diffPixels": 296020,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 176,
+              "y": 944,
+              "width": 1088,
+              "height": 496,
+              "diffPixels": 166163,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 176,
+              "y": 688,
+              "width": 1088,
+              "height": 240,
+              "diffPixels": 70996,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 160,
+              "y": 448,
+              "width": 1008,
+              "height": 224,
+              "diffPixels": 37866,
+              "maxChannelDelta": 255
+            },
+            {
+              "x": 464,
+              "y": 352,
+              "width": 800,
+              "height": 80,
+              "diffPixels": 9902,
+              "maxChannelDelta": 255
+            }
+          ],
+          "regionGridPx": 16,
+          "width": 1436,
+          "height": 1440,
+          "screenshot": "cases/pdf-editor/768x1024/dark/diff.png",
+          "heatmap": "cases/pdf-editor/768x1024/dark/heatmap.png",
+          "compare": null,
+          "caseDir": "cases/pdf-editor/768x1024/dark",
+          "bands": {
+            "splitDevicePx": 96,
+            "aboveSplitRatio": 0,
+            "belowSplitRatio": 0.155935
+          },
+          "dominantColors": {
+            "reference": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 63.56
+              },
+              {
+                "rgb": [
+                  13,
+                  13,
+                  13
+                ],
+                "hex": "#0d0d0d",
+                "share": 12.87
+              },
+              {
+                "rgb": [
+                  10,
+                  10,
+                  10
+                ],
+                "hex": "#0a0a0a",
+                "share": 5.78
+              }
+            ],
+            "subject": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "hex": "#ffffff",
+                "share": 64.03
+              },
+              {
+                "rgb": [
+                  13,
+                  13,
+                  13
+                ],
+                "hex": "#0d0d0d",
+                "share": 12.92
+              },
+              {
+                "rgb": [
+                  10,
+                  10,
+                  10
+                ],
+                "hex": "#0a0a0a",
+                "share": 5.76
+              }
+            ]
+          }
+        },
+        "chrome": {
+          "status": "pass-with-antialiasing",
+          "reasons": [],
+          "diffPixels": 341,
+          "diffRatio": 0.000165,
+          "maxChannelDelta": 3,
+          "maxContiguousRunPx": 0,
+          "has3x3Block": false,
+          "regions": [],
+          "regionGridPx": 16,
+          "width": 1436,
+          "height": 1440,
+          "screenshot": "cases/pdf-editor/768x1024/dark/diff-chrome.png",
+          "heatmap": null,
+          "compare": null,
+          "caseDir": "cases/pdf-editor/768x1024/dark",
+          "dominantColors": {
+            "reference": [
+              {
+                "rgb": [
+                  13,
+                  13,
+                  13
+                ],
+                "hex": "#0d0d0d",
+                "share": 91.03
+              },
+              {
+                "rgb": [
+                  10,
+                  10,
+                  10
+                ],
+                "hex": "#0a0a0a",
+                "share": 5.72
+              },
+              {
+                "rgb": [
+                  23,
+                  23,
+                  23
+                ],
+                "hex": "#171717",
+                "share": 1.3
+              }
+            ],
+            "subject": [
+              {
+                "rgb": [
+                  13,
+                  13,
+                  13
+                ],
+                "hex": "#0d0d0d",
+                "share": 91.03
+              },
+              {
+                "rgb": [
+                  10,
+                  10,
+                  10
+                ],
+                "hex": "#0a0a0a",
+                "share": 5.72
+              },
+              {
+                "rgb": [
+                  23,
+                  23,
+                  23
+                ],
+                "hex": "#171717",
+                "share": 1.31
               }
             ]
           }

@@ -27,7 +27,7 @@ L2 因此不再由 harness 拼装组件，而是**在同一状态下渲染两个
 | `/xlsx-viewer` | `/docs/components/xlsx-viewer`，`xlsx-viewer-docs.tsx:40` | `apps/demo/src/pages/XlsxViewerPage.vue` | **report-only**（#242；4 个 case × 2 viewport × 2 theme，几何 0px） | #160 / #242 |
 | `/xlsx-editor` | `/docs/components/xlsx-editor`，`xlsx-editor-docs.tsx` | `apps/demo/src/pages/XlsxViewerPage.vue`（`editor`） | **report-only**（#242；lean EditorToolbar；1440 几何 0px，390 的 reference 编辑器 surface 溢出卡片，grid/tabs 地标不参与阻断） | #160 / #242 |
 | `/pptx-viewer` | `/docs/components/pptx-viewer`，`pptx-viewer-demo.tsx:33` | `PptxViewerPage.vue` | 待建：R2 需要 `@extend-ai/react-pptx@0.5.0`（MIT、公开） | #161 |
-| `/pdf-editor` | `/docs/components/pdf-editor`，`pdf-editor-docs.tsx:100` | `apps/demo/src/pages/PdfEditorPage.vue` | **blocking**（#250；chrome 0.012%–0.090%，landmarks 0/1/3px，4 个 case） | #250 |
+| `/pdf-editor` | `/docs/components/pdf-editor`，`pdf-editor-docs.tsx:100` | `apps/demo/src/pages/PdfEditorPage.vue` | **blocking**（#250；8 个 case，chrome 0.010%–0.028%，landmarks 0/1/3px） | #250 |
 | `/csv` | `/docs/components/csv-tsv-viewer` | 无页面 | 无对应页面（#178 决策后再建） | #178 |
 | `/file-system` | `/docs/components/file-system` | 无页面 | 无对应页面（#179） | #179 |
 | `/schema-builder` | `/docs/components/schema-builder` | 无页面 | 无对应页面（#179） | #179 |
@@ -138,7 +138,7 @@ R2 的两个刻意偏离（都记录在 `tools/extend-reference/src/vendor/NOTIC
 
 chrome 遮罩：reference `[data-pdf-editor-page]`；subject `[data-testid="pdf-page"], [data-testid="pdf-page-placeholder"]`。
 
-路由级 AA 预算（`routes.json` → `pixelTolerance`）：`maxChannelDelta: 3`、`maxContiguousDiffPx: 8`、`maxDiffPixelRatio: 0.002`。只吸收 2x DPR 下同一图标/字体路径的单通道抗锯齿，几何与文本位置仍由 0px/1px/3px 地标门禁。
+路由级 AA 预算（`routes.json` → `pixelTolerance`）：仅 `maxChannelDelta: 3`。全局 0.1% 像素比例与 2x2 连续块规则不变；只吸收 2x DPR 下同一图标/字体路径的单通道抗锯齿，几何与文本位置仍由 0px/1px/3px 地标门禁。上游 ScrollArea 的 mask 始终存在（即使行不溢出），本实现同样无条件应用，使宽度 ≥640 时也走灰度文本抗锯齿。
 
 ## 6. 差异分类与当前结论
 

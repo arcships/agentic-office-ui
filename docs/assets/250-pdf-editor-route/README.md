@@ -14,14 +14,19 @@ Subject route: `apps/demo/src/pages/PdfEditorPage.vue` → `packages/vue-pdf/src
 
 | viewport | theme | chrome pixels | full-page pixels (diagnostic) | worst landmark |
 |---|---|---|---|---|
-| 1440x900 | light | 0.090% | 9.516% | 2.17px (page1Raster, budget 3px) |
-| 1440x900 | dark | 0.068% | 9.494% | 2.17px |
+| 1440x900 | light | 0.011% | 9.437% | 2.17px (page1Raster, budget 3px) |
+| 1440x900 | dark | 0.010% | 9.436% | 2.17px |
+| 1280x720 | light | 0.028% | 9.453% | 2.17px |
+| 1280x720 | dark | 0.023% | 9.449% | 2.17px |
+| 768x1024 | light | 0.018% | 15.716% | 2.38px |
+| 768x1024 | dark | 0.017% | 15.715% | 2.38px |
 | 390x844 | light | 0.015% | 27.225% | 2.48px |
 | 390x844 | dark | 0.012% | 27.309% | 2.48px |
 
 `root` / `toolbar` / `ribbon` / `viewport` are Δ=0 in all four cases; `page1` is inside 1px.
 The full-page residual is the documented EmbedPDF 2.14.4 (product) vs 2.15.0 (reference) raster environment difference.
 
-Each directory contains `reference.png`, `subject.png`, the two chrome-only images and
-`diff.png` / `diff-chrome.png` at 2x DPR. `routes-matrix.json` is the filtered matrix entry
-for this route; `SUMMARY.md` is the harness summary.
+The 1440x900 and 390x844 directories contain `reference.png`, `subject.png`, the two
+chrome-only images and `diff.png` / `diff-chrome.png` at 2x DPR. `routes-matrix.json`
+contains all eight gated cases (including 1280x720 and 768x1024); `SUMMARY.md` is the
+harness summary.
