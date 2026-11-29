@@ -25,11 +25,14 @@ import {
   type DocxFloatingPageOriginPx,
   type DocModel,
   type ParagraphNode,
+  type ParagraphNumberingLabel,
   type TableNode,
   type DocumentPageNodeSegment,
 } from "@arcships/docx-core"
 import {
   DEFAULT_DOC_PAGE_MARGIN,
+  buildParagraphNumberingLabels,
+  paragraphsSuppressInterParagraphSpacing,
   resolveFloatingPageOriginPx,
   resolveWrappedImageFlowClearancePx,
   resolveDefaultTabStopPx,
@@ -392,6 +395,42 @@ export default defineComponent({
       )
     }
 
+    // Word generates list markers from `numbering.xml`; the paragraph text only
+    // carries the author's own prefix. Labels depend on the running counter, so
+    // they are computed once per model and keyed by paragraph location.
+    const numberingLabels = computed(() =>
+      props.model.metadata.numberingDefinitions
+        ? buildParagraphNumberingLabels(props.model)
+        : new Map<string, ParagraphNumberingLabel>()
+    )
+
+    function paragraphNumberingLabel(nodeIndex: number) {
+      return numberingLabels.value.get(`p:${nodeIndex}`)
+    }
+
+    // `w:contextualSpacing` drops the gap between two neighbours of the same
+    // style (one list item to the next). The paginator already budgets the
+    // collapsed gap, so the DOM has to render the same margin.
+    function paragraphSpacingSuppression(nodeIndex: number) {
+      const nodes = props.model.nodes
+      const node = nodes[nodeIndex]
+      if (node?.type !== "paragraph") {
+        return { before: false, after: false }
+      }
+      const previous = nodes[nodeIndex - 1]
+      const next = nodes[nodeIndex + 1]
+      return {
+        before: paragraphsSuppressInterParagraphSpacing(
+          previous?.type === "paragraph" ? previous : undefined,
+          node
+        ),
+        after:
+          next?.type === "paragraph"
+            ? paragraphsSuppressInterParagraphSpacing(node, next)
+            : false,
+      }
+    }
+
     function ensureParagraphSelection(nodeIndex: number): void {
       const controller = props.controller
       if (!controller) return
@@ -441,6 +480,19 @@ export default defineComponent({
             segment.nodeIndex,
             node as ParagraphNode
           )
+          const contextualSuppression = paragraphSpacingSuppression(
+            segment.nodeIndex
+          )
+          // Word drops the space before the first paragraph of a page (and
+          // after a page break). The paginator already budgets the collapsed
+          // gap through resolveParagraphBeforeSpacingPx, so the DOM must not
+          // add it back and measure a taller page than was laid out.
+          const suppressSpacingBefore =
+            i === 0 || contextualSuppression.before
+          const spacingSuppression = {
+            before: suppressSpacingBefore,
+            after: contextualSuppression.after,
+          }
           const bookmarkTarget = props.bookmarkTarget?.nodeIndex === segment.nodeIndex &&
             props.bookmarkTarget?.tableRowIndex === undefined
           children.push(
@@ -462,6 +514,9 @@ export default defineComponent({
               revisionDisplay: effectiveRevisionDisplay.value,
               showCommentHighlights: props.commentsEnabled,
               numberingDefinitions: props.model.metadata.numberingDefinitions,
+              numberingLabel: paragraphNumberingLabel(segment.nodeIndex),
+              suppressSpacingBefore: spacingSuppression.before,
+              suppressSpacingAfter: spacingSuppression.after,
               autoSpacingBeforePx: autoSpacing.beforePx,
               autoSpacingAfterPx: autoSpacing.afterPx,
               defaultTabStopPx,

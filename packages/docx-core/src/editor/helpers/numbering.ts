@@ -589,7 +589,7 @@ export function buildParagraphNumberingLabels(
   }
 
   const numberingInstanceByNumId = new Map(
-    numbering.instances.map((instance) => [instance.numId, instance])
+    (numbering.instances ?? []).map((instance) => [instance.numId, instance])
   );
   const paragraphStyleById = new Map(
     (model.metadata.paragraphStyles ?? []).map((styleDefinition) => [

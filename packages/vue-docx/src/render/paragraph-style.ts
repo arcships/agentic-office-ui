@@ -15,6 +15,9 @@ import {
   DEFAULT_PARAGRAPH_LINE_MULTIPLE,
   DEFAULT_UNSPECIFIED_DOCX_FONT_FAMILY,
   cssFontFamily,
+  estimateParagraphLineHeightPx,
+  firstRunStyle,
+  fontVerticalMetrics,
   normalizeFontFamilyToken,
   paragraphBaseFontSizePx,
   paragraphBorderPaddingPx,
@@ -34,6 +37,57 @@ import type {
 
 export type ParagraphCssStyle = Record<string, string | number | undefined>
 
+/**
+ * Word's single line for Calibri/Carlito is 2500/2048 em: the font's ascender
+ * plus descender plus line gap. Canvas measurement can report a smaller box for
+ * the Carlito alias, so this value is a floor (upstream parity).
+ */
+const CALIBRI_NATURAL_LINE_HEIGHT_EM = 2500 / 2048
+
+/**
+ * Canvas font string for the paragraph's dominant family at `fontSizePx`.
+ *
+ * The size is pinned instead of taken from the run so the measured line box is
+ * expressed in the same em square as `paragraphBaseFontSizePx`.
+ */
+function measureFontForFamily(
+  paragraph: ParagraphNode,
+  fontSizePx: number,
+  fontFamily?: string
+): string {
+  const style = firstRunStyle(paragraph)
+  const fontStyle = style?.italic ? "italic" : "normal"
+  const fontWeight = style?.bold ? "700" : "400"
+  const fontVariant = style?.smallCaps && !style.caps ? "small-caps" : "normal"
+  const resolvedFamily =
+    cssFontFamily(fontFamily ?? style?.fontFamily) ??
+    cssFontFamily(DEFAULT_UNSPECIFIED_DOCX_FONT_FAMILY) ??
+    '"Calibri", sans-serif'
+  return `${fontStyle} ${fontVariant} ${fontWeight} ${fontSizePx}px ${resolvedFamily}`
+}
+
+/**
+ * Natural single-line height of the paragraph's dominant font, in pixels.
+ *
+ * Word's auto line rule multiplies the font's own line (ascender, descender and
+ * line gap), not the em square: `w:line="240" w:lineRule="auto"` renders a
+ * 26 pt Calibri run at 42.3 px, where CSS `line-height: 1` gives 34.7 px. The
+ * box is measured from the font so a fallback face keeps its own metrics.
+ */
+function paragraphNaturalLineHeightPx(paragraph: ParagraphNode): number {
+  const baseFontPx = paragraphBaseFontSizePx(paragraph)
+  const fontFamily = paragraphDominantFontFamily(paragraph)
+  const { ascentPx, descentPx } = fontVerticalMetrics(
+    measureFontForFamily(paragraph, baseFontPx, fontFamily)
+  )
+  const measured = ascentPx + descentPx
+  const natural =
+    normalizeFontFamilyToken(fontFamily) === "calibri"
+      ? Math.max(measured, baseFontPx * CALIBRI_NATURAL_LINE_HEIGHT_EM)
+      : measured
+  return Math.max(1, natural)
+}
+
 export interface ParagraphStyleCssOptions {
   numberingDefinitions?: NumberingDefinitionSet
   /**
@@ -43,6 +97,13 @@ export interface ParagraphStyleCssOptions {
    */
   autoSpacingBeforePx?: number
   autoSpacingAfterPx?: number
+  /**
+   * Word drops the space between two paragraphs of the same `contextualSpacing`
+   * style (list items, block quotes). The caller resolves the neighbour pair,
+   * so the margin matches the gap the paginator measured.
+   */
+  suppressSpacingBefore?: boolean
+  suppressSpacingAfter?: boolean
 }
 
 const HEADING_FONT_WEIGHT = 700
@@ -99,10 +160,17 @@ function paragraphFontFamilyCss(
  * - `exact` / `atLeast` use the explicit twips value as a pixel length.
  * - `auto` is a multiple of the paragraph's single line (240 twips per line),
  *   emitted as a unitless CSS line-height so it scales with the font size.
+ *   Word multiplies the font's natural line (ascender + descender + line gap),
+ *   so `w:line="240"` is ~1.22 for Calibri, not the raw twip ratio of 1; the
+ *   paragraph's own measurement supplies the calibrated value. Multiples above
+ *   one keep the raw ratio for now: calibrating them re-flows the page budget
+ *   of documents paginated against the current ratio (`demo.docx` 9 -> 10
+ *   pages), which needs its own change (#233 follow-up).
  * - no line rule/value leaves line-height inherited (CSS `normal`).
  */
 export function paragraphLineHeightCss(
-  spacing: ParagraphSpacing | undefined
+  spacing: ParagraphSpacing | undefined,
+  paragraph?: ParagraphNode
 ): string | number | undefined {
   const lineTwips = spacing?.lineTwips
   if (!Number.isFinite(lineTwips) || (lineTwips as number) <= 0) {
@@ -114,10 +182,23 @@ export function paragraphLineHeightCss(
     return pixelValue(twipsToPixels(lineTwips))
   }
 
-  return resolveAutoLineSpacingMultiple(
+  const autoMultiple = resolveAutoLineSpacingMultiple(
     lineTwips,
     DEFAULT_PARAGRAPH_LINE_MULTIPLE
   )
+  if (!paragraph || autoMultiple > 1) {
+    // Callers without the paragraph node (style-only mapping) keep the raw
+    // twip ratio; every rendered host passes its paragraph.
+    return autoMultiple
+  }
+
+  // One line of Word's single spacing is the font's own line box. CSS needs the
+  // measured value: the pagination estimate keeps a tighter heuristic for the
+  // raw multiple, so the numbers are combined here instead.
+  const baseFontPx = paragraphBaseFontSizePx(paragraph)
+  const estimatedPx = estimateParagraphLineHeightPx(paragraph)
+  const naturalPx = paragraphNaturalLineHeightPx(paragraph) * autoMultiple
+  return Number((Math.max(estimatedPx, naturalPx) / baseFontPx).toFixed(3))
 }
 
 /**
@@ -174,12 +255,19 @@ export function paragraphStyleToCss(
   const autoAfterSpacingPx = Math.max(0, options.autoSpacingAfterPx ?? 0)
   const explicitBeforeSpacingPx = twipsToPixels(spacing?.beforeTwips)
   const explicitAfterSpacingPx = twipsToPixels(spacing?.afterTwips)
+  // A suppressed margin is emitted as "no margin" rather than `0px`: the
+  // rendered gap is the same, and callers that read the style back keep the
+  // difference between "no spacing" and "spacing that collapsed".
   const beforeSpacingPx =
-    explicitBeforeSpacingPx === undefined && autoBeforeSpacingPx === 0
+    options.suppressSpacingBefore === true
+      ? undefined
+      : explicitBeforeSpacingPx === undefined && autoBeforeSpacingPx === 0
       ? undefined
       : (explicitBeforeSpacingPx ?? 0) + autoBeforeSpacingPx
   const afterSpacingPx =
-    explicitAfterSpacingPx === undefined && autoAfterSpacingPx === 0
+    options.suppressSpacingAfter === true
+      ? undefined
+      : explicitAfterSpacingPx === undefined && autoAfterSpacingPx === 0
       ? undefined
       : (explicitAfterSpacingPx ?? 0) + autoAfterSpacingPx
 
@@ -192,7 +280,7 @@ export function paragraphStyleToCss(
     // computed by the paginator match the ones the browser produces.
     fontSize: `${paragraphBaseFontSizePx(paragraph)}px`,
     fontFamily,
-    lineHeight: paragraphLineHeightCss(spacing),
+    lineHeight: paragraphLineHeightCss(spacing, paragraph),
     paddingLeft: nonZeroPixelValue(leftIndentPx + (leftBorderSpacePx ?? 0)),
     paddingRight: nonZeroPixelValue(
       rightIndentPx + (rightBorderSpacePx ?? 0)
