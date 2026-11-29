@@ -988,11 +988,80 @@ test("pptx-viewer stylesheet keeps the fullscreen and letterbox rules", async ()
   assert.match(css, /\.pptx-viewer__audience::backdrop\s*\{/);
   assert.match(css, /aspect-ratio:\s*var\(--pptx-slide-aspect/);
   assert.match(css, /--pptx-slide-ratio/);
-  // Browse mode caps at the deck's intrinsic width, not a fixed 816px card.
+  // Browse mode uses the deck's intrinsic width (upstream zoom 100%), not a card.
   assert.match(
     css,
-    /\.pptx-viewer__stage\s*\{[^}]*inline-size:\s*min\(100%,\s*var\(--pptx-slide-width,\s*960px\)\)/,
+    /\.pptx-viewer__stage\s*\{[^}]*inline-size:\s*var\(--pptx-slide-width,\s*960px\)/,
   );
+});
+
+test("PptxViewer forces the upstream loading surface while a host fetches", async () => {
+  const mounted = await mount(PptxViewer, {
+    source: null,
+    loading: true,
+    showSidebar: false,
+    locale: "en",
+  });
+  await waitFor(
+    () => findByTestId(mounted.root, "pptx-loading") !== undefined,
+    "forced loading surface",
+  );
+  assert.equal(findByTestId(mounted.root, "pptx-viewer").props["data-state"], "loading");
+  assert.equal(findByTestId(mounted.root, "pptx-empty"), undefined);
+  assert.ok(findByTestId(mounted.root, "pptx-loading"));
+  mounted.app.unmount();
+  assert.deepEqual(mounted.warnings, []);
+});
+
+test("pptx-toolbar keeps the upstream sm-breakpoint text sizes", async () => {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync(
+    new URL("../../packages/vue-pptx/src/PptxViewerToolbar.vue", import.meta.url),
+    "utf8",
+  );
+  // Upstream `Button size=sm` / `SelectTrigger size=sm` use text-base below the
+  // 640px viewport breakpoint and text-sm above it.
+  assert.match(
+    source,
+    /\.pptx-toolbar__slide-display\s*\{[^}]*font-size:\s*var\(--office-text-base\)/,
+  );
+  assert.match(
+    source,
+    /\.pptx-toolbar__zoom-trigger\s*\{[^}]*font-size:\s*var\(--office-text-base\)/,
+  );
+  assert.match(
+    source,
+    /@media \(min-width: 640px\)\s*\{[\s\S]*?font-size:\s*var\(--office-text-sm\)/,
+  );
+});
+
+test("PptxViewer can match the upstream closed-sidebar lean toolbar", async () => {
+  const { session } = createSession({ document: documentWithSlides(3) });
+  const mounted = await mount(PptxViewer, {
+    source: new Uint8Array([1]),
+    sessionFactory: () => session,
+    defaultSidebarOpen: false,
+    showFullscreenControl: false,
+    showNotesToggle: false,
+    showPresentToggle: false,
+    showSearch: false,
+    showViewMode: false,
+    locale: "en",
+  });
+  await waitFor(
+    () => findByTestId(mounted.root, "pptx-viewer")?.props["data-state"] === "ready",
+    "PPTX ready state",
+  );
+  // Upstream keeps the thumbnail toggle in the row but starts it closed, and
+  // the resting toolbar ends at the zoom controls (no `...` menu).
+  assert.ok(findByTestId(mounted.root, "pptx-sidebar-toggle"));
+  assert.equal(findByTestId(mounted.root, "pptx-sidebar"), undefined);
+  assert.equal(findByTestId(mounted.root, "pptx-actions"), undefined);
+  assert.ok(findByTestId(mounted.root, "pptx-previous-slide"));
+  assert.ok(findByTestId(mounted.root, "pptx-next-slide"));
+  assert.ok(findByTestId(mounted.root, "pptx-zoom-select"));
+  mounted.app.unmount();
+  assert.deepEqual(mounted.warnings, []);
 });
 
 test("PptxViewer windows the sidebar and shares one thumbnail observer", async (t) => {
@@ -1008,21 +1077,21 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
     () => findByTestId(mounted.root, "pptx-viewer")?.props["data-state"] === "ready",
     "PPTX ready state",
   );
-  // 960x540 slide at the default 148px thumbnail width => 132px rows.
+  // 960x540 slide at the upstream 127px thumbnail width => 119.44px rows.
   const sidebar = findByTestId(mounted.root, "pptx-sidebar");
-  assert.equal(sidebar.props.style["--pptx-thumbnail-item-height"], "132px");
+  assert.equal(sidebar.props.style["--pptx-thumbnail-item-height"], "119.44px");
 
   const initial = thumbnails(mounted.root);
-  assert.equal(initial.length, 12, "only the visible window plus overscan may mount");
+  assert.equal(initial.length, 13, "only the visible window plus overscan may mount");
   assert.equal(initial[0].props["data-pptx-thumbnail-index"], 0);
-  assert.equal(initial.at(-1).props["data-pptx-thumbnail-index"], 11);
+  assert.equal(initial.at(-1).props["data-pptx-thumbnail-index"], 12);
   const initialSpacers = nodesWithClass(mounted.root, "pptx-viewer__sidebar-spacer");
   assert.equal(initialSpacers.length, 1);
-  assert.equal(initialSpacers[0].props.style.height, `${(240 - 12) * 132}px`);
+  assert.equal(initialSpacers[0].props.style.height, `${(240 - 13) * 119.44}px`);
 
   assert.equal(observers.length, 1, "the whole sidebar must share a single observer");
   assert.equal(observers[0].options.rootMargin, "240px");
-  assert.equal(observers[0].targets.size, 12);
+  assert.equal(observers[0].targets.size, 13);
   assert.deepEqual(calls.renderThumbnail, [], "thumbnails wait until they approach the viewport");
 
   const observed = [...observers[0].targets].find((node) => node.props["data-pptx-thumbnail-index"] === 2);
@@ -1030,18 +1099,18 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
   observers[0].intersect(observed);
   await vue.nextTick();
   assert.deepEqual(calls.renderThumbnail.map((call) => call.index), [2]);
-  assert.equal(calls.renderThumbnail[0].width, 148);
+  assert.equal(calls.renderThumbnail[0].width, 127);
 
-  sidebar.props.onScrollPassive({ target: { scrollTop: 30 * 132, clientHeight: 660 } });
+  sidebar.props.onScrollPassive({ target: { scrollTop: 30 * 119.44, clientHeight: 660 } });
   await vue.nextTick();
   const scrolled = thumbnails(mounted.root);
-  assert.equal(scrolled.length, 12);
-  assert.equal(scrolled[0].props["data-pptx-thumbnail-index"], 27);
+  assert.equal(scrolled.length, 13);
+  assert.equal(scrolled[0].props["data-pptx-thumbnail-index"], 26);
   assert.equal(scrolled.at(-1).props["data-pptx-thumbnail-index"], 38);
   const scrolledSpacers = nodesWithClass(mounted.root, "pptx-viewer__sidebar-spacer");
   assert.equal(scrolledSpacers.length, 2);
-  assert.equal(scrolledSpacers[0].props.style.height, `${27 * 132}px`);
-  assert.equal(observers[0].targets.size, 12, "scrolled-out thumbnails must unobserve");
+  assert.equal(scrolledSpacers[0].props.style.height, `${26 * 119.44}px`);
+  assert.equal(observers[0].targets.size, 13, "scrolled-out thumbnails must unobserve");
 
   mounted.app.unmount();
   assert.equal(observers[0].disconnected, true);

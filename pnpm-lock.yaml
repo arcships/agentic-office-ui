@@ -6,7 +6,7 @@ settings:
 
 patchedDependencies:
   '@aiden0z/pptx-renderer@1.2.4':
-    hash: uv5oln54t4lyugxeoy5vksv6nm
+    hash: 2ecyajd4hkjufg2l5jgrldwpum
     path: patches/@aiden0z__pptx-renderer@1.2.4.patch
 
 importers:
@@ -94,7 +94,7 @@ importers:
     dependencies:
       '@aiden0z/pptx-renderer':
         specifier: 1.2.4
-        version: 1.2.4(patch_hash=uv5oln54t4lyugxeoy5vksv6nm)
+        version: 1.2.4(patch_hash=2ecyajd4hkjufg2l5jgrldwpum)
     devDependencies:
       typescript:
         specifier: ^5.0.0
@@ -170,7 +170,7 @@ importers:
     devDependencies:
       '@aiden0z/pptx-renderer':
         specifier: 1.2.4
-        version: 1.2.4(patch_hash=uv5oln54t4lyugxeoy5vksv6nm)
+        version: 1.2.4(patch_hash=2ecyajd4hkjufg2l5jgrldwpum)
       tsup:
         specifier: ^8.0.0
         version: 8.5.1(jiti@2.7.0)(postcss@8.5.16)(typescript@5.9.3)
@@ -3780,7 +3780,7 @@ packages:
 
 snapshots:
 
-  '@aiden0z/pptx-renderer@1.2.4(patch_hash=uv5oln54t4lyugxeoy5vksv6nm)':
+  '@aiden0z/pptx-renderer@1.2.4(patch_hash=2ecyajd4hkjufg2l5jgrldwpum)':
     dependencies:
       echarts: 6.1.0
       jszip: 3.10.1

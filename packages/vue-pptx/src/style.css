@@ -27,7 +27,8 @@
 }
 
 .pptx-viewer--dark {
-  --pptx-bg: #18181b;
+  /* Upstream dark surface: `--background: oklch(0.145 0 0)` (#0a0a0a). */
+  --pptx-bg: oklch(0.145 0 0);
   --pptx-panel: #27272a;
   --pptx-border: #3f3f46;
   --pptx-text: #f4f4f5;
@@ -127,8 +128,8 @@
 /* Audience surface: slide stage + sorter overlay only. Fullscreen targets this
    node, so the sidebar, notes rail and playback chrome stay out of projection. */
 .pptx-viewer__audience { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; position: relative; }
-.pptx-viewer__sidebar { background: var(--pptx-panel); border-right: 1px solid var(--pptx-border); flex: 0 0 180px; overflow: auto; padding: 12px; }
-.pptx-viewer__stage-wrap { display: block; flex: 1 1 auto; min-height: 0; min-width: 0; overflow: auto; position: relative; }
+.pptx-viewer__sidebar { background: var(--office-sidebar, var(--pptx-panel)); border-right: 1px solid var(--pptx-border); flex: 0 0 160px; overflow: auto; padding: 12px 0; }
+.pptx-viewer__stage-wrap { display: block; flex: 1 1 auto; min-height: 0; min-width: 0; overflow: auto; padding: 24px 16px; position: relative; scroll-padding: 24px 16px; }
 /* Browse layout toggle lives in the shared toolbar; only the sorter surface
    keeps viewer-specific rules. */
 /* Slide sorter grid: overlays the stage and reuses the sidebar thumbnails as
@@ -160,7 +161,7 @@
    placeholder width at 85%, not the slide width: capping there scaled every
    placeholder up by 0.85 and pulled the text boxes ~30-90px toward the top
    left. Narrow hosts still fit because 100% wins below the intrinsic width. */
-.pptx-viewer__stage { box-sizing: border-box; inline-size: min(100%, var(--pptx-slide-width, 960px)); margin-inline: auto; min-height: 1px; padding: 0; }
+.pptx-viewer__stage { box-sizing: border-box; inline-size: var(--pptx-slide-width, 960px); margin-inline: auto; min-height: 1px; padding: 0; }
 .pptx-stage { box-sizing: border-box; min-height: 1px; position: relative; touch-action: pan-x pan-y; }
 .pptx-stage__object-outline { border: 2px solid #2563eb; box-sizing: border-box; pointer-events: none; position: absolute; z-index: 12; }
 .pptx-stage__object-outline-label { background: #2563eb; border-radius: 2px; color: #fff; font-size: 11px; left: -2px; max-width: 280px; overflow: hidden; padding: 1px 4px; position: absolute; text-overflow: ellipsis; top: -20px; white-space: nowrap; }
@@ -176,6 +177,8 @@
 }
 .pptx-viewer__message .office-state { max-inline-size: 32rem; }
 .pptx-viewer__message--error { text-align: center; }
+/* Upstream loading surface: spinner near the top of the stage, no copy. */
+.pptx-viewer__message--loading { align-items: flex-start; padding-block-start: 72px; }
 
 .pptx-viewer__warnings {
   background: color-mix(in srgb, #f59e0b 14%, var(--pptx-panel));
@@ -243,6 +246,7 @@
   container-type: size;
   display: grid;
   overflow: hidden;
+  padding: 0;
   place-items: center;
 }
 
@@ -346,21 +350,43 @@
 
 .pptx-thumbnail {
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  border: 0;
   color: inherit;
   cursor: pointer;
   display: block;
-  margin: 0 0 10px;
-  padding: 7px;
-  text-align: left;
+  margin: 0;
+  padding: 0;
+  text-align: center;
   width: 100%;
 }
 
-.pptx-thumbnail:hover { background: color-mix(in srgb, var(--pptx-accent) 7%, transparent); }
-.pptx-thumbnail--active { border-color: var(--pptx-accent); box-shadow: 0 0 0 1px var(--pptx-accent); }
-.pptx-thumbnail__frame { display: block; position: relative; }
-.pptx-thumbnail__canvas { background: white; display: block; min-height: 84px; overflow: hidden; pointer-events: none; width: 100%; }
+/* Upstream sidebar card: 127px slide canvas in a 143px card, 8px padding and
+   gap, 6px canvas radius, and an 8px row inset. The sorter reuses the bare
+   thumbnail above inside its own card frame. */
+.pptx-viewer__sidebar .pptx-thumbnail {
+  align-items: stretch;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 8px;
+  padding: 8px;
+  width: auto;
+}
+.pptx-viewer__sidebar .pptx-thumbnail:hover { background: color-mix(in srgb, var(--office-muted) 60%, transparent); }
+.pptx-viewer__sidebar .pptx-thumbnail--active { background: var(--office-muted); }
+/* Canvas frame shared by the sidebar card and the sorter card slot. */
+.pptx-thumbnail__frame {
+  aspect-ratio: var(--pptx-thumbnail-aspect, 16 / 9);
+  background: white;
+  border-radius: 6px;
+  box-shadow: var(--office-shadow-sm);
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.pptx-thumbnail__canvas { background: white; block-size: 100%; display: block; inline-size: 100%; min-height: 0; overflow: hidden; pointer-events: none; }
 .pptx-thumbnail__skeleton {
   block-size: 100%;
   inset: 0;
@@ -381,7 +407,7 @@
 }
 .pptx-thumbnail__error svg { block-size: 16px; inline-size: 16px; }
 .pptx-thumbnail__error-label { font-size: 11px; }
-.pptx-thumbnail__label { align-items: center; color: var(--pptx-muted); display: flex; font-size: 12px; gap: 6px; justify-content: center; line-height: 16px; padding-top: 6px; }
+.pptx-thumbnail__label { align-items: center; color: var(--pptx-muted); display: flex; flex: 0 0 16px; font-size: 12px; gap: 6px; justify-content: center; line-height: 16px; }
 
 /* Fixed sidebar rows keep the virtual window and its spacers pixel-aligned. */
 .pptx-viewer__sidebar-spacer { pointer-events: none; }
@@ -403,8 +429,18 @@
 
 @container pptx-viewer (max-width: 720px) {
   .pptx-viewer__searchbar input { flex-basis: 100%; max-inline-size: none; }
-  .pptx-viewer__sidebar { display: none; }
-  .pptx-viewer__stage { padding: 12px; }
+  /* Upstream switches the thumbnail rail to an overlay on narrow shells: it
+     covers the slide from the toolbar edge instead of shrinking the stage. */
+  .pptx-viewer__sidebar {
+    block-size: 100%;
+    box-shadow: var(--office-shadow-md);
+    display: block;
+    inset-block: 0;
+    inset-inline-start: 0;
+    position: absolute;
+    width: 160px;
+    z-index: 30;
+  }
   .pptx-viewer--present .pptx-viewer__stage { padding: 0; }
   .pptx-viewer__capability { display: none; }
   .pptx-viewer__playback-controls { overflow-x: auto; }
@@ -433,7 +469,7 @@
   .pptx-viewer__message { display: none !important; }
   .pptx-viewer__body,
   .pptx-viewer__audience,
-  .pptx-viewer__stage-wrap { display: block !important; overflow: visible !important; }
+  .pptx-viewer__stage-wrap { display: block !important; overflow: visible !important; padding: 0 !important; }
   .pptx-viewer__stage {
     inline-size: 100% !important;
     margin: 0 !important;

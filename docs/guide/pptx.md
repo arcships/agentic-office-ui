@@ -17,13 +17,14 @@ import "@arcships/vue-pptx/style.css"
 
 `mode="browse"` 像 PDF/DOCX 一样纵向连续展示全部幻灯片，并提供缩略图、搜索和滚动跳页。`mode="present"` 使用单页舞台；左右键执行上/下一播放步骤，只有当前页步骤结束后才由播放控制器跨页。
 
-浏览模式按可视区域挂载页面，滚动时同步当前页、工具栏页码和缩略图状态。浏览模式的 `PageUp`/`PageDown`、`↑`/`↓`、`Home`/`End` 和 `Space` 只滚动幻灯片列表，不会切换当前页；`PageUp`/`PageDown`、`Home`/`End`、方向键和 `Space` 的翻页/播放导航只在演示模式生效。两种模式都支持 `Ctrl/Cmd` + `+`/`=`、`-`、`0` 缩放，浏览模式还支持 `Ctrl/Cmd + F` 搜索；`Escape` 在浏览模式关闭搜索，在演示模式退出全屏。完整映射见[查看器键盘导航](viewer-keyboard.md)。
+浏览模式按幻灯片原始 CSS 尺寸显示（上游数值缩放 100%），容器不足时横向滚动；按可视区域挂载页面，滚动时同步当前页、工具栏页码和缩略图状态。浏览模式的 `PageUp`/`PageDown`、`↑`/`↓`、`Home`/`End` 和 `Space` 只滚动幻灯片列表，不会切换当前页；`PageUp`/`PageDown`、`Home`/`End`、方向键和 `Space` 的翻页/播放导航只在演示模式生效。两种模式都支持 `Ctrl/Cmd` + `+`/`=`、`-`、`0` 缩放，浏览模式还支持 `Ctrl/Cmd + F` 搜索；`Escape` 在浏览模式关闭搜索，在演示模式退出全屏。完整映射见[查看器键盘导航](viewer-keyboard.md)。
 
 常用属性：
 
 | 属性 | 默认值 | 说明 |
 |---|---|---|
 | `source` | `null` | `ArrayBuffer`、`Uint8Array` 或文件对象 |
+| `loading` | `false` | 宿主拉取 `source` 期间强制显示加载态（上游为舞台顶部 spinner，不显示空状态文案） |
 | `mode` | `browse` | 浏览或演示；支持 `v-model:mode`，省略时由工具栏切换 |
 | `height` | `100%` | 组件高度 |
 | `minHeight` | 无 | 可选最小高度（数字按 px）；不传时组件不设置最小高度 |
@@ -37,7 +38,9 @@ import "@arcships/vue-pptx/style.css"
 | `showToolbar` | `true` | 浏览工具栏（`PptxViewerToolbar`，48px min-height + 1px 底边） |
 | `viewMode` | `null` | 浏览布局：`single` 或 `sorter`；`null` 跟随内部菜单状态 |
 | `defaultViewMode` | `single` | 未受控时的初始浏览布局 |
-| `showSidebar` | `true` | 缩略图侧栏（工具栏首项可切换） |
+| `showSidebar` | `true` | 缩略图侧栏可用（工具栏首项可切换） |
+| `defaultSidebarOpen` | `true` | 首次渲染时侧栏是否展开；默认 `/pptx-viewer` 路由传入 `false`，与上游收起状态一致 |
+| `showViewMode` | `true` | `⋯` 菜单的单页/幻灯片浏览切换；默认路由关闭整个 `⋯` 菜单，布局改由宿主控制 |
 | `showSearch` | `true` | 搜索入口：工具栏 `⋯` 菜单的“搜索幻灯片”，或 `Ctrl/Cmd+F`；打开后工具栏下方出现 find bar |
 | `showPlaybackControls` | `true` | 播放控制条 |
 | `showWarnings` | `true` | 显示文档 `warnings`（备注不支持、宏已忽略等） |

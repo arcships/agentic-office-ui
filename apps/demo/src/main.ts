@@ -9,6 +9,7 @@ import "@arcships/vue-pdf/style.css"
 import "@arcships/vue-ui/style.css"
 import "@arcships/vue-ui/theme.css"
 import "./office-fonts.css"
+import "@fontsource-variable/geist"
 
 // Apply `?theme=dark` before the app mounts so the first paint matches the
 // captured state and no light flash can leak into a screenshot.
