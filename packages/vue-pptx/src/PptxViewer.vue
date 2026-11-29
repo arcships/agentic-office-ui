@@ -844,10 +844,17 @@ watch([() => document.value?.width, () => document.value?.height], ([width, heig
 
 const stageStyle = computed(() => {
   const loaded = document.value
-  if (!isPresent.value || !loaded || !loaded.width || !loaded.height) return undefined
+  if (!loaded || !loaded.width || !loaded.height) return undefined
+  if (isPresent.value) {
+    return {
+      "--pptx-slide-aspect": `${loaded.width} / ${loaded.height}`,
+      "--pptx-slide-ratio": String(Number((loaded.width / loaded.height).toFixed(4))),
+    }
+  }
+  // Browse mode shows the slide at its intrinsic size (upstream numeric zoom
+  // 100%), capped to the stage width by CSS; present mode letterboxes instead.
   return {
-    "--pptx-slide-aspect": `${loaded.width} / ${loaded.height}`,
-    "--pptx-slide-ratio": String(Number((loaded.width / loaded.height).toFixed(4))),
+    "--pptx-slide-width": `${loaded.width}px`,
   }
 })
 

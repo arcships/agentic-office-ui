@@ -736,6 +736,10 @@ test("PptxViewer keeps the current slide when switching between browse and prese
     findByTestId(mounted.root, "pptx-stage").props.style?.["--pptx-slide-aspect"],
     undefined,
   );
+  assert.equal(
+    findByTestId(mounted.root, "pptx-stage").props.style?.["--pptx-slide-width"],
+    "960px",
+  );
 
   mounted.app.unmount();
   assert.deepEqual(mounted.warnings, []);
@@ -984,6 +988,11 @@ test("pptx-viewer stylesheet keeps the fullscreen and letterbox rules", async ()
   assert.match(css, /\.pptx-viewer__audience::backdrop\s*\{/);
   assert.match(css, /aspect-ratio:\s*var\(--pptx-slide-aspect/);
   assert.match(css, /--pptx-slide-ratio/);
+  // Browse mode caps at the deck's intrinsic width, not a fixed 816px card.
+  assert.match(
+    css,
+    /\.pptx-viewer__stage\s*\{[^}]*inline-size:\s*min\(100%,\s*var\(--pptx-slide-width,\s*960px\)\)/,
+  );
 });
 
 test("PptxViewer windows the sidebar and shares one thumbnail observer", async (t) => {
