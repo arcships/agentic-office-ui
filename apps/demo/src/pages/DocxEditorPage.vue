@@ -9,6 +9,27 @@
         <button data-testid="docx-editor-load-sample" type="button" :disabled="editor?.isImporting" @click="loadSample">
           打开示例
         </button>
+        <!-- Host-side actions: the reference editor toolbar has no slot for
+             these, so they live on the page and drive the editor API. -->
+        <button data-testid="editor-find-toggle" type="button" @click="editorRef?.toggleFind()">
+          查找
+        </button>
+        <label class="select-label">
+          修订显示
+          <select
+            data-testid="editor-revision-display"
+            :value="editor.revisionDisplay"
+            @change="editor.setRevisionDisplay(($event.target as HTMLSelectElement).value as 'inline' | 'balloons' | 'none')"
+          >
+            <option value="inline">行内</option>
+            <option value="balloons">批注框</option>
+            <option value="none">不显示</option>
+          </select>
+        </label>
+        <button data-testid="editor-accept-all-changes" type="button" @click="editor.acceptAllTrackedChanges()">接受全部</button>
+        <button data-testid="editor-reject-all-changes" type="button" @click="editor.rejectAllTrackedChanges()">拒绝全部</button>
+        <button data-testid="editor-new" type="button" @click="editor.newDocument()">新建</button>
+        <span class="host-file-name">{{ editor.fileName }}</span>
         <label class="toggle-label">
           <input data-testid="editor-readonly" type="checkbox" :checked="isReadOnly" @change="isReadOnly = ($event.target as HTMLInputElement).checked" />
           只读
@@ -18,6 +39,7 @@
 
     <div class="editor-container product-surface">
       <DocxEditorViewer
+        ref="editorRef"
         v-if="editor"
         :editor="editor"
         :editable="!isReadOnly"
@@ -179,6 +201,7 @@ const starterModel: DocModel = {
 }
 
 // ── Editor ───────────────────────────────────────────────────────────
+const editorRef = ref<InstanceType<typeof DocxEditorViewer>>()
 const editor = useDocxEditor({
   starterModel,
   initialFileName: "quarterly-planning-brief.docx",

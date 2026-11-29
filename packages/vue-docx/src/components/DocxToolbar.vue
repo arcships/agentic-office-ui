@@ -150,75 +150,70 @@
 
         <OfficeToolbarSeparator />
 
-        <!-- Host-facing actions: the reference editor has no row for these, so
-             they stay in the formatting row until the demo page hosts them. -->
-        <OfficeToolbarGroup gap="sm" class="docx-toolbar-host-actions">
-          <OfficeButton
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            data-testid="editor-find-toggle"
-            :class="findOpen ? 'active' : undefined"
-            :aria-pressed="findOpen"
-            :aria-label="m.docx.editor.find"
-            :title="m.docx.editor.find"
-            @click="emit('toggleFind')"
+        <!-- Heading styles -->
+        <OfficeToolbarGroup
+          ref="stylePickerEl"
+          gap="sm"
+          class="docx-toolbar-style-picker"
+          data-testid="editor-paragraph-style-picker"
+          @pointerenter="onStylePickerEnter"
+          @pointerleave="onStylePickerLeave"
+        >
+          <select
+            class="office-ui docx-toolbar-select"
+            data-testid="editor-paragraph-style"
+            :value="controller.selectedParagraphStyleId ?? ''"
+            @change="onStyleChange"
+            @mousedown="closeStylePreview"
+            @focus="closeStylePreview"
+            :title="m.docx.editor.paragraphStyle"
+            :aria-label="m.docx.editor.paragraphStyle"
           >
-            <OfficeIcon name="search" />
-          </OfficeButton>
-          <label class="docx-toolbar-revision" :title="m.docx.toolbar.revisionDisplay">
-            <select
-              data-testid="editor-revision-display"
-              class="office-ui docx-toolbar-select docx-toolbar-select-sm"
-              :value="controller.revisionDisplay"
-              :aria-label="m.docx.toolbar.revisionDisplay"
-              @change="onRevisionDisplayChange"
+            <option value="">{{ m.docx.editor.normal }}</option>
+            <option
+              v-for="style of controller.availableParagraphStyles"
+              :key="style.id"
+              :value="style.id"
             >
-              <option value="inline">{{ m.docx.toolbar.revisionDisplayInline }}</option>
-              <option value="balloons">{{ m.docx.toolbar.revisionDisplayBalloons }}</option>
-              <option value="none">{{ m.docx.toolbar.revisionDisplayNone }}</option>
-            </select>
-          </label>
-          <OfficeButton
-            variant="outline"
-            size="xs"
-            class="docx-toolbar-action"
-            data-testid="editor-accept-all-changes"
-            :title="m.docx.editor.acceptAllTitle"
-            :disabled="readOnly || !hasTrackedChanges"
-            @click="controller.acceptAllTrackedChanges()"
-          >
-            <OfficeIcon name="check" />
-            <span>{{ m.docx.editor.acceptAll }}</span>
-          </OfficeButton>
-          <OfficeButton
-            variant="outline"
-            size="xs"
-            class="docx-toolbar-action"
-            data-testid="editor-reject-all-changes"
-            :title="m.docx.editor.rejectAllTitle"
-            :disabled="readOnly || !hasTrackedChanges"
-            @click="controller.rejectAllTrackedChanges()"
-          >
-            <OfficeIcon name="x" />
-            <span>{{ m.docx.editor.rejectAll }}</span>
-          </OfficeButton>
-          <OfficeButton
-            data-testid="editor-new"
-            type="button"
-            variant="outline"
-            size="sm"
-            class="docx-toolbar-action"
-            :title="m.docx.editor.newTitle"
-            :disabled="readOnly && !controller.viewOnlyReason"
-            @click="controller.newDocument()"
-          >
-            <OfficeIcon name="file" />
-            <span>{{ m.docx.editor.new }}</span>
-          </OfficeButton>
+              {{ style.name }}
+            </option>
+          </select>
+          <DocxStylePreviewPopover
+            v-if="showStylePreview !== false && stylePreviewOpen"
+            :open="stylePreviewOpen"
+            :styles="controller.availableParagraphStyles"
+            :preview-style-id="stylePreviewStyleId"
+            :document-theme="toolbarTheme"
+            :x="stylePreviewPosition.x"
+            :y="stylePreviewPosition.y"
+            @hover="stylePreviewStyleId = $event"
+            @select="onStylePreviewSelect"
+            @close="closeStylePreview"
+            @pointerenter="cancelStylePreviewClose"
+            @pointerleave="scheduleStylePreviewClose"
+          />
         </OfficeToolbarGroup>
 
         <OfficeToolbarSeparator />
+
+        <!-- Line spacing -->
+        <OfficeToolbarGroup gap="sm">
+          <select
+            class="office-ui docx-toolbar-select docx-toolbar-select-sm"
+            :value="lineSpacingValue"
+            @change="onLineSpacingChange"
+            :title="m.docx.editor.lineSpacing"
+            :aria-label="m.docx.editor.lineSpacing"
+          >
+            <option value="1">1.00</option>
+            <option value="1.15">1.15</option>
+            <option value="1.2">1.20</option>
+            <option value="1.5">1.50</option>
+            <option value="2">2.00</option>
+            <option value="2.5">2.50</option>
+            <option value="3">3.00</option>
+          </select>
+        </OfficeToolbarGroup>
 
         <!-- Font family -->
         <OfficeToolbarGroup gap="sm">
@@ -527,71 +522,6 @@
               {{ option.label }}
             </option>
           </select>
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
-        <!-- Line spacing -->
-        <OfficeToolbarGroup gap="sm">
-          <select
-            class="office-ui docx-toolbar-select docx-toolbar-select-sm"
-            :value="lineSpacingValue"
-            @change="onLineSpacingChange"
-            :title="m.docx.editor.lineSpacing"
-            :aria-label="m.docx.editor.lineSpacing"
-          >
-            <option value="1">1.00</option>
-            <option value="1.15">1.15</option>
-            <option value="1.2">1.20</option>
-            <option value="1.5">1.50</option>
-            <option value="2">2.00</option>
-            <option value="2.5">2.50</option>
-            <option value="3">3.00</option>
-          </select>
-        </OfficeToolbarGroup>
-
-        <!-- Heading styles -->
-        <OfficeToolbarGroup
-          ref="stylePickerEl"
-          gap="sm"
-          class="docx-toolbar-style-picker"
-          data-testid="editor-paragraph-style-picker"
-          @pointerenter="onStylePickerEnter"
-          @pointerleave="onStylePickerLeave"
-        >
-          <select
-            class="office-ui docx-toolbar-select"
-            data-testid="editor-paragraph-style"
-            :value="controller.selectedParagraphStyleId ?? ''"
-            @change="onStyleChange"
-            @mousedown="closeStylePreview"
-            @focus="closeStylePreview"
-            :title="m.docx.editor.paragraphStyle"
-            :aria-label="m.docx.editor.paragraphStyle"
-          >
-            <option value="">{{ m.docx.editor.normal }}</option>
-            <option
-              v-for="style of controller.availableParagraphStyles"
-              :key="style.id"
-              :value="style.id"
-            >
-              {{ style.name }}
-            </option>
-          </select>
-          <DocxStylePreviewPopover
-            v-if="showStylePreview !== false && stylePreviewOpen"
-            :open="stylePreviewOpen"
-            :styles="controller.availableParagraphStyles"
-            :preview-style-id="stylePreviewStyleId"
-            :document-theme="toolbarTheme"
-            :x="stylePreviewPosition.x"
-            :y="stylePreviewPosition.y"
-            @hover="stylePreviewStyleId = $event"
-            @select="onStylePreviewSelect"
-            @close="closeStylePreview"
-            @pointerenter="cancelStylePreviewClose"
-            @pointerleave="scheduleStylePreviewClose"
-          />
         </OfficeToolbarGroup>
 
         <OfficeToolbarSeparator />
@@ -1301,7 +1231,9 @@ function onImport(): void {
 }
 .docx-toolbar {
   --office-ui-toolbar-min-height: 0;
-  --office-ui-toolbar-padding-block: var(--office-ui-space-1-5);
+  /* The reference formatting row is 81 px (min-h-12 + py-2 + two wrapped
+     lines); the editor row must match so the paper lands at y=142. */
+  --office-ui-toolbar-padding-block: 10px;
   --office-ui-toolbar-padding-inline: var(--office-ui-space-3);
   --office-ui-toolbar-gap: var(--office-ui-space-0-5);
   border-block-end: 0;

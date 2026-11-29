@@ -996,6 +996,19 @@ defineExpose({
     return viewerRootRef.value?.revealBookmark(name) ??
       Promise.resolve({ status: "missing", name: name.replace(/^#/, "") })
   },
+  /**
+   * Host entry points for the actions the reference editor does not render in
+   * its toolbar (find). The host owns the button, the editor owns the state.
+   */
+  openFind(): void {
+    find.openFind()
+  },
+  closeFind(): void {
+    find.closeFind()
+  },
+  toggleFind(): void {
+    find.toggleFind()
+  },
 })
 </script>
 
