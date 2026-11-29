@@ -320,7 +320,7 @@ const barStyle = computed<CSSProperties>(() => {
     // Upstream `EditorToolbar` formula row: `border-t bg-background px-2 py-1`
     // around one 32px group. The row itself is 41px once the top rule is added.
     return {
-      backgroundColor: props.isDark ? "#101010" : "var(--office-background)",
+      backgroundColor: "var(--office-background)",
       borderTop: "1px solid var(--office-border)",
       borderBottom: "1px solid var(--office-border)",
       display: "block",
@@ -554,10 +554,10 @@ onBeforeUnmount(() => {
   align-items: stretch;
   inline-size: 100%;
   block-size: 2rem;
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-border-width) solid light-dark(var(--office-input), #2f2f2f);
+  border-block-end-color: light-dark(var(--office-input), #222222);
   border-radius: var(--office-radius-lg);
   background: light-dark(var(--office-background), #101010);
-  box-shadow: var(--office-shadow-xs);
   overflow: hidden;
 }
 
@@ -569,9 +569,10 @@ onBeforeUnmount(() => {
 .xlsx-formula-bar--editor .xlsx-formula-bar__name-box {
   border: 0;
   border-radius: 0;
+  opacity: 1;
   block-size: var(--xlsx-formula-editor-field-block-size);
   box-sizing: border-box;
-  inline-size: 5.75rem;
+  inline-size: calc(5.75rem - var(--office-border-width));
   padding: 0 11px;
   background: transparent;
   font-family: inherit;
@@ -587,7 +588,7 @@ onBeforeUnmount(() => {
   margin-block: calc(-1 * var(--office-border-width));
   inline-size: 2.25rem;
   border-inline: var(--office-border-width) solid var(--office-border);
-  background: var(--office-muted);
+  background: light-dark(var(--office-muted), #171717);
   color: var(--office-muted-foreground);
   font-size: var(--office-text-sm);
   font-weight: 600;
@@ -604,6 +605,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 0;
   block-size: var(--xlsx-formula-editor-field-block-size);
+  margin-inline-start: var(--office-border-width);
   box-sizing: border-box;
   padding: 0 11px;
   background: transparent;
@@ -614,6 +616,18 @@ onBeforeUnmount(() => {
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__formula-input:focus {
   border-color: transparent;
+}
+
+/* The reference disables the field but keeps it at full opacity; the viewer
+ * rule below dims disabled inputs to 0.5, so override it for editor chrome. */
+.xlsx-formula-bar--editor .xlsx-formula-bar__formula-input:disabled {
+  opacity: 1;
+}
+
+/* Upstream Input `placeholder:text-muted-foreground`: 72% of the muted token. */
+.xlsx-formula-bar--editor .xlsx-formula-bar__formula-input::placeholder {
+  color: color-mix(in oklab, var(--office-muted-foreground) 72%, transparent);
+  opacity: 1;
 }
 
 .xlsx-formula-bar__name-box {

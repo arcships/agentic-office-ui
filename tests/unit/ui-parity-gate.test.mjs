@@ -335,11 +335,14 @@ test("component style guards keep the four token rules and freeze only existing 
   // in the exact allowlist instead of being double-frozen here.
   assert.equal(parityAllowlist.schemaVersion, 1);
   // #226 added the two entries of the shared zoom cluster it moved out of
-  // XlsxToolbar (SelectTrigger ring geometry).
-  assert.equal(parityAllowlist.entries.length, 5);
+  // XlsxToolbar (SelectTrigger ring geometry). #242 added three exact editor
+  // formula values (fx dark surface plus the asymmetric group borders) that
+  // the office tokens cannot reproduce; they stay explicit parity entries,
+  // never legacy-debt baseline rows.
+  assert.equal(parityAllowlist.entries.length, 8);
   assert.equal(
     parityAllowlist.entries.reduce((total, entry) => total + entry.count, 0),
-    27,
+    30,
   );
   for (const entry of parityAllowlist.entries) {
     assert.ok(entry.file && !entry.file.includes("*"));
@@ -356,7 +359,7 @@ test("component style guards keep the four token rules and freeze only existing 
     STYLE_GUARD_EVIDENCE_DIR: path.join(rootPath, "output/style-guard-test"),
   });
   assert.equal(lint.status, 0, `${lint.stdout}\n${lint.stderr}`);
-  assert.match(lint.stdout, /27 parity-literal/);
+  assert.match(lint.stdout, /30 parity-literal/);
   assert.match(lint.stdout, /0 new/);
 });
 

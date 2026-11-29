@@ -1,0 +1,139 @@
+{
+  "1440x900/light": {
+    "pixelDiffBeforePct": 6.25,
+    "pixelDiffAfterPct": 2.8,
+    "size": [
+      1406,
+      628
+    ]
+  },
+  "390x844/light": {
+    "pixelDiffBeforePct": 9.02,
+    "pixelDiffAfterPct": 5.66,
+    "size": [
+      356,
+      628
+    ]
+  },
+  "1440x900/dark": {
+    "pixelDiffBeforePct": 11.53,
+    "pixelDiffAfterPct": 6.31,
+    "size": [
+      1406,
+      628
+    ]
+  },
+  "390x844/dark": {
+    "pixelDiffBeforePct": 15.93,
+    "pixelDiffAfterPct": 7.82,
+    "size": [
+      356,
+      628
+    ]
+  },
+  "1440RegionDiffPct": {
+    "light": {
+      "appbar": 0.07,
+      "format": 3.47,
+      "formula": 4.39,
+      "grid": 3.08,
+      "tabs": 0.12
+    },
+    "dark": {
+      "appbar": 0.1,
+      "format": 3.22,
+      "formula": 4.13,
+      "grid": 8.48,
+      "tabs": 0.15
+    }
+  },
+  "mergeLabel": {
+    "reference": {
+      "width": 91,
+      "height": 16,
+      "fontSize": 12,
+      "lineHeight": 16,
+      "fontWeight": 500
+    },
+    "before": {
+      "width": 102,
+      "height": 20,
+      "fontSize": 14,
+      "lineHeight": 20,
+      "fontWeight": 500
+    },
+    "after": {
+      "width": 91,
+      "height": 16,
+      "fontSize": 12,
+      "lineHeight": 16,
+      "fontWeight": 500
+    },
+    "note": "DOM label box; the 129x28 split button and chevron x=1216 stay unchanged."
+  },
+  "formulaPlaceholder": {
+    "reference": {
+      "lightDarkestPixel": 146,
+      "darkLightestPixel": 97
+    },
+    "before": {
+      "lightDarkestPixel": 200,
+      "darkLightestPixel": 56
+    },
+    "after": {
+      "lightDarkestPixel": 146,
+      "darkLightestPixel": 97
+    },
+    "computedColor": {
+      "light": "oklab(0.515983 0 0 / 0.72)",
+      "dark": "oklab(0.603664 0.000005 0.000002 / 0.72)"
+    },
+    "note": "The demo host dimmed disabled inputs to opacity 0.5; editor formula chrome now overrides disabled opacity to 1."
+  },
+  "gutterDivider": {
+    "reference": {
+      "light": "#E4E4E7",
+      "dark": "#2F2F32"
+    },
+    "before": {
+      "light": "#D4D4D8",
+      "dark": "#27272A"
+    },
+    "after": {
+      "light": "#E4E4E7",
+      "dark": "#2F2F32"
+    },
+    "pixel": {
+      "light": [
+        228,
+        228,
+        231,
+        255
+      ],
+      "dark": [
+        47,
+        47,
+        50,
+        255
+      ]
+    }
+  },
+  "classification": {
+    "real_layout_differences": "none at 1440; all landmark offsets match the reference.",
+    "raster_or_scale": [
+      "Glyph/icon antialiasing in the format row.",
+      "Grid text and row-header numerals.",
+      "Dark cell row-edge fill: one pixel per 20px row differs by 1/255."
+    ]
+  },
+  "cardToFirstControlPx": {
+    "subject": 8.5,
+    "reference": 8.5
+  },
+  "tabsAt390": {
+    "subjectTop": 861,
+    "cardBottom": 628,
+    "visible": false,
+    "note": "Reference clipping preserved."
+  }
+}

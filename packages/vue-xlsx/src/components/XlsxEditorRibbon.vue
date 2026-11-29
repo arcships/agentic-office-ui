@@ -244,46 +244,73 @@
           </div>
         </div>
 
-        <div class="xlsx-editor-ribbon__bottom-row">
-          <div
-            role="group"
-            :aria-label="m.xlsx.ribbon.sheets"
-            class="xlsx-editor-ribbon__cluster"
+        <span class="xlsx-editor-ribbon__separator" role="separator" aria-orientation="vertical" />
+
+        <div
+          role="group"
+          :aria-label="m.xlsx.ribbon.pivotControls"
+          class="xlsx-editor-ribbon__cluster"
+        >
+          <OfficeIconButton
+            data-testid="xlsx-ribbon-insert-pivot"
+            :label="m.xlsx.ribbon.insertPivotTable"
+            size="icon-sm"
+            :disabled="!hasWorkbook || isReadOnly"
+            @click="emit('pivot', 'insert')"
           >
-            <OfficeIconButton
-              data-testid="xlsx-ribbon-add-sheet"
-              :label="m.xlsx.toolbar.addSheet"
-              size="icon-sm"
-              :disabled="!hasWorkbook || isReadOnly"
-              @click="controller.addSheet()"
-            >
-              <HugeIcon :icon="PlusIcon" class="xlsx-editor-ribbon__icon" />
-            </OfficeIconButton>
-            <OfficeIconButton
-              data-testid="xlsx-ribbon-remove-sheet"
-              :label="m.xlsx.toolbar.removeSheet"
-              size="icon-sm"
-              :disabled="controller.sheets.length <= 1 || isReadOnly"
-              @click="controller.removeActiveSheet()"
-            >
-              <HugeIcon :icon="Delete02Icon" class="xlsx-editor-ribbon__icon" />
-            </OfficeIconButton>
-            <OfficeSelect
-              size="sm"
-              :model-value="String(controller.activeSheetIndex)"
-              :options="sheetOptions"
-              :aria-label="m.xlsx.toolbar.activeSheet"
-              :disabled="!hasWorkbook"
-              class="xlsx-editor-ribbon__select xlsx-editor-ribbon__select--sheet"
-              @update:model-value="selectSheet"
-            />
-          </div>
+            <HugeIcon :icon="TableIcon" class="xlsx-editor-ribbon__icon" />
+          </OfficeIconButton>
+          <OfficeIconButton
+            data-testid="xlsx-ribbon-pivot-fields"
+            :label="m.xlsx.ribbon.pivotFields"
+            size="icon-sm"
+            :disabled="!hasWorkbook"
+            @click="emit('pivot', 'fields')"
+          >
+            <HugeIcon :icon="ColumnsThreeCogIcon" class="xlsx-editor-ribbon__icon" />
+          </OfficeIconButton>
+        </div>
 
-          <span class="xlsx-editor-ribbon__separator" role="separator" aria-orientation="vertical" />
+        <span class="xlsx-editor-ribbon__separator" role="separator" aria-orientation="vertical" />
 
-          <div class="xlsx-editor-ribbon__cluster xlsx-editor-ribbon__zoom">
-            <XlsxZoomCluster :controller="controller" preset="editor" />
-          </div>
+        <div
+          role="group"
+          :aria-label="m.xlsx.ribbon.sheets"
+          class="xlsx-editor-ribbon__cluster"
+        >
+          <OfficeIconButton
+            data-testid="xlsx-ribbon-add-sheet"
+            :label="m.xlsx.toolbar.addSheet"
+            size="icon-sm"
+            :disabled="!hasWorkbook || isReadOnly"
+            @click="controller.addSheet()"
+          >
+            <HugeIcon :icon="PlusIcon" class="xlsx-editor-ribbon__icon" />
+          </OfficeIconButton>
+          <OfficeIconButton
+            data-testid="xlsx-ribbon-remove-sheet"
+            :label="m.xlsx.toolbar.removeSheet"
+            size="icon-sm"
+            :disabled="controller.sheets.length <= 1 || isReadOnly"
+            @click="controller.removeActiveSheet()"
+          >
+            <HugeIcon :icon="Delete02Icon" class="xlsx-editor-ribbon__icon" />
+          </OfficeIconButton>
+          <OfficeSelect
+            size="sm"
+            :model-value="String(controller.activeSheetIndex)"
+            :options="sheetOptions"
+            :aria-label="m.xlsx.toolbar.activeSheet"
+            :disabled="!hasWorkbook"
+            class="xlsx-editor-ribbon__select xlsx-editor-ribbon__select--sheet"
+            @update:model-value="selectSheet"
+          />
+        </div>
+
+        <span class="xlsx-editor-ribbon__separator" role="separator" aria-orientation="vertical" />
+
+        <div class="xlsx-editor-ribbon__cluster xlsx-editor-ribbon__zoom">
+          <XlsxZoomCluster :controller="controller" preset="editor" />
         </div>
       </div>
     </div>
@@ -307,6 +334,7 @@ import {
   BorderAll01Icon,
   Calendar03Icon,
   ChevronDownIcon,
+  ColumnsThreeCogIcon,
   Delete02Icon,
   DollarCircleIcon,
   DropletOffIcon,
@@ -325,6 +353,7 @@ import {
   TextNumberSignIcon,
   TextStrikethroughIcon,
   TextUnderlineIcon,
+  TableIcon,
   TextWrapIcon,
   Undo02Icon,
 } from "@hugeicons/core-free-icons";
@@ -352,6 +381,11 @@ const props = withDefaults(defineProps<{
   isDark: false,
   readOnly: undefined,
 });
+
+const emit = defineEmits<{
+  /** Pivot authoring is a host-provided capability; the row keeps upstream's commands. */
+  pivot: [action: "insert" | "fields"];
+}>();
 
 const m = useXlsxMessages();
 
@@ -435,7 +469,9 @@ const fontSizeValue = computed(() => {
 
 const alignmentState = computed(() => ({
   horizontal: typeof activeAlignment.value.horizontal === "string" ? activeAlignment.value.horizontal : "general",
-  vertical: typeof activeAlignment.value.vertical === "string" ? activeAlignment.value.vertical : "bottom",
+  // The reference leaves every vertical toggle off when the style has no
+  // explicit vertical alignment; do not mark "bottom" active by default.
+  vertical: typeof activeAlignment.value.vertical === "string" ? activeAlignment.value.vertical : undefined,
 }));
 
 type NumberFormatKey = "general" | "number" | "currency" | "percent" | "date" | "text";
@@ -776,17 +812,6 @@ function selectSheet(value: string): void {
   background: var(--office-border);
 }
 
-/* The upstream format row and sheet/zoom row are two flex lines. Pivot
- * authoring is a documented product gap in this repository, so the sheet/zoom
- * line is explicit; without it the sheet cluster would ride the format row. */
-.xlsx-editor-ribbon__bottom-row {
-  display: flex;
-  flex: 1 0 100%;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
 .xlsx-editor-ribbon__icon {
   display: block;
   flex-shrink: 0;
@@ -901,8 +926,11 @@ function selectSheet(value: string): void {
 
 .xlsx-editor-ribbon__merge-label {
   display: none;
-  font-size: var(--office-text-sm);
+  /* Upstream merge trigger is `text-xs font-medium` (12px/16px), not the
+   * 14px OfficeButton size-sm default. The 129px split button is unchanged. */
+  font-size: var(--office-text-xs);
   font-weight: 500;
+  line-height: 1rem;
 }
 
 .xlsx-editor-ribbon__merge-toggle {

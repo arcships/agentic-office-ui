@@ -258,9 +258,26 @@ def chrome_geometry(page: Page) -> dict[str, Any]:
             const rect = element.getBoundingClientRect();
             return { top: rect.top, bottom: rect.bottom, height: rect.height, width: rect.width };
           };
+          const card = document.querySelector('.viewer-container');
+          const toolbar = document.querySelector('[data-testid="xlsx-toolbar"]');
+          const firstControl = toolbar?.querySelector('button, [role="button"]');
           const formula = document.querySelector('.xlsx-formula-bar');
           const header = document.querySelector('.xlsx-grid__col-header');
           const grid = document.querySelector('[data-testid="xlsx-grid"]');
+          const tabs = document.querySelector('[data-testid="xlsx-sheet-tabs"]');
+          const formulaInput = document.querySelector('[data-testid="xlsx-formula-input"]');
+          const mergeLabel = document.querySelector('.xlsx-editor-ribbon__merge-label');
+          const rowHeader = document.querySelector('.xlsx-grid__row-header');
+          const gutterPixel = (() => {
+            if (!rowHeader) return null;
+            const context = rowHeader.getContext('2d');
+            return context
+              ? [...context.getImageData(rowHeader.width - 1, Math.floor(rowHeader.height / 2), 1, 1).data]
+              : null;
+          })();
+          const pivots = ['insert-pivot', 'pivot-fields'].map((name) =>
+            document.querySelector(`[data-testid="xlsx-ribbon-${name}"]`)
+          );
           const controls = formula
             ? [...formula.querySelectorAll('input, select, textarea')].map((control) => {
                 const rect = control.getBoundingClientRect();
@@ -276,10 +293,27 @@ def chrome_geometry(page: Page) -> dict[str, Any]:
               })
             : [];
           return {
+            card: box(card),
+            toolbar: box(toolbar),
+            firstControl: box(firstControl),
+            firstControlCardOffset: card && firstControl
+              ? firstControl.getBoundingClientRect().top - card.getBoundingClientRect().top
+              : null,
             formula: box(formula),
             formulaStyle: formula ? getComputedStyle(formula).blockSize : null,
+            placeholder: formulaInput?.placeholder ?? null,
+            formulaInputOpacity: formulaInput ? getComputedStyle(formulaInput).opacity : null,
+            mergeLabel: mergeLabel ? {
+              width: mergeLabel.getBoundingClientRect().width,
+              fontSize: getComputedStyle(mergeLabel).fontSize,
+              lineHeight: getComputedStyle(mergeLabel).lineHeight,
+              fontWeight: getComputedStyle(mergeLabel).fontWeight,
+            } : null,
+            gutterPixel,
             header: box(header),
             grid: box(grid),
+            tabs: box(tabs),
+            pivots,
             controls,
           };
         }"""
@@ -307,6 +341,30 @@ def editor_geometry_case(page: Page, base_url: str, theme: str, out_root: Path) 
     )
     assert editor["header"]["bottom"] <= editor["grid"]["top"] + HEADER_BAND_PX + 0.5, (
         f"{label}: the header canvas stays at the top of the grid ({editor})"
+    )
+    assert editor["firstControlCardOffset"] is not None and editor["firstControlCardOffset"] <= 12, (
+        f"{label}: the card starts at the first control, no blank top band ({editor})"
+    )
+    assert editor["placeholder"] == "Select a cell, then enter a value or formula", (
+        f"{label}: the formula placeholder uses the upstream copy ({editor['placeholder']!r})"
+    )
+    assert all(editor["pivots"]), f"{label}: the pivot command group renders after merge ({editor})"
+    merge_label = editor["mergeLabel"]
+    assert merge_label is not None and merge_label["fontSize"] == "12px", (
+        f"{label}: merge label keeps the upstream 12px type ({merge_label})"
+    )
+    assert merge_label["lineHeight"] == "16px" and merge_label["fontWeight"] == "500", (
+        f"{label}: merge label keeps the upstream 16px line box and weight ({merge_label})"
+    )
+    assert abs(merge_label["width"] - 91) < 1, (
+        f"{label}: merge label is 91px wide like the reference ({merge_label})"
+    )
+    assert editor["formulaInputOpacity"] == "1", (
+        f"{label}: disabled formula input keeps full opacity ({editor['formulaInputOpacity']})"
+    )
+    expected_gutter = [47, 47, 50, 255] if theme == "dark" else [228, 228, 231, 255]
+    assert editor["gutterPixel"] == expected_gutter, (
+        f"{label}: row-header gutter uses the reference divider ({editor['gutterPixel']})"
     )
     assert editor["formula"] is not None, f"{label}: the formula row renders"
     for control in editor["controls"]:
@@ -352,6 +410,36 @@ def editor_geometry_case(page: Page, base_url: str, theme: str, out_root: Path) 
     )
 
     return {"editor": editor, "viewer": viewer, "dialog": dialog}
+
+
+def editor_mobile_tabs_case(page: Page, base_url: str, theme: str, out_root: Path) -> dict[str, Any]:
+    """At 390 the editable grid must keep the reference's clipped tab strip.
+
+    The pinned editor holds a 508px grid minimum, so the sheet tabs start at
+    y=861 and are clipped by the 626px card. Do not "improve" this by shrinking
+    the body; the 1:1 contract keeps the tabs off screen at phone widths.
+    """
+    page.goto(f"{base_url}?theme={theme}#/xlsx-editor", wait_until="networkidle")
+    page.wait_for_selector('[data-testid="xlsx-viewer-page"]')
+    page.locator('[data-testid="xlsx-load-sample"]').click()
+    page.wait_for_function(
+        """() => Number(document.querySelector('[data-testid="xlsx-grid"]')?.dataset.displayRowCount || 0) > 0""",
+        timeout=30_000,
+    )
+    page.wait_for_timeout(250)
+    geometry = chrome_geometry(page)
+    label = f"xlsx-editor-390-{theme}"
+    assert geometry["card"] is not None and geometry["tabs"] is not None, f"{label}: card and tabs render"
+    assert abs(geometry["grid"]["height"] - 508) < 1, (
+        f"{label}: the editor keeps the reference 508px grid minimum ({geometry})"
+    )
+    assert geometry["tabs"]["top"] >= geometry["card"]["bottom"], (
+        f"{label}: the reference clips the tab strip below the card ({geometry})"
+    )
+    assert geometry["tabs"]["height"] >= 56, f"{label}: the full tab strip height is laid out ({geometry})"
+    assert all(geometry["pivots"]), f"{label}: the pivot command group stays in the wrapped row ({geometry})"
+    page.screenshot(path=str(out_root / f"{label}.png"), full_page=True)
+    return {"geometry": geometry}
 
 
 def capture_case(
@@ -504,6 +592,19 @@ def main(argv: list[str] | None = None) -> int:
                     page = context.new_page()
                     try:
                         editor_cases[theme] = editor_geometry_case(page, base_url, theme, out_root)
+                    except AssertionError as error:
+                        failures.append(str(error))
+                    finally:
+                        context.close()
+                for theme in THEMES:
+                    context = browser.new_context(
+                        viewport={"width": 390, "height": 844},
+                        device_scale_factor=1,
+                        has_touch=True,
+                    )
+                    page = context.new_page()
+                    try:
+                        editor_mobile_tabs_case(page, base_url, theme, out_root)
                     except AssertionError as error:
                         failures.append(str(error))
                     finally:

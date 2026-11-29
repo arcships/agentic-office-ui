@@ -2,7 +2,10 @@
   <div
     ref="viewerRef"
     class="xlsx-viewer"
-    :class="{ 'xlsx-viewer--print-preview': controller.isPrintPreviewOpen }"
+    :class="{
+      'xlsx-viewer--print-preview': controller.isPrintPreviewOpen,
+      'xlsx-viewer--editor': chromeVariant === 'editor',
+    }"
     data-testid="xlsx-viewer"
     :data-state="controller.isLoading ? 'loading' : controller.error || controller.sourceError ? 'error' : controller.isLoadDeferred ? 'deferred' : controller.activeSheet || controller.activeTab?.kind === 'chartsheet' ? 'ready' : 'empty'"
     :data-file-drop-active="isDragOver ? 'true' : undefined"
@@ -33,6 +36,7 @@
       :controller="controller"
       :is-dark="isDark ?? false"
       :read-only="effectiveReadOnly"
+      @pivot="emit('pivot', $event)"
     />
     <XlsxRibbon
       v-else-if="showRibbon"
@@ -419,6 +423,8 @@ const emit = defineEmits<{
   upload: [];
   /** Editor app bar asked for the workbook theme to flip (host owns the theme). */
   toggleTheme: [];
+  /** Editor format row pivot command; pivot authoring is a host capability. */
+  pivot: [action: "insert" | "fields"];
   /**
    * A supported workbook was dropped on the viewer. The controller has already
    * started loading it through the same pipeline as the file picker; hosts
@@ -990,6 +996,15 @@ defineExpose({
   min-width: 0;
   position: relative;
   touch-action: pan-x pan-y;
+}
+
+/* The pinned editor keeps a 25-row (508px) grid minimum at phone widths, so its
+ * tab strip starts at y=861 and is clipped by the 626px route card. Keep that
+ * reference behaviour instead of shrinking the body to reveal the tabs. */
+@media (max-width: 639.98px) {
+  .xlsx-viewer--editor .xlsx-viewer__body {
+    min-height: 508px;
+  }
 }
 
 .xlsx-viewer__loading,

@@ -49,7 +49,7 @@ Upstream composition: `XlsxEditorPreview` → `XlsxEditorSurface`:
 | | Number format select (132px, leading format glyph) | same (`OfficeSelect` + prefix slot) |
 | | Cell borders (icon + colour bar; edge/group presets, border colour) | same trigger and presets; colour submenu uses preset swatches |
 | | Merge & Center split button (icon + label ≥lg + chevron) | same split button and menu (Merge & Center, Merge Across, Merge Cells, Unmerge) |
-| | Insert pivot table, Pivot fields | **product gap** — pivot authoring is `not planned` for 0.8/0.9 (`docs/design/viewer-editor-architecture.md`) |
+| | Insert pivot table, Pivot fields | buttons render; clicks emit `pivot(insert|fields)`. Pivot authoring itself remains `not planned` for 0.8/0.9 (`docs/design/viewer-editor-architecture.md`) |
 | | Add sheet, Remove active sheet, active sheet select (150px) | same, own flex line |
 | | Zoom out, 84px zoom select, zoom in | same (`XlsxZoomCluster preset="editor"`) |
 | Formula row (41px + 1px rule) | one 32px bordered group: 92px name box, `fx` 36px, flex input; `px-2 py-1` row, `border-t` | same structure; fields are 30px inside the 1px group border and cannot paint over the header band |
@@ -80,10 +80,10 @@ header.
 - Sheet tabs are the upstream segmented control: `bg-muted` track, 2px padding,
   white active pill (`bg-background shadow-sm/5`, `dark:bg-input`), grey inactive
   labels, 32px triggers at `>=640px`.
-- The editor format row and the sheet/zoom row are two explicit flex lines. The
-  pinned reference reaches the same break because the pivot cluster consumes the
-  remaining width; this repository keeps pivot authoring as a documented product
-  gap, so the break is explicit instead of relying on a missing cluster.
+- The editor format row, pivot cluster, sheet cluster and zoom cluster are
+  direct flex children with upstream's `gap-2`; the line breaks are the same
+  natural wraps as the pinned reference (pivot + sheet share row 3 at 390,
+  zoom drops to row 4).
 - The demo page now scopes its generic `.page` control styles away from
   `.product-region`, sets the reference host font (Geist Variable) and the
   reference card height (704/628 outer; 702/640 inner surface), and uses
@@ -106,8 +106,8 @@ header.
   | `/xlsx-editor` 1440 dark | 82.31% | 11.53% |
   | `/xlsx-editor` 390 light | 33.86% | 9.02% |
 
-  The remaining delta is canvas text/gridline rasterisation and the documented
-  pivot product gap; all landmarks land on the same offsets at 1440.
+  The remaining delta is canvas text/gridline rasterisation; all landmarks land
+  on the same offsets at 1440.
 - Geometry: `output/xlsx-chrome/summary.json` (`editorGeometry`): header band
   24px, formula row 42px total, fields 30px with no host shadow.
 - Component gates: xlsx unit 289/289, xlsx component 502/502, style guard
@@ -121,3 +121,45 @@ header.
   the segmented reference; the route divergence came from the demo host's
   `.page` control rule, so no baseline recapture was needed (evidence above
   shows the route now paints the same segmented control).
+
+## 5. Editor residual pass
+
+- The format row now renders the upstream pivot command group after Merge &
+  Center (`Insert pivot table`, `Pivot fields`); the editor re-emits them as the
+  host-owned `pivot` event.
+- Formula placeholder copy is the upstream `Select a cell, then enter a value or
+  formula`; the editor input uses 72% of `--office-muted-foreground`, matching
+  the reference's `placeholder:text-muted-foreground`.
+- At 390 the editor keeps the reference's 508px grid minimum, so the tab strip
+  starts at y=861 and stays clipped by the 626px card. The editor does not
+  improve on the reference by revealing the tabs.
+- Card top to first control is 8.5px on both the subject and the reference; the
+  current master has no blank top band. The chrome suite now asserts the offset
+  so a future wrapper cannot add one.
+- Canvas gridlines are painted after cell fills at the reference's `floor(boundary) - 1`
+  row/column, with the reference colours (`#e4e4e7` light, `#272728` dark). This
+  removes the 1px half-covered line that dominated the old diff.
+- The formula row uses the reference backgrounds (`--office-background` row,
+  `#101010` group), no group shadow, asymmetric `#2f2f2f`/`#222222` dark borders,
+  and the exact 91px name box / 1px input inset.
+- The vertical alignment toggles start off when the active cell has no explicit
+  vertical style, matching the reference instead of marking "bottom" active.
+- Merge & Center now uses the upstream `text-xs font-medium` metrics
+  (12px/16px, weight 500, normal letter spacing). The DOM label goes from
+  102x20 to 91x16, exactly the reference's 91x16; the 129x28 split button and
+  chevron position stay unchanged.
+- The disabled formula input keeps `opacity: 1` inside editor chrome. The demo
+  host's `input:disabled { opacity: 0.5 }` was dimming the placeholder; pixel
+  contrast now matches exactly: light darkest 146 (was 200), dark lightest 97
+  (was 56), with the same computed `0.72` muted token in both themes.
+- The row-header gutter uses `#E4E4E7` light and `#2F2F32` dark (was
+  `#D4D4D8`/`#27272A`), matching the reference canvas pixels
+  `[228,228,231]` / `[47,47,50]`.
+- Residual 1440 diff after this pass: light 2.80%, dark 6.31%. By band:
+  app bar 0.07/0.10%, format row 3.47/3.22%, formula row 4.39/4.13%, grid
+  3.08/8.48%, tabs 0.12/0.15%. The top blocks are glyph antialiasing and grid
+  text; 3.65% of dark pixels differ by at most 2/255 at cell row edges (subpixel
+  fill), and only 0.86% of either theme differs by more than 32/255. No layout
+  landmarks or control offsets remain different at 1440.
+- Evidence: `docs/assets/visual-audit/242/xlsx-residual/` and
+  `output/xlsx-chrome/summary.json`.

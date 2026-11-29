@@ -4088,7 +4088,7 @@ function paintBody(worksheet: ActiveWorksheet | null) {
   updatePaintedMergeRegions(props.controller.isWorkerBacked ? sheet.mergedRegions : worksheet?.mergedRegions);
 
   const bgColor = props.isDark ? "#0f0f10" : "#ffffff";
-  const gridColor = props.isDark ? "#27272a" : "#e4e4e7";
+  const gridColor = props.isDark ? "#272728" : "#e4e4e7";
   const textColor = props.isDark ? "#e4e4e7" : "#18181b";
   const selFill = props.selectionFillColor || (props.isDark ? "rgba(37, 99, 235, 0.15)" : "rgba(37, 99, 235, 0.08)");
   const selBorder = props.selectionColor || "#2563eb";
@@ -4119,26 +4119,6 @@ function paintBody(worksheet: ActiveWorksheet | null) {
     ctx.clip();
   }
   ctx.translate(-getColLayoutScroll(bw), -scrollTop.value);
-
-  // Gridlines
-  if (hasVisibleRange && sheet.showGridLines !== false) {
-    ctx.strokeStyle = gridColor;
-    ctx.lineWidth = 1;
-    const gridTop = getRowOffsetSum(rowRange.start);
-    const gridBottom = getRowOffsetSum(rowRange.end + 1);
-    const gridLeft = getColLayoutBoundary(colRange.start);
-    const gridRight = getColLayoutBoundary(colRange.end + 1);
-    // A half-pixel back-off keeps the 1px rule on a single row/column; an
-    // integer coordinate straddles two pixels and paints two 50% lines.
-    for (let c = colRange.start; c <= colRange.end + 1 && c <= widths.length; c += 1) {
-      const x = getColLayoutBoundary(c) - 0.5;
-      ctx.beginPath(); ctx.moveTo(x, gridTop); ctx.lineTo(x, gridBottom); ctx.stroke();
-    }
-    for (let r = rowRange.start; r <= rowRange.end + 1 && r <= heights.length; r += 1) {
-      const y = getRowOffsetSum(r) - 0.5;
-      ctx.beginPath(); ctx.moveTo(gridLeft, y); ctx.lineTo(gridRight, y); ctx.stroke();
-    }
-  }
 
   const sel = selection.value;
   const tableHeaderCells = props.getCellStyle ? collectTableHeaderCells() : EMPTY_CELL_KEYS;
@@ -4280,6 +4260,23 @@ function paintBody(worksheet: ActiveWorksheet | null) {
 
     for (const task of overflowTextTasks) {
       drawCellText(ctx, task.x, task.y, task.width, task.height, task.state, "#2563eb");
+    }
+    // Gridlines go on top of cell fills so a 1px rule keeps the reference's
+    // full token colour instead of being half-covered by the cell background.
+    // The pinned engine paints the rule on the pixel above the cell boundary,
+    // hence floor(boundary) - 1 rather than a half-pixel stroke.
+    if (hasVisibleRange && sheet.showGridLines !== false) {
+      const gridTop = getRowOffsetSum(rowRange.start);
+      const gridBottom = getRowOffsetSum(rowRange.end + 1);
+      const gridLeft = getColLayoutBoundary(colRange.start);
+      const gridRight = getColLayoutBoundary(colRange.end + 1);
+      ctx.fillStyle = gridColor;
+      for (let c = colRange.start; c <= colRange.end + 1 && c <= widths.length; c += 1) {
+        ctx.fillRect(Math.floor(getColLayoutBoundary(c)) - 1, gridTop, 1, gridBottom - gridTop);
+      }
+      for (let r = rowRange.start; r <= rowRange.end + 1 && r <= heights.length; r += 1) {
+        ctx.fillRect(gridLeft, Math.floor(getRowOffsetSum(r)) - 1, gridRight - gridLeft, 1);
+      }
     }
   } finally {
     ctx.restore();
@@ -4519,7 +4516,7 @@ function paintRowHeaders() {
 
   const bgColor = props.isDark ? "#18181b" : "#f4f4f5";
   const textColor = props.isDark ? "#a1a1aa" : "#71717a";
-  const borderColor = props.isDark ? "#27272a" : "#d4d4d8";
+  const borderColor = props.isDark ? "#2f2f32" : "#e4e4e7";
   const dividerColor = props.isDark ? "#71717a" : "#a1a1aa";
 
   ctx.fillStyle = bgColor;
@@ -4587,7 +4584,7 @@ function paintCorner() {
 
   resizeCanvas(canvas, ROW_HEADER_WIDTH, HEADER_HEIGHT);
   const bgColor = props.isDark ? "#18181b" : "#f4f4f5";
-  const borderColor = props.isDark ? "#27272a" : "#d4d4d8";
+  const borderColor = props.isDark ? "#2f2f32" : "#e4e4e7";
 
   ctx.fillStyle = bgColor;
   ctx.fillRect(0, 0, ROW_HEADER_WIDTH, HEADER_HEIGHT);
