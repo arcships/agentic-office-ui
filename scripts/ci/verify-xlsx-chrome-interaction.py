@@ -6,10 +6,15 @@ verified in a browser:
 
 * the toolbar wraps at 390px while the grid keeps usable height;
 * menu/dialog keyboard + focus behaviour (Escape/Tab close and hand focus back
-  to the surface, ArrowDown reaches the first item).
+  to the surface, ArrowDown reaches the first item);
+* `/xlsx-editor` chrome geometry: the column-header band is the same 24px as
+  `/xlsx-viewer`, and no formula-row control paints outside its row (issue #226
+  blocker — a host-styled 36px input inside the 32px editor formula row covered
+  3px of the header band).
 
-This script drives the real demo (`#/xlsx-viewer`) at 1440/768/390 x light/dark,
-asserts those contracts and writes screenshots plus `summary.json`.
+This script drives the real demo (`#/xlsx-viewer` at 1440/768/390 x light/dark,
+plus the `#/xlsx-editor` chrome geometry at 1440 x light/dark), asserts those
+contracts and writes screenshots plus `summary.json`.
 
 Run:
 
@@ -104,7 +109,10 @@ def toolbar_metrics(page: Page) -> dict[str, Any]:
           // empty), so "wrapped" means the control cluster does not start on the
           // row's own content edge any more.
           const cluster = toolbar.querySelector('.xlsx-toolbar__zoom, .office-toolbar__trailing');
+          // The `/xlsx-viewer` route has no ribbon since #226 split the editor
+          // chrome: measure it only when it is on the page.
           const box = (element) => {
+            if (!element) return null;
             const rect = element.getBoundingClientRect();
             return { height: rect.height, width: rect.width };
           };
@@ -117,17 +125,17 @@ def toolbar_metrics(page: Page) -> dict[str, Any]:
             wrapped: Boolean(clusterRect) && clusterRect.top > toolbarRect.top + paddingTop + 4,
             rowControls: toolbar.querySelectorAll('button, select').length,
             toolbarOverflow: toolbar.scrollWidth - toolbar.clientWidth,
-            ribbonOverflow: ribbon.scrollWidth - ribbon.clientWidth,
+            ribbonOverflow: ribbon ? ribbon.scrollWidth - ribbon.clientWidth : 0,
             toolbarVerticalOverflow: toolbar.scrollHeight - toolbar.clientHeight,
-            ribbonVerticalOverflow: ribbon.scrollHeight - ribbon.clientHeight,
-            ribbonOverflowY: getComputedStyle(ribbon).overflowY,
+            ribbonVerticalOverflow: ribbon ? ribbon.scrollHeight - ribbon.clientHeight : 0,
+            ribbonOverflowY: ribbon ? getComputedStyle(ribbon).overflowY : null,
             toolbarControlsInside: [...toolbar.querySelectorAll('button, select')]
               .filter((control) => {
                 const rect = control.getBoundingClientRect();
                 const shell = toolbar.getBoundingClientRect();
                 return rect.width > 0 && (rect.top < shell.top - 1 || rect.bottom > shell.bottom + 1);
               }).length,
-            ribbonControlsInside: [...ribbon.querySelectorAll('button, select')]
+            ribbonControlsInside: !ribbon ? 0 : [...ribbon.querySelectorAll('button, select')]
               .filter((control) => {
                 const rect = control.getBoundingClientRect();
                 const shell = ribbon.getBoundingClientRect();
@@ -191,10 +199,21 @@ def menu_keyboard_flow(page: Page, label: str) -> dict[str, Any]:
     return {"firstItem": first_item, "arrows": arrows}
 
 
-def dialog_flow(page: Page, theme_out: Path, prefix: str) -> dict[str, Any]:
-    trigger = page.locator('[data-testid="xlsx-ribbon-number-format"]')
-    trigger.scroll_into_view_if_needed()
-    trigger.click()
+def dialog_flow(
+    page: Page,
+    theme_out: Path,
+    prefix: str,
+    open_trigger: Any = None,
+) -> dict[str, Any]:
+    # `open_trigger` opens the dialog from where the current chrome keeps the
+    # command: the viewer/editor ribbon button, or the editor app-bar ⋯ menu
+    # after the #226 split.
+    if open_trigger is None:
+        trigger = page.locator('[data-testid="xlsx-ribbon-number-format"]')
+        trigger.scroll_into_view_if_needed()
+        trigger.click()
+    else:
+        open_trigger()
     dialog = page.locator('[data-testid="xlsx-authoring-dialog"]')
     dialog.wait_for(state="visible", timeout=10_000)
     dialog.screenshot(path=str(theme_out / f"{prefix}-xlsx-authoring.png"))
@@ -218,6 +237,121 @@ def dialog_flow(page: Page, theme_out: Path, prefix: str) -> dict[str, Any]:
     page.keyboard.press("Escape")
     dialog.wait_for(state="detached", timeout=10_000)
     return metrics
+
+
+HEADER_BAND_PX = 24.0
+
+
+def chrome_geometry(page: Page) -> dict[str, Any]:
+    """Row geometry of the grid chrome (issue #226 blocker).
+
+    The formula row must not paint outside itself: a control that overflows it
+    lands on the grid's column-header band and shortens the visible band (host
+    page CSS gave the native inputs a 36px min-height inside a 32px row, which
+    covered 3px of the header in `/xlsx-editor` while `/xlsx-viewer` kept the
+    reference's 24px band).
+    """
+    return page.evaluate(
+        """() => {
+          const box = (element) => {
+            if (!element) return null;
+            const rect = element.getBoundingClientRect();
+            return { top: rect.top, bottom: rect.bottom, height: rect.height, width: rect.width };
+          };
+          const formula = document.querySelector('.xlsx-formula-bar');
+          const header = document.querySelector('.xlsx-grid__col-header');
+          const grid = document.querySelector('[data-testid="xlsx-grid"]');
+          const controls = formula
+            ? [...formula.querySelectorAll('input, select, textarea')].map((control) => {
+                const rect = control.getBoundingClientRect();
+                const style = getComputedStyle(control);
+                return {
+                  testId: control.dataset.testid ?? control.className,
+                  top: rect.top,
+                  bottom: rect.bottom,
+                  height: rect.height,
+                  minHeight: style.minHeight,
+                  boxShadow: style.boxShadow,
+                };
+              })
+            : [];
+          return {
+            formula: box(formula),
+            formulaStyle: formula ? getComputedStyle(formula).blockSize : null,
+            header: box(header),
+            grid: box(grid),
+            controls,
+          };
+        }"""
+    )
+
+
+def editor_geometry_case(page: Page, base_url: str, theme: str, out_root: Path) -> dict[str, Any]:
+    page.goto(f"{base_url}?theme={theme}#/xlsx-editor", wait_until="networkidle")
+    page.wait_for_selector('[data-testid="xlsx-viewer-page"]')
+    page.locator('[data-testid="xlsx-load-sample"]').click()
+    page.wait_for_function(
+        """() => {
+          const grid = document.querySelector('[data-testid="xlsx-grid"]');
+          return grid && Number(grid.dataset.displayRowCount || 0) > 0;
+        }""",
+        timeout=30_000,
+    )
+    page.wait_for_timeout(250)
+    editor = chrome_geometry(page)
+    label = f"xlsx-editor-{theme}"
+
+    assert editor["header"] is not None, f"{label}: the grid renders its column-header canvas"
+    assert abs(editor["header"]["height"] - HEADER_BAND_PX) < 0.5, (
+        f"{label}: column-header band is {HEADER_BAND_PX}px ({editor['header']})"
+    )
+    assert editor["header"]["bottom"] <= editor["grid"]["top"] + HEADER_BAND_PX + 0.5, (
+        f"{label}: the header canvas stays at the top of the grid ({editor})"
+    )
+    assert editor["formula"] is not None, f"{label}: the formula row renders"
+    for control in editor["controls"]:
+        assert control["bottom"] <= editor["formula"]["bottom"] + 0.5, (
+            f"{label}: {control['testId']} stays inside the formula row ({control} in {editor['formula']})"
+        )
+        assert control["boxShadow"] in ("none", ""), (
+            f"{label}: {control['testId']} carries no host control shadow ({control['boxShadow']})"
+        )
+
+    # The editor keeps the authoring commands in the app-bar overflow menu; the
+    # number-format entry needs an active cell, so select A1 first.
+    page.locator(".xlsx-grid").click(position={"x": 90, "y": 40})
+    page.wait_for_timeout(150)
+    dialog = dialog_flow(
+        page,
+        out_root,
+        label,
+        open_trigger=lambda: (
+            page.locator('[data-testid="xlsx-toolbar-actions"]').click(),
+            page.locator('[data-testid="xlsx-toolbar-number-format"]').click(),
+        ),
+    )
+
+    # The viewer composition is pixel-frozen but must share the same band.
+    page.goto(f"{base_url}?theme={theme}#/xlsx-viewer", wait_until="networkidle")
+    page.locator('[data-testid="xlsx-load-sample"]').click()
+    page.wait_for_function(
+        """() => {
+          const grid = document.querySelector('[data-testid="xlsx-grid"]');
+          return grid && Number(grid.dataset.displayRowCount || 0) > 0;
+        }""",
+        timeout=30_000,
+    )
+    page.wait_for_timeout(250)
+    viewer = chrome_geometry(page)
+    assert viewer["header"] is not None, f"{label}: the viewer renders its column-header canvas"
+    assert abs(viewer["header"]["height"] - HEADER_BAND_PX) < 0.5, (
+        f"{label}: viewer column-header band is {HEADER_BAND_PX}px ({viewer['header']})"
+    )
+    assert abs(editor["header"]["height"] - viewer["header"]["height"]) < 0.5, (
+        f"{label}: editor and viewer bands match ({editor['header']} vs {viewer['header']})"
+    )
+
+    return {"editor": editor, "viewer": viewer, "dialog": dialog}
 
 
 def capture_case(
@@ -259,7 +393,11 @@ def capture_case(
         assert chrome["toolbarControlsInside"] == 0, (
             f"{prefix}: every toolbar control stays inside the row {chrome}"
         )
-        if chrome["ribbonOverflowY"] in ("auto", "scroll"):
+        if chrome["ribbon"] is None:
+            # `/xlsx-viewer` has no ribbon since the #226 route split; the editor
+            # route renders it and `editor_geometry_case` covers that row.
+            pass
+        elif chrome["ribbonOverflowY"] in ("auto", "scroll"):
             # Narrow/tablet hosts cap the wrapped ribbon and scroll it on purpose;
             # the cap is the contract that keeps the grid usable.
             assert chrome["ribbon"]["height"] <= 133, (
@@ -301,8 +439,13 @@ def capture_case(
             f"{prefix}: ArrowDown walks the items instead of staying put {focused}"
         )
 
-        dialog = dialog_flow(page, theme_out, prefix)
-        keep_viewer_focused(page, f"{prefix}: after the dialog closes")
+        if chrome["ribbon"] is not None:
+            dialog = dialog_flow(page, theme_out, prefix)
+            keep_viewer_focused(page, f"{prefix}: after the dialog closes")
+        else:
+            # `/xlsx-viewer` keeps no ribbon and therefore no authoring trigger;
+            # `editor_geometry_case` opens the same dialog from the editor menu.
+            dialog = None
 
         # The dialog trigger scrolled the page; bring the chrome back for the
         # evidence screenshots.
@@ -337,6 +480,7 @@ def main(argv: list[str] | None = None) -> int:
     out_root: Path = args.output.resolve()
     out_root.mkdir(parents=True, exist_ok=True)
     cases: list[dict[str, Any]] = []
+    editor_cases: dict[str, Any] = {}
     failures: list[str] = []
     try:
         with sync_playwright() as playwright:
@@ -352,6 +496,18 @@ def main(argv: list[str] | None = None) -> int:
                             )
                         except AssertionError as error:
                             failures.append(str(error))
+                for theme in THEMES:
+                    context = browser.new_context(
+                        viewport={"width": 1440, "height": 900},
+                        device_scale_factor=1,
+                    )
+                    page = context.new_page()
+                    try:
+                        editor_cases[theme] = editor_geometry_case(page, base_url, theme, out_root)
+                    except AssertionError as error:
+                        failures.append(str(error))
+                    finally:
+                        context.close()
             finally:
                 browser.close()
     finally:
@@ -367,6 +523,7 @@ def main(argv: list[str] | None = None) -> int:
         "themes": list(THEMES),
         "result": "FAIL" if failures else "PASS",
         "cases": cases,
+        "editorGeometry": editor_cases,
         "failures": failures,
     }
     (out_root / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

@@ -10,6 +10,7 @@
     <div class="xlsx-formula-bar__name-box-wrap">
       <input
         class="xlsx-formula-bar__name-box"
+        :class="{ 'office-ui': isEditorChrome }"
         data-testid="xlsx-name-box"
         :value="nameBoxFocused ? nameBoxDraft : nameBoxValue"
         :aria-expanded="showNameBoxList ? 'true' : 'false'"
@@ -73,6 +74,7 @@
       <input
         ref="formulaInputRef"
         class="xlsx-formula-bar__formula-input"
+        :class="{ 'office-ui': isEditorChrome }"
         data-testid="xlsx-formula-input"
         :disabled="!hasFormulaTarget || isReadOnly"
         :value="formulaDraft"
@@ -119,6 +121,13 @@ const props = withDefaults(defineProps<{
    * box, the `fx` glyph and the formula input as three separate controls.
    * `editor` is the upstream `EditorToolbar` formula row: one bordered group
    * whose name box, `fx` and input are separated by dividers inside it.
+   *
+   * The editor fields also carry the shared `office-ui` scope class: hosts style
+   * bare `.page` form controls (the demo page gives every non-`office-ui` input
+   * a 36px min-height, a border and a shadow), which overflowed the 32px group
+   * and painted its shadow over the grid's column-header band. The viewer keeps
+   * the accepted host styling and is pixel-frozen, so only the editor row opts
+   * out of it.
    */
   variant?: "viewer" | "editor";
 }>(), {
@@ -532,6 +541,10 @@ onBeforeUnmount(() => {
  * is the difference from the accepted `/xlsx-viewer` composition below.
  */
 .xlsx-formula-bar--editor {
+  /* Upstream `EditorToolbar` formula row: `h-8` group, `px-2 py-1` row. The
+   * inner controls fill the group's content box, which is the group height minus
+   * its two 1px borders. */
+  --xlsx-formula-editor-field-block-size: calc(2rem - 2 * var(--office-border-width));
   border: var(--office-border-width) solid var(--office-input);
   border-radius: var(--office-radius-lg);
   block-size: 2rem;
@@ -552,7 +565,12 @@ onBeforeUnmount(() => {
 .xlsx-formula-bar--editor .xlsx-formula-bar__name-box {
   border: 0;
   border-radius: 0;
-  block-size: 100%;
+  /* The group is 2rem tall with a 1px border: the fields inside are exactly its
+   * content box. A percentage would resolve against the group's auto height and
+   * leave the native control at its intrinsic 36px, which painted its white
+   * background and 1px/2px shadow 3px over the grid's column-header band. */
+  block-size: var(--xlsx-formula-editor-field-block-size);
+  box-sizing: border-box;
   inline-size: 5.75rem;
   padding: 0 10px;
   background: transparent;
@@ -571,12 +589,16 @@ onBeforeUnmount(() => {
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__field {
   align-self: stretch;
+  /* Belt and braces: whatever the native control's intrinsic height is, it can
+   * never paint outside this row (and over the grid's header band). */
+  overflow: hidden;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__formula-input {
   border: 0;
   border-radius: 0;
-  block-size: 100%;
+  block-size: var(--xlsx-formula-editor-field-block-size);
+  box-sizing: border-box;
   padding: 0 10px;
   background: transparent;
   font-family: var(--office-font-mono);
