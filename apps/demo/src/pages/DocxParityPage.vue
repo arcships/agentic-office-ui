@@ -283,9 +283,36 @@ async function collectVirtualStructure(
 
   const previousTop = scrollRoot.scrollTop
   capture()
-  const declaredPageCount = Number(scrollRoot.dataset.docxPageCount)
-  const targetPageCount = Number.isFinite(declaredPageCount) && declaredPageCount > 0
-    ? Math.floor(declaredPageCount)
+  // `data-docx-page-count` is a live pagination value: it starts as the
+  // estimator's guess and settles once the measurement loop converges. Reading
+  // it too early made the scan expect 9 pages of a document that converges to
+  // 8, which reported "mounted 8/9" on an otherwise complete scan.
+  const readDeclaredPageCount = (): number => {
+    const declared = Number(scrollRoot.dataset.docxPageCount)
+    return Number.isFinite(declared) && declared > 0 ? Math.floor(declared) : 0
+  }
+  const waitForPaginationSettled = async (): Promise<number> => {
+    const deadline = performance.now() + 8000
+    let previousCount = -1
+    let stableReads = 0
+    while (performance.now() < deadline) {
+      if (sequence !== loadSequence) return 0
+      const state = scrollRoot.dataset.docxPaginationState ?? "idle"
+      const count = readDeclaredPageCount()
+      if (state !== "repaginating" && count > 0 && count === previousCount) {
+        stableReads += 1
+        if (stableReads >= 2) return count
+      } else {
+        stableReads = 0
+      }
+      previousCount = count
+      await waitForPaint(40)
+    }
+    return readDeclaredPageCount()
+  }
+  const settledPageCount = await waitForPaginationSettled()
+  let targetPageCount = settledPageCount > 0
+    ? settledPageCount
     : Math.max(0, Math.floor(expectedPages))
   const viewportStep = Math.max(540, Math.floor(scrollRoot.clientHeight * 0.75))
   let scannedSteps = 0
@@ -295,6 +322,10 @@ async function collectVirtualStructure(
   // the scan runs, so re-read it on every iteration.
   for (let step = 0; ; step += 1) {
     if (sequence !== loadSequence) return undefined
+    // Page measurement keeps refining the count while the scan runs; follow it
+    // instead of comparing against the first reading.
+    const livePageCount = readDeclaredPageCount()
+    if (livePageCount > 0) targetPageCount = livePageCount
     const currentMaxScroll = Math.max(0, scrollRoot.scrollHeight - scrollRoot.clientHeight)
     const requiredSteps = Math.max(
       targetPageCount,
@@ -325,7 +356,7 @@ async function collectVirtualStructure(
   scrollRoot.dispatchEvent(new Event("scroll"))
   await waitForPaint()
   return buildStructure([...pageMap.values()], interaction, {
-    declaredPageCount: targetPageCount,
+    declaredPageCount: readDeclaredPageCount() || targetPageCount,
     scannedSteps,
   })
 }
