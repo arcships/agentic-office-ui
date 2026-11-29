@@ -344,7 +344,7 @@ test("DOM cells reuse the canvas style resolution for fonts, fills, alignment an
   assert.match(style.borderBottom, /^2px solid #ff0000$/, "medium border width and colour");
   assert.match(style.borderTop, /^1px dashed #0000ff$/);
   assert.equal(styled.props["aria-selected"], "true");
-  assert.equal(style.boxShadow.includes("#d9d9d9"), true, "gridlines use the shared grid colour");
+  assert.equal(style.boxShadow.includes("#e4e4e7"), true, "gridlines use the shared grid colour");
 
   const textStyle = walk(styled).find((node) => node.props?.style?.whiteSpace)?.props.style;
   assert.equal(textStyle.whiteSpace, "pre-wrap", "wrap text keeps the workbook's wrapping");
