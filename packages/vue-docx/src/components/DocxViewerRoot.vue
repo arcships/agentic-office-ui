@@ -203,6 +203,11 @@ export interface DocxViewerRootProps {
   model: DocModel
   controller?: DocxEditorController
   editable?: boolean
+  /**
+   * Padding of the page scroll container. The reference viewer insets the paper
+   * by 24 px vertically and the editor by 16 px, so the editor passes `16px`.
+   */
+  surfacePadding?: string
   layoutOptions?: LayoutOptions
   theme?: DocxDocumentTheme
   zoomScale?: number
@@ -1270,7 +1275,7 @@ const rootStyle = computed<Record<string, string>>(() => {
     overflowY: "auto",
     overflowX: "auto",
     background: `var(--docx-surface-bg, ${theme.value === "dark" ? "#111827" : "#f4f4f5"})`,
-    padding: "24px 0",
+    padding: props.surfacePadding ?? "24px 0",
     outline: isDragOver.value ? "3px dashed #2563eb" : "none",
   }
   return screenStyle

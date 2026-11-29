@@ -6,6 +6,9 @@
         <p class="desc">直接选择文字并编辑格式；支持撤销、缩放、缩略图、导入和导出。OpenDocument 文本只能只读查看，不能编辑或导出。</p>
       </div>
       <div class="controls control-panel product-actions">
+        <button data-testid="docx-editor-load-sample" type="button" :disabled="editor?.isImporting" @click="loadSample">
+          打开示例
+        </button>
         <label class="toggle-label">
           <input data-testid="editor-readonly" type="checkbox" :checked="isReadOnly" @change="isReadOnly = ($event.target as HTMLInputElement).checked" />
           只读
@@ -20,7 +23,7 @@
         :editable="!isReadOnly"
         :show-toolbar="true"
         :is-dark="isDark"
-        style="height: 76vh;"
+        style="height: 702px;"
       />
       <div v-else class="empty"><p>编辑器正在初始化……</p></div>
     </div>
@@ -179,6 +182,19 @@ const editor = useDocxEditor({
   initialFileName: "quarterly-planning-brief.docx",
   initialDocumentTheme: "light",
 })
+
+// The reference editor route opens the shared fixture through the page's own
+// file input; the demo needs the same entry point so the product region is
+// compared against the same document, not against the starter model.
+async function loadSample(): Promise<void> {
+  const response = await fetch("/samples/demo.docx")
+  if (!response.ok) return
+  const buffer = await response.arrayBuffer()
+  const file = new File([buffer], "demo.docx", {
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  })
+  await editor.importDocxFile(file)
+}
 
 type PageState = "idle" | "loading" | "ready" | "error"
 
