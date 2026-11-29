@@ -621,12 +621,14 @@ const FIT_ZOOM_VERTICAL_PAD = 64
 const trackedChangeGutterVisible = computed(
   () =>
     trackedChangesVisible.value &&
-    effectiveRevisionDisplay.value === "balloons"
+    effectiveRevisionDisplay.value === "balloons" &&
+    trackedChanges.value.length > 0
 )
 const annotationsVisible = computed(
   () =>
     trackedChangeGutterVisible.value ||
-    (props.showComments ?? props.controller?.showComments ?? false)
+    ((props.showComments ?? props.controller?.showComments ?? false) &&
+      comments.value.length > 0)
 )
 
 const annotationDrawerMode = computed(
