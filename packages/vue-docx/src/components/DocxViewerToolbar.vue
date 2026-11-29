@@ -352,7 +352,7 @@ defineExpose({
           class="docx-viewer-toolbar__icon-button"
           data-testid="docx-sidebar-toggle"
           :aria-pressed="sidebarOpen"
-          :label="m.docx.toolbar.sidebarToggle"
+          :label="m.docx.toolbar.toggleThumbnails"
           :disabled="disabled"
           @click="emit('toggleSidebar')"
         >
@@ -478,7 +478,7 @@ defineExpose({
             size="icon-sm"
             class="docx-viewer-toolbar__icon-button"
             data-testid="docx-toolbar-actions"
-            :label="m.docx.toolbar.moreActions"
+            :label="m.docx.toolbar.openActions"
             :active="actionsOpen"
             aria-haspopup="menu"
             :aria-expanded="actionsOpen"
@@ -492,7 +492,7 @@ defineExpose({
           v-if="actionsOpen"
           class="docx-viewer-toolbar__popover docx-viewer-toolbar__menu"
           role="menu"
-          :aria-label="m.docx.toolbar.moreActions"
+          :aria-label="m.docx.toolbar.openActions"
           data-testid="docx-actions-menu"
           @keydown.esc.stop.prevent="closeActions"
         >
