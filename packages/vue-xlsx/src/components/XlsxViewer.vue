@@ -383,7 +383,7 @@ const props = withDefaults(
     showImages: true,
     showSheetTabs: true,
     showSheetActions: false,
-    showStatusBar: false,
+    showStatusBar: true,
     showUpload: false,
     enableGestureZoom: true,
     locale: "en",
