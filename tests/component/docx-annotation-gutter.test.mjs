@@ -695,6 +695,31 @@ test("DocxViewerRoot reserves a constant gutter footprint and counter-scales it 
   }
 })
 
+test("DocxViewerRoot does not reserve a gutter when comments are enabled but empty", async (t) => {
+  withContainerWidth(t, 1440)
+  const mounted = await mount(DocxViewerRoot, {
+    model: createBlankDocumentModel(),
+    zoomScale: 100,
+    showComments: true,
+  })
+  try {
+    const wrappers = dataNodes(mounted.root, "data-docx-page-wrapper")
+    assert.equal(wrappers.length, 1, "one page is visible")
+    const pageSurface = dataNodes(mounted.root, "data-docx-page-surface")[0]
+    assert.ok(pageSurface)
+    const pageWidth = Number.parseFloat(pageSurface.props.style.width)
+    assert.equal(
+      wrappers[0].props.style.width,
+      `${pageWidth}px`,
+      "an empty comment list must not shift the paper left",
+    )
+    assert.equal(dataNodes(mounted.root, "data-docx-annotation-gutter").length, 0)
+    assert.deepEqual(mounted.warnings, [])
+  } finally {
+    mounted.app.unmount()
+  }
+})
+
 test("DocxViewerRoot renders annotation cards as an overlay, not in flow under the page", async (t) => {
   withContainerWidth(t, 1440)
   const mounted = await mount(DocxViewerRoot, {
