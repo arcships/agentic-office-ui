@@ -174,3 +174,6 @@ export type PptxStageContextMenu = PptxStageContextMenuPosition & (
   | { kind: "slide"; objectKey?: never }
   | { kind: "object"; objectKey: string }
 )
+
+/** Toolbar zoom presets that track the viewport instead of a fixed percentage. */
+export type PptxZoomMode = "fit-page" | "fit-width" | "automatic"

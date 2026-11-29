@@ -517,7 +517,9 @@ test("PptxViewer renders a load failure without a stale success", async () => {
     () => findByTestId(mounted.root, "pptx-viewer")?.props["data-state"] === "error",
     "PPTX error state",
   );
+  assert.match(textContent(findByTestId(mounted.root, "pptx-error")), /Unable to display PowerPoint/);
   assert.match(textContent(findByTestId(mounted.root, "pptx-error")), /broken PPTX/);
+  assert.equal(findByTestId(mounted.root, "pptx-error-retry"), undefined);
   assert.equal(errors[0].code, "PARSE_FAILED");
   mounted.app.unmount();
   assert.deepEqual(mounted.warnings, []);
@@ -1027,7 +1029,7 @@ test("pptx-toolbar keeps the upstream sm-breakpoint text sizes", async () => {
   );
   assert.match(
     source,
-    /\.pptx-toolbar__zoom-trigger\s*\{[^}]*font-size:\s*var\(--office-text-base\)/,
+    /\.pptx-toolbar__zoom\s+:deep\(\.pptx-toolbar__zoom-trigger\)\s*\{[^}]*font-size:\s*var\(--office-text-base\)/,
   );
   assert.match(
     source,

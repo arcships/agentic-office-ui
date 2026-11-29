@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "product-visual-matrix-baseline",
   "label": "pre-ui-migration",
-  "generatedAt": "2026-11-21T09:45:29.012167+00:00",
-  "gitHead": "ad57eea8fb26aa40837bfdc6328f826ac6ef3cfa",
+  "generatedAt": "2026-11-29T19:31:16.924175+00:00",
+  "gitHead": "2f97153df0b7e21b76811842e99de2eb336cd3de",
   "browser": "149.0.7827.55",
   "determinism": {
     "deviceScaleFactor": 1,
@@ -2410,10 +2410,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/desktop-1440x900/dark-zoom050.webp",
-      "screenshotSha256": "0a4afc0eb367d8c7aa2fbaf316ea1ea866c14a00e7747953cd71d637c5ab96e5",
-      "screenshotBytes": 14214,
+      "screenshotSha256": "94995b9c11720d08489756df3dde0bfd2314b4fb78ebf11b50d1c9ad573dacf4",
+      "screenshotBytes": 12716,
       "structure": "tests/baseline/visual/structure/pptx-viewer/desktop-1440x900/dark-zoom050.json",
-      "structureSha256": "22119a09a91808163dc38c06ac67cda9a0112b595b840c26cc1f072cab10cb47",
+      "structureSha256": "fea2a34cbdda3d19ecf57830ea05597588305db0f503bf0f6c4a71d341f34781",
       "structural": "PASS"
     },
     {
@@ -2424,10 +2424,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/desktop-1440x900/dark-zoom100.webp",
-      "screenshotSha256": "1e42327092e4e9be273b8912b2a03e582e64985fc6a619cfdb93036730a0192d",
-      "screenshotBytes": 29230,
+      "screenshotSha256": "ee20abefaf5026f9ce7b015a8e388698f5fa70b5fbd8574afbb640fa1529d031",
+      "screenshotBytes": 23274,
       "structure": "tests/baseline/visual/structure/pptx-viewer/desktop-1440x900/dark-zoom100.json",
-      "structureSha256": "91f5be196c195b2e04edf7a6e4815050a36a3e5e4679226d00b5bbbd8f1a3326",
+      "structureSha256": "317837ad3911b1822f6882829826320332367566706114d3c41a0e59028d32c5",
       "structural": "PASS"
     },
     {
@@ -2438,10 +2438,10 @@
       "theme": "dark",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/desktop-1440x900/dark-zoom200.webp",
-      "screenshotSha256": "1ddf5d8313aaa9fe1f3db4f596067afecc228545fe988d9b05e29e6978645e19",
-      "screenshotBytes": 31660,
+      "screenshotSha256": "e8d6c25a55f52a97c04d8610b9ce73036dad06f64eced476bcaac9c5e921552e",
+      "screenshotBytes": 33204,
       "structure": "tests/baseline/visual/structure/pptx-viewer/desktop-1440x900/dark-zoom200.json",
-      "structureSha256": "a4f432da3f222ae6b68d7333b2459952bc3d26f865869c84693eab9c8348fd04",
+      "structureSha256": "f2d1b1f66f22b0f56bfd9b5ec02863afe99d316405f58eb7ac8dea95b82fcc67",
       "structural": "PASS"
     },
     {
@@ -2452,10 +2452,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/desktop-1440x900/light-zoom050.webp",
-      "screenshotSha256": "fe55e3bb4d91bb8aaa587c931061cb6b025478f81ae086df24e787ac760fd9c5",
-      "screenshotBytes": 14022,
+      "screenshotSha256": "7d42381f17daed85dc52fcfc8e570e96527396903869cddf20a30e95c5dbd781",
+      "screenshotBytes": 12546,
       "structure": "tests/baseline/visual/structure/pptx-viewer/desktop-1440x900/light-zoom050.json",
-      "structureSha256": "072fbfc7cb47430351cf5b3a216c11c09f9bfd6d4fd6a513cdbf9f38408a1933",
+      "structureSha256": "d991844986f3a86c0cd8573c02d51b09424a589f2cde0f2579c6b8444142dde4",
       "structural": "PASS"
     },
     {
@@ -2466,10 +2466,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/desktop-1440x900/light-zoom100.webp",
-      "screenshotSha256": "6ab85948dfd94a433c25aa5a986817050f930248dcbcce4c45e40e80d3e175a1",
-      "screenshotBytes": 29166,
+      "screenshotSha256": "6ebe10f9af0dd7cd29e6aaa2f37c2c6d53072719c61a91a99e8ea39a225b849f",
+      "screenshotBytes": 23084,
       "structure": "tests/baseline/visual/structure/pptx-viewer/desktop-1440x900/light-zoom100.json",
-      "structureSha256": "d5d2ed9490604caac7b1b99b0cb658168fe9ea240317157d6b74fad0fb3288ef",
+      "structureSha256": "52f3c2a800a6e61277e65db1201a8c0cdf0fd62fb3cf977a6ae6f59344405fd9",
       "structural": "PASS"
     },
     {
@@ -2480,10 +2480,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/desktop-1440x900/light-zoom200.webp",
-      "screenshotSha256": "d125e9bfde3e02eec8f1f6a420d2bb5ec9d2dd1cb76ad1f1ea036fd8f3a1ef2a",
-      "screenshotBytes": 31874,
+      "screenshotSha256": "4a92fcd1e68886b1f3791a65c0e788762c6e4c8e4f131efb6b33a357e4a5e66d",
+      "screenshotBytes": 33082,
       "structure": "tests/baseline/visual/structure/pptx-viewer/desktop-1440x900/light-zoom200.json",
-      "structureSha256": "39adbf3088058ac448d3d9b64408671aad2c00e716928909f49b41ea1b77c3db",
+      "structureSha256": "44123e5565943ca7036b0cb47f34fef86fed2bbbfd77a9edb1cdff04ba31470b",
       "structural": "PASS"
     },
     {
@@ -2494,10 +2494,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/laptop-1280x720/dark-zoom050.webp",
-      "screenshotSha256": "86e7032c5944dbba4765e4dd1da5fca5e40ff2022112bbdaa976870901aadbdd",
-      "screenshotBytes": 10990,
+      "screenshotSha256": "39f9886db5e4f21c05428cc59c5fc6da141f4cd403273040095a818b5d4ade3f",
+      "screenshotBytes": 12612,
       "structure": "tests/baseline/visual/structure/pptx-viewer/laptop-1280x720/dark-zoom050.json",
-      "structureSha256": "8b92a40cd50c826697cba246a0f2ba0505a48a08bff10f31975432f4e749012d",
+      "structureSha256": "df8797102db64a1ab0d20a048dff0deae0ede17d6492172c6c23ce9e9ba5c646",
       "structural": "PASS"
     },
     {
@@ -2508,10 +2508,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/laptop-1280x720/dark-zoom100.webp",
-      "screenshotSha256": "6b1e5fb40de10aa51ed9396a5e75efb64a9d55fdaf41e31535ed4ecbb4a89466",
-      "screenshotBytes": 26422,
+      "screenshotSha256": "f1e5b29b4764fa132129f0afdaeabf1511d8acdb7f2d6cc492aef001d7ba33a0",
+      "screenshotBytes": 23126,
       "structure": "tests/baseline/visual/structure/pptx-viewer/laptop-1280x720/dark-zoom100.json",
-      "structureSha256": "612e560ec2fa58f1aa6a4dd6a6d2f240f5970deb30927a92d4e041b2c2447ba9",
+      "structureSha256": "52873a4c6db641f0c7f89df40b9b484c7bb86aa6bed264ad3e32ea6c89857c29",
       "structural": "PASS"
     },
     {
@@ -2522,10 +2522,10 @@
       "theme": "dark",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/laptop-1280x720/dark-zoom200.webp",
-      "screenshotSha256": "ad1a6b7ea69ae48f9efb6c07881226d8e2e820da1cbc68282c72ca6ca3366589",
-      "screenshotBytes": 31640,
+      "screenshotSha256": "6ba5dc9e107d0ae1bb5719f33e3a56eb7c346a1a59c103022b62d3ab2b946296",
+      "screenshotBytes": 33728,
       "structure": "tests/baseline/visual/structure/pptx-viewer/laptop-1280x720/dark-zoom200.json",
-      "structureSha256": "978ce026d4de903cb885af45894bd9f331b856aeda71eb84f344db2050a0c64d",
+      "structureSha256": "52a741d2098ea1333ed0d89138891c1f9eb185129a4442e0dff9110c1256663d",
       "structural": "PASS"
     },
     {
@@ -2536,10 +2536,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/laptop-1280x720/light-zoom050.webp",
-      "screenshotSha256": "028f8f25d96100563247bbe8a90fd2fda354fe6766b59147f47f056147895580",
-      "screenshotBytes": 10936,
+      "screenshotSha256": "38b8715a3f4a91c286b29e56128f02bce6643add87f5545aca3951646cbd6628",
+      "screenshotBytes": 12440,
       "structure": "tests/baseline/visual/structure/pptx-viewer/laptop-1280x720/light-zoom050.json",
-      "structureSha256": "78e16f01c05f0e33db7cbdaed7e6afb05092204ca221e9733b13e52fea2cb2e2",
+      "structureSha256": "1eb7569ee3026299e37bb8227e40f8f93f84c7ddd6af6c9bcfd54abc0fdd7b26",
       "structural": "PASS"
     },
     {
@@ -2550,10 +2550,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/laptop-1280x720/light-zoom100.webp",
-      "screenshotSha256": "8dac9d6dcd378b508aa05b0aa7459dc845f49d5076f6b1c5cc242ff592340f8f",
-      "screenshotBytes": 26496,
+      "screenshotSha256": "136852592acd04ea72c6a97c060dd4420c86132438006f96e512683c401b595d",
+      "screenshotBytes": 22864,
       "structure": "tests/baseline/visual/structure/pptx-viewer/laptop-1280x720/light-zoom100.json",
-      "structureSha256": "b160d1ded9b4b7ef96e08dacf37571182735139eae51b8dff86c9ec96fc6e883",
+      "structureSha256": "e7fd72c88e7cbc5a624edd08f29a2e7806108c36c80cb3da09c2f7b99a87b027",
       "structural": "PASS"
     },
     {
@@ -2564,10 +2564,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/laptop-1280x720/light-zoom200.webp",
-      "screenshotSha256": "14371b0514ca1e5de34f094fd56591de8e142cf06c3459d78757329b4774cacf",
-      "screenshotBytes": 31912,
+      "screenshotSha256": "c4cbed9cf8c2e45c99e92206d39c9f7e388ed48d19cdb6464943995659bd605c",
+      "screenshotBytes": 33666,
       "structure": "tests/baseline/visual/structure/pptx-viewer/laptop-1280x720/light-zoom200.json",
-      "structureSha256": "5dcac95a4e6ce83d6b95fe82358160a8081de6124c90dacc5179834005b0a52c",
+      "structureSha256": "00088ba46f59041d92fceb3f253885eda1363c609dd3c284bb197960f13bb3e4",
       "structural": "PASS"
     },
     {
@@ -2578,10 +2578,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/mobile-390x844/dark-zoom050.webp",
-      "screenshotSha256": "610c4f3d1afd98b6a5b6848c7afe43d427c2065d2b2f8ec528f8ec55c0bc1cb4",
-      "screenshotBytes": 13796,
+      "screenshotSha256": "8e934e49bbbb6d9f458fb5a2667dd860c13ba9c931a59402e88d46ee8f3fd934",
+      "screenshotBytes": 11988,
       "structure": "tests/baseline/visual/structure/pptx-viewer/mobile-390x844/dark-zoom050.json",
-      "structureSha256": "30de0d4d2dc270a57286b08567f994e7a82a87a6f123398739f9b7b38e3ef799",
+      "structureSha256": "5e9c87852c25d13851a0b75d443d835713060d9f20d055e4edf16cf777957dcb",
       "structural": "PASS"
     },
     {
@@ -2592,10 +2592,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/mobile-390x844/dark-zoom100.webp",
-      "screenshotSha256": "963c965133c8aa4f7f9f11f121ca28b5e7919cf63f67b0e38a768a76c29dbef9",
-      "screenshotBytes": 22314,
+      "screenshotSha256": "66e0e5c5621a0ca464382ada65137b1df40ec0174fe91ac3f407bc8b809bf192",
+      "screenshotBytes": 16914,
       "structure": "tests/baseline/visual/structure/pptx-viewer/mobile-390x844/dark-zoom100.json",
-      "structureSha256": "60e7c272824103af2e39995dfeb353dfc36a3da80c7e23a48eddd4c335800748",
+      "structureSha256": "ba0e14168666786d624f59102a90f59224f7d4725d67e18d69701668e2dd5f6f",
       "structural": "PASS"
     },
     {
@@ -2606,10 +2606,10 @@
       "theme": "dark",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/mobile-390x844/dark-zoom200.webp",
-      "screenshotSha256": "61ae64eb1113f1e2a648c959aaec17be6790c8a8f973ab0d75c50cc1d9318807",
-      "screenshotBytes": 11380,
+      "screenshotSha256": "56de8e05bb95191eb570c81e15c34597b147ba08ecee7e936c11b2ffcc30a50f",
+      "screenshotBytes": 10876,
       "structure": "tests/baseline/visual/structure/pptx-viewer/mobile-390x844/dark-zoom200.json",
-      "structureSha256": "58585451bc6dae9b68a2c13d96e9259e651807b2dfb27813e4c9f308927c1f83",
+      "structureSha256": "b44e303a71505c8bcd7c3f395781dcf270e1ef3bb229a07e8be4ffd520de1e3e",
       "structural": "PASS"
     },
     {
@@ -2620,10 +2620,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/mobile-390x844/light-zoom050.webp",
-      "screenshotSha256": "403f8dc31009268163540bcb72f963aea5a46d2c24e263f3d2f87bfac3b13f5f",
-      "screenshotBytes": 13760,
+      "screenshotSha256": "cea038a73c674414aabb27145038784249d6a9f3762c346e884c512dc0472d85",
+      "screenshotBytes": 11912,
       "structure": "tests/baseline/visual/structure/pptx-viewer/mobile-390x844/light-zoom050.json",
-      "structureSha256": "23f2c2e71aa3d18c2647a950d870923efc3289d5c35e0263e502462fb787677f",
+      "structureSha256": "988df096fc97a3a53ae9f492bd65935f8fa81492542753b48efead2261598280",
       "structural": "PASS"
     },
     {
@@ -2634,10 +2634,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/mobile-390x844/light-zoom100.webp",
-      "screenshotSha256": "42296a335a17eb6b69cd755fa752cdba6b27526a05081cf4b7d74897a30dc939",
-      "screenshotBytes": 22442,
+      "screenshotSha256": "491b51b3b8a58cb44d8b9660915ecf6ece8790ecde12e1ebf8490e376b4edcc2",
+      "screenshotBytes": 16862,
       "structure": "tests/baseline/visual/structure/pptx-viewer/mobile-390x844/light-zoom100.json",
-      "structureSha256": "2ae28acefa58b2b2de318ef9cbc9a0ccaaa06a9139ca1eb3a018e828a76ef684",
+      "structureSha256": "e46ade1fa602e7e84fc9643d964b583efe94ff5f8f20bf3cb56a6a16f95e29ec",
       "structural": "PASS"
     },
     {
@@ -2648,10 +2648,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/mobile-390x844/light-zoom200.webp",
-      "screenshotSha256": "00a30a03568079833c65335e7a18536836808435e397a6c9c9a950b53eb64229",
-      "screenshotBytes": 11354,
+      "screenshotSha256": "f27dac9c2bd4d06e3284ff0939a99712fbf7b12de229e482b8692acc98a34ffe",
+      "screenshotBytes": 10838,
       "structure": "tests/baseline/visual/structure/pptx-viewer/mobile-390x844/light-zoom200.json",
-      "structureSha256": "d22636c8542e614bf929877841581d913c99bf25880713d9a5039fe1a4866d5f",
+      "structureSha256": "0a108503de1a809fd58ed57eb7ff5ca41b4d27548f72207554385b14fcc999b0",
       "structural": "PASS"
     },
     {
@@ -2662,10 +2662,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/tablet-768x1024/dark-zoom050.webp",
-      "screenshotSha256": "fc87e5d24c9ed0d130e381bd771fc79d3569ecdb2155296716d79bb488ab12aa",
-      "screenshotBytes": 14082,
+      "screenshotSha256": "4eed2441b1b2b83bef2725f5064ece83af9f4bb4f1b4fcc6c25c4a39c5b68858",
+      "screenshotBytes": 12624,
       "structure": "tests/baseline/visual/structure/pptx-viewer/tablet-768x1024/dark-zoom050.json",
-      "structureSha256": "b4b9c41f9b645235bf8c3abe1c5185c478a9c931ef37b37628f9523278daa392",
+      "structureSha256": "9dc66db0e13f45bb2484503e7ae20529c97a80b7d1516e5a7854b7e94944f8b3",
       "structural": "PASS"
     },
     {
@@ -2676,10 +2676,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/tablet-768x1024/dark-zoom100.webp",
-      "screenshotSha256": "fca02f4de5bf41a415696e0e1d62f9a76324f39d3bb3d2a46776da40d83b3aa2",
-      "screenshotBytes": 30260,
+      "screenshotSha256": "76616fecf237ed8360ebe0f7b4da694cb17614e63d1ed12147693b73e869e72f",
+      "screenshotBytes": 26844,
       "structure": "tests/baseline/visual/structure/pptx-viewer/tablet-768x1024/dark-zoom100.json",
-      "structureSha256": "6ab216d2827db7833369c088b1d457a5359d71068e3c9d23ecb4f24e4a8d5452",
+      "structureSha256": "52a269c84c9fb92bd700e53f5d2cde010d0198c635d25b70dde500d66083a22a",
       "structural": "PASS"
     },
     {
@@ -2690,10 +2690,10 @@
       "theme": "dark",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/tablet-768x1024/dark-zoom200.webp",
-      "screenshotSha256": "19dae10ac9faf8c03c3d5c23b473b3e00d1bb87d67a021e93e3ffc1af6bad9d8",
-      "screenshotBytes": 31578,
+      "screenshotSha256": "9060557a267f5a3f1c58baa584a773efb6b032e5b2bae062e52c6b76f80350dd",
+      "screenshotBytes": 29938,
       "structure": "tests/baseline/visual/structure/pptx-viewer/tablet-768x1024/dark-zoom200.json",
-      "structureSha256": "c91b9040af52b9f9be7d2a6941480a850d6c56414255164dd4bda4c706d638ab",
+      "structureSha256": "0dd4320994cff2e6b15f3d78b843e6560c179c58828523b8cbd9afbc7ba1d4bf",
       "structural": "PASS"
     },
     {
@@ -2704,10 +2704,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/tablet-768x1024/light-zoom050.webp",
-      "screenshotSha256": "99fecd46a098e7ebda52912bf322c6dc8ba28a568409ca60b7235f0c4fa4eefe",
-      "screenshotBytes": 14064,
+      "screenshotSha256": "b7a7d3348bacf13f0b010fe9d0b7d1eae74c0e67c6366def428ca1d6ec508225",
+      "screenshotBytes": 12458,
       "structure": "tests/baseline/visual/structure/pptx-viewer/tablet-768x1024/light-zoom050.json",
-      "structureSha256": "b522cdeb636ab6f8717c2f4e30d474aa5df6929d4e9840f6da125792182fdf3e",
+      "structureSha256": "4b19894c8e61dab29266c434374aee2a72205ef02fd9f0d7690c78ad4027f09d",
       "structural": "PASS"
     },
     {
@@ -2718,10 +2718,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/tablet-768x1024/light-zoom100.webp",
-      "screenshotSha256": "834adbcacfef3e6205e1f3f930c77893447902296fe917e73670601a25666187",
-      "screenshotBytes": 30344,
+      "screenshotSha256": "f93017dafe593264db24779ba57f16f8008adaf29ae543b5ae824f5f4f5ae2a7",
+      "screenshotBytes": 26558,
       "structure": "tests/baseline/visual/structure/pptx-viewer/tablet-768x1024/light-zoom100.json",
-      "structureSha256": "982186484cdccca92fbf0c4a006193bce0f2aa9a60a9bdbf23c64fb0fb67a7eb",
+      "structureSha256": "b97c94327606ffa724764c5a3b851ef7ef54c10c8e94e3fa6631071ce07e79f5",
       "structural": "PASS"
     },
     {
@@ -2732,10 +2732,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/pptx-viewer/tablet-768x1024/light-zoom200.webp",
-      "screenshotSha256": "b96749f06a9645c3d2e379953e13f4a5357facce95020a07b077a99967d38714",
-      "screenshotBytes": 31432,
+      "screenshotSha256": "175e0bfc74ca6e1851c27ee14051d1edec38c2da2718cb551f2bd78f4c57a1b8",
+      "screenshotBytes": 29870,
       "structure": "tests/baseline/visual/structure/pptx-viewer/tablet-768x1024/light-zoom200.json",
-      "structureSha256": "393f07e470d69a577860db50b768441cff02895a39b0cf388b2bcd82e607dfeb",
+      "structureSha256": "d57d4b4300a11490918ff571f3a7acd02a7cc8e80607da4e8b17ce93e40070a4",
       "structural": "PASS"
     },
     {
@@ -3586,10 +3586,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/evidence/pptx-viewer-deck.webp",
-      "screenshotSha256": "6ab85948dfd94a433c25aa5a986817050f930248dcbcce4c45e40e80d3e175a1",
-      "screenshotBytes": 29166,
+      "screenshotSha256": "6ebe10f9af0dd7cd29e6aaa2f37c2c6d53072719c61a91a99e8ea39a225b849f",
+      "screenshotBytes": 23084,
       "structure": "tests/baseline/visual/evidence/pptx-viewer-deck.json",
-      "structureSha256": "51a0a11767f39ef2808c0fb103e3315a8b22fb0131e59179ab0aaeb694a647de",
+      "structureSha256": "3900446e2dac0e054aa0339df4c324ac22c7c9e300d387d08360d4dd1591cc38",
       "structural": "PASS"
     },
     {

@@ -58,6 +58,8 @@ export interface OfficeZoomMessages {
   fitWidth: string
   /** Zoom-select preset: scale the page to fit the viewport height. */
   fitPage: string
+  /** Zoom-select preset: fit width below 100%, otherwise actual size. */
+  automatic: string
   /** Zoom-select preset: 100% without fit scaling. */
   actualSize: string
   /** Percent label template with a `{value}` placeholder. */
@@ -1376,6 +1378,8 @@ export interface OfficePptxMessages {
     loading: string
     waiting: string
     cancelled: string
+    /** Title of the upstream error card. */
+    errorTitle: string
     /** Password-protected or legacy binary (OLE/CFB) presentations. */
     encryptedTitle: string
     encryptedDescription: string
@@ -1865,6 +1869,7 @@ export const officeMessagesEn: OfficeMessages = {
       reset: "Fit to window",
       fitWidth: "Fit width",
       fitPage: "Fit page",
+      automatic: "Automatic",
       actualSize: "Actual size",
       percent: "{value}%",
     },
@@ -3002,6 +3007,7 @@ export const officeMessagesEn: OfficeMessages = {
       loading: "Loading PPTX…",
       waiting: "Waiting for the slide stage…",
       cancelled: "PPTX loading was cancelled.",
+      errorTitle: "Unable to display PowerPoint",
       encryptedTitle: "Presentation is protected",
       encryptedDescription: "This presentation is password-protected or saved in the legacy binary format. Remove the password or save it as .pptx and try again.",
       unsupportedDrop: "Only .pptx, .pptm, .ppsx, .ppsm, .potx and .potm files are supported",
@@ -3406,6 +3412,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       reset: "恢复适合窗口",
       fitWidth: "适合宽度",
       fitPage: "适合页面",
+      automatic: "自动",
       actualSize: "实际大小",
       percent: "{value}%",
     },
@@ -4542,6 +4549,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       loading: "正在加载 PPTX…",
       waiting: "正在等待幻灯片舞台…",
       cancelled: "PPTX 加载已取消。",
+      errorTitle: "无法显示 PowerPoint",
       encryptedTitle: "演示文稿受保护",
       encryptedDescription: "该演示文稿已加密，或保存为旧版二进制格式。请取消密码保护或另存为 .pptx 后重试。",
       unsupportedDrop: "仅支持 .pptx、.pptm、.ppsx、.ppsm、.potx 和 .potm 文件",

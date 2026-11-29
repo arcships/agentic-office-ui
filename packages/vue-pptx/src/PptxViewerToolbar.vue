@@ -19,7 +19,9 @@ import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
 } from "@hugeicons/core-free-icons"
-import { HugeIcon, OfficeIcon, OfficeIconButton } from "@arcships/vue-ui"
+import { HugeIcon, OfficeIcon, OfficeIconButton, OfficeSelect } from "@arcships/vue-ui"
+import type { OfficeSelectOption } from "@arcships/vue-ui"
+import type { PptxZoomMode } from "./headless-types"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 import { usePptxMessages } from "./i18n"
 
@@ -36,8 +38,10 @@ export interface PptxViewerToolbarProps {
   showSidebarToggle?: boolean
   /** Active slide is hidden; renders the PPTX-only hidden marker. */
   hiddenSlide?: boolean
-  /** Zoom percentage (100 = actual size). */
+  /** Resolved zoom percentage (100 = actual size). */
   zoom: number
+  /** Active viewport-relative zoom preset. */
+  zoomMode?: PptxZoomMode | null
   /** Percent presets offered by the zoom select. */
   zoomOptions?: number[]
   /** Allows the zoom select to change the zoom. */
@@ -60,6 +64,8 @@ export interface PptxViewerToolbarProps {
   showSearch?: boolean
   /** The find bar below the toolbar is open. */
   searchOpen?: boolean
+  /** Theme used by portalled menus. */
+  theme?: "light" | "dark"
   /** Accessible label of the toolbar. */
   label?: string
   /** Extra classes merged on the root. */
@@ -71,6 +77,7 @@ const props = withDefaults(defineProps<PptxViewerToolbarProps>(), {
   sidebarOpen: false,
   showSidebarToggle: true,
   hiddenSlide: false,
+  zoomMode: null,
   zoomOptions: () => [50, 75, 100, 125, 150, 200],
   canZoom: true,
   showViewMode: true,
@@ -82,6 +89,7 @@ const props = withDefaults(defineProps<PptxViewerToolbarProps>(), {
   fullscreen: false,
   showSearch: true,
   searchOpen: false,
+  theme: "light",
   label: undefined,
   class: "",
 })
@@ -89,7 +97,7 @@ const props = withDefaults(defineProps<PptxViewerToolbarProps>(), {
 const emit = defineEmits<{
   toggleSidebar: []
   selectSlide: [slideIndex: number]
-  "update:zoom": [zoom: number]
+  "update:zoom": [zoom: number | PptxZoomMode]
   "update:viewMode": [mode: "single" | "sorter"]
   present: []
   "update:notesOpen": [open: boolean]
@@ -98,6 +106,9 @@ const emit = defineEmits<{
 }>()
 
 const m = usePptxMessages()
+// The DOM-free component renderer has no document; keep the native fallback
+// there and use the Reka menu in a real browser.
+const canUseSelectMenu = typeof document !== "undefined" && Boolean(document.body)
 
 const zoomPercent = computed(() => Math.round(props.zoom))
 const zoomPresets = computed(() => {
@@ -105,6 +116,16 @@ const zoomPresets = computed(() => {
   values.add(zoomPercent.value)
   return [...values].filter((value) => Number.isFinite(value)).sort((left, right) => left - right)
 })
+const zoomSelectValue = computed(() => props.zoomMode ?? String(zoomPercent.value))
+const zoomMenuOptions = computed<OfficeSelectOption[]>(() => [
+  { value: "fit-page", label: m.value.common.zoom.fitPage },
+  { value: "fit-width", label: m.value.common.zoom.fitWidth },
+  { value: "automatic", label: m.value.common.zoom.automatic },
+  ...zoomPresets.value.map((value) => ({
+    value: String(value),
+    label: formatOfficeMessage(m.value.common.zoom.percent, { value }),
+  })),
+])
 const canZoomOut = computed(
   () => !props.disabled && zoomPercent.value > (zoomPresets.value[0] ?? zoomPercent.value),
 )
@@ -189,6 +210,15 @@ function stepZoom(direction: -1 | 1): void {
 
 function onZoomSelect(event: Event): void {
   const next = Number((event.target as HTMLSelectElement | null)?.value)
+  if (Number.isFinite(next)) emit("update:zoom", next)
+}
+
+function onZoomMenu(value: string): void {
+  if (value === "fit-page" || value === "fit-width" || value === "automatic") {
+    emit("update:zoom", value)
+    return
+  }
+  const next = Number(value)
   if (Number.isFinite(next)) emit("update:zoom", next)
 }
 
@@ -370,29 +400,38 @@ defineExpose({ closeActions })
         <span
           class="pptx-toolbar__zoom"
           :data-disabled="props.disabled || !props.canZoom ? 'true' : undefined"
+          data-testid="pptx-zoom-select"
         >
-          <button
-            type="button"
-            class="pptx-toolbar__zoom-trigger"
-            tabindex="-1"
-            aria-hidden="true"
-            data-testid="pptx-zoom-reset"
-          >
-            <span class="pptx-toolbar__zoom-value">{{ zoomPercent }}%</span>
-            <OfficeIcon name="chevron-down" class="pptx-toolbar__zoom-icon" />
-          </button>
-          <select
-            class="pptx-toolbar__zoom-native"
-            :value="zoomPercent"
-            :disabled="props.disabled || !props.canZoom"
-            :aria-label="m.common.zoom.level"
-            data-testid="pptx-zoom-select"
-            @change="onZoomSelect"
-          >
-            <option v-for="value in zoomPresets" :key="value" :value="value">
-              {{ formatOfficeMessage(m.common.zoom.percent, { value }) }}
-            </option>
-          </select>
+          <span class="pptx-toolbar__zoom-reset-wrap" data-testid="pptx-zoom-reset">
+            <OfficeSelect
+              v-if="canUseSelectMenu"
+              :model-value="zoomSelectValue"
+              :options="zoomMenuOptions"
+              :display-value="`${zoomPercent}%`"
+              value-class="pptx-toolbar__zoom-value"
+              class="pptx-toolbar__zoom-trigger"
+              size="sm"
+              align="end"
+              :side-offset="4"
+              :disabled="props.disabled || !props.canZoom"
+              :aria-label="m.common.zoom.level"
+              :content-theme="props.theme"
+              content-class="pptx-toolbar__zoom-menu"
+              @update:model-value="onZoomMenu"
+            />
+            <select
+              v-else
+              class="pptx-toolbar__zoom-native"
+              :value="zoomPercent"
+              :disabled="props.disabled || !props.canZoom"
+              :aria-label="m.common.zoom.level"
+              @change="onZoomSelect"
+            >
+              <option v-for="value in zoomPresets" :key="value" :value="value">
+                {{ formatOfficeMessage(m.common.zoom.percent, { value }) }}
+              </option>
+            </select>
+          </span>
         </span>
         <span class="pptx-toolbar__tooltip-trigger">
           <OfficeIconButton
@@ -698,8 +737,11 @@ defineExpose({ closeActions })
   block-size: 32px;
 }
 
-.pptx-toolbar__zoom-trigger {
+.pptx-toolbar__zoom-reset-wrap { display: contents; }
+
+.pptx-toolbar__zoom :deep(.pptx-toolbar__zoom-trigger) {
   position: relative;
+  min-inline-size: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -730,7 +772,7 @@ defineExpose({ closeActions })
   cursor: pointer;
 }
 
-.pptx-toolbar__zoom-trigger::before {
+.pptx-toolbar__zoom :deep(.pptx-toolbar__zoom-trigger)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -739,7 +781,25 @@ defineExpose({ closeActions })
   pointer-events: none;
 }
 
-.pptx-toolbar__zoom-value {
+.pptx-toolbar__zoom-native {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  font: inherit;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.pptx-toolbar__zoom-native:disabled { display: none; }
+
+.pptx-toolbar__zoom :deep(.pptx-toolbar__zoom-value) {
   flex: 1 1 0%;
   min-inline-size: 0;
   overflow: hidden;
@@ -768,7 +828,7 @@ defineExpose({ closeActions })
     block-size: 28px;
   }
 
-  .pptx-toolbar__zoom-trigger {
+  .pptx-toolbar__zoom :deep(.pptx-toolbar__zoom-trigger) {
     font-size: var(--office-text-sm);
     line-height: var(--office-leading-sm);
   }
@@ -779,47 +839,27 @@ defineExpose({ closeActions })
   }
 }
 
-.pptx-toolbar__zoom-native {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: transparent;
-  font: inherit;
-  appearance: none;
-  outline: none;
-  cursor: pointer;
-}
-
-.pptx-toolbar__zoom-native:disabled {
-  display: none;
-}
-
-.pptx-toolbar__zoom[data-disabled="true"] .pptx-toolbar__zoom-trigger {
+.pptx-toolbar__zoom[data-disabled="true"] :deep(.pptx-toolbar__zoom-trigger) {
   opacity: 0.64;
   box-shadow: none;
   cursor: not-allowed;
 }
 
-.pptx-toolbar__zoom[data-disabled="true"] .pptx-toolbar__zoom-trigger::before {
+.pptx-toolbar__zoom[data-disabled="true"] :deep(.pptx-toolbar__zoom-trigger)::before {
   box-shadow: none;
 }
 
-[data-office-theme="dark"] .pptx-toolbar__zoom-trigger {
+[data-office-theme="dark"] .pptx-toolbar__zoom :deep(.pptx-toolbar__zoom-trigger) {
   background-clip: border-box;
 }
 
-[data-office-theme="dark"] .pptx-toolbar__zoom-trigger::before {
+[data-office-theme="dark"] .pptx-toolbar__zoom :deep(.pptx-toolbar__zoom-trigger)::before {
   box-shadow: 0 -1px 0 0 color-mix(in oklab, white 6%, transparent);
 }
 
-.pptx-toolbar__zoom-native option {
-  color: var(--office-foreground);
-  background: var(--office-popover);
+/* Dark comes after the disabled reset, so clear the edge shadow again. */
+.pptx-toolbar__zoom[data-disabled="true"] :deep(.pptx-toolbar__zoom-trigger)::before {
+  box-shadow: none;
 }
 
 /* PPTX-only hidden-slide marker (the pinned reference has no hidden slides). */

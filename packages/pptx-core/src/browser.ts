@@ -507,7 +507,10 @@ export function createPptxDocumentSession(
     },
     async setZoom(percent) {
       assertUsable()
-      await viewer.setZoom(Math.min(400, Math.max(10, Math.round(percent))))
+      // Viewport-relative modes resolve to fractional percentages; rounding
+      // here would miss the exact fit scale (for example 70.69% -> 71%).
+      const next = Number.isFinite(percent) ? percent : 100
+      await viewer.setZoom(Math.min(400, Math.max(10, next)))
     },
     async refresh() {
       assertUsable()
