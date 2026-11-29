@@ -40,6 +40,7 @@
         :read-only="readOnly"
         :is-dark="isDark"
         :use-worker="useWorker"
+        :editor="editor"
         :url-policy="urlPolicy"
         :defer-loading-above-bytes="deferLoadingAboveBytes"
         style="height: 76vh;"
@@ -111,6 +112,8 @@ import {
 import { resolvePaperSize, type XlsxViewerController } from "@arcships/xlsx-core"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
+const props = withDefaults(defineProps<{ editor?: boolean }>(), { editor: false })
+
 const XlsxViewerWrapper = defineComponent({
   props: {
     file: { type: Object as PropType<ArrayBuffer | undefined> },
@@ -119,6 +122,7 @@ const XlsxViewerWrapper = defineComponent({
     readOnly: { type: Boolean, default: false },
     isDark: { type: Boolean, default: false },
     useWorker: { type: Boolean, default: true },
+    editor: { type: Boolean, default: false },
     deferLoadingAboveBytes: { type: Number, default: 0 },
     urlPolicy: { type: Object as PropType<XlsxUrlPolicy>, required: true },
   },
@@ -140,6 +144,8 @@ const XlsxViewerWrapper = defineComponent({
       readOnly: props.readOnly,
       isDark: props.isDark,
       showDefaultToolbar: true,
+      showRibbon: props.editor,
+      showFormulaBar: props.editor,
       showStatusBar: false,
       showUpload: true,
       style: { height: "100%" },

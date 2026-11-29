@@ -10,7 +10,7 @@ Reference routes for L3 visual audits. All use the pinned upstream source at
 | DOCX editor | `/route.html?route=docx-editor&theme={theme}&height=702&doc=/fixtures/docx-viewer.docx` | `/#/docx-editor?theme={theme}` |
 | DOCX viewer | `/route.html?route=docx-viewer&theme={theme}&zoom=100&height=702&doc=/fixtures/docx-viewer.docx` | `/#/docx-viewer?theme={theme}` |
 | PPTX viewer | `/route.html?route=pptx-viewer&theme={theme}&zoom=100&height=708&doc=/fixtures/pptx-viewer.pptx` | `/#/pptx-viewer?theme={theme}` |
-| XLSX editor | `/route.html?route=xlsx-editor&theme={theme}&height=626&doc=/fixtures/xlsx-viewer.xlsx` | `/#/xlsx-viewer?theme={theme}` |
+| XLSX editor | `/route.html?route=xlsx-editor&theme={theme}&height=626&doc=/fixtures/xlsx-viewer.xlsx` | `/#/xlsx-editor?theme={theme}` |
 | XLSX viewer | `/route.html?route=xlsx-viewer&theme={theme}&height=626&doc=/fixtures/xlsx-viewer.xlsx` | `/#/xlsx-viewer?theme={theme}` |
 
 Reference ready selector / product region: `[data-slot="component-preview"]`.
