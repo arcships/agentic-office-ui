@@ -1,5 +1,5 @@
 <template>
-  <div class="page" data-testid="xlsx-viewer-page">
+  <div class="page xlsx-demo-page" :class="{ 'xlsx-demo-page--editor': editor }" data-testid="xlsx-viewer-page">
     <header class="product-header">
       <div>
         <h2>Excel/CSV 电子表格</h2>
@@ -23,7 +23,7 @@
     </div>
 
     <div
-      class="viewer-container product-surface"
+      class="viewer-container product-surface product-region"
       :class="{ 'viewer-container--drag-active': isDragActive }"
       @dragenter.prevent="onDragEnter"
       @dragover.prevent="onDragOver"
@@ -43,7 +43,6 @@
         :editor="editor"
         :url-policy="urlPolicy"
         :defer-loading-above-bytes="deferLoadingAboveBytes"
-        style="height: 76vh;"
         @controller-ready="onControllerReady"
         @diagnostic="onDiagnostic"
         @upload="openFilePicker"
@@ -112,6 +111,7 @@ import {
 } from "@arcships/vue-xlsx"
 import { resolvePaperSize, type XlsxViewerController } from "@arcships/xlsx-core"
 import { readDemoTheme } from "../lib/demo-visual-settings"
+import "@fontsource-variable/geist"
 
 const props = withDefaults(defineProps<{ editor?: boolean }>(), { editor: false })
 
@@ -144,13 +144,14 @@ const XlsxViewerWrapper = defineComponent({
       controller,
       readOnly: props.readOnly,
       isDark: props.isDark,
+      rounded: false,
       chromeVariant: props.editor ? "editor" : "viewer",
       showDefaultToolbar: true,
       showRibbon: props.editor,
-      showFormulaBar: true,
+      showFormulaBar: props.editor,
       showStatusBar: false,
       showUpload: true,
-      style: { height: "100%" },
+      height: props.editor ? "640px" : "702px",
       onUpload: () => emit("upload"),
       onFileDrop: (file: File) => emit("file-drop", file),
       onToggleTheme: () => emit("toggle-theme"),
@@ -386,7 +387,7 @@ loadSelectedSample()
 </script>
 
 <style scoped>
-.page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
+.page { padding: 17px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
 h2 { margin-bottom: 4px; }
 .desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; }
 .product-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -408,7 +409,37 @@ h2 { margin-bottom: 4px; }
 .error { color: #dc2626; font-size: 13px; margin: 0 0 12px; }
 .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); font-size: 13px; }
 .worker-note { grid-column: 1 / -1; color: #b45309; }
-.viewer-container { border: 1px solid var(--border); border-radius: var(--radius); overflow: auto; margin-bottom: 24px; background: white; position: relative; height: clamp(420px, 70vh, 760px); transition: border-color 0.2s, background 0.2s; }
+.viewer-container {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: clip;
+  margin-bottom: 24px;
+  background: transparent;
+  position: relative;
+  /* L2 route parity: the upstream docs preview card is 702px tall for the
+   * viewer and 626px for the editor; the editor surface itself keeps its own
+   * 640px height and is clipped by the card, exactly like the reference. */
+  height: 704px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.xlsx-demo-page--editor .viewer-container { height: 628px; }
+
+/* L2 route parity: the reference route inherits the docs host font (Geist).
+ * The demo shell uses the system sans stack, so scope the same host font to the
+ * product region instead of restyling every demo page. */
+.viewer-container {
+  font-family: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --office-font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --office-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  border-color: light-dark(
+    color-mix(in oklab, black 8%, transparent),
+    color-mix(in oklab, white 6%, transparent)
+  );
+}
+
+.viewer-container :deep(.xlsx-viewer) { height: 702px; min-height: 0; }
+.xlsx-demo-page--editor .viewer-container :deep(.xlsx-viewer) { height: 640px; }
 .viewer-container--drag-active { border-color: #3b82f6; border-width: 2px; background: rgba(59, 130, 246, 0.04); }
 .drag-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(59, 130, 246, 0.08); z-index: 100; pointer-events: none; }
 .drag-overlay span { color: #3b82f6; font-size: 18px; font-weight: 600; }
@@ -418,7 +449,6 @@ h2 { margin-bottom: 4px; }
 .diagnostics ol { margin: 0; padding-left: 20px; }
 .visually-hidden { position: fixed; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 760px) {
-  .page { padding: 10px; }
   .product-header { align-items: stretch; }
 }
 </style>

@@ -65,10 +65,18 @@ import { CircleMinusIcon, CirclePlusIcon } from "@hugeicons/core-free-icons";
 import { HugeIcon, OfficeIcon, OfficeIconButton } from "@arcships/vue-ui";
 import { useXlsxMessages } from "../i18n";
 
-const props = defineProps<{ controller: XlsxViewerController }>();
+const props = withDefaults(defineProps<{
+  controller: XlsxViewerController;
+  /** Upstream viewer options (10–400%) or editor options (50–400%). */
+  preset?: "viewer" | "editor";
+}>(), {
+  preset: "viewer",
+});
 
-/** Upstream `ZOOM_OPTIONS` in `xlsx-viewer.tsx`. */
-const zoomPresets = [10, 25, 50, 75, 100, 125, 150, 175, 200, 400];
+/** Upstream `ZOOM_OPTIONS` in `xlsx-viewer.tsx` and `xlsx-editor.tsx`. */
+const VIEWER_ZOOM_PRESETS = [10, 25, 50, 75, 100, 125, 150, 175, 200, 400];
+const EDITOR_ZOOM_PRESETS = [50, 75, 100, 125, 150, 200, 400];
+const zoomPresets = computed(() => props.preset === "editor" ? EDITOR_ZOOM_PRESETS : VIEWER_ZOOM_PRESETS);
 const m = useXlsxMessages();
 const zoomPercent = computed(() => Math.round(props.controller.zoomScale));
 

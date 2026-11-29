@@ -594,8 +594,8 @@ test("the editor formula row is one container around the name box, fx and input"
   const source = readComponent("XlsxFormulaBar");
   assert.match(
     source,
-    /\.xlsx-formula-bar--editor \{[^}]*border: var\(--office-border-width\) solid var\(--office-input\)/,
-    "the editor row is the bordered group itself",
+    /\.xlsx-formula-bar--editor \.xlsx-formula-bar__group \{[^}]*border: var\(--office-border-width\) solid var\(--office-input\)/,
+    "the editor row wraps its inputs in one bordered group",
   );
   assert.match(
     source,

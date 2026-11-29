@@ -151,12 +151,13 @@
             <div class="xlsx-toolbar__menu-separator" role="separator" />
             <button
               v-for="action in menuActions"
-              :key="action.testId"
+              :key="action.testId ?? action.label"
+              v-show="!action.separator"
               type="button"
               class="xlsx-toolbar__menu-item"
-              :role="action.checked === undefined ? 'menuitem' : 'menuitemcheckbox'"
-              :aria-checked="action.checked === undefined ? undefined : action.checked"
-              :data-testid="action.testId"
+              :role="action.separator ? 'separator' : action.checked === undefined ? 'menuitem' : 'menuitemcheckbox'"
+              :aria-checked="action.separator || action.checked === undefined ? undefined : action.checked"
+              :data-testid="action.separator ? undefined : action.testId"
               :disabled="action.disabled"
               @click="runAction(action)"
             >
@@ -198,6 +199,7 @@ import {
 } from "@arcships/vue-ui";
 import { useXlsxSearch, type XlsxSearchOptions, type XlsxSurfaceSearch } from "../composables/useXlsxSearch";
 import { useXlsxMessages } from "../i18n";
+import type { XlsxAuthoringDialogKind } from "./authoring-dialog";
 import XlsxZoomCluster from "./XlsxZoomCluster.vue";
 
 const props = withDefaults(defineProps<{
@@ -225,7 +227,7 @@ const emit = defineEmits<{
   upload: [];
   toggleTheme: [];
   /** Authoring dialog the app-bar overflow opens (editor chrome only). */
-  authoring: [kind: "names" | "numberFormat" | "pageSetup"];
+  authoring: [kind: XlsxAuthoringDialogKind];
 }>();
 
 const isEditorChrome = computed(() => props.variant === "editor");
@@ -318,6 +320,35 @@ const controlsDisabled = computed(
     || Boolean(props.controller.error)
     || (props.controller.sheets?.length ?? 0) === 0,
 );
+
+const hasSelection = computed(() => Boolean(props.controller.selection));
+const hasActiveCell = computed(() => Boolean(props.controller.activeCell));
+const isFrozen = computed(() => Boolean(props.controller.freezePanes));
+const isReadOnly = computed(() => props.controller.isEditingLocked === true || props.controller.readOnly === true);
+
+function insertRow(position: "above" | "below"): void {
+  const cell = props.controller.activeCell;
+  if (!cell) return;
+  props.controller.insertRows?.(cell.row + (position === "below" ? 1 : 0));
+}
+
+function deleteRow(): void {
+  const cell = props.controller.activeCell;
+  if (!cell) return;
+  props.controller.deleteRows?.(cell.row);
+}
+
+function insertColumn(position: "left" | "right"): void {
+  const cell = props.controller.activeCell;
+  if (!cell) return;
+  props.controller.insertColumns?.(cell.col + (position === "right" ? 1 : 0));
+}
+
+function deleteColumn(): void {
+  const cell = props.controller.activeCell;
+  if (!cell) return;
+  props.controller.deleteColumns?.(cell.col);
+}
 function onZoomChange(event: Event): void {
   const value = Number((event.target as HTMLSelectElement).value);
   if (Number.isFinite(value)) props.controller.setZoomScale(value);
@@ -380,12 +411,13 @@ watch(() => searchState.value.query, (query) => {
  * `data-testid`s are unchanged; only their location moved.
  */
 interface ToolbarMenuAction {
-  testId: string;
-  label: string;
+  testId?: string;
+  label?: string;
   icon?: OfficeIconName;
   checked?: boolean;
-  disabled?: boolean
-  run: () => void;
+  disabled?: boolean;
+  separator?: boolean;
+  run?: () => void;
 }
 
 const actionsOpen = ref(false);
@@ -394,7 +426,22 @@ const actionsRoot = ref<HTMLElement | null>(null);
 const menuActions = computed<ToolbarMenuAction[]>(() => {
   const controller = props.controller;
   const actions: ToolbarMenuAction[] = [];
-  if (controller.canDownload) {
+  const separator = () => actions.push({ separator: true });
+
+  if (!isEditorChrome.value) {
+    // Upstream `WorkbookFileActionsMenu`: the viewer overflow starts with the
+    // workbook dark-mode checkbox, then the file actions.
+    actions.push({
+      testId: "xlsx-toolbar-dark-mode",
+      label: m.value.xlsx.toolbar.darkMode,
+      icon: "moon",
+      checked: props.isDark,
+      run: () => emit("toggleTheme"),
+    });
+    separator();
+  }
+
+  if (controller.canDownload && !isEditorChrome.value) {
     actions.push({
       testId: "xlsx-toolbar-download",
       label: m.value.xlsx.toolbar.download,
@@ -403,6 +450,15 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
     });
   }
   if (controller.canExport) {
+    if (isEditorChrome.value) {
+      // Upstream `EditorFileActionsMenu` -> Download calls `exportXlsx`.
+      actions.push({
+        testId: "xlsx-toolbar-download",
+        label: m.value.xlsx.toolbar.download,
+        icon: "download",
+        run: () => controller.exportXlsx(),
+      });
+    }
     actions.push({
       testId: "xlsx-toolbar-export",
       label: m.value.xlsx.toolbar.export,
@@ -410,7 +466,7 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
       run: () => controller.exportXlsx(),
     });
   }
-  if (props.showUpload) {
+  if (props.showUpload || isEditorChrome.value) {
     actions.push({
       testId: "xlsx-toolbar-upload",
       label: m.value.xlsx.toolbar.upload,
@@ -418,6 +474,47 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
       run: () => emit("upload"),
     });
   }
+
+  if (isEditorChrome.value) {
+    separator();
+    // The lean editor row no longer carries the commands this repository adds
+    // on top of the pinned reference. They stay in the upstream overflow so the
+    // resting product region matches the reference; the dialog commands stay
+    // near the top so they remain reachable without scrolling a long menu.
+    actions.push(
+      { testId: "xlsx-toolbar-page-setup", label: m.value.xlsx.toolbar.pageSetup, icon: "layout-grid", disabled: Boolean(controller.isEditingLocked), run: () => emit("authoring", "pageSetup") },
+      { testId: "xlsx-toolbar-names", label: m.value.xlsx.toolbar.nameManager, icon: "list", disabled: Boolean(controller.isEditingLocked), run: () => emit("authoring", "names") },
+      { testId: "xlsx-toolbar-number-format", label: m.value.xlsx.toolbar.numberFormatDialog, icon: "hash", disabled: Boolean(controller.isEditingLocked) || !controller.activeCell, run: () => emit("authoring", "numberFormat") },
+    );
+    separator();
+    actions.push(
+      { testId: "xlsx-toolbar-cut", label: m.value.xlsx.ribbon.cut, icon: "copy", disabled: !hasSelection.value || isReadOnly.value, run: () => controller.cutSelection?.() },
+      { testId: "xlsx-toolbar-copy", label: m.value.xlsx.ribbon.copy, icon: "copy", disabled: !hasSelection.value || isReadOnly.value, run: () => void controller.copySelectionToClipboard?.() },
+      { testId: "xlsx-toolbar-paste", label: m.value.xlsx.ribbon.paste, icon: "copy", disabled: !hasActiveCell.value || isReadOnly.value, run: () => void controller.pasteFromClipboard?.() },
+      { testId: "xlsx-toolbar-paste-special", label: m.value.xlsx.ribbon.pasteSpecial, icon: "copy", disabled: !hasSelection.value || isReadOnly.value, run: () => emit("authoring", "pasteSpecial") },
+    );
+    separator();
+    actions.push(
+      { testId: "xlsx-toolbar-insert-row-above", label: m.value.xlsx.ribbon.insertRowAbove, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertRow("above") },
+      { testId: "xlsx-toolbar-insert-row-below", label: m.value.xlsx.ribbon.insertRowBelow, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertRow("below") },
+      { testId: "xlsx-toolbar-delete-row", label: m.value.xlsx.ribbon.deleteRow, icon: "trash-2", disabled: !hasActiveCell.value || isReadOnly.value, run: () => deleteRow() },
+      { testId: "xlsx-toolbar-insert-column-left", label: m.value.xlsx.ribbon.insertColumnLeft, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertColumn("left") },
+      { testId: "xlsx-toolbar-insert-column-right", label: m.value.xlsx.ribbon.insertColumnRight, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertColumn("right") },
+      { testId: "xlsx-toolbar-delete-column", label: m.value.xlsx.ribbon.deleteColumn, icon: "trash-2", disabled: !hasActiveCell.value || isReadOnly.value, run: () => deleteColumn() },
+    );
+    separator();
+    actions.push(
+      { testId: "xlsx-toolbar-chart", label: m.value.xlsx.authoring.chart.title, icon: "image", disabled: isReadOnly.value, run: () => emit("authoring", "chart") },
+      { testId: "xlsx-toolbar-comment", label: m.value.xlsx.authoring.comment.title, icon: "sticky-note", disabled: isReadOnly.value, run: () => emit("authoring", "comment") },
+      { testId: "xlsx-toolbar-hyperlink", label: m.value.xlsx.authoring.hyperlink.title, icon: "link", disabled: isReadOnly.value, run: () => emit("authoring", "hyperlink") },
+      { testId: "xlsx-toolbar-table", label: m.value.xlsx.authoring.table.title, icon: "table", disabled: isReadOnly.value, run: () => emit("authoring", "table") },
+      { testId: "xlsx-toolbar-conditional", label: m.value.xlsx.authoring.conditional.title, icon: "settings", disabled: isReadOnly.value, run: () => emit("authoring", "conditional") },
+      { testId: "xlsx-toolbar-validation", label: m.value.xlsx.authoring.validation.title, icon: "settings", disabled: isReadOnly.value, run: () => emit("authoring", "validation") },
+      { testId: "xlsx-toolbar-freeze", label: isFrozen.value ? m.value.xlsx.authoring.freeze.unfreeze : m.value.xlsx.authoring.freeze.freezeHere, icon: "layout-grid", disabled: isReadOnly.value, run: () => controller.toggleFreezePanesAtActiveCell?.() },
+    );
+    separator();
+  }
+
   if (controller.activeSheet) {
     actions.push({
       testId: "xlsx-toolbar-print-preview",
@@ -431,31 +528,6 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
       icon: "layout-grid",
       checked: controller.isPageBreakPreview,
       run: () => controller.setPageBreakPreview(!controller.isPageBreakPreview),
-    });
-  }
-  // The editor app bar owns the authoring commands its toolbar row no longer
-  // shows: upstream `EditorToolbar` keeps them out of the format row entirely.
-  if (isEditorChrome.value) {
-    actions.push({
-      testId: "xlsx-toolbar-page-setup",
-      label: m.value.xlsx.toolbar.pageSetup,
-      icon: "layout-grid",
-      disabled: Boolean(controller.isEditingLocked),
-      run: () => emit("authoring", "pageSetup"),
-    });
-    actions.push({
-      testId: "xlsx-toolbar-names",
-      label: m.value.xlsx.toolbar.nameManager,
-      icon: "list",
-      disabled: Boolean(controller.isEditingLocked),
-      run: () => emit("authoring", "names"),
-    });
-    actions.push({
-      testId: "xlsx-toolbar-number-format",
-      label: m.value.xlsx.toolbar.numberFormatDialog,
-      icon: "hash",
-      disabled: Boolean(controller.isEditingLocked) || !controller.activeCell,
-      run: () => emit("authoring", "numberFormat"),
     });
   }
   return actions;
@@ -484,9 +556,9 @@ function focusActionsTrigger(): void {
 }
 
 function runAction(action: ToolbarMenuAction): void {
-  if (action.disabled) return;
+  if (action.disabled || action.separator) return;
   actionsOpen.value = false;
-  action.run();
+  action.run?.();
   void nextTick(() => focusActionsTrigger());
 }
 
@@ -494,7 +566,7 @@ function menuItems(): HTMLButtonElement[] {
   const root = actionsRoot.value;
   if (!root || typeof root.querySelectorAll !== "function") return [];
   return Array.from(
-    root.querySelectorAll<HTMLButtonElement>(".xlsx-toolbar__menu-item:not(:disabled)"),
+    root.querySelectorAll<HTMLButtonElement>(".xlsx-toolbar__menu-item:not(:disabled):not([role='separator'])"),
   );
 }
 
@@ -739,9 +811,11 @@ defineExpose({ openSearch, closeSearch, openActions, closeActions });
   inset-inline-end: 0;
   z-index: 40;
   display: flex;
+  max-block-size: calc(100dvh - 64px);
   min-inline-size: 13rem;
   flex-direction: column;
   gap: 2px;
+  overflow-y: auto;
   padding: 4px;
   border: var(--office-border-width, 1px) solid var(--office-border, #e4e4e7);
   border-radius: var(--office-radius-lg, 0.625rem);

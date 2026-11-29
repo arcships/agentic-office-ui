@@ -28,8 +28,14 @@
       @toggle-theme="emit('toggleTheme')"
       @authoring="openAuthoring"
     />
+    <XlsxEditorRibbon
+      v-if="showRibbon && chromeVariant === 'editor'"
+      :controller="controller"
+      :is-dark="isDark ?? false"
+      :read-only="effectiveReadOnly"
+    />
     <XlsxRibbon
-      v-if="showRibbon"
+      v-else-if="showRibbon"
       :controller="controller"
       :is-dark="isDark ?? false"
       :read-only="effectiveReadOnly"
@@ -272,6 +278,7 @@ import type { OfficeLocale, OfficeMessagesOverride } from "@arcships/office-inte
 import XlsxGrid from "./XlsxGrid.vue";
 import XlsxToolbar from "./XlsxToolbar.vue";
 import XlsxRibbon from "./XlsxRibbon.vue";
+import XlsxEditorRibbon from "./XlsxEditorRibbon.vue";
 import XlsxFormulaBar from "./XlsxFormulaBar.vue";
 import XlsxSheetTabs from "./XlsxSheetTabs.vue";
 import XlsxStatusBar from "./XlsxStatusBar.vue";
@@ -324,11 +331,12 @@ const props = withDefaults(
      */
     renderMode?: XlsxGridRenderMode;
     /**
-     * Chrome composition. `viewer` (default) keeps the accepted `/xlsx-viewer`
-     * app row, ribbon and formula bar. `editor` renders the upstream editor
-     * chrome: a 44px app bar with the workbook theme toggle and the actions
-     * menu, a glyph ribbon row plus the sheet/zoom row, and the one-container
-     * formula row.
+     * Chrome composition. `viewer` (default) is the upstream viewer split:
+     * app row, grid and sheet tabs; hosts opt into the full Excel ribbon and
+     * formula bar with `showRibbon` / `showFormulaBar`. `editor` renders the
+     * upstream `EditorToolbar`: a 44px app bar with the workbook theme toggle
+     * and actions menu, the lean format row plus the sheet/zoom row, and the
+     * one-container formula row.
      */
     chromeVariant?: "viewer" | "editor";
     showDefaultToolbar?: boolean;
@@ -674,14 +682,16 @@ const viewerStyle = computed<CSSProperties>(() => ({
   flexDirection: "column",
   inlineSize: "100%",
   isolation: "isolate",
-  maxHeight: "100%",
+  maxHeight: props.height === "100%" ? "100%" : "none",
   maxWidth: "100%",
   minHeight: typeof props.minHeight === "number" ? `${props.minHeight}px` : props.minHeight ?? "0px",
   minWidth: "0px",
-  overflow: "hidden",
+  /* `clip` keeps a focused descendant (grid, formula input) from scrolling the
+   * viewer root itself; the grid owns the only scroll container. */
+  overflow: "clip",
   position: "relative",
   width: "100%",
-  backgroundColor: props.isDark ? "#18181b" : "#ffffff",
+  backgroundColor: props.isDark ? "var(--office-background)" : "#ffffff",
   color: props.isDark ? "#e4e4e7" : "#18181b",
   outline: isDragOver.value ? FILE_DROP_OUTLINE : "none",
 }));
@@ -967,7 +977,7 @@ defineExpose({
 <style scoped>
 .xlsx-viewer {
   container: xlsx-viewer / inline-size;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--office-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   font-size: 12px;
 }
 /* The viewer root is focusable for keyboard users; keep that focus visible. */

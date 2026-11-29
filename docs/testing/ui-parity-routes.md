@@ -24,7 +24,8 @@ L2 因此不再由 harness 拼装组件，而是**在同一状态下渲染两个
 |---|---|---|---|---|
 | `/pdf-viewer` | `/docs/components/pdf-viewer`，`apps/v4/components/pdf-viewer-docs.tsx:207` → `pdf-viewer-preview-client.tsx` | `apps/demo/src/pages/PdfViewerPage.vue` | **blocking**（#199；8 个 case，chrome + landmarks + console 阻断，整页位图仅诊断） | #182 / #199 |
 | `/docx-viewer` | `/docs/components/docx-viewer`，`docx-viewer-docs.tsx:42` | `DocxViewerPage.vue` | 待建：R2 需要 `@extend-ai/react-docx@0.15.0`（MIT、公开） | #159 |
-| `/xlsx-viewer` | `/docs/components/xlsx-viewer`，`xlsx-viewer-docs.tsx:40` | `XlsxViewerPage.vue` | 待建：R2 需要 `@extend-ai/react-xlsx@0.23.0`（MIT、公开） | #160 |
+| `/xlsx-viewer` | `/docs/components/xlsx-viewer`，`xlsx-viewer-docs.tsx:40` | `apps/demo/src/pages/XlsxViewerPage.vue` | **report-only**（#242；4 个 case × 2 viewport × 2 theme，几何 0px） | #160 / #242 |
+| `/xlsx-editor` | `/docs/components/xlsx-editor`，`xlsx-editor-docs.tsx` | `apps/demo/src/pages/XlsxViewerPage.vue`（`editor`） | **report-only**（#242；lean EditorToolbar；1440 几何 0px，390 的 reference 编辑器 surface 溢出卡片，grid/tabs 地标不参与阻断） | #160 / #242 |
 | `/pptx-viewer` | `/docs/components/pptx-viewer`，`pptx-viewer-demo.tsx:33` | `PptxViewerPage.vue` | 待建：R2 需要 `@extend-ai/react-pptx@0.5.0`（MIT、公开） | #161 |
 | `/pdf-editor` | `/docs/components/pdf-editor`，`pdf-editor-docs.tsx:100` | 无页面 | 无对应页面（先建 demo 路由） | #172 |
 | `/csv` | `/docs/components/csv-tsv-viewer` | 无页面 | 无对应页面（#178 决策后再建） | #178 |

@@ -61,6 +61,13 @@
       "bytes": 4652,
       "title": "demo sample.pdf (4 pages, text)",
       "source": "apps/demo/public/samples/sample.pdf (same bytes on both sides)"
+    },
+    "xlsx-financial-model": {
+      "path": "apps/demo/public/samples/financial-model.xlsx",
+      "sha256": "d42c4527a7a3235ae566d990c7760cc402576f37f4545c2d54b7d07ed4ea257d",
+      "bytes": 8129,
+      "title": "financial-model.xlsx (same bytes as the reference xlsx-viewer fixture)",
+      "source": "apps/demo/public/samples/financial-model.xlsx"
     }
   },
   "routes": [
@@ -269,6 +276,240 @@
         "Pilot route for #182: proves an upstream pinned wrapper can be rendered verbatim (R2) and compared region-to-region.",
         "#199 fixed the six classified product deltas and flipped gateStatus to `blocking`: chrome-only pixels, landmarks and console errors gate; full-page raster pixels stay diagnostic because the renderer version differs."
       ]
+    },
+    {
+      "id": "xlsx-viewer",
+      "title": "/xlsx-viewer vs /docs/components/xlsx-viewer",
+      "gateStatus": "report-only",
+      "ownerIssue": 242,
+      "referenceRoute": "/docs/components/xlsx-viewer",
+      "referenceSource": "apps/v4/components/extend/xlsx-editor.tsx / xlsx-viewer.tsx via tools/extend-reference/src/routes",
+      "subjectRoute": "#/xlsx-viewer",
+      "subjectSource": "apps/demo/src/pages/XlsxViewerPage.vue",
+      "fixture": "xlsx-financial-model",
+      "gate": {
+        "fullPagePixels": false,
+        "chromePixels": false,
+        "geometry": false,
+        "consoleErrors": true,
+        "reason": "Report-only until the canvas text/gridline raster and the documented pivot product gap are calibrated as a blocking route. Layout, chrome order and geometry are asserted by the L1/L2 harnesses and the xlsx-chrome suite."
+      },
+      "reference": {
+        "url": "/route.html?route=xlsx-viewer&theme={theme}&height=702&doc=/fixtures/financial-model.xlsx",
+        "ready": [
+          "[data-slot=\"component-preview\"]",
+          "canvas"
+        ],
+        "readyFunction": "() => !!document.querySelector('[data-slot=\"component-preview\"] canvas')",
+        "prepare": [],
+        "regionSelector": "[data-slot=\"component-preview\"]",
+        "landmarks": {
+          "root": "[data-slot=\"component-preview\"]",
+          "toolbar": "[data-slot=\"component-preview\"] .min-h-12",
+          "format": "[data-slot=\"component-preview\"] .min-h-11",
+          "grid": "[data-slot=\"component-preview\"] .react-xlsx-viewer",
+          "tabs": "[data-slot=\"component-preview\"] div[class*=\"bg-muted/40\"]"
+        },
+        "masks": {
+          "chrome": []
+        }
+      },
+      "subject": {
+        "url": "/?theme={theme}&locale=en#/xlsx-viewer",
+        "ready": [
+          "[data-testid=\"page-status\"][data-state=\"ready\"]",
+          "[data-testid=\"xlsx-grid\"]"
+        ],
+        "readyFunction": "() => document.querySelector('[data-testid=\"page-status\"]')?.dataset.state === 'ready' && Number(document.querySelector('[data-testid=\"xlsx-grid\"]')?.dataset.displayRowCount || 0) > 0",
+        "prepare": [
+          {
+            "action": "evaluate",
+            "reason": "The demo nav and page scaffolding are excluded from the product region; the card already carries the reference 1px border and radius.",
+            "script": "() => { const nav = document.querySelector('.nav'); if (nav) nav.style.display = 'none'; const page = document.querySelector('[data-testid=\"xlsx-viewer-page\"]'); if (!page) return; for (const child of [...page.children]) { if (!child.classList.contains('viewer-container')) child.style.display = 'none'; } window.scrollTo(0, 0); }",
+            "settleMs": 120
+          }
+        ],
+        "defaults": {
+          "locale": "en",
+          "theme": "from ?theme= before mount",
+          "note": "The page pins the product region heights and the reference host font; the viewer route hides the formula bar, ribbon and status bar, the editor route renders the lean editor toolbar."
+        },
+        "regionSelector": ".viewer-container",
+        "landmarks": {
+          "root": ".viewer-container",
+          "toolbar": "[data-testid=\"xlsx-toolbar\"]",
+          "format": "[data-testid=\"xlsx-toolbar\"]",
+          "grid": "[data-testid=\"xlsx-grid\"]",
+          "tabs": "[data-testid=\"xlsx-sheet-tabs\"]"
+        },
+        "masks": {
+          "chrome": []
+        }
+      },
+      "state": {
+        "locale": "en",
+        "note": "Both sides load the same workbook; the subject page pins the reference card height and scopes host fonts/control styles away from the product region."
+      },
+      "region": {
+        "heightPx": 704,
+        "heightSource": "Upstream docs preview card: 626/702px inner surface + 2px border; the editor surface keeps its own 640px height and is clipped by the 626px card."
+      },
+      "exclusions": [
+        {
+          "scope": "subject",
+          "selector": ".nav, [data-testid='xlsx-viewer-page'] > :not(.viewer-container)",
+          "reason": "Demo navigation, sample selector, status grid and diagnostics are host scaffolding outside the product region.",
+          "category": "demo-scaffolding"
+        },
+        {
+          "scope": "reference",
+          "selector": ".route-shell > :not([data-slot='component-preview']), body > :not(#route-root)",
+          "reason": "The reference docs shell padding/headings are outside the preview card.",
+          "category": "demo-scaffolding"
+        }
+      ],
+      "differences": [
+        {
+          "id": "xlsx-canvas-text-raster",
+          "category": "environment",
+          "blocking": false,
+          "status": "accepted",
+          "evidence": "docs/design/xlsx-route-parity-242.md §4",
+          "reason": "The canvas text and gridline rasterisation differs between the pinned engine and this implementation even though box geometry, typography metrics and rows match; the route stays report-only until the raster is calibrated."
+        },
+        {
+          "id": "xlsx-pivot-product-gap",
+          "category": "absent-upstream",
+          "blocking": false,
+          "status": "accepted",
+          "evidence": "docs/design/viewer-editor-architecture.md (pivot = not planned)",
+          "reason": "Upstream editor format row ends with insert-pivot/pivot-fields; pivot authoring is a documented product gap in this repository."
+        }
+      ],
+      "landmarkTolerance": {
+        "root": 0,
+        "toolbar": 0,
+        "format": 0,
+        "grid": 0,
+        "tabs": 0
+      }
+    },
+    {
+      "id": "xlsx-editor",
+      "title": "/xlsx-editor vs /docs/components/xlsx-editor",
+      "gateStatus": "report-only",
+      "ownerIssue": 242,
+      "referenceRoute": "/docs/components/xlsx-editor",
+      "referenceSource": "apps/v4/components/extend/xlsx-editor.tsx / xlsx-viewer.tsx via tools/extend-reference/src/routes",
+      "subjectRoute": "#/xlsx-editor",
+      "subjectSource": "apps/demo/src/pages/XlsxViewerPage.vue",
+      "fixture": "xlsx-financial-model",
+      "gate": {
+        "fullPagePixels": false,
+        "chromePixels": false,
+        "geometry": false,
+        "consoleErrors": true,
+        "reason": "Report-only until the canvas text/gridline raster and the documented pivot product gap are calibrated as a blocking route. Layout, chrome order and geometry are asserted by the L1/L2 harnesses and the xlsx-chrome suite."
+      },
+      "reference": {
+        "url": "/route.html?route=xlsx-editor&theme={theme}&height=626&doc=/fixtures/financial-model.xlsx",
+        "ready": [
+          "[data-slot=\"component-preview\"]",
+          "canvas"
+        ],
+        "readyFunction": "() => !!document.querySelector('[data-slot=\"component-preview\"] canvas')",
+        "prepare": [],
+        "regionSelector": "[data-slot=\"component-preview\"]",
+        "landmarks": {
+          "root": "[data-slot=\"component-preview\"]",
+          "toolbar": "[data-slot=\"component-preview\"] .min-h-11",
+          "format": "[data-slot=\"component-preview\"] .min-h-12",
+          "grid": "[data-slot=\"component-preview\"] .react-xlsx-viewer",
+          "tabs": "[data-slot=\"component-preview\"] div[class*=\"bg-muted/40\"]"
+        },
+        "masks": {
+          "chrome": []
+        }
+      },
+      "subject": {
+        "url": "/?theme={theme}&locale=en#/xlsx-editor",
+        "ready": [
+          "[data-testid=\"page-status\"][data-state=\"ready\"]",
+          "[data-testid=\"xlsx-grid\"]"
+        ],
+        "readyFunction": "() => document.querySelector('[data-testid=\"page-status\"]')?.dataset.state === 'ready' && Number(document.querySelector('[data-testid=\"xlsx-grid\"]')?.dataset.displayRowCount || 0) > 0",
+        "prepare": [
+          {
+            "action": "evaluate",
+            "reason": "The demo nav and page scaffolding are excluded from the product region; the card already carries the reference 1px border and radius.",
+            "script": "() => { const nav = document.querySelector('.nav'); if (nav) nav.style.display = 'none'; const page = document.querySelector('[data-testid=\"xlsx-viewer-page\"]'); if (!page) return; for (const child of [...page.children]) { if (!child.classList.contains('viewer-container')) child.style.display = 'none'; } window.scrollTo(0, 0); }",
+            "settleMs": 120
+          }
+        ],
+        "defaults": {
+          "locale": "en",
+          "theme": "from ?theme= before mount",
+          "note": "The page pins the product region heights and the reference host font; the viewer route hides the formula bar, ribbon and status bar, the editor route renders the lean editor toolbar."
+        },
+        "regionSelector": ".viewer-container",
+        "landmarks": {
+          "root": ".viewer-container",
+          "toolbar": "[data-testid=\"xlsx-toolbar\"]",
+          "format": "[data-testid=\"xlsx-format-toolbar\"]",
+          "grid": "[data-testid=\"xlsx-grid\"]",
+          "tabs": "[data-testid=\"xlsx-sheet-tabs\"]"
+        },
+        "masks": {
+          "chrome": []
+        }
+      },
+      "state": {
+        "locale": "en",
+        "note": "Both sides load the same workbook; the subject page pins the reference card height and scopes host fonts/control styles away from the product region."
+      },
+      "region": {
+        "heightPx": 628,
+        "heightSource": "Upstream docs preview card: 626/702px inner surface + 2px border; the editor surface keeps its own 640px height and is clipped by the 626px card."
+      },
+      "exclusions": [
+        {
+          "scope": "subject",
+          "selector": ".nav, [data-testid='xlsx-viewer-page'] > :not(.viewer-container)",
+          "reason": "Demo navigation, sample selector, status grid and diagnostics are host scaffolding outside the product region.",
+          "category": "demo-scaffolding"
+        },
+        {
+          "scope": "reference",
+          "selector": ".route-shell > :not([data-slot='component-preview']), body > :not(#route-root)",
+          "reason": "The reference docs shell padding/headings are outside the preview card.",
+          "category": "demo-scaffolding"
+        }
+      ],
+      "differences": [
+        {
+          "id": "xlsx-canvas-text-raster",
+          "category": "environment",
+          "blocking": false,
+          "status": "accepted",
+          "evidence": "docs/design/xlsx-route-parity-242.md §4",
+          "reason": "The canvas text and gridline rasterisation differs between the pinned engine and this implementation even though box geometry, typography metrics and rows match; the route stays report-only until the raster is calibrated."
+        },
+        {
+          "id": "xlsx-pivot-product-gap",
+          "category": "absent-upstream",
+          "blocking": false,
+          "status": "accepted",
+          "evidence": "docs/design/viewer-editor-architecture.md (pivot = not planned)",
+          "reason": "Upstream editor format row ends with insert-pivot/pivot-fields; pivot authoring is a documented product gap in this repository."
+        }
+      ],
+      "landmarkTolerance": {
+        "root": 0,
+        "toolbar": 0,
+        "format": 0,
+        "grid": 160,
+        "tabs": 160
+      }
     }
   ]
 }

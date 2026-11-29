@@ -128,6 +128,7 @@ const triggerClasses = computed(() =>
       :aria-invalid="props.invalid ? 'true' : undefined"
       data-slot="select-trigger"
     >
+      <slot name="prefix" />
       <SelectValue class="office-select__value" :placeholder="props.placeholder" />
       <SelectIcon class="office-select__icon">
         <OfficeIcon name="chevron-down" />

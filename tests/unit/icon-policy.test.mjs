@@ -397,6 +397,7 @@ test("the repository ledger matches the real icon imports", () => {
       "packages/vue-docx/src/components/DocxViewerToolbar.vue",
       "packages/vue-pdf/src/components/PdfViewerToolbar.vue",
       "packages/vue-pptx/src/PptxViewerToolbar.vue",
+      "packages/vue-xlsx/src/components/XlsxEditorRibbon.vue",
       "packages/vue-xlsx/src/components/XlsxRibbon.vue",
       "packages/vue-xlsx/src/components/XlsxToolbar.vue",
       "packages/vue-xlsx/src/components/XlsxZoomCluster.vue",

@@ -2303,7 +2303,7 @@ function resolveCanvasCellStyleInto(
   target.alignment = isRightToLeft.value && horizontalAlignment !== "center"
     ? horizontalAlignment === "left" ? "right" : "left"
     : horizontalAlignment;
-  target.backgroundColor = fillStyle.backgroundColor || (props.isDark ? "#18181b" : "#ffffff");
+  target.backgroundColor = fillStyle.backgroundColor || (props.isDark ? "#0f0f10" : "#ffffff");
   target.border = asStyleRecord(workbookStyle?.border) as Record<string, Record<string, unknown>> | undefined;
   target.color = fontColor || (props.isDark ? "#e4e4e7" : "#18181b");
   // An unstyled cell paints with the workbook's Normal font — Excel's Calibri
@@ -3896,8 +3896,8 @@ function paintDomGrid(worksheet: ActiveWorksheet | null): void {
   }
 
   const colors = {
-    background: props.isDark ? "#27272a" : "#f4f4f5",
-    border: props.isDark ? "#3f3f46" : "#d4d4d8",
+    background: props.isDark ? "#0f0f10" : "#f4f4f5",
+    border: props.isDark ? "#27272a" : "#d4d4d8",
     selectedBackground: props.isDark ? "#1e3a5f" : "#dbeafe",
     selectedText: props.isDark ? "#bfdbfe" : "#1d4ed8",
     text: props.isDark ? "#a1a1aa" : "#71717a",
@@ -4087,8 +4087,8 @@ function paintBody(worksheet: ActiveWorksheet | null) {
   const heights = effectiveRowHeights.value;
   updatePaintedMergeRegions(props.controller.isWorkerBacked ? sheet.mergedRegions : worksheet?.mergedRegions);
 
-  const bgColor = props.isDark ? "#18181b" : "#ffffff";
-  const gridColor = props.isDark ? "#3f3f46" : "#e4e4e7";
+  const bgColor = props.isDark ? "#0f0f10" : "#ffffff";
+  const gridColor = props.isDark ? "#27272a" : "#e4e4e7";
   const textColor = props.isDark ? "#e4e4e7" : "#18181b";
   const selFill = props.selectionFillColor || (props.isDark ? "rgba(37, 99, 235, 0.15)" : "rgba(37, 99, 235, 0.08)");
   const selBorder = props.selectionColor || "#2563eb";
@@ -4128,12 +4128,14 @@ function paintBody(worksheet: ActiveWorksheet | null) {
     const gridBottom = getRowOffsetSum(rowRange.end + 1);
     const gridLeft = getColLayoutBoundary(colRange.start);
     const gridRight = getColLayoutBoundary(colRange.end + 1);
+    // A half-pixel back-off keeps the 1px rule on a single row/column; an
+    // integer coordinate straddles two pixels and paints two 50% lines.
     for (let c = colRange.start; c <= colRange.end + 1 && c <= widths.length; c += 1) {
-      const x = getColLayoutBoundary(c);
+      const x = getColLayoutBoundary(c) - 0.5;
       ctx.beginPath(); ctx.moveTo(x, gridTop); ctx.lineTo(x, gridBottom); ctx.stroke();
     }
     for (let r = rowRange.start; r <= rowRange.end + 1 && r <= heights.length; r += 1) {
-      const y = getRowOffsetSum(r);
+      const y = getRowOffsetSum(r) - 0.5;
       ctx.beginPath(); ctx.moveTo(gridLeft, y); ctx.lineTo(gridRight, y); ctx.stroke();
     }
   }
@@ -4430,9 +4432,9 @@ function paintColHeaders() {
   resizeCanvas(canvas, cw, HEADER_HEIGHT);
   ctx.clearRect(0, 0, cw, HEADER_HEIGHT);
 
-  const bgColor = props.isDark ? "#27272a" : "#f4f4f5";
+  const bgColor = props.isDark ? "#18181b" : "#f4f4f5";
   const textColor = props.isDark ? "#a1a1aa" : "#71717a";
-  const borderColor = props.isDark ? "#3f3f46" : "#d4d4d8";
+  const borderColor = props.isDark ? "#27272a" : "#d4d4d8";
   const dividerColor = props.isDark ? "#71717a" : "#a1a1aa";
 
   ctx.fillStyle = bgColor;
@@ -4515,9 +4517,9 @@ function paintRowHeaders() {
   resizeCanvas(canvas, ROW_HEADER_WIDTH, rh);
   ctx.clearRect(0, 0, ROW_HEADER_WIDTH, rh);
 
-  const bgColor = props.isDark ? "#27272a" : "#f4f4f5";
+  const bgColor = props.isDark ? "#18181b" : "#f4f4f5";
   const textColor = props.isDark ? "#a1a1aa" : "#71717a";
-  const borderColor = props.isDark ? "#3f3f46" : "#d4d4d8";
+  const borderColor = props.isDark ? "#27272a" : "#d4d4d8";
   const dividerColor = props.isDark ? "#71717a" : "#a1a1aa";
 
   ctx.fillStyle = bgColor;
@@ -4584,8 +4586,8 @@ function paintCorner() {
   if (!ctx) return;
 
   resizeCanvas(canvas, ROW_HEADER_WIDTH, HEADER_HEIGHT);
-  const bgColor = props.isDark ? "#27272a" : "#f4f4f5";
-  const borderColor = props.isDark ? "#3f3f46" : "#d4d4d8";
+  const bgColor = props.isDark ? "#18181b" : "#f4f4f5";
+  const borderColor = props.isDark ? "#27272a" : "#d4d4d8";
 
   ctx.fillStyle = bgColor;
   ctx.fillRect(0, 0, ROW_HEADER_WIDTH, HEADER_HEIGHT);

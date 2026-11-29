@@ -111,6 +111,16 @@
       "reviewBy": "2027-05-21"
     },
     {
+      "file": "packages/vue-xlsx/src/components/XlsxEditorRibbon.vue",
+      "iconPackages": ["@hugeicons/core-free-icons"],
+      "track": "office-chrome",
+      "surface": "xlsx-ribbon",
+      "upstreamSource": "tools/extend-reference/src/vendor/extend/xlsx-ribbon.tsx",
+      "issue": "#242",
+      "reason": "Lean editor format row rebuilt from upstream EditorToolbar: undo/redo, font toggles, colour, alignment, wrap, number format, borders and merge use the same Hugeicons glyphs as the pinned xlsx-editor reference; swapping in Lucide changes stroke geometry and breaks the route's default parity.",
+      "reviewBy": "2027-05-21"
+    },
+    {
       "file": "packages/vue-xlsx/src/components/XlsxRibbon.vue",
       "iconPackages": ["@hugeicons/core-free-icons"],
       "track": "office-chrome",
