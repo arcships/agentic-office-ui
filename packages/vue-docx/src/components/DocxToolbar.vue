@@ -1359,6 +1359,11 @@ function onImport(): void {
 }
 
 @container docx-shell (max-width: 560px) {
+  /* At 390 px the formatting row wraps to five lines; the reference keeps the
+     block padding at 0 there, which is the 20 px that separates 354 from 334. */
+  .docx-toolbar {
+    --office-ui-toolbar-padding-block: 0;
+  }
   .docx-toolbar-topbar__actions .office-toggle { display: none; }
   .docx-toolbar-action span { display: none; }
   .docx-toolbar-action { padding: 0; width: var(--office-ui-height-sm, 2rem); }

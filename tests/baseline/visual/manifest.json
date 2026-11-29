@@ -61,7 +61,7 @@
       "screenshotSha256": "403f6535f574567eb661a44879b78a142ade60ecee13aefa29b99e00296bc0be",
       "screenshotBytes": 23196,
       "structure": "tests/baseline/visual/structure/docx-editor/desktop-1440x900/dark-zoom050.json",
-      "structureSha256": "57cd1357cb34ae5105d9dbaa6935508075b67804eb71046db375862f1a07cfe9",
+      "structureSha256": "c4dd394798b44f1a477eade90531dc1c463748b062f6b0d860e649c4628ca64a",
       "structural": "PASS"
     },
     {
@@ -75,7 +75,7 @@
       "screenshotSha256": "d3e02b9cbcbd64ce9a72f935ebead0a375eeb213c8df3fdae2002d33e2e31a25",
       "screenshotBytes": 44392,
       "structure": "tests/baseline/visual/structure/docx-editor/desktop-1440x900/dark-zoom100.json",
-      "structureSha256": "114ca57733e52252dc4f7749530c4d8f767bf0cb9bfc463358bbee11413dd98f",
+      "structureSha256": "516ad81058a408ef4ed1ad3d012783b0a93ecdccf51eccd4401862d7a907bab9",
       "structural": "PASS"
     },
     {
@@ -89,7 +89,7 @@
       "screenshotSha256": "56b8a7d956172097d0e7acf2c187b3391a9e4eab25aaaa11cf1c4d57e15bc6eb",
       "screenshotBytes": 37202,
       "structure": "tests/baseline/visual/structure/docx-editor/desktop-1440x900/dark-zoom200.json",
-      "structureSha256": "06b50d3fd679cefc0a77ab78c9b34b9383ebc8649516478c376f217a1607d615",
+      "structureSha256": "6a7e51b5337ff50929721594ce4138d5e0385cc6c99060ac141c029283533e4b",
       "structural": "PASS"
     },
     {
@@ -103,7 +103,7 @@
       "screenshotSha256": "b59b86223b091f602906cf4b9354357a73e6f785a47185e21607fdf41d035ebf",
       "screenshotBytes": 24022,
       "structure": "tests/baseline/visual/structure/docx-editor/desktop-1440x900/light-zoom050.json",
-      "structureSha256": "ff888ab2040e797a2b82f330b96d8a773839133cd33fb0a9d64e581643834299",
+      "structureSha256": "766f6f538b267e50d21fc2c045c2ec9b4578c5d576b42274fe5037542b850118",
       "structural": "PASS"
     },
     {
@@ -117,7 +117,7 @@
       "screenshotSha256": "e34e56636ce4e480d72dbad7f26ca8034cc85fc5b80bfbb28eb38586fb08fd5f",
       "screenshotBytes": 45228,
       "structure": "tests/baseline/visual/structure/docx-editor/desktop-1440x900/light-zoom100.json",
-      "structureSha256": "bb8378afebceff598630618b4d564391858d465f3b111b47545adcc4cc8dd019",
+      "structureSha256": "aa44c7fe9c7f49656cc8f9406ae04cfce7cb6dbf261e23cfe177ece59d6223ff",
       "structural": "PASS"
     },
     {
@@ -131,7 +131,7 @@
       "screenshotSha256": "035b5254bbb9393478109ffc2a930c6d952960ed1e475f6f99a204797b379eeb",
       "screenshotBytes": 37634,
       "structure": "tests/baseline/visual/structure/docx-editor/desktop-1440x900/light-zoom200.json",
-      "structureSha256": "32d565ab2c2990d6c52a1061815794172cced33cb94c98f55af0ea470e45acb7",
+      "structureSha256": "5825c766411677ea9232637ee20e8fc3210b127707d180ddb68820805fadadbf",
       "structural": "PASS"
     },
     {
@@ -145,7 +145,7 @@
       "screenshotSha256": "afc65a69e346cbfccf8f0b628d560e1e591133e88739e47c9392c25d374b1c37",
       "screenshotBytes": 22954,
       "structure": "tests/baseline/visual/structure/docx-editor/laptop-1280x720/dark-zoom050.json",
-      "structureSha256": "0356df6c5ce951c3de55fbf3916749adc18e5bdd48743f23aee4334c839dcfa1",
+      "structureSha256": "7a209a026f33099665ff7be320383280148aafd24c1f638215a6ec9c5d207cd2",
       "structural": "PASS"
     },
     {
@@ -159,7 +159,7 @@
       "screenshotSha256": "3766f398ad7e0e14f93e9b762b9191f707d9df4370551c1749ca53cc1f2ddd72",
       "screenshotBytes": 40406,
       "structure": "tests/baseline/visual/structure/docx-editor/laptop-1280x720/dark-zoom100.json",
-      "structureSha256": "4efa465b3a99b7a5b838e624ca9630df7624980f24ccd7fb22f4f1c6de3cb2a8",
+      "structureSha256": "f10745ec29d4d71027ba82c1ba3c46499456f9e8b9f905bf0e19e0b6b6c4f57f",
       "structural": "PASS"
     },
     {
@@ -173,7 +173,7 @@
       "screenshotSha256": "99ea6063e96f1de56071e7c03784be18457b8537f17192ee13c7f2fee0f9027e",
       "screenshotBytes": 34300,
       "structure": "tests/baseline/visual/structure/docx-editor/laptop-1280x720/dark-zoom200.json",
-      "structureSha256": "6fa4af8574b8b6d84917ce3f6ed0b29ccfa2d0729e44416061a5b7a610d2f8d7",
+      "structureSha256": "2758e6cb6690161811fd952c786875af8ed437293a0abc56df9720f33631bbfe",
       "structural": "PASS"
     },
     {
@@ -187,7 +187,7 @@
       "screenshotSha256": "f73a58ea09cf50d9b733c5da908f2e38f476d9e7e76c70445b66b17919dc679c",
       "screenshotBytes": 23682,
       "structure": "tests/baseline/visual/structure/docx-editor/laptop-1280x720/light-zoom050.json",
-      "structureSha256": "233fdbca8e194c2095649a91d42d0ff30172e36a8da4239a0e65a9ab13f0c6a2",
+      "structureSha256": "88f533cd054c6170879cbd2c6cbe8cf990b7dddf2757bbb05d996ed625b8b864",
       "structural": "PASS"
     },
     {
@@ -201,7 +201,7 @@
       "screenshotSha256": "72ec3f7be8fb6c1980cc2159058f6655d7e11a324f7200f64a9ca304361319a6",
       "screenshotBytes": 41374,
       "structure": "tests/baseline/visual/structure/docx-editor/laptop-1280x720/light-zoom100.json",
-      "structureSha256": "941b5b52c952e8189f26d3e972b3eff2de0ca08167f8411d10f10f37121b8224",
+      "structureSha256": "d50e1da17f7b2bd8a38ee43ee39bf36bf62aca2127a1717aa381419582365267",
       "structural": "PASS"
     },
     {
@@ -215,7 +215,7 @@
       "screenshotSha256": "466a84152af3b08706d0c435438245b2b71687d62c080337f1d6f99e26c1cb50",
       "screenshotBytes": 34400,
       "structure": "tests/baseline/visual/structure/docx-editor/laptop-1280x720/light-zoom200.json",
-      "structureSha256": "97e344eca9d42731e7c5ee74f837173f85af4b3bddcb88860b127c262db156d4",
+      "structureSha256": "877df873b17417e40451886f6ddf3598bb64af20cd15b93451eddb42a8af8f32",
       "structural": "PASS"
     },
     {
@@ -226,10 +226,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-editor/mobile-390x844/dark-zoom050.webp",
-      "screenshotSha256": "447c8c9371b4907a8ff3b0920e7d43a243dd8fbe3149c3f0e4701f085dd4bc9a",
-      "screenshotBytes": 21422,
+      "screenshotSha256": "e88de5a66ee2fb99be3854412587e6f8b81491c01e147c9f8e58b6e608e6c7b8",
+      "screenshotBytes": 21322,
       "structure": "tests/baseline/visual/structure/docx-editor/mobile-390x844/dark-zoom050.json",
-      "structureSha256": "f253c2345c3732bbd194bc30f9b6d90323fe0a8f6a828c986de66d86ccbd1f5c",
+      "structureSha256": "277d20d3dd1354f0b889ca6a6c92c639757ae89086cae24658260546ff3ca025",
       "structural": "PASS"
     },
     {
@@ -240,10 +240,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-editor/mobile-390x844/dark-zoom100.webp",
-      "screenshotSha256": "f662d8afacab1729050415c8f3b336872687e91d78c65d4abb0c20d2a126084f",
-      "screenshotBytes": 21510,
+      "screenshotSha256": "71d8ea89ea3ea3464ac690b8e67eb48cd895f01c10eaf12ec6e920b4da9eccdb",
+      "screenshotBytes": 21512,
       "structure": "tests/baseline/visual/structure/docx-editor/mobile-390x844/dark-zoom100.json",
-      "structureSha256": "2d4fae40e2dc0904d10d01803d3cf780c0c157503d329e2f75318658e80e230c",
+      "structureSha256": "d992b2edb9f4775fa1a78f02eefd20f16883db0da770354979939ae14fda7b44",
       "structural": "PASS"
     },
     {
@@ -257,7 +257,7 @@
       "screenshotSha256": "faca46e21851a7afda0c7ec5d46da7f9c7f6db86ebb57157d0b01801f42cce5f",
       "screenshotBytes": 11276,
       "structure": "tests/baseline/visual/structure/docx-editor/mobile-390x844/dark-zoom200.json",
-      "structureSha256": "fd4c043dc2452433b07ab5efbce8fe58cffe92b62e812db6de75745ae581bfde",
+      "structureSha256": "845bdb052b0a8bd5782c0c6b449b85898b77a22b5f8a6c591fe245e15ca5401b",
       "structural": "PASS"
     },
     {
@@ -268,10 +268,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-editor/mobile-390x844/light-zoom050.webp",
-      "screenshotSha256": "f160591d1538e2a9e0723fb3a2da664d13d0f9b9744c57ef271f0133ad07fda2",
-      "screenshotBytes": 22068,
+      "screenshotSha256": "92d98de7e23d50d6d3c795a437f177770282aa1eda06302d13a0bb95a117a386",
+      "screenshotBytes": 22146,
       "structure": "tests/baseline/visual/structure/docx-editor/mobile-390x844/light-zoom050.json",
-      "structureSha256": "6b344a5b0785039dc77e7e122ab7b9914094c10557ef9a9de251b789e4478bdb",
+      "structureSha256": "4d9baa57b5444524825925d7267bcae6dc33b9e1df4429b3d242571a64a81cde",
       "structural": "PASS"
     },
     {
@@ -282,10 +282,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-editor/mobile-390x844/light-zoom100.webp",
-      "screenshotSha256": "9565fcb87e6aa309bd6fdceba61edb9caf02f0a33620369df72d7fb2f200ff44",
-      "screenshotBytes": 21802,
+      "screenshotSha256": "02e1198424a5f52b59a0f6ec35e8570da620bad9145a025a14556d2ce213e2f5",
+      "screenshotBytes": 21970,
       "structure": "tests/baseline/visual/structure/docx-editor/mobile-390x844/light-zoom100.json",
-      "structureSha256": "c1502b1d75ed60a43570222caaf580303d76d23fe174ac2bebee40cbac33819d",
+      "structureSha256": "7d58b10c8d4da551b4f2caaf20e0ab9ac8f5e130266d1a6a4e3515c3d8146a29",
       "structural": "PASS"
     },
     {
@@ -299,7 +299,7 @@
       "screenshotSha256": "6c3c31dabeea6ad7970b22f58d40367018d709b1eb2f7196a1639cc08a0d2fbe",
       "screenshotBytes": 11240,
       "structure": "tests/baseline/visual/structure/docx-editor/mobile-390x844/light-zoom200.json",
-      "structureSha256": "be21acfaaebfb7549bc38b45ae1595fabd955d245bd3c32c6f6b9ea4333c8dec",
+      "structureSha256": "e369a4ac7e6a6847d5ddb82e893c8ad1b25c24ad3107d665fe98cd24185dfab6",
       "structural": "PASS"
     },
     {
@@ -313,7 +313,7 @@
       "screenshotSha256": "e38e7b5e4ee75557a27a652b6587ca97f4a891ea5afdaea6dded6c15bdb31f81",
       "screenshotBytes": 23026,
       "structure": "tests/baseline/visual/structure/docx-editor/tablet-768x1024/dark-zoom050.json",
-      "structureSha256": "d32835d4834aa75985bfbbe95b0908f79330c1f2ae0df7b5d9ea631be64b31d5",
+      "structureSha256": "d088b4f91adc2b93b04d76c46ac9db6e08b2f331fc6eba1b154436b0dce1a0f6",
       "structural": "PASS"
     },
     {
@@ -324,10 +324,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-editor/tablet-768x1024/dark-zoom100.webp",
-      "screenshotSha256": "7626cf5fe3a12aa98af58dfc9027b3ccbcc14c5f3821ae14901db52a3293a199",
-      "screenshotBytes": 43352,
+      "screenshotSha256": "a27e2260975503ad2c3bc07e168f8503bf5883c55f773e0e3eeba1b3be8a3ee5",
+      "screenshotBytes": 43446,
       "structure": "tests/baseline/visual/structure/docx-editor/tablet-768x1024/dark-zoom100.json",
-      "structureSha256": "358ebbb7653306d04d1ea6dd7ab98102ecb5f67c59f2694ca550e2c017d875b2",
+      "structureSha256": "0bbd849e45817bc65c85af338b5e7759bd528f0f2bc1c50a710f7025fbb3e729",
       "structural": "PASS"
     },
     {
@@ -341,7 +341,7 @@
       "screenshotSha256": "ef7f802fd46428310f6ee4a94c1e5ede4a33abf7e56fe5788bb9da397949caf9",
       "screenshotBytes": 34162,
       "structure": "tests/baseline/visual/structure/docx-editor/tablet-768x1024/dark-zoom200.json",
-      "structureSha256": "c7756b213759bb56c73576eb210eeb1793194640b4b59da0755f84d8349a1bf1",
+      "structureSha256": "8cf4b3118f39eec595b853c356ac5cfa6f63becaa72f7274a5129911ae0fd5cf",
       "structural": "PASS"
     },
     {
@@ -355,7 +355,7 @@
       "screenshotSha256": "ffabb523659b6b08ff6cacc5d84bd0f8fd5b97d96998880f1a78895ef783e596",
       "screenshotBytes": 23598,
       "structure": "tests/baseline/visual/structure/docx-editor/tablet-768x1024/light-zoom050.json",
-      "structureSha256": "f1245cfacfdc2e77ae69b6862026500b36efdf006e61310ff90f9ed5fd41bb19",
+      "structureSha256": "c3efe0df653cf20951a75c5cd10b7384e5b58ad06e24b193c78651efc6382b7f",
       "structural": "PASS"
     },
     {
@@ -366,10 +366,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-editor/tablet-768x1024/light-zoom100.webp",
-      "screenshotSha256": "1143744876adf07d58005282d9492f9925397e03a893719e1507246df43d1555",
-      "screenshotBytes": 44190,
+      "screenshotSha256": "7c6c7edb8ec61c7de7584c5fa099d238776d92c0f0d0cbdedc1ebd719a5d2627",
+      "screenshotBytes": 44296,
       "structure": "tests/baseline/visual/structure/docx-editor/tablet-768x1024/light-zoom100.json",
-      "structureSha256": "8c9ca0bd087a31631ef177230721698747d8568dc42d558fcfa3a080802a0698",
+      "structureSha256": "63bb80bcc95736de56bc5e35deb52fd4695f26ced79b1bc8bc0ece7c90fa00d6",
       "structural": "PASS"
     },
     {
@@ -383,7 +383,7 @@
       "screenshotSha256": "d76465588b614ea497e3a988a8998d7d8b3e10baf9df2bbf9259701a681c54b7",
       "screenshotBytes": 34180,
       "structure": "tests/baseline/visual/structure/docx-editor/tablet-768x1024/light-zoom200.json",
-      "structureSha256": "1fc6e0e61e41f61aa752e8bd3f91b9fba43ea9fc5e03e8209550af1d9a1a429e",
+      "structureSha256": "fa06b6b5c085d67effd9cc15f7662da074220369ce15b3ce0c22863b568ca1f8",
       "structural": "PASS"
     },
     {
@@ -730,10 +730,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/desktop-1440x900/dark-zoom050.webp",
-      "screenshotSha256": "b9a779ff93713e3dda6b68ac505dafc93e342fb77817e916da6a0229d48633aa",
-      "screenshotBytes": 30340,
+      "screenshotSha256": "38de8d622acb96f51765a8fcc5fb0265118ea5103adaff95d29420d542f7ab24",
+      "screenshotBytes": 31138,
       "structure": "tests/baseline/visual/structure/docx-surface/desktop-1440x900/dark-zoom050.json",
-      "structureSha256": "c5cd1bcad7465d26add9dff8b543b8e2e36ea5ae1c2c1ea33d3873b1ac010792",
+      "structureSha256": "c1335cfe3f5b4a680efb2cf4547f5eb603b24c96e9b381cd7efabc68592501c7",
       "structural": "PASS"
     },
     {
@@ -744,10 +744,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/desktop-1440x900/dark-zoom100.webp",
-      "screenshotSha256": "0ddc4e2f60d00a77621cb36284c2e28d090779bd32f7e720f0d98d21695d280d",
-      "screenshotBytes": 41786,
+      "screenshotSha256": "aaa672d6b91cf285a080b8750570d135f0759f6056eee38da9b8c123f7c882cd",
+      "screenshotBytes": 44708,
       "structure": "tests/baseline/visual/structure/docx-surface/desktop-1440x900/dark-zoom100.json",
-      "structureSha256": "dc87b9f449aa0e5b349fbb52d411a42fc0c2befe77f9f5d3173dcb23ead36f4f",
+      "structureSha256": "85033e4a5047e449138a95bef31d8e25643a444900a40149ca39ad82ca2d5a07",
       "structural": "PASS"
     },
     {
@@ -758,10 +758,10 @@
       "theme": "dark",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/desktop-1440x900/dark-zoom200.webp",
-      "screenshotSha256": "f6b6a47edfc9b2d7449efa6ccfb8d4625a4815150439abed1d86ddf34440ee3d",
-      "screenshotBytes": 43094,
+      "screenshotSha256": "36a697692940cbb68250cdea07b4e829653ef7233310a1603e0c7aa88382cdf4",
+      "screenshotBytes": 44514,
       "structure": "tests/baseline/visual/structure/docx-surface/desktop-1440x900/dark-zoom200.json",
-      "structureSha256": "71ae21aca4499f4cf584309b7e4f73a4cee65522508309f6c055ad89853ac8dd",
+      "structureSha256": "98b9c3b3de497176d28ce2ead7f9b97b0edf4bc602b23f9383170a634e1d70a2",
       "structural": "PASS"
     },
     {
@@ -772,10 +772,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/desktop-1440x900/light-zoom050.webp",
-      "screenshotSha256": "846321708097c9721d3c237a53e03716c7a0c39d912fb3752d1b114adf3ae702",
-      "screenshotBytes": 30510,
+      "screenshotSha256": "32db246e6f67e6171fa9d6dd425118d19326641ca82b508ec5307f315a9e36b6",
+      "screenshotBytes": 31636,
       "structure": "tests/baseline/visual/structure/docx-surface/desktop-1440x900/light-zoom050.json",
-      "structureSha256": "4d7967ce58f467a401f95192ff25881276152936e4bbd60ea8074b39aeaf47b5",
+      "structureSha256": "bec71b7416041c3252d17f7abdab4f9c035751caa08b2c8b99c923b66ed2890e",
       "structural": "PASS"
     },
     {
@@ -786,10 +786,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/desktop-1440x900/light-zoom100.webp",
-      "screenshotSha256": "607dcce8d77ecc437130df0ff1d16701d1a671f7d0ab6359ff8696d982832eaf",
-      "screenshotBytes": 42608,
+      "screenshotSha256": "9f8e62b6f92771cb94ff31e88df068eb0de22949ec9f9c1133bdc9464c802e76",
+      "screenshotBytes": 45310,
       "structure": "tests/baseline/visual/structure/docx-surface/desktop-1440x900/light-zoom100.json",
-      "structureSha256": "b2190ec799518644254a07c052162275320df6ccd13029c5c0d3fd584e5cee05",
+      "structureSha256": "87a00609028e90a872482bec19a6a2cc75ccd4275941897c8c2fd094019d9780",
       "structural": "PASS"
     },
     {
@@ -800,10 +800,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/desktop-1440x900/light-zoom200.webp",
-      "screenshotSha256": "d18e9a4a317258f3d160beb6c6d960b56a0ed9e77006d491a566df9f3dcafa83",
-      "screenshotBytes": 43206,
+      "screenshotSha256": "f0ba0b0a8ea6b4981aaacebfe42be14ed5d768577182c44677477e9b31fe9e5b",
+      "screenshotBytes": 44542,
       "structure": "tests/baseline/visual/structure/docx-surface/desktop-1440x900/light-zoom200.json",
-      "structureSha256": "859faabeb0b156e4e6f4a262d57f4b13fe3ed40a3a04f1eadb2ea4c5d5b09ecd",
+      "structureSha256": "e3f07ae8625d6dedcef38b8b4fa0b98194870bbea200a201ca1311c4d3703fa3",
       "structural": "PASS"
     },
     {
@@ -814,10 +814,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/laptop-1280x720/dark-zoom050.webp",
-      "screenshotSha256": "a60d77f6a8baf0d70ee71feb8650faf8c727233b30ffe30abc1bb76e491c8cff",
-      "screenshotBytes": 26988,
+      "screenshotSha256": "05c101080ae68f9c3157cb1ac7beded4b98e28750f2e73ebd6e38c4137f9be70",
+      "screenshotBytes": 27038,
       "structure": "tests/baseline/visual/structure/docx-surface/laptop-1280x720/dark-zoom050.json",
-      "structureSha256": "c76a497753451a6f3727d8d570085e889ada8e9b98d3aa524e3f3f9e92edf018",
+      "structureSha256": "2d16b6010caf5f0ed7b4ae6dcb1b996a5fb3192e224192f3a42331cc01a15c49",
       "structural": "PASS"
     },
     {
@@ -828,10 +828,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/laptop-1280x720/dark-zoom100.webp",
-      "screenshotSha256": "6a5273b1a54f7c69f3c868136acbb18e205117e720a7d5c10fef48148924014e",
-      "screenshotBytes": 40816,
+      "screenshotSha256": "15df63c8432c1a3cb1ddc5640489aab891e140e64966e19424c0855e5f4cc6b5",
+      "screenshotBytes": 41684,
       "structure": "tests/baseline/visual/structure/docx-surface/laptop-1280x720/dark-zoom100.json",
-      "structureSha256": "196c4ff3371b9bfd1b6c816df7a7e4ec7162fc5fc354c2c26a66e3e460bfb561",
+      "structureSha256": "4efd90f9f22413791e668dd69abf6ab53cd8b6f765bb8bf6a281a747fe7498c0",
       "structural": "PASS"
     },
     {
@@ -842,10 +842,10 @@
       "theme": "dark",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/laptop-1280x720/dark-zoom200.webp",
-      "screenshotSha256": "c0c0a56b307cfe08394384f11ba6d7a006dd65e19493c5e9845e07d7b5dc7946",
-      "screenshotBytes": 36386,
+      "screenshotSha256": "9b297724ef2484667df9927ea9790d11b3fb768bb76c4ea465dcab35876e87f0",
+      "screenshotBytes": 35352,
       "structure": "tests/baseline/visual/structure/docx-surface/laptop-1280x720/dark-zoom200.json",
-      "structureSha256": "5fc5d027afa5fcbc66f8883dace336217c546851b3e380ae3773fa070285733d",
+      "structureSha256": "4d5944a53e71344672ba2ef85d146cdd533fecf34f4c147c21c2e13024b9ba30",
       "structural": "PASS"
     },
     {
@@ -856,10 +856,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/laptop-1280x720/light-zoom050.webp",
-      "screenshotSha256": "ec304d2ac9e8c63ae7f8c6993d64d101e6f5d0384852dc226071df36ead23e61",
-      "screenshotBytes": 27298,
+      "screenshotSha256": "d323b2003c8559d1e938126fabb5ec0d711da780584c531cad465dec2c30a4a3",
+      "screenshotBytes": 27668,
       "structure": "tests/baseline/visual/structure/docx-surface/laptop-1280x720/light-zoom050.json",
-      "structureSha256": "bcf3366abe49404700addbe69b4227f1ced929a9c68735f70f8c4cafd7abe81c",
+      "structureSha256": "4c010f64a360524085655cc813db531ed6b9e0bcab366d087da594570ff23003",
       "structural": "PASS"
     },
     {
@@ -870,10 +870,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/laptop-1280x720/light-zoom100.webp",
-      "screenshotSha256": "823f1177e4eacc6ed23dbb497e8b1e239519fc7b1f841722265bf7f4badd0b6a",
-      "screenshotBytes": 41472,
+      "screenshotSha256": "0dc72001bbcb6cd7dca0d6afd269826d1b6f85266b662ec19164b70579110110",
+      "screenshotBytes": 42254,
       "structure": "tests/baseline/visual/structure/docx-surface/laptop-1280x720/light-zoom100.json",
-      "structureSha256": "b1cdb2fb99ca767fbf2324e651ee7e7d33e93353688653e8ad25090a3a2d982f",
+      "structureSha256": "e18b03b3da503935248c4d62a18bed76f69430f31198fc3e19f9a304c7393cd7",
       "structural": "PASS"
     },
     {
@@ -884,10 +884,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/laptop-1280x720/light-zoom200.webp",
-      "screenshotSha256": "4c0e16a537c8a515c81e7022e443ff7035ce0ff824647bbb2ed798d15e641e43",
-      "screenshotBytes": 36276,
+      "screenshotSha256": "7e669dce3ad90c07c255994e22e326db8ca4fd1af85f314732daffcff6fbaef0",
+      "screenshotBytes": 35272,
       "structure": "tests/baseline/visual/structure/docx-surface/laptop-1280x720/light-zoom200.json",
-      "structureSha256": "1e26f1e7b66e5b5c558c025bd0e5479ed3470a5dfc4dd97e86e2ba6a0a2d8715",
+      "structureSha256": "e1d9826a98fc7aa0d4324f9c97411c074a5424ab4e7dcb0e86c0573ed0fdea21",
       "structural": "PASS"
     },
     {
@@ -898,10 +898,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/mobile-390x844/dark-zoom050.webp",
-      "screenshotSha256": "2dba90a9f873ecc76cf1764bb226a83f0cb1169a71239b28e4160927322436ff",
-      "screenshotBytes": 27558,
+      "screenshotSha256": "fea11caf9212bf654d8b153285cdd1ad955f517332de237a997b3e2220604623",
+      "screenshotBytes": 28326,
       "structure": "tests/baseline/visual/structure/docx-surface/mobile-390x844/dark-zoom050.json",
-      "structureSha256": "ce4676e49755a782d35271a79f3136dea289e099821c084105a797cdac911944",
+      "structureSha256": "c8265b3f86f55c928bc71d070f177d30fb0f76b781cbf9fadbf5709061c4d757",
       "structural": "PASS"
     },
     {
@@ -912,10 +912,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/mobile-390x844/dark-zoom100.webp",
-      "screenshotSha256": "ae2b0e77efdfdcd352af7ebb2ca088b54485cfef86d5ad8877ddcddcddce4c2a",
-      "screenshotBytes": 28690,
+      "screenshotSha256": "67681ecb28144d1e28b0eaa914deb52a0db337264ce1e7fd50ee2d02b5b44113",
+      "screenshotBytes": 27384,
       "structure": "tests/baseline/visual/structure/docx-surface/mobile-390x844/dark-zoom100.json",
-      "structureSha256": "d8b238bec033b9d0a8cd2d2844e83f44c3e5f25b6e059b25c58a64a0bc9fb9ed",
+      "structureSha256": "c02fbf9c42b6a8569585e776ff3a774a096e7a0f2203ba21ea09764957da9656",
       "structural": "PASS"
     },
     {
@@ -926,10 +926,10 @@
       "theme": "dark",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/mobile-390x844/dark-zoom200.webp",
-      "screenshotSha256": "198d2ac4f0ec4005b3043c3cce25aa9803c3ae620474f2217550f3c7903f59cb",
-      "screenshotBytes": 11670,
+      "screenshotSha256": "313bb6e3132f7ac312fe64fd51bede82ae32ff7c973a19fd1c8f371c18bdcf18",
+      "screenshotBytes": 11684,
       "structure": "tests/baseline/visual/structure/docx-surface/mobile-390x844/dark-zoom200.json",
-      "structureSha256": "5cd35d097c7385368364c51519cb13c55396b40947674e44a2f6ee95e40105bf",
+      "structureSha256": "509a8e8363a9651dd1eadd39b54aae07fbdb77a9bd2c498912c7cf987f1f9ce9",
       "structural": "PASS"
     },
     {
@@ -940,10 +940,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/mobile-390x844/light-zoom050.webp",
-      "screenshotSha256": "53c11efe38ef0f4b86b6fb60ee3341d8bea53fb60ae1a60d295724810faad45f",
-      "screenshotBytes": 27510,
+      "screenshotSha256": "7570b14cec473b0009bf731911c3cd21709b28af4c3f0c09e495d6b65f92920f",
+      "screenshotBytes": 28302,
       "structure": "tests/baseline/visual/structure/docx-surface/mobile-390x844/light-zoom050.json",
-      "structureSha256": "e2e85ec0d1e718d0abcf690623e5e027c8fd4d4ed0152ac7d32c5ac5cd1b9859",
+      "structureSha256": "db39c7a8086bd98444ea43c35f743ed45e1c2051f838de83760f6d30e25bb304",
       "structural": "PASS"
     },
     {
@@ -954,10 +954,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/mobile-390x844/light-zoom100.webp",
-      "screenshotSha256": "d1f8855d98da422bbe855267d577e239a0cf2d9d90aa101966fb86a4d638a599",
-      "screenshotBytes": 29460,
+      "screenshotSha256": "a5b87bee20931f7fb80c779a10d37e0b9ed57d90cc1d6b9c55c4bbbb8923c669",
+      "screenshotBytes": 27560,
       "structure": "tests/baseline/visual/structure/docx-surface/mobile-390x844/light-zoom100.json",
-      "structureSha256": "bddbad2dc51e6a5dc3e8cf3ded98a967fe0cbb23cea4fe1742b08802d4fb2fc7",
+      "structureSha256": "aa20bcb65dc39345559aecaa4c16dd6f866171d460337edc047057aca150a446",
       "structural": "PASS"
     },
     {
@@ -968,10 +968,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/mobile-390x844/light-zoom200.webp",
-      "screenshotSha256": "3a8da394811db6bda83fda1c110610d09adc91a49d809c3f73dab3d96b61ce36",
-      "screenshotBytes": 11672,
+      "screenshotSha256": "bfda275717f8f750d76f4b3a00a44f96392b57f6461a1a2822d1f0adf2b7101a",
+      "screenshotBytes": 11664,
       "structure": "tests/baseline/visual/structure/docx-surface/mobile-390x844/light-zoom200.json",
-      "structureSha256": "49b2630cac9fbd6b010437b8c1432fdf766bd92dcfcca81470a7131a1f1bf1b5",
+      "structureSha256": "fe4a0a7c7c9805fb1c03b29faf8efbf45b14cb4665d9618910aa617b0b9f4161",
       "structural": "PASS"
     },
     {
@@ -982,10 +982,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/tablet-768x1024/dark-zoom050.webp",
-      "screenshotSha256": "e3fa7e81fa900b28b07b4c00ae36005b5e316eafa0a242e310b8a2c418658113",
-      "screenshotBytes": 30676,
+      "screenshotSha256": "3aa05ba2701bf7cb7b7cc51e5e66186d903cbb7134fdcda5650d98b82a7eaa78",
+      "screenshotBytes": 31238,
       "structure": "tests/baseline/visual/structure/docx-surface/tablet-768x1024/dark-zoom050.json",
-      "structureSha256": "8656cb82913f47503eeb3dc39ca3e108e21b1374ef0ee496ed95e25c4b82143a",
+      "structureSha256": "a59aabb49e5acb24aed8e94aa618ca086e122ff3dc1185e688a89d2dd7a0cf09",
       "structural": "PASS"
     },
     {
@@ -996,10 +996,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/tablet-768x1024/dark-zoom100.webp",
-      "screenshotSha256": "f0373024105b0b61c4d9c1a5ab3e3dd3c228ecc64d091eb79e8bde6b07ebe8d5",
-      "screenshotBytes": 44280,
+      "screenshotSha256": "c565d468b5e6cead691c3c4f58e50045a4bac736affe532e5d7fe8d226849cd9",
+      "screenshotBytes": 46366,
       "structure": "tests/baseline/visual/structure/docx-surface/tablet-768x1024/dark-zoom100.json",
-      "structureSha256": "ef5d33174dbfd840d1a7461ea01ae75d4530357827e8b5e67b3304ff606325f4",
+      "structureSha256": "7199abc43eb0a9a75287995b2148a803e054fef0f25a802a457612aa6a8968f6",
       "structural": "PASS"
     },
     {
@@ -1010,10 +1010,10 @@
       "theme": "dark",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/tablet-768x1024/dark-zoom200.webp",
-      "screenshotSha256": "f8b05972f3c9fc599593a0ffb6e8d11e083f27dcbce36ab6074325267a893322",
-      "screenshotBytes": 38866,
+      "screenshotSha256": "4e2324cf9b1704bf99b47fdc6524bbe76b44754ca44919badb71f55aac01c8bc",
+      "screenshotBytes": 36262,
       "structure": "tests/baseline/visual/structure/docx-surface/tablet-768x1024/dark-zoom200.json",
-      "structureSha256": "b6bc8298c370a9928d9c64f41b36c65112868093be034b26a757d95fa0760300",
+      "structureSha256": "df6b508eaa2084f149ce97d1df13092722cb956873b9c9c440e814e57f3525ef",
       "structural": "PASS"
     },
     {
@@ -1024,10 +1024,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/tablet-768x1024/light-zoom050.webp",
-      "screenshotSha256": "0d58baa9b0ff18ef5a81d845062c3ca0b619b09e0a229598b3ed022617a2a021",
-      "screenshotBytes": 30884,
+      "screenshotSha256": "6219fda0e0123a0116dd9a536947886d3750bbbbc82f1febfefbdf337fa04ddb",
+      "screenshotBytes": 31404,
       "structure": "tests/baseline/visual/structure/docx-surface/tablet-768x1024/light-zoom050.json",
-      "structureSha256": "2379dc37b599291bd6962589dac5472a0549ad2ed03040f8d3487003a900d53c",
+      "structureSha256": "d4dd20aa8701c934c5514a0f91785972511e99d6437e6a8a299087b73141ea31",
       "structural": "PASS"
     },
     {
@@ -1038,10 +1038,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/tablet-768x1024/light-zoom100.webp",
-      "screenshotSha256": "f1a6585dc1c528cc5e71ce3016552b308b9ee85adc57ba1187d84cb9e845079c",
-      "screenshotBytes": 44714,
+      "screenshotSha256": "3fe916a4540132d470150bfd348cf210e28acb50cd978410f280a29353ebbcb5",
+      "screenshotBytes": 46804,
       "structure": "tests/baseline/visual/structure/docx-surface/tablet-768x1024/light-zoom100.json",
-      "structureSha256": "86b18973fb521eee4e219c24026a27a30ed57e7e252ba507592b7a0032282378",
+      "structureSha256": "fc0dfd034a728fe153d3291693d4c53bd1ed013bb3538d0357382f63d612d19d",
       "structural": "PASS"
     },
     {
@@ -1052,10 +1052,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/screenshots/docx-surface/tablet-768x1024/light-zoom200.webp",
-      "screenshotSha256": "3f077ab72c31776c3d83ccf295b60238887bf9b89a270638ab6cb9ef52c0eaea",
-      "screenshotBytes": 38656,
+      "screenshotSha256": "d62c9a78172267327013244ea5ec427855ed11758ee1e48ee2c04bc89d3400bc",
+      "screenshotBytes": 36194,
       "structure": "tests/baseline/visual/structure/docx-surface/tablet-768x1024/light-zoom200.json",
-      "structureSha256": "607042d650c03fea89957c0f539b451ff3c73dc16ee45a7609174c36278a5596",
+      "structureSha256": "56000fb3d3ff5a73205997ea1a7149349c20a80aed5ac8eb7d67502636d78d01",
       "structural": "PASS"
     },
     {
@@ -1069,7 +1069,7 @@
       "screenshotSha256": "2a9e7d807f0caf512e708931f88074c833dd8198f3f246c981dd78213dcb211f",
       "screenshotBytes": 26940,
       "structure": "tests/baseline/visual/structure/docx-viewer/desktop-1440x900/dark-zoom050.json",
-      "structureSha256": "2626138ea4a304b74d5a5a9a1118d63f99a0bd3a96515ab0a6a313e1c6eba4b8",
+      "structureSha256": "0e013af8edca7fce9c0de3c59eeb4def93be7665c235adda486ecd6ebc775fcb",
       "structural": "PASS"
     },
     {
@@ -1083,7 +1083,7 @@
       "screenshotSha256": "f061a70fab5f0ca6a5c2993cd5b225ac8970f327eaa29bec0ed379d35dcab03d",
       "screenshotBytes": 46206,
       "structure": "tests/baseline/visual/structure/docx-viewer/desktop-1440x900/dark-zoom100.json",
-      "structureSha256": "b55ed01f3bf7e9c519d10a5807fdb523a2056781e887939011a5bab8ea39a2eb",
+      "structureSha256": "e5fac59dd3605b2d3cc504980805aefeae6fcc1db893a7d430b997fb29e9e93d",
       "structural": "PASS"
     },
     {
@@ -1097,7 +1097,7 @@
       "screenshotSha256": "3b11df7c53fea4a8413a14b17bc7d3ef5e83b75b636ac3f16056a3bcd6c4ae2a",
       "screenshotBytes": 40748,
       "structure": "tests/baseline/visual/structure/docx-viewer/desktop-1440x900/dark-zoom200.json",
-      "structureSha256": "773a09c45632649e7101adca8acab57c844c219a8366c89f5120cdcdb2cf048d",
+      "structureSha256": "b7cffef861ab23a29e59ef998f48f54eccc9ffac85352eb483b2806648dbaea9",
       "structural": "PASS"
     },
     {
@@ -1111,7 +1111,7 @@
       "screenshotSha256": "d9a08ab078d96a4487e81b6e8f01ce2bf011de7e6c2a36832ddac8c87e7c5139",
       "screenshotBytes": 27284,
       "structure": "tests/baseline/visual/structure/docx-viewer/desktop-1440x900/light-zoom050.json",
-      "structureSha256": "6e9aade86f58e245a72c410814dae6b5ef1e93a11703a7d1e23e273f1ff9724d",
+      "structureSha256": "b6079fffdd4377e46214545804c5ac7dcc0484188f6074915217b0df5f993775",
       "structural": "PASS"
     },
     {
@@ -1125,7 +1125,7 @@
       "screenshotSha256": "3bcab70b33577370cd04c4ff92fa5f09491d1ee13c36263c44351f6b01e726c7",
       "screenshotBytes": 47258,
       "structure": "tests/baseline/visual/structure/docx-viewer/desktop-1440x900/light-zoom100.json",
-      "structureSha256": "6064d94a489fc9f6c3a18dcdfcc0c60005d112f234805ea7336321ae784f0049",
+      "structureSha256": "d0dc88dd6a3a3d4da73a4b292461037c5abbabf00d8305dce6fafd0929c883f9",
       "structural": "PASS"
     },
     {
@@ -1139,7 +1139,7 @@
       "screenshotSha256": "467373fcd5bdbdc5f2409e2e58cf13dc1984e18b83ecfbf6a574d940c3673295",
       "screenshotBytes": 40704,
       "structure": "tests/baseline/visual/structure/docx-viewer/desktop-1440x900/light-zoom200.json",
-      "structureSha256": "7aa850e77561b0f143fde0a6ddbd63499ec6b4a995183e7c54fc54bf4d8686f3",
+      "structureSha256": "5b011a3f575f8b86defd2871ab1e939e863daf2ae502864d15efd510e278e9bd",
       "structural": "PASS"
     },
     {
@@ -1153,7 +1153,7 @@
       "screenshotSha256": "731d7f3bcca968f07bf69d818d9f3e3b764a2a7acce8a601f1eaeeb7dc73aea5",
       "screenshotBytes": 22826,
       "structure": "tests/baseline/visual/structure/docx-viewer/laptop-1280x720/dark-zoom050.json",
-      "structureSha256": "3c39d4730880e70b5abdb80f4dba22d5d737112f5662137b6288e63c349d0d27",
+      "structureSha256": "69cc787f558e9e040b6db934fb56dccf4ddf0e05beeb6fdf1113e6c220251258",
       "structural": "PASS"
     },
     {
@@ -1167,7 +1167,7 @@
       "screenshotSha256": "e09b6315183e2731f471cb3903db92104126e97d496ea94bf15d5abc6bba9b47",
       "screenshotBytes": 36360,
       "structure": "tests/baseline/visual/structure/docx-viewer/laptop-1280x720/dark-zoom100.json",
-      "structureSha256": "dc44e7143bcf38b5962fa78cc6571d01745039d561db4bc1ee8af580a86ab686",
+      "structureSha256": "acea46478f079e4a643057df88c8839a042d5f0bea4d5270e4c9b8a6ed306ae5",
       "structural": "PASS"
     },
     {
@@ -1181,7 +1181,7 @@
       "screenshotSha256": "5c8943192c91bdc9b147ab5b43e2cb65b426627c5c1052be1f9ebc1afb6b85b8",
       "screenshotBytes": 36516,
       "structure": "tests/baseline/visual/structure/docx-viewer/laptop-1280x720/dark-zoom200.json",
-      "structureSha256": "e18e704239b8d17b9b8558e5e7eb2e880aa7449b5c4d421e732abf4b226de3c7",
+      "structureSha256": "2f29385a0466f2178609dee3a84e279de77deb2e5398f69c8cdf07fd7e9163e7",
       "structural": "PASS"
     },
     {
@@ -1195,7 +1195,7 @@
       "screenshotSha256": "e00d7474c3538a6440f64a8696dffcce8334e930a0524036a3b0c68d1afca712",
       "screenshotBytes": 23160,
       "structure": "tests/baseline/visual/structure/docx-viewer/laptop-1280x720/light-zoom050.json",
-      "structureSha256": "e61aff66374da201ae807b82743433f715e91ebab843f934bd01848c6cfbf30a",
+      "structureSha256": "12f233cd8e6997da5c22ca31ea1d1996f21df3ec89d5fe2598c6022026501dd7",
       "structural": "PASS"
     },
     {
@@ -1209,7 +1209,7 @@
       "screenshotSha256": "77e483ff8c1f570ba31a11b02b8836dacea257d6e5c18a8c34f2c9d6b1d11e05",
       "screenshotBytes": 37530,
       "structure": "tests/baseline/visual/structure/docx-viewer/laptop-1280x720/light-zoom100.json",
-      "structureSha256": "762efd9720700b9d8e089a1ca6e4f053dd4f1c2d8c406e3cf5cea4d5721b85c8",
+      "structureSha256": "9c99b4877f48a0f848ab764f17cb0d75ca826ec969b9bdc0145880a16edda88b",
       "structural": "PASS"
     },
     {
@@ -1223,7 +1223,7 @@
       "screenshotSha256": "025131e0f108272ecccd649884c5626b84b9dce7c52687595095323d510ed73f",
       "screenshotBytes": 36498,
       "structure": "tests/baseline/visual/structure/docx-viewer/laptop-1280x720/light-zoom200.json",
-      "structureSha256": "bf6eaad2199c9aef10fc55f795e5e06e5d7afdeb87585753410f4d5ba31ba836",
+      "structureSha256": "5519cacfe878505b4c32260e769c5e81d3a94d0c2953706826c36453c7b1056b",
       "structural": "PASS"
     },
     {
@@ -1234,10 +1234,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-viewer/mobile-390x844/dark-zoom050.webp",
-      "screenshotSha256": "bd372cebc6930157cf8f6a6473552d7ccd00a514fedf2fe8a5a352ae00fef491",
-      "screenshotBytes": 23634,
+      "screenshotSha256": "746dfd524a3fda38152172df3aa9e66df62b4418297edd689cbd583767a95f7f",
+      "screenshotBytes": 23224,
       "structure": "tests/baseline/visual/structure/docx-viewer/mobile-390x844/dark-zoom050.json",
-      "structureSha256": "9a5baedb813ca18af6ee852ec3489f2dec89f4896c75aa1d572a9be1dee2288d",
+      "structureSha256": "1ea614fc62904c1503e8c068b8ad7b84ab5125e02296c9b2fb1eb0eabafa40d6",
       "structural": "PASS"
     },
     {
@@ -1248,10 +1248,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-viewer/mobile-390x844/dark-zoom100.webp",
-      "screenshotSha256": "2b8f43e9f72c416d3ffa2f4d82630b5bf9d062afc231396c3e3814b575986ec1",
-      "screenshotBytes": 23358,
+      "screenshotSha256": "0250febd17440b36ea7942dd3f806b0efc789ffa49c7338312e7a73e56134237",
+      "screenshotBytes": 23354,
       "structure": "tests/baseline/visual/structure/docx-viewer/mobile-390x844/dark-zoom100.json",
-      "structureSha256": "b5c3f7b561e78b9c1641e1d9b2ccb7d6dfc1f58a6f6a0ac05374ced9bac93051",
+      "structureSha256": "30833b14004e7760cde4c5cb5eec9852859d51611f0423c8af9048967b63fccc",
       "structural": "PASS"
     },
     {
@@ -1265,7 +1265,7 @@
       "screenshotSha256": "cfdf3049b3c0b117626e466f62afbabdabe9da78b8a56a939ec8c107769eec07",
       "screenshotBytes": 11460,
       "structure": "tests/baseline/visual/structure/docx-viewer/mobile-390x844/dark-zoom200.json",
-      "structureSha256": "ebee9dcd7226a366fcd074cc5de3d334d5fe36e5b3c78e3c9bce9193c4fa2f57",
+      "structureSha256": "9ccdb76e200b8f345a28bb2c230c0800f40d55574d1e0a3ff8e85cf17984969d",
       "structural": "PASS"
     },
     {
@@ -1276,10 +1276,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/docx-viewer/mobile-390x844/light-zoom050.webp",
-      "screenshotSha256": "2ed727a002938099e1d962e70f9e2c2030d28872524f812db799fb77c580cad3",
-      "screenshotBytes": 23902,
+      "screenshotSha256": "62b29cc008564b012fcba5e6ff288a77ddde4a285c4e46791f6e3a630518c2bc",
+      "screenshotBytes": 23650,
       "structure": "tests/baseline/visual/structure/docx-viewer/mobile-390x844/light-zoom050.json",
-      "structureSha256": "209ee9b31ce7eed9b1849da56395dd94ad4ee1cdc90cdc594ef83a3b5efc54a6",
+      "structureSha256": "b57f551f87c872b4fb2ae5770393e22199c646a0b1bab8903da1f3cb11d22e69",
       "structural": "PASS"
     },
     {
@@ -1290,10 +1290,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-viewer/mobile-390x844/light-zoom100.webp",
-      "screenshotSha256": "516460c7aa23f05b82b0497e613146776b7f70556b8e03e28be1d45f2084ea35",
-      "screenshotBytes": 23378,
+      "screenshotSha256": "44776c0dc4388288084dab75d0445e4556791a135cad043435ace3cebdf67459",
+      "screenshotBytes": 23364,
       "structure": "tests/baseline/visual/structure/docx-viewer/mobile-390x844/light-zoom100.json",
-      "structureSha256": "d2b9d2bd5942900b4d2101e64ada5b29478f8b1765548072ea8cdf4bb1df7a1d",
+      "structureSha256": "3b349cef914346f6d5acabf590ddb6ea7d432262615a6a9384e96341fe2d1dea",
       "structural": "PASS"
     },
     {
@@ -1307,7 +1307,7 @@
       "screenshotSha256": "80fb3005004e9fdd5f76b478c1f1626f35d0244ef8638fdbeb387394c3358a89",
       "screenshotBytes": 11430,
       "structure": "tests/baseline/visual/structure/docx-viewer/mobile-390x844/light-zoom200.json",
-      "structureSha256": "6f9f4240c8e5526ce6f7307bc14aca37142cb3b40fedef6f05ea17687933610a",
+      "structureSha256": "ac781533b1d417272f5fc0b3458c7d6e2f6220eb997cc6974d3fdf610bb0d903",
       "structural": "PASS"
     },
     {
@@ -1321,7 +1321,7 @@
       "screenshotSha256": "5a84610919d638ffb68ab880ad04bae9907cb151d24d1bff482a7747e9ad8975",
       "screenshotBytes": 27036,
       "structure": "tests/baseline/visual/structure/docx-viewer/tablet-768x1024/dark-zoom050.json",
-      "structureSha256": "cbb3cb06b483470873850578c700f375f0e8d85ef24dfea303a8197ab5786a8c",
+      "structureSha256": "21c48d30f7afcf7ac9dbe303d8856a5a007f8ee9f44f0fd4a9a9b2bde004672b",
       "structural": "PASS"
     },
     {
@@ -1332,10 +1332,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-viewer/tablet-768x1024/dark-zoom100.webp",
-      "screenshotSha256": "504423ab0efd5b6c130adef74929a9cfa2502fcb559e441b22f0f05319babafd",
-      "screenshotBytes": 45634,
+      "screenshotSha256": "336e996d46938ca2d0cc73d4681c90a587a24fd1a7b7b06af7e36d39472e3015",
+      "screenshotBytes": 45726,
       "structure": "tests/baseline/visual/structure/docx-viewer/tablet-768x1024/dark-zoom100.json",
-      "structureSha256": "af0f2ae5bb1c1b02cbebdadb7e43b3f010d402fc946a7a2783fcb3b856cfde07",
+      "structureSha256": "0a3ca3417dd9d5501a9c0d118f6c6719710499fb04407b33a5a6fc9ca2e4aaa1",
       "structural": "PASS"
     },
     {
@@ -1349,7 +1349,7 @@
       "screenshotSha256": "b39cfdefd77d5207f0cad4a60d02245c851936d6b23530869b078c5ab27feab8",
       "screenshotBytes": 34672,
       "structure": "tests/baseline/visual/structure/docx-viewer/tablet-768x1024/dark-zoom200.json",
-      "structureSha256": "d0585a9989033cd6823c6101a13512098ea10755974c7b5fa8928012f0d58fcb",
+      "structureSha256": "c093b592bcca12c16dc96b35085b99fbc8118a2ddb6e7dc90cee818ef3f8bb61",
       "structural": "PASS"
     },
     {
@@ -1363,7 +1363,7 @@
       "screenshotSha256": "1a61bd0383afc2e5f1f4483cd60dc4d8b5a5e7d83a529e206033b105d8fd596e",
       "screenshotBytes": 27364,
       "structure": "tests/baseline/visual/structure/docx-viewer/tablet-768x1024/light-zoom050.json",
-      "structureSha256": "7a18939b23074d43e2ba3a109d7070d8be922a2d94ef0f300b0c4b9b36c5fdc0",
+      "structureSha256": "ffbca526025ddaebc028b3416f92fb961728a86ab9fcd3e7308cb07e335fad2f",
       "structural": "PASS"
     },
     {
@@ -1374,10 +1374,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/docx-viewer/tablet-768x1024/light-zoom100.webp",
-      "screenshotSha256": "2f59588d48932d6e137626a48bc87a7de4a6f20e6538c263a50274af929cecf2",
-      "screenshotBytes": 46314,
+      "screenshotSha256": "6bc103d9e941992c6bc3b614780a914a8180a9f904c0d7c4e39b5e052efdce19",
+      "screenshotBytes": 46260,
       "structure": "tests/baseline/visual/structure/docx-viewer/tablet-768x1024/light-zoom100.json",
-      "structureSha256": "c5ab3f070d358edf8d38fb43e4bba7930a6ddf67baefe54c8c328b9366f123d4",
+      "structureSha256": "82952868f638d508fb81465a1eb78418434d37aa117d6a4b4088a7b7b3239735",
       "structural": "PASS"
     },
     {
@@ -1391,7 +1391,7 @@
       "screenshotSha256": "57fa3331a7955ac9c3c051703b74a019e92f09652759b6def115a30adff92cff",
       "screenshotBytes": 34696,
       "structure": "tests/baseline/visual/structure/docx-viewer/tablet-768x1024/light-zoom200.json",
-      "structureSha256": "3dfe50b4ce66ffc07434869b064e948e075899a631cd8f5eebaeb0b5a2f3cc58",
+      "structureSha256": "e80bd6b37224205b307d14e346875e488c61eeb8d44d948e6a9f9935540ab99a",
       "structural": "PASS"
     },
     {
@@ -3421,7 +3421,7 @@
       "screenshotSha256": "e34e56636ce4e480d72dbad7f26ca8034cc85fc5b80bfbb28eb38586fb08fd5f",
       "screenshotBytes": 45228,
       "structure": "tests/baseline/visual/evidence/docx-editor-default.json",
-      "structureSha256": "6373ce5aed5cf1158f22f33d802936bd7dabd5a8a3967893f4a6a8c8b8784396",
+      "structureSha256": "f5175af32f293d03f2187399aba3e08814098fc5fe019c81ae8ef763b5fd4884",
       "structural": "PASS"
     },
     {
@@ -3435,7 +3435,7 @@
       "screenshotSha256": "93556e5cd8aed83928eb8779e3db3ca94cf2cc105e38eb1bb12d42c0eb6167f8",
       "screenshotBytes": 29794,
       "structure": "tests/baseline/visual/evidence/docx-editor-floating-behind.json",
-      "structureSha256": "efafb427fee8471c5944c0c91d9d7566a20cf02b6316afa5e2f20c0158e590d2",
+      "structureSha256": "a47fa6e2ea186877d98114f46959189a6086bbd6da5ac7a0953ad6350bcd9414",
       "structural": "PASS"
     },
     {
@@ -3449,7 +3449,7 @@
       "screenshotSha256": "998073ac1bb47b0d19890ad5845b49354ef7e4bf1540b18ff207379f00bd9057",
       "screenshotBytes": 50342,
       "structure": "tests/baseline/visual/evidence/docx-viewer-comments-zoom50.json",
-      "structureSha256": "f782df7adfe1fdaa8352e48cb1ce60adf9cf2073d3274161f4566dcb674fc5db",
+      "structureSha256": "57043a428771cda7aaf265660c1f3cb07c51d5b54ae0bf0bfb7b28faa55ba7a9",
       "structural": "PASS"
     },
     {
@@ -3463,7 +3463,7 @@
       "screenshotSha256": "705d0ed10110e51bcc9a3f92530277fe2fc35ed9313b6cef9b21cd4328b5786b",
       "screenshotBytes": 57264,
       "structure": "tests/baseline/visual/evidence/docx-viewer-comments.json",
-      "structureSha256": "47489cc4534aea0a671cce6c1e4b1781582480e8b71eed8f5a5e408df416bc9a",
+      "structureSha256": "a1cf7bb939a9c257a651af3f745253e7ea7d4735b5aa0bec07bf6b4bf9816214",
       "structural": "PASS"
     },
     {
@@ -3477,7 +3477,7 @@
       "screenshotSha256": "bad031eaa584a248312d52928605e77a4d6263e4c5c2a632a84ebc21d4981bdf",
       "screenshotBytes": 46066,
       "structure": "tests/baseline/visual/evidence/docx-viewer-thumbnails.json",
-      "structureSha256": "7f48b80f85657106b617521ecf2ea6c9e88233ba32734350069aa3d9a25615f6",
+      "structureSha256": "7bda2acc18926739b11f1d2de1a81e4070835e3770746d0a329ccf6da4b86194",
       "structural": "PASS"
     },
     {
@@ -3491,7 +3491,7 @@
       "screenshotSha256": "3c3d69c47f6580556a5e20c2e665761317fafc9da74bf1382da3927bf1722648",
       "screenshotBytes": 38378,
       "structure": "tests/baseline/visual/evidence/docx-viewer-page-sizes.json",
-      "structureSha256": "b281dd644b5b0c7edbbb495ed85074eed24118f13c44d3c965cbabed15dffa1d",
+      "structureSha256": "7fad63356f403b6b7f7312b10d66d848185034fa82869dbbb48a19334c2c3213",
       "structural": "PASS"
     },
     {
@@ -3505,7 +3505,7 @@
       "screenshotSha256": "ff365b1002414e84548bab03c8115eabd849b537b3932d791486714854ed1635",
       "screenshotBytes": 37726,
       "structure": "tests/baseline/visual/evidence/docx-viewer-tables.json",
-      "structureSha256": "daab9c0448c109f79830f6f0fa202e11145c7c150d9d3f39458a1c089a9ed849",
+      "structureSha256": "ecf323e1aef982a2ac76ede61410200187dfb693294c6c0778a32a14155eb5aa",
       "structural": "PASS"
     },
     {
@@ -3519,7 +3519,7 @@
       "screenshotSha256": "272291a6fd4d7d0fa3b877f3dfc57c7867fc0900ed319999752e9ff4d8855401",
       "screenshotBytes": 38704,
       "structure": "tests/baseline/visual/evidence/docx-viewer-embedded.json",
-      "structureSha256": "c9d1aa870bf884f9d69b3b5f54885fe9e83e8026fe425be749dc0e2ceb2f11ce",
+      "structureSha256": "ca3ad28720f991026a1a2c87066d3d5dabbbf1be4623d64c81274dc4695d3a61",
       "structural": "PASS"
     },
     {
@@ -3533,7 +3533,7 @@
       "screenshotSha256": "902f8a0ee406f0e38fdb50582ff7bcc6a803685228ad2f20cecf2f90473c5530",
       "screenshotBytes": 17286,
       "structure": "tests/baseline/visual/evidence/docx-viewer-floating.json",
-      "structureSha256": "9cf6358df96f62a3e02fd3ce504864b754d920104a52888951f2f296311a5b0c",
+      "structureSha256": "c6654b51e5ed2760192d1b10e4c48a95511e7b4638ad36cfbd3009702f205865",
       "structural": "PASS"
     },
     {
@@ -3544,10 +3544,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/evidence/docx-viewer-comments-zoom200.webp",
-      "screenshotSha256": "dbd86071110cc9eb08d1093a4db55ac49640d49869547ff738c474156f478171",
-      "screenshotBytes": 38914,
+      "screenshotSha256": "6cba7f80de3b9facfb399e9f538b690466123f431f306f2f271dd5be338a8cab",
+      "screenshotBytes": 38842,
       "structure": "tests/baseline/visual/evidence/docx-viewer-comments-zoom200.json",
-      "structureSha256": "91b07a414059a0869762d9dd4f8da80a781d483dd7e005518f9714bac3e0299a",
+      "structureSha256": "9d5f788624882ca61fc64be11529d9c89387cf4ca50c1fd1b54e5d45153b694d",
       "structural": "PASS"
     },
     {

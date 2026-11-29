@@ -715,6 +715,14 @@ defineExpose({
   line-height: var(--office-leading-base);
 }
 
+@media (max-width: 480px) {
+  /* The reference toolbar is 90 px at the 390 px route (two 28 px rows plus the
+     wrap gap); the wider block padding is what separates 85 from 90. */
+  .docx-viewer-toolbar {
+    padding-block: 10px;
+  }
+}
+
 .docx-viewer-toolbar__leading,
 .docx-viewer-toolbar__trailing {
   display: flex;
