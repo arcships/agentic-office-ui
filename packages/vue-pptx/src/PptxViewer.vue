@@ -33,7 +33,8 @@
       :sidebar-open="sidebarVisible"
       :show-sidebar-toggle="showSidebar"
       :hidden-slide="Boolean(activeSlide?.hidden)"
-      :zoom="zoom"
+      :zoom="displayZoom"
+      :zoom-mode="zoomMode"
       :zoom-options="PPTX_ZOOM_OPTIONS"
       :show-view-mode="showViewMode"
       :view-mode="isSorter ? 'sorter' : 'single'"
@@ -44,6 +45,7 @@
       :fullscreen="isFullscreen"
       :show-search="showSearch"
       :search-open="searchOpen"
+      :theme="isDark || isPresent ? 'dark' : 'light'"
       :label="m.pptx.viewer.toolbar"
       @toggle-sidebar="toggleSidebar"
       @select-slide="run(() => goTo($event))"
@@ -195,23 +197,11 @@
             />
           </div>
           <div v-else-if="displayedState === 'error'" class="pptx-viewer__message pptx-viewer__message--error">
-            <OfficeErrorState
-              :title="m.common.chrome.errorTitle"
-              :error="error?.message"
-              :show-retry="false"
-              data-testid="pptx-error"
-            >
-              <slot name="error" :error="error">{{ error?.message }}</slot>
-              <template #actions>
-                <OfficeButton
-                  v-if="effectiveSource"
-                  variant="outline"
-                  size="sm"
-                  data-testid="pptx-error-retry"
-                  @click="run(reopen)"
-                >{{ m.pptx.viewer.retry }}</OfficeButton>
-              </template>
-            </OfficeErrorState>
+            <div class="pptx-viewer__error-card" data-testid="pptx-error">
+              <div class="pptx-viewer__error-title">{{ m.pptx.viewer.errorTitle }}</div>
+              <div class="pptx-viewer__error-detail">{{ errorDisplayMessage }}</div>
+              <slot name="error" :error="error" />
+            </div>
           </div>
           <div
             v-if="slideFailure"
@@ -232,7 +222,7 @@
             class="pptx-viewer__stage"
             :style="stageStyle"
             :aria-hidden="state !== 'ready' || isSorter"
-            :zoom="zoom / 100"
+            :zoom="rendererZoom / 100"
             :enable-gesture-zoom="!isPresent"
             :locale="locale"
             :messages="messages"
@@ -394,6 +384,7 @@ import {
   OfficeSpinner,
 } from "@arcships/vue-ui"
 import type { OfficeMenuEntry, ViewerKeyCommand } from "@arcships/vue-ui"
+import type { PptxZoomMode } from "./headless-types"
 import type { OfficeLocale, OfficeMessagesOverride } from "@arcships/office-interaction"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 import { providePptxMessages } from "./i18n"
@@ -657,6 +648,77 @@ const {
   zoomPercent: zoom,
 } = pptxDocument
 
+// ── Zoom modes ─────────────────────────────────────────────────────
+// Numeric zoom keeps the slide at its intrinsic stage width (upstream numeric
+// zoom). Viewport-relative modes size the stage to the visible width so
+// Fit width/Fit page never leave a blank horizontal scroll area.
+const zoomMode = ref<PptxZoomMode | null>(null)
+const stageViewport = ref({ width: 0, height: 0 })
+const slideWidth = computed(() => document.value?.width || 960)
+const slideHeight = computed(() => document.value?.height || 540)
+const fitScale = computed(() => {
+  if (!zoomMode.value) return null
+  const width = stageViewport.value.width || slideWidth.value
+  const height = stageViewport.value.height || slideHeight.value
+  const fitWidth = width / slideWidth.value
+  const fitHeight = height / slideHeight.value
+  const scale = zoomMode.value === "fit-width"
+    ? fitWidth
+    : zoomMode.value === "fit-page"
+      ? Math.min(fitWidth, fitHeight)
+      : Math.min(fitWidth, 1)
+  return Math.min(4, Math.max(0.25, scale))
+})
+const displayZoom = computed(() => fitScale.value ? fitScale.value * 100 : zoom.value)
+const modeStageWidth = computed(() =>
+  fitScale.value ? Math.max(stageViewport.value.width || slideWidth.value, slideWidth.value * fitScale.value) : 0)
+const rendererZoom = computed(() => {
+  const scale = fitScale.value
+  const stage = modeStageWidth.value
+  if (!scale || !stage) return zoom.value
+  return (scale * slideWidth.value / stage) * 100
+})
+
+function measureStageViewport(): void {
+  const element = stageScrollRef.value
+  if (!element) return
+  const styles = globalThis.getComputedStyle?.(element)
+  const paddingX = styles ? Number.parseFloat(styles.paddingLeft) + Number.parseFloat(styles.paddingRight) : 0
+  const paddingY = styles ? Number.parseFloat(styles.paddingTop) + Number.parseFloat(styles.paddingBottom) : 0
+  const width = (element.clientWidth || 0) - (Number.isFinite(paddingX) ? paddingX : 0)
+  const height = (element.clientHeight || 0) - (Number.isFinite(paddingY) ? paddingY : 0)
+  if (width > 0) stageViewport.value = { width, height: Math.max(0, height) }
+}
+
+let stageViewportObserver: ResizeObserver | null = null
+watch(stageScrollRef, (element) => {
+  stageViewportObserver?.disconnect()
+  stageViewportObserver = null
+  if (!element) return
+  measureStageViewport()
+  if (typeof ResizeObserver === "undefined") return
+  stageViewportObserver = new ResizeObserver(() => measureStageViewport())
+  stageViewportObserver.observe(element)
+}, { flush: "post" })
+onBeforeUnmount(() => {
+  stageViewportObserver?.disconnect()
+  stageViewportObserver = null
+})
+
+watch(rendererZoom, (next) => {
+  if (!zoomMode.value) return
+  void pptxDocument.setZoom(Math.min(400, Math.max(25, next)))
+})
+
+// Presentation mode letterboxes from the stage width; leave a viewport-fitting
+// browse preset behind so the letterbox is not scaled twice.
+watch(isPresent, (present) => {
+  if (present && zoomMode.value) {
+    zoomMode.value = null
+    void pptxDocument.setZoom(100)
+  }
+})
+
 const state = computed<ViewerState>(() => {
   switch (pptxDocument.state.value) {
     case "error": return "error"
@@ -682,6 +744,16 @@ const slideFailure = computed(() => pptxDocument.slideError.value)
 const isEncryptedError = computed(
   () => state.value === "error" && error.value?.code === "UNSUPPORTED_CONTENT",
 )
+/** Upstream error card copy; core archive failures carry Chinese source text. */
+const errorDisplayMessage = computed(() => {
+  const current = error.value
+  if (!current) return ""
+  const locale = (props.locale ?? "en").toLowerCase()
+  if (!locale.startsWith("zh") && current.code === "INVALID_SOURCE") {
+    return "The file is neither an OOXML PowerPoint presentation (.pptx) nor a legacy PowerPoint compound document (.ppt)."
+  }
+  return current.message
+})
 const slideCount = computed(() => document.value?.slides.length ?? 0)
 
 function onPageChange(page: number): void {
@@ -865,7 +937,7 @@ const stageStyle = computed(() => {
   // Browse mode shows the slide at its intrinsic size (upstream numeric zoom
   // 100%), capped to the stage width by CSS; present mode letterboxes instead.
   return {
-    "--pptx-slide-width": `${loaded.width}px`,
+    "--pptx-slide-width": `${zoomMode.value && modeStageWidth.value ? modeStageWidth.value : loaded.width}px`,
   }
 })
 
@@ -1528,8 +1600,38 @@ async function onStageClick(event: MouseEvent): Promise<void> {
   })
 }
 
-async function setZoom(value: number): Promise<void> {
+/** Bring the scaled slide into the visible part of the fixed-width stage. */
+function revealSlideStart(): void {
+  const wrap = stageScrollRef.value
+  const slide = wrap?.querySelector<HTMLElement>("[data-slide-index] > div > div")
+  if (!wrap || !slide) return
+  const styles = globalThis.getComputedStyle?.(wrap)
+  const paddingLeft = styles ? Number.parseFloat(styles.paddingLeft) || 0 : 0
+  const paddingRight = styles ? Number.parseFloat(styles.paddingRight) || 0 : 0
+  const available = wrap.clientWidth - paddingLeft - paddingRight
+  const wrapRect = wrap.getBoundingClientRect()
+  const slideRect = slide.getBoundingClientRect()
+  if (available <= 0 || slideRect.width <= 0) return
+  const desiredLeft = slideRect.width > available
+    ? wrapRect.left + paddingLeft
+    : wrapRect.left + paddingLeft + (available - slideRect.width) / 2
+  const next = Math.max(0, Math.round(wrap.scrollLeft + slideRect.left - desiredLeft))
+  if (next !== wrap.scrollLeft) wrap.scrollLeft = next
+}
+
+async function setZoom(value: number | PptxZoomMode): Promise<void> {
+  if (typeof value === "string") {
+    zoomMode.value = value
+    measureStageViewport()
+    await pptxDocument.setZoom(Math.min(400, Math.max(25, rendererZoom.value)))
+    await nextTick()
+    revealSlideStart()
+    return
+  }
+  zoomMode.value = null
   await pptxDocument.setZoom(Math.min(400, Math.max(25, value)))
+  await nextTick()
+  revealSlideStart()
 }
 
 function runSearch(): void {
@@ -1591,16 +1693,20 @@ function onViewerKeyCommand(command: ViewerKeyCommand): boolean {
     case "page-last":
       void invoke(() => goToSlide(Math.max((document.value?.slides.length ?? 1) - 1, 0)))
       return true
-    case "zoom-in":
-      if (zoom.value >= 400) return false
-      run(() => setZoom(zoom.value + 25))
+    case "zoom-in": {
+      const next = Math.round(displayZoom.value) + 25
+      if (next > 400) return false
+      run(() => setZoom(next))
       return true
-    case "zoom-out":
-      if (zoom.value <= 25) return false
-      run(() => setZoom(zoom.value - 25))
+    }
+    case "zoom-out": {
+      const next = Math.round(displayZoom.value) - 25
+      if (next < 25) return false
+      run(() => setZoom(next))
       return true
+    }
     case "zoom-reset":
-      if (zoom.value === 100) return false
+      if (Math.round(displayZoom.value) === 100 && zoomMode.value === null) return false
       run(() => setZoom(100))
       return true
     case "search":

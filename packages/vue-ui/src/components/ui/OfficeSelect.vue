@@ -45,10 +45,16 @@ export interface OfficeSelectProps {
   side?: OfficeSide
   align?: OfficeAlign
   sideOffset?: number
+  /** Displayed trigger text when it must differ from the selected option label. */
+  displayValue?: string
+  /** Extra classes merged on the value node. */
+  valueClass?: string
   /** Extra classes merged on the trigger. */
   class?: string
   /** Extra classes merged on the portalled content. */
   contentClass?: string
+  /** Theme attribute for the portalled content (the body has no office tokens). */
+  contentTheme?: string
 }
 
 const props = withDefaults(defineProps<OfficeSelectProps>(), {
@@ -64,8 +70,11 @@ const props = withDefaults(defineProps<OfficeSelectProps>(), {
   side: "bottom",
   align: "start",
   sideOffset: 4,
+  displayValue: undefined,
+  valueClass: "",
   class: "",
   contentClass: "",
+  contentTheme: undefined,
 })
 
 const emit = defineEmits<{
@@ -74,6 +83,9 @@ const emit = defineEmits<{
 }>()
 
 const portalTarget = useOfficePortalTarget()
+// The DOM-free component renderer has no `document.body`; render the popup in
+// place there instead of teleporting into an undefined parent.
+const canPortal = typeof document !== "undefined" && Boolean(document.body)
 
 interface NormalizedGroup {
   kind: "group"
@@ -129,17 +141,26 @@ const triggerClasses = computed(() =>
       data-slot="select-trigger"
     >
       <slot name="prefix" />
-      <SelectValue class="office-select__value" :placeholder="props.placeholder" />
+      <span
+        v-if="props.displayValue !== undefined"
+        :class="officeClass('office-select__value', props.valueClass)"
+      >{{ props.displayValue }}</span>
+      <SelectValue
+        v-else
+        :class="officeClass('office-select__value', props.valueClass)"
+        :placeholder="props.placeholder"
+      />
       <SelectIcon class="office-select__icon">
         <OfficeIcon name="chevron-down" />
       </SelectIcon>
     </SelectTrigger>
-    <SelectPortal :to="portalTarget ?? undefined">
+    <SelectPortal :to="portalTarget ?? undefined" :disabled="!canPortal">
       <SelectContent
         :class="officeClass('office-ui', 'office-select__content', props.contentClass)"
         :side="props.side"
         :align="props.align"
         :side-offset="props.sideOffset"
+        :data-office-theme="props.contentTheme"
         position="popper"
         data-slot="select-content"
       >
