@@ -7,6 +7,7 @@ import ts from "../../packages/xlsx-core/node_modules/typescript/lib/typescript.
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const GRID_DOM_PATH = path.join(ROOT, "packages/vue-xlsx/src/components/grid-dom.ts");
+const GRID_PAINT_PATH = path.join(ROOT, "packages/vue-xlsx/src/components/grid-paint.ts");
 const RICH_TEXT_LAYOUT_PATH = path.join(ROOT, "packages/vue-xlsx/src/components/rich-text-layout.ts");
 
 function dataUrl(source) {
@@ -20,14 +21,21 @@ function dataUrl(source) {
 }
 
 // `grid-dom` shares the superscript/subscript scale with the rich-text layout
-// helper. A data-URL module cannot resolve a relative specifier, so the import
-// is pointed at the transpiled helper (the only runtime import in the module).
+// helper and the cell font stack with the paint helpers. A data-URL module
+// cannot resolve a relative specifier, so both imports are pointed at the
+// transpiled modules (the only runtime imports in the module).
 const richTextUrl = dataUrl(readFileSync(RICH_TEXT_LAYOUT_PATH, "utf8"));
+const gridPaintUrl = dataUrl(readFileSync(GRID_PAINT_PATH, "utf8"));
 const gridDomUrl = dataUrl(
-  readFileSync(GRID_DOM_PATH, "utf8").replace(
-    /from "\.\/rich-text-layout"/,
-    `from ${JSON.stringify(richTextUrl)}`,
-  ),
+  readFileSync(GRID_DOM_PATH, "utf8")
+    .replace(
+      /from "\.\/rich-text-layout"/,
+      `from ${JSON.stringify(richTextUrl)}`,
+    )
+    .replace(
+      /from "\.\/grid-paint"/,
+      `from ${JSON.stringify(gridPaintUrl)}`,
+    ),
 );
 const dom = await import(gridDomUrl);
 
@@ -103,7 +111,7 @@ test("a resolved canvas cell style becomes the same DOM background, font and ali
   assert.equal(css.color, "#c00000");
   assert.equal(css.fontWeight, "700");
   assert.equal(css.fontStyle, "italic");
-  assert.equal(css.fontFamily, "\"Calibri\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif");
+  assert.equal(css.fontFamily, "\"Calibri\", \"Carlito\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif");
   assert.equal(css.fontSize, "16px");
   assert.equal(css.lineHeight, "20px");
   assert.equal(css.display, "flex");

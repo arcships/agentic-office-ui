@@ -25,7 +25,7 @@ const { XlsxGrid, useXlsxViewerController } = await importFromDemo(
 );
 
 // Grid chrome the assertions below are written against.
-const ROW_HEADER_WIDTH = 48;
+const ROW_HEADER_WIDTH = 40;
 const HEADER_HEIGHT = 24;
 const VIEWPORT = { height: 600, width: 1_600 };
 const HANDLE = 7;

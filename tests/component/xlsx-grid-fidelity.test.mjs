@@ -68,7 +68,7 @@ const drawTextModule = await loadTsModule([
   "function resolveIconGeometry() { return __iconGeometry; }",
   "export function setIconGeometry(value) { __iconGeometry = value; }",
   `import { wrapRichTextRuns, measureRichTextSegments, richTextBaselineOffset, richTextFontScale } from "${dataUrl(RICH_TEXT_LAYOUT_SOURCE)}";`,
-  `import { resolveRotatedTextBounds, resolveRotatedTextCenter, resolveRotatedTextFitWidth, resolveShrinkToFitFontSize } from "${dataUrl(PAINT_SOURCE)}";`,
+  `import { resolveRotatedTextBounds, resolveRotatedTextCenter, resolveRotatedTextFitWidth, resolveShrinkToFitFontSize, cellFontStack } from "${dataUrl(PAINT_SOURCE)}";`,
   "function resolveWorkbookColor(color) { return color?.rgb ? `#${String(color.rgb).slice(2)}` : null; }",
   gridFunctionText("truncateText"),
   gridFunctionText("wrapCellText"),
@@ -87,10 +87,13 @@ const { truncateRichTextRuns, wrapRichTextRuns } = richTextModule;
 const {
   MAX_CANVAS_AREA_PX,
   MAX_CANVAS_DIMENSION_PX,
+  cellFontStack,
   intersectsViewport,
   readDevicePixelRatio,
   resolveAxisResizeSize,
   resolveCanvasPixelRatio,
+  resolveCellFontFamily,
+  resolveGeneralAlignment,
   resolveOverflowTextWidth,
 } = paintModule;
 const {
@@ -399,4 +402,55 @@ test("XlsxGrid wires merged clipping, overflow, icon layout, DPR and zoom into p
 
   assert.match(GRID_SOURCE, /resolveAxisResizeSize\(/);
   assert.doesNotMatch(GRID_SOURCE, /Math\.max\(0\.5, zoomScale\.value \/ 100\)/);
+});
+
+test("Excel's General alignment right-aligns numbers and centres booleans", () => {
+  assert.equal(resolveGeneralAlignment("number"), "right", "a number right-aligns in a General cell");
+  assert.equal(resolveGeneralAlignment("boolean"), "center", "booleans centre like Excel");
+  assert.equal(resolveGeneralAlignment("error"), "center", "error values centre like Excel");
+  assert.equal(resolveGeneralAlignment("text"), "left", "text and untyped values stay left");
+});
+
+test("unstyled cells paint with the workbook's Normal font, not the UI stack", () => {
+  const sheet = {
+    namedCellStyleByName: { Normal: { font: { name: "Calibri", size: 11 } } },
+    styleById: { 0: { font: { name: "Calibri", scheme: "minor", size: 11 } } },
+    themePalette: { minorLatinFont: "Aptos" },
+  };
+  assert.equal(resolveCellFontFamily("Arial", sheet), "Arial", "an explicit cell font wins");
+  assert.equal(resolveCellFontFamily(undefined, sheet), "Calibri", "the Normal style supplies the default family");
+  assert.equal(
+    resolveCellFontFamily(undefined, { ...sheet, namedCellStyleByName: {} }),
+    "Calibri",
+    "style 0 is the fallback when the Normal style is not parsed",
+  );
+  assert.equal(
+    resolveCellFontFamily("  ", { themePalette: { minorLatinFont: "Aptos" } }),
+    "Aptos",
+    "the theme's minor Latin font is the last workbook signal",
+  );
+  assert.equal(resolveCellFontFamily(undefined, null), "Segoe UI", "a sheet without fonts keeps the UI stack");
+
+  assert.equal(
+    cellFontStack("Calibri"),
+    '"Calibri", "Carlito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    "Calibri lists its metric clone so a host with only Carlito measures the same",
+  );
+  assert.equal(
+    cellFontStack("Aptos"),
+    '"Aptos", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    "a family without a metric clone keeps the plain stack",
+  );
+});
+
+test("the grid repaints once the workbook's cell fonts are usable", () => {
+  // A canvas keeps whichever face was installed when it painted, so the grid has
+  // to ask for the workbook font and repaint; otherwise the first frame keeps
+  // the host's fallback advances.
+  assert.match(GRID_SOURCE, /async function repaintAfterCellFonts\(/);
+  assert.match(GRID_SOURCE, /const family = JSON\.stringify\(defaultCellFontFamily\(activeSheet\.value\)\);/);
+  assert.match(GRID_SOURCE, /fonts\.load\(`\$\{style\} \$\{weight\} 12px \$\{family\}`\)/);
+  assert.match(GRID_SOURCE, /await Promise\.allSettled\(requests\)[\s\S]{0,120}schedulePaint\(\)/);
+  assert.match(GRID_SOURCE, /void repaintAfterCellFonts\(\);/);
+  assert.match(GRID_SOURCE, /watch\(\s*\(\) => defaultCellFontFamily\(activeSheet\.value\)/);
 });

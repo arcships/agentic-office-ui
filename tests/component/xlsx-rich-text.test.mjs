@@ -180,7 +180,7 @@ const drawTextModule = await import(dataUrl([
   "let __iconGeometry = null;",
   "function resolveIconGeometry() { return __iconGeometry; }",
   `import { wrapRichTextRuns, measureRichTextSegments, richTextBaselineOffset, richTextFontScale } from "${dataUrl(readFileSync(RICH_TEXT_LAYOUT_PATH, "utf8"))}";`,
-  `import { resolveRotatedTextBounds, resolveRotatedTextCenter, resolveRotatedTextFitWidth, resolveShrinkToFitFontSize } from "${dataUrl(GRID_PAINT_SOURCE)}";`,
+  `import { resolveRotatedTextBounds, resolveRotatedTextCenter, resolveRotatedTextFitWidth, resolveShrinkToFitFontSize, cellFontStack } from "${dataUrl(GRID_PAINT_SOURCE)}";`,
   "function resolveWorkbookColor(color) {",
   "  const value = color?.rgb;",
   "  if (!value) return null;",

@@ -61,10 +61,11 @@ import {
 } from "./rich-text";
 import {
   measureColumnCharacterWidthPx,
+  measureOfficeDigitWidthPt,
   MIN_COL_WIDTH_PX,
   MIN_ROW_HEIGHT_PX,
-  sheetColumnWidthToPixels,
-  resolveWorksheetDefaultColumnWidthPixels,
+  resolveOfficeColumnWidthPixels,
+  resolveOfficeDefaultColumnWidthPixels,
   resolveWorksheetDefaultRowHeightPixels,
 } from "./column-width";
 import {
@@ -125,6 +126,11 @@ export type WorkbookSheetState = {
    */
   freezePanes?: XlsxFreezePanes | null;
   columnWidthCharacterWidthPx?: number;
+  /**
+   * Widest digit of the workbook's default font, in points. A stored column
+   * width counts those digits, so every stored-width conversion needs it.
+   */
+  columnDigitWidthPt?: number;
   colWidthOverridesPx: Record<number, number>;
   colStyleIds: Record<number, number>;
   conditionalFormatRules: XlsxConditionalFormatRule[];
@@ -850,13 +856,19 @@ export function parseSheetState(
     options?.defaultFont?.family,
     options?.defaultFont?.sizePt
   );
+  // Column widths are stored in characters of the default font and Excel lays
+  // them out in points, so the grid needs the digit width in points as well as
+  // the pixel advance above.
+  const columnDigitWidthPt = measureOfficeDigitWidthPt(
+    options?.defaultFont?.family,
+    options?.defaultFont?.sizePt
+  );
 
   const defaultRowHeight = Number(sheetFormatNode?.getAttribute("defaultRowHeight") ?? 15);
-  const defaultColWidth = Number(
-    sheetFormatNode?.getAttribute("defaultColWidth")
-    ?? sheetFormatNode?.getAttribute("baseColWidth")
-    ?? 8.43
-  );
+  const defaultColWidthPx = resolveOfficeDefaultColumnWidthPixels({
+    baseColWidth: Number(sheetFormatNode?.getAttribute("baseColWidth") ?? Number.NaN),
+    defaultColWidth: Number(sheetFormatNode?.getAttribute("defaultColWidth") ?? Number.NaN),
+  }, columnDigitWidthPt);
   const rawZoomScale = Number(
     sheetViewNode?.getAttribute("zoomScale")
     ?? sheetViewNode?.getAttribute("zoomScaleNormal")
@@ -971,7 +983,7 @@ export function parseSheetState(
     for (let col = min; col <= Math.min(max, maxMetadataCol); col += 1) {
       if (col >= 0) {
         if (Number.isFinite(width)) {
-          const widthPx = sheetColumnWidthToPixels(width, columnWidthCharacterWidthPx);
+          const widthPx = resolveOfficeColumnWidthPixels(width, columnDigitWidthPt);
           colWidthOverridesPx[col] = widthPx;
         }
         if (Number.isFinite(styleId)) {
@@ -989,13 +1001,14 @@ export function parseSheetState(
     freezePanes,
     richTextCells,
     columnWidthCharacterWidthPx,
+    columnDigitWidthPt,
     colWidthOverridesPx,
     colStyleIds,
     conditionalFormatRules,
     dataValidations,
     hyperlinks,
     comments,
-    defaultColWidthPx: sheetColumnWidthToPixels(defaultColWidth, columnWidthCharacterWidthPx),
+    defaultColWidthPx,
     defaultRowHeightPx: Math.max(MIN_ROW_HEIGHT_PX, Math.round(defaultRowHeight * 1.33)),
     hasHorizontalMerges,
     hasVerticalMerges,

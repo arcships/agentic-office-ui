@@ -12,8 +12,8 @@ import {
   parseWorkbookImageAssets,
   parseWorkbookStructureAssets,
   normalizeWorkbookTableMetadata,
-  resolveSheetColumnWidthPixels,
-  resolveWorksheetDefaultColumnWidthPixels,
+  resolveOfficeColumnWidthPixels,
+  resolveOfficeDefaultColumnWidthPixels,
   resolveWorksheetDefaultRowHeightPixels,
   resolveWorksheetMergeMetadata,
   resolveRichTextRuns,
@@ -57,7 +57,6 @@ import {
 import type { XlsxWorkerErrorCode } from "./worker-client";
 
 const DEFAULT_ROW_HEIGHT = 24;
-const DEFAULT_COL_WIDTH = 80;
 const DEFAULT_ZOOM_SCALE = 100;
 const FORMULA_COUNT_THRESHOLD = 1000;
 const MIN_ROW_HEIGHT_PX = 16;
@@ -553,11 +552,12 @@ function buildSheetList(
       ...sheetState,
       ...mergeMetadata
     };
-    const defaultColWidthPx = resolveWorksheetDefaultColumnWidthPixels(
-      worksheet,
-      sheetState?.columnWidthCharacterWidthPx,
-      sheetState?.defaultColWidthPx ?? DEFAULT_COL_WIDTH
-    );
+    // The parsed sheet state is authoritative for the default width: the engine
+    // reports Excel's synthetic 8.43 for sheets without an explicit
+    // `defaultColWidth`, while the XML's `baseColWidth` is what Excel lays out.
+    // Without a parsed state Excel's own default (8 characters) applies.
+    const defaultColWidthPx = sheetState?.defaultColWidthPx
+      ?? resolveOfficeDefaultColumnWidthPixels(null, sheetState?.columnDigitWidthPt);
     const defaultRowHeightPx = resolveWorksheetDefaultRowHeightPixels(
       worksheet,
       sheetState?.defaultRowHeightPx ?? DEFAULT_ROW_HEIGHT
@@ -570,7 +570,7 @@ function buildSheetList(
     const resolveColumnWidthPx = (col: number) => {
       const width = worksheet.getColumnWidth(col);
       if (width !== undefined && width !== null) {
-        return resolveSheetColumnWidthPixels(width, sheetState?.columnWidthCharacterWidthPx);
+        return resolveOfficeColumnWidthPixels(width, sheetState?.columnDigitWidthPt);
       }
 
       return sheetState?.colWidthOverridesPx?.[col] ?? defaultColWidthPx;
@@ -597,6 +597,7 @@ function buildSheetList(
         cellStyleIds: sheetState?.cellStyleIds,
         cellTextLayouts: hasCellTextLayouts(sheetState?.cellTextLayouts),
         columnWidthCharacterWidthPx: sheetState?.columnWidthCharacterWidthPx,
+        columnDigitWidthPt: sheetState?.columnDigitWidthPt,
         colCount: 0,
         richTextCells: hasRichTextCells(sheetState?.richTextCells),
         colStyleIds: sheetState?.colStyleIds ?? {},
@@ -674,6 +675,7 @@ function buildSheetList(
       cellStyleIds: sheetState?.cellStyleIds,
       cellTextLayouts: hasCellTextLayouts(sheetState?.cellTextLayouts),
       columnWidthCharacterWidthPx: sheetState?.columnWidthCharacterWidthPx,
+      columnDigitWidthPt: sheetState?.columnDigitWidthPt,
       colCount: visibleCols.length,
       richTextCells: hasRichTextCells(sheetState?.richTextCells),
       colStyleIds: sheetState?.colStyleIds ?? {},

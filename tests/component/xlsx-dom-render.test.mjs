@@ -42,7 +42,7 @@ const { XlsxGrid, XlsxViewer, useXlsxViewerController } = await importFromDemo(
   "@arcships/vue-xlsx",
 );
 
-const ROW_HEADER_WIDTH = 48;
+const ROW_HEADER_WIDTH = 40;
 const HEADER_HEIGHT = 24;
 const VIEWPORT = { height: 600, width: 1_600 };
 
@@ -334,7 +334,7 @@ test("DOM cells reuse the canvas style resolution for fonts, fills, alignment an
   assert.equal(style.color, "#c00000");
   assert.equal(style.fontWeight, "700");
   assert.equal(style.fontStyle, "italic");
-  assert.equal(style.fontFamily, "\"Calibri\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif");
+  assert.equal(style.fontFamily, "\"Calibri\", \"Carlito\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif");
   assert.equal(style.fontSize, "20px", "15 pt at 96 dpi, zoomed to 100%");
   assert.equal(style.justifyContent, "flex-end");
   assert.equal(style.alignItems, "center");
