@@ -310,6 +310,14 @@ export interface OfficeDocxMessages {
     exportTitle: string
     edits: string
     toggleTheme: string
+    togglePages: string
+    useDarkDocument: string
+    useLightDocument: string
+    showTrackedChanges: string
+    switchToEditMode: string
+    switchToReadOnly: string
+    importDocx: string
+    downloadDocx: string
     find: string
     undo: string
     redo: string
@@ -2007,6 +2015,14 @@ export const officeMessagesEn: OfficeMessages = {
       exportTitle: "Export DOCX",
       edits: "Edits",
       toggleTheme: "Toggle document theme",
+      togglePages: "Toggle pages",
+      useDarkDocument: "Use dark document",
+      useLightDocument: "Use light document",
+      showTrackedChanges: "Show tracked changes",
+      switchToEditMode: "Switch to edit mode",
+      switchToReadOnly: "Switch to read-only",
+      importDocx: "Import DOCX",
+      downloadDocx: "Download DOCX",
       find: "Find and replace",
       undo: "Undo (⌘Z)",
       redo: "Redo (⇧⌘Z)",
@@ -3526,6 +3542,14 @@ export const officeMessagesZhCN: OfficeMessages = {
       exportTitle: "导出 DOCX",
       edits: "修订",
       toggleTheme: "切换文档主题",
+      togglePages: "切换页面",
+      useDarkDocument: "使用深色文档",
+      useLightDocument: "使用浅色文档",
+      showTrackedChanges: "显示修订",
+      switchToEditMode: "切换到编辑模式",
+      switchToReadOnly: "切换到只读",
+      importDocx: "导入 DOCX",
+      downloadDocx: "下载 DOCX",
       find: "查找和替换",
       undo: "撤销 (⌘Z)",
       redo: "重做 (⇧⌘Z)",

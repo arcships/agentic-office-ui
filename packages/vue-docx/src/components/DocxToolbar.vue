@@ -10,111 +10,37 @@
             class="docx-toolbar-btn"
             :class="showThumbnails ? 'active' : undefined"
             data-testid="editor-toggle-thumbnails"
-            :aria-label="m.docx.toolbar.sidebarToggle"
+            :aria-label="m.docx.editor.togglePages"
             :aria-pressed="showThumbnails"
-            :title="m.docx.toolbar.pageThumbnails"
+            :title="m.docx.editor.togglePages"
             @click="emit('toggleThumbnails')"
           >
             <OfficeIcon name="columns-2" />
           </OfficeButton>
-          <span class="docx-toolbar-filename" :title="controller.fileName || 'document.docx'">
-            {{ controller.fileName || "document.docx" }}
+          <span class="docx-toolbar-page-label" data-testid="docx-editor-page-current">
+            Page {{ currentPage ?? 1 }} of {{ totalPages || "-" }}
           </span>
-          <OfficePageControl
-            class="docx-toolbar-page-control"
-            :model-value="currentPage ?? 1"
-            :total-pages="totalPages ?? 0"
-            :native-input="true"
-            input-test-id="docx-editor-page-current"
-            @update:model-value="emit('selectPage', $event)"
-          />
         </OfficeToolbarGroup>
       </template>
 
       <template #trailing>
         <OfficeToolbarGroup gap="sm" class="docx-toolbar-topbar__actions">
+          <!-- Transient host content (the find bar); empty by default. -->
           <slot name="find" />
-          <OfficeButton
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            data-testid="editor-find-toggle"
-            :class="findOpen ? 'active' : undefined"
-            :aria-pressed="findOpen"
-            :aria-label="m.docx.editor.find"
-            :title="m.docx.editor.find"
-            @click="emit('toggleFind')"
-          >
-            <OfficeIcon name="search" />
-          </OfficeButton>
-          <OfficeButton
-            variant="outline"
-            size="sm"
-            class="docx-toolbar-toggle"
-            :aria-pressed="controller.showTrackedChanges"
-            :label="m.docx.editor.edits"
-            :title="m.docx.toolbar.trackedChanges"
-            @click="controller.toggleShowTrackedChanges()"
-          >{{ m.docx.editor.edits }}</OfficeButton>
-          <label class="docx-toolbar-revision" :title="m.docx.toolbar.revisionDisplay">
-            <select
-              data-testid="editor-revision-display"
-              class="office-ui docx-toolbar-select docx-toolbar-select-sm"
-              :value="controller.revisionDisplay"
-              :aria-label="m.docx.toolbar.revisionDisplay"
-              @change="onRevisionDisplayChange"
-            >
-              <option value="inline">{{ m.docx.toolbar.revisionDisplayInline }}</option>
-              <option value="balloons">{{ m.docx.toolbar.revisionDisplayBalloons }}</option>
-              <option value="none">{{ m.docx.toolbar.revisionDisplayNone }}</option>
-            </select>
-          </label>
-          <OfficeButton
-            variant="outline"
-            size="sm"
-            class="docx-toolbar-toggle"
-            :aria-pressed="controller.showComments"
-            :label="m.docx.toolbar.comments"
-            :title="m.docx.toolbar.comments"
-            @click="controller.toggleShowComments()"
-          >{{ m.docx.toolbar.comments }}</OfficeButton>
-          <OfficeButton
-            variant="outline"
-            size="xs"
-            class="docx-toolbar-action"
-            data-testid="editor-accept-all-changes"
-            :title="m.docx.editor.acceptAllTitle"
-            :disabled="readOnly || !hasTrackedChanges"
-            @click="controller.acceptAllTrackedChanges()"
-          >
-            <OfficeIcon name="check" />
-            <span>{{ m.docx.editor.acceptAll }}</span>
-          </OfficeButton>
-          <OfficeButton
-            variant="outline"
-            size="xs"
-            class="docx-toolbar-action"
-            data-testid="editor-reject-all-changes"
-            :title="m.docx.editor.rejectAllTitle"
-            :disabled="readOnly || !hasTrackedChanges"
-            @click="controller.rejectAllTrackedChanges()"
-          >
-            <OfficeIcon name="x" />
-            <span>{{ m.docx.editor.rejectAll }}</span>
-          </OfficeButton>
-          <OfficeBadge v-if="readOnly" variant="secondary" size="sm" class="docx-toolbar-readonly">
-            {{ m.common.readOnly }}
-          </OfficeBadge>
           <OfficeIconButton
             variant="ghost"
             size="icon-sm"
             class="docx-toolbar-btn"
-            :label="m.docx.editor.toggleTheme"
-            :title="m.docx.editor.toggleTheme"
+            data-testid="editor-toggle-theme"
+            :label="controller.documentTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
+            :title="controller.documentTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
             :icon="controller.documentTheme === 'light' ? 'moon' : 'sun'"
             @click="controller.setDocumentTheme(controller.documentTheme === 'light' ? 'dark' : 'light')"
           />
-          <OfficeToolbarSeparator />
+
+        <OfficeToolbarSeparator />
+
+        <OfficeToolbarGroup gap="sm" class="docx-toolbar-zoom">
           <OfficeZoomControl
             :model-value="zoomPercent"
             :options="zoomSelectOptions"
@@ -125,44 +51,69 @@
             :label="m.docx.editor.zoom"
             @update:model-value="onZoomValue"
           />
-          <OfficeButton
-            data-testid="editor-new"
-            type="button"
-            variant="outline"
-            size="sm"
-            class="docx-toolbar-action"
-            :title="m.docx.editor.newTitle"
-            :disabled="readOnly && !controller.viewOnlyReason"
-            @click="controller.newDocument()"
-          >
-            <OfficeIcon name="file" />
-            <span>{{ m.docx.editor.new }}</span>
-          </OfficeButton>
-          <OfficeButton
+        </OfficeToolbarGroup>
+          <OfficeToolbarSeparator />
+          <OfficeIconButton
+            variant="ghost"
+            size="icon-sm"
+            class="docx-toolbar-btn"
+            data-testid="editor-toggle-tracked-changes"
+            :class="controller.showTrackedChanges ? 'active' : undefined"
+            :aria-pressed="controller.showTrackedChanges"
+            :label="m.docx.editor.showTrackedChanges"
+            :title="m.docx.editor.showTrackedChanges"
+            icon="file-text"
+            @click="controller.toggleShowTrackedChanges()"
+          />
+          <OfficeIconButton
+            variant="ghost"
+            size="icon-sm"
+            class="docx-toolbar-btn"
+            data-testid="editor-toggle-comments"
+            :class="controller.showComments ? 'active' : undefined"
+            :aria-pressed="controller.showComments"
+            :label="m.docx.toolbar.comments"
+            :title="m.docx.toolbar.comments"
+            icon="sticky-note"
+            @click="controller.toggleShowComments()"
+          />
+          <OfficeIconButton
+            v-if="canToggleReadOnly"
+            variant="ghost"
+            size="icon-sm"
+            class="docx-toolbar-btn"
+            data-testid="editor-toggle-readonly"
+            :class="readOnly ? 'active' : undefined"
+            :aria-pressed="readOnly"
+            :label="readOnly ? m.docx.editor.switchToEditMode : m.docx.editor.switchToReadOnly"
+            :title="readOnly ? m.docx.editor.switchToEditMode : m.docx.editor.switchToReadOnly"
+            :icon="readOnly ? 'file-text' : 'lock'"
+            @click="emit('update:readOnly', !readOnly)"
+          />
+          <OfficeToolbarSeparator />
+          <OfficeIconButton
+            variant="ghost"
+            size="icon-sm"
+            class="docx-toolbar-btn"
             data-testid="editor-import"
-            type="button"
-            variant="outline"
-            size="sm"
-            class="docx-toolbar-action"
+            :label="m.docx.editor.importDocx"
             :title="m.docx.editor.importTitle"
             :disabled="readOnly && !controller.viewOnlyReason"
+            icon="upload"
             @click="onImport"
-          >
-            <OfficeIcon name="upload" />
-            <span>{{ m.docx.editor.import }}</span>
-          </OfficeButton>
+          />
           <!-- Export stays a native action: it never gets a disabled attribute,
                even while the document is read-only. -->
           <button
             data-testid="editor-export"
             type="button"
-            class="office-ui office-button office-button--default office-button--size-sm docx-toolbar-action docx-toolbar-action--primary"
+            class="office-ui office-button office-button--ghost office-button--size-icon-sm docx-toolbar-btn"
+            :aria-label="m.docx.editor.downloadDocx"
             :title="m.docx.editor.exportTitle"
             @click="controller.exportDocx()"
           >
             <span class="office-button__content">
               <OfficeIcon name="download" />
-              <span>{{ m.docx.editor.export }}</span>
             </span>
           </button>
         </OfficeToolbarGroup>
@@ -194,6 +145,76 @@
             @click="controller.redo()"
           >
             <OfficeIcon name="redo-2" />
+          </OfficeButton>
+        </OfficeToolbarGroup>
+
+        <OfficeToolbarSeparator />
+
+        <!-- Host-facing actions: the reference editor has no row for these, so
+             they stay in the formatting row until the demo page hosts them. -->
+        <OfficeToolbarGroup gap="sm" class="docx-toolbar-host-actions">
+          <OfficeButton
+            variant="ghost"
+            size="icon-sm"
+            class="docx-toolbar-btn"
+            data-testid="editor-find-toggle"
+            :class="findOpen ? 'active' : undefined"
+            :aria-pressed="findOpen"
+            :aria-label="m.docx.editor.find"
+            :title="m.docx.editor.find"
+            @click="emit('toggleFind')"
+          >
+            <OfficeIcon name="search" />
+          </OfficeButton>
+          <label class="docx-toolbar-revision" :title="m.docx.toolbar.revisionDisplay">
+            <select
+              data-testid="editor-revision-display"
+              class="office-ui docx-toolbar-select docx-toolbar-select-sm"
+              :value="controller.revisionDisplay"
+              :aria-label="m.docx.toolbar.revisionDisplay"
+              @change="onRevisionDisplayChange"
+            >
+              <option value="inline">{{ m.docx.toolbar.revisionDisplayInline }}</option>
+              <option value="balloons">{{ m.docx.toolbar.revisionDisplayBalloons }}</option>
+              <option value="none">{{ m.docx.toolbar.revisionDisplayNone }}</option>
+            </select>
+          </label>
+          <OfficeButton
+            variant="outline"
+            size="xs"
+            class="docx-toolbar-action"
+            data-testid="editor-accept-all-changes"
+            :title="m.docx.editor.acceptAllTitle"
+            :disabled="readOnly || !hasTrackedChanges"
+            @click="controller.acceptAllTrackedChanges()"
+          >
+            <OfficeIcon name="check" />
+            <span>{{ m.docx.editor.acceptAll }}</span>
+          </OfficeButton>
+          <OfficeButton
+            variant="outline"
+            size="xs"
+            class="docx-toolbar-action"
+            data-testid="editor-reject-all-changes"
+            :title="m.docx.editor.rejectAllTitle"
+            :disabled="readOnly || !hasTrackedChanges"
+            @click="controller.rejectAllTrackedChanges()"
+          >
+            <OfficeIcon name="x" />
+            <span>{{ m.docx.editor.rejectAll }}</span>
+          </OfficeButton>
+          <OfficeButton
+            data-testid="editor-new"
+            type="button"
+            variant="outline"
+            size="sm"
+            class="docx-toolbar-action"
+            :title="m.docx.editor.newTitle"
+            :disabled="readOnly && !controller.viewOnlyReason"
+            @click="controller.newDocument()"
+          >
+            <OfficeIcon name="file" />
+            <span>{{ m.docx.editor.new }}</span>
           </OfficeButton>
         </OfficeToolbarGroup>
 
@@ -753,6 +774,8 @@ const props = withDefaults(
     controller: DocxEditorController
     zoom?: number
     readOnly?: boolean
+    /** Host opted into switching read-only from the toolbar. */
+    canToggleReadOnly?: boolean
     showThumbnails?: boolean
     currentPage?: number
     totalPages?: number
@@ -771,6 +794,7 @@ const emit = defineEmits<{
   (e: "toggleThumbnails"): void
   (e: "selectPage", page: number): void
   (e: "toggleFind"): void
+  (e: "update:readOnly", value: boolean): void
 }>()
 
 const toolbarTheme = computed(() => props.theme ?? props.controller.documentTheme)
@@ -1240,6 +1264,13 @@ function onImport(): void {
 .docx-toolbar-topbar :deep(.office-toolbar__trailing) {
   flex: 0 1 auto;
 }
+.docx-toolbar-page-label {
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--office-foreground, #111827);
+}
+
 .docx-toolbar-topbar__leading {
   flex: 1 1 auto;
   min-inline-size: 0;

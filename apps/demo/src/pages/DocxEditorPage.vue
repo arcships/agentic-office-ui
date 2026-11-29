@@ -21,7 +21,9 @@
         v-if="editor"
         :editor="editor"
         :editable="!isReadOnly"
+        :can-toggle-read-only="true"
         :show-toolbar="true"
+        @update:editable="isReadOnly = !$event"
         :is-dark="isDark"
         style="height: 702px;"
       />

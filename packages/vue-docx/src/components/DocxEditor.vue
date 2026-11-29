@@ -21,6 +21,7 @@
       :theme="isDarkTheme ? 'dark' : 'light'"
       :zoom="zoomPercent"
       :read-only="interactionLocked"
+      :can-toggle-read-only="canToggleReadOnly"
       :show-thumbnails="thumbnailPanelVisible"
       :show-style-preview="showStylePreview"
       :current-page="currentPage"
@@ -30,6 +31,7 @@
       @toggle-thumbnails="thumbnailPanelVisible = !thumbnailPanelVisible"
       @select-page="onSelectPage($event - 1)"
       @toggle-find="find.toggleFind()"
+      @update:read-only="emit('update:editable', !$event)"
     >
       <template #find>
         <OfficeFindBar
@@ -271,6 +273,8 @@ const props = withDefaults(
     model?: import("@arcships/docx-core").DocModel
     className?: string
     editable?: boolean
+    /** Show the toolbar's read-only switch; requires a `v-model:editable` host. */
+    canToggleReadOnly?: boolean
     showToolbar?: boolean
     showThumbnails?: boolean
     /**
@@ -330,6 +334,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   (event: "load-error", error: Error): void
   (event: "update:isDark", isDark: boolean): void
+  (event: "update:editable", editable: boolean): void
   /**
    * A link card action asked to open `href`. External URLs are opened by the
    * editor; internal `#bookmark` targets are host navigation, so the host can
