@@ -834,6 +834,15 @@ defineExpose({
 </script>
 
 <style scoped>
+/* Route-level inset: the reference viewer toolbar is 90 px tall at the 390 px
+   route (two 28 px rows plus the wrap gap). Scoped to the composed viewer so
+   the standalone toolbar surface keeps its own intrinsic height. */
+@media (max-width: 480px) {
+  .docx-viewer .docx-viewer-toolbar {
+    padding-block: 10px;
+  }
+}
+
 .docx-viewer {
   --docx-border: #e4e4e7;
   --docx-foreground: #18181b;

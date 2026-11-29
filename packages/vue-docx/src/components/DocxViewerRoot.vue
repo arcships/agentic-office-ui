@@ -191,7 +191,12 @@ const SCROLL_MEASUREMENT_DEBOUNCE_MS = 80
 const SPREAD_COLUMN_GAP = 24
 /** Ignore sub-pixel drift so single-page snapping cannot fight smooth scrolling. */
 const SINGLE_PAGE_SNAP_TOLERANCE_PX = 8
-const PAGE_SIDE_PADDING = 48
+/**
+ * Extra horizontal room around the paper. Zero: the reference route centres the
+ * paper in the scroll area and lets a page wider than the viewport start at the
+ * container's inline edge (390 px route: paper x = 17 = 16 px padding + border).
+ */
+const PAGE_SIDE_PADDING = 0
 // Shared empty list keeps hidden annotations allocation-free.
 const EMPTY_ANNOTATIONS: readonly never[] = []
 // The scroll container uses `padding: 24px 0`; page offsets are expressed in
@@ -1277,7 +1282,9 @@ const rootStyle = computed<Record<string, string>>(() => {
     overflowX: "auto",
     background: `var(--docx-surface-bg, ${theme.value === "dark" ? "#111827" : "#f4f4f5"})`,
     paddingBlock: `${props.surfacePaddingBlockPx ?? 24}px`,
-    paddingInline: "0",
+    // The reference route keeps an inline inset: at 390 px the paper starts at
+    // 17 px (16 px padding + border) instead of the container edge.
+    paddingInline: "16px",
     outline: isDragOver.value ? "3px dashed #2563eb" : "none",
   }
   return screenStyle

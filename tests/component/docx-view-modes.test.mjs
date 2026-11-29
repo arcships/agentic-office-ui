@@ -143,7 +143,9 @@ test("DOCX spread mode renders two pages side by side with their own page number
   );
   assert.equal(
     parseFloat(spacer.props.style.minWidth),
-    200 + 24 + 200 + 48,
+    200 + 24 + 200,
+    // No side padding: the reference paper starts at the scroll area's inline
+    // edge (390 px route: paper x = 17 = 16 px padding + border).
     "the scroll width covers the whole spread",
   );
   assert.deepEqual(mounted.warnings, []);
