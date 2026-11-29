@@ -608,3 +608,26 @@ test("the editor formula row is one container around the name box, fx and input"
     "the editor field clips its native control so it cannot paint over the grid",
   );
 });
+
+test("the lean editor row keeps the upstream pivot group and muted placeholder", () => {
+  const ribbon = readComponent("XlsxEditorRibbon");
+  assert.match(ribbon, /data-testid="xlsx-ribbon-insert-pivot"/, "the insert-pivot command renders");
+  assert.match(ribbon, /data-testid="xlsx-ribbon-pivot-fields"/, "the pivot-fields command renders");
+  assert.match(ribbon, /emit\('pivot', 'insert'\)/, "insert-pivot emits the host pivot event");
+  assert.match(ribbon, /emit\('pivot', 'fields'\)/, "pivot-fields emits the host pivot event");
+
+  const formula = readComponent("XlsxFormulaBar");
+  assert.match(
+    formula,
+    /\.xlsx-formula-bar--editor \.xlsx-formula-bar__formula-input::placeholder \{[^}]*color: color-mix\(in oklab, var\(--office-muted-foreground\) 72%, transparent\)/,
+    "the editor placeholder uses the upstream 72% muted token",
+  );
+
+  const viewer = readComponent("XlsxViewer");
+  assert.match(viewer, /'xlsx-viewer--editor': chromeVariant === 'editor'/, "the editor root carries its chrome marker");
+  assert.match(
+    viewer,
+    /\.xlsx-viewer--editor \.xlsx-viewer__body \{[^}]*min-height: 0/,
+    "the editor body can shrink so the sheet tabs stay visible at 390",
+  );
+});

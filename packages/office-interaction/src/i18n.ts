@@ -932,6 +932,10 @@ export interface OfficeXlsxMessages {
     doNotShrink: string
     /** Label of the editor sheet cluster. */
     sheets: string
+    /** Editor format row: pivot table command group. */
+    pivotControls: string
+    insertPivotTable: string
+    pivotFields: string
     readOnlyTitle: string
     numberFormats: {
       general: string
@@ -2588,6 +2592,9 @@ export const officeMessagesEn: OfficeMessages = {
       shrinkToFit: "Shrink to fit",
       doNotShrink: "Do not shrink",
       sheets: "Sheets",
+      pivotControls: "Pivot table controls",
+      insertPivotTable: "Insert pivot table",
+      pivotFields: "Pivot fields",
       readOnlyTitle: "Read-only mode",
       numberFormats: {
         general: "General",
@@ -2669,7 +2676,7 @@ export const officeMessagesEn: OfficeMessages = {
       activeCell: "Active cell",
       goToName: "Go to a cell, range or defined name",
       definedNames: "Defined names",
-      placeholder: "Enter a formula or value",
+      placeholder: "Select a cell, then enter a value or formula",
     },
     chart: {
       unsupported: "Unsupported chart type",
@@ -4125,6 +4132,9 @@ export const officeMessagesZhCN: OfficeMessages = {
       shrinkToFit: "缩小字体填充",
       doNotShrink: "不缩小字体",
       sheets: "工作表",
+      pivotControls: "透视表控件",
+      insertPivotTable: "插入透视表",
+      pivotFields: "透视表字段",
       readOnlyTitle: "只读模式",
       numberFormats: {
         general: "常规",

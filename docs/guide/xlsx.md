@@ -48,7 +48,7 @@ const controller = useXlsxViewerController({
 | `locale` | `string` | `"en"` | 界面文案与数字/日期默认区域；内置 `"en"`、`"zh-CN"` |
 | `documentLocale` | `string` | 跟随 `locale` | 单独覆盖数字/日期区域 |
 
-事件包括 `cellDoubleClick`、`upload`、`fileDrop`、`update:readOnly`、`toggleTheme`、`tabChange`、`update:activeTabIndex`、`load-deferred`、`deferred-resumed` 和 `deferred-cancel`。打印时 `@page` 尺寸取自活动工作表的 `pageSetup` 纸张与方向；图表工作表使用 16:9 的自适应高度。
+事件包括 `cellDoubleClick`、`upload`、`fileDrop`、`update:readOnly`、`toggleTheme`、`pivot`、`tabChange`、`update:activeTabIndex`、`load-deferred`、`deferred-resumed` 和 `deferred-cancel`。打印时 `@page` 尺寸取自活动工作表的 `pageSetup` 纸张与方向；图表工作表使用 16:9 的自适应高度。
 
 ### 拖放导入
 
@@ -72,7 +72,7 @@ const controller = useXlsxViewerController({
 
 额外命令（剪贴板、插入删除行列、图表/批注/超链接/表格/条件格式/数据验证/冻结窗格、页面设置、名称管理器、数字格式对话框、打印预览/分页预览）保留在上游本来就有的 app 行 `⋯` 溢出菜单中，位于 Download / Upload 之后；只读开关仍由宿主页面控制。因此默认闭合状态的产品区与参照页一致，额外能力不改变默认布局。
 
-透视表插入/字段按钮是已登记的产品缺口（`docs/design/viewer-editor-architecture.md` 中 `pivot` 为 `not planned`），因此上游格式行末尾的 pivot 簇不渲染；格式行与工作表/缩放行用显式换行保持上游的两行结构。
+上游格式行末尾的“插入透视表/透视表字段”按钮会照常渲染并触发 `pivot` 事件（`insert` / `fields`）；透视表编辑本身仍是已登记的产品缺口（`docs/design/viewer-editor-architecture.md` 中 `pivot` 为 `not planned`），由宿主监听事件决定是否提供编辑能力。格式行、工作表与缩放簇按上游 `flex-wrap` 自然换行。
 
 完整动作清单、状态矩阵与几何证据见 [design/xlsx-route-parity-242.md](../design/xlsx-route-parity-242.md)。
 

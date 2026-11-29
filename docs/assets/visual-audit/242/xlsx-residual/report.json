@@ -1,0 +1,47 @@
+{
+  "1440x900/light": {
+    "pixelDiffBeforePct": 6.25,
+    "pixelDiffAfterPct": 6.22,
+    "size": [
+      1406,
+      628
+    ]
+  },
+  "390x844/light": {
+    "pixelDiffBeforePct": 9.02,
+    "pixelDiffAfterPct": 13.49,
+    "size": [
+      356,
+      628
+    ],
+    "note": "The card diff rises because the subject now renders the sheet-tab strip inside the 628px card; the pinned reference clips its own strip below the card at 861px."
+  },
+  "1440x900/dark": {
+    "pixelDiffBeforePct": 11.53,
+    "pixelDiffAfterPct": 11.5,
+    "size": [
+      1406,
+      628
+    ]
+  },
+  "390x844/dark": {
+    "pixelDiffBeforePct": 15.93,
+    "pixelDiffAfterPct": 18.57,
+    "size": [
+      356,
+      628
+    ],
+    "note": "The card diff rises because the subject now renders the sheet-tab strip inside the 628px card; the pinned reference clips its own strip below the card at 861px."
+  },
+  "cardToFirstControlPx": {
+    "subject": 8.5,
+    "reference": 8.5,
+    "note": "Both routes start 8.5 CSS px below the card border (app bar vertical padding); no blank top band is present in the current master."
+  },
+  "tabsAt390": {
+    "subjectTop": 601,
+    "cardBottom": 628,
+    "visible": true,
+    "note": "Editor body min-height is 0 so the tab strip starts inside the clipped 628px card; the pinned reference clips its own tab strip at 861px."
+  }
+}

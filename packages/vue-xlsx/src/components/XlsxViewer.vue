@@ -2,7 +2,10 @@
   <div
     ref="viewerRef"
     class="xlsx-viewer"
-    :class="{ 'xlsx-viewer--print-preview': controller.isPrintPreviewOpen }"
+    :class="{
+      'xlsx-viewer--print-preview': controller.isPrintPreviewOpen,
+      'xlsx-viewer--editor': chromeVariant === 'editor',
+    }"
     data-testid="xlsx-viewer"
     :data-state="controller.isLoading ? 'loading' : controller.error || controller.sourceError ? 'error' : controller.isLoadDeferred ? 'deferred' : controller.activeSheet || controller.activeTab?.kind === 'chartsheet' ? 'ready' : 'empty'"
     :data-file-drop-active="isDragOver ? 'true' : undefined"
@@ -33,6 +36,7 @@
       :controller="controller"
       :is-dark="isDark ?? false"
       :read-only="effectiveReadOnly"
+      @pivot="emit('pivot', $event)"
     />
     <XlsxRibbon
       v-else-if="showRibbon"
@@ -419,6 +423,8 @@ const emit = defineEmits<{
   upload: [];
   /** Editor app bar asked for the workbook theme to flip (host owns the theme). */
   toggleTheme: [];
+  /** Editor format row pivot command; pivot authoring is a host capability. */
+  pivot: [action: "insert" | "fields"];
   /**
    * A supported workbook was dropped on the viewer. The controller has already
    * started loading it through the same pipeline as the file picker; hosts
@@ -990,6 +996,13 @@ defineExpose({
   min-width: 0;
   position: relative;
   touch-action: pan-x pan-y;
+}
+
+/* The editor chrome is taller than the viewer's; at 390px the fixed 360px body
+ * minimum pushed the sheet tabs below the card. Let the grid shrink inside the
+ * 640px editor surface so the tabs stay visible, like the viewer route. */
+.xlsx-viewer--editor .xlsx-viewer__body {
+  min-height: 0;
 }
 
 .xlsx-viewer__loading,

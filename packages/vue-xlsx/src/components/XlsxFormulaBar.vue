@@ -616,6 +616,12 @@ onBeforeUnmount(() => {
   border-color: transparent;
 }
 
+/* Upstream Input `placeholder:text-muted-foreground`: 72% of the muted token. */
+.xlsx-formula-bar--editor .xlsx-formula-bar__formula-input::placeholder {
+  color: color-mix(in oklab, var(--office-muted-foreground) 72%, transparent);
+  opacity: 1;
+}
+
 .xlsx-formula-bar__name-box {
   background: transparent;
   border: 1px solid rgba(128, 128, 128, 0.2);
