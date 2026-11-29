@@ -6,7 +6,7 @@
         <p class="desc">直接选择文字并编辑格式；支持撤销、缩放、缩略图、导入和导出。OpenDocument 文本只能只读查看，不能编辑或导出。</p>
       </div>
       <div class="controls control-panel product-actions">
-        <button data-testid="docx-editor-load-sample" type="button" :disabled="editor?.isImporting" @click="loadSample">
+        <button data-testid="docx-editor-load-sample" type="button" :disabled="editor?.isImporting" @click="loadSample()">
           打开示例
         </button>
         <!-- Host-side actions: the reference editor toolbar has no slot for
@@ -83,7 +83,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue"
+import { computed, onMounted, ref } from "vue"
 import { DocxEditorViewer, useDocxEditor } from "@arcships/vue-docx"
 import { createBlankDocumentModel, type DocModel } from "@arcships/docx-core"
 import { readDemoTheme } from "../lib/demo-visual-settings"
@@ -208,18 +208,30 @@ const editor = useDocxEditor({
   initialDocumentTheme: "light",
 })
 
-// The reference editor route opens the shared fixture through the page's own
-// file input; the demo needs the same entry point so the product region is
-// compared against the same document, not against the starter model.
-async function loadSample(): Promise<void> {
-  const response = await fetch("/samples/demo.docx")
+// The reference editor route opens the shared fixture; the demo route must show
+// the same document by default so the product region is compared like for like.
+// `?doc=<file>` (query, before the hash) selects another sample; the header
+// button re-opens the default.
+const DEFAULT_SAMPLE_DOC = "demo.docx"
+
+function requestedSampleDoc(): string {
+  const requested = new URLSearchParams(globalThis.location?.search ?? "").get("doc")
+  return requested?.endsWith(".docx") ? requested : DEFAULT_SAMPLE_DOC
+}
+
+async function loadSample(fileName = requestedSampleDoc()): Promise<void> {
+  const response = await fetch(`/samples/${encodeURIComponent(fileName)}`)
   if (!response.ok) return
   const buffer = await response.arrayBuffer()
-  const file = new File([buffer], "demo.docx", {
+  const file = new File([buffer], fileName, {
     type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   })
   await editor.importDocxFile(file)
 }
+
+onMounted(() => {
+  void loadSample()
+})
 
 type PageState = "idle" | "loading" | "ready" | "error"
 
