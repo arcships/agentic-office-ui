@@ -68,15 +68,14 @@ test("PPTX core root stays browser-free and exposes fixed safe defaults", () => 
   assert.doesNotMatch(source, /\b(?:window|document|DOMParser|Worker)\b/);
 });
 
-test("PPTX structure fixture keeps the reference placeholder text metrics", () => {
+test("PPTX structure fixture keeps the reference placeholder geometry", () => {
   // The fixture is the same deck the upstream reference renders. Its title
-  // slide subtitle is a 20pt Calibri placeholder whose text box is 6400800 EMU
-  // wide with 91440 EMU side insets: 652.8 CSS px at the 960px intrinsic slide
-  // width the renderer lays out in. The viewer scales that layout to its 816px
-  // stage cap, so the same box paints 554.88px wide; the ratio to the slide is
-  // 0.68 either way. Keep those two coordinate spaces explicit: the painted
-  // box is the layout box scaled with the slide, not a second layout at the
-  // stage width.
+  // slide is 10in x 5.625in (960px x 540px at 96dpi). The slide-level xfrm
+  // overrides the layout: the title placeholder sits at 72px/188.98px and is
+  // 816px wide, and the subtitle sits at 144px/367.45px and is 672px wide.
+  // Those 816px are the *title box*, not the slide: the viewer must cap the
+  // stage at the deck's 960px intrinsic width, otherwise every placeholder is
+  // scaled by 0.85 and drifts toward the top-left.
   const bytes = new Uint8Array(readFileSync(
     new URL("../../apps/demo/public/samples/deck-structure.pptx", import.meta.url),
   ));
@@ -97,16 +96,31 @@ test("PPTX structure fixture keeps the reference placeholder text metrics", () =
   assert.match(slide, /Masters, layouts, placeholders, SmartArt, video and CJK metrics/u);
 
   const emuPerCssPixel = 9_525;
-  const slideWidth = Number(size[1]);
-  const [, , , widthEmu, , leftInset, , rightInset] = subtitle.map(Number);
-  const contentWidth = (widthEmu - leftInset - rightInset) / emuPerCssPixel;
-  assert.equal(Math.round(slideWidth / emuPerCssPixel), 960);
-  assert.equal(Number(contentWidth.toFixed(2)), 652.8);
-  assert.equal(Number((contentWidth / (slideWidth / emuPerCssPixel)).toFixed(2)), 0.68);
-  assert.equal(Number((contentWidth * (816 / 960)).toFixed(2)), 554.88);
+  const px = (emu) => Number((emu / emuPerCssPixel).toFixed(2));
+  const box = (match) => {
+    const [, x, y, cx, cy, left, top, right, bottom] = match.map(Number);
+    return { x, y, width: cx, height: cy, left, top, right, bottom };
+  };
+  const titleBox = box(title);
+  const subtitleBox = box(subtitle);
+  assert.equal(px(Number(size[1])), 960);
+  assert.equal(px(Number(size[2])), 540);
+  assert.deepEqual(
+    { x: px(titleBox.x), y: px(titleBox.y), width: px(titleBox.width), height: px(titleBox.height) },
+    { x: 72, y: 188.98, width: 816, height: 146.98 },
+  );
+  assert.deepEqual(
+    { x: px(subtitleBox.x), y: px(subtitleBox.y), width: px(subtitleBox.width), height: px(subtitleBox.height) },
+    { x: 144, y: 367.45, width: 672, height: 125.98 },
+  );
+  assert.equal(px(subtitleBox.y - titleBox.y), 178.48, "title-to-subtitle placeholder pitch");
 
-  const [, , , titleWidthEmu, , titleLeftInset, , titleRightInset] = title.map(Number);
-  assert.equal(Number(((titleWidthEmu - titleLeftInset - titleRightInset) / emuPerCssPixel).toFixed(2)), 796.8);
+  const titleContent = px(titleBox.width - titleBox.left - titleBox.right);
+  const subtitleContent = px(subtitleBox.width - subtitleBox.left - subtitleBox.right);
+  assert.equal(titleContent, 796.8);
+  assert.equal(subtitleContent, 652.8);
+  assert.equal(Number((subtitleContent / px(Number(size[1]))).toFixed(2)), 0.68);
+
   const titleRun = slide.match(/<a:rPr[^>]*sz="3600"[^>]*\/>/u);
   assert.ok(titleRun, "fixture title run");
   assert.match(titleRun[0], /\bb="1"/u);
