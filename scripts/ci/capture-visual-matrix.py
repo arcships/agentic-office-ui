@@ -557,6 +557,31 @@ def prepare_page(
     page.wait_for_timeout(300)
 
 
+def normalize_captured_environment(page: Page, spec: RouteSpec) -> None:
+    """Replace host-derived values that otherwise change with the harness port.
+
+    The PDF demo prints its runtime policy base URL and allowed origin in two
+    form controls. At 50% CSS zoom those controls enter the viewport, so the
+    capture would encode the ephemeral ``127.0.0.1:<port>`` server address.
+    Keep the captured state stable at the default harness origin; the product
+    and the underlying URL policy are untouched.
+    """
+    if spec.id != "pdf-viewer":
+        return
+    page.evaluate(
+        """() => {
+          const stable = "http://127.0.0.1:4186";
+          const origin = location.origin;
+          for (const element of document.querySelectorAll(
+            '[data-testid="pdf-policy-base-url"], [data-testid="pdf-allowed-origins"]'
+          )) {
+            if (!element.value.includes(origin)) continue;
+            element.value = element.value.split(origin).join(stable);
+          }
+        }"""
+    )
+
+
 def wait_snapshot_stable(page: Page, spec: RouteSpec) -> None:
     page.wait_for_function(spec.ready_js, timeout=60_000)
     page.evaluate("() => document.fonts.ready.then(() => true)")
@@ -780,6 +805,7 @@ def capture_case(
         page.goto(url, wait_until="domcontentloaded", timeout=60_000)
         prepare_page(page, spec, theme=theme, zoom=zoom)
         wait_snapshot_stable(page, spec)
+        normalize_captured_environment(page, spec)
         page.wait_for_timeout(300)
 
         screenshot = (

@@ -98,6 +98,11 @@ Each scenario gets a fresh browser context with:
   a 300 ms settle before the screenshot
 - route-specific readiness predicates (page status, grid rows, PDF pages,
   PPTX slides, parity `PASS`)
+- PDF demo diagnostics render a stable sequence (`pdf-controller-<n>`) instead of
+  per-load request/task/runtime UUIDs; the real IDs stay in `data-*` for E2E.
+  For `pdf-viewer`, the capture also pins the runtime policy base URL and allowed
+  origin to the default harness origin, so the ephemeral `127.0.0.1:<port>` is
+  not encoded at 50% zoom when those controls enter the viewport.
 
 The structure dump records only stable data: tags, selected classes/testids,
 selected `data-*` state, rounded rectangles, counts and short text. It omits
