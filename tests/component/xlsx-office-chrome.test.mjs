@@ -632,6 +632,11 @@ test("the lean editor row keeps the upstream pivot group and muted placeholder",
   assert.match(ribbon, /emit\('pivot', 'insert'\)/, "insert-pivot emits the host pivot event");
   assert.match(ribbon, /togglePivotFields/, "pivot-fields toggles its pressed state");
   assert.match(ribbon, /emit\("pivot", "fields"\)/, "pivot-fields emits the host pivot event");
+  assert.match(
+    ribbon,
+    /:model-value="fontFamilyValue"\s+:display-value="fontFamilyValue"/,
+    "the font-family trigger keeps a raw fallback for fonts outside the popup options",
+  );
 
   const formula = readComponent("XlsxFormulaBar");
   assert.match(

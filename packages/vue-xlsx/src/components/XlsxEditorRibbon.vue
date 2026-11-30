@@ -35,6 +35,7 @@
           <OfficeSelect
             size="sm"
             :model-value="fontFamilyValue"
+            :display-value="fontFamilyValue"
             :options="fontFamilyOptions"
             :aria-label="m.xlsx.ribbon.fontFamily"
             :disabled="!canStyleSelection"

@@ -17,6 +17,7 @@ Product scope: `XlsxToolbar`, `XlsxEditorRibbon`, `XlsxFormulaBar`,
 | Merge/border/alignment icons and copy | Hugeicons components on every row; `Merge Across`, `Merge Cells`, `Unmerge Cells`, `Outside border` | icon counts and labels match |
 | Border colour panel | OKLCH chroma/lightness canvas, hue track, channel rows, hex field, format button | **558×246** at 1440; **379×246** at 390 |
 | Font-size labels keep ` pt` | popup labels are `8 pt`…`48 pt`; the closed trigger still shows `11` | popup **93×402** desktop, **99×458** narrow |
+| Font-family trigger fallback | `display-value` keeps the raw active font when it is outside the five popup options | `merge-pressed` / custom capture shows **Calibri** |
 | Number-format icons and custom row | leading Hugeicons per row; custom `0.0000` row added when the cell format is not a preset | **140×150**; custom **140×178, 6 rows** |
 | Sheet popup placement/width | `alignItemWithTrigger` on `OfficeSelect` (Reka item-aligned mode) | **180×94 at (342,108)** desktop; **180×106 at (174,231)** narrow |
 | Touch keeps 28/32 visual boxes | removed coarse visual growth; invisible 44 px targets only | touch chrome **44 / 249 / 41** |

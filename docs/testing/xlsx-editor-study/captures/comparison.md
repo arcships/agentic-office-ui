@@ -1,6 +1,6 @@
 # XLSX editor chrome — automated comparison
 
-Generated 2026-11-30T07:08:02.343Z. Source: `capture-log.json`.
+Generated 2026-11-30T07:17:48.608Z. Source: `capture-log.json`.
 
 RMSE/changed pixels are only computed when the captures have identical
 pixel dimensions; a missing value is a layout divergence.
@@ -12,13 +12,13 @@ pixel dimensions; a missing value is a layout divergence.
 | default | 6 | 6/6 | 6.90% | 0.80% | 336, 668 | 336, 668 |
 | no-selection | 6 | 6/6 | 3.48% | 0.42% | 336, 668 | 336, 668 |
 | empty-cell | 6 | 6/6 | 4.12% | 0.50% | 336, 668 | 336, 668 |
-| merge-pressed | 6 | 6/6 | 5.52% | 0.55% | 336, 668 | 336, 668 |
+| merge-pressed | 6 | 6/6 | 4.50% | 0.41% | 336, 668 | 336, 668 |
 | pivot-fields-pressed | 6 | 6/6 | 6.90% | 0.80% | 336, 668 | 336, 668 |
 | appbar-menu | 6 | 6/6 | 6.58% | 0.90% | 368, 700 | 368, 700 |
 | font-family-open | 6 | 6/6 | 7.16% | 0.94% | 512, 700 | 512, 700 |
 | font-size-open | 6 | 6/6 | 10.58% | 2.60% | 1004, 1124 | 1004, 1124 |
 | number-format-open | 6 | 6/6 | 13.63% | 2.81% | 500, 788 | 500, 788 |
-| number-format-custom-open | 6 | 6/6 | 13.54% | 2.89% | 556, 852 | 556, 852 |
+| number-format-custom-open | 6 | 6/6 | 13.29% | 2.79% | 556, 852 | 556, 852 |
 | sheet-select-open | 6 | 6/6 | 6.34% | 0.87% | 388, 700 | 388, 700 |
 | merge-menu-open | 6 | 6/6 | 6.60% | 0.92% | 536, 738 | 536, 738 |
 | border-menu-open | 6 | 6/6 | 10.47% | 1.97% | 704, 1064 | 704, 1064 |

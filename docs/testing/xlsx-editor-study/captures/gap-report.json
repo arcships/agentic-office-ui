@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T07:08:02.342Z",
+  "generatedAt": "2026-11-30T07:17:48.607Z",
   "subject": {
     "rows": [
       {
@@ -63,8 +63,8 @@
           "height": 336
         },
         "sameSize": true,
-        "rmseNormalized": 0.03701,
-        "changedPixelRatio": 0.00349
+        "rmseNormalized": 0.03133,
+        "changedPixelRatio": 0.00296
       },
       {
         "state": "pivot-fields-pressed",
@@ -159,8 +159,8 @@
           "height": 556
         },
         "sameSize": true,
-        "rmseNormalized": 0.15119,
-        "changedPixelRatio": 0.0362
+        "rmseNormalized": 0.15042,
+        "changedPixelRatio": 0.03587
       },
       {
         "state": "sheet-select-open",
@@ -351,8 +351,8 @@
           "height": 336
         },
         "sameSize": true,
-        "rmseNormalized": 0.03541,
-        "changedPixelRatio": 0.00245
+        "rmseNormalized": 0.02839,
+        "changedPixelRatio": 0.00186
       },
       {
         "state": "pivot-fields-pressed",
@@ -447,8 +447,8 @@
           "height": 556
         },
         "sameSize": true,
-        "rmseNormalized": 0.09014,
-        "changedPixelRatio": 0.02664
+        "rmseNormalized": 0.08865,
+        "changedPixelRatio": 0.02629
       },
       {
         "state": "sheet-select-open",
@@ -639,8 +639,8 @@
           "height": 668
         },
         "sameSize": true,
-        "rmseNormalized": 0.05515,
-        "changedPixelRatio": 0.00615
+        "rmseNormalized": 0.04617,
+        "changedPixelRatio": 0.0049
       },
       {
         "state": "pivot-fields-pressed",
@@ -735,8 +735,8 @@
           "height": 852
         },
         "sameSize": true,
-        "rmseNormalized": 0.13545,
-        "changedPixelRatio": 0.02887
+        "rmseNormalized": 0.13291,
+        "changedPixelRatio": 0.02793
       },
       {
         "state": "sheet-select-open",
@@ -927,8 +927,8 @@
           "height": 668
         },
         "sameSize": true,
-        "rmseNormalized": 0.0552,
-        "changedPixelRatio": 0.0054
+        "rmseNormalized": 0.04473,
+        "changedPixelRatio": 0.00404
       },
       {
         "state": "pivot-fields-pressed",
@@ -1023,8 +1023,8 @@
           "height": 852
         },
         "sameSize": true,
-        "rmseNormalized": 0.09195,
-        "changedPixelRatio": 0.02132
+        "rmseNormalized": 0.08759,
+        "changedPixelRatio": 0.0203
       },
       {
         "state": "sheet-select-open",
@@ -1215,8 +1215,8 @@
           "height": 668
         },
         "sameSize": true,
-        "rmseNormalized": 0.05549,
-        "changedPixelRatio": 0.00623
+        "rmseNormalized": 0.04658,
+        "changedPixelRatio": 0.00498
       },
       {
         "state": "pivot-fields-pressed",
@@ -1311,8 +1311,8 @@
           "height": 852
         },
         "sameSize": true,
-        "rmseNormalized": 0.13545,
-        "changedPixelRatio": 0.02887
+        "rmseNormalized": 0.13291,
+        "changedPixelRatio": 0.02793
       },
       {
         "state": "sheet-select-open",
@@ -1503,8 +1503,8 @@
           "height": 668
         },
         "sameSize": true,
-        "rmseNormalized": 0.05539,
-        "changedPixelRatio": 0.00545
+        "rmseNormalized": 0.04497,
+        "changedPixelRatio": 0.00409
       },
       {
         "state": "pivot-fields-pressed",
@@ -1599,8 +1599,8 @@
           "height": 852
         },
         "sameSize": true,
-        "rmseNormalized": 0.09195,
-        "changedPixelRatio": 0.02132
+        "rmseNormalized": 0.08759,
+        "changedPixelRatio": 0.0203
       },
       {
         "state": "sheet-select-open",
@@ -1781,8 +1781,8 @@
         "state": "merge-pressed",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.0552,
-        "medianChanged": 0.00545,
+        "medianRmse": 0.04497,
+        "medianChanged": 0.00409,
         "otherHeights": [
           336,
           668
@@ -1871,8 +1871,8 @@
         "state": "number-format-custom-open",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.13545,
-        "medianChanged": 0.02887,
+        "medianRmse": 0.13291,
+        "medianChanged": 0.02793,
         "otherHeights": [
           556,
           852
