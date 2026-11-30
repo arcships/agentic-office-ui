@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { computed, type Component } from "vue"
 import { resolveOfficeIcon, useOfficeIcons } from "../icons"
+import { HugeIcon } from "./HugeIcon"
+import type { HugeIconData } from "./HugeIcon"
 
 export interface OfficeIconProps {
   /** Registry name, e.g. `chevron-down` or `ChevronDown`. */
   name?: string
   /** Explicit component; wins over `name` (host icons, one-off overrides). */
   icon?: Component
+  /** Hugeicons icon data (the pinned upstream icon set). */
+  hugeicon?: HugeIconData
   /** Size override. Numbers are pixels; strings accept any CSS length. */
   size?: number | string
   /** Lucide stroke width. Defaults to `2`, matching the reference UI. */
@@ -18,6 +22,7 @@ export interface OfficeIconProps {
 const props = withDefaults(defineProps<OfficeIconProps>(), {
   name: undefined,
   icon: undefined,
+  hugeicon: undefined,
   size: undefined,
   strokeWidth: 2,
   label: undefined,
@@ -65,9 +70,19 @@ function warnMissingIcon(name: string): void {
 </script>
 
 <template>
+  <HugeIcon
+    v-if="props.hugeicon"
+    class="office-icon"
+    :icon="props.hugeicon"
+    :size="attributeSize"
+    v-bind="sizeAttrs"
+    :aria-hidden="label ? undefined : 'true'"
+    :aria-label="label"
+    :role="label ? 'img' : undefined"
+  />
   <component
     :is="resolvedIcon"
-    v-if="resolvedIcon"
+    v-else-if="resolvedIcon"
     class="office-icon"
     :size="attributeSize"
     v-bind="sizeAttrs"

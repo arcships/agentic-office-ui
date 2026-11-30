@@ -83,20 +83,25 @@ export function createXlsxStudyController(state: StudyState = {}): XlsxViewerCon
       ? {
           ...entry,
           mergedRegions: [{ start: { row: 0, col: 0 }, end: { row: 0, col: 1 } }],
+          rowStyleIds: [0],
+          styleById: [{ font: { name: "Calibri", size: 11 } }],
         } as unknown as XlsxSheetData
       : entry);
   } else if (state.customNumberFormat) {
     activeCell = CUSTOM_CELL;
     activeCellAddress = "B2";
-    selectedValue = "120";
+    selectedValue = "120.0000";
     selection = { start: CUSTOM_CELL, end: CUSTOM_CELL };
     sheets = sheets.map((entry, index) => index === 0
       ? {
           ...entry,
           rowStyleIds: [0, 1],
           styleById: [
-            {},
-            { numberFormat: { formatType: "custom", formatString: "0.0000" } },
+            { font: { name: "Calibri", size: 11 } },
+            {
+              font: { name: "Calibri", size: 11 },
+              numberFormat: { formatType: "custom", formatString: "0.0000" },
+            },
           ],
         } as unknown as XlsxSheetData
       : entry);

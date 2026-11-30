@@ -484,10 +484,23 @@ test("the editor app bar keeps the theme toggle and the workbook menu", async ()
       assert.equal(findByTestId(mounted.root, moved), undefined, `${moved} moved out of the editor app bar`);
     }
 
-    // The commands the editor row no longer shows live in this menu.
+    // The commands the editor row no longer shows live in the host overflow.
     for (const testId of ["xlsx-toolbar-page-setup", "xlsx-toolbar-names", "xlsx-toolbar-number-format"]) {
-      assert.ok(findByTestId(mounted.root, testId), `${testId} is in the editor overflow menu`);
+      assert.ok(findByTestId(mounted.root, testId), `${testId} is in the host overflow menu`);
     }
+    const primary = findByTestId(mounted.root, "xlsx-toolbar-menu-primary");
+    const hostMenu = findByTestId(mounted.root, "xlsx-toolbar-host-menu");
+    assert.ok(primary && hostMenu, "both menu sections are in the DOM");
+    assert.match(textContent(primary), /Download/);
+    assert.match(textContent(primary), /Upload/);
+    assert.doesNotMatch(textContent(primary), /Search workbook/, "the default menu is Download/Upload only");
+    assert.equal(
+      walk(primary).filter((node) => classesOf(node).includes("xlsx-toolbar__menu-item")).length,
+      2,
+      "the default editor menu has exactly two rows",
+    );
+    assert.match(textContent(hostMenu), /Search workbook/, "host commands live in the host overflow");
+    assert.match(TOOLBAR_SOURCE, /openHostActions/, "the host overflow has an explicit opener");
     findByTestId(mounted.root, "xlsx-workbook-theme").props.onClick();
     assert.deepEqual(events, ["toggle-theme"], "the theme toggle reports to the host");
   } finally {
@@ -581,6 +594,9 @@ test("the editor formula row is one container around the name box, fx and input"
     const input = findByTestId(mounted.root, "xlsx-formula-input");
     assert.ok(nameBox, "the name box stays inside the container");
     assert.ok(input, "the input stays inside the container");
+    assert.equal(nameBox.props.readonly ?? nameBox.props.readOnly, true, "the reference name box is read-only");
+    assert.equal(nameBox.props.role, undefined, "the read-only name box is not a combobox");
+    assert.equal(nameBox.props["aria-autocomplete"], undefined, "no autocomplete contract on the read-only name box");
     // Issue #226 blocker: host page CSS styles bare `.page` inputs (36px
     // min-height + shadow), which overflowed this 32px row and painted over the
     // grid's column-header band. Both fields opt out of that chrome, and the
@@ -614,13 +630,20 @@ test("the lean editor row keeps the upstream pivot group and muted placeholder",
   assert.match(ribbon, /data-testid="xlsx-ribbon-insert-pivot"/, "the insert-pivot command renders");
   assert.match(ribbon, /data-testid="xlsx-ribbon-pivot-fields"/, "the pivot-fields command renders");
   assert.match(ribbon, /emit\('pivot', 'insert'\)/, "insert-pivot emits the host pivot event");
-  assert.match(ribbon, /emit\('pivot', 'fields'\)/, "pivot-fields emits the host pivot event");
+  assert.match(ribbon, /togglePivotFields/, "pivot-fields toggles its pressed state");
+  assert.match(ribbon, /emit\("pivot", "fields"\)/, "pivot-fields emits the host pivot event");
 
   const formula = readComponent("XlsxFormulaBar");
   assert.match(
     formula,
     /\.xlsx-formula-bar--editor \.xlsx-formula-bar__formula-input::placeholder \{[^}]*color: color-mix\(in oklab, var\(--office-muted-foreground\) 72%, transparent\)/,
     "the editor placeholder uses the upstream 72% muted token",
+  );
+
+  assert.match(
+    formula,
+    /if \(isEditorChrome\.value\) return;\s+event\.preventDefault\(\);\s+cancelFormulaEdit\(\)/,
+    "Escape leaves the editor draft intact",
   );
 
   const viewer = readComponent("XlsxViewer");

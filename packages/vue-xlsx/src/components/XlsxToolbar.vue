@@ -127,46 +127,72 @@
             size="icon-sm"
             data-testid="xlsx-toolbar-actions"
             aria-haspopup="menu"
-            :aria-expanded="actionsOpen"
-            :active="actionsOpen"
+            :aria-expanded="actionsOpen || hostActionsOpen"
+            :active="actionsOpen || hostActionsOpen"
             @click="toggleActions"
           >
             <HugeIcon :icon="MoreHorizontalIcon" class="xlsx-toolbar__icon" />
           </OfficeIconButton>
           <!--
-            Upstream keeps everything that is not a zoom/search control in the
-            workbook actions menu. `v-show` keeps the commands (and their test
-            ids) in the DOM for hosts, component harnesses and assistive tech
-            that address them without opening the menu.
+            The editor default menu is the upstream two rows (Download/Upload).
+            Repository-only commands live in a host-side panel opened through
+            the exposed `openHostActions()`; both sections stay in the DOM so
+            hosts and component harnesses can address their test ids.
           -->
           <div
-            v-show="actionsOpen"
+            v-show="actionsOpen || hostActionsOpen"
             class="xlsx-toolbar__menu"
+            :class="{
+              'xlsx-toolbar__menu--editor': isEditorChrome && !hostActionsOpen,
+              'xlsx-toolbar__host-menu': hostActionsOpen,
+            }"
             role="menu"
             :aria-label="m.xlsx.toolbar.moreActions"
             data-testid="xlsx-toolbar-menu"
             @keydown="onMenuKeydown"
           >
-            <div class="xlsx-toolbar__menu-label" role="presentation">
-              <span>{{ m.common.chrome.fileName }}</span>
-              <span class="xlsx-toolbar__menu-file">{{ displayFileName }}</span>
+            <template v-if="!isEditorChrome">
+              <div class="xlsx-toolbar__menu-label" role="presentation">
+                <span>{{ m.common.chrome.fileName }}</span>
+                <span class="xlsx-toolbar__menu-file">{{ displayFileName }}</span>
+              </div>
+              <div class="xlsx-toolbar__menu-separator" role="separator" />
+            </template>
+            <div v-show="!hostActionsOpen" class="xlsx-toolbar__menu-section" role="presentation" data-testid="xlsx-toolbar-menu-primary">
+              <button
+                v-for="action in menuActions"
+                :key="action.testId ?? action.label"
+                v-show="!action.separator"
+                type="button"
+                class="xlsx-toolbar__menu-item"
+                :role="action.separator ? 'separator' : action.checked === undefined ? 'menuitem' : 'menuitemcheckbox'"
+                :aria-checked="action.separator || action.checked === undefined ? undefined : action.checked"
+                :data-testid="action.separator ? undefined : action.testId"
+                :disabled="action.disabled"
+                @click="runAction(action)"
+              >
+                <HugeIcon v-if="action.hugeicon" :icon="action.hugeicon" class="xlsx-toolbar__menu-icon" />
+                <OfficeIcon v-else-if="action.icon" :name="action.icon" />
+                <span>{{ action.label }}</span>
+              </button>
             </div>
-            <div class="xlsx-toolbar__menu-separator" role="separator" />
-            <button
-              v-for="action in menuActions"
-              :key="action.testId ?? action.label"
-              v-show="!action.separator"
-              type="button"
-              class="xlsx-toolbar__menu-item"
-              :role="action.separator ? 'separator' : action.checked === undefined ? 'menuitem' : 'menuitemcheckbox'"
-              :aria-checked="action.separator || action.checked === undefined ? undefined : action.checked"
-              :data-testid="action.separator ? undefined : action.testId"
-              :disabled="action.disabled"
-              @click="runAction(action)"
-            >
-              <OfficeIcon v-if="action.icon" :name="action.icon" />
-              <span>{{ action.label }}</span>
-            </button>
+            <div v-show="hostActionsOpen" class="xlsx-toolbar__menu-section" role="presentation" data-testid="xlsx-toolbar-host-menu">
+              <button
+                v-for="action in hostMenuActions"
+                :key="action.testId ?? action.label"
+                v-show="!action.separator"
+                type="button"
+                class="xlsx-toolbar__menu-item"
+                :role="action.separator ? 'separator' : action.checked === undefined ? 'menuitem' : 'menuitemcheckbox'"
+                :aria-checked="action.separator || action.checked === undefined ? undefined : action.checked"
+                :data-testid="action.separator ? undefined : action.testId"
+                :disabled="action.disabled"
+                @click="runAction(action)"
+              >
+                <OfficeIcon v-if="action.icon" :name="action.icon" />
+                <span>{{ action.label }}</span>
+              </button>
+            </div>
             <p
               v-if="controller.lastExportWarning"
               class="xlsx-toolbar__export-warning"
@@ -185,10 +211,12 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { formatOfficeMessage } from "@arcships/office-interaction";
 import type { XlsxViewerController } from "@arcships/xlsx-core";
 import {
+  Download01Icon,
   Moon02Icon,
   MoreHorizontalIcon,
   Search01Icon,
   Sun03Icon,
+  Upload01Icon,
 } from "@hugeicons/core-free-icons";
 import {
   HugeIcon,
@@ -198,6 +226,7 @@ import {
   OfficeThemeProvider,
   OfficeToolbar,
   OfficeToolbarSeparator,
+  type HugeIconData,
   type OfficeIconName,
 } from "@arcships/vue-ui";
 import { useXlsxSearch, type XlsxSearchOptions, type XlsxSurfaceSearch } from "../composables/useXlsxSearch";
@@ -417,6 +446,7 @@ interface ToolbarMenuAction {
   testId?: string;
   label?: string;
   icon?: OfficeIconName;
+  hugeicon?: HugeIconData;
   checked?: boolean;
   disabled?: boolean;
   separator?: boolean;
@@ -424,6 +454,7 @@ interface ToolbarMenuAction {
 }
 
 const actionsOpen = ref(false);
+const hostActionsOpen = ref(false);
 const actionsRoot = ref<HTMLElement | null>(null);
 
 const menuActions = computed<ToolbarMenuAction[]>(() => {
@@ -431,20 +462,36 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
   const actions: ToolbarMenuAction[] = [];
   const separator = () => actions.push({ separator: true });
 
-  if (!isEditorChrome.value) {
-    // Upstream `WorkbookFileActionsMenu`: the viewer overflow starts with the
-    // workbook dark-mode checkbox, then the file actions.
+  if (isEditorChrome.value) {
+    // Upstream `EditorFileActionsMenu`: Download + Upload only.
     actions.push({
-      testId: "xlsx-toolbar-dark-mode",
-      label: m.value.xlsx.toolbar.darkMode,
-      icon: "moon",
-      checked: props.isDark,
-      run: () => emit("toggleTheme"),
+      testId: "xlsx-toolbar-download",
+      label: m.value.xlsx.toolbar.download,
+      hugeicon: Download01Icon,
+      disabled: !controller.canExport,
+      run: () => controller.exportXlsx(),
     });
-    separator();
+    actions.push({
+      testId: "xlsx-toolbar-upload",
+      label: m.value.xlsx.toolbar.upload,
+      hugeicon: Upload01Icon,
+      run: () => emit("upload"),
+    });
+    return actions;
   }
 
-  if (controller.canDownload && !isEditorChrome.value) {
+  // Upstream `WorkbookFileActionsMenu`: the viewer overflow starts with the
+  // workbook dark-mode checkbox, then the file actions.
+  actions.push({
+    testId: "xlsx-toolbar-dark-mode",
+    label: m.value.xlsx.toolbar.darkMode,
+    icon: "moon",
+    checked: props.isDark,
+    run: () => emit("toggleTheme"),
+  });
+  separator();
+
+  if (controller.canDownload) {
     actions.push({
       testId: "xlsx-toolbar-download",
       label: m.value.xlsx.toolbar.download,
@@ -453,15 +500,6 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
     });
   }
   if (controller.canExport) {
-    if (isEditorChrome.value) {
-      // Upstream `EditorFileActionsMenu` -> Download calls `exportXlsx`.
-      actions.push({
-        testId: "xlsx-toolbar-download",
-        label: m.value.xlsx.toolbar.download,
-        icon: "download",
-        run: () => controller.exportXlsx(),
-      });
-    }
     actions.push({
       testId: "xlsx-toolbar-export",
       label: m.value.xlsx.toolbar.export,
@@ -469,54 +507,13 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
       run: () => controller.exportXlsx(),
     });
   }
-  if (props.showUpload || isEditorChrome.value) {
+  if (props.showUpload) {
     actions.push({
       testId: "xlsx-toolbar-upload",
       label: m.value.xlsx.toolbar.upload,
       icon: "upload",
       run: () => emit("upload"),
     });
-  }
-
-  if (isEditorChrome.value) {
-    separator();
-    // The lean editor row no longer carries the commands this repository adds
-    // on top of the pinned reference. They stay in the upstream overflow so the
-    // resting product region matches the reference; the dialog commands stay
-    // near the top so they remain reachable without scrolling a long menu.
-    actions.push(
-      { testId: "xlsx-toolbar-search", label: m.value.xlsx.toolbar.search, icon: "search", disabled: controlsDisabled.value, run: () => openSearch() },
-      { testId: "xlsx-toolbar-page-setup", label: m.value.xlsx.toolbar.pageSetup, icon: "layout-grid", disabled: Boolean(controller.isEditingLocked), run: () => emit("authoring", "pageSetup") },
-      { testId: "xlsx-toolbar-names", label: m.value.xlsx.toolbar.nameManager, icon: "list", disabled: Boolean(controller.isEditingLocked), run: () => emit("authoring", "names") },
-      { testId: "xlsx-toolbar-number-format", label: m.value.xlsx.toolbar.numberFormatDialog, icon: "hash", disabled: Boolean(controller.isEditingLocked) || !controller.activeCell, run: () => emit("authoring", "numberFormat") },
-    );
-    separator();
-    actions.push(
-      { testId: "xlsx-toolbar-cut", label: m.value.xlsx.ribbon.cut, icon: "copy", disabled: !hasSelection.value || isReadOnly.value, run: () => controller.cutSelection?.() },
-      { testId: "xlsx-toolbar-copy", label: m.value.xlsx.ribbon.copy, icon: "copy", disabled: !hasSelection.value || isReadOnly.value, run: () => void controller.copySelectionToClipboard?.() },
-      { testId: "xlsx-toolbar-paste", label: m.value.xlsx.ribbon.paste, icon: "copy", disabled: !hasActiveCell.value || isReadOnly.value, run: () => void controller.pasteFromClipboard?.() },
-      { testId: "xlsx-toolbar-paste-special", label: m.value.xlsx.ribbon.pasteSpecial, icon: "copy", disabled: !hasSelection.value || isReadOnly.value, run: () => emit("authoring", "pasteSpecial") },
-    );
-    separator();
-    actions.push(
-      { testId: "xlsx-toolbar-insert-row-above", label: m.value.xlsx.ribbon.insertRowAbove, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertRow("above") },
-      { testId: "xlsx-toolbar-insert-row-below", label: m.value.xlsx.ribbon.insertRowBelow, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertRow("below") },
-      { testId: "xlsx-toolbar-delete-row", label: m.value.xlsx.ribbon.deleteRow, icon: "trash-2", disabled: !hasActiveCell.value || isReadOnly.value, run: () => deleteRow() },
-      { testId: "xlsx-toolbar-insert-column-left", label: m.value.xlsx.ribbon.insertColumnLeft, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertColumn("left") },
-      { testId: "xlsx-toolbar-insert-column-right", label: m.value.xlsx.ribbon.insertColumnRight, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertColumn("right") },
-      { testId: "xlsx-toolbar-delete-column", label: m.value.xlsx.ribbon.deleteColumn, icon: "trash-2", disabled: !hasActiveCell.value || isReadOnly.value, run: () => deleteColumn() },
-    );
-    separator();
-    actions.push(
-      { testId: "xlsx-toolbar-chart", label: m.value.xlsx.authoring.chart.title, icon: "image", disabled: isReadOnly.value, run: () => emit("authoring", "chart") },
-      { testId: "xlsx-toolbar-comment", label: m.value.xlsx.authoring.comment.title, icon: "sticky-note", disabled: isReadOnly.value, run: () => emit("authoring", "comment") },
-      { testId: "xlsx-toolbar-hyperlink", label: m.value.xlsx.authoring.hyperlink.title, icon: "link", disabled: isReadOnly.value, run: () => emit("authoring", "hyperlink") },
-      { testId: "xlsx-toolbar-table", label: m.value.xlsx.authoring.table.title, icon: "table", disabled: isReadOnly.value, run: () => emit("authoring", "table") },
-      { testId: "xlsx-toolbar-conditional", label: m.value.xlsx.authoring.conditional.title, icon: "settings", disabled: isReadOnly.value, run: () => emit("authoring", "conditional") },
-      { testId: "xlsx-toolbar-validation", label: m.value.xlsx.authoring.validation.title, icon: "settings", disabled: isReadOnly.value, run: () => emit("authoring", "validation") },
-      { testId: "xlsx-toolbar-freeze", label: isFrozen.value ? m.value.xlsx.authoring.freeze.unfreeze : m.value.xlsx.authoring.freeze.freezeHere, icon: "layout-grid", disabled: isReadOnly.value, run: () => controller.toggleFreezePanesAtActiveCell?.() },
-    );
-    separator();
   }
 
   if (controller.activeSheet) {
@@ -537,15 +534,80 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
   return actions;
 });
 
+/**
+ * Commands this repository adds on top of the pinned reference. They are
+ * host-side: the default app-bar popup stays the upstream two-row menu and a
+ * host opens this panel through `openHostActions()`.
+ */
+const hostMenuActions = computed<ToolbarMenuAction[]>(() => {
+  if (!isEditorChrome.value) return [];
+  const controller = props.controller;
+  const actions: ToolbarMenuAction[] = [];
+  const separator = () => actions.push({ separator: true });
+
+  actions.push(
+    { testId: "xlsx-toolbar-search", label: m.value.xlsx.toolbar.search, icon: "search", disabled: controlsDisabled.value, run: () => openSearch() },
+    { testId: "xlsx-toolbar-page-setup", label: m.value.xlsx.toolbar.pageSetup, icon: "layout-grid", disabled: Boolean(controller.isEditingLocked), run: () => emit("authoring", "pageSetup") },
+    { testId: "xlsx-toolbar-names", label: m.value.xlsx.toolbar.nameManager, icon: "list", disabled: Boolean(controller.isEditingLocked), run: () => emit("authoring", "names") },
+    { testId: "xlsx-toolbar-number-format", label: m.value.xlsx.toolbar.numberFormatDialog, icon: "hash", disabled: Boolean(controller.isEditingLocked) || !controller.activeCell, run: () => emit("authoring", "numberFormat") },
+  );
+  separator();
+  actions.push(
+    { testId: "xlsx-toolbar-cut", label: m.value.xlsx.ribbon.cut, icon: "copy", disabled: !hasSelection.value || isReadOnly.value, run: () => controller.cutSelection?.() },
+    { testId: "xlsx-toolbar-copy", label: m.value.xlsx.ribbon.copy, icon: "copy", disabled: !hasSelection.value || isReadOnly.value, run: () => void controller.copySelectionToClipboard?.() },
+    { testId: "xlsx-toolbar-paste", label: m.value.xlsx.ribbon.paste, icon: "copy", disabled: !hasActiveCell.value || isReadOnly.value, run: () => void controller.pasteFromClipboard?.() },
+    { testId: "xlsx-toolbar-paste-special", label: m.value.xlsx.ribbon.pasteSpecial, icon: "copy", disabled: !hasSelection.value || isReadOnly.value, run: () => emit("authoring", "pasteSpecial") },
+  );
+  separator();
+  actions.push(
+    { testId: "xlsx-toolbar-insert-row-above", label: m.value.xlsx.ribbon.insertRowAbove, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertRow("above") },
+    { testId: "xlsx-toolbar-insert-row-below", label: m.value.xlsx.ribbon.insertRowBelow, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertRow("below") },
+    { testId: "xlsx-toolbar-delete-row", label: m.value.xlsx.ribbon.deleteRow, icon: "trash-2", disabled: !hasActiveCell.value || isReadOnly.value, run: () => deleteRow() },
+    { testId: "xlsx-toolbar-insert-column-left", label: m.value.xlsx.ribbon.insertColumnLeft, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertColumn("left") },
+    { testId: "xlsx-toolbar-insert-column-right", label: m.value.xlsx.ribbon.insertColumnRight, icon: "plus", disabled: !hasActiveCell.value || isReadOnly.value, run: () => insertColumn("right") },
+    { testId: "xlsx-toolbar-delete-column", label: m.value.xlsx.ribbon.deleteColumn, icon: "trash-2", disabled: !hasActiveCell.value || isReadOnly.value, run: () => deleteColumn() },
+  );
+  separator();
+  actions.push(
+    { testId: "xlsx-toolbar-chart", label: m.value.xlsx.authoring.chart.title, icon: "image", disabled: isReadOnly.value, run: () => emit("authoring", "chart") },
+    { testId: "xlsx-toolbar-comment", label: m.value.xlsx.authoring.comment.title, icon: "sticky-note", disabled: isReadOnly.value, run: () => emit("authoring", "comment") },
+    { testId: "xlsx-toolbar-hyperlink", label: m.value.xlsx.authoring.hyperlink.title, icon: "link", disabled: isReadOnly.value, run: () => emit("authoring", "hyperlink") },
+    { testId: "xlsx-toolbar-table", label: m.value.xlsx.authoring.table.title, icon: "table", disabled: isReadOnly.value, run: () => emit("authoring", "table") },
+    { testId: "xlsx-toolbar-conditional", label: m.value.xlsx.authoring.conditional.title, icon: "settings", disabled: isReadOnly.value, run: () => emit("authoring", "conditional") },
+    { testId: "xlsx-toolbar-validation", label: m.value.xlsx.authoring.validation.title, icon: "settings", disabled: isReadOnly.value, run: () => emit("authoring", "validation") },
+    { testId: "xlsx-toolbar-freeze", label: isFrozen.value ? m.value.xlsx.authoring.freeze.unfreeze : m.value.xlsx.authoring.freeze.freezeHere, icon: "layout-grid", disabled: isReadOnly.value, run: () => controller.toggleFreezePanesAtActiveCell?.() },
+  );
+  separator();
+  if (controller.activeSheet) {
+    actions.push(
+      { testId: "xlsx-toolbar-print-preview", label: m.value.xlsx.toolbar.printPreview, icon: "printer", run: () => controller.openPrintPreview() },
+      { testId: "xlsx-toolbar-page-breaks", label: m.value.xlsx.toolbar.pageBreaks, icon: "layout-grid", checked: controller.isPageBreakPreview, run: () => controller.setPageBreakPreview(!controller.isPageBreakPreview) },
+    );
+  }
+  return actions;
+});
+
 function openActions(): void {
   closeSearch();
+  hostActionsOpen.value = false;
   actionsOpen.value = true;
 }
 
 function closeActions(): void {
-  if (!actionsOpen.value) return;
+  const wasOpen = actionsOpen.value || hostActionsOpen.value;
   actionsOpen.value = false;
-  void nextTick(() => focusActionsTrigger());
+  hostActionsOpen.value = false;
+  if (wasOpen) void nextTick(() => focusActionsTrigger());
+}
+
+function openHostActions(): void {
+  closeSearch();
+  actionsOpen.value = false;
+  hostActionsOpen.value = true;
+}
+
+function closeHostActions(): void {
+  closeActions();
 }
 
 function toggleActions(): void {
@@ -562,6 +624,7 @@ function focusActionsTrigger(): void {
 function runAction(action: ToolbarMenuAction): void {
   if (action.disabled || action.separator) return;
   actionsOpen.value = false;
+  hostActionsOpen.value = false;
   action.run?.();
   void nextTick(() => focusActionsTrigger());
 }
@@ -571,7 +634,7 @@ function menuItems(): HTMLButtonElement[] {
   if (!root || typeof root.querySelectorAll !== "function") return [];
   return Array.from(
     root.querySelectorAll<HTMLButtonElement>(".xlsx-toolbar__menu-item:not(:disabled):not([role='separator'])"),
-  );
+  ).filter((element) => element.getClientRects().length > 0 || element.offsetParent !== null);
 }
 
 function onMenuKeydown(event: KeyboardEvent): void {
@@ -609,16 +672,17 @@ function onMenuKeydown(event: KeyboardEvent): void {
 
 /** Close the menu on a pointer press outside the trigger/panel pair. */
 function onDocumentPointerDown(event: PointerEvent): void {
-  if (!actionsOpen.value) return;
+  if (!actionsOpen.value && !hostActionsOpen.value) return;
   const root = actionsRoot.value;
   const target = event.target as Node | null;
   if (!root || !target || root.contains(target)) return;
   actionsOpen.value = false;
+  hostActionsOpen.value = false;
 }
 
-watch(actionsOpen, (open) => {
+watch([actionsOpen, hostActionsOpen], ([primaryOpen, hostOpen]) => {
   if (typeof document === "undefined") return;
-  const method = open ? "addEventListener" : "removeEventListener";
+  const method = primaryOpen || hostOpen ? "addEventListener" : "removeEventListener";
   if (typeof document[method] !== "function") return;
   document[method]("pointerdown", onDocumentPointerDown as EventListener);
 });
@@ -629,7 +693,7 @@ onBeforeUnmount(() => {
   }
 });
 
-defineExpose({ openSearch, closeSearch, openActions, closeActions });
+defineExpose({ openSearch, closeSearch, openActions, closeActions, openHostActions, closeHostActions });
 </script>
 
 <style scoped>
@@ -811,21 +875,39 @@ defineExpose({ openSearch, closeSearch, openActions, closeActions });
 
 .xlsx-toolbar__menu {
   position: absolute;
-  inset-block-start: 32px;
+  inset-block-start: calc(var(--office-ui-height-sm) + var(--office-ui-space-1));
   inset-inline-end: 0;
   z-index: 40;
   display: flex;
-  max-block-size: calc(100dvh - 64px);
+  max-block-size: none;
   min-inline-size: 13rem;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
   overflow-y: auto;
   padding: 4px;
   border: var(--office-border-width, 1px) solid var(--office-border, #e4e4e7);
   border-radius: var(--office-radius-lg, 0.625rem);
   background: var(--office-popover, #fff);
   color: var(--office-popover-foreground, #18181b);
-  box-shadow: var(--office-shadow-md);
+  box-shadow: var(--office-ui-shadow-lg, var(--office-shadow-md));
+}
+
+/* Upstream `EditorFileActionsMenu`: w-40 = 160px, no max-height. */
+.xlsx-toolbar__menu--editor {
+  inline-size: 10rem;
+  min-inline-size: 10rem;
+}
+
+/* Host-side command catalog; opened through `openHostActions()`. */
+.xlsx-toolbar__host-menu {
+  min-inline-size: 13rem;
+  max-block-size: calc(100dvh - 64px);
+}
+
+.xlsx-toolbar__menu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .xlsx-toolbar__menu-label {
@@ -856,16 +938,33 @@ defineExpose({ openSearch, closeSearch, openActions, closeActions });
   display: flex;
   align-items: center;
   gap: var(--office-ui-space-2, 0.5rem);
+  box-sizing: border-box;
   inline-size: 100%;
-  padding: 6px 8px;
+  min-block-size: var(--office-ui-height-sm);
+  padding: 4px 8px;
   border: 0;
   border-radius: var(--office-radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: var(--office-text-sm);
+  font-size: var(--office-text-base);
+  line-height: var(--office-leading-base);
   text-align: start;
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .xlsx-toolbar__menu-item {
+    font-size: var(--office-text-sm);
+    line-height: var(--office-leading-sm);
+  }
+}
+
+.xlsx-toolbar__menu-icon {
+  display: block;
+  flex: none;
+  inline-size: var(--office-icon-size);
+  block-size: var(--office-icon-size);
 }
 
 .xlsx-toolbar__menu-item:hover:not(:disabled),
@@ -907,11 +1006,6 @@ defineExpose({ openSearch, closeSearch, openActions, closeActions });
 }
 
 @media (pointer: coarse) {
-  .xlsx-toolbar__icon-button {
-    min-height: 44px;
-    min-width: 44px;
-  }
-
   .xlsx-toolbar__search-panel input:not([type="checkbox"]),
   .xlsx-toolbar__search-result {
     min-height: 44px;

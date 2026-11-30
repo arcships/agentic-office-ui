@@ -17,6 +17,7 @@ import {
   SelectViewport,
 } from "reka-ui"
 import { useOfficePortalTarget } from "../../composables/office-portal"
+import { HugeIcon } from "../HugeIcon"
 import OfficeIcon from "../OfficeIcon.vue"
 import {
   officeClass,
@@ -45,6 +46,11 @@ export interface OfficeSelectProps {
   side?: OfficeSide
   align?: OfficeAlign
   sideOffset?: number
+  /**
+   * Align the selected item with the trigger (upstream `alignItemWithTrigger`).
+   * The editor sheet selector uses this; other selects stay in popper mode.
+   */
+  alignItemWithTrigger?: boolean
   /** Displayed trigger text when it must differ from the selected option label. */
   displayValue?: string
   /** Extra classes merged on the value node. */
@@ -70,6 +76,7 @@ const props = withDefaults(defineProps<OfficeSelectProps>(), {
   side: "bottom",
   align: "start",
   sideOffset: 4,
+  alignItemWithTrigger: false,
   displayValue: undefined,
   valueClass: "",
   class: "",
@@ -377,7 +384,7 @@ onBeforeUnmount(() => {
         :align="props.align"
         :side-offset="props.sideOffset"
         :data-office-theme="props.contentTheme"
-        position="popper"
+        :position="props.alignItemWithTrigger ? 'item-aligned' : 'popper'"
         data-slot="select-content"
       >
         <div
@@ -425,8 +432,13 @@ onBeforeUnmount(() => {
                   </SelectItemIndicator>
                 </span>
                 <span class="office-select__item-content">
-                  <OfficeIcon v-if="option.icon" :name="option.icon" />
-                  <SelectItemText class="office-select__item-text">{{ option.label }}</SelectItemText>
+                  <HugeIcon v-if="option.hugeicon" :icon="option.hugeicon" />
+                  <OfficeIcon v-else-if="option.iconComponent" :icon="option.iconComponent" />
+                  <OfficeIcon v-else-if="option.icon" :name="option.icon" />
+                  <SelectItemText class="office-select__item-text">
+                    <span v-if="option.fontFamily" :style="{ fontFamily: option.fontFamily }">{{ option.label }}</span>
+                    <template v-else>{{ option.label }}</template>
+                  </SelectItemText>
                 </span>
               </SelectItem>
             </SelectGroup>

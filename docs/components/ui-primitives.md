@@ -144,12 +144,15 @@ const options: OfficeSelectEntry[] = [
 | `ariaLabel` | `string` | — |
 | `name` / `id` | `string` | — |
 | `side` / `align` / `sideOffset` | `OfficeSide` / `OfficeAlign` / `number` | `bottom` / `start` / `4` |
+| `alignItemWithTrigger` | `boolean` | `false`（popper；`true` 使用 Reka item-aligned 模式） |
 
 事件：`update:modelValue`、`update:open`。内容始终 portal 到 `body`，Reka 负责碰撞翻转、键盘
 选择（Enter/Space 打开，方向键移动，Enter 确认，Esc 关闭）和 `role=combobox/listbox/option`。
 弹层宽度跟随触发器 anchor width，高度受可视区剩余高度约束；溢出时显示上下滚动渐隐箭头。
 已选项只显示首列勾选标记，不填充整行；高亮只跟随指针/键盘。触发器带
 `aria-haspopup="listbox"`，开放状态下按 Tab 关闭并将焦点还给触发器。
+`alignItemWithTrigger` 用于需要把已选项对齐到触发器的宿主（如 XLSX sheet 选择器）；
+普通弹层保持 popper 模式。
 
 ### 3.4 DropdownMenu / ContextMenu
 

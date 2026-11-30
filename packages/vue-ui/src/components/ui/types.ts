@@ -8,6 +8,8 @@
  * set of component-local metrics on `.office-ui`.
  */
 
+import type { Component, VNode } from "vue"
+import type { HugeIconData } from "../../components/HugeIcon"
 import type { OfficeIconName } from "../../icons"
 
 /** Variants shared by Button, IconButton, Badge and Toggle. */
@@ -43,6 +45,12 @@ export interface OfficeSelectOption {
   label: string
   disabled?: boolean
   icon?: OfficeIconName
+  /** Explicit icon component (host icon packs such as Hugeicons). */
+  iconComponent?: Component
+  /** Hugeicons icon data (the pinned upstream icon set). */
+  hugeicon?: HugeIconData
+  /** Apply this CSS font-family to the option label (font-family picker). */
+  fontFamily?: string
 }
 
 /** Options sharing a heading inside `OfficeSelect`. */
@@ -75,6 +83,10 @@ export interface OfficeMenuItem {
   testId?: string
   label: string
   icon?: OfficeIconName
+  /** Explicit icon component (host icon packs such as Hugeicons). */
+  iconComponent?: Component
+  /** Hugeicons icon data (the pinned upstream icon set). */
+  hugeicon?: HugeIconData
   /** Display-only keyboard hint, e.g. `⌘K`. */
   shortcut?: string
   disabled?: boolean
@@ -99,6 +111,10 @@ export interface OfficeMenuCheckboxItem {
   testId?: string
   label: string
   icon?: OfficeIconName
+  /** Explicit icon component (host icon packs such as Hugeicons). */
+  iconComponent?: Component
+  /** Hugeicons icon data (the pinned upstream icon set). */
+  hugeicon?: HugeIconData
   shortcut?: string
   disabled?: boolean
   checked: boolean
@@ -151,9 +167,24 @@ export interface OfficeMenuSubmenu {
   type: "sub"
   label: string
   icon?: OfficeIconName
+  /** Explicit icon component (host icon packs such as Hugeicons). */
+  iconComponent?: Component
+  /** Hugeicons icon data (the pinned upstream icon set). */
+  hugeicon?: HugeIconData
+  /** Optional trailing chevron icon for a submenu row. */
+  chevronIcon?: HugeIconData
+  /** Colour swatch shown after the label (border/colour pickers). */
+  swatchColor?: string
   id?: string
   /** `data-testid` for the nested submenu content (`role="menu"`). */
   contentTestId?: string
+  /** Extra classes merged on the nested submenu content. */
+  contentClass?: string
+  /** Placement of the nested submenu (defaults to Reka's side). */
+  side?: "top" | "right" | "bottom" | "left"
+  align?: "start" | "center" | "end"
+  /** Custom submenu body; replaces the item list (e.g. a colour panel). */
+  content?: () => VNode
   /**
    * Optional `data-testid` for the rendered element. Hosts that keep DOM
    * contracts (viewer test ids) can pin one row without wrapping it.
