@@ -11,19 +11,19 @@ are clipped exactly. All pixel sizes are CSS px (image px ÷ 2 at DPR 2).
 
 ## 1. Core parity
 
-The production strip is **pixel-identical** to upstream for the reference
-states that exist in both:
+The production strip is **pixel-identical** to upstream for the six closed
+core states:
 
 | State | Median changed px (6 cases) | Notes |
 |---|---:|---|
 | default | **0.00 %** | 3 tabs, Assumptions active |
 | active | **0.00 %** | P&L active |
-| hover | **0.00 %** | inactive label lightens |
+| hover | **0.00 %** | full muted-foreground: light darkens, dark lightens |
 | focus | **0.00 %** | 2 px focus ring |
 | overflow | **0.00 %** | 15 tabs, strip 67, viewport 50 |
 | scrolled | **0.00 %** | scrollLeft 35, settled |
 
-Only two non-zero subject rows exist in `gap-report.json`:
+Only two non-zero subject states exist (eight viewport/theme rows):
 
 - `hover` at 390 touch: 0.099 % light / 0.078 % dark (antialiasing only);
 - `active-end`: **1.425 % light / 1.525 % dark at 1440**, **0.325 % / 0.347 % at
@@ -37,9 +37,9 @@ active switch, overflow and settled scrolling.
 ### S1. One-sheet workbook: reference has no strip, subject renders one tab
 
 `WorkbookSheetTabsInner` returns `null` when `sheets.length <= 1`
-(`xlsx-viewer.tsx:1297`). The subject `XlsxSheetTabs` renders whenever
-`controller.tabs.length > 0` (`XlsxViewer.vue:259-266`) and therefore shows a
-57 px strip with one active tab.
+(`xlsx-viewer.tsx:1297`). The subject `XlsxSheetTabs` renders when
+`showSheetTabs && controller.tabs.length > 0` (`XlsxViewer.vue:259-266`) and
+therefore shows a 57 px strip with one active tab.
 
 Capture: `subject/.../single-sheet.png` (reference N/A, no strip exists).
 
@@ -66,7 +66,8 @@ The upstream `WorkbookSheetTabs` has no add/remove, rename, hide/unhide, drag,
 context menu or read-only controls. The subject adds all of them:
 
 - **actions** (`showSheetActions`): prev/next 24×28, add/remove 28×28; the strip
-  stays 57 px, the list shifts from x36 to x62 and shrinks to 1124 px.
+  stays 57 px; the viewport shifts from x36 to x62 and shrinks to 1124 px; the
+  list is 283 px.
 - **hidden**: hidden tab is italic at 55 % opacity with a 22×22 unhide button
   next to it; strip 57, list 245 px.
 - **context menu**: 140×169 menu anchored at the tab, five items
@@ -85,8 +86,9 @@ Captures: `subject/.../{actions,hidden,context-menu,drag,read-only}.png`.
 
 ### S4. Hover preview: reference works; subject harness cannot show it
 
-Reference hover opens a **220 × 140.72 px** card at the tab's top edge minus
-12 px after **500 ms**; it closes **80 ms** after leaving the strip. The card
+Reference hover opens a **220 px wide, measured 140.72 px high** card at the
+tab's top edge minus 12 px after **500 ms**; the source constant is 220×140
+plus the card border; it closes **80 ms** after leaving the strip. The card
 uses a 596×376 sheet thumbnail (`useXlsxViewerThumbnails`, 500 ms open delay,
 `xlsx-viewer.tsx:1148-1282`). The subject implements the same state
 (`XlsxSheetTabs.vue:350-498`), but the study controller has no workbook/thumbs,
@@ -102,7 +104,9 @@ element; the active trigger itself is transparent
 (`registry/new-york-v4/ui/tabs.tsx:49-57`; Base UI `TabsIndicator`).
 
 Subject: active trigger receives `background` + shadow directly
-(`XlsxSheetTabs.vue:1262-1273`).
+(`XlsxSheetTabs.vue:1262-1273`). L1's vendored reference also paints the
+active trigger itself; the 24/24 baseline cannot discriminate this semantic
+difference, which only the full Base UI indicator reveals.
 
 Measured active tab in the reference has `backgroundColor: transparent`; subject
 has `oklch(1 0 0)`. The pixels are identical (0.00 %). Keep this as a semantic
@@ -189,8 +193,9 @@ No product implementation in this task. If this slice is implemented:
 
 - Subject hover preview with a real workbook/controller.
 - Chartsheet tabs (`Revenue Chart`), which the reference fixture does not
-  include in this study.
-- Inline rename, rename error, hidden/unhide menu states.
+  include in this study. Rename, its error, and the Unhide submenu are modelled
+  in source/tests but not captured.
+- Inline rename and rename error; the Unhide submenu.
 - Keyboard menu navigation and typeahead for the tab menu.
 - Real pointer drag (synthetic DragEvent only).
 - Reference read-only (no reference state exists).

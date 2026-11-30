@@ -86,5 +86,6 @@ PNGs under `captures/compare/reference-subject` and `reference-spec`.
   settled `scrolled` state is pixel-identical.
 - Reference has no add/remove, hidden-tab, rename, drag or context-menu UI;
   those subject states have no reference counterpart.
-- Chartsheet tabs and inline rename are not captured visually.
+- Chartsheet tabs, inline rename/error and the Unhide submenu are modelled in
+  source/tests but not captured visually.
 - Keyboard menu navigation is covered by component tests, not screenshots.

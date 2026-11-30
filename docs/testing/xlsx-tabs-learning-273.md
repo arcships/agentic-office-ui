@@ -35,8 +35,8 @@ Excluded: grid, toolbar, formula bar, sheet content, chartsheets, dialogs.
 
 ## 2. Verdict
 
-The **production strip already matches upstream** in every settled state both
-sides can render:
+The **production strip already matches upstream** in the closed core states
+both sides render (default, active, hover, focus, overflow, scrolled):
 
 - 0.00 % changed pixels for default, active, hover, focus, overflow and
   scrolled across 1440/390/touch and light/dark (the only exception is 390-touch
@@ -46,17 +46,19 @@ sides can render:
 The real findings are boundary conditions, not resting visuals:
 
 - **S1 one sheet:** upstream renders **no strip** (`sheets.length <= 1`); the
-  subject renders a 57 px strip with one tab.
+  subject renders a 57 px strip with one tab when
+  `showSheetTabs && controller.tabs.length > 0`.
 - **S2 active-end:** reference shows its transient horizontal scrollbar after
   clicking an offscreen last tab (1.4 % desktop, 0.3 % mobile); the subject
   deliberately hides scrollbars (`scrollbar-width: none`).
 - **S3 extensions:** drag/reorder, actions, hidden/unhide, context menu and
   read-only controls are subject-only product capabilities with no upstream
   counterpart.
-- **S4 preview:** upstream's 220×140.72 card after 500 ms works; the subject's
+- **S4 preview:** upstream's 220-wide, measured 140.72-high card after 500 ms works; the subject's
   fake-controller harness has no thumbnails, so production preview is unknown.
 - **S5 active mechanism:** upstream uses an absolute indicator; subject paints
-  the active trigger directly. Pixels are identical.
+  the active trigger directly. Pixels are identical. L1's vendored reference
+  also paints the trigger, so its 24/24 cannot discriminate this difference.
 
 The old L1 **24/24** result is true but only covers closed default/hover/focus.
 Its fixture is deliberately short so overflow never occurs, and the route atlas
@@ -126,7 +128,7 @@ Upstream tabs live inside `XlsxWorkbookSurface`:
 `WorkbookSheetTabsInner` (`:1100-1120`). The inner component owns preview state,
 scroll refs and thumbnail URLs (`:1122-1310`), returns `null` for <=1 sheet
 (`:1297`), and renders `Tabs` → `ScrollArea` → `TabsList` → triggers
-(`:1340-1367`).
+(`:1306-1340`).
 
 L1 replaces the primitives with static markup (`xlsx-sheet-tabs.tsx:1-103`).
 The subject reimplements the strip in one 1478-line SFC: template 1–290,
@@ -205,7 +207,7 @@ SheetTabStrip (57 / 67)
 │  └─ TabList (bg-muted, p2, radius10)
 │     └─ Tab × n (36/32, max192)
 │        └─ label
-├─ Preview card (220 × 140.72, hover only)
+├─ Preview card (220 wide; measured 140.72 high, hover only)
 └─ Subject extensions
    ├─ Nav prev/next, add/remove
    ├─ Hidden tab + eye
@@ -218,12 +220,12 @@ SheetTabStrip (57 / 67)
 
 | State | Evidence | Result |
 |---|---|---|
-| default | `xlsx-viewer.tsx:1340-1367`; `default.png` | 3 tabs, active Assumptions; 0.00 % |
+| default | `xlsx-viewer.tsx:1306-1340`; `default.png` | 3 tabs, active Assumptions; 0.00 % |
 | active | Base UI `TabsTab`, indicator; `active.png` | P&L active; 0.00 % |
 | active-end | `:1316-1320`; `active-end.png` | last tab + scroll; ref transient scrollbar, 1.4 % |
-| hover | `:1185-1230`; `hover.png` | label lightens; 0.00 % |
-| preview | `:1148-1282`; `preview.png` | 220×140.72 card after 500 ms; ref only |
-| focus | `:1275-1278`; `focus.png` | 2 px ring; 0.00 % |
+| hover | `:1185-1230`; `hover.png` | full muted-foreground: light darkens, dark lightens; 0.00 % |
+| preview | `:1148-1282`; `preview.png` | 220-wide, measured 140.72-high card after 500 ms; ref only |
+| focus | `registry/new-york-v4/ui/tabs.tsx:68` + `XlsxSheetTabs.vue:1275-1278`; `focus.png` | 2 px ring; 0.00 % |
 | overflow | `:1316-1320`; `overflow.png` | 15 tabs, strip 67; 0.00 % |
 | scrolled | capture scrollLeft 35; `scrolled.png` | settled end; 0.00 % |
 | drag | `XlsxSheetTabs.vue:629-680`; `drag.png` | subject only; indicator/drag opacity |
@@ -268,7 +270,7 @@ Axes: 1440/390, light/dark, pointer/touch. Dark and mobile are not states.
 | "Scrollbars look the same." | Subject hides them; active-end exposes reference transient bar. | `XlsxSheetTabs.vue:1138-1163`; S2 |
 | "Touch makes tabs larger." | 390 mouse/touch both 36 px; no coarse rule. | metrics |
 | "The subject preview is broken." | Harness controller has no thumbnails; production path not exercised. | S4 |
-| "Drag is upstream behavior." | Upstream has no drag; subject adds it. | `xlsx-viewer.tsx:1340-1367`; subject `:629-680` |
+| "Drag is upstream behavior." | Upstream has no drag; subject adds it. | `xlsx-viewer.tsx:1306-1340`; subject `:629-680` |
 | "Dark/390/touch are states." | They are capture axes. | harness |
 
 ## 8. Unknown registry
@@ -276,8 +278,9 @@ Axes: 1440/390, light/dark, pointer/touch. Dark and mobile are not states.
 | Unknown | Why | Status |
 |---|---|---|
 | Subject preview with real workbook | Fake controller has no thumbnails. | unknown |
-| Chartsheet tab | Reference fixture used here has worksheets only. | unknown |
-| Inline rename/error | Not captured visually. | unknown |
+| Chartsheet tab | Modelled in source/tests; reference fixture used here has worksheets only. | unknown |
+| Inline rename/error | Modelled in source/tests; not captured visually. | unknown |
+| Unhide submenu | Modelled in source/tests; not captured. | unknown |
 | Menu keyboard/typeahead | Behavior tested, no screenshots. | partial |
 | Real pointer drag | Synthetic DragEvent. | partial |
 | Reference read-only | No reference state. | N/A |

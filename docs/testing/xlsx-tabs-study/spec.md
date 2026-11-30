@@ -52,7 +52,7 @@ null`, `xlsx-viewer.tsx:1297`). The subject renders one tab.
 | hover text | muted-foreground | `hover:text-muted-foreground` |
 | focus ring | 2 px ring | `focus-visible:ring-2 ring-ring` |
 | overflow threshold | scrollWidth − clientWidth > 1 | L1 `measureOverflow` |
-| preview card | 220 × 140.72, gap 12 above tab | upstream constants |
+| preview card | 220 wide; measured 140.72 high (source 220×140 + border), gap 12 above tab | upstream constants + measured box |
 | preview open/close delay | 500 ms / 80 ms | `previewOpenDelayMs`, close timer |
 
 Measured closed strip: **57 px**; overflow strip: **67 px**. Three short tabs
@@ -69,7 +69,7 @@ colors in the strip.
 | `default` | 3 tabs; Assumptions active | yes | yes |
 | `active` | P&L active (indicator/background) | yes | yes |
 | `active-end` | last tab active; strip scrolled to end | yes + transient scrollbar | yes, no scrollbar |
-| `hover` | P&L hovered; label lightens | yes | yes |
+| `hover` | P&L hovered; full muted-foreground (light darkens, dark lightens) | yes | yes |
 | `preview` | P&L hovered 500 ms; 220-wide card above | yes | N/A |
 | `focus` | P&L focus-visible 2 px ring | yes | yes |
 | `overflow` | 15 tabs; viewport 50, strip 67 | yes | yes |
@@ -99,7 +99,9 @@ combinations.
 
 The prototype models the settled reference strip. It does **not** model the
 one-sheet null branch, the hover preview, the transient active-end scrollbar, or
-the subject-only drag/actions/hidden/context-menu/read-only extensions.
+the subject-only drag/actions/hidden/context-menu/read-only extensions. Rename,
+chartsheet tabs and the Unhide submenu are modelled in source/tests but are not
+captured or prototyped.
 
 Reproduce:
 
@@ -114,7 +116,7 @@ node tools/tabs-study/compare.mjs
 | Spec element | Subject today | Delta |
 |---|---|---|
 | strip / list / tab geometry | `XlsxSheetTabs.vue` | pixel-identical in all settled core states |
-| active surface | active trigger background | reference uses an indicator; pixels identical |
+| active surface | active trigger background | reference uses an indicator; L1 also paints the trigger, so 24/24 cannot discriminate; pixels identical |
 | overflow | same 50 px viewport | pixel-identical |
 | active-end | same scroll position | reference transient scrollbar differs 1.4 % desktop / 0.3 % mobile |
 | one-sheet workbook | renders one tab | reference renders no strip |
@@ -123,5 +125,7 @@ node tools/tabs-study/compare.mjs
 | add/remove/nav | opt-in `showSheetActions` | no reference |
 | hidden/unhide | subject extension | no reference |
 | context menu | subject extension | no reference |
-| rename | inline editor | not captured |
+| rename | inline editor | modelled in source/tests; not captured |
+| chartsheet | mixed tab kind | modelled in source/tests; not captured |
+| unhide submenu | hidden-sheet list | modelled in source/tests; not captured |
 | read-only | no drag/menu/actions | no reference |
