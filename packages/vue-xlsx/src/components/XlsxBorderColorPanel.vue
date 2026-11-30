@@ -9,6 +9,9 @@
  * tokens; it is intentionally local to the XLSX editor chrome.
  */
 import { computed, onMounted, ref, watch } from "vue"
+import { useXlsxMessages } from "../i18n"
+
+const m = useXlsxMessages()
 
 const props = withDefaults(defineProps<{
   color?: string
@@ -266,7 +269,7 @@ function commitHex(event: Event) {
     <button
       type="button"
       class="xlsx-border-color-panel__plane"
-      aria-label="Chroma and lightness"
+      :aria-label="m.xlsx.ribbon.chromaAndLightness"
     >
       <canvas ref="planeCanvas" class="xlsx-border-color-panel__plane-canvas" width="168" height="168" aria-hidden="true" />
       <span class="xlsx-border-color-panel__thumb" :style="thumbStyle" />
@@ -275,7 +278,7 @@ function commitHex(event: Event) {
       <span class="xlsx-border-color-panel__hue" aria-hidden="true" :style="hueTrackStyle">
         <span class="xlsx-border-color-panel__hue-thumb" :style="{ top: `${(hsl.h / 360) * 100}%` }" />
       </span>
-      <button type="button" class="xlsx-border-color-panel__eyedropper" aria-label="Pick color from screen">
+      <button type="button" class="xlsx-border-color-panel__eyedropper" :aria-label="m.xlsx.ribbon.pickColorFromScreen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m2 22 1-1h3l9-9" />
           <path d="M3 21v-3l9-9" />
@@ -291,7 +294,7 @@ function commitHex(event: Event) {
             <span class="xlsx-border-color-panel__input">{{ format(oklch.c, 3) }}</span>
             <span class="xlsx-border-color-panel__input">{{ format(oklch.h) }}</span>
           </div>
-          <button type="button" class="xlsx-border-color-panel__copy" aria-label="Copy OKLCH value">
+          <button type="button" class="xlsx-border-color-panel__copy" :aria-label="m.xlsx.ribbon.copyOklchValue">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
           </button>
         </div>
@@ -304,7 +307,7 @@ function commitHex(event: Event) {
             <span class="xlsx-border-color-panel__input">{{ format(hsl.s) }}</span>
             <span class="xlsx-border-color-panel__input">{{ format(hsl.l) }}</span>
           </div>
-          <button type="button" class="xlsx-border-color-panel__copy" aria-label="Copy HSL value">
+          <button type="button" class="xlsx-border-color-panel__copy" :aria-label="m.xlsx.ribbon.copyHslValue">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
           </button>
         </div>
@@ -317,7 +320,7 @@ function commitHex(event: Event) {
             <span class="xlsx-border-color-panel__input">{{ Math.round(rgb.g) }}</span>
             <span class="xlsx-border-color-panel__input">{{ Math.round(rgb.b) }}</span>
           </div>
-          <button type="button" class="xlsx-border-color-panel__copy" aria-label="Copy RGB value">
+          <button type="button" class="xlsx-border-color-panel__copy" :aria-label="m.xlsx.ribbon.copyRgbValue">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
           </button>
         </div>
@@ -327,11 +330,11 @@ function commitHex(event: Event) {
         <input
           class="xlsx-border-color-panel__hex"
           :value="hexValue"
-          aria-label="Color value"
+          :aria-label="m.xlsx.ribbon.colorValue"
           spellcheck="false"
           @change="commitHex"
         />
-        <button type="button" class="xlsx-border-color-panel__format" aria-label="Color format">
+        <button type="button" class="xlsx-border-color-panel__format" :aria-label="m.xlsx.ribbon.colorFormat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m7 15 5 5 5-5" />
             <path d="m7 9 5-5 5 5" />
