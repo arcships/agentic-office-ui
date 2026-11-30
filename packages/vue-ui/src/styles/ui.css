@@ -713,10 +713,6 @@
   pointer-events: none;
 }
 
-.office-select__trigger:hover:not(:disabled) {
-  border-color: color-mix(in oklab, var(--office-foreground) 20%, var(--office-input));
-}
-
 .office-select__trigger:focus-visible::before {
   box-shadow: none;
 }
@@ -728,13 +724,17 @@
 
 .office-select__trigger:disabled,
 .office-select__trigger[data-disabled],
-.office-select__trigger[aria-invalid="true"] {
+.office-select__trigger[aria-invalid="true"],
+.office-select__trigger[data-state="open"],
+.office-select__trigger[data-pressed] {
   box-shadow: var(--office-ui-empty-shadow);
 }
 
 .office-select__trigger:disabled::before,
 .office-select__trigger[data-disabled]::before,
-.office-select__trigger[aria-invalid="true"]::before {
+.office-select__trigger[aria-invalid="true"]::before,
+.office-select__trigger[data-state="open"]::before,
+.office-select__trigger[data-pressed]::before {
   box-shadow: none;
 }
 
@@ -756,11 +756,10 @@
 }
 .office-select__trigger--sm {
   height: var(--office-ui-height-sm);
-  padding-inline: var(--office-control-padding-inline-sm);
+  padding-inline: calc(var(--office-control-padding-inline-sm) - var(--office-border-width));
 }
 .office-select__trigger--lg {
   height: var(--office-ui-height-lg);
-  font-size: var(--office-text-base);
 }
 
 .office-select__value {
@@ -796,8 +795,12 @@
 }
 
 @media (pointer: coarse) {
-  .office-select__trigger {
-    min-height: var(--office-ui-touch-target);
+  .office-select__trigger::after {
+    content: "";
+    position: absolute;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: var(--office-ui-touch-target);
   }
 }
 
@@ -825,7 +828,79 @@
 }
 
 .office-select__content {
-  min-inline-size: var(--office-ui-menu-min-width);
+  position: relative;
+  min-inline-size: var(--reka-select-trigger-width, var(--office-ui-menu-min-width));
+  /* Reka's available height uses 10px collision padding; the reference uses 5.
+   * +7px = the 5px difference plus the 2px border box. */
+  max-block-size: calc(var(--reka-select-content-available-height, 100vh) + 7px);
+  overflow: visible;
+  box-shadow: var(--office-ui-shadow-lg);
+}
+
+.office-select__content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--office-radius-lg) - var(--office-border-width));
+  box-shadow: var(--office-ui-edge-shadow);
+  pointer-events: none;
+}
+
+.office-select__scroll-arrow {
+  position: absolute;
+  inset-inline: calc(var(--office-border-width) * -1);
+  z-index: var(--office-ui-z);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--office-ui-space-6);
+  color: var(--office-foreground);
+  cursor: default;
+}
+
+.office-select__scroll-arrow::before {
+  content: "";
+  position: absolute;
+  inset-inline: var(--office-border-width);
+  block-size: calc(var(--office-ui-space-6) * 2);
+  pointer-events: none;
+}
+
+.office-select__scroll-arrow--up {
+  top: calc(var(--office-border-width) * -1);
+}
+
+.office-select__scroll-arrow--up::before {
+  top: var(--office-border-width);
+  border-radius: calc(var(--office-radius-lg) - var(--office-border-width))
+    calc(var(--office-radius-lg) - var(--office-border-width)) 0 0;
+  background: linear-gradient(to bottom in oklab, var(--office-popover) 50%, transparent);
+}
+
+.office-select__scroll-arrow--down {
+  bottom: calc(var(--office-border-width) * -1);
+}
+
+.office-select__scroll-arrow--down::before {
+  bottom: var(--office-border-width);
+  border-radius: 0 0 calc(var(--office-radius-lg) - var(--office-border-width))
+    calc(var(--office-radius-lg) - var(--office-border-width));
+  background: linear-gradient(to top in oklab, var(--office-popover) 50%, transparent);
+}
+
+.office-select__scroll-arrow svg.office-icon,
+.office-select__scroll-arrow svg {
+  position: relative;
+  inline-size: calc(var(--office-icon-size) * 1.125);
+  block-size: calc(var(--office-icon-size) * 1.125);
+}
+
+@media (min-width: 640px) {
+  .office-select__scroll-arrow svg.office-icon,
+  .office-select__scroll-arrow svg {
+    inline-size: var(--office-icon-size);
+    block-size: var(--office-icon-size);
+  }
 }
 
 .office-select__viewport,
@@ -846,6 +921,7 @@
   padding: var(--office-ui-space-1-5) var(--office-ui-space-2);
   color: var(--office-muted-foreground);
   font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
   font-weight: 500;
 }
 
@@ -855,6 +931,10 @@
   height: var(--office-border-width);
   margin-block: var(--office-ui-space-1);
   background: var(--office-border);
+}
+
+.office-select__separator {
+  margin-inline: var(--office-ui-space-2);
 }
 
 .office-select__item,
@@ -874,6 +954,26 @@
   user-select: none;
 }
 
+.office-select__item {
+  display: grid;
+  grid-template-columns: var(--office-icon-size) minmax(0, 1fr);
+  column-gap: var(--office-ui-space-2);
+  box-sizing: border-box;
+  min-block-size: 2rem;
+  padding: var(--office-ui-space-1) var(--office-ui-space-4) var(--office-ui-space-1)
+    var(--office-ui-space-2);
+  font-size: var(--office-text-base);
+  line-height: var(--office-leading-base);
+}
+
+@media (min-width: 640px) {
+  .office-select__item {
+    min-block-size: var(--office-ui-height-sm);
+    font-size: var(--office-text-sm);
+    line-height: var(--office-leading-sm);
+  }
+}
+
 .office-select__item[data-highlighted],
 .office-menu__item[data-highlighted] {
   background: var(--office-accent);
@@ -884,10 +984,6 @@
 .office-menu__item[data-disabled] {
   pointer-events: none;
   opacity: 0.64;
-}
-
-.office-select__item[data-state="checked"] {
-  background: var(--office-accent);
 }
 
 .office-menu__item[data-variant="destructive"] {
@@ -910,6 +1006,40 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
+}
+
+.office-select__item-indicator {
+  grid-column: 1;
+}
+
+.office-select__item-indicator svg.office-icon,
+.office-select__item-indicator svg {
+  inline-size: calc(var(--office-icon-size) * 1.125);
+  block-size: calc(var(--office-icon-size) * 1.125);
+}
+
+@media (min-width: 640px) {
+  .office-select__item-indicator svg.office-icon,
+  .office-select__item-indicator svg {
+    inline-size: var(--office-icon-size);
+    block-size: var(--office-icon-size);
+  }
+}
+
+.office-select__item-content {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  gap: var(--office-ui-space-2);
+  min-inline-size: 0;
+}
+
+.office-select__item-text {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .office-menu__item-label {
@@ -942,7 +1072,6 @@
 }
 
 @media (pointer: coarse) {
-  .office-select__item,
   .office-menu__item {
     min-block-size: var(--office-ui-touch-target);
   }
