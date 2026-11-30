@@ -27,9 +27,11 @@ the #277 learning spec for the `DocxEditor` chrome.
   columns label 28 px high.
 - Font toggles use Hugeicons; Bold exposes a focus tooltip with the reference
   placement.
-- Borders is an icon + “Borders” trigger with a 224 × 421 checkbox menu.
-- Highlight opens a 176 × 215 menu with colour swatches; text colour opens the
-  554 × 242 OKLCH ColorPicker panel.
+- Borders is an icon + “Borders” trigger with a 224 × 421 checkbox menu. The
+  checked row comes from the item's `checked` value (Reka's indicator context
+  rendered an empty span) and the long labels use the reference `Border` suffix.
+- Highlight opens a 176 × 215 menu with colour swatches and a checked “No
+  highlight” row; text colour opens the 554 × 242 OKLCH ColorPicker panel.
 - 390 wraps to **44 + 289 = 333**; coarse pointers keep 32 px visuals with an
   invisible 44 px hit rectangle.
 
@@ -95,13 +97,15 @@ light/dark. Every paired state is **6/6 same size**.
 | spacing-open | subject N/A | **2.27 %** |
 | zoom-open | subject N/A | **5.52 %** |
 | highlight-open | subject N/A | **3.41 %** |
-| border-open | subject N/A | **5.18 %** |
+| border-open | subject N/A | **5.28 %** |
 | text-color-open | subject N/A | **1.07 %** |
 
 Core states are inside the simplified spec's 0.75–2.12 % range. Open-state
-residuals are page-body/icon AA inside the enlarged clip and the production
-paragraph-style list (36 styles vs the reference's 50); the popup boxes and
-card placement match.
+percentages include the document body in the enlarged clip union; the upstream
+editor and the production renderer use structurally different header/footer
+and annotation DOM, so those residuals are **not chrome-only icon AA**. The
+production paragraph-style list also has 36 styles vs the reference's 50. The
+popup boxes, checked rows and card placement match.
 
 ## Verification
 

@@ -261,8 +261,11 @@ function renderEntry(
       () => [
         h(
           "span",
-          { class: "office-menu__item-indicator" },
-          () => h(parts.ItemIndicator, null, () => h(OfficeIcon, { name: "check" })),
+          {
+            class: "office-menu__item-indicator",
+            "data-checked": entry.checked ? "true" : "false",
+          },
+          entry.checked ? [h(OfficeIcon, { name: "check" })] : undefined,
         ),
         renderIcon(entry),
         entry.swatchColor
