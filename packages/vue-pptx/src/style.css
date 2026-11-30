@@ -128,7 +128,7 @@
 /* Audience surface: slide stage + sorter overlay only. Fullscreen targets this
    node, so the sidebar, notes rail and playback chrome stay out of projection. */
 .pptx-viewer__audience { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; position: relative; }
-.pptx-viewer__sidebar { background: var(--office-sidebar, var(--pptx-panel)); border-right: 1px solid var(--pptx-border); flex: 0 0 160px; overflow: auto; padding: 12px 0; }
+.pptx-viewer__sidebar { background: var(--office-sidebar, var(--pptx-panel)); border-right: 1px solid var(--pptx-border); flex: 0 0 159px; overflow: auto; padding: 12px 0; }
 .pptx-viewer__stage-wrap { display: block; flex: 1 1 auto; min-height: 0; min-width: 0; overflow-x: hidden; overflow-y: auto; padding: 24px 16px; position: relative; scroll-padding: 24px 16px; }
 /* Browse layout toggle lives in the shared toolbar; only the sorter surface
    keeps viewer-specific rules. */
@@ -400,9 +400,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  inline-size: 143px;
   margin: 0 8px;
   padding: 8px;
-  width: auto;
 }
 .pptx-viewer__sidebar .pptx-thumbnail:hover { background: color-mix(in srgb, var(--office-muted) 60%, transparent); }
 .pptx-viewer__sidebar .pptx-thumbnail--active { background: var(--office-muted); }
@@ -451,10 +451,23 @@
 
 @media (pointer: coarse) {
   .pptx-viewer__toolbar button,
-  .pptx-viewer__searchbar input,
+  .pptx-viewer__toolbar .office-select__trigger,
+  .pptx-viewer__searchbar button,
   .pptx-viewer__playback-controls button {
-    min-height: 44px;
-    min-width: 44px;
+    position: relative;
+  }
+
+  .pptx-viewer__toolbar button::after,
+  .pptx-viewer__toolbar .office-select__trigger::after,
+  .pptx-viewer__searchbar button::after,
+  .pptx-viewer__playback-controls button::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, 44px);
+    block-size: max(100%, 44px);
+    translate: -50% -50%;
   }
 }
 
@@ -469,7 +482,7 @@
     inset-block: 0;
     inset-inline-start: 0;
     position: absolute;
-    width: 160px;
+    width: 159px;
     z-index: 30;
   }
   .pptx-viewer--present .pptx-viewer__stage { padding: 0; }

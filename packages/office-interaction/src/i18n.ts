@@ -1385,6 +1385,11 @@ export interface OfficePptxMessages {
     editSlideNumber: string
     /** Trigger of the upstream-style actions menu in the toolbar. */
     moreActions: string
+    /** Accessible name/tooltip of the thumbnail-rail toggle. */
+    toggleThumbnails: string
+    /** Upstream file actions menu. */
+    download: string
+    upload: string
     /** Browse layout control: single slide list, slide-sorter grid or present. */
     viewMode: string
     viewModeSingle: string
@@ -3167,6 +3172,9 @@ export const officeMessagesEn: OfficeMessages = {
       slideNumberInput: "Slide number",
       editSlideNumber: "Current slide {number}. Edit slide number",
       moreActions: "Open PowerPoint actions",
+      toggleThumbnails: "Toggle thumbnails",
+      download: "Download",
+      upload: "Upload",
       viewMode: "Browse layout",
       viewModeSingle: "Single slide view",
       viewModeSorter: "Slide sorter",
@@ -4858,6 +4866,9 @@ export const officeMessagesZhCN: OfficeMessages = {
       slideNumberInput: "幻灯片编号",
       editSlideNumber: "当前第 {number} 张幻灯片，可编辑编号",
       moreActions: "打开 PowerPoint 操作菜单",
+      toggleThumbnails: "切换缩略图",
+      download: "下载",
+      upload: "上传",
       viewMode: "浏览布局",
       viewModeSingle: "单页视图",
       viewModeSorter: "幻灯片浏览",
