@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T17:25:38.946Z",
+  "generatedAt": "2026-11-30T18:06:30.462Z",
   "subject": {
     "rows": [
       {
@@ -15,8 +15,8 @@
           "height": 128
         },
         "sameSize": true,
-        "rmseNormalized": 0.04565,
-        "changedPixelRatio": 0.00325
+        "rmseNormalized": 0.0046,
+        "changedPixelRatio": 0.00006
       },
       {
         "state": "focus",
@@ -31,8 +31,8 @@
           "height": 128
         },
         "sameSize": true,
-        "rmseNormalized": 0.05834,
-        "changedPixelRatio": 0.00524
+        "rmseNormalized": 0.03598,
+        "changedPixelRatio": 0.00191
       },
       {
         "state": "zoom-open",
@@ -47,8 +47,8 @@
           "height": 864
         },
         "sameSize": true,
-        "rmseNormalized": 0.10059,
-        "changedPixelRatio": 0.01279
+        "rmseNormalized": 0.09906,
+        "changedPixelRatio": 0.01232
       },
       {
         "state": "actions-open",
@@ -63,8 +63,8 @@
           "height": 248
         },
         "sameSize": true,
-        "rmseNormalized": 0.04887,
-        "changedPixelRatio": 0.00411
+        "rmseNormalized": 0.00656,
+        "changedPixelRatio": 0.00056
       },
       {
         "state": "sidebar-open",
@@ -79,8 +79,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.10783,
-        "changedPixelRatio": 0.01584
+        "rmseNormalized": 0.10698,
+        "changedPixelRatio": 0.01556
       },
       {
         "state": "slide-edit",
@@ -95,8 +95,8 @@
           "height": 128
         },
         "sameSize": true,
-        "rmseNormalized": 0.06545,
-        "changedPixelRatio": 0.0071
+        "rmseNormalized": 0.03114,
+        "changedPixelRatio": 0.00242
       },
       {
         "state": "default",
@@ -111,8 +111,8 @@
           "height": 128
         },
         "sameSize": true,
-        "rmseNormalized": 0.04902,
-        "changedPixelRatio": 0.00352
+        "rmseNormalized": 0.00487,
+        "changedPixelRatio": 0.00006
       },
       {
         "state": "focus",
@@ -127,8 +127,8 @@
           "height": 128
         },
         "sameSize": true,
-        "rmseNormalized": 0.06267,
-        "changedPixelRatio": 0.00578
+        "rmseNormalized": 0.03895,
+        "changedPixelRatio": 0.00224
       },
       {
         "state": "zoom-open",
@@ -143,8 +143,8 @@
           "height": 864
         },
         "sameSize": true,
-        "rmseNormalized": 0.10083,
-        "changedPixelRatio": 0.0128
+        "rmseNormalized": 0.09907,
+        "changedPixelRatio": 0.01229
       },
       {
         "state": "actions-open",
@@ -159,8 +159,8 @@
           "height": 248
         },
         "sameSize": true,
-        "rmseNormalized": 0.05585,
-        "changedPixelRatio": 0.00466
+        "rmseNormalized": 0.02096,
+        "changedPixelRatio": 0.00083
       },
       {
         "state": "sidebar-open",
@@ -175,8 +175,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.10803,
-        "changedPixelRatio": 0.01587
+        "rmseNormalized": 0.10705,
+        "changedPixelRatio": 0.01556
       },
       {
         "state": "slide-edit",
@@ -191,8 +191,8 @@
           "height": 128
         },
         "sameSize": true,
-        "rmseNormalized": 0.06703,
-        "changedPixelRatio": 0.00782
+        "rmseNormalized": 0.0322,
+        "changedPixelRatio": 0.00301
       },
       {
         "state": "default",
@@ -207,8 +207,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.07244,
-        "changedPixelRatio": 0.00792
+        "rmseNormalized": 0.00707,
+        "changedPixelRatio": 0.00014
       },
       {
         "state": "focus",
@@ -223,8 +223,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.10209,
-        "changedPixelRatio": 0.01609
+        "rmseNormalized": 0.08241,
+        "changedPixelRatio": 0.01091
       },
       {
         "state": "zoom-open",
@@ -239,8 +239,8 @@
           "height": 1052
         },
         "sameSize": true,
-        "rmseNormalized": 0.09813,
-        "changedPixelRatio": 0.01283
+        "rmseNormalized": 0.09269,
+        "changedPixelRatio": 0.01127
       },
       {
         "state": "actions-open",
@@ -255,8 +255,8 @@
           "height": 348
         },
         "sameSize": true,
-        "rmseNormalized": 0.08946,
-        "changedPixelRatio": 0.01302
+        "rmseNormalized": 0.07093,
+        "changedPixelRatio": 0.00853
       },
       {
         "state": "sidebar-open",
@@ -271,8 +271,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.13373,
-        "changedPixelRatio": 0.02532
+        "rmseNormalized": 0.13089,
+        "changedPixelRatio": 0.0242
       },
       {
         "state": "slide-edit",
@@ -287,8 +287,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.10315,
-        "changedPixelRatio": 0.01694
+        "rmseNormalized": 0.0505,
+        "changedPixelRatio": 0.00576
       },
       {
         "state": "default",
@@ -303,8 +303,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.07751,
-        "changedPixelRatio": 0.00854
+        "rmseNormalized": 0.00741,
+        "changedPixelRatio": 0.00014
       },
       {
         "state": "focus",
@@ -319,8 +319,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.10928,
-        "changedPixelRatio": 0.01714
+        "rmseNormalized": 0.09019,
+        "changedPixelRatio": 0.0121
       },
       {
         "state": "zoom-open",
@@ -335,8 +335,8 @@
           "height": 1052
         },
         "sameSize": true,
-        "rmseNormalized": 0.19532,
-        "changedPixelRatio": 0.04212
+        "rmseNormalized": 0.19225,
+        "changedPixelRatio": 0.04045
       },
       {
         "state": "actions-open",
@@ -351,8 +351,8 @@
           "height": 348
         },
         "sameSize": true,
-        "rmseNormalized": 0.14704,
-        "changedPixelRatio": 0.02737
+        "rmseNormalized": 0.13498,
+        "changedPixelRatio": 0.02254
       },
       {
         "state": "sidebar-open",
@@ -367,8 +367,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.22237,
-        "changedPixelRatio": 0.05824
+        "rmseNormalized": 0.22041,
+        "changedPixelRatio": 0.05702
       },
       {
         "state": "slide-edit",
@@ -383,8 +383,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.1048,
-        "changedPixelRatio": 0.01849
+        "rmseNormalized": 0.05096,
+        "changedPixelRatio": 0.00706
       },
       {
         "state": "default",
@@ -399,8 +399,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.07244,
-        "changedPixelRatio": 0.00792
+        "rmseNormalized": 0.00707,
+        "changedPixelRatio": 0.00014
       },
       {
         "state": "focus",
@@ -415,8 +415,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.10209,
-        "changedPixelRatio": 0.01609
+        "rmseNormalized": 0.08241,
+        "changedPixelRatio": 0.01091
       },
       {
         "state": "zoom-open",
@@ -431,8 +431,8 @@
           "height": 1052
         },
         "sameSize": true,
-        "rmseNormalized": 0.09813,
-        "changedPixelRatio": 0.01283
+        "rmseNormalized": 0.09269,
+        "changedPixelRatio": 0.01127
       },
       {
         "state": "actions-open",
@@ -447,8 +447,8 @@
           "height": 348
         },
         "sameSize": true,
-        "rmseNormalized": 0.08946,
-        "changedPixelRatio": 0.01302
+        "rmseNormalized": 0.07093,
+        "changedPixelRatio": 0.00853
       },
       {
         "state": "sidebar-open",
@@ -463,8 +463,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.13375,
-        "changedPixelRatio": 0.02546
+        "rmseNormalized": 0.13091,
+        "changedPixelRatio": 0.02433
       },
       {
         "state": "slide-edit",
@@ -479,8 +479,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.10315,
-        "changedPixelRatio": 0.01694
+        "rmseNormalized": 0.0505,
+        "changedPixelRatio": 0.00576
       },
       {
         "state": "default",
@@ -495,8 +495,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.07751,
-        "changedPixelRatio": 0.00854
+        "rmseNormalized": 0.00741,
+        "changedPixelRatio": 0.00014
       },
       {
         "state": "focus",
@@ -511,8 +511,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.10928,
-        "changedPixelRatio": 0.01714
+        "rmseNormalized": 0.09019,
+        "changedPixelRatio": 0.0121
       },
       {
         "state": "zoom-open",
@@ -527,8 +527,8 @@
           "height": 1052
         },
         "sameSize": true,
-        "rmseNormalized": 0.19532,
-        "changedPixelRatio": 0.04212
+        "rmseNormalized": 0.19225,
+        "changedPixelRatio": 0.04045
       },
       {
         "state": "actions-open",
@@ -543,8 +543,8 @@
           "height": 348
         },
         "sameSize": true,
-        "rmseNormalized": 0.14704,
-        "changedPixelRatio": 0.02737
+        "rmseNormalized": 0.13498,
+        "changedPixelRatio": 0.02254
       },
       {
         "state": "sidebar-open",
@@ -559,8 +559,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.22238,
-        "changedPixelRatio": 0.05837
+        "rmseNormalized": 0.22043,
+        "changedPixelRatio": 0.05715
       },
       {
         "state": "slide-edit",
@@ -575,8 +575,8 @@
           "height": 210
         },
         "sameSize": true,
-        "rmseNormalized": 0.1048,
-        "changedPixelRatio": 0.01849
+        "rmseNormalized": 0.05096,
+        "changedPixelRatio": 0.00706
       }
     ],
     "summary": [
@@ -584,8 +584,8 @@
         "state": "default",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.07244,
-        "medianChanged": 0.00792,
+        "medianRmse": 0.00707,
+        "medianChanged": 0.00014,
         "otherHeights": [
           128,
           210
@@ -599,8 +599,8 @@
         "state": "focus",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.10209,
-        "medianChanged": 0.01609,
+        "medianRmse": 0.08241,
+        "medianChanged": 0.01091,
         "otherHeights": [
           128,
           210
@@ -614,8 +614,8 @@
         "state": "zoom-open",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.10083,
-        "medianChanged": 0.01283,
+        "medianRmse": 0.09907,
+        "medianChanged": 0.01232,
         "otherHeights": [
           864,
           1052
@@ -629,8 +629,8 @@
         "state": "actions-open",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.08946,
-        "medianChanged": 0.01302,
+        "medianRmse": 0.07093,
+        "medianChanged": 0.00853,
         "otherHeights": [
           248,
           348
@@ -644,8 +644,8 @@
         "state": "sidebar-open",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.13375,
-        "medianChanged": 0.02546,
+        "medianRmse": 0.13091,
+        "medianChanged": 0.02433,
         "otherHeights": [
           1448
         ],
@@ -657,8 +657,8 @@
         "state": "slide-edit",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.10315,
-        "medianChanged": 0.01694,
+        "medianRmse": 0.0505,
+        "medianChanged": 0.00576,
         "otherHeights": [
           128,
           210

@@ -71,6 +71,8 @@ export interface PptxViewerToolbarProps {
   showSearch?: boolean
   /** The find bar below the toolbar is open. */
   searchOpen?: boolean
+  /** Show the focused-control tooltip. Viewer routes opt in. */
+  showFocusTooltip?: boolean
   /** Theme used by portalled menus. */
   theme?: "light" | "dark"
   /** Accessible label of the toolbar. */
@@ -100,6 +102,7 @@ const props = withDefaults(defineProps<PptxViewerToolbarProps>(), {
   fullscreen: false,
   showSearch: false,
   searchOpen: false,
+  showFocusTooltip: false,
   theme: "light",
   label: undefined,
   class: "",
@@ -328,7 +331,7 @@ defineExpose({ closeActions })
   >
     <div class="pptx-toolbar__leading">
       <template v-if="props.showSidebarToggle">
-        <span class="pptx-toolbar__tooltip-trigger" :data-tooltip="m.pptx.viewer.toggleThumbnails">
+        <span class="pptx-toolbar__tooltip-trigger">
           <OfficeIconButton
             variant="ghost"
             size="icon-sm"
@@ -339,11 +342,12 @@ defineExpose({ closeActions })
           >
             <HugeIcon :icon="SidebarLeftIcon" class="pptx-toolbar__icon" />
           </OfficeIconButton>
+          <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.pptx.viewer.toggleThumbnails }}</span>
         </span>
         <div class="pptx-toolbar__separator" role="separator" aria-orientation="vertical" />
       </template>
 
-      <span class="pptx-toolbar__tooltip-trigger" :data-tooltip="m.pptx.viewer.previousSlide">
+      <span class="pptx-toolbar__tooltip-trigger">
         <OfficeIconButton
           variant="ghost"
           size="icon-sm"
@@ -354,6 +358,7 @@ defineExpose({ closeActions })
         >
           <HugeIcon :icon="ArrowLeft01Icon" class="pptx-toolbar__icon" />
         </OfficeIconButton>
+        <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.pptx.viewer.previousSlide }}</span>
       </span>
 
       <div class="pptx-toolbar__slide" data-testid="pptx-page-counter">
@@ -391,7 +396,7 @@ defineExpose({ closeActions })
         </span>
       </div>
 
-      <span class="pptx-toolbar__tooltip-trigger" :data-tooltip="m.pptx.viewer.nextSlide">
+      <span class="pptx-toolbar__tooltip-trigger">
         <OfficeIconButton
           variant="ghost"
           size="icon-sm"
@@ -402,6 +407,7 @@ defineExpose({ closeActions })
         >
           <HugeIcon :icon="ArrowRight01Icon" class="pptx-toolbar__icon" />
         </OfficeIconButton>
+        <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.pptx.viewer.nextSlide }}</span>
       </span>
 
       <span
@@ -413,7 +419,7 @@ defineExpose({ closeActions })
 
     <div class="pptx-toolbar__trailing">
       <div class="pptx-toolbar__group">
-        <span class="pptx-toolbar__tooltip-trigger" :data-tooltip="m.common.zoom.out">
+        <span class="pptx-toolbar__tooltip-trigger">
           <OfficeIconButton
             variant="ghost"
             size="icon-sm"
@@ -424,6 +430,7 @@ defineExpose({ closeActions })
           >
             <HugeIcon :icon="CircleMinusIcon" class="pptx-toolbar__icon" />
           </OfficeIconButton>
+          <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.common.zoom.out }}</span>
         </span>
         <span
           class="pptx-toolbar__zoom"
@@ -461,7 +468,7 @@ defineExpose({ closeActions })
             </select>
           </span>
         </span>
-        <span class="pptx-toolbar__tooltip-trigger" :data-tooltip="m.common.zoom.in">
+        <span class="pptx-toolbar__tooltip-trigger">
           <OfficeIconButton
             variant="ghost"
             size="icon-sm"
@@ -472,6 +479,7 @@ defineExpose({ closeActions })
           >
             <HugeIcon :icon="CirclePlusIcon" class="pptx-toolbar__icon" />
           </OfficeIconButton>
+          <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.common.zoom.in }}</span>
         </span>
       </div>
 
@@ -482,7 +490,7 @@ defineExpose({ closeActions })
           class="pptx-toolbar__actions-wrap"
           :data-menu-open="actionsOpen ? 'true' : undefined"
         >
-          <span class="pptx-toolbar__tooltip-trigger" :data-tooltip="m.pptx.viewer.moreActions">
+          <span class="pptx-toolbar__tooltip-trigger">
             <OfficeIconButton
               variant="ghost"
               size="icon-sm"
@@ -495,6 +503,7 @@ defineExpose({ closeActions })
             >
               <HugeIcon :icon="MoreHorizontalIcon" class="pptx-toolbar__icon" />
             </OfficeIconButton>
+            <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.pptx.viewer.moreActions }}</span>
           </span>
           <div
             v-if="actionsOpen"
@@ -649,7 +658,7 @@ defineExpose({ closeActions })
   border-block-end: 1px solid var(--office-border);
   background: var(--office-background);
   color: var(--office-foreground);
-  font-family: inherit;
+  font-family: var(--office-font-sans);
 }
 
 .pptx-toolbar__leading,
@@ -679,12 +688,18 @@ defineExpose({ closeActions })
   display: none;
 }
 
-.pptx-toolbar__tooltip-trigger:has(:focus-visible)::after {
-  content: attr(data-tooltip);
+.pptx-toolbar__tooltip-trigger:has(:focus-visible) > .pptx-toolbar__tooltip {
+  display: block;
+}
+
+.pptx-toolbar__tooltip {
+  display: none;
   position: absolute;
   inset-block-start: calc(100% + 4px);
   inset-inline-start: 50%;
   z-index: 60;
+  box-sizing: border-box;
+  inline-size: 5.0625rem;
   padding: 4px 8px;
   border: 1px solid var(--office-border);
   border-radius: var(--office-radius-md);
@@ -692,9 +707,20 @@ defineExpose({ closeActions })
   color: var(--office-popover-foreground);
   font-size: var(--office-text-xs);
   line-height: var(--office-leading-xs);
-  white-space: nowrap;
+  text-wrap: balance;
   translate: -50% 0;
-  box-shadow: var(--office-shadow-sm);
+  box-shadow:
+    0 4px 6px -1px color-mix(in srgb, black 5%, transparent),
+    0 2px 4px -2px color-mix(in srgb, black 5%, transparent);
+}
+
+.pptx-toolbar__tooltip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--office-radius-md) - 1px);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, black 4%, transparent);
+  pointer-events: none;
 }
 
 .pptx-toolbar__icon {
@@ -749,10 +775,8 @@ defineExpose({ closeActions })
   align-items: center;
   justify-content: center;
   block-size: 32px;
-  inline-size: 25px;
-  min-inline-size: 25px;
-  margin: 0 0 0 1px;
-  padding: 0;
+  margin: 0;
+  padding: 0 9px;
   border: 1px solid transparent;
   border-radius: var(--office-radius-lg);
   background: transparent;
@@ -779,13 +803,6 @@ defineExpose({ closeActions })
 .pptx-toolbar__slide-display:disabled {
   cursor: not-allowed;
   opacity: 0.64;
-}
-
-@media (max-width: 639px) {
-  .pptx-toolbar__slide-display {
-    inline-size: 26px;
-    min-inline-size: 26px;
-  }
 }
 
 .pptx-toolbar__slide-input {
@@ -818,7 +835,6 @@ defineExpose({ closeActions })
 }
 
 .pptx-toolbar__slide-total {
-  margin-inline-end: 3px;
   color: inherit;
 }
 
@@ -917,11 +933,6 @@ defineExpose({ closeActions })
     block-size: 28px;
     font-size: var(--office-text-sm);
     line-height: var(--office-leading-sm);
-  }
-
-  .pptx-toolbar__slide-display {
-    inline-size: 25px;
-    min-inline-size: 25px;
   }
 
   .pptx-toolbar__zoom {

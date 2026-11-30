@@ -36,6 +36,7 @@ import "@arcships/vue-pptx/style.css"
 | `showPresentToggle` | `false` | 宿主显式开启后，`⋯` 菜单出现“演示”项；演示模式在播放控制条显示“退出演示” |
 | `showFullscreenControl` | `false` | 宿主显式开启后，`⋯` 菜单出现全屏项 |
 | `showDownload` / `showUpload` | `true` | 上游默认 `⋯` 文件菜单；点击发出 `download` / `upload`，下载当前源、上传新演示文稿 |
+| `showFocusTooltip` | `true` | 工具栏控件键盘聚焦时显示同文案 tooltip；独立使用 `PptxViewerToolbar` 时默认 `false`，保持 L1 resting/focus surface |
 | `fileName` | 源文件名 | 下载时建议的文件名 |
 | `showToolbar` | `true` | 浏览工具栏（`PptxViewerToolbar`，48px min-height + 1px 底边；390 为 89px；coarse pointer 保持 32px 视觉 + 44px 命中区） |
 | `viewMode` | `null` | 浏览布局：`single` 或 `sorter`；`null` 跟随内部菜单状态 |

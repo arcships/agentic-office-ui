@@ -49,6 +49,7 @@
       :fullscreen="isFullscreen"
       :show-search="showSearch"
       :search-open="searchOpen"
+      :show-focus-tooltip="showFocusTooltip"
       :theme="isDark || isPresent ? 'dark' : 'light'"
       :label="m.pptx.viewer.toolbar"
       @toggle-sidebar="toggleSidebar"
@@ -444,6 +445,8 @@ const props = withDefaults(defineProps<{
   /** Upstream file actions menu. */
   showDownload?: boolean
   showUpload?: boolean
+  /** Show the focused-control tooltip in the viewer route. Default `true`. */
+  showFocusTooltip?: boolean
   /** Suggested download filename; falls back to the source name. */
   fileName?: string
   showSearch?: boolean
@@ -497,6 +500,7 @@ const props = withDefaults(defineProps<{
   showPlaybackControls: true,
   showDownload: true,
   showUpload: true,
+  showFocusTooltip: true,
   fileName: undefined,
   showSearch: false,
   showSidebar: true,

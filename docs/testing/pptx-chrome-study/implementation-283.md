@@ -13,12 +13,15 @@ zoom select; visual controls no longer grow to 44 px.
 
 ### Toolbar and page number
 
-- Page-number button is **25 px desktop / 26 px ≤639**, no horizontal padding;
-  Next now lands at the reference x.
+- Page-number button keeps the upstream intrinsic content + 9 px padding. With
+  the viewer's study fixture it lands at **25 px desktop / 26 px ≤639** and the
+  same font text in the L1 surface lands at 29/30, both matching their
+  respective references. Next follows the same offset.
 - Toolbar remains 48 px desktop / 89 px at 390.
-- Keyboard focus shows the reference “Toggle thumbnails” tooltip beneath the
-  toggle. Mouse-click focus does not show it, and the tooltip is suppressed
-  while the actions menu is open.
+- `showFocusTooltip` is **false** on the standalone `PptxViewerToolbar` so the
+  L1 resting/focus surface is unchanged. `PptxViewer` opts in (`true`) for the
+  route: keyboard focus shows the same wrapped “Toggle thumbnails” popup as the
+  full upstream viewer.
 
 ### Thumbnail rail and cards
 
@@ -54,12 +57,12 @@ are host opt-ins and appear after a separator only when enabled:
 
 | State | Before | After |
 |---|---:|---:|
-| default | 0.88 % (4/6) | **0.79 % (6/6)** |
-| focus | 1.60 % (4/6) | **1.61 % (6/6)** |
-| zoom-open | 1.30 % (4/6) | **1.28 % (6/6)** |
-| slide-edit | 1.71 % (4/6) | **1.69 % (6/6)** |
-| sidebar-open | 4.33 % (6/6) | **2.55 % (6/6)** |
-| actions-open | size mismatch | **1.30 % (6/6)** |
+| default | 0.88 % (4/6) | **0.01 % (6/6)** |
+| focus | 1.60 % (4/6) | **1.09 % (6/6)** |
+| zoom-open | 1.30 % (4/6) | **1.23 % (6/6)** |
+| slide-edit | 1.71 % (4/6) | **0.58 % (6/6)** |
+| sidebar-open | 4.33 % (6/6) | **2.43 % (6/6)** |
+| actions-open | size mismatch | **0.85 % (6/6)** |
 
 Touch now pairs with the pointer captures instead of growing to 113 px. The
 sidebar residual is slide-canvas rendering and header/footer pixels, not chrome
@@ -77,4 +80,6 @@ pnpm --filter @arcships/vue-ui build
 pnpm --filter @arcships/pptx-core build
 pnpm --filter @arcships/vue-pptx typecheck && pnpm --filter @arcships/vue-pptx build
 node --test tests/component/pptx-*.test.mjs      # 52 pass
+PYTHON=/tmp/audit-venv/bin/python pnpm ui:parity -- --only pptx-toolbar --gate-mode all  # 40 pass
+pnpm ui:baseline:verify                          # 896 files, approval tree unchanged
 ```

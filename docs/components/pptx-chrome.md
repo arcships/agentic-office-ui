@@ -42,7 +42,7 @@
 | 行高 | `min-height: 48px` + 1px 底边 | Extend `min-h-12` |
 | 内边距 / 间距 | `8px 12px`、`gap: 8px`；左侧组 `gap: 4px` | `px-3 py-2 gap-2` / `gap-1` |
 | 图标按钮 | 32px（<640），28px（≥640）；图标 16px | `size-8 sm:size-7`、`size-4` |
-| 页码按钮 | 28/32px 高、**25/26px 宽**，无横向 padding，`font-weight: 400`，`text-primary` | 上游 `Button size=sm font-normal` 的实际内容宽 |
+| 页码按钮 | 28/32px 高，上游 `9px` 横向 padding + 内容宽（查看器示例 **25/26px**；L1 数字 fixture 为 29/30），`font-weight: 400` | `Button size=sm font-normal` 的实际内容宽 |
 | 缩放触发框 | `104px × 32/28px`，9px 内边距，`size=sm` 边框/阴影 | `w-[104px] min-w-[104px]` |
 | 分隔线 | 1×16px，`margin: 0 4px` | `Separator mx-1 h-4` |
 | 换行 | 390px 下左右两组各占一行（89px）；coarse pointer 仍保持 89px/32px 视觉，仅用不可见 44px 命中区 | `flex-wrap`；`pointer-coarse:after` 等价 |
@@ -85,7 +85,8 @@ speaker notes 不在默认工具栏出现。
   `aria-checked`，不再用 `aria-pressed`。
 - 缩略图开关是上游工具栏的第一项；`showSidebar` 是可用性，`defaultSidebarOpen`
   默认 **false**（与参考/演示宿主一致），点击后 viewer 内部切换。
-- 工具栏按钮键盘聚焦时在下方显示同文案 tooltip；鼠标点击不显示。
+- `PptxViewer` 默认开启 `showFocusTooltip`：工具栏按钮键盘聚焦时在下方显示同文案 tooltip；
+  鼠标点击不显示。独立使用 `PptxViewerToolbar` 时默认关闭，保持 L1 resting/focus surface。
 
 ### 2.3 DOM 合同
 
