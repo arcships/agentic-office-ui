@@ -1,0 +1,30 @@
+/* Select study shell; tokens come from the pinned Extend globals. */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.study-surface {
+  min-height: 100vh;
+  padding: 32px;
+  box-sizing: border-box;
+  background: var(--background);
+}
+
+.study-stage {
+  display: inline-block;
+  padding: 24px;
+  background: var(--background);
+}
+
+.study-note {
+  margin: 8px 0 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}

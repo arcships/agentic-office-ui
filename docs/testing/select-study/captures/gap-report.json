@@ -1,0 +1,4841 @@
+{
+  "generatedAt": "2026-11-30T01:53:26.690Z",
+  "pairs": {
+    "reference-subject": [
+      {
+        "state": "trigger-default",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 3750.67,
+        "rmseNormalized": 0.05723,
+        "changedPixelRatio": 0.0052
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 3928.65,
+        "rmseNormalized": 0.05995,
+        "changedPixelRatio": 0.00742
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 3750.67,
+        "rmseNormalized": 0.05723,
+        "changedPixelRatio": 0.0052
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 2416.19,
+        "rmseNormalized": 0.03687,
+        "changedPixelRatio": 0.00335
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 3750.67,
+        "rmseNormalized": 0.05723,
+        "changedPixelRatio": 0.0052
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 2670.11,
+        "rmseNormalized": 0.04074,
+        "changedPixelRatio": 0.00368
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 640,
+          "height": 216
+        },
+        "other": {
+          "width": 640,
+          "height": 216
+        },
+        "sameSize": true,
+        "rmse": 4723.59,
+        "rmseNormalized": 0.07208,
+        "changedPixelRatio": 0.0078
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 880,
+          "height": 232
+        },
+        "other": {
+          "width": 880,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 4848.04,
+        "rmseNormalized": 0.07398,
+        "changedPixelRatio": 0.0077
+      },
+      {
+        "state": "open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "highlighted",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "checked",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1768
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1768
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "keyboard",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "typeahead",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "grouped",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "popper",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 3948.2,
+        "rmseNormalized": 0.06025,
+        "changedPixelRatio": 0.00549
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 4154.81,
+        "rmseNormalized": 0.0634,
+        "changedPixelRatio": 0.00795
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 3948.2,
+        "rmseNormalized": 0.06025,
+        "changedPixelRatio": 0.00549
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 2534.84,
+        "rmseNormalized": 0.03868,
+        "changedPixelRatio": 0.00353
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 3948.2,
+        "rmseNormalized": 0.06025,
+        "changedPixelRatio": 0.00549
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 2014.13,
+        "rmseNormalized": 0.03073,
+        "changedPixelRatio": 0.00278
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 640,
+          "height": 216
+        },
+        "other": {
+          "width": 640,
+          "height": 216
+        },
+        "sameSize": true,
+        "rmse": 5011.95,
+        "rmseNormalized": 0.07648,
+        "changedPixelRatio": 0.00833
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 880,
+          "height": 232
+        },
+        "other": {
+          "width": 880,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 5151.29,
+        "rmseNormalized": 0.0786,
+        "changedPixelRatio": 0.00826
+      },
+      {
+        "state": "open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "highlighted",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "checked",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1768
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1768
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "keyboard",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "typeahead",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "grouped",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "popper",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 760
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 5190.67,
+        "rmseNormalized": 0.0792,
+        "changedPixelRatio": 0.00905
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 5326.49,
+        "rmseNormalized": 0.08128,
+        "changedPixelRatio": 0.01137
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 5190.67,
+        "rmseNormalized": 0.0792,
+        "changedPixelRatio": 0.00905
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 3345.38,
+        "rmseNormalized": 0.05105,
+        "changedPixelRatio": 0.00583
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 5190.67,
+        "rmseNormalized": 0.0792,
+        "changedPixelRatio": 0.00905
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 3112.34,
+        "rmseNormalized": 0.04749,
+        "changedPixelRatio": 0.00495
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 640,
+          "height": 224
+        },
+        "other": {
+          "width": 640,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 6289.16,
+        "rmseNormalized": 0.09597,
+        "changedPixelRatio": 0.01292
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 240
+        },
+        "other": {
+          "width": 748,
+          "height": 240
+        },
+        "sameSize": true,
+        "rmse": 5085.83,
+        "rmseNormalized": 0.0776,
+        "changedPixelRatio": 0.00863
+      },
+      {
+        "state": "open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "highlighted",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "checked",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "keyboard",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "typeahead",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "grouped",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "popper",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 5497.41,
+        "rmseNormalized": 0.08389,
+        "changedPixelRatio": 0.00966
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 5654.36,
+        "rmseNormalized": 0.08628,
+        "changedPixelRatio": 0.01222
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 5497.41,
+        "rmseNormalized": 0.08389,
+        "changedPixelRatio": 0.00966
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 3529.16,
+        "rmseNormalized": 0.05385,
+        "changedPixelRatio": 0.0062
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 5497.41,
+        "rmseNormalized": 0.08389,
+        "changedPixelRatio": 0.00966
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 2345.36,
+        "rmseNormalized": 0.03579,
+        "changedPixelRatio": 0.00373
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 640,
+          "height": 224
+        },
+        "other": {
+          "width": 640,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 6654.55,
+        "rmseNormalized": 0.10154,
+        "changedPixelRatio": 0.01377
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 240
+        },
+        "other": {
+          "width": 748,
+          "height": 240
+        },
+        "sameSize": true,
+        "rmse": 5386.79,
+        "rmseNormalized": 0.0822,
+        "changedPixelRatio": 0.00922
+      },
+      {
+        "state": "open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "highlighted",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "checked",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "keyboard",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "typeahead",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "grouped",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "popper",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 768
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 640,
+          "height": 224
+        },
+        "other": {
+          "width": 640,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 240
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "highlighted",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "checked",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "keyboard",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "typeahead",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "grouped",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "popper",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 640,
+          "height": 224
+        },
+        "other": {
+          "width": 640,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 240
+        },
+        "other": {
+          "width": 748,
+          "height": 248
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "highlighted",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "checked",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "keyboard",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "typeahead",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "grouped",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "popper",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 784
+        },
+        "sameSize": false,
+        "rmse": null,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      }
+    ],
+    "reference-spec": [
+      {
+        "state": "trigger-default",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 442.03,
+        "rmseNormalized": 0.00674,
+        "changedPixelRatio": 0.00035
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 285.72,
+        "rmseNormalized": 0.00436,
+        "changedPixelRatio": 0.00023
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 640,
+          "height": 216
+        },
+        "other": {
+          "width": 640,
+          "height": 216
+        },
+        "sameSize": true,
+        "rmse": 452.31,
+        "rmseNormalized": 0.0069,
+        "changedPixelRatio": 0.00013
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 880,
+          "height": 232
+        },
+        "other": {
+          "width": 880,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 372.19,
+        "rmseNormalized": 0.00568,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.71,
+        "rmseNormalized": 0.00349,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "highlighted",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.71,
+        "rmseNormalized": 0.00349,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "checked",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.71,
+        "rmseNormalized": 0.00349,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.71,
+        "rmseNormalized": 0.00349,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "scroll",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1768
+        },
+        "other": {
+          "width": 800,
+          "height": 1768
+        },
+        "sameSize": true,
+        "rmse": 1057.8,
+        "rmseNormalized": 0.01614,
+        "changedPixelRatio": 0.00064
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1768
+        },
+        "other": {
+          "width": 800,
+          "height": 1768
+        },
+        "sameSize": true,
+        "rmse": 1321.08,
+        "rmseNormalized": 0.02016,
+        "changedPixelRatio": 0.00071
+      },
+      {
+        "state": "keyboard",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.71,
+        "rmseNormalized": 0.00349,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "typeahead",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.71,
+        "rmseNormalized": 0.00349,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "grouped",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.71,
+        "rmseNormalized": 0.00349,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "popper",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.71,
+        "rmseNormalized": 0.00349,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.71,
+        "rmseNormalized": 0.00349,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "select-button",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 480.42,
+        "rmseNormalized": 0.00733,
+        "changedPixelRatio": 0.00011
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 480.42,
+        "rmseNormalized": 0.00733,
+        "changedPixelRatio": 0.00011
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 533.65,
+        "rmseNormalized": 0.00814,
+        "changedPixelRatio": 0.00041
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 476.19,
+        "rmseNormalized": 0.00727,
+        "changedPixelRatio": 0.00011
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 330.88,
+        "rmseNormalized": 0.00505,
+        "changedPixelRatio": 0.00026
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 480.29,
+        "rmseNormalized": 0.00733,
+        "changedPixelRatio": 0.00011
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 480.41,
+        "rmseNormalized": 0.00733,
+        "changedPixelRatio": 0.00011
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 640,
+          "height": 216
+        },
+        "other": {
+          "width": 640,
+          "height": 216
+        },
+        "sameSize": true,
+        "rmse": 521.81,
+        "rmseNormalized": 0.00796,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 880,
+          "height": 232
+        },
+        "other": {
+          "width": 880,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 465.48,
+        "rmseNormalized": 0.0071,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 227.7,
+        "rmseNormalized": 0.00347,
+        "changedPixelRatio": 0.00002
+      },
+      {
+        "state": "highlighted",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 227.7,
+        "rmseNormalized": 0.00347,
+        "changedPixelRatio": 0.00002
+      },
+      {
+        "state": "checked",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.37,
+        "rmseNormalized": 0.00348,
+        "changedPixelRatio": 0.00002
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 227.7,
+        "rmseNormalized": 0.00347,
+        "changedPixelRatio": 0.00002
+      },
+      {
+        "state": "scroll",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1768
+        },
+        "other": {
+          "width": 800,
+          "height": 1768
+        },
+        "sameSize": true,
+        "rmse": 1132.05,
+        "rmseNormalized": 0.01727,
+        "changedPixelRatio": 0.00065
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1768
+        },
+        "other": {
+          "width": 800,
+          "height": 1768
+        },
+        "sameSize": true,
+        "rmse": 1417.19,
+        "rmseNormalized": 0.02162,
+        "changedPixelRatio": 0.00073
+      },
+      {
+        "state": "keyboard",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 227.7,
+        "rmseNormalized": 0.00347,
+        "changedPixelRatio": 0.00002
+      },
+      {
+        "state": "typeahead",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 227.7,
+        "rmseNormalized": 0.00347,
+        "changedPixelRatio": 0.00002
+      },
+      {
+        "state": "grouped",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 227.96,
+        "rmseNormalized": 0.00348,
+        "changedPixelRatio": 0.00002
+      },
+      {
+        "state": "popper",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 228.37,
+        "rmseNormalized": 0.00348,
+        "changedPixelRatio": 0.00002
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 1006
+        },
+        "other": {
+          "width": 800,
+          "height": 1006
+        },
+        "sameSize": true,
+        "rmse": 227.69,
+        "rmseNormalized": 0.00347,
+        "changedPixelRatio": 0.00002
+      },
+      {
+        "state": "select-button",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 800,
+          "height": 224
+        },
+        "other": {
+          "width": 800,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 480.42,
+        "rmseNormalized": 0.00733,
+        "changedPixelRatio": 0.00011
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 2078.56,
+        "rmseNormalized": 0.03172,
+        "changedPixelRatio": 0.00406
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 305.86,
+        "rmseNormalized": 0.00467,
+        "changedPixelRatio": 0.00024
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 640,
+          "height": 224
+        },
+        "other": {
+          "width": 640,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 473.83,
+        "rmseNormalized": 0.00723,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 240
+        },
+        "other": {
+          "width": 748,
+          "height": 240
+        },
+        "sameSize": true,
+        "rmse": 0,
+        "rmseNormalized": 0,
+        "changedPixelRatio": 0
+      },
+      {
+        "state": "open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 592.01,
+        "rmseNormalized": 0.00903,
+        "changedPixelRatio": 0.0002
+      },
+      {
+        "state": "highlighted",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 616.56,
+        "rmseNormalized": 0.00941,
+        "changedPixelRatio": 0.00021
+      },
+      {
+        "state": "checked",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 616.56,
+        "rmseNormalized": 0.00941,
+        "changedPixelRatio": 0.00021
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 592.01,
+        "rmseNormalized": 0.00903,
+        "changedPixelRatio": 0.0002
+      },
+      {
+        "state": "scroll",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 1656
+        },
+        "sameSize": true,
+        "rmse": 1624.47,
+        "rmseNormalized": 0.02479,
+        "changedPixelRatio": 0.00113
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 1656
+        },
+        "sameSize": true,
+        "rmse": 1147.92,
+        "rmseNormalized": 0.01752,
+        "changedPixelRatio": 0.00064
+      },
+      {
+        "state": "keyboard",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 616.56,
+        "rmseNormalized": 0.00941,
+        "changedPixelRatio": 0.00021
+      },
+      {
+        "state": "typeahead",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 616.56,
+        "rmseNormalized": 0.00941,
+        "changedPixelRatio": 0.00021
+      },
+      {
+        "state": "grouped",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 592.91,
+        "rmseNormalized": 0.00905,
+        "changedPixelRatio": 0.0002
+      },
+      {
+        "state": "popper",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 592.01,
+        "rmseNormalized": 0.00903,
+        "changedPixelRatio": 0.0002
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 235.99,
+        "rmseNormalized": 0.0036,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "select-button",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.42,
+        "rmseNormalized": 0.00793,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.42,
+        "rmseNormalized": 0.00793,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 2300.05,
+        "rmseNormalized": 0.0351,
+        "changedPixelRatio": 0.00447
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 515.33,
+        "rmseNormalized": 0.00786,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 353.66,
+        "rmseNormalized": 0.0054,
+        "changedPixelRatio": 0.00028
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.29,
+        "rmseNormalized": 0.00792,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.42,
+        "rmseNormalized": 0.00793,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 640,
+          "height": 224
+        },
+        "other": {
+          "width": 640,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 546.15,
+        "rmseNormalized": 0.00833,
+        "changedPixelRatio": 0.00015
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 240
+        },
+        "other": {
+          "width": 748,
+          "height": 240
+        },
+        "sameSize": true,
+        "rmse": 275.45,
+        "rmseNormalized": 0.0042,
+        "changedPixelRatio": 0
+      },
+      {
+        "state": "open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 624.17,
+        "rmseNormalized": 0.00952,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "highlighted",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 648.55,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "checked",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 648.85,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 624.17,
+        "rmseNormalized": 0.00952,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "scroll",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 1656
+        },
+        "sameSize": true,
+        "rmse": 1732.96,
+        "rmseNormalized": 0.02644,
+        "changedPixelRatio": 0.00117
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 1656
+        },
+        "sameSize": true,
+        "rmse": 1220.3,
+        "rmseNormalized": 0.01862,
+        "changedPixelRatio": 0.00064
+      },
+      {
+        "state": "keyboard",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 648.55,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "typeahead",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 648.55,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "grouped",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 625.14,
+        "rmseNormalized": 0.00954,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "popper",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 624.48,
+        "rmseNormalized": 0.00953,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 238.4,
+        "rmseNormalized": 0.00364,
+        "changedPixelRatio": 0.00003
+      },
+      {
+        "state": "select-button",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.42,
+        "rmseNormalized": 0.00793,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 2078.56,
+        "rmseNormalized": 0.03172,
+        "changedPixelRatio": 0.00406
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 305.86,
+        "rmseNormalized": 0.00467,
+        "changedPixelRatio": 0.00024
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 640,
+          "height": 224
+        },
+        "other": {
+          "width": 640,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 473.83,
+        "rmseNormalized": 0.00723,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 240
+        },
+        "other": {
+          "width": 748,
+          "height": 240
+        },
+        "sameSize": true,
+        "rmse": 0,
+        "rmseNormalized": 0,
+        "changedPixelRatio": 0
+      },
+      {
+        "state": "open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 592.01,
+        "rmseNormalized": 0.00903,
+        "changedPixelRatio": 0.0002
+      },
+      {
+        "state": "highlighted",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 616.56,
+        "rmseNormalized": 0.00941,
+        "changedPixelRatio": 0.00021
+      },
+      {
+        "state": "checked",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 616.56,
+        "rmseNormalized": 0.00941,
+        "changedPixelRatio": 0.00021
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 592.01,
+        "rmseNormalized": 0.00903,
+        "changedPixelRatio": 0.0002
+      },
+      {
+        "state": "scroll",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 1656
+        },
+        "sameSize": true,
+        "rmse": 1624.47,
+        "rmseNormalized": 0.02479,
+        "changedPixelRatio": 0.00113
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 1656
+        },
+        "sameSize": true,
+        "rmse": 1147.92,
+        "rmseNormalized": 0.01752,
+        "changedPixelRatio": 0.00064
+      },
+      {
+        "state": "keyboard",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 616.56,
+        "rmseNormalized": 0.00941,
+        "changedPixelRatio": 0.00021
+      },
+      {
+        "state": "typeahead",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 616.56,
+        "rmseNormalized": 0.00941,
+        "changedPixelRatio": 0.00021
+      },
+      {
+        "state": "grouped",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 592.91,
+        "rmseNormalized": 0.00905,
+        "changedPixelRatio": 0.0002
+      },
+      {
+        "state": "popper",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 592.01,
+        "rmseNormalized": 0.00903,
+        "changedPixelRatio": 0.0002
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 235.99,
+        "rmseNormalized": 0.0036,
+        "changedPixelRatio": 0.00009
+      },
+      {
+        "state": "select-button",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-default",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.42,
+        "rmseNormalized": 0.00793,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-hover",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.42,
+        "rmseNormalized": 0.00793,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-pressed",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 2300.05,
+        "rmseNormalized": 0.0351,
+        "changedPixelRatio": 0.00447
+      },
+      {
+        "state": "trigger-focus",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 515.33,
+        "rmseNormalized": 0.00786,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-disabled",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 353.66,
+        "rmseNormalized": 0.0054,
+        "changedPixelRatio": 0.00028
+      },
+      {
+        "state": "trigger-invalid",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.29,
+        "rmseNormalized": 0.00792,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-placeholder",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.42,
+        "rmseNormalized": 0.00793,
+        "changedPixelRatio": 0.00012
+      },
+      {
+        "state": "trigger-sm",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 640,
+          "height": 224
+        },
+        "other": {
+          "width": 640,
+          "height": 224
+        },
+        "sameSize": true,
+        "rmse": 546.15,
+        "rmseNormalized": 0.00833,
+        "changedPixelRatio": 0.00015
+      },
+      {
+        "state": "trigger-lg",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 240
+        },
+        "other": {
+          "width": 748,
+          "height": 240
+        },
+        "sameSize": true,
+        "rmse": 275.45,
+        "rmseNormalized": 0.0042,
+        "changedPixelRatio": 0
+      },
+      {
+        "state": "open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 624.17,
+        "rmseNormalized": 0.00952,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "highlighted",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 648.55,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "checked",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 648.85,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "disabled-item",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 624.17,
+        "rmseNormalized": 0.00952,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "scroll",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 1656
+        },
+        "sameSize": true,
+        "rmse": 1732.96,
+        "rmseNormalized": 0.02644,
+        "changedPixelRatio": 0.00117
+      },
+      {
+        "state": "scroll-bottom",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1656
+        },
+        "other": {
+          "width": 748,
+          "height": 1656
+        },
+        "sameSize": true,
+        "rmse": 1220.3,
+        "rmseNormalized": 0.01862,
+        "changedPixelRatio": 0.00064
+      },
+      {
+        "state": "keyboard",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 648.55,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "typeahead",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 648.55,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "grouped",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 625.14,
+        "rmseNormalized": 0.00954,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "popper",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 624.48,
+        "rmseNormalized": 0.00953,
+        "changedPixelRatio": 0.00014
+      },
+      {
+        "state": "placeholder-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 1110
+        },
+        "other": {
+          "width": 748,
+          "height": 1110
+        },
+        "sameSize": true,
+        "rmse": 238.4,
+        "rmseNormalized": 0.00364,
+        "changedPixelRatio": 0.00003
+      },
+      {
+        "state": "select-button",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 748,
+          "height": 232
+        },
+        "other": {
+          "width": 748,
+          "height": 232
+        },
+        "sameSize": true,
+        "rmse": 519.42,
+        "rmseNormalized": 0.00793,
+        "changedPixelRatio": 0.00012
+      }
+    ]
+  },
+  "summary": {
+    "reference-subject": [
+      {
+        "state": "trigger-default",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.0792,
+        "medianChanged": 0.00905,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          248
+        ]
+      },
+      {
+        "state": "trigger-hover",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.08128,
+        "medianChanged": 0.01137,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          248
+        ]
+      },
+      {
+        "state": "trigger-pressed",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "trigger-focus",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.0792,
+        "medianChanged": 0.00905,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          248
+        ]
+      },
+      {
+        "state": "trigger-disabled",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.05105,
+        "medianChanged": 0.00583,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          248
+        ]
+      },
+      {
+        "state": "trigger-invalid",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.0792,
+        "medianChanged": 0.00905,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          248
+        ]
+      },
+      {
+        "state": "trigger-placeholder",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.04074,
+        "medianChanged": 0.00373,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          248
+        ]
+      },
+      {
+        "state": "trigger-sm",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.09597,
+        "medianChanged": 0.01292,
+        "widthRange": [
+          640,
+          640
+        ],
+        "heightRange": [
+          216,
+          248
+        ]
+      },
+      {
+        "state": "trigger-lg",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.0786,
+        "medianChanged": 0.00863,
+        "widthRange": [
+          748,
+          880
+        ],
+        "heightRange": [
+          232,
+          248
+        ]
+      },
+      {
+        "state": "open",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "highlighted",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "checked",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "disabled-item",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "scroll",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "scroll-bottom",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "keyboard",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "typeahead",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "grouped",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "popper",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      },
+      {
+        "state": "placeholder-open",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          760,
+          784
+        ]
+      }
+    ],
+    "reference-spec": [
+      {
+        "state": "trigger-default",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00733,
+        "medianChanged": 0.00012,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          232
+        ]
+      },
+      {
+        "state": "trigger-hover",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00733,
+        "medianChanged": 0.00012,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          232
+        ]
+      },
+      {
+        "state": "trigger-pressed",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.03172,
+        "medianChanged": 0.00406,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          232
+        ]
+      },
+      {
+        "state": "trigger-focus",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00727,
+        "medianChanged": 0.00012,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          232
+        ]
+      },
+      {
+        "state": "trigger-disabled",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00505,
+        "medianChanged": 0.00026,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          232
+        ]
+      },
+      {
+        "state": "trigger-invalid",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00733,
+        "medianChanged": 0.00012,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          232
+        ]
+      },
+      {
+        "state": "trigger-placeholder",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00733,
+        "medianChanged": 0.00012,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          232
+        ]
+      },
+      {
+        "state": "trigger-sm",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00796,
+        "medianChanged": 0.00014,
+        "widthRange": [
+          640,
+          640
+        ],
+        "heightRange": [
+          216,
+          224
+        ]
+      },
+      {
+        "state": "trigger-lg",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.0042,
+        "medianChanged": 0,
+        "widthRange": [
+          748,
+          880
+        ],
+        "heightRange": [
+          232,
+          240
+        ]
+      },
+      {
+        "state": "open",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00903,
+        "medianChanged": 0.00014,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1006,
+          1110
+        ]
+      },
+      {
+        "state": "highlighted",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00941,
+        "medianChanged": 0.00014,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1006,
+          1110
+        ]
+      },
+      {
+        "state": "checked",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00941,
+        "medianChanged": 0.00014,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1006,
+          1110
+        ]
+      },
+      {
+        "state": "disabled-item",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00903,
+        "medianChanged": 0.00014,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1006,
+          1110
+        ]
+      },
+      {
+        "state": "scroll",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.02479,
+        "medianChanged": 0.00113,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1656,
+          1768
+        ]
+      },
+      {
+        "state": "scroll-bottom",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.01862,
+        "medianChanged": 0.00064,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1656,
+          1768
+        ]
+      },
+      {
+        "state": "keyboard",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00941,
+        "medianChanged": 0.00014,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1006,
+          1110
+        ]
+      },
+      {
+        "state": "typeahead",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00941,
+        "medianChanged": 0.00014,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1006,
+          1110
+        ]
+      },
+      {
+        "state": "grouped",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00905,
+        "medianChanged": 0.00014,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1006,
+          1110
+        ]
+      },
+      {
+        "state": "popper",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00903,
+        "medianChanged": 0.00014,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1006,
+          1110
+        ]
+      },
+      {
+        "state": "placeholder-open",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.0036,
+        "medianChanged": 0.00009,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          1006,
+          1110
+        ]
+      },
+      {
+        "state": "select-button",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.00733,
+        "medianChanged": 0.00012,
+        "widthRange": [
+          748,
+          800
+        ],
+        "heightRange": [
+          224,
+          232
+        ]
+      }
+    ],
+    "stateGroups": {
+      "core": [
+        "open",
+        "highlighted",
+        "checked",
+        "disabled-item",
+        "scroll",
+        "scroll-bottom",
+        "keyboard",
+        "grouped",
+        "placeholder-open"
+      ],
+      "trigger": [
+        "trigger-default",
+        "trigger-hover",
+        "trigger-pressed",
+        "trigger-focus",
+        "trigger-disabled",
+        "trigger-invalid",
+        "trigger-placeholder",
+        "trigger-sm",
+        "trigger-lg",
+        "select-button"
+      ],
+      "modes": [
+        "popper",
+        "typeahead"
+      ]
+    }
+  }
+}

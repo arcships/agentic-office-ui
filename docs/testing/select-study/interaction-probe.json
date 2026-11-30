@@ -1,0 +1,1947 @@
+{
+  "generatedAt": "2026-11-30T01:54:22.502Z",
+  "results": [
+    {
+      "app": "reference",
+      "scenario": "keyboard-navigation",
+      "state": "keyboard",
+      "steps": [
+        {
+          "action": "focus trigger",
+          "expanded": "false",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 0,
+              "height": 0
+            },
+            "attrs": {
+              "data-closed": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": null,
+          "selected": "Word document",
+          "focused": "select-trigger",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Enter",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "ArrowDown",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "PDF",
+          "selected": "Word document",
+          "focused": "PDF",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "ArrowDown",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "Presentation",
+          "selected": "Word document",
+          "focused": "Presentation",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "ArrowUp",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "PDF",
+          "selected": "Word document",
+          "focused": "PDF",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "End",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "Legacy format",
+          "selected": "Word document",
+          "focused": "Legacy format",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": 0
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Home",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Escape",
+          "expanded": "false",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 0,
+              "height": 0
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "style": "",
+              "data-closed": ""
+            }
+          },
+          "active": null,
+          "selected": "Word document",
+          "focused": "select-trigger",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "reference",
+      "scenario": "typeahead-and-commit",
+      "state": "keyboard",
+      "steps": [
+        {
+          "action": "open",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "type \"pr\"",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "Presentation",
+          "selected": "Word document",
+          "focused": "Presentation",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Enter",
+          "expanded": "false",
+          "triggerText": "Presentation",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 0,
+              "height": 0
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "style": "",
+              "data-closed": ""
+            }
+          },
+          "active": null,
+          "selected": "Presentation",
+          "focused": "select-trigger",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "reference",
+      "scenario": "disabled-skip",
+      "state": "open",
+      "steps": [
+        {
+          "action": "open",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-open": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "End",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-open": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": "Legacy format",
+          "selected": "Word document",
+          "focused": "Legacy format",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": 0
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "ArrowDown at end",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-open": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": "Legacy format",
+          "selected": "Word document",
+          "focused": "Legacy format",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": 0
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "reference",
+      "scenario": "space-then-tab",
+      "state": "keyboard",
+      "steps": [
+        {
+          "action": "Space",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Escape",
+          "expanded": "false",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 0,
+              "height": 0
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "style": "",
+              "data-closed": ""
+            }
+          },
+          "active": null,
+          "selected": "Word document",
+          "focused": "select-trigger",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Enter",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "style": "",
+              "data-open": ""
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Tab",
+          "expanded": "false",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 0,
+              "height": 0
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "style": "",
+              "data-closed": ""
+            }
+          },
+          "active": null,
+          "selected": "Word document",
+          "focused": "select-trigger",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "reference",
+      "scenario": "arrow-opens",
+      "state": "keyboard",
+      "steps": [
+        {
+          "action": "ArrowDown on closed trigger",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup",
+              "data-open": "",
+              "style": ""
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "reference",
+      "scenario": "outside-click",
+      "state": "open",
+      "steps": [
+        {
+          "action": "open",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-open": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "click outside",
+          "expanded": "false",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 0,
+              "height": 0
+            },
+            "attrs": {
+              "data-closed": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": null,
+          "selected": "Word document",
+          "focused": "select-trigger",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "reference",
+      "scenario": "hover-disabled",
+      "state": "open",
+      "steps": [
+        {
+          "action": "open",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-open": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "hover disabled item",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 411
+            },
+            "attrs": {
+              "data-open": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "reference",
+      "scenario": "scroll-arrow",
+      "state": "scroll",
+      "steps": [
+        {
+          "action": "scroll state",
+          "expanded": "true",
+          "triggerText": "Geist",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 805
+            },
+            "attrs": {
+              "data-open": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": "Geist",
+          "selected": "Geist",
+          "focused": "Geist",
+          "disabled": [],
+          "scrollTop": 0
+        },
+        {
+          "action": "hover down arrow",
+          "expanded": "true",
+          "triggerText": "Geist",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "block",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 320,
+              "height": 805
+            },
+            "attrs": {
+              "data-open": "",
+              "data-side": "bottom",
+              "data-align": "start",
+              "tabindex": "-1",
+              "data-base-ui-focusable": "",
+              "role": "presentation",
+              "class": "origin-(--transform-origin) text-foreground outline-none",
+              "data-slot": "select-popup"
+            }
+          },
+          "active": null,
+          "selected": "Geist",
+          "focused": "Geist",
+          "disabled": [],
+          "scrollTop": 149
+        }
+      ]
+    },
+    {
+      "app": "subject",
+      "scenario": "keyboard-navigation",
+      "state": "keyboard",
+      "steps": [
+        {
+          "action": "focus trigger",
+          "expanded": "false",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": false,
+          "popupInfo": null,
+          "active": null,
+          "selected": null,
+          "focused": "select-trigger",
+          "disabled": [],
+          "scrollTop": null
+        },
+        {
+          "action": "Enter",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "ArrowDown",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "PDF",
+          "selected": "Word document",
+          "focused": "PDF",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "ArrowDown",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Presentation",
+          "selected": "Word document",
+          "focused": "Presentation",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "ArrowUp",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "PDF",
+          "selected": "Word document",
+          "focused": "PDF",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "End",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "LaTeX",
+          "selected": "Word document",
+          "focused": "LaTeX",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 215
+        },
+        {
+          "action": "Home",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Escape",
+          "expanded": "false",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "closed",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "subject",
+      "scenario": "typeahead-and-commit",
+      "state": "keyboard",
+      "steps": [
+        {
+          "action": "open",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "type \"pr\"",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Presentation",
+          "selected": "Word document",
+          "focused": "Presentation",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Enter",
+          "expanded": "false",
+          "triggerText": "Presentation",
+          "placeholder": null,
+          "popup": false,
+          "popupInfo": null,
+          "active": null,
+          "selected": null,
+          "focused": "select-trigger",
+          "disabled": [],
+          "scrollTop": null
+        }
+      ]
+    },
+    {
+      "app": "subject",
+      "scenario": "disabled-skip",
+      "state": "open",
+      "steps": [
+        {
+          "action": "open",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "End",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "LaTeX",
+          "selected": "Word document",
+          "focused": "LaTeX",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 215
+        },
+        {
+          "action": "ArrowDown at end",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "LaTeX",
+          "selected": "Word document",
+          "focused": "LaTeX",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 215
+        }
+      ]
+    },
+    {
+      "app": "subject",
+      "scenario": "space-then-tab",
+      "state": "keyboard",
+      "steps": [
+        {
+          "action": "Space",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Escape",
+          "expanded": "false",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": false,
+          "popupInfo": null,
+          "active": null,
+          "selected": null,
+          "focused": "select-trigger",
+          "disabled": [],
+          "scrollTop": null
+        },
+        {
+          "action": "Enter",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "Tab",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "subject",
+      "scenario": "arrow-opens",
+      "state": "keyboard",
+      "steps": [
+        {
+          "action": "ArrowDown on closed trigger",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "subject",
+      "scenario": "outside-click",
+      "state": "open",
+      "steps": [
+        {
+          "action": "open",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "click outside",
+          "expanded": "false",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": false,
+          "popupInfo": null,
+          "active": null,
+          "selected": null,
+          "focused": "select-trigger",
+          "disabled": [],
+          "scrollTop": null
+        }
+      ]
+    },
+    {
+      "app": "subject",
+      "scenario": "hover-disabled",
+      "state": "open",
+      "steps": [
+        {
+          "action": "open",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        },
+        {
+          "action": "hover disabled item",
+          "expanded": "true",
+          "triggerText": "Word document",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 148.578125,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
+        }
+      ]
+    },
+    {
+      "app": "subject",
+      "scenario": "scroll-arrow",
+      "state": "scroll",
+      "steps": [
+        {
+          "action": "scroll state",
+          "expanded": "true",
+          "triggerText": "Geist",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 168.515625,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Geist",
+          "selected": "Geist",
+          "focused": "Geist",
+          "disabled": [],
+          "scrollTop": 0
+        },
+        {
+          "action": "hover down arrow",
+          "note": "no scroll arrow in subject",
+          "expanded": "true",
+          "triggerText": "Geist",
+          "placeholder": null,
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 168.515625,
+              "height": 288
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "open",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Geist",
+          "selected": "Geist",
+          "focused": "Geist",
+          "disabled": [],
+          "scrollTop": 0
+        }
+      ]
+    }
+  ]
+}
