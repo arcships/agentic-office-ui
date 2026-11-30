@@ -1,6 +1,6 @@
 # XLSX sheet tabs — automated comparison
 
-Generated 2026-11-30T09:02:48.524Z. Source: `capture-log.json`.
+Generated 2026-11-30T10:42:24.806Z. Source: `capture-log.json`.
 
 RMSE/changed pixels are computed only when the captures have identical dimensions.
 
@@ -10,8 +10,9 @@ RMSE/changed pixels are computed only when the captures have identical dimension
 |---|---:|---:|---:|---:|---|---|
 | default | 6 | 6/6 | 0.00% | 0.00% | 114 | 114 |
 | active | 6 | 6/6 | 0.00% | 0.00% | 114 | 114 |
-| active-end | 6 | 6/6 | 2.50% | 0.35% | 134 | 134 |
+| active-end | 6 | 6/6 | 0.00% | 0.00% | 134 | 134 |
 | hover | 6 | 6/6 | 0.00% | 0.00% | 114 | 114 |
+| preview | 6 | 6/6 | 17.35% | 6.32% | 406, 410 | 406, 410 |
 | focus | 6 | 6/6 | 0.00% | 0.00% | 114 | 114 |
 | overflow | 6 | 6/6 | 0.00% | 0.00% | 134 | 134 |
 | scrolled | 6 | 6/6 | 0.00% | 0.00% | 134 | 134 |

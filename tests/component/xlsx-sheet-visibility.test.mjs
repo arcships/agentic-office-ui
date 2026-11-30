@@ -147,7 +147,7 @@ async function mountTabs(file, options = {}) {
       });
       return () =>
         controller.sourceState === "ready"
-          ? vue.h(XlsxSheetTabs, { controller, readOnly: options.readOnly === true })
+          ? vue.h(XlsxSheetTabs, { controller, readOnly: options.readOnly === true, enableSheetManagement: true, showSingleSheetTabs: true })
           : vue.h("div", controller.sourceState);
     },
   });

@@ -125,6 +125,8 @@ async function mountViewer(file, options = {}) {
     showFormulaBar = false,
     showRibbon = false,
     showSheetTabs,
+    showSingleSheetTabs,
+    enableSheetManagement,
   } = options;
   const controlled = activeTabIndex !== undefined;
   const tabIndex = vue.ref(activeTabIndex);
@@ -142,6 +144,8 @@ async function mountViewer(file, options = {}) {
         controller,
         activeTabIndex: controlled ? tabIndex.value : undefined,
         showSheetTabs,
+        showSingleSheetTabs,
+        enableSheetManagement,
         showDefaultToolbar: false,
         showFormulaBar,
         showImages: false,
@@ -206,6 +210,51 @@ test("the sheet tab strip renders by default and showSheetTabs hides only the st
     assert.equal(hidden.controller.activeSheet?.name, "Assumptions");
   } finally {
     hidden.app.unmount();
+  }
+});
+
+test("a one-sheet workbook renders no strip by default and the host can opt in", async () => {
+  const defaultViewer = await mountViewer("sales-table.xlsx", { showFormulaBar: true, showRibbon: true });
+  try {
+    assert.equal(defaultViewer.controller.tabs.length, 1);
+    assert.equal(tablist(defaultViewer.root), undefined, "upstream returns null for one sheet");
+    assert.deepEqual(tabButtons(defaultViewer.root), []);
+    assert.ok(findByTestId(defaultViewer.root, "xlsx-grid"), "the grid stays mounted");
+  } finally {
+    defaultViewer.app.unmount();
+  }
+
+  const optIn = await mountViewer("sales-table.xlsx", { showSingleSheetTabs: true });
+  try {
+    assert.ok(tablist(optIn.root), "the host opt-in keeps the one-tab strip");
+    assert.deepEqual(
+      tabButtons(optIn.root).map((node) => node.props["data-sheet-name"]),
+      ["Sales Data"],
+    );
+  } finally {
+    optIn.app.unmount();
+  }
+});
+
+test("sheet management is opt-in and stays out of the default strip", async () => {
+  const plain = await mountViewer("financial-model.xlsx");
+  try {
+    const wrappers = walk(plain.root).filter((node) =>
+      String(node.props?.class || "").includes("xlsx-sheettabs__tab-wrapper"));
+    assert.ok(wrappers.length > 0);
+    assert.ok(wrappers.every((node) => node.props.draggable !== true), "drag is off by default");
+    assert.equal(findByTestId(plain.root, "xlsx-unhide-sheet-tab"), undefined);
+  } finally {
+    plain.app.unmount();
+  }
+
+  const managed = await mountViewer("financial-model.xlsx", { enableSheetManagement: true });
+  try {
+    const wrappers = walk(managed.root).filter((node) =>
+      String(node.props?.class || "").includes("xlsx-sheettabs__tab-wrapper"));
+    assert.ok(wrappers.some((node) => node.props.draggable === true), "the host opt-in enables drag");
+  } finally {
+    managed.app.unmount();
   }
 });
 

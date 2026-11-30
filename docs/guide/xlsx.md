@@ -40,6 +40,10 @@ const controller = useXlsxViewerController({
 | `showFormulaBar` | `boolean` | `true` | 公式栏 |
 | `showImages` | `boolean` | `true` | 图片和绘图对象 |
 | `showSheetTabs` | `boolean` | `true` | 底部工作表标签条 |
+| `showSheetActions` | `boolean` | `false` | 标签条上的上一张/下一张、新增/删除按钮；宿主扩展 |
+| `enableSheetManagement` | `boolean` | `false` | 拖拽排序、标签右键菜单、双击重命名和隐藏工作表入口；宿主扩展 |
+| `showScrollbar` | `boolean` | `true` | 标签条滚动时显示与上游一致的临时横向滚动条 |
+| `showSingleSheetTabs` | `boolean` | `false` | 单工作表工作簿仍显示一个标签；默认与上游一致不显示标签条 |
 | `showStatusBar` | `boolean` | `true` | 底部选择状态栏 |
 | `activeTabIndex` | `number` | 无 | 受控的活动标签下标；不传时由控制器持有 |
 | `showUpload` | `boolean` | `false` | 上传入口 |
@@ -283,6 +287,8 @@ const runs = controller.getCellRuns({ row: 0, col: 0 })
 ## 工作表标签
 
 `showSheetTabs` 设为 `false` 只移除底部标签条：网格、功能区、公式栏和控制器状态都不变，`Ctrl/Cmd+PageUp/PageDown` 仍然可以切换工作表。此时切换只能通过宿主自己的界面调用 `controller.setActiveTabIndex(index)`。需要完全自定义的导航界面时，直接用 `XlsxSheetSurface` + `useXlsxViewerController`（见[自定义 XLSX 界面](../custom-components/xlsx.md)）。
+
+默认行为与上游 `WorkbookSheetTabs` 一致：只有一个工作表时不渲染标签条；宿主需要单标签行时传 `showSingleSheetTabs`。标签条滚动时显示临时横向滚动条，`showScrollbar=false` 可让宿主自行隐藏。`showSheetActions` 只打开新增/删除和翻页按钮；`enableSheetManagement` 单独打开拖拽、右键菜单、重命名和隐藏/取消隐藏入口。两个扩展都默认关闭。
 
 需要宿主记录或恢复活动工作表时，用 `v-model:active-tab-index` 加 `tabChange`：
 

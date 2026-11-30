@@ -50,3 +50,13 @@ body {
   min-width: 0;
   background: var(--office-background);
 }
+
+/* Real-workbook preview: give the card the same 680px stage as the reference
+ * editor so it can open above the strip instead of offscreen. */
+.xlsx-tabs-study-stage--preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 680px;
+  align-items: stretch;
+  justify-content: flex-end;
+}

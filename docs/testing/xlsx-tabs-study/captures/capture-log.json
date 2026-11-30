@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T09:02:40.037Z",
+  "generatedAt": "2026-11-30T10:42:12.665Z",
   "states": [
     "default",
     "active",
@@ -1155,7 +1155,8 @@
             "alt": "P&L preview",
             "naturalWidth": 596,
             "naturalHeight": 376
-          }
+          },
+          "canvas": null
         },
         "menu": null,
         "indicator": null,
@@ -3368,7 +3369,8 @@
             "alt": "P&L preview",
             "naturalWidth": 596,
             "naturalHeight": 376
-          }
+          },
+          "canvas": null
         },
         "menu": null,
         "indicator": null,
@@ -5581,7 +5583,8 @@
             "alt": "P&L preview",
             "naturalWidth": 596,
             "naturalHeight": 376
-          }
+          },
+          "canvas": null
         },
         "menu": null,
         "indicator": null,
@@ -7794,7 +7797,8 @@
             "alt": "P&L preview",
             "naturalWidth": 596,
             "naturalHeight": 376
-          }
+          },
+          "canvas": null
         },
         "menu": null,
         "indicator": null,
@@ -10007,7 +10011,8 @@
             "alt": "P&L preview",
             "naturalWidth": 596,
             "naturalHeight": 376
-          }
+          },
+          "canvas": null
         },
         "menu": null,
         "indicator": null,
@@ -12220,7 +12225,8 @@
             "alt": "P&L preview",
             "naturalWidth": 596,
             "naturalHeight": 376
-          }
+          },
+          "canvas": null
         },
         "menu": null,
         "indicator": null,
@@ -14260,6 +14266,193 @@
       "app": "subject",
       "viewport": "1440x900",
       "theme": "light",
+      "state": "preview",
+      "clip": {
+        "x": 24,
+        "y": 501,
+        "width": 1200,
+        "height": 203
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 680
+        },
+        "strip": {
+          "x": 24,
+          "y": 647,
+          "width": 1200,
+          "height": 57
+        },
+        "list": {
+          "x": 36,
+          "y": 651,
+          "width": 223,
+          "height": 36
+        },
+        "preview": {
+          "x": 62,
+          "y": 501.28125,
+          "width": 220,
+          "height": 140.71875
+        },
+        "menu": null,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "metrics": {
+        "strip": {
+          "rect": {
+            "x": 24,
+            "y": 647,
+            "width": 1200,
+            "height": 57
+          },
+          "height": "57px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "backgroundColor": "oklab(0 0 0 / 0.016)",
+          "borderTopWidth": "1px"
+        },
+        "list": {
+          "rect": {
+            "x": 36,
+            "y": 651,
+            "width": 223,
+            "height": 36
+          },
+          "height": "36px",
+          "gap": "0px 2px",
+          "padding": "2px",
+          "borderRadius": "10px",
+          "backgroundColor": "oklab(0 0 0 / 0.04)",
+          "color": "oklab(0.515983 3.12924e-7 1.19209e-7 / 0.72)",
+          "fontSize": "16px"
+        },
+        "viewport": {
+          "rect": {
+            "x": 36,
+            "y": 656,
+            "width": 1176,
+            "height": 40
+          },
+          "height": "40px",
+          "paddingBottom": "14px",
+          "overflowX": "auto",
+          "overflowY": "hidden",
+          "scrollWidth": 1176,
+          "clientWidth": 1176,
+          "scrollLeft": 0
+        },
+        "tabs": [
+          {
+            "text": "Assumptions",
+            "selected": "true",
+            "tabindex": "0",
+            "rect": {
+              "x": 38,
+              "y": 653,
+              "width": 109,
+              "height": 32,
+              "top": 653,
+              "right": 147,
+              "bottom": 685,
+              "left": 38
+            },
+            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
+            "style": {
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "P&L",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 149,
+              "y": 653,
+              "width": 46,
+              "height": 32,
+              "top": 653,
+              "right": 195,
+              "bottom": 685,
+              "left": 149
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "color(srgb 0.406311 0.40639 0.406398)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "Notes",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 197,
+              "y": 653,
+              "width": 60,
+              "height": 32,
+              "top": 653,
+              "right": 257,
+              "bottom": 685,
+              "left": 197
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "oklab(0.515983 3.12924e-7 1.19209e-7 / 0.72)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          }
+        ],
+        "preview": {
+          "rect": {
+            "x": 62,
+            "y": 501.28125,
+            "width": 220,
+            "height": 140.71875,
+            "top": 501.28125,
+            "right": 282,
+            "bottom": 642,
+            "left": 62
+          },
+          "img": null,
+          "canvas": {
+            "width": 720,
+            "height": 432
+          }
+        },
+        "menu": null,
+        "indicator": null,
+        "dragging": false,
+        "actions": [],
+        "overflow": false
+      },
+      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/1440x900/light/preview.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
       "state": "focus",
       "clip": {
         "x": 24,
@@ -16190,124 +16383,6 @@
       "app": "subject",
       "viewport": "1440x900",
       "theme": "light",
-      "state": "single-sheet",
-      "clip": {
-        "x": 24,
-        "y": 24,
-        "width": 1200,
-        "height": 57
-      },
-      "geometry": {
-        "stage": {
-          "x": 24,
-          "y": 24,
-          "width": 1200,
-          "height": 57
-        },
-        "strip": {
-          "x": 24,
-          "y": 24,
-          "width": 1200,
-          "height": 57
-        },
-        "list": {
-          "x": 36,
-          "y": 28,
-          "width": 113,
-          "height": 36
-        },
-        "preview": null,
-        "menu": null,
-        "scroll": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      "metrics": {
-        "strip": {
-          "rect": {
-            "x": 24,
-            "y": 24,
-            "width": 1200,
-            "height": 57
-          },
-          "height": "57px",
-          "paddingTop": "8px",
-          "paddingBottom": "8px",
-          "paddingLeft": "12px",
-          "paddingRight": "12px",
-          "backgroundColor": "oklab(0 0 0 / 0.016)",
-          "borderTopWidth": "1px"
-        },
-        "list": {
-          "rect": {
-            "x": 36,
-            "y": 28,
-            "width": 113,
-            "height": 36
-          },
-          "height": "36px",
-          "gap": "0px 2px",
-          "padding": "2px",
-          "borderRadius": "10px",
-          "backgroundColor": "oklab(0 0 0 / 0.04)",
-          "color": "oklab(0.515983 3.12924e-7 1.19209e-7 / 0.72)",
-          "fontSize": "16px"
-        },
-        "viewport": {
-          "rect": {
-            "x": 36,
-            "y": 33,
-            "width": 1176,
-            "height": 40
-          },
-          "height": "40px",
-          "paddingBottom": "14px",
-          "overflowX": "auto",
-          "overflowY": "hidden",
-          "scrollWidth": 1176,
-          "clientWidth": 1176,
-          "scrollLeft": 0
-        },
-        "tabs": [
-          {
-            "text": "Assumptions",
-            "selected": "true",
-            "tabindex": "0",
-            "rect": {
-              "x": 38,
-              "y": 30,
-              "width": 109,
-              "height": 32,
-              "top": 30,
-              "right": 147,
-              "bottom": 62,
-              "left": 38
-            },
-            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
-            "style": {
-              "color": "oklch(0.269 0 0)",
-              "backgroundColor": "oklch(1 0 0)",
-              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
-              "fontSize": "14px",
-              "fontWeight": "500",
-              "borderRadius": "8px"
-            }
-          }
-        ],
-        "preview": null,
-        "menu": null,
-        "indicator": null,
-        "dragging": false,
-        "actions": [],
-        "overflow": false
-      },
-      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/1440x900/light/single-sheet.png"
-    },
-    {
-      "app": "subject",
-      "viewport": "1440x900",
-      "theme": "light",
       "state": "context-menu",
       "clip": {
         "x": 24,
@@ -17630,6 +17705,193 @@
         "overflow": false
       },
       "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/1440x900/dark/hover.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "preview",
+      "clip": {
+        "x": 24,
+        "y": 501,
+        "width": 1200,
+        "height": 203
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 680
+        },
+        "strip": {
+          "x": 24,
+          "y": 647,
+          "width": 1200,
+          "height": 57
+        },
+        "list": {
+          "x": 36,
+          "y": 651,
+          "width": 223,
+          "height": 36
+        },
+        "preview": {
+          "x": 62,
+          "y": 501.28125,
+          "width": 220,
+          "height": 140.71875
+        },
+        "menu": null,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "metrics": {
+        "strip": {
+          "rect": {
+            "x": 24,
+            "y": 647,
+            "width": 1200,
+            "height": 57
+          },
+          "height": "57px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.016)",
+          "borderTopWidth": "1px"
+        },
+        "list": {
+          "rect": {
+            "x": 36,
+            "y": 651,
+            "width": 223,
+            "height": 36
+          },
+          "height": "36px",
+          "gap": "0px 2px",
+          "padding": "2px",
+          "borderRadius": "10px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.04)",
+          "color": "oklab(0.603664 0.00000521541 0.00000223517 / 0.72)",
+          "fontSize": "16px"
+        },
+        "viewport": {
+          "rect": {
+            "x": 36,
+            "y": 656,
+            "width": 1176,
+            "height": 40
+          },
+          "height": "40px",
+          "paddingBottom": "14px",
+          "overflowX": "auto",
+          "overflowY": "hidden",
+          "scrollWidth": 1176,
+          "clientWidth": 1176,
+          "scrollLeft": 0
+        },
+        "tabs": [
+          {
+            "text": "Assumptions",
+            "selected": "true",
+            "tabindex": "0",
+            "rect": {
+              "x": 38,
+              "y": 653,
+              "width": 109,
+              "height": 32,
+              "top": 653,
+              "right": 147,
+              "bottom": 685,
+              "left": 38
+            },
+            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
+            "style": {
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "P&L",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 149,
+              "y": 653,
+              "width": 46,
+              "height": 32,
+              "top": 653,
+              "right": 195,
+              "bottom": 685,
+              "left": 149
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "color(srgb 0.506311 0.50639 0.506398)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "Notes",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 197,
+              "y": 653,
+              "width": 60,
+              "height": 32,
+              "top": 653,
+              "right": 257,
+              "bottom": 685,
+              "left": 197
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "oklab(0.603664 0.00000521541 0.00000223517 / 0.72)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          }
+        ],
+        "preview": {
+          "rect": {
+            "x": 62,
+            "y": 501.28125,
+            "width": 220,
+            "height": 140.71875,
+            "top": 501.28125,
+            "right": 282,
+            "bottom": 642,
+            "left": 62
+          },
+          "img": null,
+          "canvas": {
+            "width": 720,
+            "height": 432
+          }
+        },
+        "menu": null,
+        "indicator": null,
+        "dragging": false,
+        "actions": [],
+        "overflow": false
+      },
+      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/1440x900/dark/preview.png"
     },
     {
       "app": "subject",
@@ -19565,124 +19827,6 @@
       "app": "subject",
       "viewport": "1440x900",
       "theme": "dark",
-      "state": "single-sheet",
-      "clip": {
-        "x": 24,
-        "y": 24,
-        "width": 1200,
-        "height": 57
-      },
-      "geometry": {
-        "stage": {
-          "x": 24,
-          "y": 24,
-          "width": 1200,
-          "height": 57
-        },
-        "strip": {
-          "x": 24,
-          "y": 24,
-          "width": 1200,
-          "height": 57
-        },
-        "list": {
-          "x": 36,
-          "y": 28,
-          "width": 113,
-          "height": 36
-        },
-        "preview": null,
-        "menu": null,
-        "scroll": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      "metrics": {
-        "strip": {
-          "rect": {
-            "x": 24,
-            "y": 24,
-            "width": 1200,
-            "height": 57
-          },
-          "height": "57px",
-          "paddingTop": "8px",
-          "paddingBottom": "8px",
-          "paddingLeft": "12px",
-          "paddingRight": "12px",
-          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.016)",
-          "borderTopWidth": "1px"
-        },
-        "list": {
-          "rect": {
-            "x": 36,
-            "y": 28,
-            "width": 113,
-            "height": 36
-          },
-          "height": "36px",
-          "gap": "0px 2px",
-          "padding": "2px",
-          "borderRadius": "10px",
-          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.04)",
-          "color": "oklab(0.603664 0.00000521541 0.00000223517 / 0.72)",
-          "fontSize": "16px"
-        },
-        "viewport": {
-          "rect": {
-            "x": 36,
-            "y": 33,
-            "width": 1176,
-            "height": 40
-          },
-          "height": "40px",
-          "paddingBottom": "14px",
-          "overflowX": "auto",
-          "overflowY": "hidden",
-          "scrollWidth": 1176,
-          "clientWidth": 1176,
-          "scrollLeft": 0
-        },
-        "tabs": [
-          {
-            "text": "Assumptions",
-            "selected": "true",
-            "tabindex": "0",
-            "rect": {
-              "x": 38,
-              "y": 30,
-              "width": 109,
-              "height": 32,
-              "top": 30,
-              "right": 147,
-              "bottom": 62,
-              "left": 38
-            },
-            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
-            "style": {
-              "color": "oklch(0.97 0 0)",
-              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
-              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
-              "fontSize": "14px",
-              "fontWeight": "500",
-              "borderRadius": "8px"
-            }
-          }
-        ],
-        "preview": null,
-        "menu": null,
-        "indicator": null,
-        "dragging": false,
-        "actions": [],
-        "overflow": false
-      },
-      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/1440x900/dark/single-sheet.png"
-    },
-    {
-      "app": "subject",
-      "viewport": "1440x900",
-      "theme": "dark",
       "state": "context-menu",
       "clip": {
         "x": 24,
@@ -21010,6 +21154,193 @@
       "app": "subject",
       "viewport": "390x844",
       "theme": "light",
+      "state": "preview",
+      "clip": {
+        "x": 24,
+        "y": 499,
+        "width": 342,
+        "height": 205
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 680
+        },
+        "strip": {
+          "x": 24,
+          "y": 647,
+          "width": 342,
+          "height": 57
+        },
+        "list": {
+          "x": 36,
+          "y": 649,
+          "width": 244,
+          "height": 40
+        },
+        "preview": {
+          "x": 75,
+          "y": 499.28125,
+          "width": 220,
+          "height": 140.71875
+        },
+        "menu": null,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "metrics": {
+        "strip": {
+          "rect": {
+            "x": 24,
+            "y": 647,
+            "width": 342,
+            "height": 57
+          },
+          "height": "57px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "backgroundColor": "oklab(0 0 0 / 0.016)",
+          "borderTopWidth": "1px"
+        },
+        "list": {
+          "rect": {
+            "x": 36,
+            "y": 649,
+            "width": 244,
+            "height": 40
+          },
+          "height": "40px",
+          "gap": "0px 2px",
+          "padding": "2px",
+          "borderRadius": "10px",
+          "backgroundColor": "oklab(0 0 0 / 0.04)",
+          "color": "oklab(0.515983 3.12924e-7 1.19209e-7 / 0.72)",
+          "fontSize": "16px"
+        },
+        "viewport": {
+          "rect": {
+            "x": 36,
+            "y": 656,
+            "width": 318,
+            "height": 40
+          },
+          "height": "40px",
+          "paddingBottom": "14px",
+          "overflowX": "auto",
+          "overflowY": "hidden",
+          "scrollWidth": 318,
+          "clientWidth": 318,
+          "scrollLeft": 0
+        },
+        "tabs": [
+          {
+            "text": "Assumptions",
+            "selected": "true",
+            "tabindex": "0",
+            "rect": {
+              "x": 38,
+              "y": 651,
+              "width": 120,
+              "height": 36,
+              "top": 651,
+              "right": 158,
+              "bottom": 687,
+              "left": 38
+            },
+            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
+            "style": {
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "P&L",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 160,
+              "y": 651,
+              "width": 50,
+              "height": 36,
+              "top": 651,
+              "right": 210,
+              "bottom": 687,
+              "left": 160
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "color(srgb 0.406311 0.40639 0.406398)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "Notes",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 212,
+              "y": 651,
+              "width": 66,
+              "height": 36,
+              "top": 651,
+              "right": 278,
+              "bottom": 687,
+              "left": 212
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "oklab(0.515983 3.12924e-7 1.19209e-7 / 0.72)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          }
+        ],
+        "preview": {
+          "rect": {
+            "x": 75,
+            "y": 499.28125,
+            "width": 220,
+            "height": 140.71875,
+            "top": 499.28125,
+            "right": 295,
+            "bottom": 640,
+            "left": 75
+          },
+          "img": null,
+          "canvas": {
+            "width": 720,
+            "height": 432
+          }
+        },
+        "menu": null,
+        "indicator": null,
+        "dragging": false,
+        "actions": [],
+        "overflow": false
+      },
+      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844/light/preview.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
       "state": "focus",
       "clip": {
         "x": 24,
@@ -21651,7 +21982,7 @@
           "height": 67
         },
         "list": {
-          "x": -967,
+          "x": -968,
           "y": 31,
           "width": 1322,
           "height": 40
@@ -22935,124 +23266,6 @@
         "overflow": false
       },
       "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844/light/hidden.png"
-    },
-    {
-      "app": "subject",
-      "viewport": "390x844",
-      "theme": "light",
-      "state": "single-sheet",
-      "clip": {
-        "x": 24,
-        "y": 24,
-        "width": 342,
-        "height": 57
-      },
-      "geometry": {
-        "stage": {
-          "x": 24,
-          "y": 24,
-          "width": 342,
-          "height": 57
-        },
-        "strip": {
-          "x": 24,
-          "y": 24,
-          "width": 342,
-          "height": 57
-        },
-        "list": {
-          "x": 36,
-          "y": 26,
-          "width": 124,
-          "height": 40
-        },
-        "preview": null,
-        "menu": null,
-        "scroll": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      "metrics": {
-        "strip": {
-          "rect": {
-            "x": 24,
-            "y": 24,
-            "width": 342,
-            "height": 57
-          },
-          "height": "57px",
-          "paddingTop": "8px",
-          "paddingBottom": "8px",
-          "paddingLeft": "12px",
-          "paddingRight": "12px",
-          "backgroundColor": "oklab(0 0 0 / 0.016)",
-          "borderTopWidth": "1px"
-        },
-        "list": {
-          "rect": {
-            "x": 36,
-            "y": 26,
-            "width": 124,
-            "height": 40
-          },
-          "height": "40px",
-          "gap": "0px 2px",
-          "padding": "2px",
-          "borderRadius": "10px",
-          "backgroundColor": "oklab(0 0 0 / 0.04)",
-          "color": "oklab(0.515983 3.12924e-7 1.19209e-7 / 0.72)",
-          "fontSize": "16px"
-        },
-        "viewport": {
-          "rect": {
-            "x": 36,
-            "y": 33,
-            "width": 318,
-            "height": 40
-          },
-          "height": "40px",
-          "paddingBottom": "14px",
-          "overflowX": "auto",
-          "overflowY": "hidden",
-          "scrollWidth": 318,
-          "clientWidth": 318,
-          "scrollLeft": 0
-        },
-        "tabs": [
-          {
-            "text": "Assumptions",
-            "selected": "true",
-            "tabindex": "0",
-            "rect": {
-              "x": 38,
-              "y": 28,
-              "width": 120,
-              "height": 36,
-              "top": 28,
-              "right": 158,
-              "bottom": 64,
-              "left": 38
-            },
-            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
-            "style": {
-              "color": "oklch(0.269 0 0)",
-              "backgroundColor": "oklch(1 0 0)",
-              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
-              "fontSize": "16px",
-              "fontWeight": "500",
-              "borderRadius": "8px"
-            }
-          }
-        ],
-        "preview": null,
-        "menu": null,
-        "indicator": null,
-        "dragging": false,
-        "actions": [],
-        "overflow": false
-      },
-      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844/light/single-sheet.png"
     },
     {
       "app": "subject",
@@ -24385,6 +24598,193 @@
       "app": "subject",
       "viewport": "390x844",
       "theme": "dark",
+      "state": "preview",
+      "clip": {
+        "x": 24,
+        "y": 499,
+        "width": 342,
+        "height": 205
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 680
+        },
+        "strip": {
+          "x": 24,
+          "y": 647,
+          "width": 342,
+          "height": 57
+        },
+        "list": {
+          "x": 36,
+          "y": 649,
+          "width": 244,
+          "height": 40
+        },
+        "preview": {
+          "x": 75,
+          "y": 499.28125,
+          "width": 220,
+          "height": 140.71875
+        },
+        "menu": null,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "metrics": {
+        "strip": {
+          "rect": {
+            "x": 24,
+            "y": 647,
+            "width": 342,
+            "height": 57
+          },
+          "height": "57px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.016)",
+          "borderTopWidth": "1px"
+        },
+        "list": {
+          "rect": {
+            "x": 36,
+            "y": 649,
+            "width": 244,
+            "height": 40
+          },
+          "height": "40px",
+          "gap": "0px 2px",
+          "padding": "2px",
+          "borderRadius": "10px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.04)",
+          "color": "oklab(0.603664 0.00000521541 0.00000223517 / 0.72)",
+          "fontSize": "16px"
+        },
+        "viewport": {
+          "rect": {
+            "x": 36,
+            "y": 656,
+            "width": 318,
+            "height": 40
+          },
+          "height": "40px",
+          "paddingBottom": "14px",
+          "overflowX": "auto",
+          "overflowY": "hidden",
+          "scrollWidth": 318,
+          "clientWidth": 318,
+          "scrollLeft": 0
+        },
+        "tabs": [
+          {
+            "text": "Assumptions",
+            "selected": "true",
+            "tabindex": "0",
+            "rect": {
+              "x": 38,
+              "y": 651,
+              "width": 120,
+              "height": 36,
+              "top": 651,
+              "right": 158,
+              "bottom": 687,
+              "left": 38
+            },
+            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
+            "style": {
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "P&L",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 160,
+              "y": 651,
+              "width": 50,
+              "height": 36,
+              "top": 651,
+              "right": 210,
+              "bottom": 687,
+              "left": 160
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "color(srgb 0.506311 0.50639 0.506398)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "Notes",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 212,
+              "y": 651,
+              "width": 66,
+              "height": 36,
+              "top": 651,
+              "right": 278,
+              "bottom": 687,
+              "left": 212
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "oklab(0.603664 0.00000521541 0.00000223517 / 0.72)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          }
+        ],
+        "preview": {
+          "rect": {
+            "x": 75,
+            "y": 499.28125,
+            "width": 220,
+            "height": 140.71875,
+            "top": 499.28125,
+            "right": 295,
+            "bottom": 640,
+            "left": 75
+          },
+          "img": null,
+          "canvas": {
+            "width": 720,
+            "height": 432
+          }
+        },
+        "menu": null,
+        "indicator": null,
+        "dragging": false,
+        "actions": [],
+        "overflow": false
+      },
+      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844/dark/preview.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
       "state": "focus",
       "clip": {
         "x": 24,
@@ -25026,7 +25426,7 @@
           "height": 67
         },
         "list": {
-          "x": -967,
+          "x": -968,
           "y": 31,
           "width": 1322,
           "height": 40
@@ -26310,124 +26710,6 @@
         "overflow": false
       },
       "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844/dark/hidden.png"
-    },
-    {
-      "app": "subject",
-      "viewport": "390x844",
-      "theme": "dark",
-      "state": "single-sheet",
-      "clip": {
-        "x": 24,
-        "y": 24,
-        "width": 342,
-        "height": 57
-      },
-      "geometry": {
-        "stage": {
-          "x": 24,
-          "y": 24,
-          "width": 342,
-          "height": 57
-        },
-        "strip": {
-          "x": 24,
-          "y": 24,
-          "width": 342,
-          "height": 57
-        },
-        "list": {
-          "x": 36,
-          "y": 26,
-          "width": 124,
-          "height": 40
-        },
-        "preview": null,
-        "menu": null,
-        "scroll": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      "metrics": {
-        "strip": {
-          "rect": {
-            "x": 24,
-            "y": 24,
-            "width": 342,
-            "height": 57
-          },
-          "height": "57px",
-          "paddingTop": "8px",
-          "paddingBottom": "8px",
-          "paddingLeft": "12px",
-          "paddingRight": "12px",
-          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.016)",
-          "borderTopWidth": "1px"
-        },
-        "list": {
-          "rect": {
-            "x": 36,
-            "y": 26,
-            "width": 124,
-            "height": 40
-          },
-          "height": "40px",
-          "gap": "0px 2px",
-          "padding": "2px",
-          "borderRadius": "10px",
-          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.04)",
-          "color": "oklab(0.603664 0.00000521541 0.00000223517 / 0.72)",
-          "fontSize": "16px"
-        },
-        "viewport": {
-          "rect": {
-            "x": 36,
-            "y": 33,
-            "width": 318,
-            "height": 40
-          },
-          "height": "40px",
-          "paddingBottom": "14px",
-          "overflowX": "auto",
-          "overflowY": "hidden",
-          "scrollWidth": 318,
-          "clientWidth": 318,
-          "scrollLeft": 0
-        },
-        "tabs": [
-          {
-            "text": "Assumptions",
-            "selected": "true",
-            "tabindex": "0",
-            "rect": {
-              "x": 38,
-              "y": 28,
-              "width": 120,
-              "height": 36,
-              "top": 28,
-              "right": 158,
-              "bottom": 64,
-              "left": 38
-            },
-            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
-            "style": {
-              "color": "oklch(0.97 0 0)",
-              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
-              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
-              "fontSize": "16px",
-              "fontWeight": "500",
-              "borderRadius": "8px"
-            }
-          }
-        ],
-        "preview": null,
-        "menu": null,
-        "indicator": null,
-        "dragging": false,
-        "actions": [],
-        "overflow": false
-      },
-      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844/dark/single-sheet.png"
     },
     {
       "app": "subject",
@@ -27760,6 +28042,193 @@
       "app": "subject",
       "viewport": "390x844-touch",
       "theme": "light",
+      "state": "preview",
+      "clip": {
+        "x": 24,
+        "y": 499,
+        "width": 342,
+        "height": 205
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 680
+        },
+        "strip": {
+          "x": 24,
+          "y": 647,
+          "width": 342,
+          "height": 57
+        },
+        "list": {
+          "x": 36,
+          "y": 649,
+          "width": 244,
+          "height": 40
+        },
+        "preview": {
+          "x": 75,
+          "y": 499.28125,
+          "width": 220,
+          "height": 140.71875
+        },
+        "menu": null,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "metrics": {
+        "strip": {
+          "rect": {
+            "x": 24,
+            "y": 647,
+            "width": 342,
+            "height": 57
+          },
+          "height": "57px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "backgroundColor": "oklab(0 0 0 / 0.016)",
+          "borderTopWidth": "1px"
+        },
+        "list": {
+          "rect": {
+            "x": 36,
+            "y": 649,
+            "width": 244,
+            "height": 40
+          },
+          "height": "40px",
+          "gap": "0px 2px",
+          "padding": "2px",
+          "borderRadius": "10px",
+          "backgroundColor": "oklab(0 0 0 / 0.04)",
+          "color": "oklab(0.515983 3.12924e-7 1.19209e-7 / 0.72)",
+          "fontSize": "16px"
+        },
+        "viewport": {
+          "rect": {
+            "x": 36,
+            "y": 656,
+            "width": 318,
+            "height": 40
+          },
+          "height": "40px",
+          "paddingBottom": "14px",
+          "overflowX": "auto",
+          "overflowY": "hidden",
+          "scrollWidth": 318,
+          "clientWidth": 318,
+          "scrollLeft": 0
+        },
+        "tabs": [
+          {
+            "text": "Assumptions",
+            "selected": "true",
+            "tabindex": "0",
+            "rect": {
+              "x": 38,
+              "y": 651,
+              "width": 120,
+              "height": 36,
+              "top": 651,
+              "right": 158,
+              "bottom": 687,
+              "left": 38
+            },
+            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
+            "style": {
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "P&L",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 160,
+              "y": 651,
+              "width": 50,
+              "height": 36,
+              "top": 651,
+              "right": 210,
+              "bottom": 687,
+              "left": 160
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "color(srgb 0.406311 0.40639 0.406398)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "Notes",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 212,
+              "y": 651,
+              "width": 66,
+              "height": 36,
+              "top": 651,
+              "right": 278,
+              "bottom": 687,
+              "left": 212
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "oklab(0.515983 3.12924e-7 1.19209e-7 / 0.72)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          }
+        ],
+        "preview": {
+          "rect": {
+            "x": 75,
+            "y": 499.28125,
+            "width": 220,
+            "height": 140.71875,
+            "top": 499.28125,
+            "right": 295,
+            "bottom": 640,
+            "left": 75
+          },
+          "img": null,
+          "canvas": {
+            "width": 720,
+            "height": 432
+          }
+        },
+        "menu": null,
+        "indicator": null,
+        "dragging": false,
+        "actions": [],
+        "overflow": false
+      },
+      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844-touch/light/preview.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844-touch",
+      "theme": "light",
       "state": "focus",
       "clip": {
         "x": 24,
@@ -28401,7 +28870,7 @@
           "height": 67
         },
         "list": {
-          "x": -967,
+          "x": -968,
           "y": 31,
           "width": 1322,
           "height": 40
@@ -29685,124 +30154,6 @@
         "overflow": false
       },
       "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844-touch/light/hidden.png"
-    },
-    {
-      "app": "subject",
-      "viewport": "390x844-touch",
-      "theme": "light",
-      "state": "single-sheet",
-      "clip": {
-        "x": 24,
-        "y": 24,
-        "width": 342,
-        "height": 57
-      },
-      "geometry": {
-        "stage": {
-          "x": 24,
-          "y": 24,
-          "width": 342,
-          "height": 57
-        },
-        "strip": {
-          "x": 24,
-          "y": 24,
-          "width": 342,
-          "height": 57
-        },
-        "list": {
-          "x": 36,
-          "y": 26,
-          "width": 124,
-          "height": 40
-        },
-        "preview": null,
-        "menu": null,
-        "scroll": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      "metrics": {
-        "strip": {
-          "rect": {
-            "x": 24,
-            "y": 24,
-            "width": 342,
-            "height": 57
-          },
-          "height": "57px",
-          "paddingTop": "8px",
-          "paddingBottom": "8px",
-          "paddingLeft": "12px",
-          "paddingRight": "12px",
-          "backgroundColor": "oklab(0 0 0 / 0.016)",
-          "borderTopWidth": "1px"
-        },
-        "list": {
-          "rect": {
-            "x": 36,
-            "y": 26,
-            "width": 124,
-            "height": 40
-          },
-          "height": "40px",
-          "gap": "0px 2px",
-          "padding": "2px",
-          "borderRadius": "10px",
-          "backgroundColor": "oklab(0 0 0 / 0.04)",
-          "color": "oklab(0.515983 3.12924e-7 1.19209e-7 / 0.72)",
-          "fontSize": "16px"
-        },
-        "viewport": {
-          "rect": {
-            "x": 36,
-            "y": 33,
-            "width": 318,
-            "height": 40
-          },
-          "height": "40px",
-          "paddingBottom": "14px",
-          "overflowX": "auto",
-          "overflowY": "hidden",
-          "scrollWidth": 318,
-          "clientWidth": 318,
-          "scrollLeft": 0
-        },
-        "tabs": [
-          {
-            "text": "Assumptions",
-            "selected": "true",
-            "tabindex": "0",
-            "rect": {
-              "x": 38,
-              "y": 28,
-              "width": 120,
-              "height": 36,
-              "top": 28,
-              "right": 158,
-              "bottom": 64,
-              "left": 38
-            },
-            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
-            "style": {
-              "color": "oklch(0.269 0 0)",
-              "backgroundColor": "oklch(1 0 0)",
-              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
-              "fontSize": "16px",
-              "fontWeight": "500",
-              "borderRadius": "8px"
-            }
-          }
-        ],
-        "preview": null,
-        "menu": null,
-        "indicator": null,
-        "dragging": false,
-        "actions": [],
-        "overflow": false
-      },
-      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844-touch/light/single-sheet.png"
     },
     {
       "app": "subject",
@@ -31135,6 +31486,193 @@
       "app": "subject",
       "viewport": "390x844-touch",
       "theme": "dark",
+      "state": "preview",
+      "clip": {
+        "x": 24,
+        "y": 499,
+        "width": 342,
+        "height": 205
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 680
+        },
+        "strip": {
+          "x": 24,
+          "y": 647,
+          "width": 342,
+          "height": 57
+        },
+        "list": {
+          "x": 36,
+          "y": 649,
+          "width": 244,
+          "height": 40
+        },
+        "preview": {
+          "x": 75,
+          "y": 499.28125,
+          "width": 220,
+          "height": 140.71875
+        },
+        "menu": null,
+        "scroll": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "metrics": {
+        "strip": {
+          "rect": {
+            "x": 24,
+            "y": 647,
+            "width": 342,
+            "height": 57
+          },
+          "height": "57px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.016)",
+          "borderTopWidth": "1px"
+        },
+        "list": {
+          "rect": {
+            "x": 36,
+            "y": 649,
+            "width": 244,
+            "height": 40
+          },
+          "height": "40px",
+          "gap": "0px 2px",
+          "padding": "2px",
+          "borderRadius": "10px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.04)",
+          "color": "oklab(0.603664 0.00000521541 0.00000223517 / 0.72)",
+          "fontSize": "16px"
+        },
+        "viewport": {
+          "rect": {
+            "x": 36,
+            "y": 656,
+            "width": 318,
+            "height": 40
+          },
+          "height": "40px",
+          "paddingBottom": "14px",
+          "overflowX": "auto",
+          "overflowY": "hidden",
+          "scrollWidth": 318,
+          "clientWidth": 318,
+          "scrollLeft": 0
+        },
+        "tabs": [
+          {
+            "text": "Assumptions",
+            "selected": "true",
+            "tabindex": "0",
+            "rect": {
+              "x": 38,
+              "y": 651,
+              "width": 120,
+              "height": 36,
+              "top": 651,
+              "right": 158,
+              "bottom": 687,
+              "left": 38
+            },
+            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
+            "style": {
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "P&L",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 160,
+              "y": 651,
+              "width": 50,
+              "height": 36,
+              "top": 651,
+              "right": 210,
+              "bottom": 687,
+              "left": 160
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "color(srgb 0.506311 0.50639 0.506398)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          },
+          {
+            "text": "Notes",
+            "selected": "false",
+            "tabindex": "-1",
+            "rect": {
+              "x": 212,
+              "y": 651,
+              "width": 66,
+              "height": 36,
+              "top": 651,
+              "right": 278,
+              "bottom": 687,
+              "left": 212
+            },
+            "className": "xlsx-sheettabs__tab",
+            "style": {
+              "color": "oklab(0.603664 0.00000521541 0.00000223517 / 0.72)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "borderRadius": "8px"
+            }
+          }
+        ],
+        "preview": {
+          "rect": {
+            "x": 75,
+            "y": 499.28125,
+            "width": 220,
+            "height": 140.71875,
+            "top": 499.28125,
+            "right": 295,
+            "bottom": 640,
+            "left": 75
+          },
+          "img": null,
+          "canvas": {
+            "width": 720,
+            "height": 432
+          }
+        },
+        "menu": null,
+        "indicator": null,
+        "dragging": false,
+        "actions": [],
+        "overflow": false
+      },
+      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844-touch/dark/preview.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844-touch",
+      "theme": "dark",
       "state": "focus",
       "clip": {
         "x": 24,
@@ -31776,7 +32314,7 @@
           "height": 67
         },
         "list": {
-          "x": -967,
+          "x": -968,
           "y": 31,
           "width": 1322,
           "height": 40
@@ -33060,124 +33598,6 @@
         "overflow": false
       },
       "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844-touch/dark/hidden.png"
-    },
-    {
-      "app": "subject",
-      "viewport": "390x844-touch",
-      "theme": "dark",
-      "state": "single-sheet",
-      "clip": {
-        "x": 24,
-        "y": 24,
-        "width": 342,
-        "height": 57
-      },
-      "geometry": {
-        "stage": {
-          "x": 24,
-          "y": 24,
-          "width": 342,
-          "height": 57
-        },
-        "strip": {
-          "x": 24,
-          "y": 24,
-          "width": 342,
-          "height": 57
-        },
-        "list": {
-          "x": 36,
-          "y": 26,
-          "width": 124,
-          "height": 40
-        },
-        "preview": null,
-        "menu": null,
-        "scroll": {
-          "x": 0,
-          "y": 0
-        }
-      },
-      "metrics": {
-        "strip": {
-          "rect": {
-            "x": 24,
-            "y": 24,
-            "width": 342,
-            "height": 57
-          },
-          "height": "57px",
-          "paddingTop": "8px",
-          "paddingBottom": "8px",
-          "paddingLeft": "12px",
-          "paddingRight": "12px",
-          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.016)",
-          "borderTopWidth": "1px"
-        },
-        "list": {
-          "rect": {
-            "x": 36,
-            "y": 26,
-            "width": 124,
-            "height": 40
-          },
-          "height": "40px",
-          "gap": "0px 2px",
-          "padding": "2px",
-          "borderRadius": "10px",
-          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.04)",
-          "color": "oklab(0.603664 0.00000521541 0.00000223517 / 0.72)",
-          "fontSize": "16px"
-        },
-        "viewport": {
-          "rect": {
-            "x": 36,
-            "y": 33,
-            "width": 318,
-            "height": 40
-          },
-          "height": "40px",
-          "paddingBottom": "14px",
-          "overflowX": "auto",
-          "overflowY": "hidden",
-          "scrollWidth": 318,
-          "clientWidth": 318,
-          "scrollLeft": 0
-        },
-        "tabs": [
-          {
-            "text": "Assumptions",
-            "selected": "true",
-            "tabindex": "0",
-            "rect": {
-              "x": 38,
-              "y": 28,
-              "width": 120,
-              "height": 36,
-              "top": 28,
-              "right": 158,
-              "bottom": 64,
-              "left": 38
-            },
-            "className": "xlsx-sheettabs__tab xlsx-sheettabs__tab--active",
-            "style": {
-              "color": "oklch(0.97 0 0)",
-              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
-              "boxShadow": "color(srgb 0 0 0 / 0.05) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.05) 0px 1px 2px -1px",
-              "fontSize": "16px",
-              "fontWeight": "500",
-              "borderRadius": "8px"
-            }
-          }
-        ],
-        "preview": null,
-        "menu": null,
-        "indicator": null,
-        "dragging": false,
-        "actions": [],
-        "overflow": false
-      },
-      "screenshot": "docs/testing/xlsx-tabs-study/captures/subject/390x844-touch/dark/single-sheet.png"
     },
     {
       "app": "subject",

@@ -1,7 +1,10 @@
 # XLSX sheet tabs learning — #273 Phase 1, second slice
 
-Status: **study complete for the sheet-tab strip; no product change.**
+Status: **study complete for the sheet-tab strip; implementation landed in #275.**
 Worktree `/tmp/b273`, branch `study/273-xlsx-tabs`, base `f9f967cd`.
+
+Implementation follow-up: [implementation-275.md](xlsx-tabs-study/implementation-275.md)
+(one-sheet null, transient scrollbar, real-workbook preview, opt-in management).
 
 This is the corpus and model for
 [#273](https://github.com/arcships/agentic-office-ui/issues/273), following the

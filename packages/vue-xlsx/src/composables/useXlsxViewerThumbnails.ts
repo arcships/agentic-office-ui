@@ -26,6 +26,10 @@ import {
 
 export interface UseXlsxViewerThumbnailsOptions {
   includeHeaders?: boolean;
+  /** Render the preview with the dark viewer palette. */
+  isDark?: boolean | (() => boolean);
+  /** Crop the preview to the used range instead of adding padding rows/columns. */
+  trimToUsedRange?: boolean;
   resolution?: XlsxSheetThumbnailResolution;
 }
 
@@ -134,8 +138,14 @@ function createThumbnail(
   const maxRow = Math.max(sheet.maxUsedRow ?? -1, 0);
   const minCol = sheet.minUsedCol ?? 0;
   const maxCol = Math.max(sheet.maxUsedCol ?? -1, 0);
-  const previewRows = Math.min(maxRow - minRow + 3, THUMBNAIL_MAX_ROWS);
-  const previewCols = Math.min(maxCol - minCol + 3, THUMBNAIL_MAX_COLS);
+  const previewRows = Math.min(
+    options.trimToUsedRange ? Math.max(1, maxRow - minRow + 1) : Math.max(1, maxRow - minRow + 3),
+    THUMBNAIL_MAX_ROWS,
+  );
+  const previewCols = Math.min(
+    options.trimToUsedRange ? Math.max(1, maxCol - minCol + 1) : Math.max(1, maxCol - minCol + 3),
+    THUMBNAIL_MAX_COLS,
+  );
   const headerHeight = includeHeaders ? HEADER_HEIGHT : 0;
   const rowHeaderWidth = includeHeaders ? ROW_HEADER_WIDTH : 0;
 
@@ -320,6 +330,26 @@ function createThumbnail(
 
     const context = canvas.getContext("2d");
     if (!context) return false;
+    const dark = typeof options.isDark === "function" ? options.isDark() : options.isDark === true;
+    const palette = dark
+      ? {
+          background: "#0f0f10",
+          cell: "#e4e4e7",
+          gridLine: "#3f3f46",
+          header: "#18181b",
+          headerText: "#a1a1aa",
+          rowHeaderText: "#a1a1aa",
+          surface: "#0f0f10",
+        }
+      : {
+          background: "#ffffff",
+          cell: "#333",
+          gridLine: "#d4d4d8",
+          header: "#f0f0f0",
+          headerText: "#333",
+          rowHeaderText: "#666",
+          surface: "#fafafa",
+        };
 
     const { colWidths, rowHeights, totalColWidth, totalRowHeight, sourceWidth, sourceHeight, outputSize } = ensureGeometry();
     const cellValues = ensureCells();
@@ -336,18 +366,18 @@ function createThumbnail(
     context.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
 
     // Background
-    context.fillStyle = "#ffffff";
+    context.fillStyle = palette.background;
     context.fillRect(0, 0, sourceWidth, sourceHeight);
 
     // Grid surface
-    context.fillStyle = "#fafafa";
+    context.fillStyle = palette.surface;
     context.fillRect(rowHeaderWidth, headerHeight, totalColWidth, totalRowHeight);
 
     if (includeHeaders) {
       // Column headers
-      context.fillStyle = "#f0f0f0";
+      context.fillStyle = palette.header;
       context.fillRect(rowHeaderWidth, 0, totalColWidth, headerHeight);
-      context.fillStyle = "#333";
+      context.fillStyle = palette.headerText;
       context.font = "10px sans-serif";
       context.textAlign = "center";
       context.textBaseline = "middle";
@@ -357,7 +387,7 @@ function createThumbnail(
         const w = colWidths[c];
         context.fillText(label, cx + w / 2, headerHeight / 2);
         // Grid line
-        context.strokeStyle = "#d4d4d8";
+        context.strokeStyle = palette.gridLine;
         context.lineWidth = 0.5;
         context.beginPath();
         context.moveTo(cx, 0);
@@ -367,9 +397,9 @@ function createThumbnail(
       }
 
       // Row headers
-      context.fillStyle = "#f0f0f0";
+      context.fillStyle = palette.header;
       context.fillRect(0, headerHeight, rowHeaderWidth, totalRowHeight);
-      context.fillStyle = "#666";
+      context.fillStyle = palette.rowHeaderText;
       context.font = "9px sans-serif";
       context.textAlign = "center";
       context.textBaseline = "middle";
@@ -378,7 +408,7 @@ function createThumbnail(
         const h = rowHeights[r];
         context.fillText(`${minRow + r + 1}`, rowHeaderWidth / 2, ry + h / 2);
         // Grid line
-        context.strokeStyle = "#d4d4d8";
+        context.strokeStyle = palette.gridLine;
         context.lineWidth = 0.5;
         context.beginPath();
         context.moveTo(0, ry);
@@ -389,7 +419,7 @@ function createThumbnail(
     }
 
     // Cell values
-    context.fillStyle = "#333";
+    context.fillStyle = palette.cell;
     context.font = THUMBNAIL_FONT;
     context.textAlign = "left";
     context.textBaseline = "top";
@@ -408,6 +438,7 @@ function createThumbnail(
             ry,
             colWidths[c] ?? DEFAULT_COL_WIDTH,
             rowHeights[r] ?? DEFAULT_ROW_HEIGHT,
+            palette.cell,
           );
         }
         cx += colWidths[c];
@@ -449,6 +480,7 @@ function createThumbnail(
     y: number,
     width: number,
     height: number,
+    textColor: string,
   ): void {
     const maxWidth = Math.max(0, width - 4);
     const rotation = layout?.rotation ?? null;
@@ -477,10 +509,10 @@ function createThumbnail(
       context.rotate(rotation * Math.PI / 180);
       context.textAlign = "left";
       context.textBaseline = "middle";
-      context.fillStyle = "#333";
+      context.fillStyle = textColor;
       if (runs) {
         const naturalWidth = measureThumbnailRuns(context, runs, fontSizePx);
-        paintRichTextRuns(context, runs, -naturalWidth / 2, 0, Number.POSITIVE_INFINITY, fontSizePx);
+        paintRichTextRuns(context, runs, -naturalWidth / 2, 0, Number.POSITIVE_INFINITY, fontSizePx, textColor);
       } else {
         context.font = `${fontSizePx}px sans-serif`;
         const textWidth = context.measureText(value).width;
@@ -500,10 +532,11 @@ function createThumbnail(
       );
     }
     if (runs) {
-      paintRichTextRuns(context, runs, x + 2, y + 2, maxWidth, fontSizePx);
+      paintRichTextRuns(context, runs, x + 2, y + 2, maxWidth, fontSizePx, textColor);
     } else {
       const display = layout?.shrinkToFit || value.length <= 15 ? value : value.slice(0, 14) + "…";
       context.font = `${fontSizePx}px sans-serif`;
+      context.fillStyle = textColor;
       context.fillText(display, x + 2, y + 2, maxWidth);
     }
   }
@@ -521,6 +554,7 @@ function createThumbnail(
     y: number,
     maxWidth: number,
     fontSizePx = THUMBNAIL_FONT_SIZE_PX,
+    textColor = "#333333",
   ): void {
     const measure = (text: string, font: XlsxCellTextRun["font"]) => {
       context.font = thumbnailRunFont(font, fontSizePx);
@@ -535,7 +569,7 @@ function createThumbnail(
         ? resolveWorkbookColor(segment.font.color as Record<string, unknown>, sheet.themePalette)
         : null;
       context.font = thumbnailRunFont(segment.font, fontSizePx);
-      context.fillStyle = color ?? "#333";
+      context.fillStyle = color ?? textColor;
       context.fillText(
         segment.text,
         cursor,
@@ -543,7 +577,7 @@ function createThumbnail(
       );
       cursor += segmentWidth;
     }
-    context.fillStyle = "#333";
+    context.fillStyle = textColor;
     context.font = THUMBNAIL_FONT;
   }
 
