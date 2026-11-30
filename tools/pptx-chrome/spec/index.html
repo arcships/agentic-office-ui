@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>PPTX viewer chrome — simplified spec</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--fg:#18181b;--muted:#71717a;--border:#e4e4e7;--input:#e5e7eb;--accent:#f4f4f5;--ring:#a1a1aa;--primary:#18181b}
+[data-theme=dark]{color-scheme:dark;--bg:#0a0a0a;--fg:#fafafa;--muted:#a1a1aa;--border:#27272a;--input:#3f3f46;--accent:#27272a;--ring:#71717a;--primary:#fafafa}
+*,*::before,*::after{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg)}
+body{font-family:"Geist Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;font-size:14px}
+.stage{width:min(1200px,calc(100vw - 48px));margin:24px}
+.viewer{position:relative;background:var(--bg)}
+.pptx-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg);color:var(--fg)}
+.toolbar-leading,.toolbar-trailing{display:flex;flex-wrap:wrap;align-items:center;min-width:0;gap:4px}
+.toolbar-leading{flex:0 1 auto}.toolbar-trailing{margin-left:auto;justify-content:flex-end;flex:0 1 auto}
+.icon{width:16px;height:16px;display:block;opacity:.8;flex:none}
+.icon-btn{width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;flex:none}
+.sep{width:1px;height:16px;margin:0 4px;background:var(--border);flex:none}
+.slide-label{display:flex;align-items:center;white-space:nowrap;color:var(--primary);font-size:14px;line-height:20px;min-width:0;margin-right:6px}
+.slide-button{height:28px;padding:0 7px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:400;cursor:pointer}
+.zoom-group{display:flex;align-items:center;gap:4px;flex:none}
+.zoom-select-wrap{position:relative;display:inline-flex;flex:none;width:104px;height:28px}
+.zoom-select{width:104px;height:28px;padding:0 9px;border:1px solid var(--input);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;line-height:18px;text-align:start;box-shadow:0 1px 2px rgb(0 0 0/.03);cursor:pointer}
+.actions-wrap{position:relative;display:inline-flex}
+.office-select__content,.pptx-toolbar__menu{display:none;position:absolute;z-index:5;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1);padding:4px;flex-direction:column}
+.zoom-menu{top:32px;right:0;width:123px}
+.actions-menu{top:32px;right:0;width:176px}
+.menu-item{display:flex;align-items:center;gap:8px;min-height:28px;padding:4px 8px;border-radius:4px;font-size:13px;line-height:18px;white-space:nowrap}
+.menu-item .icon{width:16px;height:16px}
+.check{margin-left:auto}
+.checked{background:var(--accent)}
+[data-state=zoom-open] .zoom-menu{display:flex}
+[data-state=actions-open] .actions-menu{display:flex}
+[data-state=focus] .icon-btn[aria-label="Toggle thumbnails"]{position:relative;box-shadow:0 0 0 2px var(--ring)}
+[data-state=focus] .icon-btn[aria-label="Toggle thumbnails"]::after{content:"Toggle thumbnails";position:absolute;left:50%;transform:translateX(-50%);top:34px;z-index:6;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:12px;line-height:16px;white-space:nowrap;box-shadow:0 4px 10px rgb(0 0 0/.08)}
+.slide-body{display:none;position:absolute;left:192px;top:72px;width:816px;height:540px;background:#fff;z-index:-1}
+[data-state=zoom-open] .slide-body,[data-state=actions-open] .slide-body{display:block}
+.sidebar{display:none;width:160px;height:660px;overflow:hidden;padding:12px 0;border-right:1px solid var(--border);background:var(--bg)}
+[data-state=sidebar-open] .sidebar{display:block}
+[data-state=sidebar-open] .viewer{overflow:hidden}
+.thumb-row{width:143px;margin:0 auto;padding:0 0 8px;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:6px}
+.thumb-row.active{background:var(--accent)}
+.thumb-card{width:143px;height:111px;padding:8px;background:#fff;border-radius:4px;box-shadow:0 1px 2px rgb(0 0 0/.05);overflow:hidden;color:#18181b;font-size:7px;line-height:1.2}
+.thumb-title{font-weight:600;font-size:8px}.thumb-sub{margin-top:8px;font-size:6px;color:#6b7280}
+.thumb-bars{display:flex;gap:8px;margin-top:14px}.thumb-bars i{width:36%;height:8px;background:#2563eb}.thumb-bars i:nth-child(2){background:#0f766e}
+.thumb-video{margin-top:10px;width:80%;height:64px;background:#2563eb}.thumb-num{font-size:12px}
+@media (max-width:639px){.slide-body{left:16px;top:113px;width:816px;height:540px}.icon-btn{width:32px;height:32px}.slide-button{height:32px;font-size:16px;line-height:24px}.slide-label{font-size:16px;line-height:24px;min-width:0}.zoom-select-wrap,.zoom-select{height:32px}.zoom-select{font-size:16px;line-height:24px}.zoom-menu,.actions-menu{top:36px}.zoom-menu{width:134px}.menu-item{min-height:32px;font-size:16px;line-height:24px}.sidebar{width:160px;height:619px}}
+</style></head><body>
+<main class="stage" data-study-stage data-study-frame>
+ <div class="viewer">
+  
+<div class="pptx-toolbar" role="toolbar" aria-label="Presentation toolbar" data-pptx-toolbar>
+  <div class="toolbar-leading">
+    <button type="button" class="icon-btn " aria-label="Toggle thumbnails" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z" stroke="currentColor" stroke-width="1.5" key="0" /><path d="M9.5 3L9.5 21" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" key="1" /><path d="M5 7H6M5 10H6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="2" /></svg></button><span class="sep"></span>
+    <button type="button" class="icon-btn " aria-label="Previous slide" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="0" /></svg></button>
+    <div class="slide-label"><span>Slide</span><button type="button" class="slide-button" aria-label="Current slide 1. Edit slide number">1</button><span>of 3</span></div>
+    <button type="button" class="icon-btn " aria-label="Next slide" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="0" /></svg></button>
+  </div>
+  <div class="toolbar-trailing">
+    <div class="zoom-group">
+      <button type="button" class="icon-btn " aria-label="Zoom out" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="0" /><path d="M8 12H16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="1" /></svg></button>
+      <span class="zoom-select-wrap" data-testid="pptx-zoom-select">
+        <button type="button" class="zoom-select" aria-label="Zoom level">100%</button>
+        <div class="office-select__content pptx-toolbar__zoom-menu zoom-menu" role="listbox">
+          <div class="menu-item">Fit page</div><div class="menu-item">Fit width</div><div class="menu-item">Automatic</div>
+          <div class="menu-item ">25%</div><div class="menu-item ">50%</div><div class="menu-item ">75%</div><div class="menu-item checked">100%<span class="check">✓</span></div><div class="menu-item ">125%</div><div class="menu-item ">150%</div><div class="menu-item ">175%</div><div class="menu-item ">200%</div><div class="menu-item ">300%</div><div class="menu-item ">400%</div>
+        </div>
+      </span>
+      <button type="button" class="icon-btn " aria-label="Zoom in" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="0" /><path d="M12 8V12M12 12V16M12 12H16M12 12H8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="1" /></svg></button>
+    </div>
+    <span class="sep"></span>
+    <span class="actions-wrap">
+      <button type="button" class="icon-btn " aria-label="Open PowerPoint actions" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.00449 12.5V12M18.0045 12.5V12M12.0045 12.5V12M7.00449 12.5C7.00449 11.9477 6.55677 11.5 6.00449 11.5C5.4522 11.5 5.00449 11.9477 5.00449 12.5C5.00449 13.0523 5.4522 13.5 6.00449 13.5C6.55677 13.5 7.00449 13.0523 7.00449 12.5ZM19.0045 12.5C19.0045 11.9477 18.5568 11.5 18.0045 11.5C17.4522 11.5 17.0045 11.9477 17.0045 12.5C17.0045 13.0523 17.4522 13.5 18.0045 13.5C18.5568 13.5 19.0045 13.0523 19.0045 12.5ZM13.0045 12.5C13.0045 11.9477 12.5568 11.5 12.0045 11.5C11.4522 11.5 11.0045 11.9477 11.0045 12.5C11.0045 13.0523 11.4522 13.5 12.0045 13.5C12.5568 13.5 13.0045 13.0523 13.0045 12.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="0" /></svg></button>
+      <div class="pptx-toolbar__menu actions-menu" role="menu">
+        <div class="menu-item"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.99969 17.0002C2.99969 17.9302 2.99969 18.3952 3.10192 18.7767C3.37932 19.8119 4.18796 20.6206 5.22324 20.898C5.60474 21.0002 6.06972 21.0002 6.99969 21.0002L16.9997 21.0002C17.9297 21.0002 18.3947 21.0002 18.7762 20.898C19.8114 20.6206 20.6201 19.8119 20.8975 18.7767C20.9997 18.3952 20.9997 17.9302 20.9997 17.0002" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="0" /><path d="M16.4998 11.5002C16.4998 11.5002 13.1856 16.0002 11.9997 16.0002C10.8139 16.0002 7.49976 11.5002 7.49976 11.5002M11.9997 15.0002V3.00016" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="1" /></svg><span>Download</span></div>
+        <div class="menu-item"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.99994 17C2.99994 17.93 2.99994 18.395 3.10216 18.7765C3.37956 19.8117 4.18821 20.6204 5.22348 20.8978C5.60498 21 6.06997 21 6.99994 21L16.9999 21C17.9299 21 18.3949 21 18.7764 20.8978C19.8117 20.6204 20.6203 19.8117 20.8977 18.7765C20.9999 18.395 20.9999 17.93 20.9999 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="0" /><path d="M16.5 7.49993C16.5 7.49993 13.1858 2.99997 12 2.99996C10.8141 2.99995 7.50002 7.49996 7.50002 7.49996M12 3.99996V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" key="1" /></svg><span>Upload</span></div>
+      </div>
+    </span>
+  </div>
+</div>
+  <div class="slide-body"></div>
+  
+<aside class="sidebar" data-testid="pptx-sidebar">
+  <div class="thumb-row active"><div class="thumb-card"><div class="thumb-title">Structure Fixture Deck</div><div class="thumb-sub">Masters, layouts, placeholders, SmartArt, video and CJK metrics</div></div><div class="thumb-num">1</div></div>
+  <div class="thumb-row"><div class="thumb-card"><div class="thumb-title">版式、SmartArt 与 CJK 文本</div><div class="thumb-sub">中文排版覆盖：宋体与微软雅黑回退，第二段中文用于测试换行与字号。</div><div class="thumb-bars"><i></i><i></i><i></i></div></div><div class="thumb-num">2</div></div>
+  <div class="thumb-row"><div class="thumb-card"><div class="thumb-title">Video Placeholder</div><div class="thumb-video"></div></div><div class="thumb-num">3</div></div>
+</aside>
+ </div>
+</main>
+<script>
+ const q=new URLSearchParams(location.search);const state=q.get('state')||'default';const theme=q.get('theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;document.querySelector('.stage').dataset.state=state;document.documentElement.dataset.studyReady='true';
+</script></body></html>
