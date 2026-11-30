@@ -42,8 +42,14 @@ preview card could not render. The `preview` state now uses the production
 - width 220 px, inner 11:7 media area, 1 px border and the 12 px gap above the
   tab; measured **220 × 140.71875**, exactly the reference card;
 - `trimToUsedRange` for thumbnails (the production default keeps its previous
-  padded preview for other consumers), so the card shows the same A–D/rows 1–8
-  crop as the reference;
+  padded preview for other consumers), one default-height row of bottom inset,
+  and the reference 3 px/2 px table offset; this gives the same A–D/rows 1–8
+  crop and 596:376-like source aspect as the reference;
+- cell styles resolved from the worksheet or row/column/cell style ids, with
+  the table-style merge applied before painting: fill/background, font colour,
+  bold/italic weight and currency/number bold runs;
+- sheet-state row/column sizes (70.67 × 20 here) instead of the worksheet
+  default 80 × 24, which was shrinking the whole preview;
 - dark thumbnail palette (`#0f0f10` surface, `#18181b` headers, light cell
   text) so dark mode no longer paints a white sheet.
 
@@ -59,13 +65,14 @@ menu when present.
 | scrolled | 0.00 % | **0.00 % (6/6)** |
 | one-sheet | 57 px strip, one tab | **no strip** (opt-in available) |
 | preview | subject N/A | **6/6 same size**, 220 × 140.71875 card |
-| preview changed px | — | 2.38 % / 3.15 % desktop, 7.25 % / 6.30 % mobile |
+| preview changed px | 2.38 % / 3.15 % desktop, 7.25 % / 6.30 % mobile | **2.02 % / 3.05 % desktop, 6.00 % / 5.95 % mobile** |
 | management extensions | drag/context/rename/hidden on by default | **off by default**; opt-in only |
 
-The preview card geometry and tab strip are dimension-identical. The remaining
-preview pixel residual is inside the thumbnail raster: the production canvas
-renderer paints at a smaller source scale than the upstream React thumbnail, so
-cell text/weights differ even though the crop, card and palette match.
+The preview card geometry, crop, fills, header/font weights and palette now
+match. The remaining preview residual is subpixel rasterization of the canvas
+text and the exact table inset (2.02 %/3.05 % desktop, 6.00 %/5.95 % mobile
+changed pixels); the card is 6/6 same-size and the thumbnails show the same
+header fill, bold currency values and used-range crop.
 
 ## 3. State matrix
 

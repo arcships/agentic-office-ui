@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T10:42:24.805Z",
+  "generatedAt": "2026-11-30T11:19:16.018Z",
   "subject": {
     "rows": [
       {
@@ -79,8 +79,8 @@
           "height": 406
         },
         "sameSize": true,
-        "rmseNormalized": 0.10969,
-        "changedPixelRatio": 0.02375
+        "rmseNormalized": 0.09727,
+        "changedPixelRatio": 0.02018
       },
       {
         "state": "focus",
@@ -207,8 +207,8 @@
           "height": 406
         },
         "sameSize": true,
-        "rmseNormalized": 0.09616,
-        "changedPixelRatio": 0.03146
+        "rmseNormalized": 0.09346,
+        "changedPixelRatio": 0.03046
       },
       {
         "state": "focus",
@@ -335,8 +335,8 @@
           "height": 410
         },
         "sameSize": true,
-        "rmseNormalized": 0.20189,
-        "changedPixelRatio": 0.07245
+        "rmseNormalized": 0.17842,
+        "changedPixelRatio": 0.06005
       },
       {
         "state": "focus",
@@ -463,8 +463,8 @@
           "height": 410
         },
         "sameSize": true,
-        "rmseNormalized": 0.17346,
-        "changedPixelRatio": 0.06296
+        "rmseNormalized": 0.16827,
+        "changedPixelRatio": 0.05947
       },
       {
         "state": "focus",
@@ -591,8 +591,8 @@
           "height": 410
         },
         "sameSize": true,
-        "rmseNormalized": 0.20198,
-        "changedPixelRatio": 0.07272
+        "rmseNormalized": 0.17852,
+        "changedPixelRatio": 0.06032
       },
       {
         "state": "focus",
@@ -719,8 +719,8 @@
           "height": 410
         },
         "sameSize": true,
-        "rmseNormalized": 0.17353,
-        "changedPixelRatio": 0.06317
+        "rmseNormalized": 0.16834,
+        "changedPixelRatio": 0.05968
       },
       {
         "state": "focus",
@@ -828,8 +828,8 @@
         "state": "preview",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.17353,
-        "medianChanged": 0.06317,
+        "medianRmse": 0.16834,
+        "medianChanged": 0.05968,
         "otherHeights": [
           406,
           410

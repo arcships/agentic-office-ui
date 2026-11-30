@@ -1533,6 +1533,8 @@ onUnmounted(() => {
 .xlsx-sheettabs__thumbnail canvas {
   position: absolute;
   inset: 0;
+  inset-block-start: 2px;
+  inset-inline-start: 3px;
   display: block;
   inline-size: auto !important;
   block-size: 100% !important;

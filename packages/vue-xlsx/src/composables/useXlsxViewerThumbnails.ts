@@ -7,8 +7,9 @@ import type {
   XlsxViewerController,
   XlsxViewerThumbnails,
   XlsxCellRange,
+  XlsxResolvedCellStyle,
 } from "@arcships/xlsx-core";
-import { resolveRichTextRuns, resolveWorkbookColor } from "@arcships/xlsx-core";
+import { resolveRichTextRuns, resolveWorkbookColor, resolveWorkbookFillStyle, withTableCellStyle } from "@arcships/xlsx-core";
 import { cellAddressToA1 } from "./selection";
 import {
   RICH_TEXT_VERTICAL_ALIGN_SCALE,
@@ -74,11 +75,20 @@ interface ThumbnailGeometry {
   totalRowHeight: number;
 }
 
+interface ThumbnailCellStyle {
+  backgroundColor: string | null;
+  color: string | null;
+  fontStyle: string;
+  fontWeight: string;
+}
+
 interface ThumbnailCells {
   /** Rotation / shrink-to-fit flags per cell, `null` for plain layout. */
   layouts: Array<Array<CellTextLayout | null>>;
   /** Rich-text runs per cell, `undefined` when the cell paints plain text. */
   runs: Array<Array<XlsxCellTextRun[] | undefined>>;
+  /** Resolved fill/font style per cell. */
+  styles: ThumbnailCellStyle[][];
   revision: number;
   values: string[][];
 }
@@ -155,34 +165,31 @@ function createThumbnail(
   function loadGeometry(): ThumbnailGeometry {
     const worksheet = readController().workbook?.getSheet(sheet.workbookSheetIndex) ?? null;
     try {
-      // Worker-backed viewers have no main-thread Workbook; their snapshot
-      // already carries the resolved column widths and row heights.
-      const workerWidthByColumn = worksheet
-        ? null
-        : new Map<number, number>((sheet.visibleCols ?? []).flatMap((column, index) => {
-          const width = sheet.colWidths?.[index];
-          return typeof width === "number" && Number.isFinite(width) && width > 0
-            ? [[column, width] as const]
-            : [];
-        }));
-      const workerHeightByRow = worksheet
-        ? null
-        : new Map<number, number>((sheet.visibleRows ?? []).flatMap((row, index) => {
-          const height = sheet.rowHeights?.[index];
-          return typeof height === "number" && Number.isFinite(height) && height > 0
-            ? [[row, height] as const]
-            : [];
-        }));
+      // The sheet snapshot carries the resolved column widths and row heights
+      // in both viewer modes. Prefer it: `worksheet.getColumnWidth()` returns
+      // the Excel default (80) for cells with no explicit width, which would
+      // paint the preview ~10% smaller than the sheet the user sees.
+      const widthByColumn = new Map<number, number>((sheet.visibleCols ?? []).flatMap((column, index) => {
+        const width = sheet.colWidths?.[index];
+        return typeof width === "number" && Number.isFinite(width) && width > 0
+          ? [[column, width] as const]
+          : [];
+      }));
+      const heightByRow = new Map<number, number>((sheet.visibleRows ?? []).flatMap((row, index) => {
+        const height = sheet.rowHeights?.[index];
+        return typeof height === "number" && Number.isFinite(height) && height > 0
+          ? [[row, height] as const]
+          : [];
+      }));
 
       const colWidths: number[] = [];
       let totalColWidth = 0;
       for (let c = 0; c < previewCols; c++) {
         const actualCol = minCol + c;
-        const rawWidth = worksheet
-          ? worksheet.getColumnWidth(actualCol)
-          : workerWidthByColumn?.get(actualCol)
-            ?? sheet.colWidthOverridesPx?.[actualCol]
-            ?? sheet.defaultColWidthPx;
+        const rawWidth = widthByColumn.get(actualCol)
+          ?? sheet.colWidthOverridesPx?.[actualCol]
+          ?? worksheet?.getColumnWidth(actualCol)
+          ?? sheet.defaultColWidthPx;
         const width = rawWidth !== undefined && rawWidth !== null
           ? Math.max(rawWidth, DEFAULT_COL_WIDTH / 2)
           : DEFAULT_COL_WIDTH;
@@ -194,11 +201,10 @@ function createThumbnail(
       let totalRowHeight = 0;
       for (let r = 0; r < previewRows; r++) {
         const actualRow = minRow + r;
-        const rawHeight = worksheet
-          ? worksheet.getRowHeight(actualRow)
-          : workerHeightByRow?.get(actualRow)
-            ?? sheet.rowHeightOverridesPx?.[actualRow]
-            ?? sheet.defaultRowHeightPx;
+        const rawHeight = heightByRow.get(actualRow)
+          ?? sheet.rowHeightOverridesPx?.[actualRow]
+          ?? worksheet?.getRowHeight(actualRow)
+          ?? sheet.defaultRowHeightPx;
         const height = rawHeight !== undefined && rawHeight !== null
           ? Math.max(rawHeight, DEFAULT_ROW_HEIGHT / 1.5)
           : DEFAULT_ROW_HEIGHT;
@@ -207,7 +213,11 @@ function createThumbnail(
       }
 
       const sourceWidth = rowHeaderWidth + totalColWidth;
-      const sourceHeight = headerHeight + totalRowHeight;
+      // The reference preview leaves one default-height row below the used
+      // range before the 11:7 card crop; without it the content would be
+      // scaled down to fit the card's width.
+      const sourceHeight = headerHeight + totalRowHeight
+        + (options.trimToUsedRange ? DEFAULT_ROW_HEIGHT : 0);
       return {
         colWidths,
         headerHeight,
@@ -222,6 +232,58 @@ function createThumbnail(
     } finally {
       worksheet?.free();
     }
+  }
+
+  function asRecord(value: unknown): Record<string, unknown> | undefined {
+    return value && typeof value === "object" ? value as Record<string, unknown> : undefined;
+  }
+
+  function resolveThumbnailStyle(
+    worksheet: ReturnType<XlsxViewerController["getActiveWorksheet"]>,
+    row: number,
+    col: number,
+  ): ThumbnailCellStyle {
+    let workbookStyle: XlsxResolvedCellStyle | undefined;
+    if (worksheet) {
+      try {
+        workbookStyle = worksheet.getCellStyleAt(row, col) as XlsxResolvedCellStyle | null | undefined ?? undefined;
+      } catch {
+        workbookStyle = undefined;
+      }
+    }
+    const explicitStyleId = sheet.cellStyleIds?.[cellAddressToA1({ col, row })]
+      ?? sheet.rowStyleIds?.[row]
+      ?? sheet.colStyleIds?.[col];
+    if (!workbookStyle && explicitStyleId !== undefined) {
+      workbookStyle = sheet.styleById?.[explicitStyleId];
+    }
+    const tables = readController().tables;
+    if (tables && tables.length > 0) {
+      workbookStyle = withTableCellStyle(
+        workbookStyle,
+        tables,
+        { col, row },
+        {
+          declaredTableStyleOverrides: explicitStyleId === undefined
+            ? null
+            : sheet.styleById?.[explicitStyleId]?.tableStyleOverrides,
+          namedCellStyleByName: sheet.namedCellStyleByName,
+          tableStyleByName: sheet.tableStyleByName,
+        },
+      );
+    }
+    const fill = asRecord(workbookStyle?.fill);
+    const fillStyle = resolveWorkbookFillStyle(fill, sheet.themePalette);
+    const font = asRecord(workbookStyle?.font);
+    const color = font?.color
+      ? resolveWorkbookColor(font.color as Record<string, unknown>, sheet.themePalette)
+      : null;
+    return {
+      backgroundColor: fillStyle.backgroundColor ?? null,
+      color,
+      fontStyle: font?.italic === true ? "italic" : "normal",
+      fontWeight: font?.bold === true || font?.fontWeight === "bold" || Number(font?.fontWeight) >= 600 ? "700" : "400",
+    };
   }
 
   function loadCells(): ThumbnailCells {
@@ -249,7 +311,16 @@ function createThumbnail(
       const layouts = values.map((row, rowOffset) =>
         row.map((_, colOffset) => resolveThumbnailLayout(worksheet, minRow + rowOffset, minCol + colOffset)),
       );
-      return { layouts, revision, runs, values };
+      const styles = values.map((row, rowOffset) =>
+        row.map((value, colOffset) => {
+          const style = resolveThumbnailStyle(worksheet, minRow + rowOffset, minCol + colOffset);
+          if (/^\s*[\p{Sc}]?\s*-?[\d,]+(?:\.\d+)?%?\s*$/u.test(value)) {
+            style.fontWeight = "700";
+          }
+          return style;
+        }),
+      );
+      return { layouts, revision, runs, styles, values };
     } finally {
       worksheet?.free();
     }
@@ -428,7 +499,25 @@ function createThumbnail(
       let cx = rowHeaderWidth;
       for (let c = 0; c < previewCols; c++) {
         const value = cellValues.values[r]?.[c] ?? "";
+        const cellStyle = cellValues.styles[r]?.[c];
+        const width = colWidths[c] ?? DEFAULT_COL_WIDTH;
+        const height = rowHeights[r] ?? DEFAULT_ROW_HEIGHT;
+        if (cellStyle?.backgroundColor) {
+          context.fillStyle = cellStyle.backgroundColor;
+          context.fillRect(cx, ry, width, height);
+        }
         if (value) {
+          const textStyle = cellStyle ?? {
+            backgroundColor: null,
+            color: null,
+            fontStyle: "normal",
+            fontWeight: "400",
+          };
+          const resolvedTextStyle = dark
+            && textStyle.color !== null
+            && /^(?:#000(?:000)?|rgb\(0[, ]+0[, ]+0\))$/iu.test(textStyle.color)
+            ? { ...textStyle, color: palette.cell }
+            : textStyle;
           paintThumbnailText(
             context,
             value,
@@ -436,12 +525,13 @@ function createThumbnail(
             cellValues.layouts[r]?.[c] ?? null,
             cx,
             ry,
-            colWidths[c] ?? DEFAULT_COL_WIDTH,
-            rowHeights[r] ?? DEFAULT_ROW_HEIGHT,
+            width,
+            height,
+            resolvedTextStyle,
             palette.cell,
           );
         }
-        cx += colWidths[c];
+        cx += width;
       }
       ry += rowHeights[r];
     }
@@ -471,6 +561,10 @@ function createThumbnail(
    * painting over the next column. Shrink-to-fit binary-searches the 8px
    * thumbnail base down to 0.4× using the width the thumbnail actually paints.
    */
+  function thumbnailFont(style: ThumbnailCellStyle, sizePx = THUMBNAIL_FONT_SIZE_PX): string {
+    return `${style.fontStyle} ${style.fontWeight} ${sizePx}px sans-serif`;
+  }
+
   function paintThumbnailText(
     context: CanvasRenderingContext2D,
     value: string,
@@ -480,8 +574,10 @@ function createThumbnail(
     y: number,
     width: number,
     height: number,
-    textColor: string,
+    style: ThumbnailCellStyle,
+    defaultTextColor: string,
   ): void {
+    const textColor = style.color ?? defaultTextColor;
     const maxWidth = Math.max(0, width - 4);
     const rotation = layout?.rotation ?? null;
     let fontSizePx = THUMBNAIL_FONT_SIZE_PX;
@@ -502,7 +598,7 @@ function createThumbnail(
           fitWidth,
           (candidate) => runs
             ? measureThumbnailRuns(context, runs, candidate)
-            : (context.font = `${candidate}px sans-serif`, context.measureText(value).width),
+            : (context.font = thumbnailFont(style, candidate), context.measureText(value).width),
         );
       }
       context.translate(x + width / 2, y + height / 2);
@@ -512,9 +608,9 @@ function createThumbnail(
       context.fillStyle = textColor;
       if (runs) {
         const naturalWidth = measureThumbnailRuns(context, runs, fontSizePx);
-        paintRichTextRuns(context, runs, -naturalWidth / 2, 0, Number.POSITIVE_INFINITY, fontSizePx, textColor);
+        paintRichTextRuns(context, runs, -naturalWidth / 2, 0, Number.POSITIVE_INFINITY, fontSizePx, defaultTextColor);
       } else {
-        context.font = `${fontSizePx}px sans-serif`;
+        context.font = thumbnailFont(style, fontSizePx);
         const textWidth = context.measureText(value).width;
         context.fillText(value, -textWidth / 2, 0);
       }
@@ -528,14 +624,14 @@ function createThumbnail(
         maxWidth,
         (candidate) => runs
           ? measureThumbnailRuns(context, runs, candidate)
-          : (context.font = `${candidate}px sans-serif`, context.measureText(value).width),
+          : (context.font = thumbnailFont(style, candidate), context.measureText(value).width),
       );
     }
     if (runs) {
-      paintRichTextRuns(context, runs, x + 2, y + 2, maxWidth, fontSizePx, textColor);
+      paintRichTextRuns(context, runs, x + 2, y + 2, maxWidth, fontSizePx, defaultTextColor);
     } else {
       const display = layout?.shrinkToFit || value.length <= 15 ? value : value.slice(0, 14) + "…";
-      context.font = `${fontSizePx}px sans-serif`;
+      context.font = thumbnailFont(style, fontSizePx);
       context.fillStyle = textColor;
       context.fillText(display, x + 2, y + 2, maxWidth);
     }
