@@ -1,0 +1,1803 @@
+{
+  "generatedAt": "2026-11-30T04:29:06.387Z",
+  "subject": {
+    "rows": [
+      {
+        "state": "default",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "bold-active",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "center-active",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "appbar-menu",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2432,
+          "height": 368
+        },
+        "other": {
+          "width": 2432,
+          "height": 1768
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-family-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2432,
+          "height": 512
+        },
+        "other": {
+          "width": 2432,
+          "height": 500
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-size-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2432,
+          "height": 1004
+        },
+        "other": {
+          "width": 2432,
+          "height": 1004
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.11408,
+        "changedPixelRatio": 0.0245
+      },
+      {
+        "state": "number-format-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2432,
+          "height": 500
+        },
+        "other": {
+          "width": 2432,
+          "height": 500
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.16364,
+        "changedPixelRatio": 0.04318
+      },
+      {
+        "state": "sheet-select-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2432,
+          "height": 388
+        },
+        "other": {
+          "width": 2432,
+          "height": 462
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-menu-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2432,
+          "height": 536
+        },
+        "other": {
+          "width": 2432,
+          "height": 600
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-menu-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2432,
+          "height": 704
+        },
+        "other": {
+          "width": 2432,
+          "height": 780
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-color-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2432,
+          "height": 704
+        },
+        "other": {
+          "width": 2432,
+          "height": 780
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "alignment-menu-open",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2432,
+          "height": 388
+        },
+        "other": {
+          "width": 2432,
+          "height": 436
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "formula-focus",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "default",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "bold-active",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "center-active",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "appbar-menu",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2432,
+          "height": 368
+        },
+        "other": {
+          "width": 2432,
+          "height": 1768
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-family-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2432,
+          "height": 512
+        },
+        "other": {
+          "width": 2432,
+          "height": 500
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-size-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2432,
+          "height": 1004
+        },
+        "other": {
+          "width": 2432,
+          "height": 1004
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.08337,
+        "changedPixelRatio": 0.02957
+      },
+      {
+        "state": "number-format-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2432,
+          "height": 500
+        },
+        "other": {
+          "width": 2432,
+          "height": 500
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.1086,
+        "changedPixelRatio": 0.03193
+      },
+      {
+        "state": "sheet-select-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2432,
+          "height": 388
+        },
+        "other": {
+          "width": 2432,
+          "height": 462
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-menu-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2432,
+          "height": 536
+        },
+        "other": {
+          "width": 2432,
+          "height": 600
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-menu-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2432,
+          "height": 704
+        },
+        "other": {
+          "width": 2432,
+          "height": 780
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-color-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2432,
+          "height": 704
+        },
+        "other": {
+          "width": 2432,
+          "height": 780
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "alignment-menu-open",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2432,
+          "height": 388
+        },
+        "other": {
+          "width": 2432,
+          "height": 436
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "formula-focus",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "default",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "bold-active",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "center-active",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "appbar-menu",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 1656
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-family-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 706
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-size-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 1124
+        },
+        "other": {
+          "width": 716,
+          "height": 1124
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.16082,
+        "changedPixelRatio": 0.04178
+      },
+      {
+        "state": "number-format-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 788
+        },
+        "other": {
+          "width": 716,
+          "height": 788
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.17482,
+        "changedPixelRatio": 0.04584
+      },
+      {
+        "state": "sheet-select-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 740
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-menu-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 738
+        },
+        "other": {
+          "width": 716,
+          "height": 802
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-menu-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 1064
+        },
+        "other": {
+          "width": 716,
+          "height": 1024
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-color-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 1064
+        },
+        "other": {
+          "width": 716,
+          "height": 1024
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "alignment-menu-open",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 706
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "formula-focus",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "default",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "bold-active",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "center-active",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "appbar-menu",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 1656
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-family-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 706
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-size-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 1124
+        },
+        "other": {
+          "width": 716,
+          "height": 1124
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.13643,
+        "changedPixelRatio": 0.0402
+      },
+      {
+        "state": "number-format-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 788
+        },
+        "other": {
+          "width": 716,
+          "height": 788
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.14398,
+        "changedPixelRatio": 0.03624
+      },
+      {
+        "state": "sheet-select-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 740
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-menu-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 738
+        },
+        "other": {
+          "width": 716,
+          "height": 802
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-menu-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 1064
+        },
+        "other": {
+          "width": 716,
+          "height": 1024
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-color-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 1064
+        },
+        "other": {
+          "width": 716,
+          "height": 1024
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "alignment-menu-open",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 706
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "formula-focus",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "default",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "bold-active",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "center-active",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "appbar-menu",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 1656
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-family-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 732
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-size-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 1124
+        },
+        "other": {
+          "width": 716,
+          "height": 1126
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "number-format-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 788
+        },
+        "other": {
+          "width": 716,
+          "height": 790
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "sheet-select-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 742
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-menu-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 738
+        },
+        "other": {
+          "width": 716,
+          "height": 900
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-menu-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 1064
+        },
+        "other": {
+          "width": 716,
+          "height": 1026
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-color-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 1064
+        },
+        "other": {
+          "width": 716,
+          "height": 1026
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "alignment-menu-open",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 732
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "formula-focus",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "default",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "bold-active",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "center-active",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "appbar-menu",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 1656
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-family-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 732
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "font-size-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 1124
+        },
+        "other": {
+          "width": 716,
+          "height": 1126
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "number-format-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 788
+        },
+        "other": {
+          "width": 716,
+          "height": 790
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "sheet-select-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 742
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-menu-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 738
+        },
+        "other": {
+          "width": 716,
+          "height": 900
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-menu-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 1064
+        },
+        "other": {
+          "width": 716,
+          "height": 1026
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "border-color-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 1064
+        },
+        "other": {
+          "width": 716,
+          "height": 1026
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "alignment-menu-open",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 716,
+          "height": 700
+        },
+        "other": {
+          "width": 716,
+          "height": 732
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "formula-focus",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      }
+    ],
+    "summary": [
+      {
+        "state": "default",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          342,
+          674,
+          700
+        ],
+        "referenceHeights": [
+          336,
+          668
+        ]
+      },
+      {
+        "state": "bold-active",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          342,
+          674,
+          700
+        ],
+        "referenceHeights": [
+          336,
+          668
+        ]
+      },
+      {
+        "state": "center-active",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          342,
+          674,
+          700
+        ],
+        "referenceHeights": [
+          336,
+          668
+        ]
+      },
+      {
+        "state": "appbar-menu",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          1656,
+          1768
+        ],
+        "referenceHeights": [
+          368,
+          700
+        ]
+      },
+      {
+        "state": "font-family-open",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          500,
+          706,
+          732
+        ],
+        "referenceHeights": [
+          512,
+          700
+        ]
+      },
+      {
+        "state": "font-size-open",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.13643,
+        "medianChanged": 0.0402,
+        "otherHeights": [
+          1004,
+          1124,
+          1126
+        ],
+        "referenceHeights": [
+          1004,
+          1124
+        ]
+      },
+      {
+        "state": "number-format-open",
+        "cases": 6,
+        "sizeMatches": 4,
+        "medianRmse": 0.16364,
+        "medianChanged": 0.04318,
+        "otherHeights": [
+          500,
+          788,
+          790
+        ],
+        "referenceHeights": [
+          500,
+          788
+        ]
+      },
+      {
+        "state": "sheet-select-open",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          462,
+          740,
+          742
+        ],
+        "referenceHeights": [
+          388,
+          700
+        ]
+      },
+      {
+        "state": "merge-menu-open",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          600,
+          802,
+          900
+        ],
+        "referenceHeights": [
+          536,
+          738
+        ]
+      },
+      {
+        "state": "border-menu-open",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          780,
+          1024,
+          1026
+        ],
+        "referenceHeights": [
+          704,
+          1064
+        ]
+      },
+      {
+        "state": "border-color-open",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          780,
+          1024,
+          1026
+        ],
+        "referenceHeights": [
+          704,
+          1064
+        ]
+      },
+      {
+        "state": "alignment-menu-open",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          436,
+          706,
+          732
+        ],
+        "referenceHeights": [
+          388,
+          700
+        ]
+      },
+      {
+        "state": "formula-focus",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          342,
+          674,
+          700
+        ],
+        "referenceHeights": [
+          336,
+          668
+        ]
+      }
+    ]
+  },
+  "spec": {
+    "rows": [
+      {
+        "state": "default",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 336
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.0622,
+        "changedPixelRatio": 0.00688
+      },
+      {
+        "state": "bold-active",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 336
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.0622,
+        "changedPixelRatio": 0.00688
+      },
+      {
+        "state": "center-active",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 336
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.06503,
+        "changedPixelRatio": 0.00733
+      },
+      {
+        "state": "default",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 336
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.06746,
+        "changedPixelRatio": 0.00849
+      },
+      {
+        "state": "bold-active",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 336
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.06746,
+        "changedPixelRatio": 0.00849
+      },
+      {
+        "state": "center-active",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 336
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.07055,
+        "changedPixelRatio": 0.00898
+      },
+      {
+        "state": "default",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.09679,
+        "changedPixelRatio": 0.01407
+      },
+      {
+        "state": "bold-active",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.09679,
+        "changedPixelRatio": 0.01407
+      },
+      {
+        "state": "center-active",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.09745,
+        "changedPixelRatio": 0.01422
+      },
+      {
+        "state": "default",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.10468,
+        "changedPixelRatio": 0.01842
+      },
+      {
+        "state": "bold-active",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.10468,
+        "changedPixelRatio": 0.01842
+      },
+      {
+        "state": "center-active",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.10547,
+        "changedPixelRatio": 0.01859
+      },
+      {
+        "state": "default",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.09705,
+        "changedPixelRatio": 0.01417
+      },
+      {
+        "state": "bold-active",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.09711,
+        "changedPixelRatio": 0.01447
+      },
+      {
+        "state": "center-active",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.09776,
+        "changedPixelRatio": 0.01462
+      },
+      {
+        "state": "default",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.10481,
+        "changedPixelRatio": 0.01849
+      },
+      {
+        "state": "bold-active",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.10487,
+        "changedPixelRatio": 0.0188
+      },
+      {
+        "state": "center-active",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 668
+        },
+        "sameSize": true,
+        "rmseNormalized": 0.10566,
+        "changedPixelRatio": 0.01897
+      }
+    ],
+    "summary": [
+      {
+        "state": "default",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.09705,
+        "medianChanged": 0.01417,
+        "otherHeights": [
+          336,
+          668
+        ],
+        "referenceHeights": [
+          336,
+          668
+        ]
+      },
+      {
+        "state": "bold-active",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.09711,
+        "medianChanged": 0.01447,
+        "otherHeights": [
+          336,
+          668
+        ],
+        "referenceHeights": [
+          336,
+          668
+        ]
+      },
+      {
+        "state": "center-active",
+        "cases": 6,
+        "sizeMatches": 6,
+        "medianRmse": 0.09776,
+        "medianChanged": 0.01462,
+        "otherHeights": [
+          336,
+          668
+        ],
+        "referenceHeights": [
+          336,
+          668
+        ]
+      }
+    ]
+  }
+}
