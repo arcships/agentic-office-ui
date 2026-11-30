@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T01:54:22.502Z",
+  "generatedAt": "2026-11-30T03:37:19.346Z",
   "results": [
     {
       "app": "reference",
@@ -991,8 +991,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1033,8 +1033,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1075,8 +1075,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1117,8 +1117,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1159,8 +1159,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1188,7 +1188,7 @@
               "tabIndex": -1
             }
           ],
-          "scrollTop": 215
+          "scrollTop": 0
         },
         {
           "action": "Home",
@@ -1201,8 +1201,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1243,8 +1243,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 313.89263916015625,
+              "height": 403.1558837890625
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1292,8 +1292,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 319.9906005859375,
+              "height": 410.9879150390625
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1334,8 +1334,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1396,8 +1396,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1438,8 +1438,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1467,7 +1467,7 @@
               "tabIndex": -1
             }
           ],
-          "scrollTop": 215
+          "scrollTop": 0
         },
         {
           "action": "ArrowDown at end",
@@ -1480,8 +1480,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1509,7 +1509,7 @@
               "tabIndex": -1
             }
           ],
-          "scrollTop": 215
+          "scrollTop": 0
         }
       ]
     },
@@ -1529,8 +1529,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1584,8 +1584,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1617,45 +1617,16 @@
         },
         {
           "action": "Tab",
-          "expanded": "true",
+          "expanded": "false",
           "triggerText": "Word document",
           "placeholder": null,
-          "popup": true,
-          "popupInfo": {
-            "display": "flex",
-            "visibility": "visible",
-            "hidden": false,
-            "rect": {
-              "width": 148.578125,
-              "height": 288
-            },
-            "attrs": {
-              "data-dismissable-layer": "",
-              "tabindex": "-1",
-              "class": "office-ui office-select__content",
-              "data-slot": "select-content",
-              "position": "popper",
-              "bodylock": "true",
-              "disableoutsidepointerevents": "true",
-              "id": "reka-select-content-v-0",
-              "role": "listbox",
-              "data-state": "open",
-              "data-side": "bottom",
-              "data-align": "start",
-              "dir": "ltr",
-              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
-            }
-          },
-          "active": "Word document",
-          "selected": "Word document",
-          "focused": "Word document",
-          "disabled": [
-            {
-              "text": "Legacy format",
-              "tabIndex": -1
-            }
-          ],
-          "scrollTop": 0
+          "popup": false,
+          "popupInfo": null,
+          "active": null,
+          "selected": null,
+          "focused": "select-trigger",
+          "disabled": [],
+          "scrollTop": null
         }
       ]
     },
@@ -1675,8 +1646,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1724,8 +1695,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1786,8 +1757,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1828,8 +1799,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 148.578125,
-              "height": 288
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1877,8 +1848,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 168.515625,
-              "height": 288
+              "width": 320,
+              "height": 805
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1905,7 +1876,6 @@
         },
         {
           "action": "hover down arrow",
-          "note": "no scroll arrow in subject",
           "expanded": "true",
           "triggerText": "Geist",
           "placeholder": null,
@@ -1915,8 +1885,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 168.515625,
-              "height": 288
+              "width": 320,
+              "height": 805
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1935,11 +1905,11 @@
               "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
             }
           },
-          "active": "Geist",
+          "active": null,
           "selected": "Geist",
-          "focused": "Geist",
+          "focused": "select-content",
           "disabled": [],
-          "scrollTop": 0
+          "scrollTop": 168
         }
       ]
     }

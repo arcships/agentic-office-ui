@@ -147,6 +147,9 @@ const options: OfficeSelectEntry[] = [
 
 事件：`update:modelValue`、`update:open`。内容始终 portal 到 `body`，Reka 负责碰撞翻转、键盘
 选择（Enter/Space 打开，方向键移动，Enter 确认，Esc 关闭）和 `role=combobox/listbox/option`。
+弹层宽度跟随触发器 anchor width，高度受可视区剩余高度约束；溢出时显示上下滚动渐隐箭头。
+已选项只显示首列勾选标记，不填充整行；高亮只跟随指针/键盘。触发器带
+`aria-haspopup="listbox"`，开放状态下按 Tab 关闭并将焦点还给触发器。
 
 ### 3.4 DropdownMenu / ContextMenu
 
@@ -398,9 +401,12 @@ harness 额外的 2×2 连续差异规则把 4px 的抗锯齿弧线判为 fail�
 |---|---|---|
 | Button | 14 状态 × 8 | 全部 pass（0 px） |
 | Input | default/disabled/invalid/size-sm × 8 | pass；focus/light × 4 为上述 52 px 抗锯齿残差（focus/dark pass） |
-| Select | 4 状态 × 8 | 全部 pass（0 px） |
+| Select（closed trigger） | 4 状态 × 8 | 全部 pass（0 px）；open/item/scroll 见 select study（#267） |
 | Dialog | open × 8 | 全部 pass（0 px；移动端高度/圆角/边框已对齐） |
 | Tooltip | open × 8 | 全部 pass（0 px） |
+
+上表的 Select 行只声明 closed trigger；open、item、scroll 和键盘状态由
+[`docs/testing/select-study/`](../testing/select-study/README.md) 的 22-state harness 覆盖。
 
 已按 Extend `registry/new-york-v4/ui` 的 class 清单逐项映射尺寸、圆角、间距、颜色层级、
 focus ring、disabled/loading 和菜单高亮；参照侧只 vendored 最小文件（Button/Input/Select/

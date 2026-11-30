@@ -1,6 +1,6 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue"
 import {
   SelectContent,
   SelectGroup,
@@ -122,23 +122,239 @@ const triggerClasses = computed(() =>
     props.class,
   ),
 )
+
+// Reka opens on pointerdown; the reference opens on the click gesture and
+// keeps the popup closed while the trigger is merely pressed. `open` is
+// controlled so the trigger gesture and the Tab handler below can decide.
+const open = ref(false)
+const pressed = ref(false)
+const pointerGesture = ref(false)
+const openAtPointerDown = ref(false)
+const triggerRef = ref<{ $el?: Element } | null>(null)
+const viewportRef = ref<{ $el?: Element } | null>(null)
+
+const scrollUpVisible = ref(false)
+const scrollDownVisible = ref(false)
+let scrollViewport: HTMLElement | null = null
+let scrollObserver: ResizeObserver | null = null
+let arrowTimer: ReturnType<typeof setInterval> | null = null
+let arrowFrame: number | null = null
+
+function elementOf(value: { $el?: Element } | null): HTMLElement | null {
+  if (typeof HTMLElement === "undefined") return null
+  const element = value?.$el
+  return element instanceof HTMLElement ? element : null
+}
+
+function setOpen(value: boolean) {
+  if (open.value === value) return
+  open.value = value
+  emit("update:open", value)
+}
+
+function onTriggerPointerDown(event: PointerEvent) {
+  if (event.button !== 0 || event.ctrlKey) return
+  pointerGesture.value = true
+  openAtPointerDown.value = open.value
+  pressed.value = true
+  // Mouse presses open on click in the reference; stop Reka's pointerdown
+  // open so the pressed capture stays closed. Touch keeps its pointerup path.
+  if (event.pointerType !== "touch") event.preventDefault()
+}
+
+function onTriggerPointerUp() {
+  pressed.value = false
+  // `click` follows pointerup in the same task; clear the gesture after it so
+  // a later keyboard-generated click is not mistaken for a pointer click.
+  setTimeout(() => {
+    pointerGesture.value = false
+  }, 0)
+}
+
+function onTriggerPointerCancel() {
+  pressed.value = false
+  pointerGesture.value = false
+}
+
+function onTriggerPointerLeave() {
+  // A press that ends outside the trigger never fires its pointerup here.
+  if (!pressed.value) return
+  pressed.value = false
+  pointerGesture.value = false
+}
+
+function onTriggerClick(event: MouseEvent) {
+  // Keyboard activation is handled by Reka's keydown path.
+  if (!pointerGesture.value) return
+  event.preventDefault()
+  pointerGesture.value = false
+  pressed.value = false
+  setOpen(!openAtPointerDown.value)
+}
+
+function updateScrollArrows() {
+  if (!scrollViewport) {
+    scrollUpVisible.value = false
+    scrollDownVisible.value = false
+    return
+  }
+  const max = scrollViewport.scrollHeight - scrollViewport.clientHeight
+  scrollUpVisible.value = scrollViewport.scrollTop > 1
+  scrollDownVisible.value = max > 1 && scrollViewport.scrollTop < max - 1
+}
+
+// Removing the bottom arrow in the same frame as a programmatic scroll to the
+// end makes Chromium restore the focused item to the top of the list. Defer
+// the visibility update by one frame so the scroll offset is committed first.
+function scheduleScrollArrows() {
+  if (typeof requestAnimationFrame === "undefined") {
+    updateScrollArrows()
+    return
+  }
+  if (arrowFrame !== null) return
+  arrowFrame = requestAnimationFrame(() => {
+    arrowFrame = null
+    updateScrollArrows()
+  })
+}
+
+function bindScrollViewport() {
+  const element = elementOf(viewportRef.value)
+  if (!element || element === scrollViewport) return
+  unbindScrollViewport()
+  scrollViewport = element
+  element.addEventListener("scroll", scheduleScrollArrows, { passive: true })
+  if (typeof ResizeObserver !== "undefined") {
+    scrollObserver = new ResizeObserver(scheduleScrollArrows)
+    scrollObserver.observe(element)
+  }
+  updateScrollArrows()
+}
+
+function unbindScrollViewport() {
+  scrollObserver?.disconnect()
+  scrollObserver = null
+  scrollViewport?.removeEventListener("scroll", scheduleScrollArrows)
+  scrollViewport = null
+  if (arrowFrame !== null) {
+    cancelAnimationFrame(arrowFrame)
+    arrowFrame = null
+  }
+}
+
+function stopArrowScroll() {
+  if (arrowTimer === null) return
+  clearInterval(arrowTimer)
+  arrowTimer = null
+}
+
+function scrollByItem(direction: -1 | 1) {
+  if (!scrollViewport) return
+  const item = scrollViewport.querySelector<HTMLElement>("[data-slot=select-item]")
+  const step = item?.offsetHeight || 32
+  const max = scrollViewport.scrollHeight - scrollViewport.clientHeight
+  scrollViewport.scrollTop = Math.max(
+    0,
+    Math.min(scrollViewport.scrollTop + direction * step, max),
+  )
+  scheduleScrollArrows()
+  if (
+    (direction < 0 && scrollViewport.scrollTop <= 0) ||
+    (direction > 0 && scrollViewport.scrollTop >= max - 1)
+  ) {
+    stopArrowScroll()
+  }
+}
+
+function startArrowScroll(direction: -1 | 1) {
+  stopArrowScroll()
+  // The reference clears the active option when the pointer enters a scroll
+  // arrow; keeping focus inside the popup preserves Escape and keyboard use.
+  const content = elementOf(viewportRef.value)?.parentElement
+  const active = document.activeElement
+  if (
+    content &&
+    active instanceof HTMLElement &&
+    active.matches("[data-slot=select-item]")
+  ) {
+    content.focus({ preventScroll: true })
+  }
+  arrowTimer = setInterval(() => scrollByItem(direction), 40)
+}
+
+function onViewportKeydown(event: KeyboardEvent) {
+  if (event.key !== "Tab" || !open.value) return
+  event.preventDefault()
+  event.stopPropagation()
+  setOpen(false)
+  void nextTick(() => elementOf(triggerRef.value)?.focus())
+}
+
+// Reka focuses the first option when the select has no value; the reference
+// puts focus on the popup itself, so no row is highlighted in that state.
+function focusContentWithoutSelection() {
+  if (props.modelValue) return
+  const content = elementOf(viewportRef.value)?.parentElement
+  if (!content) return
+  content.focus({ preventScroll: true })
+}
+
+watch(open, async (value) => {
+  if (!value) {
+    stopArrowScroll()
+    unbindScrollViewport()
+    scrollUpVisible.value = false
+    scrollDownVisible.value = false
+    return
+  }
+  await nextTick()
+  requestAnimationFrame(() => {
+    bindScrollViewport()
+    focusContentWithoutSelection()
+    scheduleScrollArrows()
+  })
+})
+
+watch(
+  () => props.options,
+  async () => {
+    if (!open.value) return
+    await nextTick()
+    scheduleScrollArrows()
+  },
+  { deep: true },
+)
+
+onBeforeUnmount(() => {
+  stopArrowScroll()
+  unbindScrollViewport()
+})
 </script>
 
 <template>
   <SelectRoot
+    :open="open"
     :model-value="props.modelValue"
     :disabled="props.disabled"
     :name="props.name"
     :required="props.required"
     @update:model-value="emit('update:modelValue', String($event))"
-    @update:open="emit('update:open', $event)"
+    @update:open="setOpen"
   >
     <SelectTrigger
+      ref="triggerRef"
       :id="props.id"
       :class="triggerClasses"
       :aria-label="props.ariaLabel"
+      aria-haspopup="listbox"
       :aria-invalid="props.invalid ? 'true' : undefined"
+      :data-pressed="pressed ? '' : undefined"
       data-slot="select-trigger"
+      @pointerdown.capture="onTriggerPointerDown"
+      @pointerup="onTriggerPointerUp"
+      @pointercancel="onTriggerPointerCancel"
+      @pointerleave="onTriggerPointerLeave"
+      @click.capture="onTriggerClick"
     >
       <slot name="prefix" />
       <span
@@ -164,7 +380,22 @@ const triggerClasses = computed(() =>
         position="popper"
         data-slot="select-content"
       >
-        <SelectViewport class="office-select__viewport">
+        <div
+          v-show="scrollUpVisible"
+          class="office-select__scroll-arrow office-select__scroll-arrow--up"
+          data-slot="select-scroll-up-arrow"
+          data-direction="up"
+          aria-hidden="true"
+          @pointerenter="startArrowScroll(-1)"
+          @pointerleave="stopArrowScroll"
+        >
+          <OfficeIcon name="chevron-up" />
+        </div>
+        <SelectViewport
+          ref="viewportRef"
+          class="office-select__viewport"
+          @keydown.capture="onViewportKeydown"
+        >
           <template v-for="(entry, index) in normalizedOptions" :key="index">
             <SelectSeparator
               v-if="entry.kind === 'separator'"
@@ -193,12 +424,25 @@ const triggerClasses = computed(() =>
                     <OfficeIcon name="check" />
                   </SelectItemIndicator>
                 </span>
-                <OfficeIcon v-if="option.icon" :name="option.icon" />
-                <SelectItemText>{{ option.label }}</SelectItemText>
+                <span class="office-select__item-content">
+                  <OfficeIcon v-if="option.icon" :name="option.icon" />
+                  <SelectItemText class="office-select__item-text">{{ option.label }}</SelectItemText>
+                </span>
               </SelectItem>
             </SelectGroup>
           </template>
         </SelectViewport>
+        <div
+          v-show="scrollDownVisible"
+          class="office-select__scroll-arrow office-select__scroll-arrow--down"
+          data-slot="select-scroll-down-arrow"
+          data-direction="down"
+          aria-hidden="true"
+          @pointerenter="startArrowScroll(1)"
+          @pointerleave="stopArrowScroll"
+        >
+          <OfficeIcon name="chevron-down" />
+        </div>
       </SelectContent>
     </SelectPortal>
   </SelectRoot>

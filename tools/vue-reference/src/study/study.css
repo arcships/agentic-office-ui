@@ -1,4 +1,16 @@
 /* Select study subject shell. */
+[data-office-theme] {
+  /* Font wiring, not a token change: the package expects the host to load the
+   * Geist family. This page loads it through @fontsource-variable, whose family
+   * name is "Geist Variable", so point the token at the loaded family. The
+   * same bridge lives in tools/vue-reference/src/parity.css. */
+  --office-font-sans:
+    "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --office-font-mono:
+    "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 html,
 body {
   margin: 0;
@@ -6,6 +18,8 @@ body {
   background: var(--office-background);
   color: var(--office-foreground);
   font-family: var(--office-font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -28,4 +42,13 @@ body {
   margin: 8px 0 0;
   color: var(--office-muted-foreground);
   font-size: 12px;
+}
+
+/* Host chrome parity: the reference app fades active buttons below 48rem
+ * (extend-globals.css). That rule is app chrome, not Select styling; mirror it
+ * so the pressed capture measures the component rather than the shell. */
+@media (max-width: 47.999rem) {
+  button:active {
+    opacity: 0.6;
+  }
 }

@@ -100,10 +100,13 @@ const allBySlot = (slot, root = document) =>
   [...root.querySelectorAll(`[data-slot="${slot}"]`)];
 
 function openSelect(trigger) {
-  // Select opens on pointerdown and treats the following click as the same
-  // gesture; an extra pointerup would toggle it closed again.
+  // The trigger opens on click; pointerdown is prevented so the popup does not
+  // mount during the press (the reference shows a pressed closed trigger).
   trigger.dispatchEvent(
     new PointerEvent("pointerdown", { bubbles: true, button: 0 }),
+  );
+  trigger.dispatchEvent(
+    new PointerEvent("pointerup", { bubbles: true, button: 0 }),
   );
   trigger.click();
 }
@@ -471,6 +474,7 @@ test("Select opens a portal, exposes listbox ARIA and commits a value", async (t
 
   const trigger = bySlot("select-trigger");
   assert.equal(trigger.getAttribute("role"), "combobox");
+  assert.equal(trigger.getAttribute("aria-haspopup"), "listbox");
   assert.equal(trigger.getAttribute("aria-expanded"), "false");
   assert.equal(trigger.textContent.trim(), "Word");
 
@@ -544,6 +548,38 @@ test("Select supports keyboard selection and a disabled trigger", async (t) => {
   const disabled = document.querySelector("#disabled");
   assert.equal(disabled.disabled, true);
   assert.equal(disabled.hasAttribute("data-disabled"), true);
+});
+
+test("Select closes on Tab and returns focus to the trigger", async (t) => {
+  const { cleanup } = mountRoot(() =>
+    h(OfficeSelect, {
+      id: "tab-select",
+      modelValue: "a",
+      options: [
+        { value: "a", label: "Alpha" },
+        { value: "b", label: "Beta" },
+      ],
+    }),
+  );
+  t.after(cleanup);
+  await flush();
+
+  const trigger = document.querySelector("#tab-select");
+  trigger.focus();
+  trigger.dispatchEvent(
+    new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+  );
+  await flush();
+  assert.equal(trigger.getAttribute("aria-expanded"), "true");
+  assert.ok(document.activeElement.closest("[data-slot=select-item]"));
+
+  document.activeElement.dispatchEvent(
+    new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }),
+  );
+  await flush();
+
+  assert.equal(trigger.getAttribute("aria-expanded"), "false");
+  assert.equal(document.activeElement, trigger);
 });
 
 // ── Menus ─────────────────────────────────────────────────────────────────

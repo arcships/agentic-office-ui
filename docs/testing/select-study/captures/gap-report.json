@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T01:53:26.690Z",
+  "generatedAt": "2026-11-30T03:34:13.355Z",
   "pairs": {
     "reference-subject": [
       {
@@ -15,9 +15,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 3750.67,
-        "rmseNormalized": 0.05723,
-        "changedPixelRatio": 0.0052
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
       },
       {
         "state": "trigger-hover",
@@ -32,9 +32,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 3928.65,
-        "rmseNormalized": 0.05995,
-        "changedPixelRatio": 0.00742
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
       },
       {
         "state": "trigger-pressed",
@@ -46,12 +46,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 224
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
       },
       {
         "state": "trigger-focus",
@@ -66,9 +66,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 3750.67,
-        "rmseNormalized": 0.05723,
-        "changedPixelRatio": 0.0052
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
       },
       {
         "state": "trigger-disabled",
@@ -83,9 +83,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 2416.19,
-        "rmseNormalized": 0.03687,
-        "changedPixelRatio": 0.00335
+        "rmse": 254.9,
+        "rmseNormalized": 0.00389,
+        "changedPixelRatio": 0.00006
       },
       {
         "state": "trigger-invalid",
@@ -100,9 +100,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 3750.67,
-        "rmseNormalized": 0.05723,
-        "changedPixelRatio": 0.0052
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
       },
       {
         "state": "trigger-placeholder",
@@ -117,9 +117,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 2670.11,
-        "rmseNormalized": 0.04074,
-        "changedPixelRatio": 0.00368
+        "rmse": 397.27,
+        "rmseNormalized": 0.00606,
+        "changedPixelRatio": 0.0001
       },
       {
         "state": "trigger-sm",
@@ -134,9 +134,9 @@
           "height": 216
         },
         "sameSize": true,
-        "rmse": 4723.59,
-        "rmseNormalized": 0.07208,
-        "changedPixelRatio": 0.0078
+        "rmse": 452.31,
+        "rmseNormalized": 0.0069,
+        "changedPixelRatio": 0.00013
       },
       {
         "state": "trigger-lg",
@@ -151,9 +151,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 4848.04,
-        "rmseNormalized": 0.07398,
-        "changedPixelRatio": 0.0077
+        "rmse": 372.19,
+        "rmseNormalized": 0.00568,
+        "changedPixelRatio": 0.00009
       },
       {
         "state": "open",
@@ -165,12 +165,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 538.75,
+        "rmseNormalized": 0.00822,
+        "changedPixelRatio": 0.00018
       },
       {
         "state": "highlighted",
@@ -182,12 +182,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 560.82,
+        "rmseNormalized": 0.00856,
+        "changedPixelRatio": 0.00019
       },
       {
         "state": "checked",
@@ -199,12 +199,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 560.82,
+        "rmseNormalized": 0.00856,
+        "changedPixelRatio": 0.00019
       },
       {
         "state": "disabled-item",
@@ -216,12 +216,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 538.75,
+        "rmseNormalized": 0.00822,
+        "changedPixelRatio": 0.00018
       },
       {
         "state": "scroll",
@@ -233,12 +233,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1768
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 305.27,
+        "rmseNormalized": 0.00466,
+        "changedPixelRatio": 0.00009
       },
       {
         "state": "scroll-bottom",
@@ -250,12 +250,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1768
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 248.67,
+        "rmseNormalized": 0.00379,
+        "changedPixelRatio": 0.00007
       },
       {
         "state": "keyboard",
@@ -267,12 +267,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 560.82,
+        "rmseNormalized": 0.00856,
+        "changedPixelRatio": 0.00019
       },
       {
         "state": "typeahead",
@@ -284,12 +284,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 560.82,
+        "rmseNormalized": 0.00856,
+        "changedPixelRatio": 0.00019
       },
       {
         "state": "grouped",
@@ -301,12 +301,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 538.75,
+        "rmseNormalized": 0.00822,
+        "changedPixelRatio": 0.00018
       },
       {
         "state": "popper",
@@ -318,12 +318,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 538.75,
+        "rmseNormalized": 0.00822,
+        "changedPixelRatio": 0.00018
       },
       {
         "state": "placeholder-open",
@@ -335,12 +335,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 227.77,
+        "rmseNormalized": 0.00348,
+        "changedPixelRatio": 0.00009
       },
       {
         "state": "trigger-default",
@@ -355,9 +355,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 3948.2,
-        "rmseNormalized": 0.06025,
-        "changedPixelRatio": 0.00549
+        "rmse": 420.45,
+        "rmseNormalized": 0.00642,
+        "changedPixelRatio": 0.00011
       },
       {
         "state": "trigger-hover",
@@ -372,9 +372,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 4154.81,
-        "rmseNormalized": 0.0634,
-        "changedPixelRatio": 0.00795
+        "rmse": 420.45,
+        "rmseNormalized": 0.00642,
+        "changedPixelRatio": 0.00011
       },
       {
         "state": "trigger-pressed",
@@ -386,12 +386,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 224
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 420.45,
+        "rmseNormalized": 0.00642,
+        "changedPixelRatio": 0.00011
       },
       {
         "state": "trigger-focus",
@@ -406,9 +406,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 3948.2,
-        "rmseNormalized": 0.06025,
-        "changedPixelRatio": 0.00549
+        "rmse": 420.45,
+        "rmseNormalized": 0.00642,
+        "changedPixelRatio": 0.00011
       },
       {
         "state": "trigger-disabled",
@@ -423,9 +423,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 2534.84,
-        "rmseNormalized": 0.03868,
-        "changedPixelRatio": 0.00353
+        "rmse": 271.1,
+        "rmseNormalized": 0.00414,
+        "changedPixelRatio": 0.00007
       },
       {
         "state": "trigger-invalid",
@@ -440,9 +440,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 3948.2,
-        "rmseNormalized": 0.06025,
-        "changedPixelRatio": 0.00549
+        "rmse": 420.45,
+        "rmseNormalized": 0.00642,
+        "changedPixelRatio": 0.00011
       },
       {
         "state": "trigger-placeholder",
@@ -457,9 +457,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 2014.13,
-        "rmseNormalized": 0.03073,
-        "changedPixelRatio": 0.00278
+        "rmse": 420.45,
+        "rmseNormalized": 0.00642,
+        "changedPixelRatio": 0.00011
       },
       {
         "state": "trigger-sm",
@@ -474,9 +474,9 @@
           "height": 216
         },
         "sameSize": true,
-        "rmse": 5011.95,
-        "rmseNormalized": 0.07648,
-        "changedPixelRatio": 0.00833
+        "rmse": 478.7,
+        "rmseNormalized": 0.0073,
+        "changedPixelRatio": 0.00014
       },
       {
         "state": "trigger-lg",
@@ -491,9 +491,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 5151.29,
-        "rmseNormalized": 0.0786,
-        "changedPixelRatio": 0.00826
+        "rmse": 393.91,
+        "rmseNormalized": 0.00601,
+        "changedPixelRatio": 0.00009
       },
       {
         "state": "open",
@@ -505,12 +505,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 555.18,
+        "rmseNormalized": 0.00847,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "highlighted",
@@ -522,12 +522,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 577.44,
+        "rmseNormalized": 0.00881,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "checked",
@@ -539,12 +539,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 577.44,
+        "rmseNormalized": 0.00881,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "disabled-item",
@@ -556,12 +556,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 555.18,
+        "rmseNormalized": 0.00847,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "scroll",
@@ -573,12 +573,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1768
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 302.26,
+        "rmseNormalized": 0.00461,
+        "changedPixelRatio": 0.00005
       },
       {
         "state": "scroll-bottom",
@@ -590,12 +590,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1768
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 236.48,
+        "rmseNormalized": 0.00361,
+        "changedPixelRatio": 0.00003
       },
       {
         "state": "keyboard",
@@ -607,12 +607,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 577.44,
+        "rmseNormalized": 0.00881,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "typeahead",
@@ -624,12 +624,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 577.44,
+        "rmseNormalized": 0.00881,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "grouped",
@@ -641,12 +641,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 555.18,
+        "rmseNormalized": 0.00847,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "popper",
@@ -658,12 +658,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 555.18,
+        "rmseNormalized": 0.00847,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "placeholder-open",
@@ -675,12 +675,12 @@
         },
         "other": {
           "width": 800,
-          "height": 760
+          "height": 1006
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 198.4,
+        "rmseNormalized": 0.00303,
+        "changedPixelRatio": 0.00002
       },
       {
         "state": "trigger-default",
@@ -695,9 +695,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 5190.67,
-        "rmseNormalized": 0.0792,
-        "changedPixelRatio": 0.00905
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-hover",
@@ -712,9 +712,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 5326.49,
-        "rmseNormalized": 0.08128,
-        "changedPixelRatio": 0.01137
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-pressed",
@@ -726,12 +726,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 259.8,
+        "rmseNormalized": 0.00396,
+        "changedPixelRatio": 0.00007
       },
       {
         "state": "trigger-focus",
@@ -746,9 +746,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 5190.67,
-        "rmseNormalized": 0.0792,
-        "changedPixelRatio": 0.00905
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-disabled",
@@ -763,9 +763,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 3345.38,
-        "rmseNormalized": 0.05105,
-        "changedPixelRatio": 0.00583
+        "rmse": 276.3,
+        "rmseNormalized": 0.00422,
+        "changedPixelRatio": 0.00007
       },
       {
         "state": "trigger-invalid",
@@ -780,9 +780,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 5190.67,
-        "rmseNormalized": 0.0792,
-        "changedPixelRatio": 0.00905
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-placeholder",
@@ -797,9 +797,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 3112.34,
-        "rmseNormalized": 0.04749,
-        "changedPixelRatio": 0.00495
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-sm",
@@ -814,9 +814,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 6289.16,
-        "rmseNormalized": 0.09597,
-        "changedPixelRatio": 0.01292
+        "rmse": 473.83,
+        "rmseNormalized": 0.00723,
+        "changedPixelRatio": 0.00014
       },
       {
         "state": "trigger-lg",
@@ -831,9 +831,9 @@
           "height": 240
         },
         "sameSize": true,
-        "rmse": 5085.83,
-        "rmseNormalized": 0.0776,
-        "changedPixelRatio": 0.00863
+        "rmse": 0,
+        "rmseNormalized": 0,
+        "changedPixelRatio": 0
       },
       {
         "state": "open",
@@ -845,12 +845,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 625.26,
+        "rmseNormalized": 0.00954,
+        "changedPixelRatio": 0.00021
       },
       {
         "state": "highlighted",
@@ -862,12 +862,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 651.54,
+        "rmseNormalized": 0.00994,
+        "changedPixelRatio": 0.00022
       },
       {
         "state": "checked",
@@ -879,12 +879,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 651.54,
+        "rmseNormalized": 0.00994,
+        "changedPixelRatio": 0.00022
       },
       {
         "state": "disabled-item",
@@ -896,12 +896,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 625.26,
+        "rmseNormalized": 0.00954,
+        "changedPixelRatio": 0.00021
       },
       {
         "state": "scroll",
@@ -913,12 +913,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1656
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 343.04,
+        "rmseNormalized": 0.00523,
+        "changedPixelRatio": 0.00011
       },
       {
         "state": "scroll-bottom",
@@ -930,12 +930,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1656
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 279.12,
+        "rmseNormalized": 0.00426,
+        "changedPixelRatio": 0.00009
       },
       {
         "state": "keyboard",
@@ -947,12 +947,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 651.54,
+        "rmseNormalized": 0.00994,
+        "changedPixelRatio": 0.00022
       },
       {
         "state": "typeahead",
@@ -964,12 +964,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 651.54,
+        "rmseNormalized": 0.00994,
+        "changedPixelRatio": 0.00022
       },
       {
         "state": "grouped",
@@ -981,12 +981,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 627.03,
+        "rmseNormalized": 0.00957,
+        "changedPixelRatio": 0.00021
       },
       {
         "state": "popper",
@@ -998,12 +998,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 625.26,
+        "rmseNormalized": 0.00954,
+        "changedPixelRatio": 0.00021
       },
       {
         "state": "placeholder-open",
@@ -1015,12 +1015,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 235.08,
+        "rmseNormalized": 0.00359,
+        "changedPixelRatio": 0.00009
       },
       {
         "state": "trigger-default",
@@ -1035,9 +1035,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 5497.41,
-        "rmseNormalized": 0.08389,
-        "changedPixelRatio": 0.00966
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-hover",
@@ -1052,9 +1052,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 5654.36,
-        "rmseNormalized": 0.08628,
-        "changedPixelRatio": 0.01222
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-pressed",
@@ -1066,12 +1066,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 270.69,
+        "rmseNormalized": 0.00413,
+        "changedPixelRatio": 0.00007
       },
       {
         "state": "trigger-focus",
@@ -1086,9 +1086,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 5497.41,
-        "rmseNormalized": 0.08389,
-        "changedPixelRatio": 0.00966
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-disabled",
@@ -1103,9 +1103,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 3529.16,
-        "rmseNormalized": 0.05385,
-        "changedPixelRatio": 0.0062
+        "rmse": 289.91,
+        "rmseNormalized": 0.00442,
+        "changedPixelRatio": 0.00008
       },
       {
         "state": "trigger-invalid",
@@ -1120,9 +1120,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 5497.41,
-        "rmseNormalized": 0.08389,
-        "changedPixelRatio": 0.00966
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-placeholder",
@@ -1137,9 +1137,9 @@
           "height": 232
         },
         "sameSize": true,
-        "rmse": 2345.36,
-        "rmseNormalized": 0.03579,
-        "changedPixelRatio": 0.00373
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-sm",
@@ -1154,9 +1154,9 @@
           "height": 224
         },
         "sameSize": true,
-        "rmse": 6654.55,
-        "rmseNormalized": 0.10154,
-        "changedPixelRatio": 0.01377
+        "rmse": 496.26,
+        "rmseNormalized": 0.00757,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "trigger-lg",
@@ -1171,9 +1171,9 @@
           "height": 240
         },
         "sameSize": true,
-        "rmse": 5386.79,
-        "rmseNormalized": 0.0822,
-        "changedPixelRatio": 0.00922
+        "rmse": 0,
+        "rmseNormalized": 0,
+        "changedPixelRatio": 0
       },
       {
         "state": "open",
@@ -1185,12 +1185,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 648.86,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "highlighted",
@@ -1202,12 +1202,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 675.53,
+        "rmseNormalized": 0.01031,
+        "changedPixelRatio": 0.00016
       },
       {
         "state": "checked",
@@ -1219,12 +1219,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 675.53,
+        "rmseNormalized": 0.01031,
+        "changedPixelRatio": 0.00016
       },
       {
         "state": "disabled-item",
@@ -1236,12 +1236,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 648.86,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "scroll",
@@ -1253,12 +1253,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1656
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 340.49,
+        "rmseNormalized": 0.0052,
+        "changedPixelRatio": 0.00006
       },
       {
         "state": "scroll-bottom",
@@ -1270,12 +1270,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1656
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 267.08,
+        "rmseNormalized": 0.00408,
+        "changedPixelRatio": 0.00004
       },
       {
         "state": "keyboard",
@@ -1287,12 +1287,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 675.53,
+        "rmseNormalized": 0.01031,
+        "changedPixelRatio": 0.00016
       },
       {
         "state": "typeahead",
@@ -1304,12 +1304,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 675.53,
+        "rmseNormalized": 0.01031,
+        "changedPixelRatio": 0.00016
       },
       {
         "state": "grouped",
@@ -1321,12 +1321,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 650.81,
+        "rmseNormalized": 0.00993,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "popper",
@@ -1338,12 +1338,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 648.86,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "placeholder-open",
@@ -1355,12 +1355,12 @@
         },
         "other": {
           "width": 748,
-          "height": 768
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 206.21,
+        "rmseNormalized": 0.00315,
+        "changedPixelRatio": 0.00003
       },
       {
         "state": "trigger-default",
@@ -1372,12 +1372,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-hover",
@@ -1389,12 +1389,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-pressed",
@@ -1406,12 +1406,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 259.8,
+        "rmseNormalized": 0.00396,
+        "changedPixelRatio": 0.00007
       },
       {
         "state": "trigger-focus",
@@ -1423,12 +1423,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-disabled",
@@ -1440,12 +1440,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 276.3,
+        "rmseNormalized": 0.00422,
+        "changedPixelRatio": 0.00007
       },
       {
         "state": "trigger-invalid",
@@ -1457,12 +1457,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-placeholder",
@@ -1474,12 +1474,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 430.67,
+        "rmseNormalized": 0.00657,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-sm",
@@ -1491,12 +1491,12 @@
         },
         "other": {
           "width": 640,
-          "height": 248
+          "height": 224
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 473.83,
+        "rmseNormalized": 0.00723,
+        "changedPixelRatio": 0.00014
       },
       {
         "state": "trigger-lg",
@@ -1508,12 +1508,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 240
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 0,
+        "rmseNormalized": 0,
+        "changedPixelRatio": 0
       },
       {
         "state": "open",
@@ -1525,12 +1525,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 625.26,
+        "rmseNormalized": 0.00954,
+        "changedPixelRatio": 0.00021
       },
       {
         "state": "highlighted",
@@ -1542,12 +1542,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 651.54,
+        "rmseNormalized": 0.00994,
+        "changedPixelRatio": 0.00022
       },
       {
         "state": "checked",
@@ -1559,12 +1559,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 651.54,
+        "rmseNormalized": 0.00994,
+        "changedPixelRatio": 0.00022
       },
       {
         "state": "disabled-item",
@@ -1576,12 +1576,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 625.26,
+        "rmseNormalized": 0.00954,
+        "changedPixelRatio": 0.00021
       },
       {
         "state": "scroll",
@@ -1593,12 +1593,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1656
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 343.04,
+        "rmseNormalized": 0.00523,
+        "changedPixelRatio": 0.00011
       },
       {
         "state": "scroll-bottom",
@@ -1610,12 +1610,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1656
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 279.12,
+        "rmseNormalized": 0.00426,
+        "changedPixelRatio": 0.00009
       },
       {
         "state": "keyboard",
@@ -1627,12 +1627,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 651.54,
+        "rmseNormalized": 0.00994,
+        "changedPixelRatio": 0.00022
       },
       {
         "state": "typeahead",
@@ -1644,12 +1644,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 651.54,
+        "rmseNormalized": 0.00994,
+        "changedPixelRatio": 0.00022
       },
       {
         "state": "grouped",
@@ -1661,12 +1661,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 627.03,
+        "rmseNormalized": 0.00957,
+        "changedPixelRatio": 0.00021
       },
       {
         "state": "popper",
@@ -1678,12 +1678,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 625.26,
+        "rmseNormalized": 0.00954,
+        "changedPixelRatio": 0.00021
       },
       {
         "state": "placeholder-open",
@@ -1695,12 +1695,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 235.08,
+        "rmseNormalized": 0.00359,
+        "changedPixelRatio": 0.00009
       },
       {
         "state": "trigger-default",
@@ -1712,12 +1712,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-hover",
@@ -1729,12 +1729,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-pressed",
@@ -1746,12 +1746,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 270.69,
+        "rmseNormalized": 0.00413,
+        "changedPixelRatio": 0.00007
       },
       {
         "state": "trigger-focus",
@@ -1763,12 +1763,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-disabled",
@@ -1780,12 +1780,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 289.91,
+        "rmseNormalized": 0.00442,
+        "changedPixelRatio": 0.00008
       },
       {
         "state": "trigger-invalid",
@@ -1797,12 +1797,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-placeholder",
@@ -1814,12 +1814,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 232
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 451.06,
+        "rmseNormalized": 0.00688,
+        "changedPixelRatio": 0.00012
       },
       {
         "state": "trigger-sm",
@@ -1831,12 +1831,12 @@
         },
         "other": {
           "width": 640,
-          "height": 248
+          "height": 224
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 496.26,
+        "rmseNormalized": 0.00757,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "trigger-lg",
@@ -1848,12 +1848,12 @@
         },
         "other": {
           "width": 748,
-          "height": 248
+          "height": 240
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 0,
+        "rmseNormalized": 0,
+        "changedPixelRatio": 0
       },
       {
         "state": "open",
@@ -1865,12 +1865,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 648.86,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "highlighted",
@@ -1882,12 +1882,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 675.53,
+        "rmseNormalized": 0.01031,
+        "changedPixelRatio": 0.00016
       },
       {
         "state": "checked",
@@ -1899,12 +1899,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 675.53,
+        "rmseNormalized": 0.01031,
+        "changedPixelRatio": 0.00016
       },
       {
         "state": "disabled-item",
@@ -1916,12 +1916,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 648.86,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "scroll",
@@ -1933,12 +1933,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1656
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 340.49,
+        "rmseNormalized": 0.0052,
+        "changedPixelRatio": 0.00006
       },
       {
         "state": "scroll-bottom",
@@ -1950,12 +1950,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1656
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 267.08,
+        "rmseNormalized": 0.00408,
+        "changedPixelRatio": 0.00004
       },
       {
         "state": "keyboard",
@@ -1967,12 +1967,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 675.53,
+        "rmseNormalized": 0.01031,
+        "changedPixelRatio": 0.00016
       },
       {
         "state": "typeahead",
@@ -1984,12 +1984,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 675.53,
+        "rmseNormalized": 0.01031,
+        "changedPixelRatio": 0.00016
       },
       {
         "state": "grouped",
@@ -2001,12 +2001,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 650.81,
+        "rmseNormalized": 0.00993,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "popper",
@@ -2018,12 +2018,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 648.86,
+        "rmseNormalized": 0.0099,
+        "changedPixelRatio": 0.00015
       },
       {
         "state": "placeholder-open",
@@ -2035,12 +2035,12 @@
         },
         "other": {
           "width": 748,
-          "height": 784
+          "height": 1110
         },
-        "sameSize": false,
-        "rmse": null,
-        "rmseNormalized": null,
-        "changedPixelRatio": null
+        "sameSize": true,
+        "rmse": 206.21,
+        "rmseNormalized": 0.00315,
+        "changedPixelRatio": 0.00003
       }
     ],
     "reference-spec": [
@@ -4193,301 +4193,301 @@
       {
         "state": "trigger-default",
         "cases": 6,
-        "sizeMatches": 4,
-        "medianRmse": 0.0792,
-        "medianChanged": 0.00905,
+        "sizeMatches": 6,
+        "medianRmse": 0.00657,
+        "medianChanged": 0.00012,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
           224,
-          248
+          232
         ]
       },
       {
         "state": "trigger-hover",
         "cases": 6,
-        "sizeMatches": 4,
-        "medianRmse": 0.08128,
-        "medianChanged": 0.01137,
+        "sizeMatches": 6,
+        "medianRmse": 0.00657,
+        "medianChanged": 0.00012,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
           224,
-          248
+          232
         ]
       },
       {
         "state": "trigger-pressed",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00413,
+        "medianChanged": 0.00007,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          224,
+          232
         ]
       },
       {
         "state": "trigger-focus",
         "cases": 6,
-        "sizeMatches": 4,
-        "medianRmse": 0.0792,
-        "medianChanged": 0.00905,
+        "sizeMatches": 6,
+        "medianRmse": 0.00657,
+        "medianChanged": 0.00012,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
           224,
-          248
+          232
         ]
       },
       {
         "state": "trigger-disabled",
         "cases": 6,
-        "sizeMatches": 4,
-        "medianRmse": 0.05105,
-        "medianChanged": 0.00583,
+        "sizeMatches": 6,
+        "medianRmse": 0.00422,
+        "medianChanged": 0.00007,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
           224,
-          248
+          232
         ]
       },
       {
         "state": "trigger-invalid",
         "cases": 6,
-        "sizeMatches": 4,
-        "medianRmse": 0.0792,
-        "medianChanged": 0.00905,
+        "sizeMatches": 6,
+        "medianRmse": 0.00657,
+        "medianChanged": 0.00012,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
           224,
-          248
+          232
         ]
       },
       {
         "state": "trigger-placeholder",
         "cases": 6,
-        "sizeMatches": 4,
-        "medianRmse": 0.04074,
-        "medianChanged": 0.00373,
+        "sizeMatches": 6,
+        "medianRmse": 0.00657,
+        "medianChanged": 0.00012,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
           224,
-          248
+          232
         ]
       },
       {
         "state": "trigger-sm",
         "cases": 6,
-        "sizeMatches": 4,
-        "medianRmse": 0.09597,
-        "medianChanged": 0.01292,
+        "sizeMatches": 6,
+        "medianRmse": 0.0073,
+        "medianChanged": 0.00014,
         "widthRange": [
           640,
           640
         ],
         "heightRange": [
           216,
-          248
+          224
         ]
       },
       {
         "state": "trigger-lg",
         "cases": 6,
-        "sizeMatches": 4,
-        "medianRmse": 0.0786,
-        "medianChanged": 0.00863,
+        "sizeMatches": 6,
+        "medianRmse": 0,
+        "medianChanged": 0,
         "widthRange": [
           748,
           880
         ],
         "heightRange": [
           232,
-          248
+          240
         ]
       },
       {
         "state": "open",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00954,
+        "medianChanged": 0.00018,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1006,
+          1110
         ]
       },
       {
         "state": "highlighted",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00994,
+        "medianChanged": 0.00019,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1006,
+          1110
         ]
       },
       {
         "state": "checked",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00994,
+        "medianChanged": 0.00019,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1006,
+          1110
         ]
       },
       {
         "state": "disabled-item",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00954,
+        "medianChanged": 0.00018,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1006,
+          1110
         ]
       },
       {
         "state": "scroll",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.0052,
+        "medianChanged": 0.00009,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1656,
+          1768
         ]
       },
       {
         "state": "scroll-bottom",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00408,
+        "medianChanged": 0.00007,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1656,
+          1768
         ]
       },
       {
         "state": "keyboard",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00994,
+        "medianChanged": 0.00019,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1006,
+          1110
         ]
       },
       {
         "state": "typeahead",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00994,
+        "medianChanged": 0.00019,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1006,
+          1110
         ]
       },
       {
         "state": "grouped",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00957,
+        "medianChanged": 0.00018,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1006,
+          1110
         ]
       },
       {
         "state": "popper",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00954,
+        "medianChanged": 0.00018,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1006,
+          1110
         ]
       },
       {
         "state": "placeholder-open",
         "cases": 6,
-        "sizeMatches": 0,
-        "medianRmse": null,
-        "medianChanged": null,
+        "sizeMatches": 6,
+        "medianRmse": 0.00348,
+        "medianChanged": 0.00009,
         "widthRange": [
           748,
           800
         ],
         "heightRange": [
-          760,
-          784
+          1006,
+          1110
         ]
       }
     ],
