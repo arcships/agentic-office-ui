@@ -925,6 +925,14 @@ export interface OfficeXlsxMessages {
     bottomBorder: string
     noBorders: string
     borderColor: string
+    /** Border colour panel labels (editor border-colour submenu). */
+    chromaAndLightness: string
+    pickColorFromScreen: string
+    copyOklchValue: string
+    copyHslValue: string
+    copyRgbValue: string
+    colorValue: string
+    colorFormat: string
     merge: string
     mergeAndCenter: string
     /** Split-button menu entry: merge each row of the selection across its columns. */
@@ -2716,19 +2724,26 @@ export const officeMessagesEn: OfficeMessages = {
       percent: "Percent",
       borders: "Borders",
       allBorders: "All borders",
-      outsideBorders: "Outside borders",
+      outsideBorders: "Outside border",
       leftBorder: "Left border",
       rightBorder: "Right border",
       topBorder: "Top border",
       bottomBorder: "Bottom border",
       noBorders: "No border",
       borderColor: "Border color",
+      chromaAndLightness: "Chroma and lightness",
+      pickColorFromScreen: "Pick color from screen",
+      copyOklchValue: "Copy OKLCH value",
+      copyHslValue: "Copy HSL value",
+      copyRgbValue: "Copy RGB value",
+      colorValue: "Color value",
+      colorFormat: "Color format",
       merge: "Merge",
       mergeAndCenter: "Merge & Center",
-      mergeAcross: "Merge across",
-      mergeCells: "Merge cells",
+      mergeAcross: "Merge Across",
+      mergeCells: "Merge Cells",
       mergeCellsOptions: "Merge cells options",
-      unmerge: "Unmerge",
+      unmerge: "Unmerge Cells",
       doNotWrap: "Do not wrap",
       shrinkToFit: "Shrink to fit",
       doNotShrink: "Do not shrink",
@@ -4397,6 +4412,13 @@ export const officeMessagesZhCN: OfficeMessages = {
       bottomBorder: "下边框",
       noBorders: "无边框",
       borderColor: "边框颜色",
+      chromaAndLightness: "色度和亮度",
+      pickColorFromScreen: "从屏幕拾取颜色",
+      copyOklchValue: "复制 OKLCH 值",
+      copyHslValue: "复制 HSL 值",
+      copyRgbValue: "复制 RGB 值",
+      colorValue: "颜色值",
+      colorFormat: "颜色格式",
       merge: "合并",
       mergeAndCenter: "合并并居中",
       mergeAcross: "跨列合并",

@@ -215,13 +215,12 @@ function onZoomChange(event: Event): void {
 }
 
 @media (pointer: coarse) {
-  .xlsx-toolbar__icon-button {
-    min-height: 44px;
-    min-width: 44px;
-  }
-
-  .xlsx-toolbar__zoom-select {
-    min-height: 44px;
+  /* The painted trigger keeps its 28/32 px box; the native select grows an
+   * invisible 44 px hit area around it, like the reference Button::after. */
+  .xlsx-toolbar__zoom-native {
+    inset-block-start: 50%;
+    block-size: max(100%, var(--office-ui-touch-target));
+    translate: 0 -50%;
   }
 }
 </style>

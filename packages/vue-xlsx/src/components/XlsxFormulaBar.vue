@@ -13,10 +13,11 @@
         class="xlsx-formula-bar__name-box"
         :class="{ 'office-ui': isEditorChrome }"
         data-testid="xlsx-name-box"
-        :value="nameBoxFocused ? nameBoxDraft : nameBoxValue"
-        :aria-expanded="showNameBoxList ? 'true' : 'false'"
-        aria-autocomplete="list"
-        role="combobox"
+        :value="isEditorChrome ? nameBoxValue : nameBoxFocused ? nameBoxDraft : nameBoxValue"
+        :readonly="isEditorChrome ? true : undefined"
+        :aria-expanded="isEditorChrome ? undefined : showNameBoxList ? 'true' : 'false'"
+        :aria-autocomplete="isEditorChrome ? undefined : 'list'"
+        :role="isEditorChrome ? undefined : 'combobox'"
         :title="m.xlsx.formulaBar.goToName"
         @blur="onNameBoxBlur"
         @focus="onNameBoxFocus"
@@ -207,7 +208,7 @@ const nameBoxMatches = computed(() => {
     entry.name.toLowerCase().includes(query)
   );
 });
-const showNameBoxList = computed(() => nameBoxFocused.value && nameBoxMatches.value.length > 0);
+const showNameBoxList = computed(() => !isEditorChrome.value && nameBoxFocused.value && nameBoxMatches.value.length > 0);
 
 watch(nameBoxValue, (value) => {
   if (!nameBoxFocused.value) {
@@ -322,7 +323,6 @@ const barStyle = computed<CSSProperties>(() => {
     return {
       backgroundColor: "var(--office-background)",
       borderTop: "1px solid var(--office-border)",
-      borderBottom: "1px solid var(--office-border)",
       display: "block",
       flexShrink: "0",
       padding: "4px 8px",
@@ -354,7 +354,7 @@ const formulaReferences = computed<FormulaReferenceCollection>(() => {
   });
 });
 const showReferenceHighlight = computed(() =>
-  formulaReferences.value.references.length > 0 && !isFormulaComposing.value,
+  !isEditorChrome.value && formulaReferences.value.references.length > 0 && !isFormulaComposing.value,
 );
 const formulaReferenceRanges = computed(() => formulaReferences.value.references);
 const formulaReferenceRangeList = computed(() =>
@@ -497,6 +497,8 @@ function onFormulaKeydown(event: KeyboardEvent) {
     focusedField.value = null;
     formulaInputRef.value?.blur();
   } else if (event.key === "Escape") {
+    // The reference editor leaves the formula draft untouched on Escape.
+    if (isEditorChrome.value) return;
     event.preventDefault();
     cancelFormulaEdit();
   }
@@ -552,6 +554,7 @@ onBeforeUnmount(() => {
 .xlsx-formula-bar--editor .xlsx-formula-bar__group {
   display: flex;
   align-items: stretch;
+  box-sizing: border-box;
   inline-size: 100%;
   block-size: 2rem;
   border: var(--office-border-width) solid light-dark(var(--office-input), #2f2f2f);
@@ -578,6 +581,12 @@ onBeforeUnmount(() => {
   font-family: inherit;
   font-size: var(--office-text-sm);
   line-height: 1.875rem;
+}
+
+.xlsx-formula-bar--editor .xlsx-formula-bar__name-box:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--office-ring-width)
+    color-mix(in oklab, var(--office-ring) 50%, transparent);
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__fx {
@@ -737,9 +746,9 @@ onBeforeUnmount(() => {
 }
 
 @media (pointer: coarse) {
-  .xlsx-formula-bar button,
-  .xlsx-formula-bar input,
-  .xlsx-formula-bar select {
+  .xlsx-formula-bar:not(.xlsx-formula-bar--editor) button,
+  .xlsx-formula-bar:not(.xlsx-formula-bar--editor) input,
+  .xlsx-formula-bar:not(.xlsx-formula-bar--editor) select {
     min-height: 44px;
   }
 }

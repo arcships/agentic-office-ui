@@ -60,7 +60,7 @@ const ALL_STATES = [
   "read-only",
 ];
 
-const SUBJECT_NA = new Set(["text-color-open", "fill-color-open", "pivot-fields-pressed"]);
+const SUBJECT_NA = new Set(["text-color-open", "fill-color-open"]);
 const REFERENCE_NA = new Set(["read-only"]);
 const SPEC_STATES = new Set(["default", "no-selection", "empty-cell"]);
 const POPUP_SELECTOR = "[data-slot=select-popup], [data-slot=select-content], [data-slot=dropdown-menu-content], [data-slot=dropdown-menu-sub-content], [data-slot=popover-content], [data-slot=popover-popup], .office-menu__content, .xlsx-toolbar__menu";

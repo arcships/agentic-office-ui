@@ -35,6 +35,7 @@
           <OfficeSelect
             size="sm"
             :model-value="fontFamilyValue"
+            :display-value="fontFamilyValue"
             :options="fontFamilyOptions"
             :aria-label="m.xlsx.ribbon.fontFamily"
             :disabled="!canStyleSelection"
@@ -44,6 +45,7 @@
           <OfficeSelect
             size="sm"
             :model-value="String(fontSizeValue)"
+            :display-value="String(fontSizeValue)"
             :options="fontSizeOptions"
             :aria-label="m.xlsx.ribbon.fontSize"
             :disabled="!canStyleSelection"
@@ -148,7 +150,7 @@
           <OfficeDropdownMenu
             :items="alignmentMenuItems"
             :disabled="!canStyleSelection"
-            align="start"
+            :align="narrowViewport ? 'end' : 'start'"
             content-class="xlsx-editor-ribbon__menu"
             :content-data="{ 'data-testid': 'xlsx-ribbon-more-alignment-menu' }"
           >
@@ -217,6 +219,7 @@
               size="sm"
               :aria-label="m.xlsx.ribbon.mergeAndCenter"
               :aria-pressed="isMerged ? 'true' : undefined"
+              :data-pressed="isMerged ? '' : undefined"
               :disabled="!hasSelection || isReadOnly || !canMergeSelectedCells"
               @click="mergeAndCenter"
             >
@@ -226,7 +229,7 @@
             <OfficeDropdownMenu
               :items="mergeMenuItems"
               :disabled="!hasSelection || isReadOnly"
-              align="start"
+              :align="narrowViewport ? 'end' : 'start'"
               content-class="xlsx-editor-ribbon__menu xlsx-editor-ribbon__menu--merge"
               :content-data="{ 'data-testid': 'xlsx-ribbon-merge-menu' }"
             >
@@ -234,7 +237,9 @@
                 <button
                   type="button"
                   class="xlsx-editor-ribbon__merge-toggle"
+                  :class="{ 'xlsx-editor-ribbon__merge-toggle--pressed': isMerged }"
                   :aria-label="m.xlsx.ribbon.mergeCellsOptions"
+                  :data-pressed="isMerged ? '' : undefined"
                   :disabled="!hasSelection || isReadOnly"
                 >
                   <HugeIcon :icon="ChevronDownIcon" class="xlsx-editor-ribbon__merge-chevron" />
@@ -264,8 +269,11 @@
             data-testid="xlsx-ribbon-pivot-fields"
             :label="m.xlsx.ribbon.pivotFields"
             size="icon-sm"
+            :variant="pivotFieldsOpen ? 'secondary' : 'ghost'"
+            :aria-pressed="pivotFieldsOpen ? 'true' : undefined"
+            :data-pressed="pivotFieldsOpen ? '' : undefined"
             :disabled="!hasWorkbook"
-            @click="emit('pivot', 'fields')"
+            @click="togglePivotFields"
           >
             <HugeIcon :icon="ColumnsThreeCogIcon" class="xlsx-editor-ribbon__icon" />
           </OfficeIconButton>
@@ -302,6 +310,8 @@
             :options="sheetOptions"
             :aria-label="m.xlsx.toolbar.activeSheet"
             :disabled="!hasWorkbook"
+            align-item-with-trigger
+            content-class="xlsx-editor-ribbon__sheet-content"
             class="xlsx-editor-ribbon__select xlsx-editor-ribbon__select--sheet"
             @update:model-value="selectSheet"
           />
@@ -318,7 +328,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, h, onBeforeUnmount, onMounted, ref } from "vue";
 import type {
   XlsxCellAlignmentInput,
   XlsxCellFontStyleInput,
@@ -332,17 +342,26 @@ import {
   AlignBoxMiddleCenterIcon,
   AlignBoxTopCenterIcon,
   BorderAll01Icon,
+  BorderBottom01Icon,
+  BorderLeft01Icon,
+  BorderNone01Icon,
+  BorderRight01Icon,
+  BorderTop01Icon,
   Calendar03Icon,
+  CellsIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
   ColumnsThreeCogIcon,
   Delete02Icon,
   DollarCircleIcon,
   DropletOffIcon,
+  Grid2X2XIcon,
   MoreHorizontalIcon,
   PaintBucketIcon,
   PathfinderMergeIcon,
   PercentIcon,
   PlusIcon,
+  TableRowsSplitIcon,
   Redo02Icon,
   TextAlignCenterIcon,
   TextAlignLeft01Icon,
@@ -371,6 +390,7 @@ import {
 import { classifyNumberFormat } from "../composables/cell-input";
 import { XLSX_BORDER_PRESETS } from "../composables/border-presets";
 import { useXlsxMessages } from "../i18n";
+import XlsxBorderColorPanel from "./XlsxBorderColorPanel.vue";
 import XlsxZoomCluster from "./XlsxZoomCluster.vue";
 
 const props = withDefaults(defineProps<{
@@ -399,12 +419,25 @@ const DEFAULT_BORDER_COLOR = "#111827";
 const FONT_FAMILY_OPTIONS = ["Arial", "Times New Roman", "Georgia", "Helvetica", "Courier New"];
 const FONT_SIZE_OPTIONS = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48];
 
-const fontFamilyOptions: OfficeSelectOption[] = FONT_FAMILY_OPTIONS.map((value) => ({ value, label: value }));
-const fontSizeOptions: OfficeSelectOption[] = FONT_SIZE_OPTIONS.map((value) => ({ value: String(value), label: String(value) }));
+const fontFamilyOptions: OfficeSelectOption[] = FONT_FAMILY_OPTIONS.map((value) => ({
+  value,
+  label: value,
+  // The reference leaves the default row on the base Geist face; the system
+  // Arial fallback has taller metrics and would add a pixel to that row.
+  fontFamily: value === "Arial" ? undefined : value,
+}));
+const fontSizeOptions: OfficeSelectOption[] = FONT_SIZE_OPTIONS.map((value) => ({ value: String(value), label: `${value} pt` }));
 
 const textColor = ref(DEFAULT_TEXT_COLOR);
 const fillColor = ref(DEFAULT_FILL_COLOR);
 const borderColor = ref(DEFAULT_BORDER_COLOR);
+
+const narrowViewport = ref(typeof window !== "undefined" && window.innerWidth < 640);
+function updateNarrowViewport(): void {
+  if (typeof window !== "undefined") narrowViewport.value = window.innerWidth < 640;
+}
+onMounted(() => window.addEventListener("resize", updateNarrowViewport));
+onBeforeUnmount(() => window.removeEventListener("resize", updateNarrowViewport));
 
 const hasWorkbook = computed(() => props.controller.sheets.length > 0);
 const hasSelection = computed(() => Boolean(props.controller.selection));
@@ -476,8 +509,29 @@ const alignmentState = computed(() => ({
 
 type NumberFormatKey = "general" | "number" | "currency" | "percent" | "date" | "text";
 
-const numberFormatValue = computed<NumberFormatKey>(() => {
+const numberFormatStyles: Record<NumberFormatKey, XlsxCellStyleInput> = {
+  general: { numberFormat: { formatType: "general" } },
+  number: { numberFormat: { formatType: "custom", formatString: "#,##0.00" } },
+  currency: { numberFormat: { formatType: "custom", formatString: "$#,##0.00" } },
+  percent: { numberFormat: { formatType: "custom", formatString: "0.00%" } },
+  date: { numberFormat: { formatType: "custom", formatString: "m/d/yyyy" } },
+  text: { numberFormat: { formatType: "custom", formatString: "@" } },
+};
+
+/** The custom format string on the active cell, when it is not a named preset. */
+const customNumberFormatCode = computed(() => {
+  if (!hasActiveCell.value) return "";
+  const format = asRecord(activeCellStyle.value.numberFormat);
+  const code = typeof format.formatString === "string" ? format.formatString.trim() : "";
+  if (!code || /^general$/i.test(code)) return "";
+  return Object.values(numberFormatStyles).some(
+    (style) => style.numberFormat?.formatString === code,
+  ) ? "" : code;
+});
+
+const numberFormatValue = computed<string>(() => {
   if (!hasActiveCell.value) return "general";
+  if (customNumberFormatCode.value) return customNumberFormatCode.value;
   switch (classifyNumberFormat(asRecord(activeCellStyle.value.numberFormat))) {
     case "percent":
       return "percent";
@@ -495,15 +549,26 @@ const numberFormatValue = computed<NumberFormatKey>(() => {
   }
 });
 
-const numberFormatOptions: OfficeSelectOption[] = [
-  { value: "general", label: m.value.xlsx.ribbon.numberFormats.general },
-  { value: "number", label: m.value.xlsx.ribbon.numberFormats.number },
-  { value: "currency", label: m.value.xlsx.ribbon.numberFormats.currency },
-  { value: "percent", label: m.value.xlsx.ribbon.numberFormats.percent },
-  { value: "date", label: m.value.xlsx.ribbon.numberFormats.date },
-];
+const numberFormatOptions = computed<OfficeSelectOption[]>(() => {
+  const options: OfficeSelectOption[] = [
+    { value: "general", label: m.value.xlsx.ribbon.numberFormats.general, hugeicon: TextNumberSignIcon },
+    { value: "number", label: m.value.xlsx.ribbon.numberFormats.number, hugeicon: TextNumberSignIcon },
+    { value: "currency", label: m.value.xlsx.ribbon.numberFormats.currency, hugeicon: DollarCircleIcon },
+    { value: "percent", label: m.value.xlsx.ribbon.numberFormats.percent, hugeicon: PercentIcon },
+    { value: "date", label: m.value.xlsx.ribbon.numberFormats.date, hugeicon: Calendar03Icon },
+  ];
+  if (customNumberFormatCode.value) {
+    options.push({
+      value: customNumberFormatCode.value,
+      label: customNumberFormatCode.value,
+      hugeicon: TextNumberSignIcon,
+    });
+  }
+  return options;
+});
 
 const numberFormatIcon = computed(() => {
+  if (customNumberFormatCode.value) return TextNumberSignIcon;
   switch (numberFormatValue.value) {
     case "currency":
       return DollarCircleIcon;
@@ -515,15 +580,6 @@ const numberFormatIcon = computed(() => {
       return TextNumberSignIcon;
   }
 });
-
-const numberFormatStyles: Record<NumberFormatKey, XlsxCellStyleInput> = {
-  general: { numberFormat: { formatType: "general" } },
-  number: { numberFormat: { formatType: "custom", formatString: "#,##0.00" } },
-  currency: { numberFormat: { formatType: "custom", formatString: "$#,##0.00" } },
-  percent: { numberFormat: { formatType: "custom", formatString: "0.00%" } },
-  date: { numberFormat: { formatType: "custom", formatString: "m/d/yyyy" } },
-  text: { numberFormat: { formatType: "custom", formatString: "@" } },
-};
 
 const fontToggles = [
   { value: "bold" as const, label: m.value.xlsx.ribbon.bold, icon: TextBoldIcon },
@@ -657,7 +713,12 @@ function applyFillColor(): void {
 
 function setNumberFormat(value: string): void {
   const key = (value || "general") as NumberFormatKey;
-  applyStyle(numberFormatStyles[key] ?? numberFormatStyles.general);
+  const preset = numberFormatStyles[key];
+  if (preset) {
+    applyStyle(preset);
+    return;
+  }
+  if (value) applyStyle({ numberFormat: { formatType: "custom", formatString: value } });
 }
 
 function applyBorders(preset: (typeof XLSX_BORDER_PRESETS)[number]): void {
@@ -673,10 +734,17 @@ function mergeAndCenter(): void {
   props.controller.mergeAndCenterSelection?.();
 }
 
+const pivotFieldsOpen = ref(false);
+
+function togglePivotFields(): void {
+  pivotFieldsOpen.value = !pivotFieldsOpen.value;
+  emit("pivot", "fields");
+}
+
 const alignmentMenuItems = computed<OfficeMenuEntry[]>(() => [
-  { type: "item", id: "no-wrap", label: m.value.xlsx.ribbon.doNotWrap, onSelect: () => applyStyle({ alignment: { wrapText: false } }) },
-  { type: "item", id: "shrink", label: m.value.xlsx.ribbon.shrinkToFit, onSelect: () => applyStyle({ alignment: { shrinkToFit: true } }) },
-  { type: "item", id: "no-shrink", label: m.value.xlsx.ribbon.doNotShrink, onSelect: () => applyStyle({ alignment: { shrinkToFit: false } }) },
+  { type: "item", id: "no-wrap", label: m.value.xlsx.ribbon.doNotWrap, hugeicon: TextWrapIcon, onSelect: () => applyStyle({ alignment: { wrapText: false } }) },
+  { type: "item", id: "shrink", label: m.value.xlsx.ribbon.shrinkToFit, hugeicon: TextWrapIcon, onSelect: () => applyStyle({ alignment: { shrinkToFit: true } }) },
+  { type: "item", id: "no-shrink", label: m.value.xlsx.ribbon.doNotShrink, hugeicon: TextWrapIcon, onSelect: () => applyStyle({ alignment: { shrinkToFit: false } }) },
 ]);
 
 const borderEdgeActions = ["bottom", "left", "top", "right"] as const;
@@ -689,16 +757,28 @@ const borderMenuItems = computed<OfficeMenuEntry[]>(() => {
     top: m.value.xlsx.ribbon.topBorder,
     right: m.value.xlsx.ribbon.rightBorder,
   };
+  const edgeIcons: Record<(typeof borderEdgeActions)[number], typeof BorderAll01Icon> = {
+    bottom: BorderBottom01Icon,
+    left: BorderLeft01Icon,
+    top: BorderTop01Icon,
+    right: BorderRight01Icon,
+  };
   const groupLabels: Record<(typeof borderGroupActions)[number], string> = {
     all: m.value.xlsx.ribbon.allBorders,
     outside: m.value.xlsx.ribbon.outsideBorders,
     none: m.value.xlsx.ribbon.noBorders,
+  };
+  const groupIcons: Record<(typeof borderGroupActions)[number], typeof BorderAll01Icon> = {
+    all: BorderAll01Icon,
+    outside: BorderAll01Icon,
+    none: BorderNone01Icon,
   };
   return [
     ...borderEdgeActions.map((action) => ({
       type: "item" as const,
       id: `border-${action}`,
       label: edgeLabels[action],
+      hugeicon: edgeIcons[action],
       onSelect: () => applyBorders(action),
     })),
     { type: "separator" },
@@ -706,6 +786,7 @@ const borderMenuItems = computed<OfficeMenuEntry[]>(() => {
       type: "item" as const,
       id: `border-${action}`,
       label: groupLabels[action],
+      hugeicon: groupIcons[action],
       onSelect: () => applyBorders(action),
     })),
     { type: "separator" },
@@ -713,13 +794,20 @@ const borderMenuItems = computed<OfficeMenuEntry[]>(() => {
       type: "sub",
       id: "border-color",
       label: m.value.xlsx.ribbon.borderColor,
-      items: [
-        { type: "item", id: "border-color-default", label: DEFAULT_BORDER_COLOR, onSelect: () => { borderColor.value = DEFAULT_BORDER_COLOR; applyBorders("all"); } },
-        { type: "item", id: "border-color-black", label: "#000000", onSelect: () => { borderColor.value = "#000000"; applyBorders("all"); } },
-        { type: "item", id: "border-color-red", label: "#DC2626", onSelect: () => { borderColor.value = "#DC2626"; applyBorders("all"); } },
-        { type: "item", id: "border-color-blue", label: "#2563EB", onSelect: () => { borderColor.value = "#2563EB"; applyBorders("all"); } },
-        { type: "item", id: "border-color-green", label: "#16A34A", onSelect: () => { borderColor.value = "#16A34A"; applyBorders("all"); } },
-      ],
+      hugeicon: TextColorIcon,
+      swatchColor: borderColor.value,
+      chevronIcon: ChevronRightIcon,
+      contentClass: "xlsx-editor-ribbon__menu xlsx-editor-ribbon__menu--color",
+      contentTestId: "xlsx-ribbon-border-color-panel",
+      side: narrowViewport.value ? "bottom" : "left",
+      align: "start",
+      items: [],
+      content: () => h(XlsxBorderColorPanel, {
+        color: borderColor.value,
+        onChange: (value: string) => {
+          borderColor.value = value;
+        },
+      }),
     },
   ];
 });
@@ -729,6 +817,7 @@ const mergeMenuItems = computed<OfficeMenuEntry[]>(() => [
     type: "item",
     id: "merge-and-center",
     label: m.value.xlsx.ribbon.mergeAndCenter,
+    hugeicon: PathfinderMergeIcon,
     disabled: !canMergeSelectedCells.value,
     onSelect: mergeAndCenter,
   },
@@ -736,6 +825,7 @@ const mergeMenuItems = computed<OfficeMenuEntry[]>(() => [
     type: "item",
     id: "merge-across",
     label: m.value.xlsx.ribbon.mergeAcross,
+    hugeicon: TableRowsSplitIcon,
     disabled: !canMergeAcross.value,
     onSelect: () => {
       if (!isReadOnly.value) props.controller.mergeAcrossSelection?.();
@@ -745,6 +835,7 @@ const mergeMenuItems = computed<OfficeMenuEntry[]>(() => [
     type: "item",
     id: "merge-cells",
     label: m.value.xlsx.ribbon.mergeCells,
+    hugeicon: CellsIcon,
     disabled: !canMergeSelectedCells.value,
     onSelect: () => {
       if (!isReadOnly.value) props.controller.mergeSelection?.();
@@ -755,6 +846,7 @@ const mergeMenuItems = computed<OfficeMenuEntry[]>(() => [
     type: "item",
     id: "unmerge",
     label: m.value.xlsx.ribbon.unmerge,
+    hugeicon: Grid2X2XIcon,
     disabled: !canUnmergeSelectedCells.value,
     onSelect: () => {
       if (!isReadOnly.value) props.controller.unmergeSelection();
@@ -934,6 +1026,7 @@ function selectSheet(value: string): void {
 }
 
 .xlsx-editor-ribbon__merge-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -952,6 +1045,12 @@ function selectSheet(value: string): void {
   background: var(--office-accent);
 }
 
+.xlsx-editor-ribbon__merge-toggle--pressed,
+.xlsx-editor-ribbon__merge-toggle--pressed:hover:not(:disabled) {
+  background: var(--office-secondary);
+  color: var(--office-secondary-foreground);
+}
+
 .xlsx-editor-ribbon__merge-toggle:disabled {
   cursor: not-allowed;
   opacity: 0.5;
@@ -966,8 +1065,134 @@ function selectSheet(value: string): void {
   gap: 4px;
 }
 
+@media (max-width: 639.98px) {
+  .xlsx-editor-ribbon__color,
+  .xlsx-editor-ribbon__border-trigger {
+    inline-size: var(--office-control-height-sm);
+    block-size: var(--office-control-height-sm);
+  }
+
+  .xlsx-editor-ribbon__merge-toggle {
+    inline-size: 24px;
+  }
+}
+
+@media (pointer: coarse) {
+  /* Invisible 44 px targets; the visual control keeps its 28/32 px box. */
+  .xlsx-editor-ribbon__color::after,
+  .xlsx-editor-ribbon__border-trigger::after,
+  .xlsx-editor-ribbon__merge-toggle::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+}
+
 @media (min-width: 1024px) {
   .xlsx-editor-ribbon__merge-main { inline-size: 129px; min-inline-size: 129px; }
   .xlsx-editor-ribbon__merge-label { display: inline; }
+}
+</style>
+
+<style>
+/*
+ * Editor dropdowns are portalled outside this component, so these rules are
+ * deliberately global and scoped by the content class the caller passes.
+ * The shared `office-menu__item` is content-box and grows to 36/40/52 px; the
+ * reference rows are 28 px desktop and 32 px at narrow/touch.
+ */
+.xlsx-editor-ribbon__menu {
+  box-sizing: border-box;
+  inline-size: 12rem;
+  min-inline-size: 12rem;
+  max-block-size: none;
+  box-shadow: var(--office-ui-shadow-lg);
+}
+
+.xlsx-editor-ribbon__menu--merge {
+  inline-size: 14rem;
+  min-inline-size: 14rem;
+}
+
+.xlsx-editor-ribbon__menu--color {
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: calc(100vw - 11px);
+  max-block-size: none;
+  padding: 12px;
+}
+
+@media (min-width: 640px) {
+  /* Reka's submenu wrapper sits 1 px inside the parent; the reference leaves a
+   * 4 px gap on the left. Shift only where the panel has room. */
+  .xlsx-editor-ribbon__menu--color {
+    translate: -4px 0;
+  }
+}
+
+@media (max-width: 639.98px) {
+  /* The narrow placement clamps to the viewport edge; the reference leaves a
+   * 6 px inline and 4 px block gap. */
+  .xlsx-editor-ribbon__menu--color {
+    translate: 6px 4px;
+  }
+}
+
+.xlsx-editor-ribbon__sheet-content {
+  /* 150 px trigger + the reference's 30 px item-aligned spread. */
+  min-inline-size: 11.25rem;
+}
+
+.xlsx-editor-ribbon__menu .office-menu__item {
+  box-sizing: border-box;
+  min-block-size: var(--office-ui-height-sm);
+  font-size: var(--office-text-base);
+  line-height: var(--office-leading-base);
+}
+
+@media (min-width: 640px) {
+  .xlsx-editor-ribbon__menu .office-menu__item {
+    font-size: var(--office-text-sm);
+    line-height: var(--office-leading-sm);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .xlsx-editor-ribbon__menu .office-menu__sub-trigger .office-menu__item-label {
+    max-inline-size: 4.5rem;
+    white-space: normal;
+  }
+}
+
+.xlsx-editor-ribbon__menu .office-menu__item-icon {
+  flex: none;
+}
+
+.xlsx-editor-ribbon__menu .office-menu__sub-trigger::after {
+  margin-inline-start: var(--office-ui-space-2);
+}
+
+.xlsx-editor-ribbon__menu .office-menu__sub-trigger--icon::after {
+  content: none;
+}
+
+.xlsx-editor-ribbon__menu .office-menu__item-chevron {
+  flex: none;
+  inline-size: var(--office-icon-size);
+  block-size: var(--office-icon-size);
+}
+
+.xlsx-editor-ribbon__menu .office-menu__item-swatch {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 0.75rem;
+  margin-inline-start: auto;
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-full);
 }
 </style>

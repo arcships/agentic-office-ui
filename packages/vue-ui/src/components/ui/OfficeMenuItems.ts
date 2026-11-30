@@ -29,6 +29,7 @@ import {
   DropdownMenuSubTrigger,
 } from "reka-ui"
 import OfficeIcon from "../OfficeIcon.vue"
+import type { HugeIconData } from "../HugeIcon"
 import type { OfficeIconName } from "../../icons"
 import type { OfficeMenuEntry } from "./types"
 
@@ -124,7 +125,17 @@ function entryKey(entry: OfficeMenuEntry, index: number, kind: OfficeMenuKind): 
   return entry.id ?? `${kind}-${index}`
 }
 
-function renderIcon(entry: { icon?: OfficeIconName }): VNode | null {
+function renderIcon(entry: {
+  icon?: OfficeIconName
+  iconComponent?: Component
+  hugeicon?: HugeIconData
+}): VNode | null {
+  if (entry.hugeicon) {
+    return h(OfficeIcon, { hugeicon: entry.hugeicon, class: "office-menu__item-icon" })
+  }
+  if (entry.iconComponent) {
+    return h(OfficeIcon, { icon: entry.iconComponent, class: "office-menu__item-icon" })
+  }
   if (!entry.icon) return null
   return h(OfficeIcon, { name: entry.icon, class: "office-menu__item-icon" })
 }
@@ -189,7 +200,7 @@ function renderEntry(
       h(
         parts.SubTrigger,
         {
-          class: "office-menu__item office-menu__sub-trigger",
+          class: `office-menu__item office-menu__sub-trigger${entry.chevronIcon ? " office-menu__sub-trigger--icon" : ""}`,
           "data-slot": "menu-sub-trigger",
           "data-testid": entry.testId,
           disabled: entry.disabled,
@@ -197,21 +208,37 @@ function renderEntry(
         () => [
           renderIcon(entry),
           h("span", { class: "office-menu__item-label" }, entry.label),
+          entry.swatchColor
+            ? h("span", {
+                class: "office-menu__item-swatch",
+                style: { backgroundColor: entry.swatchColor },
+                "aria-hidden": "true",
+              })
+            : null,
+          entry.chevronIcon
+            ? h(OfficeIcon, {
+                hugeicon: entry.chevronIcon,
+                class: "office-menu__item-chevron",
+              })
+            : null,
         ],
       ),
       h(
         parts.SubContent,
         {
-          class: "office-ui office-menu__content",
+          class: `office-ui office-menu__content${entry.contentClass ? ` ${entry.contentClass}` : ""}`,
           "data-slot": "menu-sub-content",
           "data-testid": entry.contentTestId,
+          side: entry.side,
+          align: entry.align,
           sideOffset: 4,
         },
-        () =>
-          h("div", { class: "office-menu__viewport" }, renderOfficeMenuItems({
-            ...options,
-            items: entry.items,
-          })),
+        () => entry.content
+          ? entry.content()
+          : h("div", { class: "office-menu__viewport" }, renderOfficeMenuItems({
+              ...options,
+              items: entry.items,
+            })),
       ),
     ])
   }
