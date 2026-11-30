@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "product-visual-matrix-baseline",
   "label": "pre-ui-migration",
-  "generatedAt": "2026-11-29T22:33:04.457066+00:00",
-  "gitHead": "608665a4bb011e3311e8e90b87b7441498573518",
-  "browser": "149.0.7827.55",
+  "generatedAt": "2026-11-29T23:58:29.808319+00:00",
+  "gitHead": "7441e20735bc4cc2b8e63d009d51093d3df77d37",
+  "browser": "159.0.8154.6",
   "determinism": {
     "deviceScaleFactor": 1,
     "locale": "en-US",
@@ -1738,10 +1738,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/desktop-1440x900/dark-zoom050.webp",
-      "screenshotSha256": "013c61cdc5a96b3e63ffc6fb8896e181badb43a51a84ee5e07b09879e13de837",
-      "screenshotBytes": 24848,
+      "screenshotSha256": "add5a49cbe806654f390fdddee5c7f9615a0f61ea93962a5b99e565ab44e8374",
+      "screenshotBytes": 23538,
       "structure": "tests/baseline/visual/structure/pdf-viewer/desktop-1440x900/dark-zoom050.json",
-      "structureSha256": "ad2501d1aae47a2c95a03c00abdbf1c70de8ab4b3d898df0e1f546cbb90d5b83",
+      "structureSha256": "8764ffe0a34226c036d43d19e018adc63d1e896a65cd4173126cbd637aefd28f",
       "structural": "PASS"
     },
     {
@@ -1752,10 +1752,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/desktop-1440x900/dark-zoom100.webp",
-      "screenshotSha256": "5ce1c9fd30aebe4e00a0e7d663b6eef3e59a8b2bf2bf55a789fd512787e3e23f",
-      "screenshotBytes": 46660,
+      "screenshotSha256": "eacefacf5f312bd81c59215b6065aca70dca741c7b44732826a8bd4deb717262",
+      "screenshotBytes": 46184,
       "structure": "tests/baseline/visual/structure/pdf-viewer/desktop-1440x900/dark-zoom100.json",
-      "structureSha256": "92ead698483f800fe198b60ffa8c3e280055034b76c95f6ccdcd4ee94bfb90fc",
+      "structureSha256": "9971981cc728483fe18d40dcad6275295eba448324fdaa2ebc4c4ab9ea4c675b",
       "structural": "PASS"
     },
     {
@@ -1769,7 +1769,7 @@
       "screenshotSha256": "273cab7372c54608845c2b13a8d094735cd4c28caca31f1cab2bda750edc97b4",
       "screenshotBytes": 37220,
       "structure": "tests/baseline/visual/structure/pdf-viewer/desktop-1440x900/dark-zoom200.json",
-      "structureSha256": "7f398d8255bdc4f5e155a2f3ac7802e0c2c820f3fb7fd2e514363333943e4c67",
+      "structureSha256": "14f6392b1bd8c73a5d8705338c689614275c2ba7e292e3deb32c1f78c3fcdfb7",
       "structural": "PASS"
     },
     {
@@ -1780,10 +1780,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/desktop-1440x900/light-zoom050.webp",
-      "screenshotSha256": "a424a8de70122df74d02517f318b5ba379d08f4652fa83bdcf2647402f3c62d2",
-      "screenshotBytes": 24662,
+      "screenshotSha256": "b023c3a34ef35f6a5d69841019e4995594ed9940915827e48917814c1ea51719",
+      "screenshotBytes": 23346,
       "structure": "tests/baseline/visual/structure/pdf-viewer/desktop-1440x900/light-zoom050.json",
-      "structureSha256": "361bcf04f4a057cf5553f7abdff15fbe8f830e3bb67447da8469f32b6c9a05ff",
+      "structureSha256": "3389e3641cf3dd7666cab819e0de5be2b43501ed4b33754b531ff20fb5948022",
       "structural": "PASS"
     },
     {
@@ -1794,10 +1794,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/desktop-1440x900/light-zoom100.webp",
-      "screenshotSha256": "2bed2fc996240e5daa4d80a40c412b50154df3c16fe0f57179e906210137d304",
-      "screenshotBytes": 46304,
+      "screenshotSha256": "b2e96bb6d133087181d3a1f3fcfba1977588fa77bc0cc0b1a2ead05fbd2b4b44",
+      "screenshotBytes": 46292,
       "structure": "tests/baseline/visual/structure/pdf-viewer/desktop-1440x900/light-zoom100.json",
-      "structureSha256": "0b584445ab827c03ec79aa48f4efc1f82d7de294981e98672fd48d1b9c5954bc",
+      "structureSha256": "0b4bd3f19112429e8543c80003cd7bebee963905145cd65ffc95fa84c380feca",
       "structural": "PASS"
     },
     {
@@ -1811,7 +1811,7 @@
       "screenshotSha256": "fcecee2800d03234b92852b5d06c88f7f971940314bb202677c18f789c262f80",
       "screenshotBytes": 37054,
       "structure": "tests/baseline/visual/structure/pdf-viewer/desktop-1440x900/light-zoom200.json",
-      "structureSha256": "9d0d07fcaa3aa8ee29eec5686c220f22a5fc0f544f82368be6a55bbbd05e6eb4",
+      "structureSha256": "b156de14cbbe95a9f7d031d5f2a8a223f14bcb4bd5a589ae6debf3ea5c8593b7",
       "structural": "PASS"
     },
     {
@@ -1822,10 +1822,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/laptop-1280x720/dark-zoom050.webp",
-      "screenshotSha256": "5ac416c82a5b320d66da4c98b62a13c5d3be923375f24d93a4726e757482be39",
-      "screenshotBytes": 24786,
+      "screenshotSha256": "9257ac9400de5714f520336d1d8e58e5ffdff274faa0eb74d1d973caf8bfcd89",
+      "screenshotBytes": 23384,
       "structure": "tests/baseline/visual/structure/pdf-viewer/laptop-1280x720/dark-zoom050.json",
-      "structureSha256": "5bb9207a0f24212585c11bc8695e8948bfb4d31bfb85e9a0a0aee57e51fa20eb",
+      "structureSha256": "e861a8e96761385dddf00d50966c9602e47a5d9eae618064284216a2c401ba8c",
       "structural": "PASS"
     },
     {
@@ -1836,10 +1836,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/laptop-1280x720/dark-zoom100.webp",
-      "screenshotSha256": "28851c65f6e23ff261b336a2a7f4429502380b588cab29295c0337a1e88fecda",
-      "screenshotBytes": 32592,
+      "screenshotSha256": "2c5295d7efa8f67ac7529d32d039b90045fdc408e0ca99e7bfb9f5798762599c",
+      "screenshotBytes": 32708,
       "structure": "tests/baseline/visual/structure/pdf-viewer/laptop-1280x720/dark-zoom100.json",
-      "structureSha256": "a4d061965c10cd9d6ac3cf3c556963e9abb5e248715eeaea64a0204bd3a51586",
+      "structureSha256": "b45ed97df289e9a1e3406a68e0303bfa00623a9a680578bfbf7122233bb27f5a",
       "structural": "PASS"
     },
     {
@@ -1853,7 +1853,7 @@
       "screenshotSha256": "e80f6fd87d680433c5d42b07451f4f6b92d0f7be70adb12d9bb4ed338281110e",
       "screenshotBytes": 33312,
       "structure": "tests/baseline/visual/structure/pdf-viewer/laptop-1280x720/dark-zoom200.json",
-      "structureSha256": "07a1fe59e6d4c9104dc2fd11f057cdd9814ac2d3cffae1b9f12c379a566b4f59",
+      "structureSha256": "b11744a970754c16337c768343dc695c75a68048b535540c2cab9f1f4585d968",
       "structural": "PASS"
     },
     {
@@ -1864,10 +1864,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/laptop-1280x720/light-zoom050.webp",
-      "screenshotSha256": "b3f6668f1832056ec38029e54b92a0f84a27b38ff0464ec7ab74aa04989eaa8e",
-      "screenshotBytes": 24428,
+      "screenshotSha256": "ef4688030c1623b06e6b026ab53d61a3a8cd0ac21761acdadb6a50dae476b316",
+      "screenshotBytes": 23172,
       "structure": "tests/baseline/visual/structure/pdf-viewer/laptop-1280x720/light-zoom050.json",
-      "structureSha256": "fa14c397763b2f4f4d0ea146e6f80037c2149dd70e050b0a3268d871fb3c5f1d",
+      "structureSha256": "021a83c8686d3247b528ec1e58955f59ffe9ea48cfab0dc8299e19546450b545",
       "structural": "PASS"
     },
     {
@@ -1878,10 +1878,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/laptop-1280x720/light-zoom100.webp",
-      "screenshotSha256": "93b37126629d164690134b55e89eae1ec8872eb1e026c8450a7ac52d4b000022",
-      "screenshotBytes": 32696,
+      "screenshotSha256": "1754405833410a5542925740e353d3eb85e8cbc9da08577074b42fed74c602f5",
+      "screenshotBytes": 32702,
       "structure": "tests/baseline/visual/structure/pdf-viewer/laptop-1280x720/light-zoom100.json",
-      "structureSha256": "a608e8543d0df6b2c4f4977dbf45349487150b9eed9f624f0a711cbf39baa1f1",
+      "structureSha256": "c6d89f726a8d684eb543e02c0cd300e9f3813ffbfe23b05c1dd197c7ffddee88",
       "structural": "PASS"
     },
     {
@@ -1895,7 +1895,7 @@
       "screenshotSha256": "9cc0db41590a20ed9ddccf715d93124011b53b29b88849bb62bfb7f4d195ee2a",
       "screenshotBytes": 33334,
       "structure": "tests/baseline/visual/structure/pdf-viewer/laptop-1280x720/light-zoom200.json",
-      "structureSha256": "f8ae9b52b50a9b867bfaf67b5bc106a2d866a4d4a3806bf74e002270fbca0166",
+      "structureSha256": "61519c2ce4caea3c2dbbaaff3de481754931ac80c2263acf272acd42a3bd9fe0",
       "structural": "PASS"
     },
     {
@@ -1906,10 +1906,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/mobile-390x844/dark-zoom050.webp",
-      "screenshotSha256": "5122785b61c982096d509268a81a453245971f551ddb669e08cc84533465056a",
-      "screenshotBytes": 23852,
+      "screenshotSha256": "e0a469bdd1afad482a9b0060c451c30233abd961fab042cd37d38de975d73a83",
+      "screenshotBytes": 22674,
       "structure": "tests/baseline/visual/structure/pdf-viewer/mobile-390x844/dark-zoom050.json",
-      "structureSha256": "867f3dc6266e11ee46fe23cbaaf1506af7e8df586e6b72bf2e1a89205735277d",
+      "structureSha256": "3de4dea925730addb76acc8d4528edc78da02972dc97be2056529fd4ddb58f2f",
       "structural": "PASS"
     },
     {
@@ -1920,10 +1920,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/mobile-390x844/dark-zoom100.webp",
-      "screenshotSha256": "17da359cda536bc95a3cc384ddd3ac1c9eef16bdaa27c7346a086ea514241319",
-      "screenshotBytes": 20672,
+      "screenshotSha256": "c2b77fbdc94274fa338edc622ee22b8abae0b68d9881a750c1c3fbb51a79fa81",
+      "screenshotBytes": 20728,
       "structure": "tests/baseline/visual/structure/pdf-viewer/mobile-390x844/dark-zoom100.json",
-      "structureSha256": "7d226aa86820836ee8e7bd49358cddee351b8adf1841fcb35601a88e5598a8a2",
+      "structureSha256": "fa74b9e31dc9a43277da1974f28c80da5ee79f1bb6a053a60b9e74ca9fddff9c",
       "structural": "PASS"
     },
     {
@@ -1937,7 +1937,7 @@
       "screenshotSha256": "39c2925a5390914bd9a453ce45369f7bca0a07b507143e34da19d52c954b84b5",
       "screenshotBytes": 10950,
       "structure": "tests/baseline/visual/structure/pdf-viewer/mobile-390x844/dark-zoom200.json",
-      "structureSha256": "46f125baba2abe9d7eadec1b53706ca2ecb4acf34e83e73ed1aabf37c9a670d8",
+      "structureSha256": "247963c66c5f4fd13e4c25546825edb2ba10e557264a1f031bb2d7c0671dcc4e",
       "structural": "PASS"
     },
     {
@@ -1948,10 +1948,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/mobile-390x844/light-zoom050.webp",
-      "screenshotSha256": "b3538e66b70f78ecbb3cbbd6bdc20950425c5bfad65a6cdfac5e5573908d9c72",
-      "screenshotBytes": 24290,
+      "screenshotSha256": "b2794e1472555516576a82d6040fb0b414036d333b5aae0dd1ee74e88c41f3e4",
+      "screenshotBytes": 22636,
       "structure": "tests/baseline/visual/structure/pdf-viewer/mobile-390x844/light-zoom050.json",
-      "structureSha256": "47754646bc61ab287e61dc50375dc9b31d4b943331915860a7d409d6ccd3dd19",
+      "structureSha256": "6c8f5f4d9e4df824f606ca2cd95b4e9a59cd6dd9b53997e20d0b07192661485c",
       "structural": "PASS"
     },
     {
@@ -1962,10 +1962,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/mobile-390x844/light-zoom100.webp",
-      "screenshotSha256": "a493016f60770b03e13f6651247ee2e03627a3b02e2f161aed115e1e2022d3bf",
-      "screenshotBytes": 20524,
+      "screenshotSha256": "11bb8c60d0a249ea1abf4a54a1dfba51691aaada0465ce81a299fad9c7808be3",
+      "screenshotBytes": 20580,
       "structure": "tests/baseline/visual/structure/pdf-viewer/mobile-390x844/light-zoom100.json",
-      "structureSha256": "b70c8573dee689d249da5cf7ff7b11648c19a4c8e7989656a857a4fabd064e9b",
+      "structureSha256": "f98ae1642cf1f05ae878d29a78b7cf6c843bcee1a07f8493b1e2287e3761401d",
       "structural": "PASS"
     },
     {
@@ -1979,7 +1979,7 @@
       "screenshotSha256": "4a7d9fdcf2e525d9eeff6fd50c143db74a2ea84ed9c1d6ae327ef345065fd082",
       "screenshotBytes": 10954,
       "structure": "tests/baseline/visual/structure/pdf-viewer/mobile-390x844/light-zoom200.json",
-      "structureSha256": "9029311d9718ac47a620849722e91e255fd4234bd46659de09a9b9a6def9050a",
+      "structureSha256": "8de361724a02fca1020af5ffadeed9c5bd4fb1db94b1a17e152c7d694d3a1ecc",
       "structural": "PASS"
     },
     {
@@ -1990,10 +1990,10 @@
       "theme": "dark",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/tablet-768x1024/dark-zoom050.webp",
-      "screenshotSha256": "cea091631d5c6272e3df4f8122095538c5553164aeb0c610c3b6f44fb157ee80",
-      "screenshotBytes": 24634,
+      "screenshotSha256": "dd001155a5b4e0fbc5fabeb1ab11561f53637387d88f08a178039a909d19753f",
+      "screenshotBytes": 23362,
       "structure": "tests/baseline/visual/structure/pdf-viewer/tablet-768x1024/dark-zoom050.json",
-      "structureSha256": "b8b2f4ca4a25b4051cd639e54d8daa97e2140fcfe6f0cd61f953c0096fb4c079",
+      "structureSha256": "d6f04f82a717c9d539c280d61a3844f2c268c3d9df434b3bf081859d3d1691f9",
       "structural": "PASS"
     },
     {
@@ -2004,10 +2004,10 @@
       "theme": "dark",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/tablet-768x1024/dark-zoom100.webp",
-      "screenshotSha256": "7723f9b8143039c945d2b4ed18032b5426aa6f36eb20b86cf210d378636b1e39",
-      "screenshotBytes": 40680,
+      "screenshotSha256": "8807535281412e06f9cd1dd6a70124800abd872227f38c9f56a75c84e1777743",
+      "screenshotBytes": 40512,
       "structure": "tests/baseline/visual/structure/pdf-viewer/tablet-768x1024/dark-zoom100.json",
-      "structureSha256": "011a5278d6f4930a41967554464d06ae8466015b7890c3f23639121e422deccd",
+      "structureSha256": "99c9cd369c2dd148a9fcbd2df1d05d6b98ed67d1cb5c73eeb00d0f366398e91d",
       "structural": "PASS"
     },
     {
@@ -2021,7 +2021,7 @@
       "screenshotSha256": "c4daa9860643c41e3cba80215c156ea336f4bae7c5827562966f773c6794e216",
       "screenshotBytes": 32986,
       "structure": "tests/baseline/visual/structure/pdf-viewer/tablet-768x1024/dark-zoom200.json",
-      "structureSha256": "13a16451bbc3d346d0073bf2b9cfc406ce6499f2762b71e11643ec93e24866d5",
+      "structureSha256": "99953182ed7d44ced1ede43d7982f20d58829c354832e71dfbd4d80b842c9fee",
       "structural": "PASS"
     },
     {
@@ -2032,10 +2032,10 @@
       "theme": "light",
       "zoom": 50,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/tablet-768x1024/light-zoom050.webp",
-      "screenshotSha256": "dfdb8fd4d8c3c77be7430cfc2070e81f3a6c2efb372e6f2baeec4a9cb93950ca",
-      "screenshotBytes": 24508,
+      "screenshotSha256": "095fcc6d93366f8d613ee42e1eda4a0515bc2d2396ad77e6fdb36f79dbcc130d",
+      "screenshotBytes": 23098,
       "structure": "tests/baseline/visual/structure/pdf-viewer/tablet-768x1024/light-zoom050.json",
-      "structureSha256": "097dc0909b448c4ccd513c65d3c0af1f5fbf9b9b5850c194777320876b98c456",
+      "structureSha256": "39bae41dd82e199497e6e92feddff8bc05ea12d16ee66f145a1561039c02dc8c",
       "structural": "PASS"
     },
     {
@@ -2046,10 +2046,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/screenshots/pdf-viewer/tablet-768x1024/light-zoom100.webp",
-      "screenshotSha256": "f213aabdc132f590b59271c5b5a83fd20cac0c49e59edd03ee22c65d98240617",
-      "screenshotBytes": 40800,
+      "screenshotSha256": "1809e5d5c0b6b87459dc4ff51636bddf41547a4faba5bc48616ba45f873d024b",
+      "screenshotBytes": 40904,
       "structure": "tests/baseline/visual/structure/pdf-viewer/tablet-768x1024/light-zoom100.json",
-      "structureSha256": "7d95bd9d3005700c5e08236f2082adcc6a5901ce308cb5492f1745af383d860b",
+      "structureSha256": "e7f61842849a6a4db82c623c15ef18d0945ffcea87b9cc3d15c8b63da83e1f3b",
       "structural": "PASS"
     },
     {
@@ -2063,7 +2063,7 @@
       "screenshotSha256": "cdd547c5b98cbedb085a2ae5094de4e9c4304322ad18382fc513ceb66559ce8a",
       "screenshotBytes": 32868,
       "structure": "tests/baseline/visual/structure/pdf-viewer/tablet-768x1024/light-zoom200.json",
-      "structureSha256": "cdf5ed422d4fc0b6cb7e758afd4592cea6fabf1d617dcc653b285aaf094abe9f",
+      "structureSha256": "a76c3f2e564eeafc642e23c6aaea9e5e65fcaec010f61d544298493994756956",
       "structural": "PASS"
     },
     {

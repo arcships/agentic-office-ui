@@ -111,10 +111,15 @@
           data-testid="pdf-diagnostic"
           :data-diagnostic-type="entry.type"
           :data-request-id="entry.requestId"
+          :data-task-id="entry.taskId"
           :data-runtime-id="entry.runtimeId"
           :data-error-code="entry.code"
         >
-          #{{ entry.requestId }} {{ entry.type }}<span v-if="entry.taskId"> · {{ entry.taskId }}</span><span v-if="entry.code"> · {{ entry.code }}</span><span v-if="entry.bytes !== undefined"> · {{ entry.bytes }} bytes</span>
+          <!-- Visible text uses the per-page sequence, not the runtime UUIDs:
+               the 50% visual capture includes this list in the viewport, and
+               request/task/runtime IDs are intentionally random per load. The
+               data-* attributes keep the real IDs for E2E assertions. -->
+          #{{ entry.id }} {{ entry.type }}<span v-if="entry.taskId"> · {{ taskLabel(entry.taskId, entry.id) }}</span><span v-if="entry.runtimeId"> · runtime</span><span v-if="entry.code"> · {{ entry.code }}</span><span v-if="entry.bytes !== undefined"> · {{ entry.bytes }} bytes</span>
         </li>
       </ol>
     </div>
@@ -186,6 +191,13 @@ const urlPolicy = computed<PdfUrlPolicy>(() => ({
   allowedOrigins: splitList(allowedOriginsText.value),
   allowHttpOnLocalhost: allowHttpOnLocalhost.value,
 }))
+
+/** Stable visible task label; full UUID stays in data-task-id for E2E. */
+function taskLabel(taskId: string, id: number): string {
+  const parts = taskId.split("-")
+  const prefix = parts.length >= 2 ? `${parts[0]}-${parts[1]}-` : taskId
+  return `${prefix}${id}`
+}
 
 function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MiB（${bytes} 字节）`
