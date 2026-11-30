@@ -64,7 +64,7 @@ changed pixels (1 % fuzz) across comment/tracked/resolved and six axes.
 | `tools/extend-reference/src/upstream/components/extend/docx-editor.tsx` | 2452 | `09251df47e04` | Comment/tracked toggles 1143–1161; render 2042, 2432 |
 | `tools/extend-reference/src/upstream/components/extend/docx-annotation-card.tsx` | 186 | `c913fe9af59c` | Full |
 | `tools/extend-reference/src/upstream/components/extend/docx-viewer.tsx` | 1660 | `8a0c3c1c2889` | Gutter/comments integration |
-| `tools/vue-reference/src/surfaces/DocxToolbarSurface.vue` | — | — | Viewer toolbar L1 |
+| `tools/vue-reference/src/surfaces/DocxToolbarSurface.vue` | 60 | `25a7e0ede3d2` | Viewer toolbar L1 |
 | `tests/visual/extend/docx-toolbar` | 32 PNG | — | 4 states × 4 × 2 |
 | `tests/visual/extend/docx-sidebar` | 24 PNG | — | 3 states × 4 × 2 |
 
@@ -221,6 +221,8 @@ DocxEditor
 
 | Unknown | Why | Status |
 |---|---|---|
+| Drawer tab | Subject `.docx-gutter-drawer-tab` not isolated; 390 drawer starts offscreen. | explicit unknown |
+| Tracked move | No `moveFrom` / `moveTo` fixture in the corpus. | explicit unknown |
 | Comment composer | Not submitted/captured. | explicit unknown |
 | Resolve/reopen/delete round-trip | Actions not exercised. | unknown |
 | Accept/reject behavior | Not exercised. | unknown |

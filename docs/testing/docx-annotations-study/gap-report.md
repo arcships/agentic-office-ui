@@ -67,7 +67,7 @@ Accept/Reject.
 
 ### D4. Card counts differ
 
-Reference filters cards differently from subject:
+Observed at 1440:
 
 - comments-open: **8 vs 9**;
 - both-open: **10 vs 11**;
@@ -75,9 +75,10 @@ Reference filters cards differently from subject:
 - read-only: 10 vs 11;
 - resolved: **8 vs 6**.
 
-The reference appears to keep resolved cards in the column; the subject omits
-the resolved thread and shows one extra open card. The extra open card is the
-header comment (ordinal 9/11) that reference places on the page edge.
+The cause of the open-state +1 delta is **not established** in this study.
+There is no verified filter or page-edge rule to explain it; the count delta is
+left as an open question. The resolved 8-vs-6 delta is separately visible in
+the card text (the subject has no resolved root/reply cards).
 
 ### D5. Active state
 
@@ -161,6 +162,10 @@ No committed state screenshots exist for comments/tracked.
 
 ## 5. Unknowns
 
+- Drawer tab: the subject `.docx-gutter-drawer-tab` was not isolated; at 390 the
+  drawer starts offscreen. Explicit unknown.
+- Tracked **move** card: no `moveFrom` / `moveTo` fixture exists in the corpus;
+  not captured. Explicit unknown.
 - Comment composer (new/reply) and submit/cancel behavior.
 - Resolve/reopen/delete round-trip.
 - Accept/reject tracked-change behavior and undo.

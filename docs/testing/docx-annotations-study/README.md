@@ -84,6 +84,10 @@ reported for all states; card pixels only for the simplified prototype.
 - Tracked insertion produces no gutter card on either side; it is inline-only
   and captured as a page state.
 - The resolved fixture marks the thread root done in `commentsExtended.xml`.
+- Drawer tab (`.docx-gutter-drawer-tab`) is not isolated; the 390 drawer starts
+  offscreen. Explicit unknown.
+- Tracked **move** cards are not captured: no `moveFrom` / `moveTo` fixture.
+  Explicit unknown.
 - Comment composer, reply submission, resolve/reopen actions and accept/reject
   behaviour are not exercised.
 - Hover, selection anchors, print and RTL are explicit unknowns.
