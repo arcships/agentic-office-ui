@@ -442,10 +442,10 @@
 
 /* Fixed sidebar rows keep the virtual window and its spacers pixel-aligned. */
 .pptx-viewer__sidebar-spacer { pointer-events: none; }
-.pptx-viewer__sidebar .pptx-thumbnail {
-  block-size: var(--pptx-thumbnail-item-height, auto);
+.pptx-viewer__sidebar .pptx-thumbnail.pptx-thumbnail {
+  block-size: calc(var(--pptx-thumbnail-item-height) - var(--office-ui-space-2, 8px));
   box-sizing: border-box;
-  margin-block-end: 0;
+  margin-block-end: var(--office-ui-space-2, 8px);
   overflow: hidden;
 }
 

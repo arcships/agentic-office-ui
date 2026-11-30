@@ -551,6 +551,7 @@ type ViewerState = "empty" | "waiting" | "loading" | "ready" | "cancelled" | "er
 
 /** Padding, border, label and gap around the thumbnail canvas, kept in sync with `style.css`. */
 const THUMBNAIL_CHROME_PX = 40
+const THUMBNAIL_ROW_GAP_PX = 8
 const THUMBNAIL_MIN_CANVAS_PX = 84
 const SIDEBAR_OVERSCAN_ROWS = 3
 const SIDEBAR_INSET_PX = 12
@@ -1057,9 +1058,10 @@ const sidebarViewportHeight = ref(SIDEBAR_FALLBACK_VIEWPORT_PX)
 const thumbnailItemHeight = computed(() => {
   const slideshow = document.value
   const ratio = slideshow && slideshow.width > 0 ? slideshow.height / slideshow.width : 9 / 16
-  // Upstream sidebar rows are exactly 8px top padding + canvas + 8px gap +
-  // 16px label + 8px row padding + 8px trailing gap.
-  return Math.round((props.thumbnailWidth * ratio + THUMBNAIL_CHROME_PX) * 100) / 100
+  // Upstream sidebar rows are 143x111 cards with an 8px inter-card gap:
+  // 8px top padding + canvas + 8px gap + 16px label + 8px row padding, then
+  // the 8px gap before the next card. The virtual row pitch is 119.
+  return Math.round(props.thumbnailWidth * ratio + THUMBNAIL_CHROME_PX + THUMBNAIL_ROW_GAP_PX)
 })
 const sidebarWindow = computed(() => {
   const count = document.value?.slides.length ?? 0

@@ -23,8 +23,8 @@ zoom select; visual controls no longer grow to 44 px.
 ### Thumbnail rail and cards
 
 - Rail is **159×660** (159×619 at 390/touch), matching the reference.
-- Cards are **143×111**; the virtual row height is now
-  `8 + thumbnail + 8 + 16 + 8` (111.44 px for the 960×540 fixture).
+- Cards are **143×111** with the missing **8 px inter-card gap**; the virtual
+  row pitch is **119 px**, so rows land at 84/203/322 (390: 125/244/363).
 - The component and demo both default the rail closed.
 
 ### Actions menu
@@ -58,7 +58,7 @@ are host opt-ins and appear after a separator only when enabled:
 | focus | 1.60 % (4/6) | **1.61 % (6/6)** |
 | zoom-open | 1.30 % (4/6) | **1.28 % (6/6)** |
 | slide-edit | 1.71 % (4/6) | **1.69 % (6/6)** |
-| sidebar-open | 4.33 % (6/6) | **2.75 % (6/6)** |
+| sidebar-open | 4.33 % (6/6) | **2.55 % (6/6)** |
 | actions-open | size mismatch | **1.30 % (6/6)** |
 
 Touch now pairs with the pointer captures instead of growing to 113 px. The

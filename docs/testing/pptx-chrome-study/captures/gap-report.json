@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T17:08:06.671Z",
+  "generatedAt": "2026-11-30T17:25:38.946Z",
   "subject": {
     "rows": [
       {
@@ -79,8 +79,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.1093,
-        "changedPixelRatio": 0.01644
+        "rmseNormalized": 0.10783,
+        "changedPixelRatio": 0.01584
       },
       {
         "state": "slide-edit",
@@ -175,8 +175,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.12981,
-        "changedPixelRatio": 0.02154
+        "rmseNormalized": 0.10803,
+        "changedPixelRatio": 0.01587
       },
       {
         "state": "slide-edit",
@@ -271,8 +271,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.13773,
-        "changedPixelRatio": 0.02734
+        "rmseNormalized": 0.13373,
+        "changedPixelRatio": 0.02532
       },
       {
         "state": "slide-edit",
@@ -367,8 +367,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.25893,
-        "changedPixelRatio": 0.07751
+        "rmseNormalized": 0.22237,
+        "changedPixelRatio": 0.05824
       },
       {
         "state": "slide-edit",
@@ -463,8 +463,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.13775,
-        "changedPixelRatio": 0.02748
+        "rmseNormalized": 0.13375,
+        "changedPixelRatio": 0.02546
       },
       {
         "state": "slide-edit",
@@ -559,8 +559,8 @@
           "height": 1448
         },
         "sameSize": true,
-        "rmseNormalized": 0.25894,
-        "changedPixelRatio": 0.07764
+        "rmseNormalized": 0.22238,
+        "changedPixelRatio": 0.05837
       },
       {
         "state": "slide-edit",
@@ -644,8 +644,8 @@
         "state": "sidebar-open",
         "cases": 6,
         "sizeMatches": 6,
-        "medianRmse": 0.13775,
-        "medianChanged": 0.02748,
+        "medianRmse": 0.13375,
+        "medianChanged": 0.02546,
         "otherHeights": [
           1448
         ],

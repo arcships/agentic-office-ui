@@ -1116,9 +1116,9 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
     () => findByTestId(mounted.root, "pptx-viewer")?.props["data-state"] === "ready",
     "PPTX ready state",
   );
-  // 960x540 slide at the upstream 127px thumbnail width => 111.44px rows.
+  // 960x540 slide at the upstream 127px thumbnail width => 119px rows.
   const sidebar = findByTestId(mounted.root, "pptx-sidebar");
-  assert.equal(sidebar.props.style["--pptx-thumbnail-item-height"], "111.44px");
+  assert.equal(sidebar.props.style["--pptx-thumbnail-item-height"], "119px");
 
   const initial = thumbnails(mounted.root);
   assert.equal(initial.length, 13, "only the visible window plus overscan may mount");
@@ -1126,7 +1126,7 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
   assert.equal(initial.at(-1).props["data-pptx-thumbnail-index"], 12);
   const initialSpacers = nodesWithClass(mounted.root, "pptx-viewer__sidebar-spacer");
   assert.equal(initialSpacers.length, 1);
-  assert.equal(initialSpacers[0].props.style.height, `${(240 - 13) * 111.44}px`);
+  assert.equal(initialSpacers[0].props.style.height, `${(240 - 13) * 119}px`);
 
   assert.equal(observers.length, 1, "the whole sidebar must share a single observer");
   assert.equal(observers[0].options.rootMargin, "240px");
@@ -1140,7 +1140,7 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
   assert.deepEqual(calls.renderThumbnail.map((call) => call.index), [2]);
   assert.equal(calls.renderThumbnail[0].width, 127);
 
-  sidebar.props.onScrollPassive({ target: { scrollTop: 30 * 111.44, clientHeight: 660 } });
+  sidebar.props.onScrollPassive({ target: { scrollTop: 30 * 119, clientHeight: 660 } });
   await vue.nextTick();
   const scrolled = thumbnails(mounted.root);
   assert.equal(scrolled.length, 13);
@@ -1148,7 +1148,7 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
   assert.equal(scrolled.at(-1).props["data-pptx-thumbnail-index"], 38);
   const scrolledSpacers = nodesWithClass(mounted.root, "pptx-viewer__sidebar-spacer");
   assert.equal(scrolledSpacers.length, 2);
-  assert.equal(scrolledSpacers[0].props.style.height, `${26 * 111.44}px`);
+  assert.equal(scrolledSpacers[0].props.style.height, `${26 * 119}px`);
   assert.equal(observers[0].targets.size, 13, "scrolled-out thumbnails must unobserve");
 
   mounted.app.unmount();
