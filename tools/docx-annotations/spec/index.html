@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>DOCX annotation card — simplified spec</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--fg:#18181b;--muted:#71717a;--border:#e4e4e7;--chip:#f4f4f5;--badge:#eff6ff;--badgefg:#1d4ed8;--red:#fef2f2;--redfg:#b91c1c}
+[data-theme=dark]{color-scheme:dark;--bg:#18181b;--fg:#f4f4f5;--muted:#a1a1aa;--border:#3f3f46;--chip:#3f3f46;--badge:#1e3a8a;--badgefg:#bfdbfe;--red:#3f1d1d;--redfg:#fca5a5}
+*,*::before,*::after{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:"Geist Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;font-size:12px}
+.stage{width:min(1200px,calc(100vw - 48px));margin:24px;display:flex;justify-content:flex-end}
+.card{width:276px;padding:8px;border:1px solid var(--border);border-radius:8px;background:color-mix(in srgb,var(--bg) 95%,transparent);box-shadow:0 1px 3px rgb(0 0 0/.08);display:flex;flex-direction:column;gap:8px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.meta{min-width:0;font-size:11px;line-height:1.25;font-weight:500;color:var(--muted)}
+.meta .date{margin-top:2px}
+.badge{max-width:92px;flex:none;border:1px solid var(--border);border-radius:999px;padding:1px 8px;font-size:11px;line-height:14px;color:var(--muted);background:var(--badge);color:var(--badgefg);white-space:nowrap}
+.badge.resolved{background:var(--chip);color:var(--muted)}
+.badge.removed{background:var(--red);color:var(--redfg);border-color:transparent}
+.anchor{border-radius:6px;background:color-mix(in srgb,var(--chip) 75%,transparent);padding:4px 8px;font-size:11px;line-height:1.35;font-style:italic;color:var(--muted)}
+.snippet{font-size:12px;line-height:1.375;overflow-wrap:break-word;color:var(--fg)}
+.card.tracked{height:72px}
+</style></head><body>
+<main class="stage" data-study-stage>
+ <article class="card" id="card" data-spec-card>
+  <div class="head"><div class="meta"><div class="author">Priya Reviewer</div><div class="date">Jul 11, 2026</div></div><span class="badge" id="badge">Comment</span></div>
+  <div class="anchor" id="anchor">Threaded comment anchor</div>
+  <div class="snippet" id="snippet">Root comment: confirm the service-level summary is current.</div>
+ </article>
+</main>
+<script>
+ const q=new URLSearchParams(location.search);const state=q.get('state')||'comment';const theme=q.get('theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=theme;document.documentElement.dataset.studyReady='true';
+ const card=document.getElementById('card'),badge=document.getElementById('badge'),anchor=document.getElementById('anchor'),snippet=document.getElementById('snippet');
+ if(state==='tracked'){card.classList.add('tracked');badge.textContent='Removed';badge.className='badge removed';anchor.style.display='none';snippet.textContent='five business days';document.querySelector('.author').textContent='Alex Reviewer';}
+ if(state==='resolved'){badge.textContent='Resolved';badge.className='badge resolved';}
+</script></body></html>

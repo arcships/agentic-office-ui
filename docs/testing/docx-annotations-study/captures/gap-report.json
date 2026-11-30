@@ -1,0 +1,1501 @@
+{
+  "generatedAt": "2026-11-30T22:53:14.014Z",
+  "geometry": [
+    {
+      "state": "default",
+      "viewport": "1440x900",
+      "theme": "light",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "comments-open",
+      "viewport": "1440x900",
+      "theme": "light",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "tracked-insert",
+      "viewport": "1440x900",
+      "theme": "light",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "tracked-delete",
+      "viewport": "1440x900",
+      "theme": "light",
+      "referenceCards": 1,
+      "subjectCards": 1,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "tracked-format",
+      "viewport": "1440x900",
+      "theme": "light",
+      "referenceCards": 2,
+      "subjectCards": 2,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "both-open",
+      "viewport": "1440x900",
+      "theme": "light",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "active-comment",
+      "viewport": "1440x900",
+      "theme": "light",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "resolved",
+      "viewport": "1440x900",
+      "theme": "light",
+      "referenceCards": 8,
+      "subjectCards": 6,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "read-only",
+      "viewport": "1440x900",
+      "theme": "light",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 85
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "default",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "comments-open",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "tracked-insert",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "tracked-delete",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "referenceCards": 1,
+      "subjectCards": 1,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "tracked-format",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "referenceCards": 2,
+      "subjectCards": 2,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "both-open",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "active-comment",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "resolved",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "referenceCards": 8,
+      "subjectCards": 6,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "read-only",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 240,
+        "height": 85
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 920,
+        "y": 40,
+        "width": 240,
+        "height": 1056,
+        "top": 40,
+        "right": 1160,
+        "bottom": 1096,
+        "left": 920
+      }
+    },
+    {
+      "state": "default",
+      "viewport": "390x844",
+      "theme": "light",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "comments-open",
+      "viewport": "390x844",
+      "theme": "light",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "tracked-insert",
+      "viewport": "390x844",
+      "theme": "light",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "tracked-delete",
+      "viewport": "390x844",
+      "theme": "light",
+      "referenceCards": 1,
+      "subjectCards": 1,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "tracked-format",
+      "viewport": "390x844",
+      "theme": "light",
+      "referenceCards": 2,
+      "subjectCards": 2,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "both-open",
+      "viewport": "390x844",
+      "theme": "light",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "active-comment",
+      "viewport": "390x844",
+      "theme": "light",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 86,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 366,
+        "bottom": 1096,
+        "left": 86
+      }
+    },
+    {
+      "state": "resolved",
+      "viewport": "390x844",
+      "theme": "light",
+      "referenceCards": 8,
+      "subjectCards": 6,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "read-only",
+      "viewport": "390x844",
+      "theme": "light",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 85
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "default",
+      "viewport": "390x844",
+      "theme": "dark",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "comments-open",
+      "viewport": "390x844",
+      "theme": "dark",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "tracked-insert",
+      "viewport": "390x844",
+      "theme": "dark",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "tracked-delete",
+      "viewport": "390x844",
+      "theme": "dark",
+      "referenceCards": 1,
+      "subjectCards": 1,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "tracked-format",
+      "viewport": "390x844",
+      "theme": "dark",
+      "referenceCards": 2,
+      "subjectCards": 2,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "both-open",
+      "viewport": "390x844",
+      "theme": "dark",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "active-comment",
+      "viewport": "390x844",
+      "theme": "dark",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 86,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 366,
+        "bottom": 1096,
+        "left": 86
+      }
+    },
+    {
+      "state": "resolved",
+      "viewport": "390x844",
+      "theme": "dark",
+      "referenceCards": 8,
+      "subjectCards": 6,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "read-only",
+      "viewport": "390x844",
+      "theme": "dark",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 85
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "default",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "comments-open",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "tracked-insert",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "tracked-delete",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "referenceCards": 1,
+      "subjectCards": 1,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "tracked-format",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "referenceCards": 2,
+      "subjectCards": 2,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "both-open",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "active-comment",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 86,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 366,
+        "bottom": 1096,
+        "left": 86
+      }
+    },
+    {
+      "state": "resolved",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "referenceCards": 8,
+      "subjectCards": 6,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "read-only",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 85
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "default",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "comments-open",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "tracked-insert",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "referenceCards": 0,
+      "subjectCards": 0,
+      "referenceCard": null,
+      "subjectCard": null,
+      "referenceGutter": null,
+      "subjectGutter": null
+    },
+    {
+      "state": "tracked-delete",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "referenceCards": 1,
+      "subjectCards": 1,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "tracked-format",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "referenceCards": 2,
+      "subjectCards": 2,
+      "referenceCard": {
+        "width": 276,
+        "height": 72
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 92
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "both-open",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "active-comment",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "referenceCards": 8,
+      "subjectCards": 9,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 86,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 366,
+        "bottom": 1096,
+        "left": 86
+      }
+    },
+    {
+      "state": "resolved",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "referenceCards": 8,
+      "subjectCards": 6,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 110
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    },
+    {
+      "state": "read-only",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "referenceCards": 10,
+      "subjectCards": 11,
+      "referenceCard": {
+        "width": 276,
+        "height": 120
+      },
+      "subjectCard": {
+        "width": 279,
+        "height": 85
+      },
+      "referenceGutter": null,
+      "subjectGutter": {
+        "x": 323,
+        "y": 40,
+        "width": 280,
+        "height": 1056,
+        "top": 40,
+        "right": 603,
+        "bottom": 1096,
+        "left": 323
+      }
+    }
+  ],
+  "spec": [
+    {
+      "state": "comment",
+      "viewport": "1440x900",
+      "theme": "light",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.05456,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/1440x900/light/comment.png"
+    },
+    {
+      "state": "tracked",
+      "viewport": "1440x900",
+      "theme": "light",
+      "spec": {
+        "width": 552,
+        "height": 144
+      },
+      "reference": {
+        "width": 276,
+        "height": 72
+      },
+      "changedPixelRatio": 0.04823,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/1440x900/light/tracked.png"
+    },
+    {
+      "state": "resolved",
+      "viewport": "1440x900",
+      "theme": "light",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.05475,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/1440x900/light/resolved.png"
+    },
+    {
+      "state": "comment",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.08774,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/1440x900/dark/comment.png"
+    },
+    {
+      "state": "tracked",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "spec": {
+        "width": 552,
+        "height": 144
+      },
+      "reference": {
+        "width": 276,
+        "height": 72
+      },
+      "changedPixelRatio": 0.05559,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/1440x900/dark/tracked.png"
+    },
+    {
+      "state": "resolved",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.08586,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/1440x900/dark/resolved.png"
+    },
+    {
+      "state": "comment",
+      "viewport": "390x844",
+      "theme": "light",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.05456,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844/light/comment.png"
+    },
+    {
+      "state": "tracked",
+      "viewport": "390x844",
+      "theme": "light",
+      "spec": {
+        "width": 552,
+        "height": 144
+      },
+      "reference": {
+        "width": 276,
+        "height": 72
+      },
+      "changedPixelRatio": 0.04823,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844/light/tracked.png"
+    },
+    {
+      "state": "resolved",
+      "viewport": "390x844",
+      "theme": "light",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.05475,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844/light/resolved.png"
+    },
+    {
+      "state": "comment",
+      "viewport": "390x844",
+      "theme": "dark",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.08774,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844/dark/comment.png"
+    },
+    {
+      "state": "tracked",
+      "viewport": "390x844",
+      "theme": "dark",
+      "spec": {
+        "width": 552,
+        "height": 144
+      },
+      "reference": {
+        "width": 276,
+        "height": 72
+      },
+      "changedPixelRatio": 0.05559,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844/dark/tracked.png"
+    },
+    {
+      "state": "resolved",
+      "viewport": "390x844",
+      "theme": "dark",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.08586,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844/dark/resolved.png"
+    },
+    {
+      "state": "comment",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.05456,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844:touch/light/comment.png"
+    },
+    {
+      "state": "tracked",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "spec": {
+        "width": 552,
+        "height": 144
+      },
+      "reference": {
+        "width": 276,
+        "height": 72
+      },
+      "changedPixelRatio": 0.04823,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844:touch/light/tracked.png"
+    },
+    {
+      "state": "resolved",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.05475,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844:touch/light/resolved.png"
+    },
+    {
+      "state": "comment",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.08774,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844:touch/dark/comment.png"
+    },
+    {
+      "state": "tracked",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "spec": {
+        "width": 552,
+        "height": 144
+      },
+      "reference": {
+        "width": 276,
+        "height": 72
+      },
+      "changedPixelRatio": 0.05559,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844:touch/dark/tracked.png"
+    },
+    {
+      "state": "resolved",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "spec": {
+        "width": 552,
+        "height": 238
+      },
+      "reference": {
+        "width": 276,
+        "height": 120
+      },
+      "changedPixelRatio": 0.08586,
+      "crop": "docs/testing/docx-annotations-study/captures/compare/reference-card/390x844:touch/dark/resolved.png"
+    }
+  ]
+}
