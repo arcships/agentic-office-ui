@@ -17,6 +17,8 @@ const KEY = new Set([
   "default",
   "no-selection",
   "empty-cell",
+  "merge-pressed",
+  "pivot-fields-pressed",
   "appbar-menu",
   "font-family-open",
   "font-size-open",

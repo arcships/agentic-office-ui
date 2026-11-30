@@ -1,9 +1,11 @@
 {
-  "generatedAt": "2026-11-30T04:59:36.871Z",
+  "generatedAt": "2026-11-30T05:20:12.646Z",
   "states": [
     "default",
     "no-selection",
     "empty-cell",
+    "merge-pressed",
+    "pivot-fields-pressed",
     "appbar-menu",
     "font-family-open",
     "font-size-open",
@@ -393,6 +395,253 @@
         "popup": null
       },
       "screenshot": "docs/testing/xlsx-editor-study/captures/reference/1440x900/light/empty-cell.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 1200,
+        "height": 168
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 151,
+          "width": 1200,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 1200,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 1200,
+            "height": 83
+          },
+          "height": "83px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 151,
+            "width": 1200,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 156,
+            "width": 1184,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 369,
+            "y": 113,
+            "width": 150,
+            "height": 28
+          },
+          "height": "28px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "activeToggles": [
+          "Merge & Center",
+          "Merge cells options"
+        ],
+        "disabledControls": 3,
+        "controlCount": 43,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/1440x900/light/merge-pressed.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "pivot-fields-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 1200,
+        "height": 168
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 151,
+          "width": 1200,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 1200,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 1200,
+            "height": 83
+          },
+          "height": "83px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 151,
+            "width": 1200,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 156,
+            "width": 1184,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 369,
+            "y": 113,
+            "width": 150,
+            "height": 28
+          },
+          "height": "28px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "activeToggles": [
+          "Pivot fields"
+        ],
+        "disabledControls": 3,
+        "controlCount": 48,
+        "nameBox": {
+          "value": "A2",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Starting Customers",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/1440x900/light/pivot-fields-pressed.png"
     },
     {
       "app": "reference",
@@ -3456,6 +3705,253 @@
       "app": "reference",
       "viewport": "1440x900",
       "theme": "dark",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 1200,
+        "height": 168
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 151,
+          "width": 1200,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 1200,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 1200,
+            "height": 83
+          },
+          "height": "83px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 151,
+            "width": 1200,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 156,
+            "width": 1184,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 369,
+            "y": 113,
+            "width": 150,
+            "height": 28
+          },
+          "height": "28px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)"
+        },
+        "activeToggles": [
+          "Merge & Center",
+          "Merge cells options"
+        ],
+        "disabledControls": 3,
+        "controlCount": 43,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/1440x900/dark/merge-pressed.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "pivot-fields-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 1200,
+        "height": 168
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 151,
+          "width": 1200,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 1200,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 1200,
+            "height": 83
+          },
+          "height": "83px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 151,
+            "width": 1200,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 156,
+            "width": 1184,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 369,
+            "y": 113,
+            "width": 150,
+            "height": 28
+          },
+          "height": "28px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)"
+        },
+        "activeToggles": [
+          "Pivot fields"
+        ],
+        "disabledControls": 3,
+        "controlCount": 48,
+        "nameBox": {
+          "value": "A2",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Starting Customers",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/1440x900/dark/pivot-fields-pressed.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
       "state": "appbar-menu",
       "clip": {
         "x": 16,
@@ -6509,6 +7005,253 @@
         "popup": null
       },
       "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844/light/empty-cell.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 334
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "249px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 326,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "activeToggles": [
+          "Merge & Center",
+          "Merge cells options"
+        ],
+        "disabledControls": 3,
+        "controlCount": 43,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844/light/merge-pressed.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "pivot-fields-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 334
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "249px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 326,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "activeToggles": [
+          "Pivot fields"
+        ],
+        "disabledControls": 3,
+        "controlCount": 48,
+        "nameBox": {
+          "value": "A2",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Starting Customers",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844/light/pivot-fields-pressed.png"
     },
     {
       "app": "reference",
@@ -9572,6 +10315,253 @@
       "app": "reference",
       "viewport": "390x844",
       "theme": "dark",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 334
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "249px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 326,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)"
+        },
+        "activeToggles": [
+          "Merge & Center",
+          "Merge cells options"
+        ],
+        "disabledControls": 3,
+        "controlCount": 43,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844/dark/merge-pressed.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "pivot-fields-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 334
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "249px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 326,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)"
+        },
+        "activeToggles": [
+          "Pivot fields"
+        ],
+        "disabledControls": 3,
+        "controlCount": 48,
+        "nameBox": {
+          "value": "A2",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Starting Customers",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844/dark/pivot-fields-pressed.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
       "state": "appbar-menu",
       "clip": {
         "x": 16,
@@ -12625,6 +13615,253 @@
         "popup": null
       },
       "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844-touch/light/empty-cell.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844-touch",
+      "theme": "light",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 334
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "249px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 326,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "activeToggles": [
+          "Merge & Center",
+          "Merge cells options"
+        ],
+        "disabledControls": 3,
+        "controlCount": 43,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844-touch/light/merge-pressed.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844-touch",
+      "theme": "light",
+      "state": "pivot-fields-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 334
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "249px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 326,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "activeToggles": [
+          "Pivot fields"
+        ],
+        "disabledControls": 3,
+        "controlCount": 48,
+        "nameBox": {
+          "value": "A2",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Starting Customers",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844-touch/light/pivot-fields-pressed.png"
     },
     {
       "app": "reference",
@@ -15688,6 +16925,253 @@
       "app": "reference",
       "viewport": "390x844-touch",
       "theme": "dark",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 334
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "249px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 326,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)"
+        },
+        "activeToggles": [
+          "Merge & Center",
+          "Merge cells options"
+        ],
+        "disabledControls": 3,
+        "controlCount": 43,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844-touch/dark/merge-pressed.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844-touch",
+      "theme": "dark",
+      "state": "pivot-fields-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 334
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 626
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 41
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "249px",
+          "paddingTop": "8px",
+          "paddingBottom": "8px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 41
+          },
+          "height": "41px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "0px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 326,
+            "height": 32
+          },
+          "height": "32px",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "border-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)"
+        },
+        "activeToggles": [
+          "Pivot fields"
+        ],
+        "disabledControls": 3,
+        "controlCount": 48,
+        "nameBox": {
+          "value": "A2",
+          "readOnly": true,
+          "disabled": false,
+          "role": null,
+          "ariaAutocomplete": null
+        },
+        "formulaInput": {
+          "value": "Starting Customers",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/reference/390x844-touch/dark/pivot-fields-pressed.png"
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844-touch",
+      "theme": "dark",
       "state": "appbar-menu",
       "clip": {
         "x": 16,
@@ -18746,6 +20230,129 @@
       "app": "subject",
       "viewport": "1440x900",
       "theme": "light",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 1200,
+        "height": 171
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 171
+        },
+        "formula": {
+          "x": 24,
+          "y": 151,
+          "width": 1200,
+          "height": 44
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 1200,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 1200,
+            "height": 83
+          },
+          "height": "82px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 151,
+            "width": 1200,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 156,
+            "width": 1186,
+            "height": 34
+          },
+          "height": "32px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "content-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 369,
+            "y": 113,
+            "width": 150,
+            "height": 28
+          },
+          "height": "28px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "activeToggles": [
+          "Merge & Center"
+        ],
+        "disabledControls": 1,
+        "controlCount": 36,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": false,
+          "disabled": false,
+          "role": "combobox",
+          "ariaAutocomplete": "list"
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/subject/1440x900/light/merge-pressed.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
       "state": "appbar-menu",
       "clip": {
         "x": 16,
@@ -21752,6 +23359,130 @@
         "popup": null
       },
       "screenshot": "docs/testing/xlsx-editor-study/captures/subject/1440x900/dark/empty-cell.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 1200,
+        "height": 171
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 171
+        },
+        "formula": {
+          "x": 24,
+          "y": 151,
+          "width": 1200,
+          "height": 44
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 1200,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 1200,
+            "height": 83
+          },
+          "height": "82px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 151,
+            "width": 1200,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 156,
+            "width": 1186,
+            "height": 34
+          },
+          "height": "32px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "content-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 369,
+            "y": 113,
+            "width": 150,
+            "height": 28
+          },
+          "height": "28px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)"
+        },
+        "activeToggles": [
+          "Use light workbook",
+          "Merge & Center"
+        ],
+        "disabledControls": 1,
+        "controlCount": 36,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": false,
+          "disabled": false,
+          "role": "combobox",
+          "ariaAutocomplete": "list"
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/subject/1440x900/dark/merge-pressed.png"
     },
     {
       "app": "subject",
@@ -24789,6 +26520,129 @@
       "app": "subject",
       "viewport": "390x844",
       "theme": "light",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 337
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 337
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 44
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "248px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 328,
+            "height": 34
+          },
+          "height": "32px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "content-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "activeToggles": [
+          "Merge & Center"
+        ],
+        "disabledControls": 1,
+        "controlCount": 36,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": false,
+          "disabled": false,
+          "role": "combobox",
+          "ariaAutocomplete": "list"
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/subject/390x844/light/merge-pressed.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
       "state": "appbar-menu",
       "clip": {
         "x": 16,
@@ -27795,6 +29649,130 @@
         "popup": null
       },
       "screenshot": "docs/testing/xlsx-editor-study/captures/subject/390x844/dark/empty-cell.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 337
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 337
+        },
+        "formula": {
+          "x": 24,
+          "y": 317,
+          "width": 342,
+          "height": 44
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 68,
+            "width": 342,
+            "height": 249
+          },
+          "height": "248px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 317,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 322,
+            "width": 328,
+            "height": 34
+          },
+          "height": "32px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "content-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 236,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)"
+        },
+        "activeToggles": [
+          "Use light workbook",
+          "Merge & Center"
+        ],
+        "disabledControls": 1,
+        "controlCount": 36,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": false,
+          "disabled": false,
+          "role": "combobox",
+          "ariaAutocomplete": "list"
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/subject/390x844/dark/merge-pressed.png"
     },
     {
       "app": "subject",
@@ -30832,6 +32810,129 @@
       "app": "subject",
       "viewport": "390x844-touch",
       "theme": "light",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 350
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 350
+        },
+        "formula": {
+          "x": 24,
+          "y": 330,
+          "width": 342,
+          "height": 44
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 45
+          },
+          "height": "45px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 69,
+            "width": 342,
+            "height": 261
+          },
+          "height": "260px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 330,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 335,
+            "width": 328,
+            "height": 34
+          },
+          "height": "32px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "content-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 237,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklch(1 0 0)"
+        },
+        "activeToggles": [
+          "Merge & Center"
+        ],
+        "disabledControls": 1,
+        "controlCount": 36,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": false,
+          "disabled": false,
+          "role": "combobox",
+          "ariaAutocomplete": "list"
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/subject/390x844-touch/light/merge-pressed.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844-touch",
+      "theme": "light",
       "state": "appbar-menu",
       "clip": {
         "x": 16,
@@ -33838,6 +35939,130 @@
         "popup": null
       },
       "screenshot": "docs/testing/xlsx-editor-study/captures/subject/390x844-touch/dark/empty-cell.png"
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844-touch",
+      "theme": "dark",
+      "state": "merge-pressed",
+      "clip": {
+        "x": 24,
+        "y": 24,
+        "width": 342,
+        "height": 350
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 350
+        },
+        "formula": {
+          "x": 24,
+          "y": 330,
+          "width": 342,
+          "height": 44
+        },
+        "popup": null,
+        "popups": []
+      },
+      "metrics": {
+        "appbar": {
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "width": 342,
+            "height": 45
+          },
+          "height": "45px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "format": {
+          "rect": {
+            "x": 24,
+            "y": 69,
+            "width": 342,
+            "height": 261
+          },
+          "height": "260px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formula": {
+          "rect": {
+            "x": 24,
+            "y": 330,
+            "width": 342,
+            "height": 44
+          },
+          "height": "44px",
+          "paddingTop": "4px",
+          "paddingBottom": "4px",
+          "paddingLeft": "8px",
+          "paddingRight": "8px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "backgroundColor": "oklch(0.145 0 0)"
+        },
+        "formulaGroup": {
+          "rect": {
+            "x": 32,
+            "y": 335,
+            "width": 328,
+            "height": 34
+          },
+          "height": "32px",
+          "borderTopWidth": "1px",
+          "borderBottomWidth": "1px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "boxSizing": "content-box"
+        },
+        "sheetTrigger": {
+          "rect": {
+            "x": 201,
+            "y": 237,
+            "width": 150,
+            "height": 32
+          },
+          "height": "32px",
+          "width": "150px",
+          "borderTopWidth": "1px",
+          "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)"
+        },
+        "activeToggles": [
+          "Use light workbook",
+          "Merge & Center"
+        ],
+        "disabledControls": 1,
+        "controlCount": 36,
+        "nameBox": {
+          "value": "A1",
+          "readOnly": false,
+          "disabled": false,
+          "role": "combobox",
+          "ariaAutocomplete": "list"
+        },
+        "formulaInput": {
+          "value": "Driver",
+          "placeholder": "Select a cell, then enter a value or formula",
+          "disabled": false
+        },
+        "menuItems": [],
+        "popups": [],
+        "popup": null
+      },
+      "screenshot": "docs/testing/xlsx-editor-study/captures/subject/390x844-touch/dark/merge-pressed.png"
     },
     {
       "app": "subject",

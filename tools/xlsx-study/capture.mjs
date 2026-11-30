@@ -40,6 +40,8 @@ const ALL_STATES = [
   "default",
   "no-selection",
   "empty-cell",
+  "merge-pressed",
+  "pivot-fields-pressed",
   "appbar-menu",
   "font-family-open",
   "font-size-open",
@@ -58,7 +60,7 @@ const ALL_STATES = [
   "read-only",
 ];
 
-const SUBJECT_NA = new Set(["text-color-open", "fill-color-open"]);
+const SUBJECT_NA = new Set(["text-color-open", "fill-color-open", "pivot-fields-pressed"]);
 const REFERENCE_NA = new Set(["read-only"]);
 const SPEC_STATES = new Set(["default", "no-selection", "empty-cell"]);
 const POPUP_SELECTOR = "[data-slot=select-popup], [data-slot=select-content], [data-slot=dropdown-menu-content], [data-slot=dropdown-menu-sub-content], [data-slot=popover-content], [data-slot=popover-popup], .office-menu__content, .xlsx-toolbar__menu";
@@ -133,7 +135,15 @@ async function selectReferenceCell(page, target) {
     null,
     { timeout: 5_000 },
   );
-  if (target === "B2") {
+  if (target === "A1") {
+    await page.keyboard.press("ArrowUp");
+    await page.waitForFunction(
+      () => document.querySelectorAll('.border-t.bg-background input')[0]?.value === "A1",
+      null,
+      { timeout: 5_000 },
+    );
+    await page.waitForTimeout(200);
+  } else if (target === "B2") {
     await page.keyboard.press("ArrowRight");
     await page.waitForFunction(
       () => document.querySelectorAll('.border-t.bg-background input')[0]?.value === "B2",
@@ -157,7 +167,13 @@ async function selectReferenceCell(page, target) {
 
 async function prepareReference(page, state) {
   if (state === "no-selection" || state === "read-only") return;
-  const target = state === "number-format-custom-open" ? "B2" : state === "empty-cell" ? "E5" : "A2";
+  const target = state === "number-format-custom-open"
+    ? "B2"
+    : state === "empty-cell"
+      ? "E5"
+      : state === "merge-pressed"
+        ? "A1"
+        : "A2";
   await selectReferenceCell(page, target);
 }
 
@@ -167,6 +183,11 @@ async function clickControl(page, app, state) {
   if (state === "appbar-menu") {
     if (app === "reference") await byLabel("Open workbook actions").click();
     else await page.locator('[data-testid="xlsx-toolbar-actions"]').click();
+    return;
+  }
+  if (state === "pivot-fields-pressed") {
+    await byLabel("Pivot fields").click();
+    await page.waitForTimeout(300);
     return;
   }
   if (state === "font-family-open") return byLabel("Font family").click();

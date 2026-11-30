@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T05:06:54.705Z",
+  "generatedAt": "2026-11-30T05:20:39.169Z",
   "subject": {
     "rows": [
       {
@@ -36,6 +36,22 @@
       },
       {
         "state": "empty-cell",
+        "viewport": "1440x900",
+        "theme": "light",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-pressed",
         "viewport": "1440x900",
         "theme": "light",
         "reference": {
@@ -95,8 +111,8 @@
           "height": 1004
         },
         "sameSize": true,
-        "rmseNormalized": 0.11408,
-        "changedPixelRatio": 0.0245
+        "rmseNormalized": 0.11419,
+        "changedPixelRatio": 0.02452
       },
       {
         "state": "number-format-open",
@@ -111,8 +127,8 @@
           "height": 500
         },
         "sameSize": true,
-        "rmseNormalized": 0.16471,
-        "changedPixelRatio": 0.04359
+        "rmseNormalized": 0.16597,
+        "changedPixelRatio": 0.04407
       },
       {
         "state": "number-format-custom-open",
@@ -292,6 +308,22 @@
       },
       {
         "state": "empty-cell",
+        "viewport": "1440x900",
+        "theme": "dark",
+        "reference": {
+          "width": 2400,
+          "height": 336
+        },
+        "other": {
+          "width": 2400,
+          "height": 342
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-pressed",
         "viewport": "1440x900",
         "theme": "dark",
         "reference": {
@@ -352,7 +384,7 @@
         },
         "sameSize": true,
         "rmseNormalized": 0.08337,
-        "changedPixelRatio": 0.02957
+        "changedPixelRatio": 0.02956
       },
       {
         "state": "number-format-open",
@@ -367,8 +399,8 @@
           "height": 500
         },
         "sameSize": true,
-        "rmseNormalized": 0.11002,
-        "changedPixelRatio": 0.03231
+        "rmseNormalized": 0.10784,
+        "changedPixelRatio": 0.03186
       },
       {
         "state": "number-format-custom-open",
@@ -563,6 +595,22 @@
         "changedPixelRatio": null
       },
       {
+        "state": "merge-pressed",
+        "viewport": "390x844",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
         "state": "appbar-menu",
         "viewport": "390x844",
         "theme": "light",
@@ -607,8 +655,8 @@
           "height": 1124
         },
         "sameSize": true,
-        "rmseNormalized": 0.16082,
-        "changedPixelRatio": 0.04178
+        "rmseNormalized": 0.16132,
+        "changedPixelRatio": 0.04197
       },
       {
         "state": "number-format-open",
@@ -623,8 +671,8 @@
           "height": 788
         },
         "sameSize": true,
-        "rmseNormalized": 0.17533,
-        "changedPixelRatio": 0.04605
+        "rmseNormalized": 0.17601,
+        "changedPixelRatio": 0.04633
       },
       {
         "state": "number-format-custom-open",
@@ -819,6 +867,22 @@
         "changedPixelRatio": null
       },
       {
+        "state": "merge-pressed",
+        "viewport": "390x844",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 674
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
         "state": "appbar-menu",
         "viewport": "390x844",
         "theme": "dark",
@@ -863,8 +927,8 @@
           "height": 1124
         },
         "sameSize": true,
-        "rmseNormalized": 0.13643,
-        "changedPixelRatio": 0.0402
+        "rmseNormalized": 0.13598,
+        "changedPixelRatio": 0.04008
       },
       {
         "state": "number-format-open",
@@ -879,8 +943,8 @@
           "height": 788
         },
         "sameSize": true,
-        "rmseNormalized": 0.14454,
-        "changedPixelRatio": 0.03644
+        "rmseNormalized": 0.14381,
+        "changedPixelRatio": 0.03624
       },
       {
         "state": "number-format-custom-open",
@@ -1060,6 +1124,22 @@
       },
       {
         "state": "empty-cell",
+        "viewport": "390x844-touch",
+        "theme": "light",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-pressed",
         "viewport": "390x844-touch",
         "theme": "light",
         "reference": {
@@ -1316,6 +1396,22 @@
       },
       {
         "state": "empty-cell",
+        "viewport": "390x844-touch",
+        "theme": "dark",
+        "reference": {
+          "width": 684,
+          "height": 668
+        },
+        "other": {
+          "width": 684,
+          "height": 700
+        },
+        "sameSize": false,
+        "rmseNormalized": null,
+        "changedPixelRatio": null
+      },
+      {
+        "state": "merge-pressed",
         "viewport": "390x844-touch",
         "theme": "dark",
         "reference": {
@@ -1589,6 +1685,22 @@
         ]
       },
       {
+        "state": "merge-pressed",
+        "cases": 6,
+        "sizeMatches": 0,
+        "medianRmse": null,
+        "medianChanged": null,
+        "otherHeights": [
+          342,
+          674,
+          700
+        ],
+        "referenceHeights": [
+          336,
+          668
+        ]
+      },
+      {
         "state": "appbar-menu",
         "cases": 6,
         "sizeMatches": 0,
@@ -1623,8 +1735,8 @@
         "state": "font-size-open",
         "cases": 6,
         "sizeMatches": 4,
-        "medianRmse": 0.13643,
-        "medianChanged": 0.0402,
+        "medianRmse": 0.13598,
+        "medianChanged": 0.04008,
         "otherHeights": [
           1004,
           1124,
@@ -1639,8 +1751,8 @@
         "state": "number-format-open",
         "cases": 6,
         "sizeMatches": 4,
-        "medianRmse": 0.16471,
-        "medianChanged": 0.04359,
+        "medianRmse": 0.16597,
+        "medianChanged": 0.04407,
         "otherHeights": [
           500,
           788,

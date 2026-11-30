@@ -39,8 +39,9 @@ XlsxViewer (chromeVariant="editor")
 │  ├─ Cluster: AddSheet, RemoveSheet, ActiveSheet(150)
 │  ├─ Separator
 │  └─ Cluster: ZoomOut, Zoom(84), ZoomIn
-├─ FormulaRow                     41 px including its top rule
-│  └─ Group                       32 px, border, radius 10
+├─ FormulaRow                     41 = 1 top rule + 8 padding + 32
+│  └─ Group                       32 border-box; reference fields own the
+│     │                           1 px rules (prototype uses one group border)
 │     ├─ NameBox                  92 px
 │     ├─ Fx                       36 px, muted surface
 │     └─ FormulaInput             flex
@@ -112,7 +113,7 @@ Measured row height at 1200 width: **83 px** (two wrapped lines); at 390:
 | group height | 32 border-box | `h-8` |
 | group visible border | 1 | fields own their 1 px rules; the prototype approximates them with one group border |
 | group radius | 10 | `rounded-lg` |
-| name box | 92 wide, 30 high inside border | `w-[92px]`, `h-8` group |
+| name box | 92 wide; 32 in reference, 30 in prototype inside the group border | `w-[92px]`, `h-8` group |
 | name box type | 12 mono | `text-xs font-mono` |
 | `fx` cell | 36 wide, 11/16 semibold italic | `w-9`, `text-[11px] font-semibold italic` |
 | input | flex, 14/20 | Input default `sm:text-sm` |
@@ -134,6 +135,8 @@ surface; `fx` uses `#171717` (`XlsxFormulaBar.vue:547-596`).
 | `default` | A2 selected; controls enabled; Arial 11; General; Assumptions; 100 % | yes | yes |
 | `no-selection` | empty name box; style controls + formula input disabled | yes | yes |
 | `empty-cell` | E5 selected; empty name/formula value; placeholder | yes | yes |
+| `merge-pressed` | A1:B1 merged; Merge & Center pressed | yes | yes |
+| `pivot-fields-pressed` | Pivot fields `aria-pressed` | yes | N/A |
 | `appbar-menu` | workbook actions popup (reference 2 rows) | yes | 26 rows |
 | `font-family-open` | 5-item font popup, Arial checked | yes | yes |
 | `font-size-open` | 14-item size popup, `11 pt` checked | yes | labels omit ` pt` |
@@ -151,15 +154,18 @@ surface; `fx` uses `#171717` (`XlsxFormulaBar.vue:547-596`).
 | `name-box-focus` | name box focused | read-only | editable combobox |
 | `read-only` | all edit controls disabled | unknown | yes |
 
-State groups: **resting chrome**, **selection modes**, **select popups**,
-**menu popups**, **colour popup**, **formula/name-box interaction**.
+State groups: **resting chrome**, **selection modes**, **pressed buttons**,
+**select popups**, **menu popups**, **colour popup**, **formula/name-box
+interaction**.
 
 Capture axes, not states: 1440×900 and 390×844; light/dark; pointer vs
 `pointer: coarse` touch. `dark`, `390` and `touch` are not counted as states.
 
-There is no accepted pressed-toggle state. The reference `EditorToolbar` does
-not pass `pressed` to its vendored ToggleGroup items, so a click only leaves a
-hover; the old `bold-active`/`center-active` captures are withdrawn.
+There is no accepted ToggleGroup pressed state. The reference `EditorToolbar`
+does not pass `pressed` to its vendored ToggleGroup items, so a click only
+leaves a hover; the old `bold-active`/`center-active` captures are withdrawn.
+Button pressed states are accepted separately: `merge-pressed` and
+`pivot-fields-pressed` (reference only).
 
 ## 4. Prototype validation
 
@@ -174,7 +180,8 @@ light/dark, DPR 2.
 | 390 wrap | same chrome height and cluster breaks | same | same |
 
 The prototype models the resting chrome plus the no-selection and empty-cell
-formula states. It does not model pressed toggles, popups or the app-bar menu.
+formula states. It does not model the merge/pivot pressed surfaces, popups or
+the app-bar menu.
 
 The residual is text/icon anti-aliasing and a few icon glyph edges; row heights,
 cluster order, control widths, wrap points, formula group and border radii are
@@ -203,7 +210,7 @@ node tools/xlsx-study/compare.mjs
 |---|---|---|
 | app bar | `XlsxToolbar variant="editor"` | height/structure match; menu content differs |
 | format row | `XlsxEditorRibbon` | cluster order matches; menu items lack icons/labels, row density differs |
-| formula row | `XlsxFormulaBar variant="editor"` | 44 px vs 41 px |
+| formula row | `XlsxFormulaBar variant="editor"` | 44 px vs 41; subject group 34 content-box + 2 row rules |
 | app-bar menu | custom `xlsx-toolbar__menu` | 26 rows, 208×836 vs 2 rows, 160×66 |
 | custom number format | fixed five options | trigger `Number`; no `0.0000` row |
 | name box | editable combobox | reference input is read-only |

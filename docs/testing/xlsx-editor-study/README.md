@@ -18,7 +18,7 @@ component.
 | `../../docs/testing/xlsx-editor-learning-269.md` | corpus, passes, state graph, rejected assumptions, unknowns |
 | `../../docs/testing/xlsx-editor-study/spec.md` | semantic tree, constraints, tokens, states |
 | `../../docs/testing/xlsx-editor-study/gap-report.md` | subject findings and old-audit comparison |
-| `../../docs/testing/xlsx-editor-study/captures/` | 228 state captures + comparison sheets + logs |
+| `../../docs/testing/xlsx-editor-study/captures/` | 246 state captures + comparison sheets + logs |
 
 ## Study routes
 
@@ -80,7 +80,8 @@ divergence.
 
 ## State ids
 
-`default`, `no-selection`, `empty-cell`, `appbar-menu`,
+`default`, `no-selection`, `empty-cell`, `merge-pressed`,
+`pivot-fields-pressed`, `appbar-menu`,
 `font-family-open`, `font-size-open`, `number-format-open`,
 `number-format-custom-open`, `sheet-select-open`, `merge-menu-open`,
 `border-menu-open`, `border-color-open`, `alignment-menu-open`,
@@ -103,6 +104,8 @@ editor read-only state). Spec implements `default`, `no-selection` and
   custom-format cell, empty cell and no-selection states are fixture data.
 - `bold-active` / `center-active` were withdrawn: the reference ToggleGroup is
   static and the editor does not pass `pressed`, so clicks only produced hover.
+  `merge-pressed` and `pivot-fields-pressed` are the accepted Button pressed
+  states; the Pivot fields state is reference-only.
 - Captures freeze animations; starting/ending frames are not reviewed.
 - The color-picker and native zoom-select open states are not visually
   comparable; see the unknown registry.

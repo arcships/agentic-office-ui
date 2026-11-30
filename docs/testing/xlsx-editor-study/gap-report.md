@@ -9,10 +9,10 @@ Reference: upstream `EditorToolbar` in
 mounted in the full `XlsxEditorPreview`.
 
 The study stage is a fixed 1200 px chrome width at 1440 and the natural 390 px
-width at mobile. The demo route uses 1406 px at 1440 (`.page` max-width 1440 +
-17 px padding); both widths wrap at the same cluster boundary (format row ends
-after the border control), so the findings are width-independent. Pixel sizes
-below are CSS px (image px ÷ 2 at DPR 2).
+width at mobile. The demo route is 1406 px at 1440 (`.page` max-width 1440 +
+17 px padding); **no 1406 capture was taken**, so this report does not assert
+the wrap at the product width. Pixel sizes below are CSS px (image px ÷ 2 at
+DPR 2).
 
 ## 0. Measurement correction
 
@@ -35,25 +35,23 @@ The old numbers are still visible in `clip.height`; they are not used again.
 | Viewport | App bar | Format row | Formula row | Stage |
 |---|---:|---:|---:|---:|
 | 1440 reference | 44 | 83 | 41 | 168 |
-| 1440 subject | 44 | 82 | 44 | 171 |
+| 1440 subject | 44 | 83 | 44 | 171 |
 | 390 reference | 44 | 249 | 41 | 334 |
-| 390 subject | 44 | 248 | 44 | 337 |
+| 390 subject | 44 | 249 | 44 | 337 |
 | 390 touch reference | 44 | 249 | 41 | 334 |
-| 390 touch subject | 45 | 260 | 44 | 350 |
+| 390 touch subject | 45 | 261 | 44 | 350 |
 
-The format-row rounding (F0) leaves a 1 px gap before the formula row, so the
-net chrome delta is the 3 px formula row (F1). Touch adds 16 px to the subject
-(F10).
+The format rows are identical at every viewport. The closed-chrome delta is
+only the 3 px formula row (F1). Touch adds 16 px to the subject (F10).
 
 ## 2. Findings
 
-### F0. Format row is 82 px, reference 83 px, with a 1 px gap after it
+### F0. Format row is identical (83 / 249 / 261)
 
-The subject's wrapped row is one pixel shorter at every tested width. The
-cluster order and wrap points match; this is row box rounding, not a missing
-control. The next row starts at 151 in both trees, so the missing pixel appears
-as a 1 px gap between the format row and formula row. Net chrome height is
-therefore driven by F1, not by this rounding.
+`getBoundingClientRect()` measures the same format row on both sides: 83 px at
+1440, 249 px at 390 and 261 px at touch 390. Earlier computed-height values are
+withdrawn; the rect values are authoritative. The format rows are identical;
+the formula row is the only +3 (F1).
 
 Capture: [reference](captures/reference/1440x900/light/default.png) vs
 [subject](captures/subject/1440x900/light/default.png).
@@ -229,7 +227,7 @@ vs [subject](captures/subject/1440x900/light/sheet-select-open.png).
 - Subject is 28/32 in the same closed states, but under coarse pointer its
   icon buttons get `min-height/min-width: 44px` (`XlsxToolbar.vue:909-913`) and
   the zoom select 44 px (`XlsxZoomCluster.vue:217-225`).
-- Chrome growth breakdown at 390: **44/248/44 → 45/260/44**
+- Chrome growth breakdown at 390: **44/249/44 → 45/261/44**
   (app bar +1, format row +12, formula +0 = **+13**). Against the reference
   44/249/41, total delta is **+16** = formula +3 (F1) + touch +13.
 
@@ -301,7 +299,7 @@ value and blurring (`XlsxFormulaBar.vue:467-477, 499-502`). Both captures are in
 
 - **No selection:** both sides show an empty name box and a disabled formula
   input with the placeholder; style controls are disabled (reference 17
-  disabled controls, subject 18). Row geometry matches except F0/F1. The name
+  disabled controls, subject 18). Row geometry matches except F1. The name
   box difference remains F13.
 - **Empty cell:** both sides show `E5` and the placeholder
   "Select a cell, then enter a value or formula". Reference has 3 disabled
@@ -314,22 +312,28 @@ value and blurring (`XlsxFormulaBar.vue:467-477, 499-502`). Both captures are in
 
 Captures: `no-selection.png`, `empty-cell.png`, `read-only.png`.
 
-### F16. Pressed toggle states withdrawn
+### F16. ToggleGroup pressed withdrawn; Button pressed states captured
 
 The first version claimed `bold-active` and `center-active`. Those were hover,
-not pressed: clicks left the button under the pointer and the reference has no
-pressed attribute.
+not pressed: the reference `EditorToolbar` passes `value` to `ToggleGroup` but
+its `ToggleGroupItem`s do not receive a `pressed` prop
+(`xlsx-editor.tsx:1957-2023`), and the vendored ToggleGroup is a static adapter
+that ignores the group value (`upstream/components/ui/toggle.tsx:7-15`).
+Clicking Bold cannot set `data-pressed`; `capture-log` `activeToggles` was empty
+for both old captures. Those two states and their spec claims are removed.
 
-`EditorToolbar` passes `value` to `ToggleGroup` but its `ToggleGroupItem`s do
-not receive a `pressed` prop (`xlsx-editor.tsx:1957-2023`), and the vendored
-ToggleGroup is a static adapter that ignores the group value
-(`upstream/components/ui/toggle.tsx:7-15`). Clicking Bold therefore cannot set
-`data-pressed`; `capture-log` `activeToggles` was empty for both old captures.
+Other pressed surfaces are reachable and now captured:
 
-The two states and every spec claim that relied on them are removed. The
-subject's `OfficeToggle` can render a pressed state, but there is no reference
-interaction to compare; the visual pressed token remains an unknown until a
-reference fixture with `pressed` is built.
+- **Merge & Center**, with the fixture's A1:B1 merged region and A1 selected.
+  Reference `activeToggles` is `["Merge & Center", "Merge cells options"]`;
+  subject is `["Merge & Center"]` (`aria-pressed` on the main button). Both
+  captures show the pressed surface; this is `merge-pressed`.
+- **Pivot fields**, reference only. Clicking sets `aria-pressed=true`;
+  `activeToggles` is `["Pivot fields"]`. The subject button emits a host event
+  and has no local open state, so it is N/A in `pivot-fields-pressed`.
+
+Remaining pressed unknown: the B/I/U/S and alignment **ToggleGroup** states
+only.
 
 ## 3. What the old route-first audits missed
 
@@ -359,12 +363,12 @@ fields stay inside their row, not that the row is 41 px.
 `docs/design/xlsx-route-parity-242.md:68-75` claims menu states are covered;
 the committed evidence has only the six default captures and dialog/context
 artifacts. Its residual report (`:158-160`) lists format row 3.47/3.22 % and
-formula row 4.39/4.13 % but does not localize them; F0/F1/F3 explain them.
+formula row 4.39/4.13 % but does not localize them; F1/F3 explain them.
 
 ### What the corrected method adds
 
-- **228 captures**: 19 states × light/dark × 1440/390/touch, with reference
-  (18 states), subject (17) and spec (3); previews are not counted as states.
+- **246 captures**: 21 states × light/dark × 1440/390/touch, with reference
+  (20 states), subject (18) and spec (3); previews are not counted as states.
 - Measured popup boxes, not clips.
 - All state rows in one table, including color and border-color submenus,
   custom number format, no-selection, empty-cell, name-box focus and Escape.
@@ -379,20 +383,21 @@ Do not change product code in this task. If implementation is scheduled:
 
 1. F1 formula row: make the group border-box (32) and drop the bottom row rule
    → 41;
-2. F0 format row 1 px and F3 menu row density;
+2. F3 menu row density;
 3. menu content: F4 merge, F5 border/colour, F6 alignment, F7 ` pt`, F8 number
    icons;
 4. F9 sheet popup placement and width; F12 custom number row;
 5. F10 touch visual boxes and F13/F14 name-box/Escape interaction;
 6. F2 decide whether the host command catalog is a product extension outside
    the reference-shaped menu;
-7. F16 accept pressed-token mapping only after a reference fixture can render
-   it.
+7. F16 map only the remaining ToggleGroup pressed states; merge and pivot
+   pressed tokens are already captured.
 
 ## 5. Unknowns
 
-- Reference pressed toggle state (not reachable through the vendored
-  ToggleGroup).
+- Reference ToggleGroup pressed state for B/I/U/S and alignment (not
+  reachable through the vendored static ToggleGroup). Merge and pivot pressed
+  states are captured.
 - Reference read-only editor state.
 - Colour picker and zoom popups on the subject (native controls).
 - Empty/loading/error chrome outside the slice.

@@ -15,6 +15,7 @@ const controller = createXlsxStudyController({
   noSelection: state === "no-selection",
   emptyCell: state === "empty-cell",
   customNumberFormat: state === "number-format-custom-open",
+  mergePressed: state === "merge-pressed",
   readOnly: state === "read-only",
 });
 

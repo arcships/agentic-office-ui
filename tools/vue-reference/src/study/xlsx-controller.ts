@@ -47,6 +47,7 @@ export interface StudyState {
   noSelection?: boolean;
   emptyCell?: boolean;
   customNumberFormat?: boolean;
+  mergePressed?: boolean;
   readOnly?: boolean;
 }
 
@@ -73,6 +74,17 @@ export function createXlsxStudyController(state: StudyState = {}): XlsxViewerCon
     activeCellAddress = "E5";
     selectedValue = "";
     selection = { start: EMPTY_CELL, end: EMPTY_CELL };
+  } else if (state.mergePressed) {
+    activeCell = { col: 0, row: 0 };
+    activeCellAddress = "A1";
+    selectedValue = "Driver";
+    selection = { start: activeCell, end: activeCell };
+    sheets = sheets.map((entry, index) => index === 0
+      ? {
+          ...entry,
+          mergedRegions: [{ start: { row: 0, col: 0 }, end: { row: 0, col: 1 } }],
+        } as unknown as XlsxSheetData
+      : entry);
   } else if (state.customNumberFormat) {
     activeCell = CUSTOM_CELL;
     activeCellAddress = "B2";
