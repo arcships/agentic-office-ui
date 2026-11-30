@@ -13,7 +13,7 @@ the subject and reference pages share the same baseline.
 |---|---|---|
 | Popup width follows anchor width | `min-inline-size: var(--reka-select-trigger-width)` on the content | 320×411 desktop, 320×459 at 390 |
 | Popup height uses available height | `max-block-size: calc(var(--reka-select-content-available-height) + 7px)` | 805 px at 1440, 745 px at 390 for 36 items |
-| Scroll arrows and fade edges | up/down arrow nodes, 24 px tall, popover gradient, visible at the scroll edges | `scroll`, `scroll-bottom`; hover scrolls one row per 40 ms |
+| Scroll arrows and fade edges | up/down arrow nodes, 24 px tall, popover gradient, visible at the scroll edges | `scroll`, `scroll-bottom`; hover scrolls one row per 40 ms and clears the active row |
 | Checked item: check only | removed `[data-state="checked"]` background; item grid column 1 keeps the indicator | `checked` state |
 | Item density / grid | `grid-template-columns: 1rem minmax(0, 1fr)`, 4/16/4/8 padding, 28 px desktop / 32 px narrow | measured 28/32/32 |
 | Coarse hit target, no visual growth | 44 px transparent `::after` on the trigger; removed the 44 px visual trigger/item heights | trigger 36 px, item 32 px at 390 touch |

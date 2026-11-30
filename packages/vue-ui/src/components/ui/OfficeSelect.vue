@@ -268,6 +268,17 @@ function scrollByItem(direction: -1 | 1) {
 
 function startArrowScroll(direction: -1 | 1) {
   stopArrowScroll()
+  // The reference clears the active option when the pointer enters a scroll
+  // arrow; keeping focus inside the popup preserves Escape and keyboard use.
+  const content = elementOf(viewportRef.value)?.parentElement
+  const active = document.activeElement
+  if (
+    content &&
+    active instanceof HTMLElement &&
+    active.matches("[data-slot=select-item]")
+  ) {
+    content.focus({ preventScroll: true })
+  }
   arrowTimer = setInterval(() => scrollByItem(direction), 40)
 }
 

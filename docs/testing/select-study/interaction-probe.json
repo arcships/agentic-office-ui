@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T03:35:13.174Z",
+  "generatedAt": "2026-11-30T03:37:19.346Z",
   "results": [
     {
       "app": "reference",
@@ -1237,13 +1237,42 @@
           "expanded": "false",
           "triggerText": "Word document",
           "placeholder": null,
-          "popup": false,
-          "popupInfo": null,
-          "active": null,
-          "selected": null,
-          "focused": "select-trigger",
-          "disabled": [],
-          "scrollTop": null
+          "popup": true,
+          "popupInfo": {
+            "display": "flex",
+            "visibility": "visible",
+            "hidden": false,
+            "rect": {
+              "width": 313.89263916015625,
+              "height": 403.1558837890625
+            },
+            "attrs": {
+              "data-dismissable-layer": "",
+              "tabindex": "-1",
+              "class": "office-ui office-select__content",
+              "data-slot": "select-content",
+              "position": "popper",
+              "bodylock": "true",
+              "disableoutsidepointerevents": "true",
+              "id": "reka-select-content-v-0",
+              "role": "listbox",
+              "data-state": "closed",
+              "data-side": "bottom",
+              "data-align": "start",
+              "dir": "ltr",
+              "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
+            }
+          },
+          "active": "Word document",
+          "selected": "Word document",
+          "focused": "Word document",
+          "disabled": [
+            {
+              "text": "Legacy format",
+              "tabIndex": -1
+            }
+          ],
+          "scrollTop": 0
         }
       ]
     },
@@ -1263,8 +1292,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 320,
-              "height": 411
+              "width": 319.9906005859375,
+              "height": 410.9879150390625
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1367,8 +1396,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 319.9910888671875,
-              "height": 410.988525390625
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1728,8 +1757,8 @@
             "visibility": "visible",
             "hidden": false,
             "rect": {
-              "width": 319.990966796875,
-              "height": 410.9884033203125
+              "width": 320,
+              "height": 411
             },
             "attrs": {
               "data-dismissable-layer": "",
@@ -1876,9 +1905,9 @@
               "style": "box-sizing: border-box; --reka-select-content-transform-origin: var(--reka-popper-transform-origin); --reka-select-content-available-width: var(--reka-popper-available-width); --reka-select-content-available-height: var(--reka-popper-available-height); --reka-select-trigger-width: var(--reka-popper-anchor-width); --reka-select-trigger-height: var(--reka-popper-anchor-height); display: flex; flex-direction: column; outline: none; pointer-events: auto;"
             }
           },
-          "active": "Geist",
+          "active": null,
           "selected": "Geist",
-          "focused": "Geist",
+          "focused": "select-content",
           "disabled": [],
           "scrollTop": 168
         }
