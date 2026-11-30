@@ -13,20 +13,22 @@ Stage 1200×720 at 1440, 342×720 at 390; DPR 2. All sizes CSS px.
 | focus | 6 | 6/6 | **0.39 %** |
 | page-edit | 6 | 6/6 | **0.92 %** |
 | mode-view | 6 | 6/6 | **0.09 %** |
+| mode-sign | 6 | 2/6 | **4.77 %** |
+| mode-forms | 6 | 2/6 | **2.22 %** |
 | mode-redact | 6 | 2/6 | **1.75 %** |
 | left-open | 6 | 6/6 | **12.39 %** |
 | right-open | 6 | 2/6 | **2.34 %** |
 | search-open | 0 | 0/6 | size differs |
 | more-open | 0 | 0/6 | size differs |
-| properties-dialog | 0 | 0/6 | size differs |
-| shortcuts-dialog | 0 | 0/6 | size differs |
+| properties-dialog | 6 | 0/6 | card size differs |
+| shortcuts-dialog | 6 | 0/6 | card size differs |
 
-The **closed default is pixel-identical on all six axes** (0 changed pixels).
+The **closed default has 0 changed pixels at the 1% fuzz threshold on all six axes**.
 Focus, page edit and view mode are near parity.
 
 ## 2. Measured deltas
 
-### D1. Default toolbar + ribbon are exact
+### D1. Default toolbar + ribbon: 0 changed at 1% fuzz
 
 Reference and subject both measure:
 
@@ -97,25 +99,38 @@ Subject: hidden native `<select>` (`PdfEditor.vue:561-579`) with Fit width /
 Fit page + 9 presets. There is no Automatic mode and no page popup. `zoom-open`
 is therefore reference-only; subject state is not applicable.
 
-### D8. Dialogs do not share a layout
+### D8. Dialogs: both have a backdrop, cards differ
 
-- Reference properties: **512×699** card centred in the editor with a full
-  form (title, author, subject, keywords, creator, producer, details).
-- Subject properties: **1200×720** full-viewer overlay with three fields.
-- Reference shortcuts: **448×670** card; subject is the same full overlay.
+Subject markup is `.pdf-editor-dialog` (full-editor backdrop) plus
+`.pdf-editor-dialog__card` (`width: min(420px, 100%)`). The first capture
+mistakenly measured the backdrop as the dialog; the table above now measures
+the card.
 
-Both subject dialogs are `role=dialog` over the whole editor; there is no
-backdrop card. This is a deliberate simplification but not parity.
+- Reference properties: **512×699** card with a full form (title, author,
+  subject, keywords, creator, producer, details).
+- Subject properties: **420×202** card with three rows (File, Pages, Author);
+  **310 wide** at 390.
+- Reference shortcuts: **448×670** card with the shortcut list.
+- Subject shortcuts: **420×236** card, **310 wide** at 390.
 
-### D9. Redact mode opens a rail
+The real deltas are card width (420 vs 512/448), height, and field content; the
+subject does have a modal backdrop and rounded card.
 
-Reference and subject both show the **336×627** right rail in redact mode.
-Desktop diff is 0.93/2.56 % (panel content); at 390 the same 1 px clip-width
-issue prevents a pair.
+### D9. Sign, Forms and Redact modes open rails
+
+All three modes show the **336×627** right rail on both sides. Desktop diffs:
+
+- Sign: **3.81 / 5.73 %** (signature empty state, "Create signature" action,
+  icon tabs vs text tabs/placeholder);
+- Forms: **1.41 / 3.03 %**;
+- Redact: **0.93 / 2.56 %**.
+
+At 390 the reference panel is 335 wide vs subject 336, so the same 1 px
+clip-width difference prevents mobile pairing.
 
 ### D10. Mode view
 
-The view ribbon is nearly identical: 0.38/0.55 % desktop, 0.08/0.09 % at 390,
+The view ribbon nearly matches: 0.38/0.55 % desktop, 0.08/0.09 % at 390,
 0.00 % touch light. The subject renders static "Single page"/"Scroll down"
 labels instead of selects, but the resting pixels match.
 
@@ -123,9 +138,9 @@ labels instead of selects, but the resting pixels match.
 
 ### #250 route audit
 
-`pdf-editor-route-parity-250.md` reports **0.011–0.028 % chrome diff** and
+`pdf-editor-route-parity-250.md` reports **0.010–0.028 % chrome diff** and
 concludes the default route is 1:1. That is accurate for the resting
-toolbar/ribbon and is reproduced here as **0.00 %**. It does not cover:
+toolbar/ribbon and is reproduced here as **0.00 % changed pixels at 1% fuzz**. It does not cover:
 
 - focus/tooltip;
 - page-edit transition;
@@ -168,7 +183,9 @@ Panels/popovers/dialogs are outside the prototype by design.
 1. Portal the search and More popovers; clipping makes both unusable.
 2. Render real page thumbnails and use icon tabs in the left rail.
 3. Align the right rail empty state and icon tabs; 1 px clip delta at 390.
-4. Use a modal card for properties/shortcuts, not a full-viewer overlay.
+4. Widen the dialog cards from 420 to the reference 512 (properties) / 448
+   (shortcuts) and restore the missing fields and shortcut rows; keep the
+   existing backdrop.
 5. Add the page number to the page button's accessible name.
 6. Either add Automatic to the zoom options or document the native delta.
 7. Add a focus tooltip if reference focus feedback is required.

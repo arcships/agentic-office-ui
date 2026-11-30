@@ -15,7 +15,7 @@ const APPS = {
   subject: dir("tools/vue-reference/dist", "/pdf-editor-study.html"),
   spec: dir("tools", "/pdf-chrome/spec/index.html"),
 };
-const ALL_STATES = ["default", "focus", "left-open", "right-open", "search-open", "more-open", "zoom-open", "page-edit", "properties-dialog", "shortcuts-dialog", "mode-view", "mode-redact"];
+const ALL_STATES = ["default", "focus", "left-open", "right-open", "search-open", "more-open", "zoom-open", "page-edit", "properties-dialog", "shortcuts-dialog", "mode-view", "mode-sign", "mode-forms", "mode-redact"];
 const REFERENCE_STATES = new Set(ALL_STATES);
 const SUBJECT_STATES = new Set(ALL_STATES.filter((s) => s !== "zoom-open"));
 const SPEC_STATES = new Set(["default", "focus", "mode-view"]);
@@ -45,7 +45,8 @@ const CLIP_SCRIPT = () => {
   const ribbon = document.querySelector("[data-slot=pdf-editor-ribbon], .pdf-editor-ribbon");
   const panel = document.querySelector("[data-slot=pdf-editor-left-panel], [data-slot=pdf-editor-right-panel]");
   const popup = [...document.querySelectorAll("[data-slot=popover-content], [data-slot=select-popup], [data-slot=select-content], .office-select__content, [role=menu], [role=search], .pdf-editor-popover")].filter(visible)[0];
-  const dialog = [...document.querySelectorAll("[role=dialog]")].filter(visible).sort((a, b) => b.getBoundingClientRect().width * b.getBoundingClientRect().height - a.getBoundingClientRect().width * a.getBoundingClientRect().height)[0];
+  const dialogCard = [...document.querySelectorAll(".pdf-editor-dialog__card")].filter(visible)[0];
+  const dialog = dialogCard ?? [...document.querySelectorAll("[role=dialog]")].filter(visible).sort((a, b) => b.getBoundingClientRect().width * b.getBoundingClientRect().height - a.getBoundingClientRect().width * a.getBoundingClientRect().height)[0];
   let rects;
   if (dialog) rects = [dialog];
   else if (panel) rects = [panel];
@@ -103,6 +104,8 @@ async function applyState(page, app, state) {
   else if (state === "page-edit") await clickFirst(page, ['[aria-label^="Current page"]', '.pdf-editor-page__input']);
   else if (state === "zoom-open") await page.locator('[aria-label="Zoom level"]').click();
   else if (state === "mode-view") await clickFirst(page, ['[aria-label="View"]', 'button[title="View"]']);
+  else if (state === "mode-sign") await clickFirst(page, ['[aria-label="Sign"]', 'button[title="Sign"]']);
+  else if (state === "mode-forms") await clickFirst(page, ['[aria-label="Forms"]', 'button[title="Forms"]']);
   else if (state === "mode-redact") await clickFirst(page, ['[aria-label="Redact"]', 'button[title="Redact"]']);
   else if (state === "more-open" || state === "properties-dialog" || state === "shortcuts-dialog") {
     await page.locator('button[aria-label="More actions"]').click();

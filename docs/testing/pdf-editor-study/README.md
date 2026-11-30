@@ -10,13 +10,13 @@ Study only. No product implementation.
 
 | Path | Purpose |
 |---|---|
-| `capture.mjs` | serves reference/subject/spec, drives 12 states, writes screenshots + runtime evidence |
+| `capture.mjs` | serves reference/subject/spec, drives 14 states, writes screenshots + runtime evidence |
 | `compare.mjs` | pairs reference/subject/spec; writes `captures/gap-report.json` / `comparison.md` |
 | `spec/index.html` | simplified toolbar + ribbon prototype (default/focus/mode-view) |
 | `../../docs/testing/pdf-editor-learning-285.md` | corpus, passes, state graph, old-audit report, unknowns |
 | `../../docs/testing/pdf-editor-study/spec.md` | semantic tree, constraints, states, subject mapping |
 | `../../docs/testing/pdf-editor-study/gap-report.md` | measured deltas and old-audit gaps |
-| `../../docs/testing/pdf-editor-study/captures/` | 156 captures + comparison sheets + logs |
+| `../../docs/testing/pdf-editor-study/captures/` | 180 captures + comparison sheets + logs |
 
 ## Routes
 
@@ -52,10 +52,10 @@ node tools/pdf-chrome/capture.mjs \
 
 States: `default`, `focus`, `left-open`, `right-open`, `search-open`,
 `more-open`, `zoom-open`, `page-edit`, `properties-dialog`,
-`shortcuts-dialog`, `mode-view`, `mode-redact`.
+`shortcuts-dialog`, `mode-view`, `mode-sign`, `mode-forms`, `mode-redact`.
 
-- Reference: 12 states.
-- Subject: 11 (`zoom-open` is a native select, not capturable).
+- Reference: 14 states.
+- Subject: 13 (`zoom-open` is a native select, not capturable).
 - Spec: `default`, `focus`, `mode-view`.
 - Focus is keyboard Tab to the Pages sidebar.
 - Panels are opened from the Pages/Details toolbar buttons.
@@ -82,11 +82,11 @@ PNGs for paired states.
   unknown / not applicable.
 - Subject `search-open` and `more-open` are clipped by the toolbar viewport:
   captures show the ribbon where the popup should be. This is a finding.
-- Dialogs are not pixel-paired: the subject uses a full-viewer overlay.
+- Dialogs are not pixel-paired: the subject uses a 420 px card over a backdrop; reference cards are 512 / 448 wide.
 - Right panel at 390 differs by 1 px in clip width, so pixel comparison pairs
   desktop only.
 - Toolbar hover, selection/annotation menus, print/security/signature/capture
   dialogs and fullscreen are not captured. Explicit unknowns.
 - Disabled/loading states are not captured; the matrix waits for ready.
 - The spec covers the closed toolbar/ribbon and view mode only; panels,
-  popovers and dialogs are reference-harness states.
+  popovers, dialogs and Sign/Forms modes are reference-harness states.

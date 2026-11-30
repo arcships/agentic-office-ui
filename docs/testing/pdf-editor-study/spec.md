@@ -47,7 +47,7 @@ PDFEditor
 | more menu | 240×510 (1440) | 240×614 (390) | nine groups |
 
 Reference toolbar/ribbon measured 1200×48 and 1200×45 at 1440; 342×97 and
-342×49 at 390. Subject is identical at rest.
+342×49 at 390. Subject has no changed pixels at the 1% fuzz threshold at rest.
 
 ## 3. States
 
@@ -61,9 +61,11 @@ Reference toolbar/ribbon measured 1200×48 and 1200×45 at 1440; 342×97 and
 | `more-open` | file/download/print/layout menu | 240×510 | clipped; not visible | no |
 | `zoom-open` | zoom Select | 139×390 / 150×442 | native `<select>` | no |
 | `page-edit` | page button becomes input | yes | always input | no |
-| `properties-dialog` | document properties | 512×699 card | 1200×720 overlay | no |
-| `shortcuts-dialog` | keyboard shortcuts | 448×670 card | 1200×720 overlay | no |
+| `properties-dialog` | document properties | 512×699 card | 420×202 card | no |
+| `shortcuts-dialog` | keyboard shortcuts | 448×670 card | 420×236 card | no |
 | `mode-view` | view ribbon | yes | yes | yes |
+| `mode-sign` | sign ribbon + signatures rail | 336×627 | 336×627 | no |
+| `mode-forms` | forms ribbon + forms rail | 336×627 | 336×627 | no |
 | `mode-redact` | redact ribbon + right rail | 336×627 | 336×627 | no |
 
 Axes: 1440/390, light/dark, pointer/touch.
@@ -82,7 +84,7 @@ Desktop light: 2.05 / 2.46 / 1.89 %. Desktop dark: 3.07 / 3.43 / 2.93 %.
 390 light: 1.87 / 2.75 / 2.10 %. 390 dark: 2.87 / 3.80 / 3.10 %.
 
 Residual is icon shape/AA and simplified ribbon spacing. Heights and all six
-axes match exactly.
+all six axes have identical dimensions (not a byte comparison).
 
 The spec intentionally does not score panels, popovers or dialogs: the rail and
 page content dominate, and subject popovers are clipped.
@@ -91,15 +93,15 @@ page content dominate, and subject popovers are clipped.
 
 | Spec element | Subject today | Delta |
 |---|---|---|
-| toolbar | `.pdf-editor-toolbar` | **pixel-identical** to reference at all six axes |
-| ribbon | `.pdf-editor-ribbon` | pixel-identical at rest |
+| toolbar | `.pdf-editor-toolbar` | **0 changed pixels at 1% fuzz** on all six axes |
+| ribbon | `.pdf-editor-ribbon` | 0 changed pixels at 1% fuzz at rest |
 | page label | `Current page. Edit page number` | reference includes the page number |
 | zoom | native `<select>` | reference Base UI select; no open state |
 | left rail | tabs text + numeric boxes | reference icon tabs + rendered thumbnails |
 | right rail | text tabs + document list | reference icon tabs + empty-state card |
 | search | clipped by toolbar viewport | reference popover overlays the ribbon |
 | More menu | clipped by toolbar viewport | reference dropdown overlays the page |
-| properties dialog | full-viewer overlay | reference 512×699 card |
-| shortcuts dialog | full-viewer overlay | reference ~448×670 card |
+| properties dialog | 420×202 card (310 wide at 390) | reference 512×699 card |
+| shortcuts dialog | 420×236 card (310 wide at 390) | reference 448×670 card |
 | redact mode | right redactions rail | same dimensions; content differs |
 | focus | ring only | reference adds "Pages sidebar" tooltip |

@@ -13,7 +13,7 @@ Follows the #264 full-corpus/state/spec method.
 | `tools/pdf-chrome/spec/index.html` | simplified toolbar/ribbon prototype |
 | `tools/extend-reference/src/study/PdfEditorStudy.tsx` | reference route |
 | `tools/vue-reference/src/study/PdfEditorStudy.vue` | subject route |
-| `tools/pdf-chrome/capture.mjs` | 156-capture matrix |
+| `tools/pdf-chrome/capture.mjs` | 180-capture matrix |
 | `docs/testing/pdf-editor-study/captures/` | captures, comparison, evidence |
 
 ## 1. Scope
@@ -26,7 +26,7 @@ The slice is the PDF **editor chrome**:
 - left rail (thumbnails/outline/files/pages), right rail (properties/comments);
 - search popover, More menu, zoom popup;
 - page-number edit;
-- properties/shortcuts dialogs;
+- properties/shortcuts cards;
 - View and Redact modes;
 - dark/390/touch.
 
@@ -35,18 +35,18 @@ signature/print/security flows, fullscreen.
 
 ## 2. Verdict
 
-The resting editor chrome is **pixel-identical**:
+The resting editor chrome has **0 changed pixels at the 1% fuzz threshold**:
 
 - toolbar 1200×48 / 342×97; ribbon 1200×45 / 342×49;
 - all control positions match within 1 px;
-- **0 changed pixels** for default at 1440, 390 and touch, light and dark.
+- **0 changed pixels at 1% fuzz** for default at 1440, 390 and touch, light and dark.
 
 Near-parity states:
 
 - focus: 0.18–0.45 % (reference adds a "Pages sidebar" tooltip);
 - page edit: 0.35–0.95 %;
 - view mode: 0.08–0.55 %;
-- redact mode rail: 0.93–2.56 % (desktop).
+- Sign mode rail: 3.81–5.73 % desktop; Forms 1.41–3.03 %; Redact 0.93–2.56 %.
 
 The real gaps:
 
@@ -57,8 +57,9 @@ The real gaps:
 - **Search and More popovers are clipped**: they live inside the horizontally
   scrolling toolbar viewport with `overflow-y:hidden`, so the popover/menu is
   invisible and the screenshot shows the ribbon. Reference portals them.
-- **Dialogs:** subject uses a full-viewer 1200×720 overlay; reference uses a
-  512×699 properties card and a ~448×670 shortcuts card.
+- **Dialogs:** both use a backdrop. Subject cards are 420×202 / 420×236;
+  reference cards are 512×699 / 448×670. The real gap is width, height and
+  field/shortcut content.
 - **Zoom:** subject uses a native `<select>`; reference has a 139×390 /
   150×442 Base UI popup with Automatic mode.
 
@@ -114,7 +115,7 @@ Key constants:
 | `docs/components/pdf-chrome.md` | 204 | `0a29835745ae` |
 | L1 `pdf-toolbar` | 40 PNG | 5 states × 4 × 2 |
 | L1 `pdf-sidebar` | 24 PNG | 3 states × 4 × 2 |
-| new chrome captures | 156 | 12 states; ref 72 / subject 66 / spec 18 |
+| new chrome captures | 180 | 14 states; ref 84 / subject 78 / spec 18 |
 
 Fixture: `sample.pdf`, 4652 bytes, sha `76e533d35599`, 4 pages.
 
@@ -154,12 +155,12 @@ horizontally (scroll area).
 
 - L1 `pdf-toolbar`: 40/40, `PdfViewerToolbar` only.
 - L1 `pdf-sidebar`: 24/24, viewer thumbnail rail only.
-- #250 route report: 0.011–0.028 % chrome, default state only.
+- #250 route report: 0.010–0.028 % chrome, default state only.
 - No L1 editor surface; no state matrix; no popover/dialog captures.
 
 ### Pass 5 — runtime
 
-156 captures. Default is exact; focus/page-edit/view are near; panels and
+180 captures. Default has 0 changed pixels at 1% fuzz; focus/page-edit/view are near; panels and
 dialogs diverge; search/More are clipped; zoom is native.
 
 ### Pass 6 — harness corrections
@@ -211,8 +212,10 @@ PDFEditor
 | more-open | `:3523-3686`; menu | ref 240×510/614; subject clipped |
 | zoom-open | `:1387-1454`; select | ref 139×390/150×442; subject native |
 | page-edit | `:1303-1385`; input | 0.35–0.95 % |
-| properties-dialog | `pdf-editor-dialogs.tsx`; dialog | ref 512×699; subject full overlay |
-| shortcuts-dialog | dialogs; dialog | ref ~448×670; subject full overlay |
+| properties-dialog | `pdf-editor-dialogs.tsx`; card | ref 512×699; subject 420×202 |
+| shortcuts-dialog | dialogs; card | ref 448×670; subject 420×236 |
+| mode-sign | `:3084-3139`; rail | 336×627; 3.81/5.73 % |
+| mode-forms | `:3140-3203`; rail | 336×627; 1.41/3.03 % |
 | mode-view | `:2936-3020`; ribbon | 0.08–0.55 % |
 | mode-redact | `:3204-3288`; rail | 0.93–2.56 % desktop |
 
@@ -236,14 +239,14 @@ Axes: 1440/390, light/dark, pointer/touch.
 | Assumption | Why it failed | Evidence |
 |---|---|---|
 | "L1 64/64 covers the editor." | Toolbar/sidebar are viewer surfaces; no editor rail/search/dialog. | manifests |
-| "#250 chrome 0.011 % proves all states." | Default only; no panels/popovers/dialogs. | route report |
+| "#250 chrome 0.010–0.028 % proves all states." | Default only; no panels/popovers/dialogs. | route report |
 | "Panels only need width." | Same 224/336 boxes; content differs 2–26 %. | panel captures |
 | "Search/More are ordinary popovers." | Both are clipped by the toolbar viewport and invisible. | screenshots + CSS |
-| "Dialogs share a card layout." | Subject uses full-viewer overlays. | captures |
+| "Dialogs share a card layout." | Subject 420-wide cards vs 512/448; field content differs. | captures |
 | "Zoom select is equivalent." | Native select; no Automatic, no popup. | source |
 | "Left rail is the viewer sidebar." | Editor rail has four tabs; reference thumbnails vs subject boxes. | captures |
 | "Right rail is properties." | Reference empty state vs subject document list. | captures |
-| "Focus is identical." | Reference tooltip; subject ring only. | focus captures |
+| "Focus is the same." | Reference tooltip; subject ring only. | focus captures |
 | "Page edit is a state change." | Subject input is always present/transparent. | source |
 
 ## 8. Unknown registry
@@ -262,7 +265,7 @@ Axes: 1440/390, light/dark, pointer/touch.
 
 ## 9. What old route-first audits missed
 
-1. **#250 chrome gate is one state.** 0.011 % default says nothing about
+1. **#250 chrome gate is one state.** 0.010–0.028 % default says nothing about
    panels, menus, dialogs, focus, page edit or modes.
 2. **L1 toolbar is the viewer row**, not the editor toolbar.
 3. **L1 sidebar is viewer thumbnails**, not the editor's four-tab rail.
@@ -286,13 +289,13 @@ Axes: 1440/390, light/dark, pointer/touch.
 **Cost**
 
 - 4315-line editor + 1780-line subject + EmbedPDF plugin graph; 25k lines read.
-- PDFium loading adds ~5 s per state; 156 captures.
+- PDFium loading adds ~5 s per state; 180 captures.
 - Popovers inside the toolbar viewport forced a dedicated clipping finding.
 
 **Stop condition**
 
 - Corpus: satisfied for the chrome slice; named unknowns remain.
-- Model: 12 states with runtime evidence.
+- Model: 14 states with runtime evidence.
 - Spec: closed toolbar/ribbon 6/6 axes.
 - No product code; no G3/G4.
 
@@ -323,6 +326,8 @@ node tools/pdf-chrome/compare.mjs
 | search | [reference](pdf-editor-study/captures/reference/1440x900/light/search-open.png) / [subject](pdf-editor-study/captures/subject/1440x900/light/search-open.png) |
 | More | [reference](pdf-editor-study/captures/reference/1440x900/light/more-open.png) / [subject](pdf-editor-study/captures/subject/1440x900/light/more-open.png) |
 | properties | [reference](pdf-editor-study/captures/reference/1440x900/light/properties-dialog.png) / [subject](pdf-editor-study/captures/subject/1440x900/light/properties-dialog.png) |
+| mode sign | [reference](pdf-editor-study/captures/reference/1440x900/light/mode-sign.png) / [subject](pdf-editor-study/captures/subject/1440x900/light/mode-sign.png) |
+| mode forms | [reference](pdf-editor-study/captures/reference/1440x900/light/mode-forms.png) / [subject](pdf-editor-study/captures/subject/1440x900/light/mode-forms.png) |
 | mode view | [reference](pdf-editor-study/captures/reference/1440x900/light/mode-view.png) |
 | comparison | [comparison.md](pdf-editor-study/captures/comparison.md) |
 | gap report | [gap-report.md](pdf-editor-study/gap-report.md) |

@@ -12,7 +12,7 @@ const entries = new Map(log.entries.map((e) => [`${e.app}|${e.viewport}|${e.them
 const states = [...new Set(log.entries.map((e) => e.state))];
 const viewports = [...new Set(log.entries.map((e) => e.viewport))];
 const themes = [...new Set(log.entries.map((e) => e.theme))];
-const PAIR_STATES = new Set(["default", "focus", "left-open", "right-open", "search-open", "more-open", "page-edit", "properties-dialog", "shortcuts-dialog", "mode-view", "mode-redact"]);
+const PAIR_STATES = new Set(["default", "focus", "left-open", "right-open", "search-open", "more-open", "page-edit", "properties-dialog", "shortcuts-dialog", "mode-view", "mode-sign", "mode-forms", "mode-redact"]);
 function identify(file) { const [width, height] = execFileSync("identify", ["-format", "%w %h", file], { encoding: "utf8" }).trim().split(" ").map(Number); return { width, height }; }
 function metric(reference, other, flag) {
   const args = ["compare", "-metric", flag];

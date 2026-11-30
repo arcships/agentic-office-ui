@@ -1,6 +1,6 @@
 # PDF editor chrome — automated comparison
 
-Generated 2026-11-30T19:37:42.457Z. Source: `capture-log.json`.
+Generated 2026-11-30T19:56:48.711Z. Source: `capture-log.json`.
 
 RMSE/changed pixels are computed only when captures have identical dimensions.
 
@@ -15,9 +15,11 @@ RMSE/changed pixels are computed only when captures have identical dimensions.
 | search-open | 6 | 0/6 | — | — | 196, 204 | 236, 252 |
 | more-open | 6 | 0/6 | — | — | 592 | 1020, 1228 |
 | page-edit | 6 | 6/6 | 8.03% | 0.92% | 218, 324 | 218, 324 |
-| properties-dialog | 6 | 0/6 | — | — | 1472 | 1430, 1564 |
-| shortcuts-dialog | 6 | 0/6 | — | — | 1472 | 1370, 1372 |
+| properties-dialog | 6 | 0/6 | — | — | 436, 444 | 1430, 1564 |
+| shortcuts-dialog | 6 | 0/6 | — | — | 504, 512 | 1370, 1372 |
 | mode-view | 6 | 6/6 | 0.83% | 0.09% | 218, 324 | 218, 324 |
+| mode-sign | 6 | 2/6 | 19.53% | 4.77% | 1180, 1286 | 1180, 1286 |
+| mode-forms | 6 | 2/6 | 11.90% | 2.22% | 1180, 1286 | 1180, 1286 |
 | mode-redact | 6 | 2/6 | 10.82% | 1.75% | 1180, 1286 | 1180, 1286 |
 
 ## Reference vs simplified spec
