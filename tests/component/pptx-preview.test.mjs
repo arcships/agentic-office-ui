@@ -1054,14 +1054,50 @@ test("PptxViewer can match the upstream closed-sidebar lean toolbar", async () =
     () => findByTestId(mounted.root, "pptx-viewer")?.props["data-state"] === "ready",
     "PPTX ready state",
   );
-  // Upstream keeps the thumbnail toggle in the row but starts it closed, and
-  // the resting toolbar ends at the zoom controls (no `...` menu).
+  // Upstream keeps the thumbnail toggle in the row but starts it closed. The
+  // default `...` menu is the upstream Download/Upload pair; host extras stay
+  // absent until their props opt in.
   assert.ok(findByTestId(mounted.root, "pptx-sidebar-toggle"));
   assert.equal(findByTestId(mounted.root, "pptx-sidebar"), undefined);
-  assert.equal(findByTestId(mounted.root, "pptx-actions"), undefined);
+  findByTestId(mounted.root, "pptx-actions").props.onClick();
+  await vue.nextTick();
+  assert.ok(findByTestId(mounted.root, "pptx-download"), "Download is in the default actions menu");
+  assert.ok(findByTestId(mounted.root, "pptx-upload"), "Upload is in the default actions menu");
+  assert.equal(findByTestId(mounted.root, "pptx-view-mode-sorter"), undefined);
+  assert.equal(findByTestId(mounted.root, "pptx-notes-toggle"), undefined);
   assert.ok(findByTestId(mounted.root, "pptx-previous-slide"));
   assert.ok(findByTestId(mounted.root, "pptx-next-slide"));
   assert.ok(findByTestId(mounted.root, "pptx-zoom-select"));
+  mounted.app.unmount();
+  assert.deepEqual(mounted.warnings, []);
+});
+
+test("PptxViewer defaults to the closed upstream chrome with file actions only", async () => {
+  const { session } = createSession({ document: documentWithSlides(3) });
+  const mounted = await mount(PptxViewer, {
+    source: new Uint8Array([1]),
+    sessionFactory: () => session,
+    locale: "en",
+  });
+  await waitFor(
+    () => findByTestId(mounted.root, "pptx-viewer")?.props["data-state"] === "ready",
+    "PPTX ready state",
+  );
+  assert.equal(findByTestId(mounted.root, "pptx-sidebar"), undefined, "the rail starts closed");
+  findByTestId(mounted.root, "pptx-actions").props.onClick();
+  await vue.nextTick();
+  assert.ok(findByTestId(mounted.root, "pptx-download"));
+  assert.ok(findByTestId(mounted.root, "pptx-upload"));
+  for (const testId of [
+    "pptx-view-mode-single",
+    "pptx-view-mode-sorter",
+    "pptx-view-mode-present",
+    "pptx-notes-toggle",
+    "pptx-toolbar-fullscreen",
+    "pptx-search-toggle",
+  ]) {
+    assert.equal(findByTestId(mounted.root, testId), undefined, `${testId} is host opt-in`);
+  }
   mounted.app.unmount();
   assert.deepEqual(mounted.warnings, []);
 });
@@ -1074,14 +1110,15 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
     sessionFactory: () => session,
     showSearch: false,
     locale: "zh-CN",
+    defaultSidebarOpen: true,
   });
   await waitFor(
     () => findByTestId(mounted.root, "pptx-viewer")?.props["data-state"] === "ready",
     "PPTX ready state",
   );
-  // 960x540 slide at the upstream 127px thumbnail width => 119.44px rows.
+  // 960x540 slide at the upstream 127px thumbnail width => 119px rows.
   const sidebar = findByTestId(mounted.root, "pptx-sidebar");
-  assert.equal(sidebar.props.style["--pptx-thumbnail-item-height"], "119.44px");
+  assert.equal(sidebar.props.style["--pptx-thumbnail-item-height"], "119px");
 
   const initial = thumbnails(mounted.root);
   assert.equal(initial.length, 13, "only the visible window plus overscan may mount");
@@ -1089,7 +1126,7 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
   assert.equal(initial.at(-1).props["data-pptx-thumbnail-index"], 12);
   const initialSpacers = nodesWithClass(mounted.root, "pptx-viewer__sidebar-spacer");
   assert.equal(initialSpacers.length, 1);
-  assert.equal(initialSpacers[0].props.style.height, `${(240 - 13) * 119.44}px`);
+  assert.equal(initialSpacers[0].props.style.height, `${(240 - 13) * 119}px`);
 
   assert.equal(observers.length, 1, "the whole sidebar must share a single observer");
   assert.equal(observers[0].options.rootMargin, "240px");
@@ -1103,7 +1140,7 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
   assert.deepEqual(calls.renderThumbnail.map((call) => call.index), [2]);
   assert.equal(calls.renderThumbnail[0].width, 127);
 
-  sidebar.props.onScrollPassive({ target: { scrollTop: 30 * 119.44, clientHeight: 660 } });
+  sidebar.props.onScrollPassive({ target: { scrollTop: 30 * 119, clientHeight: 660 } });
   await vue.nextTick();
   const scrolled = thumbnails(mounted.root);
   assert.equal(scrolled.length, 13);
@@ -1111,7 +1148,7 @@ test("PptxViewer windows the sidebar and shares one thumbnail observer", async (
   assert.equal(scrolled.at(-1).props["data-pptx-thumbnail-index"], 38);
   const scrolledSpacers = nodesWithClass(mounted.root, "pptx-viewer__sidebar-spacer");
   assert.equal(scrolledSpacers.length, 2);
-  assert.equal(scrolledSpacers[0].props.style.height, `${26 * 119.44}px`);
+  assert.equal(scrolledSpacers[0].props.style.height, `${26 * 119}px`);
   assert.equal(observers[0].targets.size, 13, "scrolled-out thumbnails must unobserve");
 
   mounted.app.unmount();
@@ -1126,6 +1163,7 @@ test("PptxViewer re-measures the stage and thumbnails once per loaded font batch
     source: new Uint8Array([1]),
     sessionFactory: () => session,
     showSearch: false,
+    defaultSidebarOpen: true,
     locale: "zh-CN",
   });
   await waitFor(
@@ -1170,6 +1208,7 @@ test("PptxViewer refreshes once when webfonts settle through fonts.ready", async
     source: new Uint8Array([1]),
     sessionFactory: () => session,
     showSearch: false,
+    defaultSidebarOpen: true,
     locale: "zh-CN",
   });
   await waitFor(
@@ -1234,6 +1273,7 @@ test("PptxViewer browse keys scroll the slide list instead of changing slides", 
     source: new Uint8Array([1, 2, 3]),
     sessionFactory: () => session,
     showSidebar: false,
+    showSearch: true,
   });
   await waitFor(
     () => findByTestId(mounted.root, "pptx-viewer")?.props["data-state"] === "ready",

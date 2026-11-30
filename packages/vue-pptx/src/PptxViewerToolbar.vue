@@ -14,10 +14,12 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue"
 import {
   CircleMinusIcon,
   CirclePlusIcon,
+  Download01Icon,
   MoreHorizontalIcon,
   SidebarLeftIcon,
   ArrowLeft01Icon,
   ArrowRight01Icon,
+  Upload01Icon,
 } from "@hugeicons/core-free-icons"
 import { HugeIcon, OfficeIcon, OfficeIconButton, OfficeSelect } from "@arcships/vue-ui"
 import type { OfficeSelectOption } from "@arcships/vue-ui"
@@ -46,6 +48,11 @@ export interface PptxViewerToolbarProps {
   zoomOptions?: number[]
   /** Allows the zoom select to change the zoom. */
   canZoom?: boolean
+  /** Upstream file actions: Download / Upload. */
+  showDownload?: boolean
+  showUpload?: boolean
+  downloadDisabled?: boolean
+  isPreparingDownload?: boolean
   /** Browse layout toggle is available (`show-view-mode`). */
   showViewMode?: boolean
   /** Current browse layout. */
@@ -64,6 +71,8 @@ export interface PptxViewerToolbarProps {
   showSearch?: boolean
   /** The find bar below the toolbar is open. */
   searchOpen?: boolean
+  /** Show the focused-control tooltip. Viewer routes opt in. */
+  showFocusTooltip?: boolean
   /** Theme used by portalled menus. */
   theme?: "light" | "dark"
   /** Accessible label of the toolbar. */
@@ -80,15 +89,20 @@ const props = withDefaults(defineProps<PptxViewerToolbarProps>(), {
   zoomMode: null,
   zoomOptions: () => [50, 75, 100, 125, 150, 200],
   canZoom: true,
-  showViewMode: true,
+  showDownload: true,
+  showUpload: true,
+  downloadDisabled: false,
+  isPreparingDownload: false,
+  showViewMode: false,
   viewMode: "single",
-  showPresentToggle: true,
-  showNotesToggle: true,
+  showPresentToggle: false,
+  showNotesToggle: false,
   notesOpen: false,
-  showFullscreenControl: true,
+  showFullscreenControl: false,
   fullscreen: false,
-  showSearch: true,
+  showSearch: false,
   searchOpen: false,
+  showFocusTooltip: false,
   theme: "light",
   label: undefined,
   class: "",
@@ -103,6 +117,8 @@ const emit = defineEmits<{
   "update:notesOpen": [open: boolean]
   toggleFullscreen: []
   toggleSearch: []
+  download: []
+  upload: []
 }>()
 
 const m = usePptxMessages()
@@ -228,6 +244,11 @@ const actionsRoot = ref<HTMLElement | null>(null)
 
 const showLayoutCommand = computed(() => props.showViewMode)
 const hasActions = computed(
+  () => props.showDownload || props.showUpload
+    || props.showViewMode || props.showPresentToggle || props.showNotesToggle
+    || props.showFullscreenControl || props.showSearch,
+)
+const hasExtraActions = computed(
   () => props.showViewMode || props.showPresentToggle || props.showNotesToggle
     || props.showFullscreenControl || props.showSearch,
 )
@@ -264,6 +285,16 @@ function runFullscreen(): void {
 function runSearch(): void {
   closeActions()
   emit("toggleSearch")
+}
+
+function runDownload(): void {
+  closeActions()
+  emit("download")
+}
+
+function runUpload(): void {
+  closeActions()
+  emit("upload")
 }
 
 function onDocumentPointerDown(event: PointerEvent): void {
@@ -305,12 +336,13 @@ defineExpose({ closeActions })
             variant="ghost"
             size="icon-sm"
             data-testid="pptx-sidebar-toggle"
-            :label="m.pptx.viewer.sidebar"
+            :label="m.pptx.viewer.toggleThumbnails"
             :disabled="props.disabled"
             @click="emit('toggleSidebar')"
           >
             <HugeIcon :icon="SidebarLeftIcon" class="pptx-toolbar__icon" />
           </OfficeIconButton>
+          <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.pptx.viewer.toggleThumbnails }}</span>
         </span>
         <div class="pptx-toolbar__separator" role="separator" aria-orientation="vertical" />
       </template>
@@ -326,6 +358,7 @@ defineExpose({ closeActions })
         >
           <HugeIcon :icon="ArrowLeft01Icon" class="pptx-toolbar__icon" />
         </OfficeIconButton>
+        <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.pptx.viewer.previousSlide }}</span>
       </span>
 
       <div class="pptx-toolbar__slide" data-testid="pptx-page-counter">
@@ -374,6 +407,7 @@ defineExpose({ closeActions })
         >
           <HugeIcon :icon="ArrowRight01Icon" class="pptx-toolbar__icon" />
         </OfficeIconButton>
+        <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.pptx.viewer.nextSlide }}</span>
       </span>
 
       <span
@@ -396,6 +430,7 @@ defineExpose({ closeActions })
           >
             <HugeIcon :icon="CircleMinusIcon" class="pptx-toolbar__icon" />
           </OfficeIconButton>
+          <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.common.zoom.out }}</span>
         </span>
         <span
           class="pptx-toolbar__zoom"
@@ -444,12 +479,17 @@ defineExpose({ closeActions })
           >
             <HugeIcon :icon="CirclePlusIcon" class="pptx-toolbar__icon" />
           </OfficeIconButton>
+          <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.common.zoom.in }}</span>
         </span>
       </div>
 
       <template v-if="hasActions">
         <div class="pptx-toolbar__separator" role="separator" aria-orientation="vertical" />
-        <span ref="actionsRoot" class="pptx-toolbar__actions-wrap">
+        <span
+          ref="actionsRoot"
+          class="pptx-toolbar__actions-wrap"
+          :data-menu-open="actionsOpen ? 'true' : undefined"
+        >
           <span class="pptx-toolbar__tooltip-trigger">
             <OfficeIconButton
               variant="ghost"
@@ -463,6 +503,7 @@ defineExpose({ closeActions })
             >
               <HugeIcon :icon="MoreHorizontalIcon" class="pptx-toolbar__icon" />
             </OfficeIconButton>
+            <span v-if="props.showFocusTooltip" class="pptx-toolbar__tooltip" aria-hidden="true">{{ m.pptx.viewer.moreActions }}</span>
           </span>
           <div
             v-if="actionsOpen"
@@ -471,6 +512,36 @@ defineExpose({ closeActions })
             :aria-label="m.pptx.viewer.moreActions"
             data-testid="pptx-actions-menu"
           >
+            <button
+              v-if="props.showDownload"
+              type="button"
+              class="pptx-toolbar__menu-item"
+              role="menuitem"
+              data-testid="pptx-download"
+              :disabled="props.disabled || props.downloadDisabled || props.isPreparingDownload"
+              :aria-busy="props.isPreparingDownload ? 'true' : undefined"
+              @click="runDownload"
+            >
+              <HugeIcon :icon="Download01Icon" class="pptx-toolbar__icon" />
+              <span>{{ m.pptx.viewer.download }}</span>
+            </button>
+            <button
+              v-if="props.showUpload"
+              type="button"
+              class="pptx-toolbar__menu-item"
+              role="menuitem"
+              data-testid="pptx-upload"
+              :disabled="props.disabled"
+              @click="runUpload"
+            >
+              <HugeIcon :icon="Upload01Icon" class="pptx-toolbar__icon" />
+              <span>{{ m.pptx.viewer.upload }}</span>
+            </button>
+            <div
+              v-if="hasExtraActions && (props.showDownload || props.showUpload)"
+              class="pptx-toolbar__menu-separator"
+              role="separator"
+            />
             <template v-if="showLayoutCommand">
               <button
                 type="button"
@@ -587,7 +658,7 @@ defineExpose({ closeActions })
   border-block-end: 1px solid var(--office-border);
   background: var(--office-background);
   color: var(--office-foreground);
-  font-family: inherit;
+  font-family: var(--office-font-sans);
 }
 
 .pptx-toolbar__leading,
@@ -609,7 +680,47 @@ defineExpose({ closeActions })
 }
 
 .pptx-toolbar__tooltip-trigger {
+  position: relative;
   display: inline-flex;
+}
+
+.pptx-toolbar__actions-wrap[data-menu-open="true"] .pptx-toolbar__tooltip-trigger::after {
+  display: none;
+}
+
+.pptx-toolbar__tooltip-trigger:has(:focus-visible) > .pptx-toolbar__tooltip {
+  display: block;
+}
+
+.pptx-toolbar__tooltip {
+  display: none;
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 50%;
+  z-index: 60;
+  box-sizing: border-box;
+  inline-size: 5.0625rem;
+  padding: 4px 8px;
+  border: 1px solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-popover);
+  color: var(--office-popover-foreground);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+  text-wrap: balance;
+  translate: -50% 0;
+  box-shadow:
+    0 4px 6px -1px color-mix(in srgb, black 5%, transparent),
+    0 2px 4px -2px color-mix(in srgb, black 5%, transparent);
+}
+
+.pptx-toolbar__tooltip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--office-radius-md) - 1px);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, black 4%, transparent);
+  pointer-events: none;
 }
 
 .pptx-toolbar__icon {
@@ -959,5 +1070,11 @@ defineExpose({ closeActions })
   block-size: 1px;
   margin: 4px -4px;
   background: var(--office-border);
+}
+
+@media (max-width: 639px) {
+  .pptx-toolbar__menu-item {
+    min-block-size: 32px;
+  }
 }
 </style>

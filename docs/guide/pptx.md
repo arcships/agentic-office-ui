@@ -17,7 +17,7 @@ import "@arcships/vue-pptx/style.css"
 
 `mode="browse"` 像 PDF/DOCX 一样纵向连续展示全部幻灯片，并提供缩略图、搜索和滚动跳页。`mode="present"` 使用单页舞台；左右键执行上/下一播放步骤，只有当前页步骤结束后才由播放控制器跨页。
 
-浏览模式按幻灯片原始 CSS 尺寸显示（上游数值缩放 100%），容器不足时按上游 ScrollArea 的方式裁切；缩放菜单提供 Fit page / Fit width / Automatic 和 25–400% 预设，前三种按可视区域重新计算缩放。按可视区域挂载页面，滚动时同步当前页、工具栏页码和缩略图状态。浏览模式的 `PageUp`/`PageDown`、`↑`/`↓`、`Home`/`End` 和 `Space` 只滚动幻灯片列表，不会切换当前页；`PageUp`/`PageDown`、`Home`/`End`、方向键和 `Space` 的翻页/播放导航只在演示模式生效。两种模式都支持 `Ctrl/Cmd` + `+`/`=`、`-`、`0` 缩放，浏览模式还支持 `Ctrl/Cmd + F` 搜索；`Escape` 在浏览模式关闭搜索，在演示模式退出全屏。完整映射见[查看器键盘导航](viewer-keyboard.md)。
+浏览模式按幻灯片原始 CSS 尺寸显示（上游数值缩放 100%），容器不足时按上游 ScrollArea 的方式裁切；缩放菜单提供 Fit page / Fit width / Automatic 和 25–400% 预设，前三种按可视区域重新计算缩放。按可视区域挂载页面，滚动时同步当前页、工具栏页码和缩略图状态。浏览模式的 `PageUp`/`PageDown`、`↑`/`↓`、`Home`/`End` 和 `Space` 只滚动幻灯片列表，不会切换当前页；`PageUp`/`PageDown`、`Home`/`End`、方向键和 `Space` 的翻页/播放导航只在演示模式生效。两种模式都支持 `Ctrl/Cmd` + `+`/`=`、`-`、`0` 缩放；宿主开启 `show-search` 后，浏览模式支持 `Ctrl/Cmd + F` 搜索；`Escape` 在浏览模式关闭搜索，在演示模式退出全屏。完整映射见[查看器键盘导航](viewer-keyboard.md)。
 
 常用属性：
 
@@ -32,16 +32,19 @@ import "@arcships/vue-pptx/style.css"
 | `autoplay` | `true` | 演示模式自动执行非点击步骤 |
 | `showHiddenSlides` | `false` | 播放时包含隐藏页 |
 | `showNotes` | `false` | 显示演讲者备注面板；演示模式下变为演讲者视图（当前页备注 + 下一页缩略图 + 计时）。支持 `v-model:show-notes`，工具栏 `⋯` 菜单的备注项也会发 `update:showNotes` |
-| `showNotesToggle` | `true` | 工具栏 `⋯` 菜单的备注切换项 |
-| `showPresentToggle` | `true` | 工具栏 `⋯` 菜单的“演示”项；演示模式在播放控制条显示“退出演示” |
-| `showFullscreenControl` | `true` | 工具栏 `⋯` 菜单的全屏项 |
-| `showToolbar` | `true` | 浏览工具栏（`PptxViewerToolbar`，48px min-height + 1px 底边） |
+| `showNotesToggle` | `false` | 宿主显式开启后，工具栏 `⋯` 菜单出现备注切换项 |
+| `showPresentToggle` | `false` | 宿主显式开启后，`⋯` 菜单出现“演示”项；演示模式在播放控制条显示“退出演示” |
+| `showFullscreenControl` | `false` | 宿主显式开启后，`⋯` 菜单出现全屏项 |
+| `showDownload` / `showUpload` | `true` | 上游默认 `⋯` 文件菜单；点击发出 `download` / `upload`，下载当前源、上传新演示文稿 |
+| `showFocusTooltip` | `true` | 工具栏控件键盘聚焦时显示同文案 tooltip；独立使用 `PptxViewerToolbar` 时默认 `false`，保持 L1 resting/focus surface |
+| `fileName` | 源文件名 | 下载时建议的文件名 |
+| `showToolbar` | `true` | 浏览工具栏（`PptxViewerToolbar`，48px min-height + 1px 底边；390 为 89px；coarse pointer 保持 32px 视觉 + 44px 命中区） |
 | `viewMode` | `null` | 浏览布局：`single` 或 `sorter`；`null` 跟随内部菜单状态 |
 | `defaultViewMode` | `single` | 未受控时的初始浏览布局 |
 | `showSidebar` | `true` | 缩略图侧栏可用（工具栏首项可切换） |
-| `defaultSidebarOpen` | `true` | 首次渲染时侧栏是否展开；默认 `/pptx-viewer` 路由传入 `false`，与上游收起状态一致 |
-| `showViewMode` | `true` | `⋯` 菜单的单页/幻灯片浏览切换；默认路由关闭整个 `⋯` 菜单，布局改由宿主控制 |
-| `showSearch` | `true` | 搜索入口：工具栏 `⋯` 菜单的“搜索幻灯片”，或 `Ctrl/Cmd+F`；打开后工具栏下方出现 find bar |
+| `defaultSidebarOpen` | `false` | 首次渲染时侧栏是否展开；参考与 `/pptx-viewer` 均为收起 |
+| `showViewMode` | `false` | 宿主显式开启后，`⋯` 菜单出现单页/幻灯片浏览切换 |
+| `showSearch` | `false` | 宿主显式开启后，`⋯` 菜单出现“搜索幻灯片”，`Ctrl/Cmd+F` 也才打开 find bar |
 | `showPlaybackControls` | `true` | 播放控制条 |
 | `showWarnings` | `true` | 显示文档 `warnings`（备注不支持、宏已忽略等） |
 | `showContextMenu` | `true` | 内置链接右键菜单；设为 `false` 时只发 `context-menu` |

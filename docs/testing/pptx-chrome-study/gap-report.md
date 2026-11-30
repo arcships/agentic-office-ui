@@ -1,5 +1,8 @@
 # PPTX viewer chrome — subject gap report (issue #281)
 
+> Historical study baseline. The #283 implementation supersedes the subject
+> deltas below; see [implementation-283.md](implementation-283.md).
+
 Reference: upstream `PptxViewerPreview` / `PptxToolbar` in
 `tools/extend-reference/src/upstream/components/extend/pptx-viewer.tsx:386-1420`.
 

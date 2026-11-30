@@ -1,6 +1,7 @@
 # PPTX viewer chrome learning — #281 Phase 2
 
-Status: **study complete for the PPTX viewer chrome; no product change.**
+Status: **study complete for the PPTX viewer chrome; implemented in #283**
+([implementation-283.md](pptx-chrome-study/implementation-283.md)).
 Worktree `/tmp/b281`, branch `study/281-pptx-chrome`, base `8953833e`.
 
 Follows the #264 full-corpus/state/spec method.

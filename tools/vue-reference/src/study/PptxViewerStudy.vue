@@ -36,11 +36,13 @@ onUnmounted(() => { if (poll) clearInterval(poll); });
           :is-dark="theme === 'dark'"
           :autoplay="false"
           :default-sidebar-open="false"
-          :show-fullscreen-control="true"
-          :show-notes-toggle="true"
-          :show-present-toggle="true"
-          :show-search="true"
-          :show-view-mode="true"
+          :show-download="true"
+          :show-upload="true"
+          :show-fullscreen-control="false"
+          :show-notes-toggle="state === 'notes'"
+          :show-present-toggle="state === 'present'"
+          :show-search="false"
+          :show-view-mode="state === 'sorter'"
           height="708px"
         />
       </div>

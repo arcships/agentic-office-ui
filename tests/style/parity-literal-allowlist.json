@@ -31,6 +31,34 @@
       "source": "upstream"
     },
     {
+      "id": "pptx-viewer-toolbar-tooltip-shadow",
+      "file": "packages/vue-pptx/src/PptxViewerToolbar.vue",
+      "rule": "declaration-property-unit-disallowed-list",
+      "property": "box-shadow",
+      "value": "px",
+      "count": 7,
+      "upstreamPath": "apps/v4/registry/new-york-v4/ui/tooltip.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#283",
+      "reason": "The focused toolbar tooltip reproduces the upstream TooltipPopup shadow-md/5 (4px 6px -1px, 2px 4px -2px) and its 1px 4% edge shadow; the office token layer has no equivalent tooltip shadow so the upstream offsets stay literal.",
+      "reviewBy": "2027-05-21",
+      "source": "upstream"
+    },
+    {
+      "id": "pptx-viewer-toolbar-tooltip-radius",
+      "file": "packages/vue-pptx/src/PptxViewerToolbar.vue",
+      "rule": "declaration-property-unit-disallowed-list",
+      "property": "border-radius",
+      "value": "px",
+      "count": 1,
+      "upstreamPath": "apps/v4/registry/new-york-v4/ui/tooltip.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#283",
+      "reason": "The tooltip edge overlay uses the upstream rounded-md radius minus 1px (the same derived radius as the pinned TooltipPopup before-element).",
+      "reviewBy": "2027-05-21",
+      "source": "upstream"
+    },
+    {
       "id": "pptx-slide-card-transition",
       "file": "packages/vue-pptx/src/PptxSlideCard.vue",
       "rule": "declaration-property-unit-disallowed-list",

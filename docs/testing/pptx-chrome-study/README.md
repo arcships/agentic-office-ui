@@ -17,6 +17,7 @@ Study tooling only. No product implementation.
 | `../../docs/testing/pptx-chrome-learning-281.md` | corpus, passes, state graph, old-audit report, unknowns |
 | `../../docs/testing/pptx-chrome-study/spec.md` | semantic tree, constraints, states, subject mapping |
 | `../../docs/testing/pptx-chrome-study/gap-report.md` | measured deltas, old-audit gaps |
+| `../../docs/testing/pptx-chrome-study/implementation-283.md` | #283 product implementation and after-metrics |
 | `../../docs/testing/pptx-chrome-study/captures/` | 102 captures + comparison sheets + logs |
 
 ## Routes
@@ -32,9 +33,9 @@ tools/pptx-chrome/spec/index.html?state=default&theme=light
 - Subject mounts production `PptxViewer` with the same fixture bytes.
 - Spec is the simplified upstream toolbar at 1200 px.
 
-The demo host (`PptxViewerPage.vue`) passes `:default-sidebar-open="false"`;
-the production component default is `true`. The study uses the demo/reference
-closed default.
+The production component now defaults the rail closed and the actions menu to
+Download/Upload only. Notes, sorter, present, fullscreen and search are host
+opt-ins; the study route enables just the extension required by a state.
 
 ## Build
 

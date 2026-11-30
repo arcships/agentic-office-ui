@@ -157,6 +157,7 @@ async function mountViewer(props = {}) {
     sessionFactory: () => fake.session,
     showSearch: false,
     showSidebar: false,
+    showFullscreenControl: true,
     autoplay: false,
     ...rest,
   });

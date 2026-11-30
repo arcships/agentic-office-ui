@@ -42,42 +42,51 @@
 | 行高 | `min-height: 48px` + 1px 底边 | Extend `min-h-12` |
 | 内边距 / 间距 | `8px 12px`、`gap: 8px`；左侧组 `gap: 4px` | `px-3 py-2 gap-2` / `gap-1` |
 | 图标按钮 | 32px（<640），28px（≥640）；图标 16px | `size-8 sm:size-7`、`size-4` |
-| 页码按钮 | 32/28px 高，`padding: 0 9px`，`font-weight: 400`，`text-primary` | `Button size=sm font-normal` |
+| 页码按钮 | 28/32px 高，上游 `9px` 横向 padding + 内容宽（查看器示例 **25/26px**；L1 数字 fixture 为 29/30），`font-weight: 400` | `Button size=sm font-normal` 的实际内容宽 |
 | 缩放触发框 | `104px × 32/28px`，9px 内边距，`size=sm` 边框/阴影 | `w-[104px] min-w-[104px]` |
 | 分隔线 | 1×16px，`margin: 0 4px` | `Separator mx-1 h-4` |
-| 换行 | 390px 下左右两组各占一行（矩阵 89px；coarse pointer 44px 命中区时 chrome story 为 113px）；无横向溢出 | `flex-wrap` |
+| 换行 | 390px 下左右两组各占一行（89px）；coarse pointer 仍保持 89px/32px 视觉，仅用不可见 44px 命中区 | `flex-wrap`；`pointer-coarse:after` 等价 |
 | 搜索 | 不在工具栏内；操作菜单“搜索幻灯片”或 `Ctrl+F` 打开 find bar | #161b |
 
 ### 2.1 操作菜单
 
-上游工具栏右侧的 `⋯`（`aria-label="Open PowerPoint actions"`）在 PPTX 里承载
-本库有、上游 PPTX viewer 没有的命令，顺序固定：
+上游工具栏右侧的 `⋯`（`aria-label="Open PowerPoint actions"`）默认只包含上游的
+文件操作，菜单为 **176×66**（≤639 为 176×74）：
 
-| 菜单项 | testid | 说明 |
-|---|---|---|
-| 单页视图 | `pptx-view-mode-single` | `menuitemcheckbox`，`aria-checked` |
-| 幻灯片浏览 | `pptx-view-mode-sorter` | `menuitemcheckbox` |
-| 演示 | `pptx-view-mode-present` | `menuitem`，进入演示模式 |
-| 演讲者备注 | `pptx-notes-toggle` | `menuitemcheckbox`，切换 presenter rail |
-| 全屏 | `pptx-toolbar-fullscreen` | `menuitem`，进入/退出全屏；目标为 `pptx-audience-surface`（§2.4） |
-| 搜索幻灯片 | `pptx-search-toggle` | 打开下方 find bar（`aria-expanded`） |
+| 菜单项 | testid | 默认 | 说明 |
+|---|---|---|---|
+| 下载 | `pptx-download` | 是 | `showDownload`，默认 true；点击发出 `download` 并下载源文件 |
+| 上传 | `pptx-upload` | 是 | `showUpload`，默认 true；点击选择文件并发出 `upload` |
 
-菜单关闭时不渲染内容；按钮/菜单项的 testid 保持不变，宿主 e2e 需要先点
-`pptx-actions`（或直接发 `Ctrl+F` 打开搜索）。`showPresentToggle` /
-`showNotesToggle` / `showFullscreenControl` / `showSearch` 仍可单独关闭；
-关闭全部时 `⋯` 也不渲染，工具栏只剩上游控件。
+PPTX 产品扩展默认 **host-side**，宿主显式开启后才按固定顺序追加在分隔线之后：
+
+| 扩展菜单项 | testid | 开启方式 | 说明 |
+|---|---|---|---|
+| 单页视图 | `pptx-view-mode-single` | `show-view-mode` | `menuitemcheckbox`，`aria-checked` |
+| 幻灯片浏览 | `pptx-view-mode-sorter` | `show-view-mode` | `menuitemcheckbox` |
+| 演示 | `pptx-view-mode-present` | `show-present-toggle` | `menuitem`，进入演示模式 |
+| 演讲者备注 | `pptx-notes-toggle` | `show-notes-toggle` | `menuitemcheckbox`，切换 presenter rail |
+| 全屏 | `pptx-toolbar-fullscreen` | `show-fullscreen-control` | `menuitem`，目标为 `pptx-audience-surface`（§2.4） |
+| 搜索幻灯片 | `pptx-search-toggle` | `show-search` | 打开下方 find bar（`aria-expanded`） |
+
+菜单关闭时不渲染内容；宿主 e2e 需要先点 `pptx-actions`。`showDownload` /
+`showUpload` 同时关闭且无扩展时，`⋯` 不渲染。搜索、sorter、present 与
+speaker notes 不在默认工具栏出现。
 
 ### 2.2 视图模式与备注
 
 - `mode` 仍可受控（`v-model:mode`）；省略时菜单内部切换，并始终发
   `update:mode`。演示模式隐藏工具栏，播放控制条新增“退出演示”
   （`data-testid="pptx-exit-present"`）。
-- `showNotes` 仍可受控（`v-model:show-notes`）；菜单备注项切换 presenter rail，
-  并始终发 `update:showNotes`。
+- `showNotes` 仍可受控（`v-model:show-notes`）；只有宿主开启
+  `show-notes-toggle` 后菜单备注项才出现，切换 presenter rail 并始终发
+  `update:showNotes`。
 - 单页/浏览布局由 `viewMode` prop 或 `update:viewMode` 驱动；菜单选中态用
   `aria-checked`，不再用 `aria-pressed`。
-- 缩略图开关是上游工具栏的第一项；`showSidebar` 是初始/受控值，点击后 viewer
-  内部切换（不改变公共 API）。
+- 缩略图开关是上游工具栏的第一项；`showSidebar` 是可用性，`defaultSidebarOpen`
+  默认 **false**（与参考/演示宿主一致），点击后 viewer 内部切换。
+- `PptxViewer` 默认开启 `showFocusTooltip`：工具栏按钮键盘聚焦时在下方显示同文案 tooltip；
+  鼠标点击不显示。独立使用 `PptxViewerToolbar` 时默认关闭，保持 L1 resting/focus surface。
 
 ### 2.3 DOM 合同
 
@@ -92,6 +101,7 @@
 | `pptx-page-counter` | “Slide N of M”；数字为 `office-page-input`（显示按钮，点击后变输入），总数为 `office-page-total` |
 | `pptx-hidden-badge` | 隐藏页 badge |
 | `pptx-actions` / `pptx-actions-menu` | 操作菜单触发器 / 菜单内容 |
+| `pptx-download` / `pptx-upload` | 默认文件操作 |
 | `pptx-view-mode-single` / `-sorter` / `-present` | 视图模式（菜单项） |
 | `pptx-notes-toggle` / `pptx-toolbar-fullscreen` | 备注 / 全屏（菜单项） |
 | `pptx-audience-surface` | 全屏目标：舞台容器（stage/浏览 sorter，不含备注 rail/控制条） |
@@ -135,6 +145,8 @@ section[data-testid=pptx-viewer]
 
 ## 3. 缩略图与 slide sorter
 
+- 侧栏为 **159×660**（390 为 159×619），每张卡片 **143×111**；行高按
+  `8 + 127px 缩略图 + 8 + 16 + 8` 计算。默认关闭。
 - `PptxThumbnail` 增加 `data-thumbnail-state="idle|loading|ready|error"` 与
   `show-label`（sorter 卡片自己渲染页码）；`renderThumbnail().ready` 解决前显示
   `OfficeSkeleton`，拒绝时显示 `OfficeIcon(triangle-alert)` +

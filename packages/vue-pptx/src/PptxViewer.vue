@@ -36,6 +36,10 @@
       :zoom="displayZoom"
       :zoom-mode="zoomMode"
       :zoom-options="PPTX_ZOOM_OPTIONS"
+      :show-download="showDownload"
+      :show-upload="showUpload"
+      :download-disabled="state !== 'ready'"
+      :is-preparing-download="isPreparingDownload"
       :show-view-mode="showViewMode"
       :view-mode="isSorter ? 'sorter' : 'single'"
       :show-present-toggle="showPresentToggle"
@@ -45,6 +49,7 @@
       :fullscreen="isFullscreen"
       :show-search="showSearch"
       :search-open="searchOpen"
+      :show-focus-tooltip="showFocusTooltip"
       :theme="isDark || isPresent ? 'dark' : 'light'"
       :label="m.pptx.viewer.toolbar"
       @toggle-sidebar="toggleSidebar"
@@ -55,6 +60,8 @@
       @update:notes-open="setNotesOpen"
       @toggle-fullscreen="void invoke(isFullscreen ? exitFullscreen : enterFullscreen)"
       @toggle-search="toggleSearchBar"
+      @download="void downloadPresentation()"
+      @upload="openUploadPicker"
     />
 
     <form
@@ -399,7 +406,7 @@ import {
   type PptxLinkEntry,
   type PptxLinkTarget,
 } from "./links"
-import { PPTX_FILE_EXTENSIONS, PPTX_FILE_MIME_TYPES } from "./pptx-file-types"
+import { PPTX_FILE_ACCEPT, PPTX_FILE_EXTENSIONS, PPTX_FILE_MIME_TYPES } from "./pptx-file-types"
 import { usePptxDocument } from "./composables/usePptxDocument"
 import { usePptxPlayback } from "./composables/usePptxPlayback"
 import { watchFontLoading } from "./composables/font-loading"
@@ -435,6 +442,13 @@ const props = withDefaults(defineProps<{
   showHiddenSlides?: boolean
   showNotes?: boolean
   showPlaybackControls?: boolean
+  /** Upstream file actions menu. */
+  showDownload?: boolean
+  showUpload?: boolean
+  /** Show the focused-control tooltip in the viewer route. Default `true`. */
+  showFocusTooltip?: boolean
+  /** Suggested download filename; falls back to the source name. */
+  fileName?: string
   showSearch?: boolean
   showSidebar?: boolean
   /** Open the thumbnail sidebar before the user toggles it. */
@@ -484,15 +498,19 @@ const props = withDefaults(defineProps<{
   showHiddenSlides: false,
   showNotes: false,
   showPlaybackControls: true,
-  showSearch: true,
+  showDownload: true,
+  showUpload: true,
+  showFocusTooltip: true,
+  fileName: undefined,
+  showSearch: false,
   showSidebar: true,
-  defaultSidebarOpen: true,
+  defaultSidebarOpen: false,
   showToolbar: true,
   showWarnings: true,
-  showNotesToggle: true,
-  showPresentToggle: true,
-  showFullscreenControl: true,
-  showViewMode: true,
+  showNotesToggle: false,
+  showPresentToggle: false,
+  showFullscreenControl: false,
+  showViewMode: false,
   loading: false,
   showContextMenu: true,
   linkHandling: "built-in" as "built-in" | "host",
@@ -507,6 +525,8 @@ const emit = defineEmits<{
   loadStart: []
   loadSuccess: [document: PptxPreviewDocument]
   loadError: [error: PptxPreviewError]
+  download: []
+  upload: [file: File]
   slideChange: [index: number]
   playbackReady: [controller: PptxPlaybackController]
   playbackStateChange: [snapshot: PptxPlaybackSnapshot]
@@ -534,7 +554,8 @@ const emit = defineEmits<{
 type ViewerState = "empty" | "waiting" | "loading" | "ready" | "cancelled" | "error"
 
 /** Padding, border, label and gap around the thumbnail canvas, kept in sync with `style.css`. */
-const THUMBNAIL_CHROME_PX = 48
+const THUMBNAIL_CHROME_PX = 40
+const THUMBNAIL_ROW_GAP_PX = 8
 const THUMBNAIL_MIN_CANVAS_PX = 84
 const SIDEBAR_OVERSCAN_ROWS = 3
 const SIDEBAR_INSET_PX = 12
@@ -548,8 +569,10 @@ const m = providePptxMessages(() => props.locale, () => props.messages)
 // A dropped presentation becomes the effective source; `usePptxDocument`
 // opens it through the same session pipeline as the `source` prop.
 const droppedSource = shallowRef<PptxPreviewSource | null>(null)
+const uploadedSource = shallowRef<PptxPreviewSource | null>(null)
 const dropError = ref("")
-const effectiveSource = computed<PptxPreviewSource | null>(() => droppedSource.value ?? props.source ?? null)
+const effectiveSource = computed<PptxPreviewSource | null>(() =>
+  droppedSource.value ?? uploadedSource.value ?? props.source ?? null)
 const fileDrop = useFileDrop({
   accept: { extensions: PPTX_FILE_EXTENSIONS, mimeTypes: PPTX_FILE_MIME_TYPES },
   onFile: (file) => {
@@ -566,7 +589,11 @@ const { isDragOver, onDragEnter, onDragOver, onDragLeave, onDrop } = fileDrop
 // A host-owned source supersedes a file dropped earlier. This watcher is
 // registered before `usePptxDocument` opens its own source watcher below, so
 // the dropped source is already cleared when that one reads the new value.
-watch(() => props.source, () => { droppedSource.value = null; dropError.value = "" })
+watch(() => props.source, () => {
+  droppedSource.value = null
+  uploadedSource.value = null
+  dropError.value = ""
+})
 
 const viewerRef = ref<HTMLElement | null>(null)
 /** Slide surface wrapper: the only subtree that may enter fullscreen. */
@@ -1035,9 +1062,10 @@ const sidebarViewportHeight = ref(SIDEBAR_FALLBACK_VIEWPORT_PX)
 const thumbnailItemHeight = computed(() => {
   const slideshow = document.value
   const ratio = slideshow && slideshow.width > 0 ? slideshow.height / slideshow.width : 9 / 16
-  // Upstream sidebar rows are exactly 8px top padding + canvas + 8px gap +
-  // 16px label + 8px row padding + 8px trailing gap.
-  return Math.round((props.thumbnailWidth * ratio + THUMBNAIL_CHROME_PX) * 100) / 100
+  // Upstream sidebar rows are 143x111 cards with an 8px inter-card gap:
+  // 8px top padding + canvas + 8px gap + 16px label + 8px row padding, then
+  // the 8px gap before the next card. The virtual row pitch is 119.
+  return Math.round(props.thumbnailWidth * ratio + THUMBNAIL_CHROME_PX + THUMBNAIL_ROW_GAP_PX)
 })
 const sidebarWindow = computed(() => {
   const count = document.value?.slides.length ?? 0
@@ -1208,6 +1236,64 @@ const contextMenu = shallowRef<ContextMenuState | null>(null)
 const linkMenuOpen = ref(false)
 const linkMenuPosition = ref({ x: 0, y: 0 })
 const canUseDom = typeof window !== "undefined"
+const isPreparingDownload = ref(false)
+
+function sourceFileName(source: PptxPreviewSource | null): string {
+  if (props.fileName?.trim()) return props.fileName.trim()
+  if (source && typeof (source as { name?: unknown }).name === "string") {
+    const name = (source as { name: string }).name.trim()
+    if (name) return name
+  }
+  return "presentation.pptx"
+}
+
+async function downloadPresentation(): Promise<void> {
+  if (!canUseDom || isPreparingDownload.value) return
+  const source = effectiveSource.value
+  if (!source) return
+  isPreparingDownload.value = true
+  try {
+    let blob: Blob | null = null
+    if (source instanceof Uint8Array) {
+      blob = new Blob([source as unknown as BlobPart], { type: PPTX_FILE_MIME_TYPES[0] })
+    } else if (source instanceof ArrayBuffer) {
+      blob = new Blob([source], { type: PPTX_FILE_MIME_TYPES[0] })
+    } else if (source instanceof Blob) {
+      blob = source
+    } else {
+      blob = new Blob([await source.arrayBuffer()], {
+        type: (source as { type?: string }).type || PPTX_FILE_MIME_TYPES[0],
+      })
+    }
+    if (!blob) return
+    const url = URL.createObjectURL(blob)
+    const anchor = globalThis.document.createElement("a")
+    anchor.href = url
+    anchor.download = sourceFileName(source)
+    anchor.rel = "noopener"
+    anchor.click()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
+    emit("download")
+  } catch (error) {
+    console.error(error)
+  } finally {
+    isPreparingDownload.value = false
+  }
+}
+
+function openUploadPicker(): void {
+  if (!canUseDom) return
+  const input = globalThis.document.createElement("input")
+  input.type = "file"
+  input.accept = PPTX_FILE_ACCEPT
+  input.onchange = () => {
+    const file = input.files?.[0]
+    if (!file) return
+    uploadedSource.value = file
+    emit("upload", file)
+  }
+  input.click()
+}
 const contextMenuCopyValue = computed(() => {
   const target = contextMenu.value?.target
   return target ? pptxLinkCopyValue(target) : undefined
