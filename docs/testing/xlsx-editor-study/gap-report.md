@@ -5,7 +5,8 @@ variant="editor"` as composed by `XlsxViewer chromeVariant="editor"`
 (`packages/vue-xlsx/src/components/XlsxViewer.vue:21-56`).
 
 Reference: upstream `EditorToolbar` in
-`tools/extend-reference/src/upstream/components/extend/xlsx-editor.tsx:1802-2456`.
+`tools/extend-reference/src/upstream/components/extend/xlsx-editor.tsx:1802-2456`,
+mounted in the full `XlsxEditorPreview`.
 
 The study stage is a fixed 1200 px chrome width at 1440 and the natural 390 px
 width at mobile. The demo route uses 1406 px at 1440 (`.page` max-width 1440 +
@@ -13,119 +14,174 @@ width at mobile. The demo route uses 1406 px at 1440 (`.page` max-width 1440 +
 after the border control), so the findings are width-independent. Pixel sizes
 below are CSS px (image px ÷ 2 at DPR 2).
 
+## 0. Measurement correction
+
+The first version of this report used the **capture clip height** as the popup
+height. The clip includes the whole chrome above the popup and is clamped to the
+viewport; it is not a popup measurement.
+
+Every claim below uses `geometry.popups[].rect` / `metrics.popup` from
+`captures/capture-log.json`, measured with `getBoundingClientRect()`.
+
+| Claim | Old (clip) | Correct (measured popup) |
+|---|---|---|
+| app-bar menu | 884 vs 184 | **208×836 vs 160×66** |
+| sheet popup | 231 vs 194 | **150×94 at y=145 vs 180×94 at y=108** |
+
+The old numbers are still visible in `clip.height`; they are not used again.
+
 ## 1. Chrome sizes
 
-| Viewport | Reference | Subject | Delta |
-|---|---:|---:|---:|
-| 1440×900 light | 1200×168 | 1200×171 | +3 height |
-| 1440×900 dark | 1200×168 | 1200×171 | +3 |
-| 390×844 light | 342×334 | 342×337 | +3 |
-| 390×844 dark | 342×334 | 342×337 | +3 |
-| 390×844 touch light | 342×334 | 342×350 | +16 |
-| 390×844 touch dark | 342×334 | 342×350 | +16 |
+| Viewport | App bar | Format row | Formula row | Stage |
+|---|---:|---:|---:|---:|
+| 1440 reference | 44 | 83 | 41 | 168 |
+| 1440 subject | 44 | 82 | 44 | 171 |
+| 390 reference | 44 | 249 | 41 | 334 |
+| 390 subject | 44 | 248 | 44 | 337 |
+| 390 touch reference | 44 | 249 | 41 | 334 |
+| 390 touch subject | 45 | 260 | 44 | 350 |
 
-The app bar (44) and format row (83 at 1200; 249 at 390) match exactly. Every
-closed-chrome delta is the formula row, except the touch case where the
-subject's visual 44 px controls add 16 px.
+The format-row rounding (F0) leaves a 1 px gap before the formula row, so the
+net chrome delta is the 3 px formula row (F1). Touch adds 16 px to the subject
+(F10).
 
 ## 2. Findings
 
-### F1. Formula row is 44 px, reference 41 px
+### F0. Format row is 82 px, reference 83 px, with a 1 px gap after it
 
-- Reference: `border-t bg-background px-2 py-1` around one 32 px group
-  (`xlsx-editor.tsx:2410-2453`): 1 + 4 + 4 + 32 = **41**.
-- Subject: `XlsxFormulaBar` editor bar style adds **both** top and bottom
-  borders plus 4/4 padding around a 32 px group
-  (`packages/vue-xlsx/src/components/XlsxFormulaBar.vue:318-339`), and the
-  rendered row is **44** (`.xlsx-formula-bar` measured in
-  `capture-log.json`).
-- The extra 3 px pushes the grid down by 3 px at every viewport. The old
-  route geometry assertion only checked that fields stay **inside** the
-  formula row (`verify-xlsx-chrome-interaction.py:369-376`); it never compared
-  the row's own height to the reference.
+The subject's wrapped row is one pixel shorter at every tested width. The
+cluster order and wrap points match; this is row box rounding, not a missing
+control. The next row starts at 151 in both trees, so the missing pixel appears
+as a 1 px gap between the format row and formula row. Net chrome height is
+therefore driven by F1, not by this rounding.
 
 Capture: [reference](captures/reference/1440x900/light/default.png) vs
 [subject](captures/subject/1440x900/light/default.png).
 
-### F2. App-bar overflow is a different menu
+### F1. Formula row is 44 px; cause is the group box model plus a second rule
 
-- Reference `EditorFileActionsMenu` has exactly **Download** and **Upload**
-  (`xlsx-editor.tsx:1261-1318`); the popup is 184 px tall at 1440 and 350 px
-  at 390.
-- Subject `XlsxToolbar` puts a large host command catalog in the same menu:
-  File label, Download, Export XLSX, Upload, Search workbook, Page setup,
-  Name manager, Number format, Cut/Copy/Paste/Paste special, row/column
-  structure, Chart/Comment/Hyperlink/Table/conditional/validation/freeze,
-  print preview/page breaks
-  (`XlsxToolbar.vue:429-538`, editor branch at 481-520).
-- Measured popup: **884 px** at 1440 (reference 184), and 828 px at 390
-  (reference 350). It extends past the viewport and is not portalled (the
-  custom `v-show` panel at `XlsxToolbar.vue:142-176`).
-- This is a deliberate host extension, not a regression: the commands are
-  useful and their test ids are pinned. But it is **not** reference chrome and
-  cannot be accepted as "the upstream app-bar menu". The old route audit's
-  claim that the app-bar menu is covered did not compare its contents.
+Measured parts:
+
+| Part | Reference | Subject |
+|---|---:|---:|
+| row border-top | 1 | 1 |
+| row border-bottom | 0 | 1 |
+| row padding block | 4 + 4 | 4 + 4 |
+| group rect | **32** | **34** |
+| group `height` declaration | 32 | 32 |
+| group `box-sizing` | border-box | **content-box** |
+| group border | — (fields own 1 px borders) | 1 + 1 |
+| **row rect** | **41** | **44** |
+
+- Reference: `border-t bg-background px-2 py-1` around one 32 px group
+  (`xlsx-editor.tsx:2410-2453`) = 1 + 8 + 32 = **41**.
+- Subject `barStyle` adds **top and bottom** rules
+  (`XlsxFormulaBar.vue:318-339`). The group declares `block-size: 2rem` but is
+  content-box and has its own 1 px border
+  (`XlsxFormulaBar.vue:547-562`), so its border box is **34**.
+- Arithmetic: **1 + 8 + 34 + 1 = 44**. Keeping only the top rule would give
+  **43**; making the group border-box would give **42**; the reference's
+  **41** is 1 + 8 + 32 because its group has no border (the input cells carry
+  the visible rules).
+
+The code comment itself says "row itself is 41px" while the style produces 44;
+that is the concrete divergence.
+
+Capture: [reference](captures/reference/1440x900/light/default.png) vs
+[subject](captures/subject/1440x900/light/default.png).
+
+### F2. App-bar overflow is a 26-row command catalog, not the 2-row reference menu
+
+Measured popup boxes:
+
+| Side | Rows | Popup | max-height | 390 popup |
+|---|---:|---|---:|---|
+| reference | **2** | **160×66** | none | 160×74 |
+| subject | **26** | **208×836** | **836 px** (`calc(100dvh - 64px)`) | 208×780 |
+
+- Reference `EditorFileActionsMenu` has Download + Upload only
+  (`xlsx-editor.tsx:1261-1318`).
+- Subject `XlsxToolbar` carries File label plus Download, Export XLSX, Upload,
+  Search workbook, Page setup, Name manager, Number format, clipboard, row and
+  column structure, Chart/Comment/Hyperlink/Table/formatting/freeze, print
+  preview and page breaks (`XlsxToolbar.vue:429-538, 481-520`).
+- The menu is a custom `v-show` panel with `max-block-size: calc(100dvh - 64px)`
+  and `overflow-y: auto` (`XlsxToolbar.vue:812-827`), not a portalled reference
+  popup. Its 26 rows × 36 px exceed the cap, so it scrolls at 836 px.
+- This is a deliberate host capability, not a pixel bug; it is also not the
+  reference chrome. The old audit's app-bar screenshot did not compare rows.
 
 Capture: [reference](captures/reference/1440x900/light/appbar-menu.png) vs
 [subject](captures/subject/1440x900/light/appbar-menu.png).
 
 ### F3. Menu rows are 36 px, reference 28 px
 
-Every subject dropdown menu row (merge, border, alignment, app-bar) measures
-**36 px** at 1440; reference rows measure **28 px**. The reference row class is
-`min-h-8 ... sm:min-h-7` with 4 px block padding
-(`registry/new-york-v4/ui/dropdown-menu.tsx:117-133`). The subject's
-`.office-menu__item` declares the same intent
-(`packages/vue-ui/src/styles/ui.css:940-955`) but the rendered content box is
-taller; this is the same density family as the pre-#267 Select item issue.
-Consequence: every menu is 4 rows × 8 px taller, and the border menu no longer
-fits the same viewport slot.
+Every measured subject menu row — app-bar, merge, border, alignment — is
+**36 px**. Reference rows are **28 px**
+(`registry/new-york-v4/ui/dropdown-menu.tsx:117-133`). Subject CSS declares the
+same intent (`ui.css:940-955`), but the rendered content box is taller; the
+app-bar's custom rows (`XlsxToolbar.vue:855-869`) measure the same 36 px.
 
-### F4. Merge menu loses icons, casing, and the separator rhythm
+Measured menu boxes at 1440:
 
-Reference items (`xlsx-editor.tsx:984-1028`):
+| Menu | Reference | Subject |
+|---|---|---|
+| merge | 224×131 | 125×163 |
+| border | 192×252 | 126×290 |
+| alignment | 192×94 | 108×118 |
+
+Subject dropdowns also cap at 288 px (`max-height: 288px` from the shared popup
+CSS); reference menus have no max-height in these states.
+
+### F4. Merge menu loses icons, casing, and the reference copy
+
+Reference (`xlsx-editor.tsx:984-1028`) has four icon rows:
 
 | Item | Icon | Label |
 |---|---|---|
 | 1 | TableCellsMerge | Merge & Center |
 | 2 | TableRowsSplit | Merge Across |
 | 3 | Grid3x3 | Merge Cells |
-| — | — | separator |
 | 4 | Grid2x2X | Unmerge Cells |
 
-Subject (`XlsxEditorRibbon.vue:727-763`) passes only `label`/`onSelect`:
+Subject (`XlsxEditorRibbon.vue:727-763`) passes only label/onSelect:
 
-- no icons (OfficeMenuItems supports `icon`, `OfficeMenuItems.ts:127-130`);
-- `Merge across`, `Merge cells`, `Unmerge` — sentence case and shorter copy;
-- one separator before Unmerge, same as reference, but the 36 px rows make the
-  menu 300 px vs 268.
+- no icons, although `OfficeMenuItems` supports `entry.icon`
+  (`OfficeMenuItems.ts:127-130`);
+- `Merge across`, `Merge cells`, `Unmerge` — sentence case and shorter copy
+  from the shared catalog (`office-interaction/src/i18n.ts:2727-2731`);
+- 4 rows × 36 px make the popup 163 px vs 131.
 
 Capture: [reference](captures/reference/1440x900/light/merge-menu-open.png) vs
 [subject](captures/subject/1440x900/light/merge-menu-open.png).
 
-### F5. Border menu loses per-item icons and the colour picker
+### F5. Border menu loses per-item icons; colour submenu is a flat hex list
 
-Reference (`xlsx-editor.tsx:1097-1205`) renders seven icon rows (bottom, left,
-top, right, all, outside, none), a separator, then a **Border color** submenu
-whose panel is the upstream `ColorPickerPanel`.
+Reference (`xlsx-editor.tsx:1097-1205`): seven icon rows + separator + a
+**Border color** submenu whose panel is the upstream `ColorPickerPanel`
+(558×246 at 1440, colour plane + sliders + channel fields). Subject
+(`XlsxEditorRibbon.vue:685-725`):
 
-Subject (`XlsxEditorRibbon.vue:685-725`) passes text-only items and a submenu
-of five hex presets (`#111827`, `#000000`, `#DC2626`, `#2563EB`, `#16A34A`)
-with a flat swatch row, not a colour panel. Menu height is 390 px vs 352.
+- text-only rows (no icons);
+- `Outside borders` vs reference `Outside border`;
+- submenu is a 85×190 list of five hex presets
+  (`#111827`, `#000000`, `#DC2626`, `#2563EB`, `#16A34A`), not a colour panel.
+
+Parent menu is 126×290 vs 192×252; the submenu opens at 1163.5,361 vs the
+reference panel at 478,327.
 
 ### F6. Alignment menu loses icons
 
-Reference items use `TextWrapGlyph` for all three rows
-(`xlsx-editor.tsx:1238-1255`); subject `alignmentMenuItems` is text-only
-(`XlsxEditorRibbon.vue:676-680`). Height 218 vs 194.
+Reference rows use `TextWrapGlyph` (`xlsx-editor.tsx:1238-1255`); subject
+`alignmentMenuItems` is text-only (`XlsxEditorRibbon.vue:676-680`). Popup
+192×94 vs 108×118.
 
 ### F7. Font-size popup labels omit ` pt`
 
-Reference renders `{size} pt` (`xlsx-editor.tsx:1948-1950`), e.g. `8 pt`,
-`11 pt`. Subject maps the size to `String(value)` (`XlsxEditorRibbon.vue:403`),
-so the popup shows `8`, `11`, etc. The popup dimensions are otherwise the same
-(502 px at 1440); the changed-pixel ratio is 4.02 % because every row's text is
-short by three characters.
+Reference renders `{size} pt` (`xlsx-editor.tsx:1948-1950`), popup 93×402 with
+14 rows. Subject maps the size to `String(value)` (`XlsxEditorRibbon.vue:403`),
+popup 78×402; every row is three characters short (`8` vs `8 pt`). Changed
+pixels 4.02 %; row heights and count match.
 
 Capture: [reference](captures/reference/1440x900/light/font-size-open.png) vs
 [subject](captures/subject/1440x900/light/font-size-open.png).
@@ -133,132 +189,214 @@ Capture: [reference](captures/reference/1440x900/light/font-size-open.png) vs
 ### F8. Number-format popup loses the leading icons
 
 Reference options carry Nº/currency/percent/calendar icons
-(`xlsx-editor.tsx:341-376, 1076-1083`). Subject options are text-only
-(`XlsxEditorRibbon.vue:498-504`); the trigger has the correct prefix icon, but
-the menu rows do not. Same 250 px popup height, 4.32 % changed pixels.
+(`xlsx-editor.tsx:341-376, 1076-1083`); popup 140×150, every row has an icon.
+Subject options are text-only (`XlsxEditorRibbon.vue:498-504`); popup 132×150,
+only the checked row has the indicator icon. Trigger prefix icon is present.
+Changed pixels 4.36 %.
 
-Capture: [reference](captures/reference/1440x900/light/number-format-open.png)
-vs [subject](captures/subject/1440x900/light/number-format-open.png).
+### F9. Sheet popup has the same size and rows, but a different placement
 
-### F9. Sheet popup is 37 px taller than the reference
+Both sides show three sheets, three 28 px rows, one check, popup height **94**
+at 1440. The trigger is identical: **150×28 at (369,113)**.
 
-Both sides show the same three sheets (`Assumptions`, `P&L`, `Notes`) with
-28 px rows and one check. The subject popup measures **231 px**, reference
-**194 px** at 1440. This is not row density; the extra height comes from the
-Select content/viewport box. It should be resolved with the Select popup
-sizing, not by adding sheet-specific padding.
+| | Reference | Subject |
+|---|---|---|
+| popup at 1440 | **180×94 at (342,108)** | **150×94 at (369,145)** |
+| popup at 390 | 180×106 at (174,231) | 150×106 at (201,272) |
+| vertical relation | selected row aligned with trigger | opens **below** trigger |
+
+The reference Select defaults to `alignItemWithTrigger = true`
+(`registry/new-york-v4/ui/select.tsx:123-149`; Base UI
+`SelectPositioner.js:47`), so the popup overlaps the trigger line and the
+selected row sits where the trigger is. The subject `OfficeSelect` sets
+`side="bottom"` with `sideOffset=4` and does not align an item to the trigger
+(`OfficeSelect.vue:68-71, 373-381`), yielding y=145 = 113 + 28 + 4. The
+reference popup is 30 px wider than the trigger; the subject popup is exactly
+the 150 px trigger width.
+
+This is a **placement/width** gap, not a size gap. The old 231 vs 194 claim was
+the capture clip.
 
 Capture: [reference](captures/reference/1440x900/light/sheet-select-open.png)
 vs [subject](captures/subject/1440x900/light/sheet-select-open.png).
 
-### F10. Touch grows the visual chrome; upstream keeps it
+### F10. Touch grows the visual chrome; reference keeps 28/32 px boxes
 
-- Reference at 390 touch: icon buttons remain 32 px visual, app bar 44,
-  chrome 334. The 44 px target is an invisible `pointer-coarse:after` overlay
-  (`button.tsx:13`, `toggle.tsx:22`).
-- Subject: `.xlsx-toolbar__icon-button` gets `min-height/min-width: 44px`
-  (`XlsxToolbar.vue:909-913`) and the zoom native select 44 px
-  (`XlsxZoomCluster.vue:217-225`), so the format row grows by 16 px (chrome
-  350 vs 334). The zoom cluster wraps differently at 390 touch.
-- This is a visual density change, not just a hit-target change.
+- Reference icon buttons/selects are **28 px desktop, 32 px narrow**, and do
+  **not** grow under `pointer: coarse`; the 44 px target is an invisible
+  `::after` (`button.tsx:13`, `toggle.tsx:22`). Reference rows are 44/249/41 on
+  both 390 mouse and 390 touch.
+- Subject is 28/32 in the same closed states, but under coarse pointer its
+  icon buttons get `min-height/min-width: 44px` (`XlsxToolbar.vue:909-913`) and
+  the zoom select 44 px (`XlsxZoomCluster.vue:217-225`).
+- Chrome growth breakdown at 390: **44/248/44 → 45/260/44**
+  (app bar +1, format row +12, formula +0 = **+13**). Against the reference
+  44/249/41, total delta is **+16** = formula +3 (F1) + touch +13.
 
-### F11. Colour and zoom open states are not comparable
+Capture: [reference](captures/reference/390x844-touch/light/default.png) vs
+[subject](captures/subject/390x844-touch/light/default.png).
 
-- Reference text/fill colour opens a custom `ColorPicker` popover: a 212 px
-  saturation/value plane, two vertical sliders, OKLCH/HSL/RGB channel groups, a
-  hex field and a format select (`color-picker.tsx:883-1069`).
-- Subject uses native `<input type="color">` (`XlsxEditorRibbon.vue:75-96`);
-  Chromium opens an OS-level picker that is outside the page and cannot be
-  captured.
-- Reference zoom is a Base UI Select with a 7-option popup
-  (`xlsx-editor.tsx:2361-2388`); subject covers an 84 px painted trigger with a
-  native `<select>` (`XlsxZoomCluster.vue:1-56`), whose popup is also outside
-  the page.
+### F11. Colour open states are reference-only
 
-Both are marked **N/A / unknown** in this slice; they need a deliberate
-decision (native control vs custom popover), not a pixel patch.
+Reference text/fill colour opens the upstream `ColorPicker` popover:
+**554×242** at (509,112) for text and (15,112) for fill; it contains the
+saturation/value plane, two sliders, OKLCH/HSL/RGB channel groups, a hex field
+and a format select (`color-picker.tsx:883-1069`). Subject uses a native
+`<input type="color">` (`XlsxEditorRibbon.vue:75-96`); Chromium's OS picker is
+outside the page and cannot be captured. Subject captures are marked N/A; the
+reference captures exist and are part of the state table.
 
-### F12. Closed-chrome residual is small but not zero
+### F12. Number-format custom row is missing
 
-At 1440 the closed chrome differs by formula height (F1), menu-independent
-icon antialiasing and the 3 px shift. The old route audit already saw this as
-"format row 3.47 %, formula row 4.39 %" residual but treated it as glyph
-antialiasing (`docs/design/xlsx-route-parity-242.md:158-160`). The state model
-localizes it: F1 explains the 3 px formula band; F3/F4/F6/F7/F8 explain the
-menu rows; the resting hierarchy and cluster order are correct.
+The study workbook `tools/extend-reference/public/fixtures/xlsx-editor-study.xlsx`
+gives B2 the custom format `0.0000`. Reference:
+
+- trigger value `0.0000`;
+- popup **140×178, 6 rows**, last row `0.0000` checked.
+
+Subject:
+
+- trigger value **`Number`** (classification collapses the custom format to
+  the nearest preset);
+- popup **132×150, 5 rows**; no custom row.
+
+Reference has an explicit `!hasMatchingOption` row
+(`xlsx-editor.tsx:1084-1091`); subject `numberFormatOptions` is the fixed
+five-entry list (`XlsxEditorRibbon.vue:498-504`) and has no equivalent branch.
+
+Capture: [reference](captures/reference/1440x900/light/number-format-custom-open.png)
+vs [subject](captures/subject/1440x900/light/number-format-custom-open.png).
+
+### F13. Name box is read-only on the reference, editable on the subject
+
+| | Reference | Subject |
+|---|---|---|
+| `readOnly` | **true** | **false** |
+| `role` | none (plain input) | `combobox` |
+| `aria-autocomplete` | none | `list` |
+| behaviour | displays active cell | editable name/range entry with defined-name list |
+
+Reference: `readOnly` Input at `xlsx-editor.tsx:2412-2425`. Subject:
+`XlsxFormulaBar.vue:11-50, 246-270`. The closed visual is the same; the
+interaction contract differs.
+
+Capture: [reference](captures/reference/1440x900/light/name-box-focus.png) vs
+[subject](captures/subject/1440x900/light/name-box-focus.png).
+
+### F14. Escape cancels only on the subject
+
+After typing `=SUM(B2:B3)` and pressing Escape:
+
+| | Value after Escape |
+|---|---|
+| reference | **`=SUM(B2:B3)`** (draft stays) |
+| subject | **`Starting Customers`** (draft cancelled) |
+
+Reference `EditorToolbar` handles only Enter in the formula input
+(`xlsx-editor.tsx:2436-2449`). Subject handles Escape by restoring the initial
+value and blurring (`XlsxFormulaBar.vue:467-477, 499-502`). Both captures are in
+`formula-escape.png`.
+
+### F15. No-selection and empty-cell states now covered
+
+- **No selection:** both sides show an empty name box and a disabled formula
+  input with the placeholder; style controls are disabled (reference 17
+  disabled controls, subject 18). Row geometry matches except F0/F1. The name
+  box difference remains F13.
+- **Empty cell:** both sides show `E5` and the placeholder
+  "Select a cell, then enter a value or formula". Reference has 3 disabled
+  controls (undo/redo + one style control), subject 1 (new-sheet/read-only
+  cluster semantics differ); this is a disabled-state detail, not a formula-row
+  geometry issue.
+- **Read-only:** subject-only capture; reference editor has no reachable
+  read-only state in this harness. The subject disables 27 controls and the
+  formula input. Reference read-only remains unknown.
+
+Captures: `no-selection.png`, `empty-cell.png`, `read-only.png`.
+
+### F16. Pressed toggle states withdrawn
+
+The first version claimed `bold-active` and `center-active`. Those were hover,
+not pressed: clicks left the button under the pointer and the reference has no
+pressed attribute.
+
+`EditorToolbar` passes `value` to `ToggleGroup` but its `ToggleGroupItem`s do
+not receive a `pressed` prop (`xlsx-editor.tsx:1957-2023`), and the vendored
+ToggleGroup is a static adapter that ignores the group value
+(`upstream/components/ui/toggle.tsx:7-15`). Clicking Bold therefore cannot set
+`data-pressed`; `capture-log` `activeToggles` was empty for both old captures.
+
+The two states and every spec claim that relied on them are removed. The
+subject's `OfficeToggle` can render a pressed state, but there is no reference
+interaction to compare; the visual pressed token remains an unknown until a
+reference fixture with `pressed` is built.
 
 ## 3. What the old route-first audits missed
 
 ### L1 `xlsx-ribbon`
 
-`tools/parity-fixtures/manifest.json` declares 4 states (`default`, `hover`,
-`focus`, `disabled`) for a single **closed** format row. Its notes explicitly
-exclude "select/dropdown popovers, the cell grid, pivot controls, the sheet
-selector, the zoom cluster and the formula row". The reference is the static
-`vendor/extend/xlsx-ribbon.tsx`, not `EditorToolbar`.
-
-The L1 baseline even shows the correct `11 pt` (see
-`tests/visual/extend/xlsx-ribbon/default/light-1440x900.png`), so it could not
-catch the production ribbon's missing ` pt`. It also cannot catch F2-F10.
+`tools/extend-reference/src/vendor/extend/xlsx-ribbon.tsx` is a resting-row
+adaptation: its own header says popups are not rendered and pivot, sheet, zoom,
+formula row and app-bar are not vendored (`:1-33`). The manifest declares four
+closed states (`default`, `hover`, `focus`, `disabled`). Its
+`ToggleGroupItem`s do receive `pressed` props, but the fixture's values are
+false, so no pressed state is captured. The L1 surface also shows `11 pt`
+because it passes `` `${fontSize} pt` `` (`xlsx-ribbon.tsx:188`), masking the
+production `11`.
 
 ### L2 `/xlsx-editor`
 
-`tools/parity-fixtures/routes.json` defines **no state list** for the route.
-`docs/assets/visual-audit/242/xlsx/report.json` contains exactly six default
-full-page captures (viewer/editor × 1440 light/dark + 390 light). The gate has
-`fullPagePixels: false`, `chromePixels: false`, `geometry: false`; only
-`consoleErrors` blocks.
+`tools/parity-fixtures/routes.json` has no state list for the route. The 242
+report contains exactly six default full-page captures (viewer/editor × 1440
+light/dark + 390 light); the gate has `fullPagePixels: false`,
+`chromePixels: false`, `geometry: false`.
 
-`scripts/ci/verify-xlsx-chrome-interaction.py` drives the viewer toolbar,
-context-menu keyboard, the number-format dialog and grid/formula geometry. It
-opens the editor app-bar menu only to reach the number-format dialog; it never
-opens font family/size, number format, sheet, merge, border, alignment or
-colour popups. It asserts formula fields stay **inside** their row, not that
-the row is 41 px (F1).
+`scripts/ci/verify-xlsx-chrome-interaction.py` opens the editor app-bar menu only
+to reach the number-format dialog; it never opens font family/size, number
+format, sheet, merge, border, alignment or colour popups. It asserts formula
+fields stay inside their row, not that the row is 41 px.
 
-`docs/design/xlsx-route-parity-242.md:68-75` claims app bar/menu and
-border/alignment/merge/number-format/sheet menus are covered, but the committed
-evidence contains only the six default captures and the dialog/context-menu
-artifacts. The claim is not backed by state screenshots.
+`docs/design/xlsx-route-parity-242.md:68-75` claims menu states are covered;
+the committed evidence has only the six default captures and dialog/context
+artifacts. Its residual report (`:158-160`) lists format row 3.47/3.22 % and
+formula row 4.39/4.13 % but does not localize them; F0/F1/F3 explain them.
 
-### What the method adds
+### What the corrected method adds
 
-- 15 reference states (13 subject, 3 spec) × light/dark × 1440/390/touch =
-  186 captures, including every popup and active-toggle state.
-- A runtime log with control boxes, row heights, popup boxes, active toggles
-  and menu-item text/height/icon counts.
-- A 1200-wide chrome spec that matches the reference at 1.42 % changed pixels,
-  proving the resting model is correct before any implementation.
-- Localized causes for the old full-page residual bands.
+- **228 captures**: 19 states × light/dark × 1440/390/touch, with reference
+  (18 states), subject (17) and spec (3); previews are not counted as states.
+- Measured popup boxes, not clips.
+- All state rows in one table, including color and border-color submenus,
+  custom number format, no-selection, empty-cell, name-box focus and Escape.
+- A 1200-wide resting spec that matches at 1.14–1.42 % changed pixels across
+  default/no-selection/empty-cell.
+- A withdrawn claim where the reference cannot render the state (pressed
+  toggles), rather than a false comparison.
 
 ## 4. Recommendation (study only)
 
-Do not change product code in this task. If implementation is scheduled, the
-order that follows from the state model is:
+Do not change product code in this task. If implementation is scheduled:
 
-1. formula row height (F1) — 3 px affects every screenshot;
-2. menu item density (F3) — shared by all menus;
-3. menu content: merge copy/icons (F4), border icons/colour (F5), alignment
-   icons (F6), font-size ` pt` (F7), number-format icons (F8);
-4. sheet popup box (F9) and touch visual boxes (F10);
-5. decide native vs custom colour/zoom popups (F11);
-6. app-bar menu scope (F2): keep host commands as an explicit product
-   extension, or move them out of the reference-shaped menu.
-
-Each item has a reference capture and a spec row; no prose-only patch is
-needed.
+1. F1 formula row: make the group border-box (32) and drop the bottom row rule
+   → 41;
+2. F0 format row 1 px and F3 menu row density;
+3. menu content: F4 merge, F5 border/colour, F6 alignment, F7 ` pt`, F8 number
+   icons;
+4. F9 sheet popup placement and width; F12 custom number row;
+5. F10 touch visual boxes and F13/F14 name-box/Escape interaction;
+6. F2 decide whether the host command catalog is a product extension outside
+   the reference-shaped menu;
+7. F16 accept pressed-token mapping only after a reference fixture can render
+   it.
 
 ## 5. Unknowns
 
-- Colour picker and zoom popup visuals (native controls on the subject).
-- Read-only/disabled chrome: the reference editor is editable; no read-only
-  visual was captured.
-- Empty/loading/error chrome states: reference shows an upload/loading card,
-  subject host shows its own states; outside the chrome slice.
-- Popover placement when the trigger is near the viewport edge; only the
-  default layout was captured.
-- Keyboard menu navigation: behavior is covered by component tests, but no
-  visual state capture per key.
-- Actual touch pointer events: `hasTouch` CSS applies, but Playwright clicks
-  still use mouse pointer events.
-- Independent second reader: not performed.
+- Reference pressed toggle state (not reachable through the vendored
+  ToggleGroup).
+- Reference read-only editor state.
+- Colour picker and zoom popups on the subject (native controls).
+- Empty/loading/error chrome outside the slice.
+- Popup placement at viewport edges other than the captured default.
+- Menu keyboard visual states (behavior covered by component tests).
+- Real touch pointer events (CSS `pointer: coarse` applied, mouse clicks used).
+- Independent second reader: not done in this correction pass.

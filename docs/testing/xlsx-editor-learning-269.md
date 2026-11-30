@@ -20,7 +20,7 @@ It does not implement the editor. `XlsxViewer`, `XlsxToolbar`,
 | `tools/vue-reference/src/study/XlsxEditorChromeStudy.vue` | subject chrome route |
 | `tools/xlsx-study/capture.mjs` | state capture |
 | `tools/xlsx-study/compare.mjs` | comparison and side-by-side sheets |
-| `docs/testing/xlsx-editor-study/captures/` | 186 captures + logs + report |
+| `docs/testing/xlsx-editor-study/captures/` | 228 captures + logs + report |
 
 ## 1. Slice boundary
 
@@ -41,32 +41,38 @@ workbook/selection.
 
 ## 2. Verdict
 
-The resting chrome is close. At 1440 the app bar is 44 px and the format row is
-83 px on both sides; at 390 both wrap at the same cluster boundaries
-(334 px reference, 337 px subject). The
-simplified spec reproduces the reference at **1.42 % changed pixels** (1 %
-fuzz) with identical capture dimensions, so the layout model is sound.
+The resting chrome is close. At 1440 the app bar is 44 px; the format row is
+83 px reference / 82 px subject, and the formula row is 41 / 44. The stage is
+168 / 171 px; at 390 it is 334 / 337. A 1 px gap after the subject format row
+absorbs the format-row rounding, so the net delta is the formula row. The
+simplified spec reproduces the reference at **1.42 % changed pixels** in
+default, **1.14 %** in no-selection and **1.29 %** in empty-cell (1 % fuzz),
+with identical dimensions.
 
 The **states** are not close:
 
-- formula row is **44 px** vs reference **41** (F1);
-- app-bar menu is **884 px** vs **184**, because the subject carries host
-  commands the reference keeps out of the editor (F2);
+- formula row is **44 px**; the group is **34 px** because `block-size: 2rem`
+  is content-box plus a 1 px border, and the row adds both top and bottom
+  rules (`1 + 8 + 34 + 1 = 44`; reference `1 + 8 + 32 = 41`) (F1);
+- app-bar overflow is **26 rows / 208×836 / max-height 836** vs the reference
+  **2 rows / 160×66** (F2);
 - every menu row is **36 px** vs **28** (F3);
 - merge/border/alignment menus omit icons and lose reference copy
   (`Merge across` vs `Merge Across`, `Unmerge` vs `Unmerge Cells`) (F4–F6);
 - font-size popup labels omit ` pt` (F7);
-- number-format popup rows omit the leading icons (F8);
-- sheet popup is 231 px vs 194 (F9);
-- touch grows the visual controls to 44 px and the chrome by 16 px; upstream
-  keeps 36/32 px and extends only the hit target (F10);
-- colour/zoom open states use native controls, so they are not comparable at
-  all (F11).
+- number-format popup rows omit the leading icons, and the custom `0.0000`
+  row is missing entirely (F8, F12);
+- sheet popup has the same **94 px** height and three 28 px rows, but opens at
+  **y=145** vs **y=108** and 150 px wide vs 180 (F9);
+- touch grows the visual controls to 44 px; reference keeps **28 desktop /
+  32 narrow** and only extends an invisible hit target (F10);
+- colour open states are reference-only (native input), and the name
+  box/Escape interactions differ (F11/F13/F14).
 
-This is the same pattern as the Select pilot: the resting object looks right,
-and the state matrix exposes the actual design gap. The old audits were
-route-level default screenshots and a closed format-row surface; they could not
-see F2–F11.
+`bold-active` and `center-active` were withdrawn: the reference ToggleGroup is
+a static adapter and the editor does not pass `pressed`, so clicks only left a
+hover (F16). The old audits were route-level default screenshots and a closed
+format-row surface; they could not see F0–F15.
 
 ## 3. Corpus
 
@@ -75,7 +81,7 @@ see F2–F11.
 `sha` is the first 12 hex characters of SHA-256. "Full" means read end-to-end;
 "slice" means the shared file was read around the chrome boundary.
 
-| File | Lines | sha | Read |
+| File | Size / lines | sha | Read |
 |---|---:|---|---|
 | `tools/extend-reference/src/upstream/components/extend/xlsx-editor.tsx` | 2836 | `e76641b77712` | Full |
 | `tools/extend-reference/src/routes/XlsxEditorRoute.tsx` | 33 | `fa9ae960da4b` | Full |
@@ -85,6 +91,11 @@ see F2–F11.
 | `packages/vue-xlsx/src/components/XlsxEditorRibbon.vue` | 973 | `bbb3c772dbe8` | Full |
 | `packages/vue-xlsx/src/components/XlsxFormulaBar.vue` | 746 | `a0a09cf4ab10` | Full |
 | `packages/vue-xlsx/src/components/XlsxZoomCluster.vue` | 227 | `079b1315ac16` | Full |
+| `packages/office-interaction/src/i18n.ts` | 5403 | `f25a82c723f2` | XLSX copy: interfaces 840–1045, en 2621–2830, zh 4295–4500 |
+| `tools/extend-reference/src/vendor/extend/xlsx-ribbon.tsx` | 424 | `214c598a883e` | Full (L1 reference component) |
+| `tools/vue-reference/src/surfaces/XlsxRibbonSurface.vue` | 549 | `6fd82c3efb11` | Full (L1 subject surface) |
+| `tools/vue-reference/src/study/xlsx-controller.ts` | 145 | `01063485386e` | Full (study harness, not product) |
+| `tools/extend-reference/public/fixtures/xlsx-editor-study.xlsx` | 8183 B | `9817253f9b05` | Binary fixture: B2 custom `0.0000` |
 | `packages/vue-ui/src/components/chrome/OfficeToolbar.vue` | 60 | `ad71c5dff5cb` | Full |
 | `packages/vue-ui/src/components/chrome/OfficeToolbarGroup.vue` | 52 | `9396b1544f7e` | Full |
 | `packages/vue-ui/src/components/chrome/OfficeToolbarSeparator.vue` | 27 | `90ea94160e48` | Full |
@@ -165,7 +176,7 @@ version).
 | `tests/component/xlsx-office-chrome.test.mjs` | 633 lines | component contract, no pixels |
 | `scripts/ci/verify-xlsx-chrome-interaction.py` | 639 lines | geometry/context menu/dialog |
 | `docs/assets/visual-audit/242/xlsx` | 31 files | 6 default full-page captures + diffs |
-| new chrome captures | 186 | 15 reference / 13 subject / 3 spec states × 6 viewport/theme combos |
+| new chrome captures | 228 | 19 states: 18 reference / 17 subject / 3 spec × 6 viewport/theme combos |
 
 Coverage statement: **the chrome slice is fully read**. Out-of-slice files
 (`XlsxGrid`, `XlsxSheetTabs`, `XlsxContextMenu`, `XlsxAuthoringDialog`,
@@ -227,12 +238,13 @@ Metrics came from the source class lists and from computed styles:
   129 + 28; formula row 41.
 - At 390 the format row wraps to seven lines and the chrome is 334 px.
 
-The subject matches the wrap and almost all resting boxes, but its formula row
-is 44 and its menus are 36 px rows. The post-#267 `OfficeSelect` already
-consumes `--reka-select-trigger-width` and
-`--reka-select-content-available-height` (`ui.css:830-838`), so the editor's
-font/number/sheet selects inherit the new sizing; the remaining sheet-popup
-delta is 37 px and is recorded as F9.
+The subject matches the wrap and almost all resting boxes, but its format row
+is 82 px, its formula row is 44 px and its menus are 36 px rows. The formula
+row's group is 34 px (`2rem` content-box + 1 px border each side), and the row
+adds top and bottom rules: 1 + 8 + 34 + 1 = 44. The post-#267 `OfficeSelect`
+consumes the trigger width and available height (`ui.css:830-838`), so the
+editor's font/number/sheet selects inherit the new sizing; the sheet popup has
+the same 94 px height but opens 37 px lower (F9).
 
 ### Pass 4 — tests, stories, old audits
 
@@ -242,23 +254,34 @@ renders and that the editor keeps its pivot/sheet/zoom/formula structure
 
 `xlsx-ribbon` L1 has four closed-row states and explicitly excludes
 "select/dropdown popovers, the grid, pivot controls, the sheet selector, the
-zoom cluster and the formula row" (`manifest.json` notes). Its fixture shows
-`11 pt`, which the production ribbon omits.
+zoom cluster and the formula row" (`manifest.json` notes). Its reference
+component `vendor/extend/xlsx-ribbon.tsx` is a resting-row adaptation whose own
+header says popups are not rendered and pivot/sheet/zoom/formula/app-bar are
+not vendored (`:1-33`). The surface passes `` `${fontSize} pt` ``
+(`xlsx-ribbon.tsx:188`), so its `11 pt` masks the production `11`. The fixture's pressed
+values are false, so L1 never captures the pressed token either.
 
 The L2 `/xlsx-editor` route has no state list; its evidence is six default
 full-page captures (`docs/assets/visual-audit/242/xlsx/report.json`) plus a
 geometry/dialog script. The docs claim menu states are covered, but the
 artifacts are not there.
 
+The shared catalog `office-interaction/src/i18n.ts` explains the menu copy:
+`mergeAcross: "Merge across"`, `mergeCells: "Merge cells"`,
+`unmerge: "Unmerge"` (`:2727-2731`), and the number-format labels
+(`:2740-2746`). Those strings are the subject's source, not a hardcoded menu.
+
 ### Pass 5 — runtime capture
 
-Fifteen states were captured against the full upstream editor and the
-production chrome fixture. The reference route clicks A2 to create a live
-selection; the subject fixture gives the same A2/Starting Customers state.
-Runtime evidence (`capture-log.json`) records every row box, active toggle,
-popup box and menu item's text/height/icon count.
+Nineteen states were captured against the full upstream editor, the
+production chrome fixture and the spec. Reference preparation selects A2,
+B2 (custom number format), E5 (empty cell), or nothing (no-selection);
+the subject controller mirrors those states. Runtime evidence
+(`capture-log.json`) records every row box, the formula group box model, name
+box/formula input attributes, **measured popup boxes** and menu item
+text/height/icon counts.
 
-This pass produced the concrete deltas: F1–F11 in the gap report. It also
+This pass produced the concrete deltas F0–F16 in the gap report. It also
 confirmed the wrapping model: at 1200 and at 390 both sides break at the same
 cluster boundaries.
 
@@ -268,6 +291,29 @@ The first pass assumed the old L1 ribbon's `11 pt` was the production state; it
 is not. The first pass also treated the route's "geometry 0px" as chrome
 parity; the formula row is 3 px taller. The model was corrected from runtime
 metrics, not from the old prose.
+
+### Pass 7 — G1 correction
+
+The G1 review rejected the first study on four measurement/state errors; this
+pass corrects them:
+
+- **Popup heights:** use `geometry.popups[].rect`, not `clip.height`. The
+  app-bar menu is 208×836 (26 rows, max-height 836) vs 160×66 (2 rows), not
+  884 vs 184. The sheet popup is 150×94 at y=145 vs 180×94 at y=108, not
+  231 vs 194.
+- **Formula row:** measured group is 34 content-box incl. border; arithmetic
+  is 1 + 8 + 34 + 1 = 44, not a generic 3 px diff.
+- **Pressed states:** `bold-active`/`center-active` were hover; the reference
+  editor does not set `data-pressed`. Both states and all spec claims are
+  withdrawn.
+- **Corpus/state gaps:** added i18n, L1 reference component, subject harness,
+  the custom-format fixture, no-selection, empty-cell, number-format custom,
+  name-box focus, formula Escape, read-only subject, and all color states.
+  Dark/390/touch are capture axes, not states.
+- **Touch:** reference is 28 desktop / 32 narrow; subject adds 44 px visual
+  boxes only under coarse pointer. Chrome growth is +13 (app bar +1, format
+  row +12) over its own narrow chrome, or +16 against the reference including
+  the 3 px formula row.
 
 ## 5. Vocabulary that emerged
 
@@ -312,28 +358,39 @@ All captures are under `docs/testing/xlsx-editor-study/captures/`.
 
 | State | Evidence | What it proves |
 |---|---|---|
-| default | `xlsx-editor.tsx:1802-2456`; `1440x900/light/default.png` | app bar 44, format 83, formula 41 |
-| bold-active | `:1957-2023`; `bold-active.png` | pressed toggle surface |
-| center-active | `:2069-2127`; `center-active.png` | alignment pressed state |
-| appbar-menu | `:1261-1318`; `appbar-menu.png` | Download/Upload only |
-| font-family-open | `:1887-1920`; `font-family-open.png` | 132 trigger + 5 options |
-| font-size-open | `:1921-1954`; `font-size-open.png` | 14 options, ` pt` suffix |
-| number-format-open | `:1034-1095,2207-2211`; `number-format-open.png` | leading icons per option |
-| sheet-select-open | `:2310-2338`; `sheet-select-open.png` | 3 sheets, check |
-| merge-menu-open | `:905-1032`; `merge-menu-open.png` | icons + copy |
-| border-menu-open | `:1097-1205`; `border-menu-open.png` | icon rows + colour submenu |
-| alignment-menu-open | `:1207-1259`; `alignment-menu-open.png` | wrap icons |
+| default | `xlsx-editor.tsx:1802-2456`; `1440x900/light/default.png` | app bar 44, format 83/82, formula 41/44 |
+| no-selection | `:2431` disabled formula; `no-selection.png` | empty name box; style controls + formula disabled |
+| empty-cell | `:2436` placeholder; `empty-cell.png` | E5; empty value; placeholder |
+| appbar-menu | `:1261-1318`; `appbar-menu.png` | 2 rows 160×66 vs 26 rows 208×836 |
+| font-family-open | `:1887-1920`; `font-family-open.png` | 132 trigger, 5 options, Arial check |
+| font-size-open | `:1921-1954`; `font-size-open.png` | 14 options, `8 pt` vs `8` |
+| number-format-open | `:1034-1095,2207-2211`; `number-format-open.png` | 5 options with leading icons |
+| number-format-custom-open | `:1084-1091`; `number-format-custom-open.png` | 6th `0.0000` row; subject 5 |
+| sheet-select-open | `:2310-2338`; `sheet-select-open.png` | 3 rows; ref y=108, subject y=145 |
+| merge-menu-open | `:905-1032`; `merge-menu-open.png` | 4 icon rows + copy |
+| border-menu-open | `:1097-1205`; `border-menu-open.png` | 7 icon rows + colour submenu |
+| border-color-open | `:1120-1205`; `border-color-open.png` | ref 558×246 panel; subject 85×190 hex list |
+| alignment-menu-open | `:1207-1259`; `alignment-menu-open.png` | 3 wrap-icon rows |
+| text-color-open | `color-picker.tsx:883-1069`; `text-color-open.png` | ref 554×242 panel; subject N/A |
+| fill-color-open | `color-picker.tsx:883-1069`; `fill-color-open.png` | ref 554×242 panel; subject N/A |
 | formula-focus | `:2410-2453`; `formula-focus.png` | group focus/fields |
-| dark | `.dark` host; `1440x900/dark/` | token palette |
-| 390 | `390x844/` | seven-line wrap |
-| touch | `390x844-touch/` | pointer-coarse |
+| formula-escape | `:2436-2449`; `formula-escape.png` | ref draft stays; subject cancels |
+| name-box-focus | `:2412-2425`; `name-box-focus.png` | ref read-only; subject editable combobox |
+| read-only | subject `:412-416`; `read-only.png` | subject-only; ref unknown |
+
+Capture axes, not states: **viewport** 1440/390, **pointer** mouse/touch,
+**theme** light/dark. `dark`, `390` and `touch` are not state rows.
+
+There is no accepted pressed-toggle state. The editor passes `value` to a
+static ToggleGroup but no `pressed` to its items, so a click only leaves a
+hover (F16); the old `bold-active`/`center-active` captures are deleted.
 
 ### 6.3 Transitions
 
 | From | Event | To | Evidence |
 |---|---|---|---|
 | no selection | click cell | selection; style controls enabled | `canStyleSelection` `xlsx-editor.tsx:1388`; subject `XlsxEditorRibbon.vue:416` |
-| selection | Bold/Italic/etc | pressed state + style patch | `:1778-1800`, `:1957-2023` |
+| selection | Bold/Italic/etc | style patch; pressed attribute is not rendered by the vendored ToggleGroup (F16) | `:1778-1800`, `:1957-2023` |
 | selection | font family/size | Select popup; value applied | `:1887-1954` |
 | selection | number format | Select popup; format applied | `:1034-1095` |
 | selection | border trigger | DropdownMenu; preset applied | `:1097-1205` |
@@ -343,10 +400,12 @@ All captures are under `docs/testing/xlsx-editor-study/captures/`.
 | app bar | actions trigger | Download/Upload menu | `:1261-1318` |
 | formula input | focus | draft seeded from cell | `:2436-2442` |
 | formula input | Enter | commit | `:2443-2449` |
-| formula input | Escape | cancel | `XlsxFormulaBar.vue:499-502` |
-| viewport | resize | format row wraps | measured 390→249 px row |
+| formula input | Escape | reference leaves draft; subject cancels | `:2436-2449`; `XlsxFormulaBar.vue:499-502` |
+| empty cell | selection | formula placeholder | `:2431-2450`; `empty-cell.png` |
+| name box | focus | reference read-only; subject editable combobox | `:2412-2425`; `XlsxFormulaBar.vue:11-50` |
+| viewport | resize | format row wraps | measured 390→249/248 px row |
 | read-only | host gate | style controls disabled | `xlsx-editor.tsx:1388`; subject `:412-416` |
-| coarse pointer | media query | invisible 44 px target | `button.tsx:13`, `toggle.tsx:22` |
+| coarse pointer | media query | reference keeps 28/32 px + invisible 44 px target; subject 44 px visual | `button.tsx:13`, `toggle.tsx:22`; `XlsxToolbar.vue:909-913` |
 
 Keyboard menu behavior is covered by the existing component/chrome suites
 (`xlsx-office-chrome.test.mjs`, `verify-xlsx-chrome-interaction.py`), not by a
@@ -356,24 +415,29 @@ new visual probe in this slice.
 
 | Assumption | Why it failed | Evidence |
 |---|---|---|
+| "The capture clip height is the popup height." | The clip includes chrome and is viewport-clamped. Measured app-bar popup is 208×836 vs 160×66; sheet popup is 150×94 at y=145 vs 180×94 at y=108. The old 884/184 and 231/194 were clips. | `capture-log.json` `geometry.popups` |
+| "`bold-active` / `center-active` are pressed states." | The reference clicks only left hover; the vendored ToggleGroup is static and the editor passes no `pressed` prop. Both states were withdrawn. | `upstream/components/ui/toggle.tsx:7-15`; `capture-log` `activeToggles` |
+| "The formula group is 32 px, so the row is 41 + something." | Subject group is 34 px: `2rem` content-box + 1 px border each side. Row = 1 + 8 + 34 + 1 = 44. | `XlsxFormulaBar.vue:547-562`; `formulaGroup` metrics |
 | "The XLSX editor has ribbon tabs." | It has one format row, not tabs. "Ribbon" is the repo's name for that row. | `xlsx-editor.tsx:1843-2409` |
-| "The L1 xlsx-ribbon surface covers the editor." | It covers 4 closed states and excludes popovers, pivot, sheet, zoom, formula. | `manifest.json` xlsx-ribbon notes |
+| "The L1 xlsx-ribbon surface covers the editor." | It covers 4 closed states and excludes popovers, pivot, sheet, zoom, formula and app-bar. | `manifest.json` notes; `xlsx-ribbon.tsx:1-33` |
 | "L2 geometry 0 px means chrome parity." | No state list; six default full-page captures; geometry gate off. | `routes.json` xlsx-editor; `report.json` |
-| "The production ribbon shows `11 pt`." | It shows `11`; only the L1 fixture/surface shows ` pt`. | `XlsxEditorRibbon.vue:403`; L1 PNG |
+| "The production ribbon shows `11 pt`." | It shows `11`; only the L1 fixture/surface shows ` pt`. | `XlsxEditorRibbon.vue:403`; `xlsx-ribbon.tsx:188` |
 | "Shared menu primitives mean shared menu content." | Icons/labels are caller data; the editor passes text only. | `OfficeMenuItems.ts:127-130`; `XlsxEditorRibbon.vue:676-763` |
 | "Menu rows are 28 px because CSS says min 28." | Rendered rows are 36 px in the subject. | `capture-log.json` menuItems |
-| "Touch target means 44 px visual." | Upstream uses a transparent `::after`; subject grows the control. | `button.tsx:13`; `XlsxToolbar.vue:909-913` |
-| "The formula row is 42 px." | Reference measures 41; subject 44. | `capture-log.json` |
-| "The app-bar menu is the reference menu." | Reference has 2 items; subject has the host command catalog. | `xlsx-editor.tsx:1261-1318`; `XlsxToolbar.vue:481-520` |
+| "Touch target means 44 px visual." | Upstream keeps 28 desktop / 32 narrow and uses a transparent `::after`; subject grows the control. | `button.tsx:13`; `XlsxToolbar.vue:909-913` |
+| "The formula row is 42 px." | Reference measures 41; subject 44. | `capture-log.json` `formula` |
+| "The app-bar menu is the reference menu." | Reference has 2 rows; subject has 26 and an 836 px max-height. | `xlsx-editor.tsx:1261-1318`; `XlsxToolbar.vue:481-520` |
 | "Colour/zoom can be compared as popups." | Both are native controls on the subject. | `XlsxEditorRibbon.vue:75-96`; `XlsxZoomCluster.vue:1-56` |
+| "The name box is the same control." | Reference is a read-only display; subject is an editable combobox with Escape/defined-name logic. | `xlsx-editor.tsx:2412-2425`; `XlsxFormulaBar.vue:11-50` |
 
 ## 8. Unknown registry
 
 | Unknown | Why | Status |
 |---|---|---|
+| Pressed toggle token | Reference ToggleGroup is static and receives no `pressed`; click leaves hover only. | unknown |
 | Colour picker popup | Subject uses native `<input type=color>`; no page panel. | N/A / unknown |
 | Zoom popup | Subject uses native `<select>` over a painted trigger. | N/A / unknown |
-| Read-only chrome | Reference editor is editable; no read-only visual capture. | unknown |
+| Read-only chrome | Reference editor is editable; no reachable read-only visual capture. Subject-only state exists. | unknown |
 | Empty/loading/error chrome | Reference shows upload/loading cards; subject host states; outside slice. | unknown |
 | Popup collision at viewport edges | Only default placement captured. | unknown |
 | Menu keyboard visual states | Behavior tested, no per-key screenshots. | partial |
@@ -412,15 +476,17 @@ The full comparison is in [gap-report.md](xlsx-editor-study/gap-report.md).
   formula row's single border.
 - Building a chrome-only subject route made the slice measurable without the
   grid; the reference still had a real workbook/selection.
-- The state matrix immediately produced ten concrete deltas that the old
-  default screenshots could not show.
-- The spec prototype matched the reference at 1.42 % changed pixels with exact
-  dimensions, so the model is renderable before any implementation.
+- The state matrix produced sixteen concrete deltas (F0–F16) that the old
+  default screenshots could not show, including the popup-placement and
+  custom-format cases.
+- The spec prototype matched default/no-selection/empty-cell at 1.42 / 1.14 /
+  1.29 % changed pixels with exact dimensions, so the model is renderable
+  before any implementation.
 
 **Cost**
 
-- The upstream file is large; reading it in six passes plus the primitive graph
-  dominated the task.
+- The upstream file is large; reading it in seven passes plus the primitive
+  graph dominated the task.
 - Two new harness routes and a chrome-only controller were needed because the
   reference toolbar hooks require a real `XlsxViewerProvider`.
 - Menu selectors are label-based; the first capture pass missed popups until
@@ -430,10 +496,11 @@ The full comparison is in [gap-report.md](xlsx-editor-study/gap-report.md).
 
 - G0 corpus: satisfied for the chrome slice; out-of-slice files named.
 - G1 model: all captured states have source and runtime evidence; unknown
-  registry reviewed. Independent second reader **not** performed.
-- G2 spec: prototype renders and matches resting chrome at 1.42 % changed
-  pixels; popups are specified but not modeled in the prototype. Satisfied for
-  the resting chrome, partial for popup states.
+  registry reviewed. Independent re-review is **requested but not completed**
+  in this correction pass.
+- G2 spec: prototype renders and matches default/no-selection/empty-cell at
+  1.14–1.42 % changed pixels; popups are specified but not modeled. Satisfied
+  for the resting chrome, partial for popup states.
 - G3/G4 not attempted. No product code changed.
 
 Next coherent slice, if the program continues: **grid + sheet tabs** or
@@ -466,6 +533,12 @@ Artifacts: `docs/testing/xlsx-editor-study/captures/{reference,subject,spec}`,
 | spec chrome default | [default.png](xlsx-editor-study/captures/spec/1440x900/light/default.png) |
 | reference vs subject default | [default.png](xlsx-editor-study/captures/compare/reference-subject/1440x900/light/default.png) |
 | reference vs spec default | [default.png](xlsx-editor-study/captures/compare/reference-spec/1440x900/light/default.png) |
+| no-selection | [reference](xlsx-editor-study/captures/reference/1440x900/light/no-selection.png) / [subject](xlsx-editor-study/captures/subject/1440x900/light/no-selection.png) |
+| empty-cell | [reference](xlsx-editor-study/captures/reference/1440x900/light/empty-cell.png) / [subject](xlsx-editor-study/captures/subject/1440x900/light/empty-cell.png) |
+| custom number format | [reference](xlsx-editor-study/captures/reference/1440x900/light/number-format-custom-open.png) / [subject](xlsx-editor-study/captures/subject/1440x900/light/number-format-custom-open.png) |
+| sheet popup placement | [reference](xlsx-editor-study/captures/reference/1440x900/light/sheet-select-open.png) / [subject](xlsx-editor-study/captures/subject/1440x900/light/sheet-select-open.png) |
+| border colour panel | [reference](xlsx-editor-study/captures/reference/1440x900/light/border-color-open.png) |
+| formula Escape | [reference](xlsx-editor-study/captures/reference/1440x900/light/formula-escape.png) / [subject](xlsx-editor-study/captures/subject/1440x900/light/formula-escape.png) |
 | comparison table | [comparison.md](xlsx-editor-study/captures/comparison.md) |
 | capture evidence | [capture-log.json](xlsx-editor-study/captures/capture-log.json) |
 | gap report | [gap-report.md](xlsx-editor-study/gap-report.md) |

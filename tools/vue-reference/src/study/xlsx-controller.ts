@@ -15,19 +15,14 @@ import type {
 
 const SHEETS = ["Assumptions", "P&L", "Notes"];
 
-function sheet(name: string, workbookSheetIndex: number, bold: boolean, center: boolean): XlsxSheetData {
+function sheet(name: string, workbookSheetIndex: number): XlsxSheetData {
   return {
     colStyleIds: [],
     maxUsedCol: 3,
     maxUsedRow: 12,
     name,
     rowStyleIds: [0],
-    styleById: [
-      {
-        ...(bold ? { font: { bold: true } } : {}),
-        ...(center ? { alignment: { horizontal: "center" } } : {}),
-      },
-    ],
+    styleById: [{}],
     visibleCols: [0, 1, 2, 3],
     visibleRows: [0, 1, 2, 3],
     workbookSheetIndex,
@@ -45,20 +40,59 @@ function tabs(): XlsxWorkbookTab[] {
   })) as unknown as XlsxWorkbookTab[];
 }
 
+const EMPTY_CELL: XlsxCellAddress = { col: 4, row: 4 };
+const CUSTOM_CELL: XlsxCellAddress = { col: 1, row: 1 };
+
 export interface StudyState {
-  bold?: boolean;
-  center?: boolean;
+  noSelection?: boolean;
+  emptyCell?: boolean;
+  customNumberFormat?: boolean;
+  readOnly?: boolean;
 }
 
 export function createXlsxStudyController(state: StudyState = {}): XlsxViewerController {
   const workbookTabs = tabs();
-  const sheets = SHEETS.map((name, index) => sheet(name, index, Boolean(state.bold), Boolean(state.center)));
-  const activeCell: XlsxCellAddress = { col: 0, row: 1 };
+  let sheets = SHEETS.map((name, index) => sheet(name, index));
   const noop = () => undefined;
+
+  let activeCell: XlsxCellAddress | null = { col: 0, row: 1 };
+  let activeCellAddress = "A2";
+  let selectedValue = "Starting Customers";
+  let selection: { start: XlsxCellAddress; end: XlsxCellAddress } | null = {
+    start: activeCell,
+    end: activeCell,
+  };
+
+  if (state.noSelection) {
+    activeCell = null;
+    activeCellAddress = "";
+    selectedValue = "";
+    selection = null;
+  } else if (state.emptyCell) {
+    activeCell = EMPTY_CELL;
+    activeCellAddress = "E5";
+    selectedValue = "";
+    selection = { start: EMPTY_CELL, end: EMPTY_CELL };
+  } else if (state.customNumberFormat) {
+    activeCell = CUSTOM_CELL;
+    activeCellAddress = "B2";
+    selectedValue = "120";
+    selection = { start: CUSTOM_CELL, end: CUSTOM_CELL };
+    sheets = sheets.map((entry, index) => index === 0
+      ? {
+          ...entry,
+          rowStyleIds: [0, 1],
+          styleById: [
+            {},
+            { numberFormat: { formatType: "custom", formatString: "0.0000" } },
+          ],
+        } as unknown as XlsxSheetData
+      : entry);
+  }
 
   return {
     activeCell,
-    activeCellAddress: "A2",
+    activeCellAddress,
     activeSheet: sheets[0],
     activeSheetIndex: 0,
     activeTab: workbookTabs[0],
@@ -71,7 +105,8 @@ export function createXlsxStudyController(state: StudyState = {}): XlsxViewerCon
     canZoomIn: true,
     canZoomOut: true,
     clearSelection: noop,
-    displayFileName: "xlsx-viewer.xlsx",
+    definedNames: [],
+    displayFileName: state.customNumberFormat ? "xlsx-editor-study.xlsx" : "xlsx-viewer.xlsx",
     download: noop,
     exportXlsx: noop,
     freezePanes: null,
@@ -79,7 +114,7 @@ export function createXlsxStudyController(state: StudyState = {}): XlsxViewerCon
     getSheetNameError: () => null,
     hiddenAutoFilterRows: [],
     hiddenSheets: [],
-    isEditingLocked: false,
+    isEditingLocked: Boolean(state.readOnly),
     isLoading: false,
     isPageBreakPreview: false,
     isWorkerBacked: true,
@@ -87,15 +122,15 @@ export function createXlsxStudyController(state: StudyState = {}): XlsxViewerCon
     locale: "en",
     moveSheet: () => true,
     openPrintPreview: noop,
-    readOnly: false,
+    readOnly: Boolean(state.readOnly),
     removeActiveSheet: noop,
     renameSheet: () => true,
     replaceInSheet: () => ({ replacedOccurrences: 0 }),
     revision: 1,
     selectedFormula: "",
-    selectedRangeAddress: "A2",
-    selectedValue: "Starting Customers",
-    selection: { start: activeCell, end: activeCell },
+    selectedRangeAddress: activeCellAddress,
+    selectedValue,
+    selection,
     setActiveSheetIndex: noop,
     setActiveTabIndex: noop,
     setPageBreakPreview: noop,

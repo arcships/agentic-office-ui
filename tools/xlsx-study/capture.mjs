@@ -7,6 +7,8 @@
  *            (`tools/vue-reference/xlsx-editor-study.html`).
  *
  * The clip ends at the formula row; grid and sheet tabs are outside this slice.
+ * Popup screenshots are clipped to the viewport, so every finding that talks
+ * about a popup size uses `geometry.popups[]` from this log, never `clip`.
  */
 import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -36,12 +38,13 @@ const APPS = {
 
 const ALL_STATES = [
   "default",
-  "bold-active",
-  "center-active",
+  "no-selection",
+  "empty-cell",
   "appbar-menu",
   "font-family-open",
   "font-size-open",
   "number-format-open",
+  "number-format-custom-open",
   "sheet-select-open",
   "merge-menu-open",
   "border-menu-open",
@@ -50,10 +53,16 @@ const ALL_STATES = [
   "text-color-open",
   "fill-color-open",
   "formula-focus",
+  "formula-escape",
+  "name-box-focus",
+  "read-only",
 ];
 
 const SUBJECT_NA = new Set(["text-color-open", "fill-color-open"]);
-const SPEC_STATES = new Set(["default", "bold-active", "center-active"]);
+const REFERENCE_NA = new Set(["read-only"]);
+const SPEC_STATES = new Set(["default", "no-selection", "empty-cell"]);
+const POPUP_SELECTOR = "[data-slot=select-popup], [data-slot=select-content], [data-slot=dropdown-menu-content], [data-slot=dropdown-menu-sub-content], [data-slot=popover-content], [data-slot=popover-popup], .office-menu__content, .xlsx-toolbar__menu";
+
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -112,7 +121,7 @@ async function loadPlaywright() {
   return module;
 }
 
-async function selectReferenceA2(page) {
+async function selectReferenceCell(page, target) {
   const grid = page.locator(".react-xlsx-viewer").first();
   await grid.waitFor({ state: "visible", timeout: 15_000 });
   const box = await grid.boundingBox();
@@ -124,21 +133,37 @@ async function selectReferenceA2(page) {
     null,
     { timeout: 5_000 },
   );
+  if (target === "B2") {
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(
+      () => document.querySelectorAll('.border-t.bg-background input')[0]?.value === "B2",
+      null,
+      { timeout: 5_000 },
+    );
+    await page.waitForTimeout(200);
+  } else if (target === "E5") {
+    for (let i = 0; i < 3; i += 1) await page.keyboard.press("ArrowDown");
+    for (let i = 0; i < 4; i += 1) await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(
+      () => {
+        const inputs = [...document.querySelectorAll('.border-t.bg-background input')];
+        return inputs[0]?.value === "E5" && inputs[1]?.value === "";
+      },
+      null,
+      { timeout: 5_000 },
+    );
+  }
+}
+
+async function prepareReference(page, state) {
+  if (state === "no-selection" || state === "read-only") return;
+  const target = state === "number-format-custom-open" ? "B2" : state === "empty-cell" ? "E5" : "A2";
+  await selectReferenceCell(page, target);
 }
 
 async function clickControl(page, app, state) {
   const byLabel = (label) => page.locator(`[aria-label="${label}"]`).first();
 
-  if (state === "bold-active") {
-    await byLabel("Bold").click();
-    await page.waitForTimeout(150);
-    return;
-  }
-  if (state === "center-active") {
-    await byLabel("Align center").click();
-    await page.waitForTimeout(150);
-    return;
-  }
   if (state === "appbar-menu") {
     if (app === "reference") await byLabel("Open workbook actions").click();
     else await page.locator('[data-testid="xlsx-toolbar-actions"]').click();
@@ -146,7 +171,9 @@ async function clickControl(page, app, state) {
   }
   if (state === "font-family-open") return byLabel("Font family").click();
   if (state === "font-size-open") return byLabel("Font size").click();
-  if (state === "number-format-open") return byLabel("Number format").click();
+  if (state === "number-format-open" || state === "number-format-custom-open") {
+    return byLabel("Number format").click();
+  }
   if (state === "sheet-select-open") return byLabel("Active sheet").click();
   if (state === "merge-menu-open") return byLabel("Merge cells options").click();
   if (state === "alignment-menu-open") {
@@ -157,8 +184,9 @@ async function clickControl(page, app, state) {
   if (state === "border-menu-open") return byLabel("Cell borders").click();
   if (state === "border-color-open") {
     await byLabel("Cell borders").click();
-    await page.waitForTimeout(120);
-    await page.getByText("Border color", { exact: true }).click();
+    await page.waitForTimeout(150);
+    await page.locator('[data-slot="dropdown-menu-sub-trigger"], .office-menu__sub-trigger').last().click();
+    await page.waitForTimeout(400);
     return;
   }
   if (state === "text-color-open") {
@@ -169,19 +197,32 @@ async function clickControl(page, app, state) {
     if (app === "reference") return byLabel("Fill color").click();
     return;
   }
-  if (state === "formula-focus") {
-    await page.locator('input[placeholder^="Select a cell"]').click();
+  if (state === "formula-focus" || state === "formula-escape") {
+    const input = page.locator('input[placeholder^="Select a cell"]').first();
+    await input.click();
+    if (state === "formula-escape") {
+      await input.fill("=SUM(B2:B3)");
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(200);
+    }
     return;
+  }
+  if (state === "name-box-focus") {
+    if (app === "reference") {
+      await page.locator('.border-t.bg-background input').first().focus();
+    } else {
+      await page.locator('[data-testid="xlsx-name-box"]').focus();
+    }
   }
 }
 
 const CLIP_SCRIPT = `(({ app }) => {
   const stage = document.querySelector("[data-study-stage]");
-  const popupSelector = "[data-slot=select-popup], [data-slot=select-content], [data-slot=dropdown-menu-content], [data-slot=popover-content], .office-menu__content, .xlsx-toolbar__menu";
-  const popup = [...document.querySelectorAll(popupSelector)].find((el) => {
+  const popupSelector = ${JSON.stringify(POPUP_SELECTOR)};
+  const popups = [...document.querySelectorAll(popupSelector)].filter((el) => {
     const r = el.getBoundingClientRect();
     return r.width > 0 || r.height > 0;
-  }) ?? null;
+  });
   const formula =
     app === "reference"
       ? (() => {
@@ -195,10 +236,10 @@ const CLIP_SCRIPT = `(({ app }) => {
     if (r.width === 0 && r.height === 0) return null;
     return { x: r.x, y: r.y, width: r.width, height: r.height };
   };
-  return { stage: rect(stage), formula: rect(formula), popup: rect(popup) };
+  return { stage: rect(stage), formula: rect(formula), popup: rect(popups[0] ?? null), popups: popups.map(rect).filter(Boolean) };
 })`;
 
-const METRICS_SCRIPT = `(({ app }) => {
+const METRICS_SCRIPT = `(({ app, popupSelector }) => {
   const pick = (el, keys) => {
     if (!el) return null;
     const s = getComputedStyle(el);
@@ -208,6 +249,10 @@ const METRICS_SCRIPT = `(({ app }) => {
       ...Object.fromEntries(keys.map((key) => [key, s[key]])),
     };
   };
+  const visiblePopups = [...document.querySelectorAll(popupSelector)].filter((el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 || r.height > 0;
+  });
   const appbar = document.querySelector(".min-h-11") ?? document.querySelector('[data-testid="xlsx-toolbar"]') ?? document.querySelector("[data-appbar]");
   const format = app === "reference"
     ? document.querySelector(".min-h-12")
@@ -217,37 +262,55 @@ const METRICS_SCRIPT = `(({ app }) => {
     : document.querySelector(".xlsx-formula-bar") ?? document.querySelector("[data-formula-row]");
   const controls = [...document.querySelectorAll("button, [role=combobox], input, select")]
     .filter((el) => el.getBoundingClientRect().width > 0);
+  const nameBox = app === "reference"
+    ? document.querySelector('.border-t.bg-background input')
+    : document.querySelector('[data-testid="xlsx-name-box"]');
+  const formulaInput = app === "reference"
+    ? document.querySelector('input[placeholder^="Select a cell"]')
+    : document.querySelector('[data-testid="xlsx-formula-input"]');
+  const formulaGroup = formula?.querySelector(".xlsx-formula-bar__group, [data-slot=group]") ?? formula?.firstElementChild ?? null;
+  const sheetTrigger = document.querySelector('[aria-label="Active sheet"]');
+  const itemSelector = '[role="menuitem"], [role="menuitemcheckbox"], [role="option"], [data-slot="dropdown-menu-item"], .office-menu__item, [data-slot="select-item"]';
+  const menuItems = (() => {
+    const seen = new Set();
+    return visiblePopups.flatMap((popup) => [...popup.querySelectorAll(itemSelector)])
+      .filter((el) => {
+        if (seen.has(el)) return false;
+        seen.add(el);
+        const r = el.getBoundingClientRect();
+        return r.width > 0 || r.height > 0;
+      })
+      .map((el) => ({
+        text: el.textContent?.trim().slice(0, 60) ?? "",
+        height: el.getBoundingClientRect().height,
+        icons: el.querySelectorAll("svg").length,
+        fontSize: getComputedStyle(el).fontSize,
+      }));
+  })();
   return {
     appbar: pick(appbar, ["height", "paddingTop", "paddingBottom", "paddingLeft", "paddingRight", "borderBottomWidth", "backgroundColor"]),
     format: pick(format, ["height", "paddingTop", "paddingBottom", "paddingLeft", "paddingRight", "borderBottomWidth", "backgroundColor"]),
-    formula: pick(formula, ["height", "paddingTop", "paddingBottom", "paddingLeft", "paddingRight", "borderTopWidth", "backgroundColor"]),
+    formula: pick(formula, ["height", "paddingTop", "paddingBottom", "paddingLeft", "paddingRight", "borderTopWidth", "borderBottomWidth", "backgroundColor"]),
+    formulaGroup: pick(formulaGroup, ["height", "borderTopWidth", "borderBottomWidth", "paddingTop", "paddingBottom", "boxSizing"]),
+    sheetTrigger: pick(sheetTrigger, ["height", "width", "borderTopWidth", "backgroundColor"]),
     activeToggles: controls.filter((el) => el.hasAttribute("data-pressed") || el.getAttribute("aria-pressed") === "true" || el.getAttribute("data-state") === "on").map((el) => el.getAttribute("aria-label")),
+    disabledControls: controls.filter((el) => el.matches(":disabled") || el.getAttribute("aria-disabled") === "true").length,
     controlCount: controls.length,
-    menuItems: (() => {
-      const popup = [...document.querySelectorAll("[data-slot=select-popup], [data-slot=select-content], [data-slot=dropdown-menu-content], [data-slot=popover-content], .office-menu__content, .xlsx-toolbar__menu")].find((el) => {
-        const r = el.getBoundingClientRect();
-        return r.width > 0 || r.height > 0;
-      });
-      if (!popup) return [];
-      const seen = new Set();
-      return [...popup.querySelectorAll('[role="menuitem"], [role="menuitemcheckbox"], [role="option"], [data-slot="dropdown-menu-item"], .office-menu__item, [data-slot="select-item"]')]
-        .filter((el) => {
-          if (seen.has(el)) return false;
-          seen.add(el);
-          const r = el.getBoundingClientRect();
-          return r.width > 0 || r.height > 0;
-        })
-        .map((el) => ({
-          text: el.textContent?.trim().slice(0, 60) ?? "",
-          height: el.getBoundingClientRect().height,
-          icons: el.querySelectorAll("svg").length,
-          fontSize: getComputedStyle(el).fontSize,
-        }));
-    })(),
-    popup: pick([...document.querySelectorAll("[data-slot=select-popup], [data-slot=select-content], [data-slot=dropdown-menu-content], [data-slot=popover-content], .office-menu__content, .xlsx-toolbar__menu")].find((el) => {
-      const r = el.getBoundingClientRect();
-      return r.width > 0 || r.height > 0;
-    }) ?? null, ["backgroundColor", "borderTopWidth", "borderRadius", "boxShadow", "maxHeight"]),
+    nameBox: nameBox ? {
+      value: nameBox.value ?? "",
+      readOnly: Boolean(nameBox.readOnly),
+      disabled: Boolean(nameBox.disabled),
+      role: nameBox.getAttribute("role"),
+      ariaAutocomplete: nameBox.getAttribute("aria-autocomplete"),
+    } : null,
+    formulaInput: formulaInput ? {
+      value: formulaInput.value ?? "",
+      placeholder: formulaInput.placeholder ?? "",
+      disabled: Boolean(formulaInput.disabled),
+    } : null,
+    menuItems,
+    popups: visiblePopups.map((el) => pick(el, ["backgroundColor", "borderTopWidth", "borderRadius", "boxShadow", "maxHeight", "overflowY"])),
+    popup: pick(visiblePopups[0] ?? null, ["backgroundColor", "borderTopWidth", "borderRadius", "boxShadow", "maxHeight", "overflowY"]),
     bodyText: document.querySelector("[data-study-stage]")?.innerText.slice(0, 500) ?? "",
   };
 })`;
@@ -268,7 +331,7 @@ async function capture(page, app, folder, theme, state, log) {
     content: `*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important;caret-color:transparent!important}`,
   });
 
-  if (app === "reference") await selectReferenceA2(page);
+  if (app === "reference") await prepareReference(page, state);
   if (app !== "spec") await clickControl(page, app, state);
   await page.waitForTimeout(500);
 
@@ -277,31 +340,32 @@ async function capture(page, app, folder, theme, state, log) {
     { script: CLIP_SCRIPT, app },
   );
   if (process.env.XLSX_STUDY_DEBUG) {
-    console.log("    debug", await page.evaluate(() => ({
+    console.log("    debug", await page.evaluate((popupSelector) => ({
       expanded: document.querySelector('[aria-label="Font family"]')?.getAttribute('aria-expanded'),
-      selects: [...document.querySelectorAll('[data-slot=select-content]')].map((el) => {
+      popups: [...document.querySelectorAll(popupSelector)].map((el) => {
         const r = el.getBoundingClientRect();
-        return { w: r.width, h: r.height, display: getComputedStyle(el).display };
+        return { cls: el.className, w: r.width, h: r.height, display: getComputedStyle(el).display };
       }),
-      menus: [...document.querySelectorAll('[data-slot=dropdown-menu-content], .office-menu__content')].map((el) => {
-        const r = el.getBoundingClientRect();
-        return { w: r.width, h: r.height };
-      }),
-    })));
+    }), POPUP_SELECTOR));
   }
 
   const viewportSize = page.viewportSize();
+  const popupRects = geometry.popups ?? [];
   const chromeBottom = Math.max(
     geometry.formula ? geometry.formula.y + geometry.formula.height : 0,
-    geometry.popup ? geometry.popup.y + geometry.popup.height : 0,
+    ...popupRects.map((rect) => rect.y + rect.height),
+  );
+  const chromeRight = Math.max(
+    geometry.stage.x + geometry.stage.width,
+    ...popupRects.map((rect) => rect.x + rect.width),
   );
   const union = {
     left: geometry.stage.x,
     top: geometry.stage.y,
-    right: geometry.stage.x + geometry.stage.width,
+    right: chromeRight,
     bottom: chromeBottom,
   };
-  const padding = geometry.popup ? 8 : 0;
+  const padding = popupRects.length ? 8 : 0;
   const clip = {
     x: Math.max(0, union.left - padding),
     y: Math.max(0, union.top - padding),
@@ -314,8 +378,8 @@ async function capture(page, app, folder, theme, state, log) {
   await page.screenshot({ path: destination, clip, animations: "disabled" });
 
   const metrics = await page.evaluate(
-    ({ script, app }) => new Function(`return (${script})`)()({ app }),
-    { script: METRICS_SCRIPT, app },
+    ({ script, app, popupSelector }) => new Function(`return (${script})`)()({ app, popupSelector }),
+    { script: METRICS_SCRIPT, app, popupSelector: POPUP_SELECTOR },
   );
   delete metrics.bodyText;
 
@@ -361,6 +425,10 @@ async function main() {
           for (const state of states) {
             if (app === "subject" && SUBJECT_NA.has(state)) {
               console.log(`  subject ${folder} ${theme} ${state} → N/A`);
+              continue;
+            }
+            if (app === "reference" && REFERENCE_NA.has(state)) {
+              console.log(`  reference ${folder} ${theme} ${state} → N/A`);
               continue;
             }
             if (app === "spec" && !SPEC_STATES.has(state)) {

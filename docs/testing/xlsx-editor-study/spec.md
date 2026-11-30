@@ -109,15 +109,15 @@ Measured row height at 1200 width: **83 px** (two wrapped lines); at 390:
 |---|---:|---|
 | top border | 1 | `border-t` |
 | padding | 4 block / 8 inline | `px-2 py-1` |
-| group height | 32 | `h-8` |
-| group border | 1 | `border-input` |
+| group height | 32 border-box | `h-8` |
+| group visible border | 1 | fields own their 1 px rules; the prototype approximates them with one group border |
 | group radius | 10 | `rounded-lg` |
 | name box | 92 wide, 30 high inside border | `w-[92px]`, `h-8` group |
 | name box type | 12 mono | `text-xs font-mono` |
 | `fx` cell | 36 wide, 11/16 semibold italic | `w-9`, `text-[11px] font-semibold italic` |
 | input | flex, 14/20 | Input default `sm:text-sm` |
 | placeholder | muted at 72 % | `placeholder:text-muted-foreground/72` |
-| row height | 41 (1 + 8 + 32) | measured reference |
+| row height | 41 (1 + 8 + 32) | measured reference; subject is 44 because its group is 34 content-box + 2 row rules |
 
 ### Dark tokens
 
@@ -129,50 +129,62 @@ surface; `fx` uses `#171717` (`XlsxFormulaBar.vue:547-596`).
 
 ## 3. States
 
-| State | What changes | Capture |
-|---|---|---|
-| `default` | A2 selected; controls enabled; Arial 11; General; Assumptions; 100 % | `captures/reference/1440x900/light/default.png` |
-| `bold-active` | Bold toggle pressed (accent) | `bold-active.png` |
-| `center-active` | Align center pressed | `center-active.png` |
-| `appbar-menu` | Workbook actions popup | `appbar-menu.png` |
-| `font-family-open` | 5-item font popup, Arial checked | `font-family-open.png` |
-| `font-size-open` | 14-item size popup, 11 pt checked | `font-size-open.png` |
-| `number-format-open` | General/Number/Currency/Percent/Date, leading icons | `number-format-open.png` |
-| `sheet-select-open` | Assumptions/P&L/Notes, active check | `sheet-select-open.png` |
-| `merge-menu-open` | Merge & Center / Across / Cells / Unmerge | `merge-menu-open.png` |
-| `border-menu-open` | edge presets, group presets, Border color submenu | `border-menu-open.png` |
-| `alignment-menu-open` | Do not wrap / Shrink to fit / Do not shrink | `alignment-menu-open.png` |
-| `formula-focus` | formula input focused | `formula-focus.png` |
-| dark | `.dark` class on `<html>` | `captures/reference/1440x900/dark/` |
-| 390 | natural wrap, same control widths | `captures/reference/390x844/` |
-| touch | `pointer: coarse`; upstream visual boxes unchanged | `captures/reference/390x844-touch/` |
+| State | What changes | Reference | Subject |
+|---|---|---|---|
+| `default` | A2 selected; controls enabled; Arial 11; General; Assumptions; 100 % | yes | yes |
+| `no-selection` | empty name box; style controls + formula input disabled | yes | yes |
+| `empty-cell` | E5 selected; empty name/formula value; placeholder | yes | yes |
+| `appbar-menu` | workbook actions popup (reference 2 rows) | yes | 26 rows |
+| `font-family-open` | 5-item font popup, Arial checked | yes | yes |
+| `font-size-open` | 14-item size popup, `11 pt` checked | yes | labels omit ` pt` |
+| `number-format-open` | 5 format options with leading icons | yes | icons missing |
+| `number-format-custom-open` | B2 `0.0000`; 6th checked custom row | yes | no custom row |
+| `sheet-select-open` | 3 sheets, active check; popup aligned to trigger | yes | below trigger |
+| `merge-menu-open` | 4 icon rows, Merge Across/Cells, Unmerge Cells | yes | text only |
+| `border-menu-open` | 7 icon rows + Border color submenu | yes | text only, hex list |
+| `border-color-open` | border menu + 558×246 colour panel | yes | 85×190 hex list |
+| `alignment-menu-open` | 3 wrap-icon rows | yes | text only |
+| `text-color-open` | 554×242 colour panel | yes | N/A (native input) |
+| `fill-color-open` | 554×242 colour panel | yes | N/A (native input) |
+| `formula-focus` | formula input focused | yes | yes |
+| `formula-escape` | draft `=SUM(B2:B3)` then Escape | draft stays | draft cancelled |
+| `name-box-focus` | name box focused | read-only | editable combobox |
+| `read-only` | all edit controls disabled | unknown | yes |
 
-State groups: **resting chrome**, **active toggles**, **select popups**,
-**menu popups**, **formula focus**, **theme**, **viewport/touch**.
+State groups: **resting chrome**, **selection modes**, **select popups**,
+**menu popups**, **colour popup**, **formula/name-box interaction**.
+
+Capture axes, not states: 1440×900 and 390×844; light/dark; pointer vs
+`pointer: coarse` touch. `dark`, `390` and `touch` are not counted as states.
+
+There is no accepted pressed-toggle state. The reference `EditorToolbar` does
+not pass `pressed` to its vendored ToggleGroup items, so a click only leaves a
+hover; the old `bold-active`/`center-active` captures are withdrawn.
 
 ## 4. Prototype validation
 
 The prototype was captured by the same script at 1440×900 and 390×844,
 light/dark, DPR 2.
 
-| Check | Result |
-|---|---|
-| capture dimensions | identical to reference in all 6 cases |
-| median changed pixels (1 % fuzz) | **1.42 %** |
-| median RMSE | 9.71 % |
-| open/active state | bold/center toggles render the same pressed surface |
-| 390 wrap | same 334 px chrome height and same cluster line breaks |
+| Check | default | no-selection | empty-cell |
+|---|---:|---:|---:|
+| capture dimensions | 6/6 identical | 6/6 identical | 6/6 identical |
+| median changed pixels (1 % fuzz) | **1.42 %** | **1.14 %** | **1.29 %** |
+| median RMSE | 9.71 % | 6.91 % | 8.70 % |
+| 390 wrap | same chrome height and cluster breaks | same | same |
+
+The prototype models the resting chrome plus the no-selection and empty-cell
+formula states. It does not model pressed toggles, popups or the app-bar menu.
 
 The residual is text/icon anti-aliasing and a few icon glyph edges; row heights,
 cluster order, control widths, wrap points, formula group and border radii are
-identical. The prototype does **not** model the popups or the app-bar menu; those
-are specified by the state table and the gap report.
+identical.
 
 Reproduce:
 
 ```bash
 node tools/xlsx-study/capture.mjs --app spec \
-  --viewports 1440x900,390x844 --themes light,dark
+  --viewports 1440x900,390x844,390x844:touch --themes light,dark
 node tools/xlsx-study/compare.mjs
 ```
 
@@ -192,11 +204,14 @@ node tools/xlsx-study/compare.mjs
 | app bar | `XlsxToolbar variant="editor"` | height/structure match; menu content differs |
 | format row | `XlsxEditorRibbon` | cluster order matches; menu items lack icons/labels, row density differs |
 | formula row | `XlsxFormulaBar variant="editor"` | 44 px vs 41 px |
-| app-bar menu | custom `xlsx-toolbar__menu` | host extras; 884 px tall vs 184 |
+| app-bar menu | custom `xlsx-toolbar__menu` | 26 rows, 208×836 vs 2 rows, 160×66 |
+| custom number format | fixed five options | trigger `Number`; no `0.0000` row |
+| name box | editable combobox | reference input is read-only |
+| formula Escape | cancels draft | reference leaves the draft |
 | font size labels | `String(value)` | missing ` pt` |
 | number format items | text only | missing leading icons |
 | merge/border/alignment items | text only | missing icons, casing, 36 px rows |
-| touch | visual 44 px controls | upstream keeps 36/32 px + invisible hit target |
+| touch | visual 44 px controls | upstream keeps 28 desktop / 32 narrow px + invisible hit target; subject +13 px vs its own narrow chrome |
 | zoom/color pickers | native select / native color input | no in-page popup like reference |
 
 This table is a handoff, not an implementation diff.

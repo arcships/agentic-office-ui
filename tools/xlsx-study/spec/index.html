@@ -145,6 +145,20 @@
         background: var(--accent);
       }
 
+      .icon-button:disabled,
+      .select:disabled,
+      .merge-main:disabled,
+      .merge-toggle:disabled {
+        cursor: not-allowed;
+        opacity: 0.64;
+      }
+
+      .formula-input:disabled,
+      .name-box:disabled {
+        cursor: not-allowed;
+        opacity: 0.64;
+      }
+
       .icon {
         width: 16px;
         height: 16px;
@@ -404,7 +418,7 @@
           <span class="separator" role="separator" aria-orientation="vertical"></span>
 
           <div class="cluster">
-            <button type="button" class="icon-button" data-bold aria-label="Bold"><svg class="icon"><use href="./icons.svg#i-bold"></use></svg></button>
+            <button type="button" class="icon-button" aria-label="Bold"><svg class="icon"><use href="./icons.svg#i-bold"></use></svg></button>
             <button type="button" class="icon-button" aria-label="Italic"><svg class="icon"><use href="./icons.svg#i-italic"></use></svg></button>
             <button type="button" class="icon-button" aria-label="Underline"><svg class="icon"><use href="./icons.svg#i-underline"></use></svg></button>
             <button type="button" class="icon-button" aria-label="Strikethrough"><svg class="icon"><use href="./icons.svg#i-strike"></use></svg></button>
@@ -421,7 +435,7 @@
           <div class="cluster">
             <div class="cluster">
               <button type="button" class="icon-button" aria-label="Align left"><svg class="icon"><use href="./icons.svg#i-alignLeft"></use></svg></button>
-              <button type="button" class="icon-button" data-center aria-label="Align center"><svg class="icon"><use href="./icons.svg#i-alignCenter"></use></svg></button>
+              <button type="button" class="icon-button" aria-label="Align center"><svg class="icon"><use href="./icons.svg#i-alignCenter"></use></svg></button>
               <button type="button" class="icon-button" aria-label="Align right"><svg class="icon"><use href="./icons.svg#i-alignRight"></use></svg></button>
             </div>
             <div class="cluster">
@@ -477,9 +491,9 @@
 
         <div class="formula-row" data-formula-row>
           <div class="formula-group">
-            <input class="name-box" aria-label="Name box" value="A2" readonly />
+            <input class="name-box" data-spec-namebox aria-label="Name box" value="A2" readonly />
             <span class="fx">fx</span>
-            <input class="formula-input" aria-label="Formula" value="Starting Customers" readonly />
+            <input class="formula-input" data-spec-formula aria-label="Formula" value="Starting Customers" placeholder="Select a cell, then enter a value or formula" readonly />
           </div>
         </div>
       </section>
@@ -489,8 +503,20 @@
       const theme = params.get("theme") === "dark" ? "dark" : "light";
       const state = params.get("state") ?? "default";
       document.documentElement.dataset.theme = theme;
-      if (state === "bold-active") document.querySelector("[data-bold]")?.setAttribute("data-pressed", "");
-      if (state === "center-active") document.querySelector("[data-center]")?.setAttribute("data-pressed", "");
+      const nameBox = document.querySelector("[data-spec-namebox]");
+      const formula = document.querySelector("[data-spec-formula]");
+      if (state === "no-selection") {
+        nameBox.value = "";
+        formula.value = "";
+        formula.disabled = true;
+        document.querySelectorAll("[data-format-row] button, [data-format-row] .select").forEach((control) => {
+          if (control.getAttribute("aria-label") === "Undo" || control.getAttribute("aria-label") === "Redo") return;
+          control.disabled = true;
+        });
+      } else if (state === "empty-cell") {
+        nameBox.value = "E5";
+        formula.value = "";
+      }
       document.documentElement.dataset.studyReady = "true";
     </script>
   </body>

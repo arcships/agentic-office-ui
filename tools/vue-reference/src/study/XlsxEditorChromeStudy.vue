@@ -12,8 +12,10 @@ import { createXlsxStudyController } from "./xlsx-controller";
 
 const state = new URLSearchParams(window.location.search).get("state") ?? "default";
 const controller = createXlsxStudyController({
-  bold: state === "bold-active",
-  center: state === "center-active",
+  noSelection: state === "no-selection",
+  emptyCell: state === "empty-cell",
+  customNumberFormat: state === "number-format-custom-open",
+  readOnly: state === "read-only",
 });
 
 const isDark = new URLSearchParams(window.location.search).get("theme") === "dark";
@@ -33,8 +35,8 @@ onMounted(() => {
           show-upload
           variant="editor"
         />
-        <XlsxEditorRibbon :controller="controller" :is-dark="isDark" :read-only="false" />
-        <XlsxFormulaBar :controller="controller" :is-dark="isDark" :read-only="false" variant="editor" />
+        <XlsxEditorRibbon :controller="controller" :is-dark="isDark" :read-only="state === 'read-only'" />
+        <XlsxFormulaBar :controller="controller" :is-dark="isDark" :read-only="state === 'read-only'" variant="editor" />
       </div>
     </section>
   </main>

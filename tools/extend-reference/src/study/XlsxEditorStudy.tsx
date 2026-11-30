@@ -9,7 +9,7 @@ import * as React from "react";
 
 import { XlsxEditorPreview } from "../upstream/components/extend/xlsx-editor";
 
-const SRC = "/fixtures/xlsx-viewer.xlsx";
+const SRC = "/fixtures/xlsx-editor-study.xlsx";
 
 export function XlsxEditorStudy(): React.ReactElement {
   const params = new URLSearchParams(window.location.search);
@@ -30,7 +30,7 @@ export function XlsxEditorStudy(): React.ReactElement {
         <div className="xlsx-study-editor">
           <XlsxEditorPreview
             className="h-full"
-            fileName="xlsx-viewer.xlsx"
+            fileName="xlsx-editor-study.xlsx"
             isDark={isDark}
             onIsDarkChange={setIsDark}
             src={SRC}

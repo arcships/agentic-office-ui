@@ -15,16 +15,20 @@ const viewports = [...new Set(log.entries.map((entry) => entry.viewport))];
 const themes = [...new Set(log.entries.map((entry) => entry.theme))];
 const KEY = new Set([
   "default",
-  "bold-active",
-  "center-active",
+  "no-selection",
+  "empty-cell",
   "appbar-menu",
   "font-family-open",
   "font-size-open",
   "number-format-open",
+  "number-format-custom-open",
   "sheet-select-open",
   "merge-menu-open",
   "border-menu-open",
+  "border-color-open",
   "alignment-menu-open",
+  "formula-escape",
+  "name-box-focus",
 ]);
 
 function identify(file) {
