@@ -11,13 +11,13 @@ Study tooling only. No product implementation.
 
 | Path | Purpose |
 |---|---|
-| `capture.mjs` | serves reference/subject/spec, drives 15 states, writes screenshots + runtime evidence |
+| `capture.mjs` | serves reference/subject/spec, drives 16 states, writes screenshots + runtime evidence |
 | `compare.mjs` | pairs reference/subject/spec and writes `captures/gap-report.json` / `comparison.md` |
 | `spec/index.html` | simplified plain-HTML app bar + formatting row prototype |
 | `../../docs/testing/docx-editor-learning-277.md` | corpus, passes, state graph, old-audit report, unknowns |
 | `../../docs/testing/docx-editor-study/spec.md` | semantic tree, constraints, states, subject mapping |
 | `../../docs/testing/docx-editor-study/gap-report.md` | measured deltas, old-audit gaps |
-| `../../docs/testing/docx-editor-study/captures/` | 144 captures + comparison sheets + logs |
+| `../../docs/testing/docx-editor-study/captures/` | 150 captures + comparison sheets + logs |
 
 ## Routes
 
@@ -54,11 +54,11 @@ node tools/docx-study/capture.mjs \
 ```
 
 States: `default`, `focus`, `style-open`, `style-preview`, `font-open`,
-`size-open`, `spacing-open`, `highlight-open`, `border-open`,
+`size-open`, `spacing-open`, `zoom-open`, `highlight-open`, `border-open`,
 `text-color-open`, `read-only`, `comments`, `tracked`, `page-setup-dialog`,
 `find-open`.
 
-- Reference: 13 states (no `page-setup-dialog`, no `find-open`).
+- Reference: 14 states (no `page-setup-dialog`, no `find-open`).
 - Subject: 8 states (no Select/menu/color open states; those are native).
 - Spec: 3 states (`default`, `focus`, `read-only`).
 
@@ -90,6 +90,7 @@ PNGs under `captures/compare/reference-subject` / `reference-spec`.
 - Subject read-only is a prop; the reference toggles an internal state.
 - Touch is Chromium `hasTouch`, not a real device; subject coarse-pointer CSS
   responds to it, reference hit-target pseudo-elements do not change layout.
+- Toolbar hover states are **not captured**; this is an explicit unknown.
 - The review fixture is 1 page; comments/tracked captures show the toolbar state,
   not the full annotation gutter.
 - Link editor, import file picker and export download are not page-visible

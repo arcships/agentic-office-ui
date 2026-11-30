@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T12:24:32.543Z",
+  "generatedAt": "2026-11-30T12:42:30.406Z",
   "states": [
     "default",
     "focus",
@@ -8,6 +8,7 @@
     "font-open",
     "size-open",
     "spacing-open",
+    "zoom-open",
     "highlight-open",
     "border-open",
     "text-color-open",
@@ -7268,6 +7269,1043 @@
         "active": [
           "Line spacing",
           "Align left"
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "state": "zoom-open",
+      "theme": "light",
+      "viewport": "1440x900",
+      "screenshot": "docs/testing/docx-editor-study/captures/reference/1440x900/light/zoom-open.png",
+      "clip": {
+        "x": 16,
+        "y": 16,
+        "width": 1216,
+        "height": 398
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 702,
+          "top": 24,
+          "right": 1224,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 125,
+          "top": 24,
+          "right": 1224,
+          "bottom": 149,
+          "left": 24
+        },
+        "rows": [
+          32,
+          76,
+          112
+        ],
+        "popups": [
+          {
+            "x": 1084,
+            "y": 144,
+            "width": 96,
+            "height": 262,
+            "top": 144,
+            "right": 1180,
+            "bottom": 406,
+            "left": 1084
+          }
+        ],
+        "union": {
+          "x": 16,
+          "y": 16,
+          "width": 1216,
+          "height": 398
+        }
+      },
+      "metrics": {
+        "theme": "light",
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 702,
+          "top": 24,
+          "right": 1224,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 125,
+          "top": 24,
+          "right": 1224,
+          "bottom": 149,
+          "left": 24
+        },
+        "topbar": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 44,
+          "top": 24,
+          "right": 1224,
+          "bottom": 68,
+          "left": 24
+        },
+        "format": {
+          "x": 24,
+          "y": 68,
+          "width": 1200,
+          "height": 81,
+          "top": 68,
+          "right": 1224,
+          "bottom": 149,
+          "left": 24
+        },
+        "page": {
+          "x": 216,
+          "y": 165,
+          "width": 816,
+          "height": 1056,
+          "top": 165,
+          "right": 1032,
+          "bottom": 1221,
+          "left": 216
+        },
+        "pageLabel": {
+          "text": "Page 1 of 9",
+          "rect": {
+            "x": 72,
+            "y": 36,
+            "width": 112,
+            "height": 20,
+            "top": 36,
+            "right": 184,
+            "bottom": 56,
+            "left": 72
+          }
+        },
+        "rows": [
+          32,
+          76,
+          112
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "label": "Toggle pages",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 64,
+              "bottom": 60,
+              "left": 36
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Use dark document",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 970,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 998,
+              "bottom": 60,
+              "left": 970
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show tracked changes",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1023,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1051,
+              "bottom": 60,
+              "left": 1023
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show comments",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1059,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1087,
+              "bottom": 60,
+              "left": 1059
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to read-only",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1095,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1123,
+              "bottom": 60,
+              "left": 1095
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Import DOCX",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1148,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1176,
+              "bottom": 60,
+              "left": 1148
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Download DOCX",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1184,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1212,
+              "bottom": 60,
+              "left": 1184
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Undo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 64,
+              "bottom": 104,
+              "left": 36
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Redo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 68,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 96,
+              "bottom": 104,
+              "left": 68
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Paragraph style",
+            "testId": null,
+            "text": "Title",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 121,
+              "y": 76,
+              "width": 136,
+              "height": 28,
+              "top": 76,
+              "right": 257,
+              "bottom": 104,
+              "left": 121
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font family",
+            "testId": null,
+            "text": "Calibri",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 265,
+              "y": 76,
+              "width": 156,
+              "height": 28,
+              "top": 76,
+              "right": 421,
+              "bottom": 104,
+              "left": 265
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font size",
+            "testId": null,
+            "text": "26",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 429,
+              "y": 76,
+              "width": 86,
+              "height": 28,
+              "top": 76,
+              "right": 515,
+              "bottom": 104,
+              "left": 429
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Line spacing",
+            "testId": null,
+            "text": "1",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 523,
+              "y": 76,
+              "width": 94,
+              "height": 28,
+              "top": 76,
+              "right": 617,
+              "bottom": 104,
+              "left": 523
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bold",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 642,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 670,
+              "bottom": 104,
+              "left": 642
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Italic",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 674,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 702,
+              "bottom": 104,
+              "left": 674
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Underline",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 706,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 734,
+              "bottom": 104,
+              "left": 706
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Strikethrough",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 738,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 766,
+              "bottom": 104,
+              "left": 738
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Superscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 770,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 798,
+              "bottom": 104,
+              "left": 770
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Subscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 802,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 830,
+              "bottom": 104,
+              "left": 802
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Text color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 855,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 883,
+              "bottom": 104,
+              "left": 855
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Highlight color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 887,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 915,
+              "bottom": 104,
+              "left": 887
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Link",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 919,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 947,
+              "bottom": 104,
+              "left": 919
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align left",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 972,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1000,
+              "bottom": 104,
+              "left": 972
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklab(0 0 0 / 0.032)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align center",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1004,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1032,
+              "bottom": 104,
+              "left": 1004
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align right",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1036,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1064,
+              "bottom": 104,
+              "left": 1036
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Justify",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1068,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1096,
+              "bottom": 104,
+              "left": 1068
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bulleted list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1121,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1149,
+              "bottom": 104,
+              "left": 1121
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Numbered list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1153,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1181,
+              "bottom": 104,
+              "left": 1153
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": null,
+            "testId": null,
+            "text": "Borders",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 112,
+              "width": 87,
+              "height": 28,
+              "top": 112,
+              "right": 123,
+              "bottom": 140,
+              "left": 36
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert image",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 148,
+              "y": 112,
+              "width": 28,
+              "height": 28,
+              "top": 112,
+              "right": 176,
+              "bottom": 140,
+              "left": 148
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert table",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 180,
+              "y": 112,
+              "width": 28,
+              "height": 28,
+              "top": 112,
+              "right": 208,
+              "bottom": 140,
+              "left": 180
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom out",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1064,
+              "y": 112,
+              "width": 28,
+              "height": 28,
+              "top": 112,
+              "right": 1092,
+              "bottom": 140,
+              "left": 1064
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom level",
+            "testId": null,
+            "text": "100%",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 1096,
+              "y": 112,
+              "width": 84,
+              "height": 28,
+              "top": 112,
+              "right": 1180,
+              "bottom": 140,
+              "left": 1096
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom in",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1184,
+              "y": 112,
+              "width": 28,
+              "height": 28,
+              "top": 112,
+              "right": 1212,
+              "bottom": 140,
+              "left": 1184
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          }
+        ],
+        "popups": [
+          {
+            "slot": "select-popup",
+            "role": "presentation",
+            "testId": null,
+            "text": "50%75%90%100%110%125%150%175%200%",
+            "rect": {
+              "x": 1084,
+              "y": 144,
+              "width": 96,
+              "height": 262,
+              "top": 144,
+              "right": 1180,
+              "bottom": 406,
+              "left": 1084
+            }
+          }
+        ],
+        "active": [
+          "Align left",
+          "Zoom level"
         ]
       }
     },
@@ -20668,6 +21706,1043 @@
     },
     {
       "app": "reference",
+      "state": "zoom-open",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "screenshot": "docs/testing/docx-editor-study/captures/reference/1440x900/dark/zoom-open.png",
+      "clip": {
+        "x": 16,
+        "y": 16,
+        "width": 1216,
+        "height": 398
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 702,
+          "top": 24,
+          "right": 1224,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 125,
+          "top": 24,
+          "right": 1224,
+          "bottom": 149,
+          "left": 24
+        },
+        "rows": [
+          32,
+          76,
+          112
+        ],
+        "popups": [
+          {
+            "x": 1084,
+            "y": 144,
+            "width": 96,
+            "height": 262,
+            "top": 144,
+            "right": 1180,
+            "bottom": 406,
+            "left": 1084
+          }
+        ],
+        "union": {
+          "x": 16,
+          "y": 16,
+          "width": 1216,
+          "height": 398
+        }
+      },
+      "metrics": {
+        "theme": "dark",
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 702,
+          "top": 24,
+          "right": 1224,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 125,
+          "top": 24,
+          "right": 1224,
+          "bottom": 149,
+          "left": 24
+        },
+        "topbar": {
+          "x": 24,
+          "y": 24,
+          "width": 1200,
+          "height": 44,
+          "top": 24,
+          "right": 1224,
+          "bottom": 68,
+          "left": 24
+        },
+        "format": {
+          "x": 24,
+          "y": 68,
+          "width": 1200,
+          "height": 81,
+          "top": 68,
+          "right": 1224,
+          "bottom": 149,
+          "left": 24
+        },
+        "page": {
+          "x": 216,
+          "y": 165,
+          "width": 816,
+          "height": 1056,
+          "top": 165,
+          "right": 1032,
+          "bottom": 1221,
+          "left": 216
+        },
+        "pageLabel": {
+          "text": "Page 1 of 9",
+          "rect": {
+            "x": 72,
+            "y": 36,
+            "width": 112,
+            "height": 20,
+            "top": 36,
+            "right": 184,
+            "bottom": 56,
+            "left": 72
+          }
+        },
+        "rows": [
+          32,
+          76,
+          112
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "label": "Toggle pages",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 64,
+              "bottom": 60,
+              "left": 36
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Use light document",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 970,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 998,
+              "bottom": 60,
+              "left": 970
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show tracked changes",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1023,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1051,
+              "bottom": 60,
+              "left": 1023
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show comments",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1059,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1087,
+              "bottom": 60,
+              "left": 1059
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to read-only",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1095,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1123,
+              "bottom": 60,
+              "left": 1095
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Import DOCX",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1148,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1176,
+              "bottom": 60,
+              "left": 1148
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Download DOCX",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1184,
+              "y": 32,
+              "width": 28,
+              "height": 28,
+              "top": 32,
+              "right": 1212,
+              "bottom": 60,
+              "left": 1184
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Undo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 64,
+              "bottom": 104,
+              "left": 36
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Redo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 68,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 96,
+              "bottom": 104,
+              "left": 68
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Paragraph style",
+            "testId": null,
+            "text": "Title",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 121,
+              "y": 76,
+              "width": 136,
+              "height": 28,
+              "top": 76,
+              "right": 257,
+              "bottom": 104,
+              "left": 121
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font family",
+            "testId": null,
+            "text": "Calibri",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 265,
+              "y": 76,
+              "width": 156,
+              "height": 28,
+              "top": 76,
+              "right": 421,
+              "bottom": 104,
+              "left": 265
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font size",
+            "testId": null,
+            "text": "26",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 429,
+              "y": 76,
+              "width": 86,
+              "height": 28,
+              "top": 76,
+              "right": 515,
+              "bottom": 104,
+              "left": 429
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Line spacing",
+            "testId": null,
+            "text": "1",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 523,
+              "y": 76,
+              "width": 94,
+              "height": 28,
+              "top": 76,
+              "right": 617,
+              "bottom": 104,
+              "left": 523
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bold",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 642,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 670,
+              "bottom": 104,
+              "left": 642
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Italic",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 674,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 702,
+              "bottom": 104,
+              "left": 674
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Underline",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 706,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 734,
+              "bottom": 104,
+              "left": 706
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Strikethrough",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 738,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 766,
+              "bottom": 104,
+              "left": 738
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Superscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 770,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 798,
+              "bottom": 104,
+              "left": 770
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Subscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 802,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 830,
+              "bottom": 104,
+              "left": 802
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Text color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 855,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 883,
+              "bottom": 104,
+              "left": 855
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Highlight color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 887,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 915,
+              "bottom": 104,
+              "left": 887
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Link",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 919,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 947,
+              "bottom": 104,
+              "left": 919
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align left",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 972,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1000,
+              "bottom": 104,
+              "left": 972
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.032)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align center",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1004,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1032,
+              "bottom": 104,
+              "left": 1004
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align right",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1036,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1064,
+              "bottom": 104,
+              "left": 1036
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Justify",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1068,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1096,
+              "bottom": 104,
+              "left": 1068
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bulleted list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1121,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1149,
+              "bottom": 104,
+              "left": 1121
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Numbered list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1153,
+              "y": 76,
+              "width": 28,
+              "height": 28,
+              "top": 76,
+              "right": 1181,
+              "bottom": 104,
+              "left": 1153
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": null,
+            "testId": null,
+            "text": "Borders",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 112,
+              "width": 87,
+              "height": 28,
+              "top": 112,
+              "right": 123,
+              "bottom": 140,
+              "left": 36
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert image",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 148,
+              "y": 112,
+              "width": 28,
+              "height": 28,
+              "top": 112,
+              "right": 176,
+              "bottom": 140,
+              "left": 148
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert table",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 180,
+              "y": 112,
+              "width": 28,
+              "height": 28,
+              "top": 112,
+              "right": 208,
+              "bottom": 140,
+              "left": 180
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom out",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1064,
+              "y": 112,
+              "width": 28,
+              "height": 28,
+              "top": 112,
+              "right": 1092,
+              "bottom": 140,
+              "left": 1064
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom level",
+            "testId": null,
+            "text": "100%",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 1096,
+              "y": 112,
+              "width": 84,
+              "height": 28,
+              "top": 112,
+              "right": 1180,
+              "bottom": 140,
+              "left": 1096
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom in",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 1184,
+              "y": 112,
+              "width": 28,
+              "height": 28,
+              "top": 112,
+              "right": 1212,
+              "bottom": 140,
+              "left": 1184
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "14px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          }
+        ],
+        "popups": [
+          {
+            "slot": "select-popup",
+            "role": "presentation",
+            "testId": null,
+            "text": "50%75%90%100%110%125%150%175%200%",
+            "rect": {
+              "x": 1084,
+              "y": 144,
+              "width": 96,
+              "height": 262,
+              "top": 144,
+              "right": 1180,
+              "bottom": 406,
+              "left": 1084
+            }
+          }
+        ],
+        "active": [
+          "Align left",
+          "Zoom level"
+        ]
+      }
+    },
+    {
+      "app": "reference",
       "state": "highlight-open",
       "theme": "dark",
       "viewport": "1440x900",
@@ -33601,6 +35676,977 @@
     },
     {
       "app": "reference",
+      "state": "zoom-open",
+      "theme": "light",
+      "viewport": "390x844",
+      "screenshot": "docs/testing/docx-editor-study/captures/reference/390x844/light/zoom-open.png",
+      "clip": {
+        "x": 16,
+        "y": 16,
+        "width": 358,
+        "height": 642
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 702,
+          "top": 24,
+          "right": 366,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 333,
+          "top": 24,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "rows": [
+          30,
+          76,
+          116,
+          156,
+          196,
+          236,
+          276,
+          278,
+          316
+        ],
+        "popups": [
+          {
+            "x": 215,
+            "y": 352,
+            "width": 103,
+            "height": 298,
+            "top": 352,
+            "right": 318,
+            "bottom": 650,
+            "left": 215
+          }
+        ],
+        "union": {
+          "x": 16,
+          "y": 16,
+          "width": 358,
+          "height": 642
+        }
+      },
+      "metrics": {
+        "theme": "light",
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 702,
+          "top": 24,
+          "right": 366,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 333,
+          "top": 24,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "topbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 44,
+          "top": 24,
+          "right": 366,
+          "bottom": 68,
+          "left": 24
+        },
+        "format": {
+          "x": 24,
+          "y": 68,
+          "width": 342,
+          "height": 289,
+          "top": 68,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "page": {
+          "x": -213,
+          "y": 373,
+          "width": 816,
+          "height": 1056,
+          "top": 373,
+          "right": 603,
+          "bottom": 1429,
+          "left": -213
+        },
+        "pageLabel": {
+          "text": "Page 1 of 9",
+          "rect": {
+            "x": 76,
+            "y": 36,
+            "width": 112,
+            "height": 20,
+            "top": 36,
+            "right": 188,
+            "bottom": 56,
+            "left": 76
+          }
+        },
+        "rows": [
+          30,
+          76,
+          116,
+          156,
+          196,
+          236,
+          276,
+          278,
+          316
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "label": "Toggle pages",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 68,
+              "bottom": 62,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Use dark document",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 204,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 236,
+              "bottom": 62,
+              "left": 204
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show tracked changes",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 261,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 293,
+              "bottom": 62,
+              "left": 261
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show comments",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 301,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 333,
+              "bottom": 62,
+              "left": 301
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Undo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 76,
+              "width": 32,
+              "height": 32,
+              "top": 76,
+              "right": 68,
+              "bottom": 108,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Redo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 76,
+              "width": 32,
+              "height": 32,
+              "top": 76,
+              "right": 104,
+              "bottom": 108,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Paragraph style",
+            "testId": null,
+            "text": "Title",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 129,
+              "y": 76,
+              "width": 136,
+              "height": 32,
+              "top": 76,
+              "right": 265,
+              "bottom": 108,
+              "left": 129
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font family",
+            "testId": null,
+            "text": "Calibri",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 116,
+              "width": 156,
+              "height": 32,
+              "top": 116,
+              "right": 192,
+              "bottom": 148,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font size",
+            "testId": null,
+            "text": "26",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 200,
+              "y": 116,
+              "width": 86,
+              "height": 32,
+              "top": 116,
+              "right": 286,
+              "bottom": 148,
+              "left": 200
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Line spacing",
+            "testId": null,
+            "text": "1",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 156,
+              "width": 94,
+              "height": 32,
+              "top": 156,
+              "right": 130,
+              "bottom": 188,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bold",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 68,
+              "bottom": 228,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Italic",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 104,
+              "bottom": 228,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Underline",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 108,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 140,
+              "bottom": 228,
+              "left": 108
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Strikethrough",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 144,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 176,
+              "bottom": 228,
+              "left": 144
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Superscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 180,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 212,
+              "bottom": 228,
+              "left": 180
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Subscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 216,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 248,
+              "bottom": 228,
+              "left": 216
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Text color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 68,
+              "bottom": 268,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Highlight color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 104,
+              "bottom": 268,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Link",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 108,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 140,
+              "bottom": 268,
+              "left": 108
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align left",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 165,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 197,
+              "bottom": 268,
+              "left": 165
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklab(0 0 0 / 0.032)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align center",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 201,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 233,
+              "bottom": 268,
+              "left": 201
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align right",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 237,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 269,
+              "bottom": 268,
+              "left": 237
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Justify",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 273,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 305,
+              "bottom": 268,
+              "left": 273
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bulleted list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 276,
+              "width": 32,
+              "height": 32,
+              "top": 276,
+              "right": 68,
+              "bottom": 308,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Numbered list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 276,
+              "width": 32,
+              "height": 32,
+              "top": 276,
+              "right": 104,
+              "bottom": 308,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": null,
+            "testId": null,
+            "text": "Borders",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 129,
+              "y": 278,
+              "width": 92,
+              "height": 28,
+              "top": 278,
+              "right": 221,
+              "bottom": 306,
+              "left": 129
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert image",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 68,
+              "bottom": 348,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert table",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 104,
+              "bottom": 348,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom out",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 198,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 230,
+              "bottom": 348,
+              "left": 198
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom level",
+            "testId": null,
+            "text": "100%",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 234,
+              "y": 316,
+              "width": 84,
+              "height": 32,
+              "top": 316,
+              "right": 318,
+              "bottom": 348,
+              "left": 234
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom in",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 322,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 354,
+              "bottom": 348,
+              "left": 322
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          }
+        ],
+        "popups": [
+          {
+            "slot": "select-popup",
+            "role": "presentation",
+            "testId": null,
+            "text": "50%75%90%100%110%125%150%175%200%",
+            "rect": {
+              "x": 215,
+              "y": 352,
+              "width": 103,
+              "height": 298,
+              "top": 352,
+              "right": 318,
+              "bottom": 650,
+              "left": 215
+            }
+          }
+        ],
+        "active": [
+          "Align left",
+          "Zoom level"
+        ]
+      }
+    },
+    {
+      "app": "reference",
       "state": "highlight-open",
       "theme": "light",
       "viewport": "390x844",
@@ -46159,6 +49205,977 @@
         "active": [
           "Line spacing",
           "Align left"
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "state": "zoom-open",
+      "theme": "dark",
+      "viewport": "390x844",
+      "screenshot": "docs/testing/docx-editor-study/captures/reference/390x844/dark/zoom-open.png",
+      "clip": {
+        "x": 16,
+        "y": 16,
+        "width": 358,
+        "height": 642
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 702,
+          "top": 24,
+          "right": 366,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 333,
+          "top": 24,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "rows": [
+          30,
+          76,
+          116,
+          156,
+          196,
+          236,
+          276,
+          278,
+          316
+        ],
+        "popups": [
+          {
+            "x": 215,
+            "y": 352,
+            "width": 103,
+            "height": 298,
+            "top": 352,
+            "right": 318,
+            "bottom": 650,
+            "left": 215
+          }
+        ],
+        "union": {
+          "x": 16,
+          "y": 16,
+          "width": 358,
+          "height": 642
+        }
+      },
+      "metrics": {
+        "theme": "dark",
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 702,
+          "top": 24,
+          "right": 366,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 333,
+          "top": 24,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "topbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 44,
+          "top": 24,
+          "right": 366,
+          "bottom": 68,
+          "left": 24
+        },
+        "format": {
+          "x": 24,
+          "y": 68,
+          "width": 342,
+          "height": 289,
+          "top": 68,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "page": {
+          "x": -213,
+          "y": 373,
+          "width": 816,
+          "height": 1056,
+          "top": 373,
+          "right": 603,
+          "bottom": 1429,
+          "left": -213
+        },
+        "pageLabel": {
+          "text": "Page 1 of 9",
+          "rect": {
+            "x": 76,
+            "y": 36,
+            "width": 112,
+            "height": 20,
+            "top": 36,
+            "right": 188,
+            "bottom": 56,
+            "left": 76
+          }
+        },
+        "rows": [
+          30,
+          76,
+          116,
+          156,
+          196,
+          236,
+          276,
+          278,
+          316
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "label": "Toggle pages",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 68,
+              "bottom": 62,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Use light document",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 204,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 236,
+              "bottom": 62,
+              "left": 204
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show tracked changes",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 261,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 293,
+              "bottom": 62,
+              "left": 261
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show comments",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 301,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 333,
+              "bottom": 62,
+              "left": 301
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Undo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 76,
+              "width": 32,
+              "height": 32,
+              "top": 76,
+              "right": 68,
+              "bottom": 108,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Redo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 76,
+              "width": 32,
+              "height": 32,
+              "top": 76,
+              "right": 104,
+              "bottom": 108,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Paragraph style",
+            "testId": null,
+            "text": "Title",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 129,
+              "y": 76,
+              "width": 136,
+              "height": 32,
+              "top": 76,
+              "right": 265,
+              "bottom": 108,
+              "left": 129
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font family",
+            "testId": null,
+            "text": "Calibri",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 116,
+              "width": 156,
+              "height": 32,
+              "top": 116,
+              "right": 192,
+              "bottom": 148,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font size",
+            "testId": null,
+            "text": "26",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 200,
+              "y": 116,
+              "width": 86,
+              "height": 32,
+              "top": 116,
+              "right": 286,
+              "bottom": 148,
+              "left": 200
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Line spacing",
+            "testId": null,
+            "text": "1",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 156,
+              "width": 94,
+              "height": 32,
+              "top": 156,
+              "right": 130,
+              "bottom": 188,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bold",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 68,
+              "bottom": 228,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Italic",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 104,
+              "bottom": 228,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Underline",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 108,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 140,
+              "bottom": 228,
+              "left": 108
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Strikethrough",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 144,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 176,
+              "bottom": 228,
+              "left": 144
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Superscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 180,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 212,
+              "bottom": 228,
+              "left": 180
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Subscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 216,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 248,
+              "bottom": 228,
+              "left": 216
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Text color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 68,
+              "bottom": 268,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Highlight color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 104,
+              "bottom": 268,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Link",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 108,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 140,
+              "bottom": 268,
+              "left": 108
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align left",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 165,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 197,
+              "bottom": 268,
+              "left": 165
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.032)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align center",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 201,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 233,
+              "bottom": 268,
+              "left": 201
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align right",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 237,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 269,
+              "bottom": 268,
+              "left": 237
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Justify",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 273,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 305,
+              "bottom": 268,
+              "left": 273
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bulleted list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 276,
+              "width": 32,
+              "height": 32,
+              "top": 276,
+              "right": 68,
+              "bottom": 308,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Numbered list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 276,
+              "width": 32,
+              "height": 32,
+              "top": 276,
+              "right": 104,
+              "bottom": 308,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": null,
+            "testId": null,
+            "text": "Borders",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 129,
+              "y": 278,
+              "width": 92,
+              "height": 28,
+              "top": 278,
+              "right": 221,
+              "bottom": 306,
+              "left": 129
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert image",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 68,
+              "bottom": 348,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert table",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 104,
+              "bottom": 348,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom out",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 198,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 230,
+              "bottom": 348,
+              "left": 198
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom level",
+            "testId": null,
+            "text": "100%",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 234,
+              "y": 316,
+              "width": 84,
+              "height": 32,
+              "top": 316,
+              "right": 318,
+              "bottom": 348,
+              "left": 234
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom in",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 322,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 354,
+              "bottom": 348,
+              "left": 322
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          }
+        ],
+        "popups": [
+          {
+            "slot": "select-popup",
+            "role": "presentation",
+            "testId": null,
+            "text": "50%75%90%100%110%125%150%175%200%",
+            "rect": {
+              "x": 215,
+              "y": 352,
+              "width": 103,
+              "height": 298,
+              "top": 352,
+              "right": 318,
+              "bottom": 650,
+              "left": 215
+            }
+          }
+        ],
+        "active": [
+          "Align left",
+          "Zoom level"
         ]
       }
     },
@@ -58727,6 +62744,977 @@
     },
     {
       "app": "reference",
+      "state": "zoom-open",
+      "theme": "light",
+      "viewport": "390x844:touch",
+      "screenshot": "docs/testing/docx-editor-study/captures/reference/390x844:touch/light/zoom-open.png",
+      "clip": {
+        "x": 16,
+        "y": 16,
+        "width": 358,
+        "height": 642
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 702,
+          "top": 24,
+          "right": 366,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 333,
+          "top": 24,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "rows": [
+          30,
+          76,
+          116,
+          156,
+          196,
+          236,
+          276,
+          278,
+          316
+        ],
+        "popups": [
+          {
+            "x": 215,
+            "y": 352,
+            "width": 103,
+            "height": 298,
+            "top": 352,
+            "right": 318,
+            "bottom": 650,
+            "left": 215
+          }
+        ],
+        "union": {
+          "x": 16,
+          "y": 16,
+          "width": 358,
+          "height": 642
+        }
+      },
+      "metrics": {
+        "theme": "light",
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 702,
+          "top": 24,
+          "right": 366,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 333,
+          "top": 24,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "topbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 44,
+          "top": 24,
+          "right": 366,
+          "bottom": 68,
+          "left": 24
+        },
+        "format": {
+          "x": 24,
+          "y": 68,
+          "width": 342,
+          "height": 289,
+          "top": 68,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "page": {
+          "x": -213,
+          "y": 373,
+          "width": 816,
+          "height": 1056,
+          "top": 373,
+          "right": 603,
+          "bottom": 1429,
+          "left": -213
+        },
+        "pageLabel": {
+          "text": "Page 1 of 9",
+          "rect": {
+            "x": 76,
+            "y": 36,
+            "width": 112,
+            "height": 20,
+            "top": 36,
+            "right": 188,
+            "bottom": 56,
+            "left": 76
+          }
+        },
+        "rows": [
+          30,
+          76,
+          116,
+          156,
+          196,
+          236,
+          276,
+          278,
+          316
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "label": "Toggle pages",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 68,
+              "bottom": 62,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Use dark document",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 204,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 236,
+              "bottom": 62,
+              "left": 204
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show tracked changes",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 261,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 293,
+              "bottom": 62,
+              "left": 261
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show comments",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 301,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 333,
+              "bottom": 62,
+              "left": 301
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Undo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 76,
+              "width": 32,
+              "height": 32,
+              "top": 76,
+              "right": 68,
+              "bottom": 108,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Redo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 76,
+              "width": 32,
+              "height": 32,
+              "top": 76,
+              "right": 104,
+              "bottom": 108,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Paragraph style",
+            "testId": null,
+            "text": "Title",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 129,
+              "y": 76,
+              "width": 136,
+              "height": 32,
+              "top": 76,
+              "right": 265,
+              "bottom": 108,
+              "left": 129
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font family",
+            "testId": null,
+            "text": "Calibri",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 116,
+              "width": 156,
+              "height": 32,
+              "top": 116,
+              "right": 192,
+              "bottom": 148,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font size",
+            "testId": null,
+            "text": "26",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 200,
+              "y": 116,
+              "width": 86,
+              "height": 32,
+              "top": 116,
+              "right": 286,
+              "bottom": 148,
+              "left": 200
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Line spacing",
+            "testId": null,
+            "text": "1",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 156,
+              "width": 94,
+              "height": 32,
+              "top": 156,
+              "right": 130,
+              "bottom": 188,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bold",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 68,
+              "bottom": 228,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Italic",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 104,
+              "bottom": 228,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Underline",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 108,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 140,
+              "bottom": 228,
+              "left": 108
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Strikethrough",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 144,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 176,
+              "bottom": 228,
+              "left": 144
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Superscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 180,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 212,
+              "bottom": 228,
+              "left": 180
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Subscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 216,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 248,
+              "bottom": 228,
+              "left": 216
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Text color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 68,
+              "bottom": 268,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Highlight color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 104,
+              "bottom": 268,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Link",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 108,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 140,
+              "bottom": 268,
+              "left": 108
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align left",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 165,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 197,
+              "bottom": 268,
+              "left": 165
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklab(0 0 0 / 0.032)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align center",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 201,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 233,
+              "bottom": 268,
+              "left": 201
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align right",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 237,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 269,
+              "bottom": 268,
+              "left": 237
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Justify",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 273,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 305,
+              "bottom": 268,
+              "left": 273
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bulleted list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 276,
+              "width": 32,
+              "height": 32,
+              "top": 276,
+              "right": 68,
+              "bottom": 308,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Numbered list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 276,
+              "width": 32,
+              "height": 32,
+              "top": 276,
+              "right": 104,
+              "bottom": 308,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": null,
+            "testId": null,
+            "text": "Borders",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 129,
+              "y": 278,
+              "width": 92,
+              "height": 28,
+              "top": 278,
+              "right": 221,
+              "bottom": 306,
+              "left": 129
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert image",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 68,
+              "bottom": 348,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert table",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 104,
+              "bottom": 348,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom out",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 198,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 230,
+              "bottom": 348,
+              "left": 198
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom level",
+            "testId": null,
+            "text": "100%",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 234,
+              "y": 316,
+              "width": 84,
+              "height": 32,
+              "top": 316,
+              "right": 318,
+              "bottom": 348,
+              "left": 234
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "oklch(1 0 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom in",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 322,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 354,
+              "bottom": 348,
+              "left": 322
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.269 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          }
+        ],
+        "popups": [
+          {
+            "slot": "select-popup",
+            "role": "presentation",
+            "testId": null,
+            "text": "50%75%90%100%110%125%150%175%200%",
+            "rect": {
+              "x": 215,
+              "y": 352,
+              "width": 103,
+              "height": 298,
+              "top": 352,
+              "right": 318,
+              "bottom": 650,
+              "left": 215
+            }
+          }
+        ],
+        "active": [
+          "Align left",
+          "Zoom level"
+        ]
+      }
+    },
+    {
+      "app": "reference",
       "state": "highlight-open",
       "theme": "light",
       "viewport": "390x844:touch",
@@ -71285,6 +76273,977 @@
         "active": [
           "Line spacing",
           "Align left"
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "state": "zoom-open",
+      "theme": "dark",
+      "viewport": "390x844:touch",
+      "screenshot": "docs/testing/docx-editor-study/captures/reference/390x844:touch/dark/zoom-open.png",
+      "clip": {
+        "x": 16,
+        "y": 16,
+        "width": 358,
+        "height": 642
+      },
+      "geometry": {
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 702,
+          "top": 24,
+          "right": 366,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 333,
+          "top": 24,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "rows": [
+          30,
+          76,
+          116,
+          156,
+          196,
+          236,
+          276,
+          278,
+          316
+        ],
+        "popups": [
+          {
+            "x": 215,
+            "y": 352,
+            "width": 103,
+            "height": 298,
+            "top": 352,
+            "right": 318,
+            "bottom": 650,
+            "left": 215
+          }
+        ],
+        "union": {
+          "x": 16,
+          "y": 16,
+          "width": 358,
+          "height": 642
+        }
+      },
+      "metrics": {
+        "theme": "dark",
+        "stage": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 702,
+          "top": 24,
+          "right": 366,
+          "bottom": 726,
+          "left": 24
+        },
+        "toolbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 333,
+          "top": 24,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "topbar": {
+          "x": 24,
+          "y": 24,
+          "width": 342,
+          "height": 44,
+          "top": 24,
+          "right": 366,
+          "bottom": 68,
+          "left": 24
+        },
+        "format": {
+          "x": 24,
+          "y": 68,
+          "width": 342,
+          "height": 289,
+          "top": 68,
+          "right": 366,
+          "bottom": 357,
+          "left": 24
+        },
+        "page": {
+          "x": -213,
+          "y": 373,
+          "width": 816,
+          "height": 1056,
+          "top": 373,
+          "right": 603,
+          "bottom": 1429,
+          "left": -213
+        },
+        "pageLabel": {
+          "text": "Page 1 of 9",
+          "rect": {
+            "x": 76,
+            "y": 36,
+            "width": 112,
+            "height": 20,
+            "top": 36,
+            "right": 188,
+            "bottom": 56,
+            "left": 76
+          }
+        },
+        "rows": [
+          30,
+          76,
+          116,
+          156,
+          196,
+          236,
+          276,
+          278,
+          316
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "label": "Toggle pages",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 68,
+              "bottom": 62,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Use light document",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 204,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 236,
+              "bottom": 62,
+              "left": 204
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show tracked changes",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 261,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 293,
+              "bottom": 62,
+              "left": 261
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Show comments",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 301,
+              "y": 30,
+              "width": 32,
+              "height": 32,
+              "top": 30,
+              "right": 333,
+              "bottom": 62,
+              "left": 301
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Undo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 76,
+              "width": 32,
+              "height": 32,
+              "top": 76,
+              "right": 68,
+              "bottom": 108,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Redo",
+            "testId": null,
+            "text": "",
+            "disabled": true,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 76,
+              "width": 32,
+              "height": 32,
+              "top": 76,
+              "right": 104,
+              "bottom": 108,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Paragraph style",
+            "testId": null,
+            "text": "Title",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 129,
+              "y": 76,
+              "width": 136,
+              "height": 32,
+              "top": 76,
+              "right": 265,
+              "bottom": 108,
+              "left": 129
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font family",
+            "testId": null,
+            "text": "Calibri",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 116,
+              "width": 156,
+              "height": 32,
+              "top": 116,
+              "right": 192,
+              "bottom": 148,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Font size",
+            "testId": null,
+            "text": "26",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 200,
+              "y": 116,
+              "width": 86,
+              "height": 32,
+              "top": 116,
+              "right": 286,
+              "bottom": 148,
+              "left": 200
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Line spacing",
+            "testId": null,
+            "text": "1",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 156,
+              "width": 94,
+              "height": 32,
+              "top": 156,
+              "right": 130,
+              "bottom": 188,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.05) 0px 1px 2px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bold",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 68,
+              "bottom": 228,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Italic",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 104,
+              "bottom": 228,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Underline",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 108,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 140,
+              "bottom": 228,
+              "left": 108
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Strikethrough",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 144,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 176,
+              "bottom": 228,
+              "left": 144
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Superscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 180,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 212,
+              "bottom": 228,
+              "left": 180
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Subscript",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 216,
+              "y": 196,
+              "width": 32,
+              "height": 32,
+              "top": 196,
+              "right": 248,
+              "bottom": 228,
+              "left": 216
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Text color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 68,
+              "bottom": 268,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Highlight color",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 104,
+              "bottom": 268,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Link",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 108,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 140,
+              "bottom": 268,
+              "left": 108
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align left",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 165,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 197,
+              "bottom": 268,
+              "left": 165
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.032)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align center",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 201,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 233,
+              "bottom": 268,
+              "left": 201
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Align right",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 237,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 269,
+              "bottom": 268,
+              "left": 237
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Justify",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 273,
+              "y": 236,
+              "width": 32,
+              "height": 32,
+              "top": 236,
+              "right": 305,
+              "bottom": 268,
+              "left": 273
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Bulleted list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 276,
+              "width": 32,
+              "height": 32,
+              "top": 276,
+              "right": 68,
+              "bottom": 308,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Numbered list",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 276,
+              "width": 32,
+              "height": 32,
+              "top": 276,
+              "right": 104,
+              "bottom": 308,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": null,
+            "testId": null,
+            "text": "Borders",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 129,
+              "y": 278,
+              "width": 92,
+              "height": 28,
+              "top": 278,
+              "right": 221,
+              "bottom": 306,
+              "left": 129
+            },
+            "style": {
+              "height": "28px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert image",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 36,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 68,
+              "bottom": 348,
+              "left": 36
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Insert table",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 72,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 104,
+              "bottom": 348,
+              "left": 72
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom out",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 198,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 230,
+              "bottom": 348,
+              "left": 198
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom level",
+            "testId": null,
+            "text": "100%",
+            "disabled": false,
+            "pressed": "",
+            "rect": {
+              "x": 234,
+              "y": 316,
+              "width": 84,
+              "height": 32,
+              "top": 316,
+              "right": 318,
+              "bottom": 348,
+              "left": 234
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.0256)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "borderRadius": "10px"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Zoom in",
+            "testId": null,
+            "text": "",
+            "disabled": false,
+            "pressed": null,
+            "rect": {
+              "x": 322,
+              "y": 316,
+              "width": 32,
+              "height": 32,
+              "top": 316,
+              "right": 354,
+              "bottom": 348,
+              "left": 322
+            },
+            "style": {
+              "height": "32px",
+              "fontSize": "16px",
+              "color": "oklch(0.97 0 0)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none",
+              "borderRadius": "10px"
+            }
+          }
+        ],
+        "popups": [
+          {
+            "slot": "select-popup",
+            "role": "presentation",
+            "testId": null,
+            "text": "50%75%90%100%110%125%150%175%200%",
+            "rect": {
+              "x": 215,
+              "y": 352,
+              "width": 103,
+              "height": 298,
+              "top": 352,
+              "right": 318,
+              "bottom": 650,
+              "left": 215
+            }
+          }
+        ],
+        "active": [
+          "Align left",
+          "Zoom level"
         ]
       }
     },

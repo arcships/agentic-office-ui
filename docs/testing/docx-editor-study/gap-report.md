@@ -22,19 +22,19 @@ numbers are CSS px (image px ÷ 2).
 
 Only the two 1440 cases pair by size. At 390 the subject is 1 px taller
 (700 vs 698); at 390 touch it is 218 px taller (916 vs 698). Desktop light/dark
-changed-pixel ratios are 1.55–2.45 %.
+changed-pixel ratios are 1.55–2.37 %.
 
 The desktop chrome is therefore visually close but **not** a clean parity
-result: the 1.5–2.4 % residual is structural control order/labels, not only AA.
+result: the 1.55–2.37 % residual is structural control order/labels, not only AA.
 
 ## 2. Measured deltas
 
-### D1. App-bar page control and action gaps
+### D1. App-bar page label and action gaps
 
-Reference app bar 44 high, formatting 81; subject 44 + 80 (page still lands at
-y=165 on both). Reference "Page 1 of 9" is a **112×20 page control** (page number
-is a button); subject is **72×24 plain text**. The reference can edit the page
-number; the subject cannot.
+Reference app bar 44 high, formatting 81; subject 44 + 80 + 1 px shell border (page still lands at
+y=165 on both). Reference "Page 1 of 9" is a **112×20 static label** (`min-w-28`, 14 px/20 px);
+subject is **72×24** (14 px/24 px). Both are static text; the only differences
+are the minimum width and line height. Neither exposes page-number editing.
 
 Reference trailing actions at x=970/1023/1059/1095/1148/1184 with 8 px gaps and
 separators; subject at x=998/1043/1075/1107/1152/1184 with 4 px gaps and wider
@@ -72,6 +72,7 @@ counterpart because the subject uses native `<select>`/`<input type=color>`:
 | highlight-open | Dropdown 176×215 |
 | border-open | Dropdown 224×421 |
 | text-color-open | ColorPicker 554×242 |
+| zoom-open | Select 96×262, 9 options |
 
 The subject's only page-rendered open surface is the custom style preview:
 **256×352 at (113,112)**, opened on pointerenter, not by the style control.
@@ -186,7 +187,8 @@ The simplified reference chrome matches all six axes:
 
 - default: 6/6 same size, median **1.51 %** (1.03–1.99 %);
 - focus: 6/6, median **1.62 %** (1.13–2.12 %);
-- read-only: 6/6, median **1.31 %** (0.75–1.51 %).
+- read-only: 6/6, median **1.31 %** (0.75–1.51 %);
+- overall **0.75–2.12 %**.
 
 This proves the measured reference model (44+81 bands, 28/32 controls, group
 order, 390 wrapping) is renderable without the real editor. It does **not**
@@ -202,7 +204,7 @@ validate the subject.
 4. Decide whether page setup/find/comments authoring are host chrome or editor
    chrome. Reference has none of them in the toolbar.
 5. Keep native selects only if open-state parity is explicitly out of scope.
-6. Add a page-number control if page editing is part of the contract.
+6. Normalize the 112×20 page label (`min-w-28`, leading 20) if label alignment matters.
 7. Capture real annotation gutters and link editor/import pickers before
    changing them.
 
@@ -215,4 +217,5 @@ validate the subject.
 - Import file-picker/loading and export download states.
 - Chartsheet/document theme state when only shell `isDark` is passed.
 - Page x at 1406 with sidebar open (old #244 setup).
+- Toolbar hover states are **not captured**; explicit unknown.
 - Independent second reader: not done.

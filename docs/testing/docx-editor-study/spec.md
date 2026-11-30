@@ -11,7 +11,7 @@ Prototype: [`../../../tools/docx-study/spec/index.html`](../../../tools/docx-stu
 ```
 Editor chrome
 ├─ App bar                        44 high, px 12, border-bottom
-│  ├─ Leading: page toggle (28) + "Page N of M" (page-number control)
+│  ├─ Leading: page toggle (28) + static "Page N of M" (112 min-width)
 │  └─ Trailing
 │     ├─ Theme toggle (28)
 │     ├─ separator
@@ -56,7 +56,7 @@ an invisible `pointer-coarse:after` hit target.
 | spacing select | 94 | 94 | `w-[94px]` |
 | zoom select | 84 | 84 | `w-[84px]` |
 | border trigger | 87 | 87 | icon + "Borders" |
-| page label | 112 incl page control | 112 | "Page N of M" |
+| page label | 112×20 static (`min-w-28`) | 112×20 | "Page N of M" |
 
 Measured desktop: toolbar **125** = app bar 44 + format 81. Page paper starts at
 `x=216, y=165` in the 1200-wide stage; body top padding 16.
@@ -75,6 +75,7 @@ overflows the 342 px stage on both sides). Subject paper is `x=40, y=374`.
 | `font-open` | Font Select 166×186 | yes | native |
 | `size-open` | Size Select 93×402 | yes | native |
 | `spacing-open` | Spacing Select 94×206 | yes | native |
+| `zoom-open` | Zoom Select 96×262, 9 options | yes | native |
 | `highlight-open` | Highlight Dropdown 176×215 | yes | native color input |
 | `border-open` | Border Dropdown 224×421 | yes | native Select |
 | `text-color-open` | ColorPicker 554×242 | yes | native color input |
@@ -97,9 +98,10 @@ The prototype was captured at all six viewport/theme/touch combinations.
 | read-only | 6/6 | **1.31 %** | 0.75–1.51 % |
 
 Desktop light: 1.03 / 1.13 / 0.75 %. Desktop dark: 1.36 / 1.47 / 0.87 %.
+Overall range: **0.75–2.12 %**.
 390 light: 1.51 / 1.62 / 1.31 %. 390 dark: 1.99 / 2.12 / 1.51 %.
 
-The residual is icon glyph AA plus the page-number control's inner spacing and
+The residual is icon glyph AA plus the page label's min-width/line-height and
 the active Align-left background. Geometry, row wrapping, control order, colors
 and dark surface match the reference.
 
@@ -119,7 +121,7 @@ node tools/docx-study/compare.mjs
 
 | Spec element | Subject today | Delta |
 |---|---|---|
-| app bar | `DocxToolbar.vue` 4–107 | gaps 4 not 8; no page-number button |
+| app bar | `DocxToolbar.vue` 4–107 | subject 44+80+1=125; gaps 4 not 8; page label 72×24 vs 112×20 |
 | formatting order | style → spacing → font → size | reference style → font → size → spacing |
 | font/size widths | 158/60 | reference 156/86 |
 | line spacing | 60 wide, "1.00" | reference 94 wide, "1" |
@@ -130,7 +132,7 @@ node tools/docx-study/compare.mjs
 | app bar 390 | 85 (actions wrap to row 2) | reference 44 (single clipped row) |
 | formatting 390 | 248 (6 rows) | reference 289 (7 rows) |
 | touch | 44 px visual controls, toolbar 442 | reference 333 unchanged |
-| page number | plain text (72 wide) | reference 112-wide page control |
+| page label | 72×24 static | reference 112×20 static (`min-w-28`, leading 20) |
 | page setup | 440×486 dialog | reference has no such control |
 | find | 698×32 inline bar | reference host has no find bar |
 | style preview | 256×352 custom popover | reference Select + 262-wide card |

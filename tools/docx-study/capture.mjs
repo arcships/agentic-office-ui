@@ -45,6 +45,7 @@ const ALL_STATES = [
   "font-open",
   "size-open",
   "spacing-open",
+  "zoom-open",
   "highlight-open",
   "border-open",
   "text-color-open",
@@ -56,7 +57,7 @@ const ALL_STATES = [
 ];
 const REFERENCE_STATES = new Set([
   "default", "focus", "style-open", "style-preview", "font-open", "size-open",
-  "spacing-open", "highlight-open", "border-open", "text-color-open",
+  "spacing-open", "zoom-open", "highlight-open", "border-open", "text-color-open",
   "read-only", "comments", "tracked",
 ]);
 const SUBJECT_STATES = new Set([
@@ -223,6 +224,8 @@ async function applyState(page, app, state) {
       await page.locator('[aria-label="Font size"]').click();
     } else if (state === "spacing-open") {
       await page.locator('[aria-label="Line spacing"]').click();
+    } else if (state === "zoom-open") {
+      await page.locator('[aria-label="Zoom level"]').click();
     } else if (state === "highlight-open") {
       await page.locator('[aria-label="Highlight color"]').click();
     } else if (state === "border-open") {

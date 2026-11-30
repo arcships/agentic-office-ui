@@ -1,6 +1,6 @@
 # DOCX editor chrome — automated comparison
 
-Generated 2026-11-30T12:24:43.344Z. Source: `capture-log.json`.
+Generated 2026-11-30T12:42:40.437Z. Source: `capture-log.json`.
 
 RMSE/changed pixels are computed only when the captures have identical dimensions.
 Subject-only states (`page-setup-dialog`, `find-open`) and reference-only open menus have no pair.

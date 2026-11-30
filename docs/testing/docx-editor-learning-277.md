@@ -13,7 +13,7 @@ Follows the #264 method used by the Select/XLSX/Tabs pilots.
 | `tools/docx-study/spec/index.html` | simplified reference chrome |
 | `tools/extend-reference/src/study/DocxEditorStudy.tsx` | reference route |
 | `tools/vue-reference/src/study/DocxEditorChromeStudy.vue` | subject route |
-| `tools/docx-study/capture.mjs` | 144-capture matrix |
+| `tools/docx-study/capture.mjs` | 150-capture matrix |
 | `docs/testing/docx-editor-study/captures/` | captures, comparison, evidence |
 
 ## 1. Scope
@@ -39,7 +39,7 @@ upstream.
 
 - Desktop bands match: 1200×125 toolbar (44 app bar + 81/80 format), paper at
   (216,165) on both.
-- Desktop changed pixels are 1.55–2.45 % (light/dark, five paired states).
+- Desktop changed pixels are 1.55–2.37 % (light/dark, five paired states).
 - The 390 boxes differ in distribution: reference app bar 44 + format 289;
   subject 85 + 248. Same 333/334 total, different rows.
 - Touch: reference stays 333/32 px; subject grows to 442 with 44 px visual
@@ -59,7 +59,7 @@ Old L1 **does not test this chrome at all**: `docx-toolbar` is the viewer row
 baselines. Route audit #244 had the right action inventory and 390 observation,
 but no committed open-state/dialog evidence.
 
-The reference spec renders at **1.03–2.12 %** changed pixels and matches all six
+The reference spec renders at **0.75–2.12 %** changed pixels and matches all six
 size axes; it is a good model of the reference chrome, not of the subject.
 
 ## 3. Corpus
@@ -101,6 +101,7 @@ size axes; it is a good model of the reference chrome, not of the subject.
 | `packages/vue-docx/src/components/DocxThumbnailPanel.vue` | 1310 | `175bffa89bd2` | Thumbnail rail context |
 | `packages/vue-docx/src/components/DocxViewerRoot.vue` | 1985 | `0d0ccbb1d448` | Page-body context (1–260) |
 | `packages/vue-docx/src/components/DocxViewerToolbar.vue` | 1144 | `8c7d55bb8028` | L1 viewer row |
+| `packages/office-interaction/src/i18n.ts` | 5425 | `61a781ea46d8` | Editor aria copy (319–361, 2187–2228, 2588) |
 | `apps/demo/src/pages/DocxEditorPage.vue` | 375 | `57c1909cca9a` | Full host page |
 | `tests/component/docx-toolbar-state.test.mjs` | 292 | `9bb48b1f0e25` | Full |
 | `tests/component/docx-reference-surfaces.test.mjs` | 352 | `33ec8223da29` | Full |
@@ -108,7 +109,7 @@ size axes; it is a good model of the reference chrome, not of the subject.
 | `docs/testing/route-docx-244.md` | 100 | `699058a5fdcd` | Full |
 | L1 `docx-toolbar` captures | 32 PNG | — | 4 states × 4 viewports × 2 themes |
 | L1 `docx-sidebar` captures | 24 PNG | — | 3 states × 4 viewports × 2 themes |
-| new chrome captures | 144 | — | 15 states × axes; ref 78 / subject 48 / spec 18 |
+| new chrome captures | 150 | — | 16 states × axes; ref 84 / subject 48 / spec 18 |
 
 ### 3.3 Fixtures
 
@@ -157,7 +158,7 @@ y=373. Reference topbar clips Import/Download; it does not wrap.
 Touch: same 32 px visual controls and 333 toolbar; `pointer-coarse:after`
 expands only the hit rectangle.
 
-Subject: desktop 44+80, controls reordered and narrower; 390 85+248; touch
+Subject: desktop 44+80+1 border, controls reordered and narrower; 390 85+248; touch
 109+332 with 44 px visual controls; paper x=40.
 
 ### Pass 4 — tests and old audits
@@ -175,10 +176,10 @@ upstream editor toolbar. `route-docx-244.md` inventories the action sets and
 ### Pass 5 — runtime
 
 The reference route loads the real 9-page fixture; the subject loads the same
-bytes. 144 captures cover 15 states, 3 apps, 6 axes. Reference popups, subject
+bytes. 150 captures cover 16 states, 3 apps, 6 axes. Reference popups, subject
 dialog/find and both read-only/comments/tracked states are captured. Desktop
-subject diff is 1.55–2.45 %; mobile/touch captures differ in size. Reference
-spec is 1.03–2.12 %.
+subject diff is 1.55–2.37 %; mobile/touch captures differ in size. Reference
+spec is 0.75–2.12 %.
 
 ### Pass 6 — correction
 
@@ -210,7 +211,7 @@ Not imposed: "ribbon", "toolbar tab", "format painter".
 ```
 DocxEditor
 ├─ AppBar (44)
-│  ├─ page toggle + Page label/page control
+│  ├─ page toggle + static Page label (min-w 112)
 │  └─ theme | tracked | comments | read-only | import | download
 ├─ FormattingRow (81 / 289)
 │  ├─ undo/redo
@@ -230,9 +231,10 @@ DocxEditor
 
 | State | Evidence | Result |
 |---|---|---|
-| default | `docx-editor.tsx:1093-1865`; `default.png` | ref 44+81=125; subj 44+80 |
+| default | `docx-editor.tsx:1093-1865`; `default.png` | ref 44+81=125; subj 44+80+1=125 |
 | focus | toolbar focus ring; `focus.png` | ref ring + tooltip; subj ring only |
 | style-open | `:1256-1320`; `style-open.png` | Select 212×789 + 262 card |
+| zoom-open | `:1802-1864`; `zoom-open.png` | Select 96×262, 9 options |
 | style-preview | `:1280-1317`; `style-preview.png` | ref card 262×127–143; subj 256×352 |
 | font-open | `:1322-1350`; `font-open.png` | 166×186 |
 | size-open | `:1352-1381`; `size-open.png` | 93×402 |
@@ -258,7 +260,7 @@ Axes: 1440/390, light/dark, pointer/touch.
 | app bar | import/download | file picker / download | `:1188-1219`; subject `:80-104` |
 | style select | open | Select popup | `:1256-1320` |
 | style select | hover item | preview card | `:1280-1317` |
-| font/size/spacing | open | Select popup | `:1322-1412` |
+| font/size/spacing/zoom | open | Select popup | `:1322-1412`, `:1802-1864` |
 | highlight | open | Dropdown | `:1532-1578` |
 | text color | open | ColorPicker | `:1520-1531` |
 | border | open | Dropdown | `:1714-1752` |
@@ -275,7 +277,7 @@ Axes: 1440/390, light/dark, pointer/touch.
 |---|---|---|
 | "L1 `docx-toolbar` is the editor toolbar." | It is the viewer row: pages/zoom/actions only. | manifest; `docx-toolbar.tsx` |
 | "The 56/56 L1 pass covers editor chrome." | 4 viewer states × axes; no editor controls. | 32 PNG inventory |
-| "The subject desktop chrome is ready because it looks close." | 1.55–2.45 % and control order/labels differ; page label is not a control. | gap report |
+| "The subject desktop chrome is ready because it looks close." | 1.55–2.37 % and control order/labels differ; page label is not a control. | gap report |
 | "Native selects are visually equivalent." | No open Select/menu/ColorPicker state exists. | subject states |
 | "App bar is 44 at 390." | Subject wraps actions: 85, 109 touch. | metrics |
 | "Touch only expands hit area." | Subject sets visual 44 px, toolbar 442. | `DocxToolbar.vue:1372-1385` |
@@ -301,6 +303,7 @@ Axes: 1440/390, light/dark, pointer/touch.
 | Dark document theme on subject | Shell `isDark` does not update controller theme. | confirmed icon gap |
 | Page x at 1406/sidebar open | Old #244 setup not rebuilt. | unknown |
 | Chartsheet/embedded docx sample | Not part of chrome fixture. | N/A |
+| Toolbar hover (reference and subject) | Not captured; explicit unknown. | unknown |
 | Independent second reader | Not performed. | **not done** |
 
 ## 9. What old route-first audits missed
@@ -317,20 +320,19 @@ Axes: 1440/390, light/dark, pointer/touch.
    44+289 vs 85+248 band split or the touch 44 px growth.
 6. **Dark/read-only/import.** No state matrix for theme icon, disabled import,
    comments/tracked active icons.
-7. **Page control.** Reference page number is editable; subject page label is
-   plain text—not visible in a static default screenshot.
+7. **Page label.** Reference page label is a 112×20 static block with `min-w-28`; subject is 72×24. Both are static; only the min-width/line-height and action gaps differ.
 
 ## 10. Method assessment
 
 **What worked**
 
 - Full editor source and the real 9-page fixture exposed the app bar/format
-  split, Select widths, page control and 390 behavior.
+  split, Select widths, page-label sizing and 390 behavior.
 - The reference route plus popup metrics captured every open state without
   rebuilding the editor.
 - The subject route needed `@arcships/docx-core` source alias, extra vue-ui
   shims, and `isDark` wiring; these were real harness gaps, not product.
-- The simplified spec reproduces the reference at 1.03–2.12 % on all six axes,
+- The simplified spec reproduces the reference at 0.75–2.12 % on all six axes,
   which is strong enough to distinguish reference from subject.
 
 **Cost**
@@ -342,7 +344,7 @@ Axes: 1440/390, light/dark, pointer/touch.
 **Stop condition**
 
 - Corpus: satisfied for the chrome slice; gutter/pickers named.
-- Model: 15 states with source/runtime evidence; independent reader not done.
+- Model: 16 states with source/runtime evidence; independent reader not done.
 - Spec: six-axis visual validation; subject not validated by spec.
 - No product code changed; no G3/G4.
 
@@ -373,6 +375,7 @@ node tools/docx-study/compare.mjs
 | font menu | [reference](docx-editor-study/captures/reference/1440x900/light/font-open.png) |
 | border menu | [reference](docx-editor-study/captures/reference/1440x900/light/border-open.png) |
 | text color | [reference](docx-editor-study/captures/reference/1440x900/light/text-color-open.png) |
+| zoom menu | [reference](docx-editor-study/captures/reference/1440x900/light/zoom-open.png) |
 | read-only | [reference](docx-editor-study/captures/reference/1440x900/light/read-only.png) / [subject](docx-editor-study/captures/subject/1440x900/light/read-only.png) |
 | page setup | [subject](docx-editor-study/captures/subject/1440x900/light/page-setup-dialog.png) |
 | find | [subject](docx-editor-study/captures/subject/1440x900/light/find-open.png) |
