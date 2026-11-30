@@ -141,6 +141,34 @@
       "reason": "The pinned editor formula group uses #222222 for its bottom border, one step darker than the top/left/right #2f2f2f; keeping both exact avoids a full-width 1px diff.",
       "reviewBy": "2027-05-21",
       "source": "upstream"
+    },
+    {
+      "id": "pdf-editor-chrome-shadow",
+      "file": "packages/vue-pdf/src/components/PdfEditor.vue",
+      "rule": "declaration-property-unit-disallowed-list",
+      "property": "box-shadow",
+      "value": "px",
+      "count": 27,
+      "upstreamPath": "apps/v4/components/extend/pdf-editor.tsx, apps/v4/registry/new-york-v4/ui/popover.tsx, apps/v4/registry/new-york-v4/ui/dialog.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#287",
+      "reason": "The PDF editor focus rings, portalled popover/menu shadows and dialog card shadows reproduce the pinned upstream focus-visible ring plus popover/dialog Tailwind shadow utilities; the office token layer has no equivalent multi-offset shadow scale.",
+      "reviewBy": "2027-05-21",
+      "source": "upstream"
+    },
+    {
+      "id": "pdf-editor-chrome-radius",
+      "file": "packages/vue-pdf/src/components/PdfEditor.vue",
+      "rule": "declaration-property-unit-disallowed-list",
+      "property": "border-radius",
+      "value": "px",
+      "count": 1,
+      "upstreamPath": "apps/v4/registry/new-york-v4/ui/popover.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#287",
+      "reason": "The portalled popover edge overlay uses the upstream rounded-lg radius minus 1px, the same derived radius as the pinned popover before-element.",
+      "reviewBy": "2027-05-21",
+      "source": "upstream"
     }
   ]
 }

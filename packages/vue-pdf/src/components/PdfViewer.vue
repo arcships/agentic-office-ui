@@ -1794,6 +1794,7 @@ onBeforeUnmount(() => {
 })
 
 defineExpose({
+  thumbnailUrls,
   setActivePage,
   clearSelection,
   getSelectionState: () => selectionState.value,

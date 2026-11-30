@@ -498,11 +498,12 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   // upstream SelectTrigger ring geometry as two more parity entries. #242
   // added three exact editor formula values (fx dark surface and the
   // asymmetric group borders) because the office tokens resolve differently.
-  // #283 added the focused-tooltip shadow and derived-radius literals.
-  assert.equal(validation.entries.length, 10);
+  // #283 added the focused-tooltip shadow and derived-radius literals; #287
+  // adds the PDF editor focus/popover/dialog shadow and popover radius.
+  assert.equal(validation.entries.length, 12);
   assert.equal(
     validation.entries.reduce((total, entry) => total + entry.count, 0),
-    38,
+    66,
   );
   for (const entry of validation.entries) {
     assert.ok(entry.file.startsWith("packages/"), `${entry.id} must name component CSS`);
@@ -515,6 +516,8 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   assert.deepEqual(
     validation.entries.map((entry) => entry.id).sort(),
     [
+      "pdf-editor-chrome-radius",
+      "pdf-editor-chrome-shadow",
       "pptx-slide-card-transition",
       "pptx-viewer-toolbar-ring-radius",
       "pptx-viewer-toolbar-ring-shadow",

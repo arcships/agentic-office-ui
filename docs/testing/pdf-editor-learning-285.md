@@ -1,6 +1,7 @@
 # PDF editor chrome learning — #285 Phase 2
 
-Status: **study complete for the PDF editor chrome; no product change.**
+Status: **study complete for the PDF editor chrome; implemented in #287**
+([implementation-287.md](pdf-editor-study/implementation-287.md)).
 Worktree `/tmp/b285`, branch `study/285-pdf-chrome`, base `03bc10a4`.
 
 Follows the #264 full-corpus/state/spec method.

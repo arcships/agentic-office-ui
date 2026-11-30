@@ -1,5 +1,8 @@
 # PDF editor chrome — subject gap report (issue #285)
 
+> Historical study baseline. The #287 implementation supersedes the subject
+> deltas below; see [implementation-287.md](implementation-287.md).
+
 Reference: upstream `PDFEditor` / `pdf-editor.tsx`; subject:
 `packages/vue-pdf/src/components/PdfEditor.vue`.
 

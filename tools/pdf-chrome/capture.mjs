@@ -17,7 +17,7 @@ const APPS = {
 };
 const ALL_STATES = ["default", "focus", "left-open", "right-open", "search-open", "more-open", "zoom-open", "page-edit", "properties-dialog", "shortcuts-dialog", "mode-view", "mode-sign", "mode-forms", "mode-redact"];
 const REFERENCE_STATES = new Set(ALL_STATES);
-const SUBJECT_STATES = new Set(ALL_STATES.filter((s) => s !== "zoom-open"));
+const SUBJECT_STATES = new Set(ALL_STATES);
 const SPEC_STATES = new Set(["default", "focus", "mode-view"]);
 const VIEWPORTS = ["1440x900", "390x844", "390x844:touch"];
 const THEMES = ["light", "dark"];

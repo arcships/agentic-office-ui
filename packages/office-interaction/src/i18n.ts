@@ -1585,6 +1585,10 @@ export interface OfficePdfMessages {
       page: string
       of: string
       currentPage: string
+      /** Accessible name of the inline page field. */
+      pageNumber: string
+      /** Template with a `{page}` placeholder. */
+      editPageAria: string
       undo: string
       redo: string
       zoomOut: string
@@ -1600,6 +1604,11 @@ export interface OfficePdfMessages {
       moreActions: string
       fitWidth: string
       fitPage: string
+      automatic: string
+      searchHint: string
+      previousResult: string
+      nextResult: string
+      clearSearch: string
     }
     menu: {
       openPdf: string
@@ -1608,6 +1617,15 @@ export interface OfficePdfMessages {
       documentProperties: string
       security: string
       keyboardShortcuts: string
+      captureArea: string
+      fullScreen: string
+      flattenAnnotations: string
+      exportAnnotations: string
+      importAnnotations: string
+      pageLayout: string
+      singlePage: string
+      twoPages: string
+      twoPagesCover: string
     }
     tools: {
       select: string
@@ -1685,6 +1703,20 @@ export interface OfficePdfMessages {
       rotation: string
       noComments: string
       selectAnnotation: string
+      nothingSelected: string
+      nothingSelectedDescription: string
+      noSignatures: string
+      noSignaturesDescription: string
+      createSignature: string
+      noFormFields: string
+      noFormFieldsDescription: string
+      designMode: string
+      designModeDescription: string
+      exportValues: string
+      importValues: string
+      clearValues: string
+      noRedactions: string
+      noRedactionsDescription: string
     }
     dialogs: {
       documentProperties: string
@@ -1695,6 +1727,28 @@ export interface OfficePdfMessages {
       search: string
       closePanel: string
       author: string
+      description: string
+      details: string
+      title: string
+      subject: string
+      keywords: string
+      creator: string
+      producer: string
+      pages: string
+      pageSize: string
+      created: string
+      modified: string
+      security: string
+      noProtection: string
+      cancel: string
+      save: string
+      done: string
+      groupDocument: string
+      groupView: string
+      groupEditing: string
+      shortcutCancel: string
+      shortcutDelete: string
+      shortcutSelectAll: string
     }
     badge: {
       pending: string
@@ -3331,6 +3385,8 @@ export const officeMessagesEn: OfficeMessages = {
         page: "Page",
         of: "of",
         currentPage: "Current page. Edit page number",
+        pageNumber: "Page number",
+        editPageAria: "Current page {page}. Edit page number",
         undo: "Undo",
         redo: "Redo",
         zoomOut: "Zoom out",
@@ -3339,13 +3395,18 @@ export const officeMessagesEn: OfficeMessages = {
         rotateCounterclockwise: "Rotate counterclockwise",
         rotateClockwise: "Rotate clockwise",
         search: "Search",
-        searchPlaceholder: "Search",
+        searchPlaceholder: "Search text",
         searchAction: "Search",
         detailsPanel: "Details panel",
         download: "Download",
         moreActions: "More actions",
         fitWidth: "Fit width",
         fitPage: "Fit page",
+        automatic: "Automatic",
+        searchHint: "Type to search",
+        previousResult: "Previous result",
+        nextResult: "Next result",
+        clearSearch: "Clear",
       },
       menu: {
         openPdf: "Open PDF…",
@@ -3354,6 +3415,15 @@ export const officeMessagesEn: OfficeMessages = {
         documentProperties: "Document properties…",
         security: "Security…",
         keyboardShortcuts: "Keyboard shortcuts",
+        captureArea: "Capture area as image",
+        fullScreen: "Full screen",
+        flattenAnnotations: "Flatten annotations…",
+        exportAnnotations: "Export annotations (JSON)",
+        importAnnotations: "Import annotations (JSON)…",
+        pageLayout: "Page layout",
+        singlePage: "Single page",
+        twoPages: "Two pages",
+        twoPagesCover: "Two pages, cover first",
       },
       tools: {
         select: "Select",
@@ -3431,6 +3501,20 @@ export const officeMessagesEn: OfficeMessages = {
         rotation: "Rotation",
         noComments: "No comments yet.",
         selectAnnotation: "Select an annotation or form field to edit its properties.",
+        nothingSelected: "Nothing selected",
+        nothingSelectedDescription: "Select an annotation on the page, or pick a tool to edit its default style.",
+        noSignatures: "No signatures yet",
+        noSignaturesDescription: "Draw, type, or upload a signature, then click it to place it on the page.",
+        createSignature: "Create signature",
+        noFormFields: "No form fields",
+        noFormFieldsDescription: "Switch to the Forms mode to add text fields, checkboxes, radio buttons, dropdowns, and list boxes.",
+        designMode: "Design mode",
+        designModeDescription: "Move, resize, and configure fields instead of filling them.",
+        exportValues: "Export values",
+        importValues: "Import values",
+        clearValues: "Clear",
+        noRedactions: "No pending redactions",
+        noRedactionsDescription: "Use the Redact tools to mark text or areas. Marks stay editable until you apply them.",
       },
       dialogs: {
         documentProperties: "Document properties",
@@ -3441,6 +3525,28 @@ export const officeMessagesEn: OfficeMessages = {
         search: "Search",
         closePanel: "Close panel",
         author: "Author",
+        description: "Description",
+        details: "Details",
+        title: "Title",
+        subject: "Subject",
+        keywords: "Keywords",
+        creator: "Creator",
+        producer: "Producer",
+        pages: "Pages",
+        pageSize: "Page size",
+        created: "Created",
+        modified: "Modified",
+        security: "Security",
+        noProtection: "No protection",
+        cancel: "Cancel",
+        save: "Save",
+        done: "Done",
+        groupDocument: "Document",
+        groupView: "View",
+        groupEditing: "Editing",
+        shortcutCancel: "Cancel tool / clear selection",
+        shortcutDelete: "Delete selected annotations",
+        shortcutSelectAll: "Select all annotations on the page",
       },
       badge: {
         pending: "{count} pending",
@@ -5025,6 +5131,8 @@ export const officeMessagesZhCN: OfficeMessages = {
         page: "第",
         of: "页，共",
         currentPage: "当前页。编辑页码",
+        pageNumber: "页码",
+        editPageAria: "当前第 {page} 页。编辑页码",
         undo: "撤销",
         redo: "重做",
         zoomOut: "缩小",
@@ -5033,13 +5141,18 @@ export const officeMessagesZhCN: OfficeMessages = {
         rotateCounterclockwise: "逆时针旋转",
         rotateClockwise: "顺时针旋转",
         search: "搜索",
-        searchPlaceholder: "搜索",
+        searchPlaceholder: "搜索文本",
         searchAction: "搜索",
         detailsPanel: "详情面板",
         download: "下载",
         moreActions: "更多操作",
         fitWidth: "适合宽度",
         fitPage: "适合页面",
+        automatic: "自动",
+        searchHint: "输入以搜索",
+        previousResult: "上一个结果",
+        nextResult: "下一个结果",
+        clearSearch: "清除",
       },
       menu: {
         openPdf: "打开 PDF…",
@@ -5048,6 +5161,15 @@ export const officeMessagesZhCN: OfficeMessages = {
         documentProperties: "文档属性…",
         security: "安全性…",
         keyboardShortcuts: "键盘快捷键",
+        captureArea: "截取区域为图片",
+        fullScreen: "全屏",
+        flattenAnnotations: "扁平化注释…",
+        exportAnnotations: "导出注释 (JSON)",
+        importAnnotations: "导入注释 (JSON)…",
+        pageLayout: "页面布局",
+        singlePage: "单页",
+        twoPages: "双页",
+        twoPagesCover: "双页，封面在前",
       },
       tools: {
         select: "选择",
@@ -5125,6 +5247,20 @@ export const officeMessagesZhCN: OfficeMessages = {
         rotation: "旋转",
         noComments: "暂无评论。",
         selectAnnotation: "选择批注或表单字段以编辑属性。",
+        nothingSelected: "未选择任何内容",
+        nothingSelectedDescription: "在页面上选择注释，或选择工具以编辑其默认样式。",
+        noSignatures: "暂无签名",
+        noSignaturesDescription: "绘制、输入或上传签名，然后点击它放置到页面上。",
+        createSignature: "创建签名",
+        noFormFields: "暂无表单字段",
+        noFormFieldsDescription: "切换到表单模式以添加文本框、复选框、单选按钮、下拉框和列表框。",
+        designMode: "设计模式",
+        designModeDescription: "移动、调整和配置字段，而不是填写它们。",
+        exportValues: "导出值",
+        importValues: "导入值",
+        clearValues: "清除",
+        noRedactions: "暂无待处理密文",
+        noRedactionsDescription: "使用密文工具标记文本或区域。标记在应用前保持可编辑。",
       },
       dialogs: {
         documentProperties: "文档属性",
@@ -5135,6 +5271,28 @@ export const officeMessagesZhCN: OfficeMessages = {
         search: "搜索",
         closePanel: "关闭面板",
         author: "作者",
+        description: "描述",
+        details: "详细信息",
+        title: "标题",
+        subject: "主题",
+        keywords: "关键词",
+        creator: "创建者",
+        producer: "生成器",
+        pages: "页面",
+        pageSize: "页面大小",
+        created: "创建时间",
+        modified: "修改时间",
+        security: "安全性",
+        noProtection: "无保护",
+        cancel: "取消",
+        save: "保存",
+        done: "完成",
+        groupDocument: "文档",
+        groupView: "视图",
+        groupEditing: "编辑",
+        shortcutCancel: "取消工具 / 清除选择",
+        shortcutDelete: "删除选中的注释",
+        shortcutSelectAll: "选择页面上的所有注释",
       },
       badge: {
         pending: "{count} 项待处理",
