@@ -29,7 +29,6 @@ The resting toolbar is very close. The mismatches are localized:
   (26 vs 29 at 390), moving Next by 2 px;
 - focus ring is present on both, but the reference also shows its
   "Toggle thumbnails" tooltip; the subject has no tooltip on focus;
-- zoom **popup** pixels are identical (0.05 % desktop / 0.09 % 390 crop);
 - sidebar/card and actions-menu dimensions are not.
 
 ## 2. Measured deltas
@@ -86,9 +85,10 @@ in the pinned viewer; the subject must be accepted as an extension.
 ### D5. Zoom menu is the same surface
 
 Reference and subject zoom Select are both **123×374** at 1440 and **134×426**
-at 390, with the same 3 modes + 10 percentages. Popup-only changed pixels:
-0.05 % desktop, 0.09 % at 390. The full `zoom-open` capture is 1.29 % because
-the popup sits over different slide body pixels; the menu itself matches.
+at 390, with the same 3 modes + 10 percentages. The whole `zoom-open` capture is
+1.29 % because the popup sits over slide body pixels. No isolated popup pixel
+comparison is recorded; the conclusion rests on the box, the 13 options and the
+whole-clip 1.29–1.30 % result.
 
 ### D6. Slide-number editing state
 
@@ -205,6 +205,10 @@ reference harness.
 - Real touch devices; Chromium `hasTouch` only.
 - Focus tooltip timing outside the captured state.
 - Card loading/error/hidden variants (L1 sorter covers some).
+- Search-open: subject-only find bar below the toolbar; no upstream search
+  surface; not captured.
+- Disabled/loading viewer: the matrix waits for ready; the L1 toolbar covers
+  disabled, while loading surfaces are pre-chrome and timing-dependent.
 - 12-slide scroll behavior; study fixture is 3 slides.
 - Present playback animation/transition content; capture shows entry only.
 - Independent second reader: not done.

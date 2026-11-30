@@ -38,7 +38,7 @@ The resting toolbar is **near parity**:
 
 - 1200×48 at 1440; 342×89 at 390; exact control positions within 1–2 px.
 - Default changed pixels: 0.36 / 0.39 % desktop, 0.88 / 0.95 % at 390.
-- Zoom popup: same 123×374 / 134×426 geometry; popup-only pixels 0.05–0.09 %.
+- Zoom popup: same 123×374 / 134×426 geometry and 13 options; the whole `zoom-open` clip is 1.30 % because the popup sits over slide body content. No isolated popup diff is recorded.
 - Focus: ring on both; reference adds a tooltip (0.54–1.80 % vs default).
 - Slide-number edit: 0.72–1.86 %.
 
@@ -123,7 +123,7 @@ active slide, zoom, loading/error, and renders `ReactPptxViewer` with its toolba
 disabled. `PptxToolbar` (`:386-599`) is one flex-wrap row: leading toggle,
 previous, slide-number control, next; trailing zoom cluster + optional toolbar
 actions + Download/Upload dropdown. The sidebar rail (`:601-926`) virtualizes
-153 px cards at 112 px width and follows active slide after a 250 ms debounce.
+source-estimated 112 px thumbnails (measured card 143×111; subject 143×119) and follows active slide after a 250 ms debounce.
 
 Subject `PptxViewer.vue` composes toolbar, optional search bar, sidebar, stage,
 sorter, presenter rail, link menu and playback footer. `PptxViewerToolbar.vue`
@@ -211,7 +211,7 @@ PptxViewer
 |---|---|---|
 | default | `pptx-viewer.tsx:386-599`; `default.png` | ref/subject 48/89; 0.36–0.95 % |
 | focus | keyboard Tab; `focus.png` | ref ring + tooltip; subject ring only |
-| zoom-open | `:522-550`; `zoom-open.png` | 123×374 / 134×426; popup 0.05–0.09 % |
+| zoom-open | `:522-550`; `zoom-open.png` | 123×374 / 134×426; whole clip 1.30 % |
 | actions-open | `:231-303`; `actions-open.png` | ref 176×66 (2); subj 176×196 (6) |
 | sidebar-open | `:601-926`; `sidebar-open.png` | ref 159×660/card111; subj 160/card119 |
 | slide-edit | `:305-383`; `slide-edit.png` | inline input; 0.72–1.86 % |
@@ -244,7 +244,7 @@ Axes: 1440/390, light/dark, pointer/touch.
 | "Touch only expands hit area." | Subject visual 44 px; toolbar 113 vs 89. | metrics |
 | "The thumbnail rail is identical." | 1 px width + 8 px card height. | rail metrics |
 | "The actions menu is the same surface." | 2 items 66 px vs 6 items 196 px. | captures |
-| "Zoom popup differs." | Popup is pixel-identical; body behind causes the 1.29 %. | popup crop |
+| "Zoom popup differs." | Same 123×374 box and 13 options; the 1.30 % whole clip includes slide body behind it. No isolated popup diff is recorded. | geometry + whole clip |
 | "Sorter/presenter are upstream." | Upstream has no sorter/presenter layout. | `pptx-viewer.tsx` |
 | "Default sidebar is closed everywhere." | Component default true; demo host passes false. | `PptxViewer.vue:500` |
 | "Focus is identical." | Ref tooltip; subject ring only. | focus captures |
@@ -261,6 +261,8 @@ Axes: 1440/390, light/dark, pointer/touch.
 | Real touch devices | Chromium `hasTouch` only. | partial |
 | Tooltip timing | Focus capture one moment. | partial |
 | 12-slide rail scroll | Study fixture is 3 slides. | unknown |
+| Search-open | Subject-only find bar below the toolbar; no upstream search surface; not captured. | explicit unknown |
+| Disabled/loading viewer | Matrix waits for ready; L1 toolbar covers disabled only; loading surfaces are pre-chrome and timing-dependent. | explicit unknown |
 | Thumbnail loading/error/hidden | L1 sorter covers card states; not viewer rail. | partial |
 | Present playback content | Entry capture only; animations out of scope. | unknown |
 | Independent second reader | Not performed. | **not done** |
@@ -273,7 +275,7 @@ Axes: 1440/390, light/dark, pointer/touch.
    sorter entry/virtualization.
 4. **Presenter unreachable**; no reference layout.
 5. **No touch visual-size audit**; docs note 113 px, but the reference stays 89.
-6. **No open actions/zoom state captures**; zoom popup only exists in source.
+6. **No L1 open zoom/actions captures**; the zoom popup appears only in the vendored trigger/source, not in the 40-case matrix.
 7. **Default rail host ambiguity**: component true vs demo false.
 8. **Focus tooltip** absent from subject, invisible to a resting screenshot.
 

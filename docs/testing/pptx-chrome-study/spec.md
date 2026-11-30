@@ -70,6 +70,8 @@ zoom at 1031; actions at 1184. At 390 toolbar 89 with two rows (controls y32 and
 | `notes` | presenter rail | **no** | 300×660 (171×619) | no |
 | `sorter` | slide-sorter grid | **no** | 1200×660 (342×619) | no |
 | `present` | presentation mode, toolbar hidden | **no** | 1200×708 | no |
+| `search-open` | subject find bar below toolbar | **no** | not captured | no |
+| `disabled/loading` | pre-ready toolbar/viewer | L1 disabled only | not captured | no |
 
 Axes: 1440×900 / 390×844, light/dark, pointer/touch.
 
@@ -109,7 +111,7 @@ node tools/pptx-chrome/compare.mjs
 | toolbar | `PptxViewerToolbar.vue` | 48/89 both; controls match |
 | page-number button | 28 wide desktop / 29 wide 390 | ref 25/26; next is +2 px |
 | focus | ring only | reference adds a "Toggle thumbnails" tooltip |
-| zoom menu | 123×374 / 134×426 | geometry and popup-only pixels match |
+| zoom menu | 123×374 / 134×426 | same box and 13 options; whole clip 1.30 % |
 | actions menu | 176×196, six commands | reference 176×66, two commands |
 | thumbnail rail | 160×660 | 1 px wider than reference's 159 content |
 | thumbnail card | 143×119 | reference 143×111 (8 px shorter) |

@@ -94,5 +94,7 @@ PNGs under `captures/compare/reference-subject` / `reference-spec`.
 - Touch is Chromium `hasTouch`; subject coarse-pointer CSS grows visual controls
   to 44 px, reference keeps 32 px with invisible hit-target pseudo-elements.
 - Toolbar hover is **not captured**; explicit unknown.
+- `search-open` is **not captured** (subject-only bar, no reference); explicit unknown.
+- `disabled/loading` viewer is **not captured** (matrix waits for ready; loading is pre-chrome); explicit unknown.
 - The simplified spec covers the closed toolbar and focus only; open menus and
   the thumbnail rail are reference-harness states, not prototyped.
