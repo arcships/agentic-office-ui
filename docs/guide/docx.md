@@ -179,7 +179,7 @@ const fields = tracker.fieldsForPage(2)
 
 带 `<w:cols w:num="2">`（或 3 栏以上）的分节在查看器和编辑器里都按真实分栏渲染：正文按“第一栏从上到下、再第二栏”的顺序流动，`w:space` 决定栏间距，`w:col` 的不等宽栏宽会被沿用，段内的显式分栏符会换到下一栏。分节最后一页按 Word 的方式平衡各栏高度。跨栏拆分的段落只显示属于该栏的行段；每一段仍是可编辑的（`overflow: clip` 防止焦点把隐藏行滚进可视区），光标和选区继续使用整段的字符偏移。
 
-工具栏的分栏选择器（`data-testid="editor-columns"`）作用于光标所在分节，提供 1/2/3 栏；导入文档已有更多栏时保留该值可选。宿主也可以直接调用控制器命令，或使用模型层工具：
+宿主开启 `show-column-controls` 后，工具栏的分栏选择器（`data-testid="editor-columns"`）作用于光标所在分节，提供 1/2/3 栏；导入文档已有更多栏时保留该值可选。默认工具栏显示参考的静态 “1 col” 标签。宿主也可以直接调用控制器命令，或使用模型层工具：
 
 ```ts
 editor.setSectionColumns(0, { count: 2 })       // 一次撤销记录
@@ -202,7 +202,7 @@ writeSectionColumns(sectionPropertiesXml, { count: 3 })
 
 ## 查找与替换
 
-编辑器工具栏右侧的放大镜（或 `Ctrl/Cmd + F`）打开查找栏。查找语义与查看器一致：默认忽略大小写、按字面量匹配，可分别打开区分大小写、全字匹配和正则表达式。输入即搜索，`Enter`/`Shift+Enter` 或 `‹`/`›` 切换结果，`Esc` 关闭。
+宿主开启 `show-find` 后，`Ctrl/Cmd + F`（或宿主调用编辑器的 `toggleFind()`）打开查找栏。查找语义与查看器一致：默认忽略大小写、按字面量匹配，可分别打开区分大小写、全字匹配和正则表达式。输入即搜索，`Enter`/`Shift+Enter` 或 `‹`/`›` 切换结果，`Esc` 关闭。
 
 查找栏第二行是替换框与“替换”“全部替换”按钮：
 
@@ -263,7 +263,7 @@ const missing = await surface.revealBookmark("No_Such_Bookmark")
 
 ## 编辑辅助操作
 
-`DocxEditor` 默认启用下列编辑辅助操作。不需要时用属性关闭；关闭后不会渲染对应界面，也不改变文档或控制器行为。
+`DocxEditor` 默认启用下列编辑辅助操作。需要宿主页面承载的能力默认关闭，由宿主显式开启；关闭后不会渲染对应界面，也不改变文档或控制器行为。
 
 | 能力 | 交互 | 关闭方式 | 对应控制器 API |
 |---|---|---|---|
@@ -271,8 +271,13 @@ const missing = await surface.revealBookmark("No_Such_Bookmark")
 | 链接悬浮卡片 | 鼠标悬停链接显示打开/编辑/删除；编辑和删除会先选中链接文字 | `:show-link-card="false"` | `setLink()`；打开时发出 `link-open` 事件 |
 | 表格行高拖拽 | 悬停或选中表格后拖动行边界；提交 `w:trHeight`（`atLeast`） | `:show-row-resize-handles="false"`（`DocxTableHost`） | `setTableRowHeight()` |
 | 表格移动手柄 | 表格左上角的手柄：点击选中整张表格，拖到新位置后转为浮动表格（拖动时显示虚线幽灵框） | `:show-table-move-handle="false"`（`DocxTableHost`） | `setTableFloating()` |
-| 段落样式悬浮预览 | 悬停工具栏样式选择器时按各样式自身的字体/字号/缩进渲染示例，点击即应用 | `:show-style-preview="false"` | `setParagraphStyle()` / `setHeading()` |
+| 段落样式悬浮预览 | 悬停工具栏样式选择器时按各样式自身的字体/字号/缩进渲染示例，点击即应用 | 默认关闭；`:show-style-preview="true"` 开启 | `setParagraphStyle()` / `setHeading()` |
 | 段落/表格拖拽排序 | 悬停正文段落或表格显示拖拽手柄，拖动到目标位置后插入；手柄支持 `↑`/`↓`，`Esc` 取消 | `:show-node-reorder="false"` | `moveBodyNode()` |
+| 页面设置 | 工具栏页面设置按钮打开 440×486 对话框，逐节编辑纸张、方向和页边距 | 默认关闭；`:show-page-setup="true"` 开启 | `setPageSetup()` / `setSectionColumns()` |
+| 查找与替换 | `Ctrl/Cmd + F` 或宿主调用 `toggleFind()` 打开应用栏查找条 | 默认关闭；`:show-find="true"` 开启 | `toggleFind()` / `replaceMatch()` / `replaceAll()` |
+| 批注作者工具 | 工具栏“新建批注”按钮跟随当前选区 | 默认关闭；`:show-comment-tools="true"` 开启 | `beginComment()` |
+| 列表缩进 | 工具栏增加/减少列表层级 | 默认关闭；`:show-list-depth="true"` 开启 | `adjustSelectedListDepth()` |
+| 分节分栏选择器 | 工具栏显示 1/2/3 栏选择器；默认显示参考工具栏的静态 “1 col” 标签 | 默认关闭；`:show-column-controls="true"` 开启 | `setSectionColumns()` |
 
 拖拽排序一次移动只产生一条撤销记录：落在节点自身位置（前或后）视为无操作，不写入历史；跨分节拖动时，分节起始位置跟随对应节点，而不是由被移动的节点重新定义分节。
 

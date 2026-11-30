@@ -24,6 +24,11 @@
       :can-toggle-read-only="canToggleReadOnly"
       :show-thumbnails="thumbnailPanelVisible"
       :show-style-preview="showStylePreview"
+      :show-find="showFind"
+      :show-page-setup="showPageSetup"
+      :show-comment-tools="showCommentTools"
+      :show-list-depth="showListDepth"
+      :show-column-controls="showColumnControls"
       :current-page="currentPage"
       :total-pages="totalPages"
       :find-open="findState.open"
@@ -297,8 +302,18 @@ const props = withDefaults(
     showLinkCard?: boolean
     /** Double-clicking a form field opens its properties dialog. Default `true`. */
     showFormFieldDialog?: boolean
-    /** Hovering the paragraph-style picker previews each style. Default `true`. */
+    /** Host opts into the paragraph-style preview card. Default `false`. */
     showStylePreview?: boolean
+    /** Host-owned find bar and shortcut. Default `false`. */
+    showFind?: boolean
+    /** Host-owned page setup command. Default `false`. */
+    showPageSetup?: boolean
+    /** Host-owned comment authoring command. Default `false`. */
+    showCommentTools?: boolean
+    /** Host-owned list indentation commands. Default `false`. */
+    showListDepth?: boolean
+    /** Host-owned section-columns select. Default `false`. */
+    showColumnControls?: boolean
     /** Drag handle that reorders body paragraphs/tables. Default `true`. */
     showNodeReorder?: boolean
     /**
@@ -328,7 +343,7 @@ const props = withDefaults(
       props: import("@arcships/docx-core").DocxTableContextMenuRenderProps
     ) => unknown
   }>(),
-  { editable: true, showToolbar: true, showThumbnails: false, minHeight: undefined, isDark: false, locale: "en", messages: undefined, commentAuthor: undefined, commentInitials: undefined, showLinkCard: true, showFormFieldDialog: true, showStylePreview: true, showNodeReorder: true }
+  { editable: true, showToolbar: true, showThumbnails: false, minHeight: undefined, isDark: false, locale: "en", messages: undefined, commentAuthor: undefined, commentInitials: undefined, showLinkCard: true, showFormFieldDialog: true, showStylePreview: false, showFind: false, showPageSetup: false, showCommentTools: false, showListDepth: false, showColumnControls: false, showNodeReorder: true }
 )
 
 const emit = defineEmits<{
@@ -361,6 +376,11 @@ const internalController = !props.editor
   : null
 const controller = props.editor ?? internalController!
 const isDarkTheme = computed(() => props.isDark || controller.documentTheme === "dark")
+watch(
+  () => props.isDark,
+  (dark) => controller.setDocumentTheme(dark ? "dark" : "light"),
+  { immediate: true }
+)
 const minHeightStyle = computed(() => {
   const value = props.minHeight
   if (value === undefined) return undefined
@@ -873,7 +893,7 @@ function onKeydown(event: KeyboardEvent): void {
   // always allowed, only the replace half is disabled.
   const mod = event.metaKey || event.ctrlKey
   const key = event.key.toLowerCase()
-  if (mod && key === "f" && props.showToolbar && !inField) {
+  if (mod && key === "f" && props.showToolbar && props.showFind && !inField) {
     event.preventDefault()
     find.openFind()
     return

@@ -50,6 +50,7 @@ owner issue 和复核日期。
 |---|---|---|---|
 | `packages/vue-pdf/src/components/PdfEditor.vue` | `pdf-toolbar` | `tools/extend-reference/src/upstream/components/extend/pdf-editor.tsx` | #250 |
 | `packages/vue-pdf/src/components/PdfViewerToolbar.vue` | `pdf-toolbar` | `tools/extend-reference/src/vendor/extend/pdf-toolbar.tsx` | #162 |
+| `packages/vue-docx/src/components/DocxToolbar.vue` | `docx-toolbar` | `tools/extend-reference/src/upstream/components/extend/docx-editor.tsx` | #279 |
 | `packages/vue-docx/src/components/DocxViewerToolbar.vue` | `docx-toolbar` | `tools/extend-reference/src/vendor/extend/docx-toolbar.tsx` | #159 |
 | `packages/vue-pptx/src/PptxViewerToolbar.vue` | `pptx-toolbar` | `tools/extend-reference/src/vendor/extend/pptx-toolbar.tsx` | #161 |
 | `packages/vue-xlsx/src/components/XlsxToolbar.vue` | `xlsx-toolbar` | `tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx` | #160 |

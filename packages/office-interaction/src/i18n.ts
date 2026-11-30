@@ -324,6 +324,14 @@ export interface OfficeDocxMessages {
     switchToReadOnly: string
     importDocx: string
     downloadDocx: string
+    /** Text-colour picker accessible labels. */
+    chromaAndLightness: string
+    pickColorFromScreen: string
+    copyOklchValue: string
+    copyHslValue: string
+    copyRgbValue: string
+    colorValue: string
+    colorFormat: string
     find: string
     undo: string
     redo: string
@@ -349,6 +357,8 @@ export interface OfficeDocxMessages {
     numberedList: string
     columns: string
     columnsOne: string
+    /** Compact label in the editor formatting row ("1 col"). */
+    columnsShortOne: string
     columnsTwo: string
     columnsThree: string
     /** Template with a `{count}` placeholder. */
@@ -709,6 +719,9 @@ export interface OfficeDocxMessages {
   }
   stylePreview: {
     label: string
+    /** Heading and sample inside the 262 px style-preview card. */
+    cardLabel: string
+    cardSample: string
     sample: string
     apply: string
     normal: string
@@ -2192,6 +2205,13 @@ export const officeMessagesEn: OfficeMessages = {
       switchToReadOnly: "Switch to read-only",
       importDocx: "Import DOCX",
       downloadDocx: "Download DOCX",
+      chromaAndLightness: "Chroma and lightness",
+      pickColorFromScreen: "Pick color from screen",
+      copyOklchValue: "Copy OKLCH value",
+      copyHslValue: "Copy HSL value",
+      copyRgbValue: "Copy RGB value",
+      colorValue: "Color value",
+      colorFormat: "Color format",
       find: "Find and replace",
       undo: "Undo (⌘Z)",
       redo: "Redo (⇧⌘Z)",
@@ -2213,10 +2233,11 @@ export const officeMessagesEn: OfficeMessages = {
       alignCenter: "Align center",
       alignRight: "Align right",
       justify: "Justify",
-      bulletList: "Bullet list",
+      bulletList: "Bulleted list",
       numberedList: "Numbered list",
       columns: "Columns",
       columnsOne: "1 column",
+      columnsShortOne: "1 col",
       columnsTwo: "2 columns",
       columnsThree: "3 columns",
       columnsMore: "{count} columns",
@@ -2373,10 +2394,10 @@ export const officeMessagesEn: OfficeMessages = {
         all: "All Borders",
         outside: "Outside Borders",
         inside: "Inside Borders",
-        insideHorizontal: "Inside Horizontal",
-        insideVertical: "Inside Vertical",
-        diagonalDown: "Diagonal Down",
-        diagonalUp: "Diagonal Up",
+        insideHorizontal: "Inside Horizontal Border",
+        insideVertical: "Inside Vertical Border",
+        diagonalDown: "Diagonal Down Border",
+        diagonalUp: "Diagonal Up Border",
         horizontalLine: "Horizontal Line",
       },
     },
@@ -2546,6 +2567,8 @@ export const officeMessagesEn: OfficeMessages = {
     },
     stylePreview: {
       label: "Paragraph styles",
+      cardLabel: "Style Preview",
+      cardSample: "The quick brown fox jumps over the lazy dog.",
       sample: "The quick brown fox jumps over the lazy dog",
       apply: "Apply {style}",
       normal: "Normal",
@@ -3873,6 +3896,13 @@ export const officeMessagesZhCN: OfficeMessages = {
       switchToReadOnly: "切换到只读",
       importDocx: "导入 DOCX",
       downloadDocx: "下载 DOCX",
+      chromaAndLightness: "色度和亮度",
+      pickColorFromScreen: "从屏幕拾取颜色",
+      copyOklchValue: "复制 OKLCH 值",
+      copyHslValue: "复制 HSL 值",
+      copyRgbValue: "复制 RGB 值",
+      colorValue: "颜色值",
+      colorFormat: "颜色格式",
       find: "查找和替换",
       undo: "撤销 (⌘Z)",
       redo: "重做 (⇧⌘Z)",
@@ -3898,6 +3928,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       numberedList: "编号列表",
       columns: "分栏",
       columnsOne: "1 栏",
+      columnsShortOne: "1 栏",
       columnsTwo: "2 栏",
       columnsThree: "3 栏",
       columnsMore: "{count} 栏",
@@ -4227,6 +4258,8 @@ export const officeMessagesZhCN: OfficeMessages = {
     },
     stylePreview: {
       label: "段落样式",
+      cardLabel: "样式预览",
+      cardSample: "敏捷的棕色狐狸跳过懒狗。",
       sample: "敏捷的棕色狐狸跳过懒狗",
       apply: "应用{style}",
       normal: "正文",

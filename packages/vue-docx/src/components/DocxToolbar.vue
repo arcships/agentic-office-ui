@@ -24,19 +24,20 @@
       </template>
 
       <template #trailing>
-        <OfficeToolbarGroup gap="sm" class="docx-toolbar-topbar__actions">
-          <!-- Transient host content (the find bar); empty by default. -->
-          <slot name="find" />
+        <OfficeToolbarGroup gap="md" class="docx-toolbar-topbar__actions">
+          <!-- Host-owned find surface; off by default. -->
+          <slot v-if="showFind || findOpen" name="find" />
           <OfficeIconButton
             variant="ghost"
             size="icon-sm"
             class="docx-toolbar-btn"
             data-testid="editor-toggle-theme"
-            :label="controller.documentTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
-            :title="controller.documentTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
-            :icon="controller.documentTheme === 'light' ? 'moon' : 'sun'"
-            @click="controller.setDocumentTheme(controller.documentTheme === 'light' ? 'dark' : 'light')"
-          />
+            :label="toolbarTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
+            :title="toolbarTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
+            @click="controller.setDocumentTheme(toolbarTheme === 'light' ? 'dark' : 'light')"
+          >
+            <OfficeIcon :hugeicon="toolbarTheme === 'light' ? Moon02Icon : Sun03Icon" />
+          </OfficeIconButton>
 
           <OfficeToolbarSeparator />
           <OfficeIconButton
@@ -48,9 +49,10 @@
             :aria-pressed="controller.showTrackedChanges"
             :label="m.docx.editor.showTrackedChanges"
             :title="m.docx.editor.showTrackedChanges"
-            icon="file-text"
             @click="controller.toggleShowTrackedChanges()"
-          />
+          >
+            <OfficeIcon :hugeicon="FileDiffIcon" />
+          </OfficeIconButton>
           <OfficeIconButton
             variant="ghost"
             size="icon-sm"
@@ -58,11 +60,12 @@
             data-testid="editor-toggle-comments"
             :class="controller.showComments ? 'active' : undefined"
             :aria-pressed="controller.showComments"
-            :label="m.docx.toolbar.comments"
-            :title="m.docx.toolbar.comments"
-            icon="sticky-note"
+            :label="m.docx.gutter.showComments"
+            :title="m.docx.gutter.showComments"
             @click="controller.toggleShowComments()"
-          />
+          >
+            <OfficeIcon :hugeicon="Comment01Icon" />
+          </OfficeIconButton>
           <OfficeIconButton
             v-if="canToggleReadOnly"
             variant="ghost"
@@ -73,9 +76,10 @@
             :aria-pressed="readOnly"
             :label="readOnly ? m.docx.editor.switchToEditMode : m.docx.editor.switchToReadOnly"
             :title="readOnly ? m.docx.editor.switchToEditMode : m.docx.editor.switchToReadOnly"
-            :icon="readOnly ? 'file-text' : 'lock'"
             @click="emit('update:readOnly', !readOnly)"
-          />
+          >
+            <OfficeIcon :hugeicon="EditOffIcon" />
+          </OfficeIconButton>
           <OfficeToolbarSeparator />
           <OfficeIconButton
             variant="ghost"
@@ -84,10 +88,11 @@
             data-testid="editor-import"
             :label="m.docx.editor.importDocx"
             :title="m.docx.editor.importTitle"
-            :disabled="readOnly && !controller.viewOnlyReason"
-            icon="upload"
+            :disabled="controller.isImporting"
             @click="onImport"
-          />
+          >
+            <OfficeIcon :hugeicon="Upload01Icon" />
+          </OfficeIconButton>
           <!-- Export stays a native action: it never gets a disabled attribute,
                even while the document is read-only. -->
           <button
@@ -96,10 +101,11 @@
             class="office-ui office-button office-button--ghost office-button--size-icon-sm docx-toolbar-btn"
             :aria-label="m.docx.editor.downloadDocx"
             :title="m.docx.editor.exportTitle"
+            :disabled="controller.isImporting ? true : undefined"
             @click="controller.exportDocx()"
           >
             <span class="office-button__content">
-              <OfficeIcon name="download" />
+              <OfficeIcon :hugeicon="Download01Icon" />
             </span>
           </button>
         </OfficeToolbarGroup>
@@ -120,6 +126,7 @@
             class="docx-toolbar-btn"
             :disabled="!controller.canUndo"
             :title="m.docx.editor.undo"
+            :aria-label="m.docx.editor.undo"
             @click="controller.undo()"
           >
             <OfficeIcon name="undo-2" />
@@ -131,6 +138,7 @@
             class="docx-toolbar-btn"
             :disabled="!controller.canRedo"
             :title="m.docx.editor.redo"
+            :aria-label="m.docx.editor.redo"
             @click="controller.redo()"
           >
             <OfficeIcon name="redo-2" />
@@ -139,8 +147,24 @@
 
         <OfficeToolbarSeparator />
 
-        <!-- Heading styles -->
+        <!-- Paragraph style -->
+        <template v-if="hasDocument">
+          <OfficeSelect
+            :model-value="styleSelectValue"
+            :display-value="styleDisplayValue"
+            :options="pageParagraphStyleOptions"
+            :aria-label="m.docx.editor.paragraphStyle"
+            :disabled="readOnly"
+            size="sm"
+            class="docx-toolbar-select-control docx-toolbar-style-select"
+            content-class="docx-select-content docx-style-select-content"
+            :content-theme="toolbarTheme"
+            @update:model-value="onStyleSelect"
+            @update:open="onStyleSelectOpen"
+          />
+        </template>
         <OfficeToolbarGroup
+          v-else
           ref="stylePickerEl"
           gap="sm"
           class="docx-toolbar-style-picker"
@@ -151,85 +175,99 @@
           <select
             class="office-ui docx-toolbar-select"
             data-testid="editor-paragraph-style"
-            :value="controller.selectedParagraphStyleId ?? ''"
-            @change="onStyleChange"
-            @mousedown="closeStylePreview"
-            @focus="closeStylePreview"
+            :value="styleSelectValue"
+            @change="onStyleNativeChange"
             :title="m.docx.editor.paragraphStyle"
             :aria-label="m.docx.editor.paragraphStyle"
           >
-            <option value="">{{ m.docx.editor.normal }}</option>
-            <option
-              v-for="style of controller.availableParagraphStyles"
-              :key="style.id"
-              :value="style.id"
-            >
-              {{ style.name }}
+            <option v-for="option of paragraphStyleOptions" :key="option.value" :value="option.value">
+              {{ option.label }}
             </option>
           </select>
-          <DocxStylePreviewPopover
-            v-if="showStylePreview !== false && stylePreviewOpen"
-            :open="stylePreviewOpen"
-            :styles="controller.availableParagraphStyles"
-            :preview-style-id="stylePreviewStyleId"
-            :document-theme="toolbarTheme"
-            :x="stylePreviewPosition.x"
-            :y="stylePreviewPosition.y"
-            @hover="stylePreviewStyleId = $event"
-            @select="onStylePreviewSelect"
-            @close="closeStylePreview"
-            @pointerenter="cancelStylePreviewClose"
-            @pointerleave="scheduleStylePreviewClose"
+        </OfficeToolbarGroup>
+        <DocxStylePreviewPopover
+          v-if="showStylePreview && stylePreviewOpen"
+          :open="stylePreviewOpen"
+          :card-only="hasDocument"
+          :styles="controller.availableParagraphStyles"
+          :preview-style-id="stylePreviewStyleId"
+          :document-theme="toolbarTheme"
+          :x="stylePreviewPosition.x"
+          :y="stylePreviewPosition.y"
+          @hover="stylePreviewStyleId = $event"
+          @select="onStylePreviewSelect"
+          @pointerenter="cancelStylePreviewClose"
+          @pointerleave="scheduleStylePreviewClose"
+        />
+
+        <!-- Font family / size / spacing -->
+        <template v-if="hasDocument">
+          <OfficeSelect
+            :model-value="selectedRunStyle?.fontFamily ?? 'Calibri'"
+            :options="fontFamilyOptions"
+            :aria-label="m.docx.editor.fontFamily"
+            :disabled="readOnly"
+            size="sm"
+            class="docx-toolbar-select-control docx-toolbar-font-select"
+            content-class="docx-select-content docx-font-select-content"
+            :content-theme="toolbarTheme"
+            @update:model-value="onFontFamilySelect"
           />
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
-        <!-- Line spacing -->
-        <OfficeToolbarGroup gap="sm">
-          <select
-            class="office-ui docx-toolbar-select docx-toolbar-select-sm"
-            :value="lineSpacingValue"
-            @change="onLineSpacingChange"
-            :title="m.docx.editor.lineSpacing"
+          <OfficeSelect
+            :model-value="fontSizeSelectValue"
+            :display-value="fontSizeSelectValue"
+            :options="fontSizeOptions"
+            :aria-label="m.docx.editor.fontSize"
+            :disabled="readOnly"
+            size="sm"
+            class="docx-toolbar-select-control docx-toolbar-size-select"
+            content-class="docx-select-content docx-size-select-content"
+            :content-theme="toolbarTheme"
+            @update:model-value="onFontSizeSelect"
+          />
+          <OfficeSelect
+            :model-value="lineSpacingValue"
+            :display-value="lineSpacingValue"
+            :options="lineSpacingOptions"
             :aria-label="m.docx.editor.lineSpacing"
-          >
-            <option value="1">1.00</option>
-            <option value="1.15">1.15</option>
-            <option value="1.2">1.20</option>
-            <option value="1.5">1.50</option>
-            <option value="2">2.00</option>
-            <option value="2.5">2.50</option>
-            <option value="3">3.00</option>
-          </select>
-        </OfficeToolbarGroup>
-
-        <!-- Font family -->
-        <OfficeToolbarGroup gap="sm">
+            :disabled="readOnly"
+            size="sm"
+            class="docx-toolbar-select-control docx-toolbar-spacing-select"
+            content-class="docx-select-content docx-spacing-select-content"
+            :content-theme="toolbarTheme"
+            @update:model-value="onLineSpacingSelect"
+          />
+        </template>
+        <OfficeToolbarGroup v-else gap="sm">
           <select
             class="office-ui docx-toolbar-select"
-            :value="selectedRunStyle?.fontFamily ?? ''"
-            @change="onFontFamilyChange"
+            data-testid="editor-font-family"
+            :value="selectedRunStyle?.fontFamily ?? 'Calibri'"
+            @change="onFontFamilyNative"
             :title="m.docx.editor.fontFamily"
             :aria-label="m.docx.editor.fontFamily"
           >
-            <option value="">{{ m.docx.editor.font }}</option>
-            <option value="Calibri">Calibri</option>
-            <option value="Arial">Arial</option>
-            <option value="Times New Roman">Times New Roman</option>
-            <option value="Georgia">Georgia</option>
-            <option value="Helvetica">Helvetica</option>
-            <option value="Courier New">Courier New</option>
+            <option v-for="font of FONT_FAMILIES" :key="font" :value="font">{{ font }}</option>
           </select>
           <select
             class="office-ui docx-toolbar-select docx-toolbar-select-sm"
-            :value="selectedRunStyle?.fontSizePt ?? ''"
-            @change="onFontSizeChange"
+            data-testid="editor-font-size"
+            :value="fontSizeSelectValue"
+            @change="onFontSizeNative"
             :title="m.docx.editor.fontSize"
             :aria-label="m.docx.editor.fontSize"
           >
-            <option value="">{{ m.docx.editor.size }}</option>
             <option v-for="size of fontSizes" :key="size" :value="size">{{ size }}</option>
+          </select>
+          <select
+            class="office-ui docx-toolbar-select docx-toolbar-select-sm"
+            data-testid="editor-line-spacing"
+            :value="lineSpacingValue"
+            @change="onLineSpacingNative"
+            :title="m.docx.editor.lineSpacing"
+            :aria-label="m.docx.editor.lineSpacing"
+          >
+            <option v-for="spacing of LINE_SPACING_OPTIONS" :key="spacing" :value="spacing">{{ spacing }}</option>
           </select>
         </OfficeToolbarGroup>
 
@@ -247,9 +285,10 @@
             :title="m.docx.editor.bold"
             :aria-label="m.docx.editor.bold"
             :aria-pressed="Boolean(selectedRunStyle?.bold)"
+            :data-tooltip="m.docx.editor.bold"
             @click="controller.toggleBold()"
           >
-            <strong>B</strong>
+            <OfficeIcon :hugeicon="TextBoldIcon" />
           </OfficeButton>
           <OfficeButton
             data-testid="editor-italic"
@@ -263,7 +302,7 @@
             :aria-pressed="Boolean(selectedRunStyle?.italic)"
             @click="controller.toggleItalic()"
           >
-            <em>I</em>
+            <OfficeIcon :hugeicon="TextItalicIcon" />
           </OfficeButton>
           <OfficeButton
             data-testid="editor-underline"
@@ -277,7 +316,7 @@
             :aria-pressed="Boolean(selectedRunStyle?.underline)"
             @click="controller.toggleUnderline()"
           >
-            <u>U</u>
+            <OfficeIcon :hugeicon="TextUnderlineIcon" />
           </OfficeButton>
           <OfficeButton
             data-testid="editor-strike"
@@ -291,14 +330,8 @@
             :aria-pressed="Boolean(selectedRunStyle?.strike)"
             @click="controller.toggleStrike()"
           >
-            <s>S</s>
+            <OfficeIcon :hugeicon="TextStrikethroughIcon" />
           </OfficeButton>
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
-        <!-- Superscript / Subscript -->
-        <OfficeToolbarGroup gap="sm">
           <OfficeButton
             type="button"
             variant="ghost"
@@ -310,7 +343,7 @@
             :aria-pressed="selectedRunStyle?.verticalAlign === 'superscript'"
             @click="controller.toggleSuperscript()"
           >
-            <span aria-hidden="true">x²</span>
+            <OfficeIcon :hugeicon="TextSuperscriptIcon" />
           </OfficeButton>
           <OfficeButton
             type="button"
@@ -323,7 +356,7 @@
             :aria-pressed="selectedRunStyle?.verticalAlign === 'subscript'"
             @click="controller.toggleSubscript()"
           >
-            <span aria-hidden="true">x₂</span>
+            <OfficeIcon :hugeicon="TextSubscriptIcon" />
           </OfficeButton>
         </OfficeToolbarGroup>
 
@@ -331,32 +364,78 @@
 
         <!-- Text color + Highlight color -->
         <OfficeToolbarGroup gap="sm">
-          <div class="docx-toolbar-color-picker" :title="m.docx.editor.textColor">
-            <input
-              type="color"
-              class="docx-toolbar-color-input"
-              :value="textColorValue"
-              :aria-label="m.docx.editor.textColor"
-              @input="onTextColorChange"
-            />
-            <span class="docx-toolbar-color-label">A</span>
-          </div>
-          <div class="docx-toolbar-color-picker" :title="m.docx.editor.highlightColor">
-            <input
-              type="color"
-              class="docx-toolbar-color-input"
-              :value="highlightColorValue"
-              :aria-label="m.docx.editor.highlightColor"
-              @input="onHighlightColorChange"
-            />
-            <span class="docx-toolbar-color-label docx-toolbar-highlight-label">H</span>
-          </div>
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
-        <!-- Hyperlink -->
-        <OfficeToolbarGroup gap="sm">
+          <template v-if="hasDocument">
+            <OfficePopover
+              side="bottom"
+              align="end"
+              :side-offset="8"
+              content-class="docx-text-color-popover"
+              content-test-id="docx-text-color-picker"
+              :content-data="{ 'data-docx-popup': 'text-color', 'data-office-theme': toolbarTheme }"
+            >
+              <template #trigger>
+                <button
+                  type="button"
+                  class="office-ui office-button office-button--ghost office-button--size-icon-sm docx-toolbar-btn docx-toolbar-color-trigger"
+                  data-testid="editor-text-color"
+                  :aria-label="m.docx.editor.textColor"
+                  :title="m.docx.editor.textColor"
+                  :disabled="readOnly"
+                >
+                  <OfficeIcon :hugeicon="TextColorIcon" />
+                  <span class="docx-toolbar-color-bar" :style="{ backgroundColor: textColorValue }" />
+                </button>
+              </template>
+              <DocxTextColorPicker :color="textColorValue" :on-change="onTextColorPicked" />
+            </OfficePopover>
+            <OfficeDropdownMenu
+              :items="highlightItems"
+              :disabled="readOnly"
+              side="bottom"
+              align="start"
+              content-class="docx-highlight-menu"
+              :content-data="{ 'data-office-theme': toolbarTheme }"
+              :menu-label="m.docx.editor.highlightColor"
+            >
+              <template #trigger>
+                <button
+                  type="button"
+                  class="office-ui office-button office-button--ghost office-button--size-icon-sm docx-toolbar-btn docx-toolbar-color-trigger"
+                  data-testid="editor-highlight-color"
+                  :aria-label="m.docx.editor.highlightColor"
+                  :title="m.docx.editor.highlightColor"
+                  :disabled="readOnly"
+                >
+                  <OfficeIcon :hugeicon="HighlighterIcon" />
+                  <span class="docx-toolbar-color-bar" :style="{ backgroundColor: highlightColorValue }" />
+                </button>
+              </template>
+            </OfficeDropdownMenu>
+          </template>
+          <template v-else>
+            <div class="docx-toolbar-color-picker" :title="m.docx.editor.textColor">
+              <input
+                type="color"
+                class="docx-toolbar-color-input"
+                data-testid="editor-text-color"
+                :value="textColorValue"
+                :aria-label="m.docx.editor.textColor"
+                @input="onTextColorNative"
+              />
+              <span class="docx-toolbar-color-label">A</span>
+            </div>
+            <div class="docx-toolbar-color-picker" :title="m.docx.editor.highlightColor">
+              <input
+                type="color"
+                class="docx-toolbar-color-input"
+                data-testid="editor-highlight-color"
+                :value="highlightColorValue"
+                :aria-label="m.docx.editor.highlightColor"
+                @input="onHighlightNative"
+              />
+              <span class="docx-toolbar-color-label docx-toolbar-highlight-label">H</span>
+            </div>
+          </template>
           <OfficeButton
             data-testid="editor-link"
             type="button"
@@ -369,7 +448,7 @@
             :aria-pressed="Boolean(controller.selectedLink)"
             @click="onLinkClick"
           >
-            <OfficeIcon name="link" />
+            <OfficeIcon :hugeicon="Link02Icon" />
           </OfficeButton>
         </OfficeToolbarGroup>
 
@@ -389,7 +468,7 @@
             :aria-pressed="paragraphAlignment === 'left'"
             @click="controller.setAlignment('left')"
           >
-            <OfficeIcon name="align-left" />
+            <OfficeIcon :hugeicon="TextAlignLeft01Icon" />
           </OfficeButton>
           <OfficeButton
             data-testid="editor-align-center"
@@ -403,7 +482,7 @@
             :aria-pressed="paragraphAlignment === 'center'"
             @click="controller.setAlignment('center')"
           >
-            <OfficeIcon name="align-center" />
+            <OfficeIcon :hugeicon="TextAlignCenterIcon" />
           </OfficeButton>
           <OfficeButton
             data-testid="editor-align-right"
@@ -417,7 +496,7 @@
             :aria-pressed="paragraphAlignment === 'right'"
             @click="controller.setAlignment('right')"
           >
-            <OfficeIcon name="align-right" />
+            <OfficeIcon :hugeicon="TextAlignRight01Icon" />
           </OfficeButton>
           <OfficeButton
             data-testid="editor-align-justify"
@@ -431,7 +510,7 @@
             :aria-pressed="paragraphAlignment === 'justify'"
             @click="controller.setAlignment('justify')"
           >
-            <OfficeIcon name="align-left" />
+            <OfficeIcon :hugeicon="TextAlignJustifyLeftIcon" />
           </OfficeButton>
         </OfficeToolbarGroup>
 
@@ -450,7 +529,7 @@
             :aria-pressed="controller.hasUnorderedList"
             @click="controller.toggleList('unordered')"
           >
-            <OfficeIcon name="list" />
+            <OfficeIcon :hugeicon="LeftToRightListBulletIcon" />
           </OfficeButton>
           <OfficeButton
             type="button"
@@ -463,9 +542,10 @@
             :aria-pressed="controller.hasOrderedList"
             @click="controller.toggleList('ordered')"
           >
-            <OfficeIcon name="list-ordered" />
+            <OfficeIcon :hugeicon="LeftToRightListNumberIcon" />
           </OfficeButton>
           <OfficeButton
+            v-if="showListDepth"
             data-testid="editor-indent"
             variant="ghost"
             size="icon-sm"
@@ -478,6 +558,7 @@
             <OfficeIcon name="arrow-right" />
           </OfficeButton>
           <OfficeButton
+            v-if="showListDepth"
             data-testid="editor-outdent"
             variant="ghost"
             size="icon-sm"
@@ -493,43 +574,45 @@
 
         <OfficeToolbarSeparator />
 
-        <!-- Body columns of the caret's section -->
-        <OfficeToolbarGroup gap="sm">
-          <select
-            data-testid="editor-columns"
-            class="office-ui docx-toolbar-select docx-toolbar-select-sm"
-            :value="pageSetup.columns.value.count"
-            :title="m.docx.editor.columns"
-            :aria-label="m.docx.editor.columns"
-            @change="onColumnsChange"
-          >
-            <option
-              v-for="option of columnOptions"
-              :key="option.count"
-              :value="option.count"
-            >
-              {{ option.label }}
-            </option>
-          </select>
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
         <!-- Borders -->
-        <OfficeToolbarGroup gap="sm">
-          <select
-            class="office-ui docx-toolbar-select"
-            :value="activeBorderPresetValue"
-            @change="onBorderPresetChange"
-            :title="m.docx.editor.borders"
-            :aria-label="m.docx.editor.borders"
+        <template v-if="hasDocument">
+          <OfficeDropdownMenu
+            :items="borderMenuItems"
+            :disabled="readOnly"
+            side="bottom"
+            align="start"
+            content-class="docx-border-menu"
+            :content-data="{ 'data-office-theme': toolbarTheme }"
+            :menu-label="m.docx.editor.borders"
           >
-            <option value="">{{ m.docx.editor.borders }}</option>
-            <option v-for="preset of borderPresets" :key="preset.value" :value="preset.value">
-              {{ preset.label }}
-            </option>
-          </select>
-        </OfficeToolbarGroup>
+            <template #trigger>
+              <button
+                type="button"
+                class="office-ui office-button office-button--ghost office-button--size-sm docx-toolbar-btn docx-toolbar-border-trigger"
+                data-testid="editor-borders"
+                :aria-label="m.docx.editor.borders"
+                :disabled="readOnly"
+              >
+                <OfficeIcon :hugeicon="borderTriggerIcon" />
+                <span>{{ borderTriggerLabel }}</span>
+              </button>
+            </template>
+          </OfficeDropdownMenu>
+        </template>
+        <select
+          v-else
+          class="office-ui docx-toolbar-select"
+          data-testid="editor-borders"
+          :value="activeBorderPresetValue"
+          @change="onBorderNative"
+          :title="m.docx.editor.borders"
+          :aria-label="m.docx.editor.borders"
+        >
+          <option value="">{{ m.docx.editor.borders }}</option>
+          <option v-for="preset of borderPresets" :key="preset.value" :value="preset.value">
+            {{ preset.label }}
+          </option>
+        </select>
 
         <OfficeToolbarSeparator />
 
@@ -545,7 +628,7 @@
             :aria-label="m.docx.editor.insertImage"
             @click="onInsertImage"
           >
-            <OfficeIcon name="image" />
+            <OfficeIcon :hugeicon="ImageAdd01Icon" />
           </OfficeButton>
           <OfficeButton
             data-testid="editor-insert-table"
@@ -557,9 +640,27 @@
             :aria-label="m.docx.editor.insertTable"
             @click="controller.insertTable()"
           >
-            <OfficeIcon name="table" />
+            <OfficeIcon :hugeicon="Table01Icon" />
           </OfficeButton>
+          <select
+            v-if="showColumnControls"
+            data-testid="editor-columns"
+            class="office-ui docx-toolbar-select docx-toolbar-select-sm"
+            :value="pageSetup.columns.value.count"
+            @change="onColumnsNative"
+            :title="m.docx.editor.columns"
+            :aria-label="m.docx.editor.columns"
+          >
+            <option v-for="option of columnOptions" :key="option.count" :value="option.count">
+              {{ option.label }}
+            </option>
+          </select>
+          <span v-else class="docx-toolbar-columns-label">
+            <OfficeIcon :hugeicon="ColumnsThreeCogIcon" />
+            <span>{{ m.docx.editor.columnsShortOne }}</span>
+          </span>
           <OfficeButton
+            v-if="showCommentTools"
             data-testid="editor-add-comment"
             type="button"
             variant="ghost"
@@ -571,14 +672,14 @@
             :aria-label="m.docx.editor.addComment"
             @click="onAddComment"
           >
-            <OfficeIcon name="file-text" />
+            <OfficeIcon :hugeicon="Comment01Icon" />
           </OfficeButton>
         </OfficeToolbarGroup>
 
         <OfficeToolbarSeparator />
 
-        <!-- Page setup (margins / paper size / orientation) -->
-        <OfficeToolbarGroup gap="sm">
+        <!-- Page setup (host opt-in; absent from the reference toolbar) -->
+        <OfficeToolbarGroup v-if="showPageSetup" gap="sm">
           <OfficeButton
             type="button"
             variant="ghost"
@@ -646,17 +747,55 @@
           <OfficeButton data-testid="editor-table-delete" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.deleteTable" @click="deleteSelectedTable()">T×</OfficeButton>
         </OfficeToolbarGroup>
         </fieldset>
-        <OfficeToolbarSeparator />
 
         <OfficeToolbarGroup gap="sm" class="docx-toolbar-zoom">
+          <template v-if="hasDocument">
+            <OfficeButton
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              class="docx-toolbar-btn"
+              :aria-label="m.common.zoom.out"
+              :title="m.common.zoom.out"
+              :disabled="zoomPercent <= zoomLevels[0]"
+              @click="stepZoom(-1)"
+            >
+              <OfficeIcon :hugeicon="MinusSignCircleIcon" />
+            </OfficeButton>
+            <OfficeSelect
+              :model-value="String(Math.round(zoomPercent))"
+              :display-value="`${Math.round(zoomPercent)}%`"
+              :options="zoomSelectOptions"
+              :aria-label="m.common.zoom.level"
+              align="end"
+              size="sm"
+              class="docx-toolbar-select-control docx-toolbar-zoom-select"
+              content-class="docx-select-content docx-zoom-select-content"
+              :content-theme="toolbarTheme"
+              @update:model-value="onZoomSelect"
+            />
+            <OfficeButton
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              class="docx-toolbar-btn"
+              :aria-label="m.common.zoom.in"
+              :title="m.common.zoom.in"
+              :disabled="zoomPercent >= zoomLevels[zoomLevels.length - 1]"
+              @click="stepZoom(1)"
+            >
+              <OfficeIcon :hugeicon="PlusSignCircleIcon" />
+            </OfficeButton>
+          </template>
           <OfficeZoomControl
+            v-else
             :model-value="zoomPercent"
-            :options="zoomSelectOptions"
+            :options="zoomSelectOptions.map((option) => Number(option.value))"
             :show-fit="false"
             :native-select="true"
             select-test-id="editor-zoom"
-            :select-title="m.docx.editor.zoom"
-            :label="m.docx.editor.zoom"
+            :select-title="m.common.zoom.level"
+            :label="m.common.zoom.level"
             @update:model-value="onZoomValue"
           />
         </OfficeToolbarGroup>
@@ -680,21 +819,65 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref, watch } from "vue"
+import { computed, nextTick, onUnmounted, ref, watch } from "vue"
 import { sanitizeOfficeLink } from "@arcships/office-runtime/link-policy"
 import type { DocxEditorController, DocxBorderPreset, HeadingLevel } from "@arcships/docx-core"
 import {
   OfficeBadge,
   OfficeButton,
+  OfficeDropdownMenu,
   OfficeIcon,
   OfficeIconButton,
   OfficePageControl,
+  OfficePopover,
+  OfficeSelect,
   OfficeToolbar,
   OfficeToolbarGroup,
   OfficeToolbarSeparator,
   OfficeThemeProvider,
   OfficeZoomControl,
 } from "@arcships/vue-ui"
+import {
+  ArrowExpandDiagonal01Icon,
+  ArrowExpandDiagonal02Icon,
+  BorderAll01Icon,
+  BorderBottom01Icon,
+  BorderLeft01Icon,
+  BorderNone01Icon,
+  BorderRight01Icon,
+  BorderTop01Icon,
+  ColumnsThreeCogIcon,
+  Comment01Icon,
+  Download01Icon,
+  EditOffIcon,
+  FileDiffIcon,
+  HighlighterIcon,
+  ImageAdd01Icon,
+  LeftToRightListBulletIcon,
+  LeftToRightListNumberIcon,
+  Link02Icon,
+  MinusSignCircleIcon,
+  MinusSignIcon,
+  Moon02Icon,
+  PlusSignCircleIcon,
+  PlusSignIcon,
+  SquarePlusIcon,
+  Sun03Icon,
+  Table01Icon,
+  TextAlignCenterIcon,
+  TextAlignJustifyLeftIcon,
+  TextAlignLeft01Icon,
+  TextAlignRight01Icon,
+  TextBoldIcon,
+  TextColorIcon,
+  TextItalicIcon,
+  TextStrikethroughIcon,
+  TextSubscriptIcon,
+  TextSuperscriptIcon,
+  TextUnderlineIcon,
+  Upload01Icon,
+} from "@hugeicons/core-free-icons"
+import type { OfficeMenuEntry, OfficeSelectOption } from "@arcships/vue-ui"
 import { DOCX_FILE_ACCEPT } from "../composables/docx-file-types"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 import { useDocxMessages } from "../i18n"
@@ -702,6 +885,7 @@ import DocxPageSetupDialog from "./DocxPageSetupDialog.vue"
 import { useDocxPageSetup } from "../composables/useDocxPageSetup"
 import type { DocxPageSetupApplyPatch } from "./page-setup-dialog-types"
 import DocxStylePreviewPopover from "./DocxStylePreviewPopover.vue"
+import DocxTextColorPicker from "./DocxTextColorPicker.vue"
 
 const props = withDefaults(
   defineProps<{
@@ -719,8 +903,25 @@ const props = withDefaults(
     showStylePreview?: boolean
     /** True while the host renders the find & replace bar in the `find` slot. */
     findOpen?: boolean
+    /** Host-owned find surface; off by default. */
+    showFind?: boolean
+    /** Host-owned page setup command; off by default. */
+    showPageSetup?: boolean
+    /** Host-owned comment authoring command; off by default. */
+    showCommentTools?: boolean
+    /** Host-owned list indentation commands; off by default. */
+    showListDepth?: boolean
+    /** Host-owned section-columns select; off by default (reference shows a label). */
+    showColumnControls?: boolean
   }>(),
-  { showStylePreview: true }
+  {
+    showStylePreview: false,
+    showFind: false,
+    showPageSetup: false,
+    showCommentTools: false,
+    showListDepth: false,
+    showColumnControls: false,
+  }
 )
 
 const emit = defineEmits<{
@@ -732,16 +933,15 @@ const emit = defineEmits<{
 }>()
 
 const toolbarTheme = computed(() => props.theme ?? props.controller.documentTheme)
+// The DOM-free component renderer cannot mount Reka portals; keep native
+// fallbacks there while the browser always gets the page-rendered controls.
+const hasDocument = typeof document !== "undefined"
+  && document.documentElement != null
+  && typeof document.querySelectorAll === "function"
+  && typeof document.body?.querySelectorAll === "function"
 
-// ── Paragraph style preview ─────────────────────────────────────────
-// A native <select> cannot show what a style looks like: hovering the picker
-// opens a preview list whose sample text follows the hovered style. Clicking the
-// select (or an item) applies it; the select stays the keyboard/simple path.
+// ── Paragraph style picker + preview card ───────────────────────────
 const stylePickerEl = ref<InstanceType<typeof OfficeToolbarGroup> | undefined>()
-const stylePreviewOpen = ref(false)
-const stylePreviewStyleId = ref<string | undefined>()
-const stylePreviewPosition = ref({ x: 0, y: 0 })
-let stylePreviewHideTimer: ReturnType<typeof setTimeout> | undefined
 
 function stylePickerElement(): HTMLElement | undefined {
   const instance = stylePickerEl.value as unknown
@@ -752,33 +952,33 @@ function stylePickerElement(): HTMLElement | undefined {
     : undefined
 }
 
+function onStylePickerEnter(): void {
+  if (props.showStylePreview === false) return
+  const rect = stylePickerElement()?.getBoundingClientRect?.()
+  stylePreviewStyleId.value = props.controller.selectedParagraphStyleId
+  stylePreviewPosition.value = rect
+    ? { x: Math.round(rect.left), y: Math.round(rect.bottom + 6) }
+    : { x: 0, y: 0 }
+  stylePreviewOpen.value = true
+  cancelStylePreviewClose()
+}
+
+function onStylePickerLeave(): void {
+  scheduleStylePreviewClose()
+}
+
+function onStyleNativeChange(event: Event): void {
+  onStyleSelect((event.target as HTMLSelectElement | null)?.value ?? "")
+}
+
+const stylePreviewOpen = ref(false)
+const stylePreviewStyleId = ref<string | undefined>()
+const stylePreviewPosition = ref({ x: 0, y: 0 })
+let stylePreviewHideTimer: ReturnType<typeof setTimeout> | undefined
+
 function cancelStylePreviewClose(): void {
   if (stylePreviewHideTimer !== undefined) clearTimeout(stylePreviewHideTimer)
   stylePreviewHideTimer = undefined
-}
-
-function scheduleStylePreviewClose(): void {
-  cancelStylePreviewClose()
-  stylePreviewHideTimer = setTimeout(() => {
-    stylePreviewOpen.value = false
-    stylePreviewHideTimer = undefined
-  }, 160)
-}
-
-function openStylePreview(): void {
-  cancelStylePreviewClose()
-  if (stylePreviewOpen.value) return
-  stylePreviewStyleId.value = props.controller.selectedParagraphStyleId
-  const rect = stylePickerElement()?.getBoundingClientRect?.()
-  if (rect) {
-    stylePreviewPosition.value = {
-      x: Math.round(rect.left),
-      y: Math.round(rect.bottom + 6),
-    }
-  } else {
-    stylePreviewPosition.value = { x: 0, y: 0 }
-  }
-  stylePreviewOpen.value = true
 }
 
 function closeStylePreview(): void {
@@ -787,21 +987,109 @@ function closeStylePreview(): void {
   stylePreviewStyleId.value = undefined
 }
 
-function onStylePickerEnter(): void {
-  if (props.showStylePreview === false) return
-  openStylePreview()
+function scheduleStylePreviewClose(): void {
+  cancelStylePreviewClose()
+  stylePreviewHideTimer = setTimeout(closeStylePreview, 120)
 }
 
-function onStylePickerLeave(): void {
-  scheduleStylePreviewClose()
+function styleSelectContent(): HTMLElement | null {
+  return document.querySelector<HTMLElement>(".docx-style-select-content")
 }
 
-function onStylePreviewSelect(styleId: string | undefined): void {
-  applyParagraphStyleId(styleId)
+function openStylePreviewFor(styleId: string | undefined, item?: Element | null): void {
+  if (!props.showStylePreview) return
+  const content = styleSelectContent()
+  if (!content) return
+  const contentRect = content.getBoundingClientRect()
+  const itemRect = item?.getBoundingClientRect?.()
+  stylePreviewStyleId.value = styleId
+  // Upstream flips the card below the item when the 262 px card no longer has
+  // room to the right (390 px capture); desktop aligns it to the item top.
+  stylePreviewPosition.value = window.innerWidth < 640
+    ? {
+        x: Math.round(contentRect.left - 67),
+        y: Math.round(itemRect ? itemRect.bottom + 6 : contentRect.top + 40),
+      }
+    : {
+        x: Math.round(contentRect.right - 11),
+        y: Math.round(itemRect ? itemRect.top : contentRect.top + 34),
+      }
+  stylePreviewOpen.value = true
+  cancelStylePreviewClose()
+}
+
+function bindStyleOptionHover(content: HTMLElement): void {
+  if (content.dataset.docxStyleHover === "true") return
+  content.dataset.docxStyleHover = "true"
+  content.addEventListener("pointerover", (event) => {
+    const target = event.target
+    if (!(target instanceof Element)) return
+    const item = target.closest('[data-slot="select-item"]')
+    if (!item) return
+    const label = item.textContent?.trim() ?? ""
+    const option = paragraphStyleOptions.value.find((entry) => entry.label === label)
+    openStylePreviewFor(option?.value || undefined, item)
+  })
+}
+
+async function onStyleSelectOpen(open: boolean): Promise<void> {
+  if (!open) {
+    closeStylePreview()
+    return
+  }
+  if (!props.showStylePreview) return
+  await nextTick()
+  requestAnimationFrame(() => {
+    const content = styleSelectContent()
+    if (content) bindStyleOptionHover(content)
+    const selected = content?.querySelector('[data-slot="select-item"][data-state="checked"]')
+      ?? content?.querySelector('[data-slot="select-item"]')
+    openStylePreviewFor(props.controller.selectedParagraphStyleId, selected ?? null)
+    if (window.innerWidth >= 640) {
+      stylePreviewPosition.value = {
+        x: stylePreviewPosition.value.x + 2,
+        y: stylePreviewPosition.value.y - 2,
+      }
+    }
+  })
+}
+
+const paragraphStyleOptions = computed<OfficeSelectOption[]>(() => [
+  { value: "", label: m.value.docx.editor.normal },
+  ...props.controller.availableParagraphStyles.map((style) => ({ value: style.id, label: style.name })),
+])
+// Reka's SelectItem rejects an empty string. The page-rendered select starts
+// at "No Spacing" like the reference; the native fallback keeps the "Normal"
+// empty option for its HTML select.
+const pageParagraphStyleOptions = computed(() =>
+  paragraphStyleOptions.value.filter((option) => option.value !== ""),
+)
+const styleSelectValue = computed(() => props.controller.selectedParagraphStyleId ?? "")
+const styleDisplayValue = computed(() =>
+  props.controller.availableParagraphStyles.find((style) => style.id === styleSelectValue.value)?.name
+    ?? m.value.docx.editor.normal
+)
+
+function applyStyleId(value: string | undefined): void {
+  if (value && value.startsWith("Heading")) {
+    const level = Number.parseInt(value.replace("Heading ", ""))
+    if (level >= 1 && level <= 6) {
+      props.controller.setHeading(level as HeadingLevel)
+      return
+    }
+  }
+  props.controller.setParagraphStyle(value)
+}
+
+function onStyleSelect(value: string): void {
+  applyStyleId(value || undefined)
   closeStylePreview()
 }
 
-onUnmounted(cancelStylePreviewClose)
+function onStylePreviewSelect(styleId: string | undefined): void {
+  applyStyleId(styleId)
+  closeStylePreview()
+}
 
 // ── Comment authoring ───────────────────────────────────────────────
 // A new comment needs a selection (or a caret) in the document; the composer
@@ -812,9 +1100,29 @@ function onAddComment(): void {
   props.controller.beginComment(props.controller.activeTextRange)
 }
 
-// ── Font sizes ──────────────────────────────────────────────────────
-const fontSizes = [8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48]
+// ── Select options ──────────────────────────────────────────────────
+const FONT_FAMILIES = ["Calibri", "Arial", "Times New Roman", "Georgia", "Helvetica", "Courier New"] as const
+const fontSizes = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48]
+const LINE_SPACING_OPTIONS = [1, 1.15, 1.2, 1.5, 2, 2.5, 3] as const
 const m = useDocxMessages()
+
+const fontFamilyOptions: OfficeSelectOption[] = FONT_FAMILIES.map((value) => ({
+  value,
+  label: value,
+  fontFamily: value === "Calibri" ? undefined : value,
+}))
+const fontSizeOptions: OfficeSelectOption[] = fontSizes.map((size) => ({
+  value: String(size),
+  label: `${size} pt`,
+}))
+const fontSizeSelectValue = computed(() => {
+  const value = Number(props.controller.selectedRunStyle?.fontSizePt ?? 12)
+  return Number.isFinite(value) ? String(Math.round(value)) : "12"
+})
+const lineSpacingOptions: OfficeSelectOption[] = LINE_SPACING_OPTIONS.map((value) => ({
+  value: String(value),
+  label: `${value}x`,
+}))
 
 // ── Page setup ─────────────────────────────────────────────────────
 // Margins/paper size/orientation live on the section that holds the caret. The
@@ -829,10 +1137,6 @@ const pageSetupSectionOptions = computed(() =>
   }))
 )
 
-// ── Section columns ─────────────────────────────────────────────────
-// The toolbar offers Word's common 1/2/3-column choices and keeps a larger
-// count visible when the imported section already uses one. Changing the
-// value applies to the section that holds the caret.
 function columnsLabel(count: number): string {
   if (count === 1) return m.value.docx.editor.columnsOne
   if (count === 2) return m.value.docx.editor.columnsTwo
@@ -849,7 +1153,7 @@ const columnOptions = computed(() => {
     .map((count) => ({ count, label: columnsLabel(count) }))
 })
 
-function onColumnsChange(event: Event): void {
+function onColumnsNative(event: Event): void {
   const value = Number((event.target as HTMLSelectElement | null)?.value)
   if (!Number.isFinite(value)) return
   pageSetup.applyColumns(value)
@@ -861,12 +1165,14 @@ function onPageSetupApply(patch: DocxPageSetupApplyPatch): void {
 }
 
 // ── Zoom ────────────────────────────────────────────────────────────
-const zoomLevels = [50, 60, 70, 80, 90, 100, 110, 120, 130, 150, 175, 200]
+const zoomLevels = [50, 75, 90, 100, 110, 125, 150, 175, 200]
 const zoomPercent = ref(props.zoom ?? 100)
-const zoomSelectOptions = computed(() => {
-  const current = zoomPercent.value
-  if (!Number.isFinite(current) || zoomLevels.includes(current)) return zoomLevels
-  return [...zoomLevels, current].sort((a, b) => a - b)
+const zoomSelectOptions = computed<OfficeSelectOption[]>(() => {
+  const current = Math.round(zoomPercent.value)
+  const values = Number.isFinite(current) && !zoomLevels.includes(current)
+    ? [...zoomLevels, current].sort((a, b) => a - b)
+    : zoomLevels
+  return values.map((value) => ({ value: String(value), label: `${value}%` }))
 })
 
 watch(() => props.zoom, (v) => { zoomPercent.value = v ?? 100 })
@@ -875,6 +1181,30 @@ function onZoomValue(value: number): void {
   if (!Number.isFinite(value)) return
   zoomPercent.value = value
   emit("update:zoom", value)
+}
+
+function stepZoom(direction: -1 | 1): void {
+  const current = Math.round(zoomPercent.value)
+  const index = zoomLevels.indexOf(current as (typeof zoomLevels)[number])
+  let nextIndex = index
+  if (index < 0) {
+    nextIndex = -1
+    if (direction < 0) {
+      for (let i = zoomLevels.length - 1; i >= 0; i -= 1) {
+        if (zoomLevels[i] < current) { nextIndex = i; break }
+      }
+    } else {
+      nextIndex = zoomLevels.findIndex((value) => value > current)
+    }
+  } else {
+    nextIndex = Math.min(zoomLevels.length - 1, Math.max(0, index + direction))
+  }
+  if (nextIndex >= 0) onZoomValue(zoomLevels[nextIndex])
+}
+
+function onZoomSelect(value: string): void {
+  const next = Number(value)
+  if (Number.isFinite(next)) onZoomValue(next)
 }
 
 function onRevisionDisplayChange(event: Event): void {
@@ -1067,27 +1397,125 @@ const activeBorderPresetValue = computed(() => {
   return ""
 })
 
+const borderIcons: Record<DocxBorderPreset, typeof BorderAll01Icon> = {
+  bottom: BorderBottom01Icon,
+  top: BorderTop01Icon,
+  left: BorderLeft01Icon,
+  right: BorderRight01Icon,
+  none: BorderNone01Icon,
+  all: BorderAll01Icon,
+  outside: BorderAll01Icon,
+  inside: SquarePlusIcon,
+  "inside-horizontal": MinusSignIcon,
+  "inside-vertical": ColumnsThreeCogIcon,
+  "diagonal-down": ArrowExpandDiagonal01Icon,
+  "diagonal-up": ArrowExpandDiagonal02Icon,
+  "horizontal-line": MinusSignIcon,
+}
+const borderTableOnly = new Set<DocxBorderPreset>([
+  "inside", "inside-horizontal", "inside-vertical", "diagonal-down", "diagonal-up",
+])
+const borderMenuItems = computed<OfficeMenuEntry[]>(() => {
+  const items: OfficeMenuEntry[] = []
+  for (const preset of borderPresets.value) {
+    if (preset.value === "none" || preset.value === "diagonal-down" || preset.value === "horizontal-line") {
+      items.push({ type: "separator" })
+    }
+    items.push({
+      type: "checkbox",
+      id: `border-${preset.value}`,
+      label: preset.label,
+      hugeicon: borderIcons[preset.value],
+      checked: Boolean(props.controller.activeBorderPresets[preset.value]),
+      disabled: borderTableOnly.has(preset.value) && props.controller.selectedBorderContext !== "table",
+      onSelect: () => props.controller.applyBorderPreset(preset.value),
+    })
+  }
+  return items
+})
+
+const activeBorderPresets = computed(() =>
+  borderPresets.value.filter((preset) => props.controller.activeBorderPresets[preset.value]),
+)
+const borderTriggerLabel = computed(() =>
+  activeBorderPresets.value.length === 1 ? activeBorderPresets.value[0].label : m.value.docx.editor.borders,
+)
+const borderTriggerIcon = computed(() =>
+  activeBorderPresets.value.length === 1
+    ? borderIcons[activeBorderPresets.value[0].value]
+    : BorderAll01Icon,
+)
+
 // ── Event handlers ──────────────────────────────────────────────────
-function onFontFamilyChange(event: Event): void {
-  const target = event.target as HTMLSelectElement
-  if (target.value) props.controller.setFontFamily(target.value)
+function onFontFamilySelect(value: string): void {
+  if (value) props.controller.setFontFamily(value)
 }
 
-function onFontSizeChange(event: Event): void {
-  const target = event.target as HTMLSelectElement
-  const value = Number(target.value)
-  if (value) props.controller.setFontSize(value)
+function onFontSizeSelect(value: string): void {
+  const size = Number(value)
+  if (Number.isFinite(size) && size > 0) props.controller.setFontSize(size)
 }
 
-function onTextColorChange(event: Event): void {
-  const target = event.target as HTMLInputElement
-  props.controller.setTextColor(target.value || undefined)
+function onLineSpacingSelect(value: string): void {
+  const spacing = Number(value)
+  if (Number.isFinite(spacing)) props.controller.setLineSpacing(spacing)
 }
 
-function onHighlightColorChange(event: Event): void {
-  const target = event.target as HTMLInputElement
-  props.controller.setHighlight(target.value || undefined)
+function onFontFamilyNative(event: Event): void {
+  onFontFamilySelect((event.target as HTMLSelectElement | null)?.value ?? "")
 }
+
+function onFontSizeNative(event: Event): void {
+  onFontSizeSelect((event.target as HTMLSelectElement | null)?.value ?? "")
+}
+
+function onLineSpacingNative(event: Event): void {
+  onLineSpacingSelect((event.target as HTMLSelectElement | null)?.value ?? "")
+}
+
+function onTextColorNative(event: Event): void {
+  onTextColorPicked((event.target as HTMLInputElement | null)?.value ?? "")
+}
+
+function onHighlightNative(event: Event): void {
+  const value = (event.target as HTMLInputElement | null)?.value
+  if (value) props.controller.setHighlight(value)
+}
+
+function onBorderNative(event: Event): void {
+  const value = (event.target as HTMLSelectElement | null)?.value
+  if (value) props.controller.applyBorderPreset(value as DocxBorderPreset)
+}
+
+function onTextColorPicked(value: string): void {
+  props.controller.setTextColor(value || undefined)
+}
+
+const highlightItems = computed<OfficeMenuEntry[]>(() => [
+  ...([
+    ["yellow", m.value.docx.colors.yellow, "#fff59d"],
+    ["green", m.value.docx.colors.green, "#bbf7d0"],
+    ["cyan", m.value.docx.colors.cyan, "#a5f3fc"],
+    ["magenta", m.value.docx.colors.magenta, "#f5d0fe"],
+    ["red", m.value.docx.colors.red, "#fecaca"],
+    ["blue", m.value.docx.colors.blue, "#bfdbfe"],
+  ] as const).map(([value, label, color]) => ({
+    type: "checkbox" as const,
+    id: `highlight-${value}`,
+    label,
+    swatchColor: color,
+    checked: props.controller.selectedRunStyle?.highlight === value,
+    onSelect: () => props.controller.setHighlight(value),
+  })),
+  { type: "separator" as const },
+  {
+    type: "checkbox" as const,
+    id: "highlight-none",
+    label: m.value.docx.contextMenu.noHighlight,
+    checked: !props.controller.selectedRunStyle?.highlight,
+    onSelect: () => props.controller.setHighlight(undefined),
+  },
+])
 
 function onLinkClick(): void {
   const existing = props.controller.selectedLink
@@ -1105,34 +1533,6 @@ function onLinkClick(): void {
     return
   }
   props.controller.setLink(safeUrl)
-}
-
-function onLineSpacingChange(event: Event): void {
-  const target = event.target as HTMLSelectElement
-  props.controller.setLineSpacing(Number(target.value))
-}
-
-function onBorderPresetChange(event: Event): void {
-  const target = event.target as HTMLSelectElement
-  if (target.value) props.controller.applyBorderPreset(target.value as DocxBorderPreset)
-}
-
-function applyParagraphStyleId(value: string | undefined): void {
-  if (value && value.startsWith("Heading")) {
-    const level = parseInt(value.replace("Heading ", ""))
-    if (level >= 1 && level <= 6) {
-      props.controller.setHeading(level as HeadingLevel)
-    } else {
-      props.controller.setParagraphStyle(value)
-    }
-  } else {
-    props.controller.setParagraphStyle(value)
-  }
-}
-
-function onStyleChange(event: Event): void {
-  const target = event.target as HTMLSelectElement
-  applyParagraphStyleId(target.value || undefined)
 }
 
 function onInsertImage(): void {
@@ -1165,7 +1565,7 @@ function onImport(): void {
 <style scoped>
 .docx-toolbar-shell {
   background: var(--office-background, #fff);
-  border-bottom: 1px solid var(--office-border, #e4e4e7);
+  border-bottom: 0;
   color: var(--office-foreground, #18181b);
   flex: 0 0 auto;
   min-width: 0;
@@ -1187,8 +1587,9 @@ function onImport(): void {
 }
 .docx-toolbar-topbar {
   --office-ui-toolbar-min-height: 2.75rem;
-  --office-ui-toolbar-padding-block: var(--office-ui-space-1-5);
+  --office-ui-toolbar-padding-block: 0;
   --office-ui-toolbar-padding-inline: var(--office-ui-space-3);
+  block-size: 2.75rem;
   border-bottom: 1px solid var(--office-border, #e4e4e7);
 }
 .docx-toolbar-topbar :deep(.office-toolbar__leading),
@@ -1199,23 +1600,33 @@ function onImport(): void {
   flex: 0 1 auto;
 }
 .docx-toolbar-page-label {
+  display: flex;
+  align-items: center;
+  /* Upstream `min-w-28` and `text-sm/5`: 112 x 20 CSS px. */
+  min-inline-size: 7rem;
+  block-size: 1.25rem;
   white-space: nowrap;
-  /* Upstream `text-sm` (0.875rem = 14 px) in the primary text colour. */
   font-size: var(--office-text-sm);
-  line-height: var(--office-leading-base);
+  line-height: 1.25rem;
   color: var(--office-foreground);
 }
 
 .docx-toolbar-topbar__leading {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-inline-size: 0;
   gap: var(--office-ui-space-2);
 }
+.docx-toolbar-topbar {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
 .docx-toolbar-topbar__actions {
   flex: 0 1 auto;
+  flex-wrap: nowrap;
   justify-content: flex-end;
   max-inline-size: 100%;
-  row-gap: var(--office-ui-space-1);
+  gap: var(--office-ui-space-2);
+  overflow: hidden;
 }
 .docx-toolbar-filename {
   font-size: 13px;
@@ -1245,22 +1656,44 @@ function onImport(): void {
   min-inline-size: 0;
   padding: 0;
 }
+.docx-toolbar :deep(.office-toolbar__leading) {
+  gap: var(--office-ui-space-2);
+}
 .docx-toolbar {
-  --office-ui-toolbar-min-height: 0;
-  /* The reference formatting row is 81 px (min-h-12 + py-2 + two wrapped
-     lines); the editor row must match so the paper lands at y=142. */
-  --office-ui-toolbar-padding-block: 10px;
+  /* Reference formatting row: min-h-12 + py-2, wrapping at the same 8 px gap. */
+  --office-ui-toolbar-min-height: 5.0625rem;
+  --office-ui-toolbar-padding-block: var(--office-ui-space-2);
   --office-ui-toolbar-padding-inline: var(--office-ui-space-3);
-  --office-ui-toolbar-gap: var(--office-ui-space-0-5);
-  border-block-end: 0;
+  --office-ui-toolbar-gap: var(--office-ui-space-2);
+  border-block-end: 1px solid var(--office-border, #e4e4e7);
   background: var(--office-background, #fff);
-  row-gap: var(--office-ui-space-1);
+  row-gap: var(--office-ui-space-2);
 }
 .docx-toolbar-btn {
   color: var(--office-muted-foreground, #374151);
 }
 .docx-toolbar-btn:hover:not(:disabled) {
   color: var(--office-foreground, #18181b);
+}
+.docx-toolbar-btn[data-tooltip] {
+  position: relative;
+}
+.docx-toolbar-btn[data-tooltip]:focus-visible::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  z-index: 5;
+  padding: 4px 8px;
+  border: 1px solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-popover);
+  color: var(--office-popover-foreground);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+  white-space: nowrap;
+  box-shadow: var(--office-shadow-sm);
 }
 .docx-toolbar-btn.active,
 .docx-toolbar-btn[aria-pressed="true"] {
@@ -1342,45 +1775,278 @@ function onImport(): void {
 .docx-toolbar-style-picker {
   position: relative;
 }
-
-@container docx-shell (max-width: 900px) {
-  .docx-toolbar-topbar__leading,
-  .docx-toolbar-topbar__actions {
-    flex: 1 1 100%;
-  }
-  .docx-toolbar-topbar :deep(.office-toolbar__trailing) {
-    flex: 1 1 100%;
-  }
-  .docx-toolbar-topbar__actions {
-    justify-content: flex-end;
-    overflow-x: auto;
-  }
-  .docx-toolbar-filename { flex: 1; max-width: none; }
+.docx-toolbar-select-control {
+  flex: none;
+  block-size: var(--office-ui-height-sm, 2rem);
+}
+.docx-toolbar-select-control :deep(.office-select__trigger) {
+  block-size: 100%;
+  border-radius: var(--office-radius-lg);
+  font-size: var(--office-text-sm);
+}
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-style-select {
+  inline-size: 8.5rem;
+  min-inline-size: 8.5rem;
+}
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-font-select {
+  inline-size: 9.75rem;
+  min-inline-size: 9.75rem;
+}
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-size-select {
+  inline-size: 5.375rem;
+  min-inline-size: 5.375rem;
+}
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-spacing-select {
+  inline-size: 5.875rem;
+  min-inline-size: 5.875rem;
+}
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-zoom-select {
+  inline-size: 5.25rem;
+  min-inline-size: 5.25rem;
+}
+.docx-toolbar-zoom {
+  margin-inline-start: auto;
+}
+.docx-toolbar-border-trigger {
+  block-size: var(--office-ui-height-sm, 2rem);
+  inline-size: 5.4375rem;
+  padding: 0 var(--office-ui-space-2);
+  gap: var(--office-ui-space-1);
+  font-size: var(--office-text-sm);
+  justify-content: flex-start;
+  flex: none;
+}
+.docx-toolbar-columns-label {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--office-ui-height-sm, 2rem);
+  gap: var(--office-ui-space-1);
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+  white-space: nowrap;
+}
+.docx-toolbar-color-trigger {
+  position: relative;
+  inline-size: var(--office-ui-height-sm, 2rem);
+  block-size: var(--office-ui-height-sm, 2rem);
+  padding: 0;
+}
+.docx-toolbar-color-bar {
+  position: absolute;
+  inset-inline: 6px;
+  inset-block-end: 3px;
+  block-size: 2px;
+  border-radius: var(--office-radius-full);
 }
 
-@container docx-shell (max-width: 560px) {
-  /* At 390 px the formatting row wraps to five lines; the reference keeps the
-     block padding at 0 there, which is the 20 px that separates 354 from 334. */
-  .docx-toolbar {
-    --office-ui-toolbar-padding-block: 0;
+@container docx-shell (max-width: 639px) {
+  .docx-toolbar-topbar__actions {
+    justify-content: flex-start;
+    margin-inline-start: 3.6875rem;
   }
-  .docx-toolbar-topbar__actions .office-toggle { display: none; }
-  .docx-toolbar-action span { display: none; }
-  .docx-toolbar-action { padding: 0; width: var(--office-ui-height-sm, 2rem); }
+  .docx-toolbar-select-control,
+  .docx-toolbar-border-trigger,
+  .docx-toolbar-columns-label {
+    block-size: var(--office-ui-height, 2rem);
+  }
+  .docx-toolbar-select-control :deep(.office-select__trigger) {
+    font-size: var(--office-text-base);
+  }
+  .docx-toolbar-border-trigger {
+    font-size: var(--office-text-base);
+  }
+  .docx-toolbar-columns-label {
+    font-size: var(--office-text-sm);
+  }
+  .docx-toolbar-color-trigger {
+    inline-size: var(--office-ui-height, 2rem);
+    block-size: var(--office-ui-height, 2rem);
+  }
 }
 
+/* Upstream expands only the hit rectangle for coarse pointers; the visual
+   28/32 px control must not grow with it. */
 @media (pointer: coarse) {
   .docx-toolbar-shell :deep(button),
   .docx-toolbar-shell :deep(input),
-  .docx-toolbar-shell :deep(select) {
-    min-height: 44px;
-    min-block-size: 44px;
+  .docx-toolbar-shell :deep(select),
+  .docx-toolbar-select-control {
+    position: relative;
   }
-  .docx-toolbar-action,
-  .docx-toolbar-select,
-  .docx-toolbar-page-control {
-    min-height: 44px;
-    min-width: 44px;
+  .docx-toolbar-shell :deep(button)::after,
+  .docx-toolbar-shell :deep(input)::after,
+  .docx-toolbar-shell :deep(select)::after,
+  .docx-toolbar-select-control :deep(.office-select__trigger)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, 2.75rem);
+    block-size: max(100%, 2.75rem);
+    translate: -50% -50%;
+  }
+}
+</style>
+
+<style>
+.docx-toolbar .docx-toolbar-select-control {
+  block-size: var(--office-ui-height-sm);
+}
+
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-style-select {
+  inline-size: 8.5rem;
+  min-inline-size: 8.5rem;
+}
+
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-font-select {
+  inline-size: 9.75rem;
+  min-inline-size: 9.75rem;
+}
+
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-size-select {
+  inline-size: 5.375rem;
+  min-inline-size: 5.375rem;
+}
+
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-spacing-select {
+  inline-size: 5.875rem;
+  min-inline-size: 5.875rem;
+}
+
+.docx-toolbar .docx-toolbar-select-control.docx-toolbar-zoom-select {
+  inline-size: 5.25rem;
+  min-inline-size: 5.25rem;
+}
+
+.docx-toolbar-topbar.office-toolbar {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.docx-toolbar-topbar .office-toolbar__leading,
+.docx-toolbar-topbar .office-toolbar__trailing,
+.docx-toolbar-topbar .office-toolbar__group {
+  flex-wrap: nowrap;
+}
+
+.office-menu__item-swatch {
+  flex: none;
+  inline-size: var(--office-ui-space-3);
+  block-size: var(--office-ui-space-3);
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-full);
+}
+
+.docx-select-content .office-select__item {
+  min-block-size: 1.75rem;
+  padding-block: 2px;
+}
+
+.docx-style-select-content {
+  inline-size: 13.25rem;
+  min-inline-size: 13.25rem;
+  max-block-size: 49.3125rem;
+}
+
+.docx-font-select-content {
+  inline-size: 10.375rem;
+  min-inline-size: 10.375rem;
+}
+
+.docx-font-select-content .office-select__viewport {
+  padding-block: 8px;
+}
+
+.docx-size-select-content {
+  inline-size: 5.8125rem;
+  min-inline-size: 5.8125rem;
+}
+
+.docx-spacing-select-content {
+  inline-size: 5.875rem;
+  min-inline-size: 5.875rem;
+}
+
+.docx-zoom-select-content {
+  inline-size: 6rem;
+  min-inline-size: 6rem;
+}
+
+.docx-highlight-menu {
+  inline-size: 11rem;
+  min-inline-size: 11rem;
+}
+
+.docx-border-menu {
+  inline-size: 14rem;
+  min-inline-size: 14rem;
+  max-block-size: 26.3125rem;
+}
+
+.docx-border-menu .office-menu__item {
+  min-block-size: 1.875rem;
+  padding-block: 3px;
+}
+
+.docx-text-color-popover {
+  max-inline-size: none;
+  padding: 12px;
+}
+
+@media (max-width: 639px) {
+  .docx-select-content .office-select__item {
+    min-block-size: 2rem;
+  }
+
+  .docx-style-select-content {
+    max-block-size: 45.5625rem;
+  }
+
+  .docx-font-select-content {
+    inline-size: 11.375rem;
+    min-inline-size: 11.375rem;
+  }
+
+  .docx-font-select-content .office-select__viewport {
+    padding-block: 7px;
+  }
+
+  .docx-size-select-content {
+    inline-size: 6.1875rem;
+    min-inline-size: 6.1875rem;
+  }
+
+  .docx-zoom-select-content {
+    inline-size: 6.4375rem;
+    min-inline-size: 6.4375rem;
+  }
+
+  .docx-border-menu {
+    block-size: 32.8125rem;
+    max-block-size: 32.8125rem;
+    translate: 0 -2px;
+  }
+
+  .docx-border-menu .office-menu__item {
+    min-block-size: 2.34375rem;
+    font-size: var(--office-text-base);
+  }
+
+  .docx-text-color-popover {
+    inline-size: 23.75rem;
+    max-inline-size: 23.75rem;
+    overflow: hidden;
+    translate: 5px 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .docx-highlight-menu .office-menu__item {
+    min-block-size: 2rem;
+  }
+
+  .docx-border-menu .office-menu__item {
+    min-block-size: 2.34375rem;
   }
 }
 </style>

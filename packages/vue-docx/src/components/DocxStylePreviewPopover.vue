@@ -2,9 +2,9 @@
   <div
     v-if="open"
     class="docx-style-preview"
-    :class="{ 'docx-style-preview--dark': documentTheme === 'dark' }"
-    role="listbox"
-    :aria-label="m.docx.stylePreview.label"
+    :class="{ 'docx-style-preview--dark': documentTheme === 'dark', 'docx-style-preview--card': cardOnly }"
+    :role="cardOnly ? undefined : 'listbox'"
+    :aria-label="cardOnly ? undefined : m.docx.stylePreview.label"
     data-testid="docx-style-preview"
     :data-docx-style-preview="true"
     :style="popoverStyle"
@@ -12,6 +12,22 @@
     @pointerleave="emit('pointerleave')"
     @keydown.esc.stop.prevent="emit('close')"
   >
+    <template v-if="cardOnly">
+      <span class="docx-style-preview__heading">{{ m.docx.stylePreview.cardLabel }}</span>
+      <div
+        class="docx-style-preview__card"
+        :style="cardSurfaceStyle"
+        data-testid="docx-style-preview-sample"
+      >
+        <p class="docx-style-preview__card-name" :style="sampleStyle">
+          {{ activeStyle?.name ?? m.docx.stylePreview.normal }}
+        </p>
+        <p class="docx-style-preview__card-text" :style="cardTextStyle">
+          {{ m.docx.stylePreview.cardSample }}
+        </p>
+      </div>
+    </template>
+    <template v-else>
     <div class="docx-style-preview__head">
       <span class="docx-style-preview__heading">{{ m.docx.stylePreview.label }}</span>
       <span v-if="activeStyle" class="docx-style-preview__name" data-testid="docx-style-preview-name">
@@ -63,6 +79,7 @@
         {{ style.name }}
       </button>
     </div>
+    </template>
   </div>
 </template>
 
@@ -75,6 +92,8 @@ import { docxStylePreviewCss } from "../composables/docx-style-preview"
 const props = withDefaults(
   defineProps<{
     open?: boolean
+    /** Render only the 262 px style-preview card, without the picker list. */
+    cardOnly?: boolean
     styles: ParagraphStyleDefinition[]
     /** Hovered style; undefined previews the document default ("Normal"). */
     previewStyleId?: string
@@ -82,7 +101,7 @@ const props = withDefaults(
     x?: number
     y?: number
   }>(),
-  { open: true, documentTheme: "light", x: 0, y: 0 }
+  { open: true, cardOnly: false, documentTheme: "light", x: 0, y: 0 }
 )
 
 const emit = defineEmits<{
@@ -107,6 +126,20 @@ const popoverStyle = computed(() => ({
   top: `${Math.max(0, Math.round(props.y))}px`,
   zIndex: 65,
 }))
+const cardSurfaceStyle = computed(() => props.documentTheme === "dark"
+  ? { backgroundColor: "#111827", borderColor: "#374151", color: "#f3f4f6" }
+  : { backgroundColor: "#ffffff", borderColor: "#d4d4d8", color: "#111827" })
+const cardTextStyle = computed(() => {
+  const align = activeStyle.value?.align
+  return {
+    color: props.documentTheme === "dark" ? "#9ca3af" : "#6b7280",
+    textAlign: (align === "center" || align === "right" ? align : align === "both" ? "justify" : "left") as
+      | "left"
+      | "center"
+      | "right"
+      | "justify",
+  }
+})
 
 function itemStyle(style: ParagraphStyleDefinition): Record<string, string | number | undefined> {
   return docxStylePreviewCss(style, props.documentTheme).text
@@ -114,6 +147,30 @@ function itemStyle(style: ParagraphStyleDefinition): Record<string, string | num
 </script>
 
 <style scoped>
+.docx-style-preview.docx-style-preview--card {
+  inline-size: 262px;
+  max-block-size: 143px;
+  overflow: hidden;
+  gap: 0;
+  padding: 12px;
+  overflow: visible;
+}
+.docx-style-preview__card {
+  border: 1px solid;
+  border-radius: 4px;
+  margin-block-start: 8px;
+  padding: 8px;
+}
+.docx-style-preview__card-name {
+  font-size: 14px;
+  line-height: 1.25;
+  margin: 0;
+}
+.docx-style-preview__card-text {
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 4px 0 0;
+}
 .docx-style-preview {
   background: #ffffff;
   border: 1px solid #d1d5db;
@@ -144,8 +201,8 @@ function itemStyle(style: ParagraphStyleDefinition): Record<string, string | num
 }
 .docx-style-preview__sample {
   border: 1px dashed #e5e7eb;
-  border-radius: 4px;
-  font-size: 13px;
+  border-radius: var(--office-radius-sm);
+  font-size: var(--office-text-sm);
   line-height: 1.4;
   padding: 8px;
   white-space: pre-wrap;
@@ -159,7 +216,7 @@ function itemStyle(style: ParagraphStyleDefinition): Record<string, string | num
 .docx-style-preview__item {
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--office-radius-sm);
   color: inherit;
   cursor: pointer;
   overflow: hidden;

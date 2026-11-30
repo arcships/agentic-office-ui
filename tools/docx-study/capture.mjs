@@ -60,10 +60,7 @@ const REFERENCE_STATES = new Set([
   "spacing-open", "zoom-open", "highlight-open", "border-open", "text-color-open",
   "read-only", "comments", "tracked",
 ]);
-const SUBJECT_STATES = new Set([
-  "default", "focus", "style-preview", "read-only", "comments", "tracked",
-  "page-setup-dialog", "find-open",
-]);
+const SUBJECT_STATES = new Set(ALL_STATES);
 const SPEC_STATES = new Set(["default", "focus", "read-only"]);
 const VIEWPORTS = ["1440x900", "390x844", "390x844:touch"];
 const THEMES = ["light", "dark"];
@@ -121,7 +118,7 @@ const CLIP_SCRIPT = () => {
   const stage = document.querySelector("[data-study-stage]");
   const popups = [
     ...document.querySelectorAll(
-      "[data-slot=select-popup], [data-slot=dropdown-menu-content], [data-slot=popover-popup], [data-slot=paragraph-style-preview-card], .docx-pagesetup, .docx-style-preview, [data-testid=docx-style-preview], [role=dialog], .office-find-bar, [data-testid=docx-page-setup-dialog]",
+      "[data-slot=select-popup], [data-slot=select-content], [data-slot=dropdown-menu-content], [data-slot=popover-popup], [data-slot=paragraph-style-preview-card], .docx-pagesetup, .docx-style-preview, [data-testid=docx-style-preview], [role=dialog], .office-find-bar, [data-testid=docx-page-setup-dialog]",
     ),
   ].filter(visible);
   const popupRects = popups.map(rect);
@@ -184,7 +181,7 @@ const METRICS_SCRIPT = () => {
     style: pick(element, ["height", "fontSize", "color", "backgroundColor", "boxShadow", "borderRadius"]),
   }));
   const popups = [...document.querySelectorAll(
-    "[data-slot=select-popup], [data-slot=dropdown-menu-content], [data-slot=popover-popup], [data-slot=paragraph-style-preview-card], .docx-pagesetup, .docx-style-preview, [data-testid=docx-style-preview], [role=dialog], .office-find-bar, [data-testid=docx-page-setup-dialog]",
+    "[data-slot=select-popup], [data-slot=select-content], [data-slot=dropdown-menu-content], [data-slot=popover-popup], [data-slot=paragraph-style-preview-card], .docx-pagesetup, .docx-style-preview, [data-testid=docx-style-preview], [role=dialog], .office-find-bar, [data-testid=docx-page-setup-dialog]",
   )].filter(visible).map((element) => ({
     slot: element.getAttribute("data-slot"),
     role: element.getAttribute("role"),
@@ -242,9 +239,35 @@ async function applyState(page, app, state) {
   } else if (app === "subject") {
     if (state === "focus") {
       await page.locator('[data-testid="editor-bold"]').focus();
+    } else if (state === "style-open" || state === "style-preview") {
+      await page.locator('[aria-label="Paragraph style"]').click();
+      await page.waitForTimeout(500);
+      if (state === "style-preview") {
+        const options = page.locator('[data-slot=select-item]');
+        if (await options.count()) await options.nth(1).hover();
+      }
+    } else if (state === "font-open") {
+      await page.locator('[aria-label="Font family"]').click();
+    } else if (state === "size-open") {
+      await page.locator('[aria-label="Font size"]').click();
+    } else if (state === "spacing-open") {
+      await page.locator('[aria-label="Line spacing"]').click();
+    } else if (state === "zoom-open") {
+      await page.locator('[aria-label="Zoom level"]').click();
+    } else if (state === "highlight-open") {
+      await page.locator('[data-testid="editor-highlight-color"]').click();
+    } else if (state === "border-open") {
+      await page.locator('[data-testid="editor-borders"]').click();
+    } else if (state === "text-color-open") {
+      await page.locator('[data-testid="editor-text-color"]').click();
+    } else if (state === "comments") {
+      await page.locator('[data-testid="editor-toggle-comments"]').click();
+    } else if (state === "tracked") {
+      await page.locator('[data-testid="editor-toggle-tracked-changes"]').click();
+    } else if (state === "page-setup-dialog") {
+      await page.locator('[data-testid="editor-page-setup"]').click();
     }
-    // style-preview/page-setup-dialog/find-open are applied by the study route
-    // once the page count is ready; comments/tracked too.
+    // find-open is applied by the study route once the page count is ready.
   }
   await page.waitForTimeout(450);
 }

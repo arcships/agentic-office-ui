@@ -858,7 +858,7 @@ test("DocxEditor toolbar locks formatting while tracked changes are enabled", as
   controller.setShowTrackedChanges(true);
   await vue.nextTick();
   assert.equal(fieldsetOf()?.props.disabled, true, "tracked changes must disable formatting controls");
-  assert.equal(findByTestId(mounted.root, "editor-import")?.props.disabled, true);
+  assert.equal(findByTestId(mounted.root, "editor-import")?.props.disabled, false, "import stays enabled when formatting is locked");
   assert.equal(findByTestId(mounted.root, "editor-export")?.props.disabled, undefined);
 
   controller.setShowTrackedChanges(false);

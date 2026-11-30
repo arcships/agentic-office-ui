@@ -497,7 +497,7 @@ test("hovering a style in the toolbar previews it and clicking applies it", asyn
       controller = useDocxEditor({
         starterModel: modelWithNodes([paragraph("styled paragraph")]),
       });
-      return () => vue.h(DocxToolbar, { controller, currentPage: 1, totalPages: 1 });
+      return () => vue.h(DocxToolbar, { controller, currentPage: 1, totalPages: 1, showStylePreview: true });
     },
   });
   const mounted = await mount(Harness);
@@ -586,6 +586,23 @@ test("the toolbar hides the style preview when disabled", async (t) => {
   findByTestId(mounted.root, "editor-paragraph-style-picker").props.onPointerenter();
   await vue.nextTick();
   assert.equal(findByTestId(mounted.root, "docx-style-preview"), undefined);
+});
+
+test("host-owned DOCX chrome stays out of the default toolbar", async (t) => {
+  let controller;
+  const Harness = vue.defineComponent({
+    setup() {
+      controller = useDocxEditor({ starterModel: modelWithNodes([paragraph("plain")]) });
+      return () => vue.h(DocxToolbar, { controller, currentPage: 1, totalPages: 1 });
+    },
+  });
+  const mounted = await mount(Harness);
+  t.after(() => mounted.app.unmount());
+  for (const testId of ["editor-page-setup", "editor-add-comment", "editor-indent", "editor-outdent", "editor-columns"]) {
+    assert.equal(findByTestId(mounted.root, testId), undefined, `${testId} is host opt-in`);
+  }
+  assert.ok(findByTestId(mounted.root, "editor-paragraph-style-picker"), "the default style picker renders");
+  assert.deepEqual(mounted.warnings, []);
 });
 
 // ── Drag-to-reorder ──────────────────────────────────────────────

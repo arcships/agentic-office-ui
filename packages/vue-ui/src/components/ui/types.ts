@@ -87,6 +87,8 @@ export interface OfficeMenuItem {
   iconComponent?: Component
   /** Hugeicons icon data (the pinned upstream icon set). */
   hugeicon?: HugeIconData
+  /** Colour swatch rendered before the label (highlight/colour menus). */
+  swatchColor?: string
   /** Display-only keyboard hint, e.g. `⌘K`. */
   shortcut?: string
   disabled?: boolean
@@ -115,6 +117,8 @@ export interface OfficeMenuCheckboxItem {
   iconComponent?: Component
   /** Hugeicons icon data (the pinned upstream icon set). */
   hugeicon?: HugeIconData
+  /** Colour swatch rendered before the label (highlight/colour menus). */
+  swatchColor?: string
   shortcut?: string
   disabled?: boolean
   checked: boolean

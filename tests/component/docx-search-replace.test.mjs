@@ -363,6 +363,7 @@ async function mountEditor(t) {
         editable: true,
         showToolbar: true,
         showThumbnails: false,
+        showFind: true,
       });
     },
   });

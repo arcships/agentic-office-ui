@@ -16,19 +16,8 @@ function ready(): boolean {
   return !label.includes(" of -") && !label.includes("Page 1 of -");
 }
 
-async function applyState() {
+function applyState() {
   if (state === "find-open") editorRef.value?.toggleFind();
-  if (state === "page-setup-dialog") {
-    document.querySelector<HTMLElement>('[data-testid="editor-page-setup"]')?.click();
-  }
-  if (state === "style-preview") {
-    document.querySelector<HTMLElement>(".docx-toolbar-style-picker")
-      ?.dispatchEvent(new PointerEvent("pointerenter", { bubbles: true }));
-  }
-  if (state === "comments" || state === "tracked") {
-    const testId = state === "comments" ? "editor-toggle-comments" : "editor-toggle-tracked-changes";
-    document.querySelector<HTMLElement>(`[data-testid="${testId}"]`)?.click();
-  }
 }
 
 onMounted(async () => {
@@ -58,6 +47,9 @@ onUnmounted(() => { if (poll) clearInterval(poll); });
           :can-toggle-read-only="true"
           :show-toolbar="true"
           :is-dark="theme === 'dark'"
+          :show-find="state === 'find-open'"
+          :show-page-setup="state === 'page-setup-dialog'"
+          :show-style-preview="state === 'style-open' || state === 'style-preview'"
           @update:editable="() => {}"
         />
       </div>
