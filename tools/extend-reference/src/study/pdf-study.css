@@ -1,0 +1,3 @@
+.pdf-study-surface { min-height: 100vh; padding: 24px; box-sizing: border-box; background: var(--background); }
+.pdf-study-stage { width: 1200px; max-width: 100%; box-sizing: border-box; }
+.pdf-study-editor { height: 720px; overflow: hidden; }
