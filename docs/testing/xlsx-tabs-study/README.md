@@ -17,6 +17,7 @@ component.
 | `../../docs/testing/xlsx-tabs-learning-273.md` | corpus, passes, state graph, old-audit comparison, unknowns |
 | `../../docs/testing/xlsx-tabs-study/spec.md` | semantic tree, constraints, tokens, states |
 | `../../docs/testing/xlsx-tabs-study/gap-report.md` | subject findings and old-audit comparison |
+| `../../docs/testing/xlsx-tabs-study/implementation-275.md` | product implementation report for #275 |
 | `../../docs/testing/xlsx-tabs-study/captures/` | 162 captures + comparison sheets + logs |
 
 ## Routes
@@ -56,7 +57,7 @@ State ids: `default`, `active`, `active-end`, `hover`, `preview`, `focus`,
 
 Reference N/A: `drag`, `actions`, `hidden`, `single-sheet`, `context-menu`,
 `read-only` (upstream has no such UI; a one-sheet workbook renders no strip).
-Subject N/A: `preview` (the fake controller has no thumbnails).
+Subject N/A: `single-sheet` (the strip now returns `null` for one sheet, matching the reference). The `preview` state uses a real three-sheet workbook.
 Spec: `default`, `active`, `hover`, `focus`, `overflow`, `scrolled`.
 
 The capture scrolls the strip into view before clipping; the reference strip
@@ -76,14 +77,16 @@ PNGs under `captures/compare/reference-subject` and `reference-spec`.
 - `tools/extend-reference/public/fixtures/xlsx-editor-study.xlsx` — 3 sheets.
 - `tools/extend-reference/public/fixtures/xlsx-tabs-overflow.xlsx` — 15 sheets;
   generated with SheetJS for the overflow/scroll states.
+- `tools/vue-reference/public/fixtures/xlsx-tabs-preview.xlsx` — the three-sheet
+  workbook used by the subject `preview` state with the production controller.
 
 ## Limitations
 
-- The subject controller is a chrome-only fixture; thumbnails are empty, so the
-  subject hover preview is N/A.
+- The management states still use the chrome-only controller; the `preview`
+  state mounts the production controller and a real workbook.
 - Drag is driven with synthetic `DragEvent`s, not a real pointer drag.
-- The reference transient scrollbar after `active-end` is timing-sensitive; the
-  settled `scrolled` state is pixel-identical.
+- The transient scrollbar is captured at the same 250 ms point as the reference;
+  `active-end` and the settled `scrolled` state are both pixel-identical.
 - Reference has no add/remove, hidden-tab, rename, drag or context-menu UI;
   those subject states have no reference counterpart.
 - Chartsheet tabs, inline rename/error and the Unhide submenu are modelled in

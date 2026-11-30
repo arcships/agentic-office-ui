@@ -539,29 +539,33 @@ test("the overflow viewport re-measures after the tab list or fonts settle", asy
 
   const { app, root } = await mountTabs("financial-model.xlsx");
   try {
-    const scroll = walk(root).find((node) =>
-      String(node.props?.class || "").includes("xlsx-sheettabs__scroll"),
-    );
-    assert.ok(scroll, "the scroll viewport exists");
-    assert.equal(scroll.props["data-has-overflow-x"], undefined, "40px by default");
+    const scrollNodes = walk(root).filter((node) => {
+      const classes = String(node.props?.class || "").split(/\s+/);
+      return classes.includes("xlsx-sheettabs__scroll") || classes.includes("xlsx-sheettabs__scroll-area");
+    });
+    assert.ok(scrollNodes.length > 0, "the scroll viewport exists");
+    assert.ok(scrollNodes.every((node) => node.props["data-has-overflow-x"] === undefined), "40px by default");
     assert.equal(observers.length, 2, "the scroller and the tab list are observed");
 
-    Object.defineProperty(scroll, "scrollWidth", { configurable: true, value: 400 });
-    Object.defineProperty(scroll, "clientWidth", { configurable: true, value: 300 });
+    for (const node of scrollNodes) {
+      Object.defineProperty(node, "scrollWidth", { configurable: true, value: 400 });
+      Object.defineProperty(node, "clientWidth", { configurable: true, value: 300 });
+    }
     observers[1]([]);
     await vue.nextTick();
-    assert.equal(scroll.props["data-has-overflow-x"], "", "overflow grows the viewport");
+    assert.ok(scrollNodes.some((node) => node.props["data-has-overflow-x"] === ""), "overflow grows the viewport");
 
     // Font swap: the tabs now fit, but the scroll element's own box did not
     // change, so only the fonts.ready re-measure can catch it.
-    Object.defineProperty(scroll, "scrollWidth", { configurable: true, value: 300 });
+    for (const node of scrollNodes) {
+      Object.defineProperty(node, "scrollWidth", { configurable: true, value: 300 });
+    }
     resolveFonts();
     await fontsReady;
     await vue.nextTick();
     await vue.nextTick();
-    assert.equal(
-      scroll.props["data-has-overflow-x"],
-      undefined,
+    assert.ok(
+      scrollNodes.every((node) => node.props["data-has-overflow-x"] === undefined),
       "the 50px state is not left behind by a stale pre-font measurement",
     );
   } finally {

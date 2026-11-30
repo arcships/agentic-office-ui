@@ -1,5 +1,8 @@
 # XLSX sheet tabs — subject gap report (issue #273)
 
+Implementation follow-up: [implementation-275.md](implementation-275.md) closes
+S1/S2 and verifies S4 with a real workbook; S3 extensions remain host opt-ins.
+
 Reference: upstream `WorkbookSheetTabs` in
 `tools/extend-reference/src/upstream/components/extend/xlsx-viewer.tsx:1100-1393`,
 using Base UI Tabs + ScrollArea.

@@ -51,7 +51,7 @@ const ALL_STATES = [
 ];
 
 const REFERENCE_NA = new Set(["drag", "actions", "hidden", "single-sheet", "context-menu", "read-only"]);
-const SUBJECT_NA = new Set(["preview"]);
+const SUBJECT_NA = new Set(["single-sheet"]);
 const SPEC_STATES = new Set(["default", "active", "hover", "focus", "overflow", "scrolled"]);
 
 const MIME = {
@@ -237,7 +237,8 @@ const CLIP_SCRIPT = `(({ app }) => {
   } else {
     strip = document.querySelector("[data-spec-strip]");
   }
-  const preview = [...document.querySelectorAll("img")].find((img) => img.alt?.endsWith("preview"))?.closest("div[style]") ?? null;
+  const preview = [...document.querySelectorAll("img")].find((img) => img.alt?.endsWith("preview"))?.closest("div[style]")
+    ?? document.querySelector(".xlsx-sheettabs__thumbnail");
   const menu = document.querySelector("[data-testid=xlsx-sheet-tab-menu]");
   return { stage: rect(document.querySelector("[data-study-stage]")), strip: rect(strip), list: rect(list), preview: rect(preview), menu: rect(menu), scroll: { x: window.scrollX, y: window.scrollY } };
 })`;
@@ -287,7 +288,8 @@ const METRICS_SCRIPT = `(({ app }) => {
     },
   }));
   const previewImg = [...document.querySelectorAll("img")].find((img) => img.alt?.endsWith("preview"));
-  const preview = previewImg?.closest("div[style]");
+  const preview = previewImg?.closest("div[style]") ?? document.querySelector(".xlsx-sheettabs__thumbnail");
+  const previewCanvas = preview?.querySelector("canvas") ?? null;
   const menu = document.querySelector("[data-testid=xlsx-sheet-tab-menu]");
   const indicator = document.querySelector("[data-testid=xlsx-sheet-drop-indicator]");
   const dragging = document.querySelector('[data-dragging="true"]');
@@ -302,7 +304,7 @@ const METRICS_SCRIPT = `(({ app }) => {
     list: pick(list, ["height", "gap", "padding", "borderRadius", "backgroundColor", "color", "fontSize"]),
     viewport: viewportMetrics,
     tabs,
-    preview: preview ? { rect: preview.getBoundingClientRect().toJSON(), img: previewImg ? { alt: previewImg.alt, naturalWidth: previewImg.naturalWidth, naturalHeight: previewImg.naturalHeight } : null } : null,
+    preview: preview ? { rect: preview.getBoundingClientRect().toJSON(), img: previewImg ? { alt: previewImg.alt, naturalWidth: previewImg.naturalWidth, naturalHeight: previewImg.naturalHeight } : null, canvas: previewCanvas ? { width: previewCanvas.width, height: previewCanvas.height } : null } : null,
     menu: menu ? { rect: menu.getBoundingClientRect().toJSON(), items: [...menu.querySelectorAll('[role=menuitem]')].map((item) => ({ text: item.textContent?.trim() ?? "", disabled: item.disabled === true, testId: item.getAttribute("data-testid") })) } : null,
     indicator: indicator ? indicator.getBoundingClientRect().toJSON() : null,
     dragging: Boolean(dragging),

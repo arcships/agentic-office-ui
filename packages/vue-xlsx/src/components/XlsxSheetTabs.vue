@@ -1,6 +1,7 @@
 <template>
   <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'">
   <div
+    v-if="controller.tabs.length > 1 || showSingleSheetTabs"
     ref="stripRef"
     class="xlsx-sheettabs"
     :class="{ 'xlsx-sheettabs--actions': showSheetActions }"
@@ -18,9 +19,14 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6" /></svg>
     </button>
     <div
+      class="xlsx-sheettabs__scroll-area"
+      :data-has-overflow-x="overflowing ? '' : undefined"
+    >
+    <div
       ref="scrollRef"
       class="xlsx-sheettabs__scroll"
       :data-has-overflow-x="overflowing ? '' : undefined"
+      @scroll="onScroll"
     >
     <div class="xlsx-sheettabs__row">
     <div
@@ -92,7 +98,7 @@
           :tabindex="tabStopIndex(index)"
           :class="{
             'xlsx-sheettabs__tab--active': index === activeTabIndex,
-            'xlsx-sheettabs__tab--hidden': tab.kind === 'sheet' && tab.visibility === 'hidden',
+            'xlsx-sheettabs__tab--hidden': canManageSheets && tab.kind === 'sheet' && tab.visibility === 'hidden',
           }"
           :title="tabTitle(tab)"
           @click="onTabClick(index)"
@@ -118,11 +124,13 @@
           class="xlsx-sheettabs__thumbnail"
           :style="thumbnailPopupStyle"
         >
-          <canvas
-            :ref="(el) => setThumbnailCanvas(index, el)"
-            :height="thumbnailComputed[index]?.height"
-            :width="thumbnailComputed[index]?.width"
-          />
+          <div class="xlsx-sheettabs__thumbnail-media">
+            <canvas
+              :ref="(el) => setThumbnailCanvas(index, el)"
+              :height="thumbnailComputed[index]?.height"
+              :width="thumbnailComputed[index]?.width"
+            />
+          </div>
         </div>
       </div>
       <button
@@ -149,6 +157,14 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M8 10v8M12 10v8M16 10v8M7 7l1 14h8l1-14" /></svg>
       </button>
     </div>
+    </div>
+    </div>
+    <div
+      v-if="showScrollbar && overflowing && scrollbarVisible"
+      class="xlsx-sheettabs__scrollbar"
+      aria-hidden="true"
+    >
+      <div class="xlsx-sheettabs__scrollbar-thumb" :style="scrollbarThumbStyle" />
     </div>
     </div>
     <button
@@ -305,7 +321,7 @@ import { OfficeThemeProvider } from "@arcships/vue-ui";
 import { useXlsxMessages } from "../i18n";
 import { nextXlsxDomId } from "./dom-ids";
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   controller: XlsxViewerController;
   isDark?: boolean;
   readOnly?: boolean;
@@ -319,16 +335,46 @@ const props = defineProps<{
    * turn it back on.
    */
   showSheetActions?: boolean;
-}>();
+  /**
+   * Enables the subject-only sheet-management affordances: drag/reorder, tab
+   * context menu, double-click rename and the hidden-sheet unhide control.
+   * Off by default so the resting strip stays upstream-shaped; hosts that keep
+   * Excel's management surface opt in. The prev/next and add/remove buttons
+   * remain controlled separately by `showSheetActions`.
+   */
+  enableSheetManagement?: boolean;
+  /**
+   * Renders the transient horizontal scrollbar while the strip is scrolling.
+   * On by default to match the upstream ScrollArea; hosts that hide native
+   * scrollbars can opt out.
+   */
+  showScrollbar?: boolean;
+  /**
+   * Keeps a single-sheet strip visible. Off by default because upstream returns
+   * `null` for a workbook with one sheet; hosts that want Excel's one-tab row
+   * can opt in.
+   */
+  showSingleSheetTabs?: boolean;
+}>(), {
+  isDark: false,
+  readOnly: false,
+  panelId: undefined,
+  thumbnailOptions: undefined,
+  showSheetActions: false,
+  enableSheetManagement: false,
+  showScrollbar: true,
+  showSingleSheetTabs: false,
+});
 
 const activeTabIndex = computed(() => props.controller.activeTabIndex);
 const isReadOnly = computed(() => props.controller.isEditingLocked === true || props.controller.readOnly || props.readOnly === true);
 // Renaming a protected sheet is allowed, like Excel; only read-only mode blocks it.
 const canRenameSheets = computed(() => props.controller.readOnly !== true && props.readOnly !== true);
 // Hiding, unhiding and renaming are worksheet management actions; sheet
-// protection does not block them, matching Excel.
-const canManageSheets = canRenameSheets;
-const canMoveSheets = computed(() => canRenameSheets.value && props.controller.tabs.length > 1);
+// protection does not block them, matching Excel. The management UI itself is
+// a host opt-in and stays out of the default strip.
+const canManageSheets = computed(() => canRenameSheets.value && props.enableSheetManagement === true);
+const canMoveSheets = computed(() => canManageSheets.value && props.controller.tabs.length > 1);
 const m = useXlsxMessages();
 const canRemoveActiveSheet = computed(() => Boolean(props.controller.activeSheet) && props.controller.sheets.length > 1);
 const maxSheetNameLength = XLSX_MAX_SHEET_NAME_LENGTH;
@@ -342,7 +388,13 @@ const tabIdPrefix = nextXlsxDomId("xlsx-sheet-tab");
 
 const { prefetchThumbnails, thumbnails: thumbnailComputedRaw } = useXlsxViewerThumbnails(
   () => props.controller,
-  props.thumbnailOptions ?? { includeHeaders: true, resolution: { maxHeight: 132, maxWidth: 200 } },
+  {
+    includeHeaders: true,
+    resolution: { maxHeight: 360, maxWidth: 560 },
+    ...props.thumbnailOptions,
+    isDark: () => props.isDark === true,
+    trimToUsedRange: true,
+  },
 );
 
 const thumbnailComputed = computed(() => (thumbnailComputedRaw as unknown as XlsxSheetThumbnail[]));
@@ -452,12 +504,15 @@ const thumbnailPopupStyle = computed<CSSProperties>(() => ({
   position: "fixed",
   top: `${popupY.value}px`,
   zIndex: 9999,
-  transform: "translate(-50%, calc(-100% - 8px))",
-  backgroundColor: "var(--office-popover, #fff)",
+  transform: "translate(-50%, calc(-100% - 11px))",
+  inlineSize: "220px",
+  overflow: "hidden",
+  backgroundColor: "color-mix(in oklab, var(--office-background) 95%, transparent)",
   border: "1px solid var(--office-border, #e4e4e7)",
   borderRadius: "var(--office-radius-lg, 8px)",
-  boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
-  padding: "8px",
+  boxShadow: "0 20px 25px -5px rgba(0,0,0,0.10), 0 8px 10px -6px rgba(0,0,0,0.10)",
+  padding: "0",
+  backdropFilter: "blur(12px)",
   pointerEvents: "none",
 }));
 
@@ -575,12 +630,13 @@ function onTabClick(index: number) {
 
 /** Hidden tabs are labelled as such; normal tabs keep the default tooltip. */
 function tabTitle(tab: XlsxWorkbookTab) {
-  return tab.kind === "sheet" && tab.visibility === "hidden"
+  return canManageSheets.value && tab.kind === "sheet" && tab.visibility === "hidden"
     ? m.value.xlsx.sheetTabs.hiddenTab
     : undefined;
 }
 
 function onTabDblClick(tab: XlsxWorkbookTab, index: number) {
+  if (!canManageSheets.value) return;
   startRename(tab, index);
 }
 
@@ -770,7 +826,7 @@ function onRenameBlur() {
 
 function onTabContextMenu(index: number, event: MouseEvent) {
   const tab = props.controller.tabs[index];
-  if (!tab || tab.kind !== "sheet" || !canRenameSheets.value) {
+  if (!canManageSheets.value || !tab || tab.kind !== "sheet") {
     closeTabMenu();
     return;
   }
@@ -784,7 +840,7 @@ function onTabContextMenu(index: number, event: MouseEvent) {
 function onTabKeydown(index: number, tab: XlsxWorkbookTab, event: KeyboardEvent) {
   // Keyboard users reach the same menu with the ContextMenu key or Shift+F10.
   if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
-    if (!canRenameSheets.value || tab.kind !== "sheet") {
+    if (!canManageSheets.value || tab.kind !== "sheet") {
       return;
     }
     event.preventDefault();
@@ -955,15 +1011,65 @@ const tabsStyle = computed<CSSProperties>(() => ({}));
 const scrollRef = ref<HTMLElement | null>(null);
 const listRef = ref<HTMLElement | null>(null);
 const overflowing = ref(false);
+const scrollbarVisible = ref(false);
+const scrollMetrics = ref({ clientWidth: 0, scrollLeft: 0, scrollWidth: 0 });
 let scrollObserver: ResizeObserver | null = null;
 let listObserver: ResizeObserver | null = null;
+let scrollbarHideTimer: ReturnType<typeof setTimeout> | null = null;
+const SCROLLBAR_HIDE_DELAY_MS = 320;
+
+function clearScrollbarHideTimer(): void {
+  if (scrollbarHideTimer) clearTimeout(scrollbarHideTimer);
+  scrollbarHideTimer = null;
+}
+
+function updateScrollMetrics(): void {
+  const element = scrollRef.value;
+  if (!element) return;
+  scrollMetrics.value = {
+    clientWidth: element.clientWidth,
+    scrollLeft: element.scrollLeft,
+    scrollWidth: element.scrollWidth,
+  };
+}
 
 function measureOverflow(): void {
   const element = scrollRef.value;
   if (!element) return;
   if (typeof element.scrollWidth !== "number" || typeof element.clientWidth !== "number") return;
   overflowing.value = element.scrollWidth - element.clientWidth > 1;
+  updateScrollMetrics();
+  if (!overflowing.value) {
+    clearScrollbarHideTimer();
+    scrollbarVisible.value = false;
+  }
 }
+
+function onScroll(): void {
+  updateScrollMetrics();
+  if (!props.showScrollbar || !overflowing.value) return;
+  scrollbarVisible.value = true;
+  clearScrollbarHideTimer();
+  scrollbarHideTimer = setTimeout(() => {
+    scrollbarVisible.value = false;
+    scrollbarHideTimer = null;
+  }, SCROLLBAR_HIDE_DELAY_MS);
+}
+
+const scrollbarThumbStyle = computed<CSSProperties>(() => {
+  const { clientWidth, scrollLeft, scrollWidth } = scrollMetrics.value;
+  if (clientWidth <= 0 || scrollWidth <= clientWidth) return {};
+  const trackWidth = Math.max(0, clientWidth - 8);
+  const thumbWidth = Math.max(8, (trackWidth * clientWidth) / scrollWidth);
+  const maxOffset = Math.max(0, trackWidth - thumbWidth);
+  const offset = scrollWidth > clientWidth
+    ? (scrollLeft / (scrollWidth - clientWidth)) * maxOffset
+    : 0;
+  return {
+    inlineSize: `${thumbWidth}px`,
+    transform: `translateX(${offset}px)`,
+  };
+});
 
 /**
  * Overflow drives a 10px layout change (40px → 50px viewport), so it must not
@@ -1108,6 +1214,7 @@ watch(canRenameSheets, (allowed) => {
 
 onUnmounted(() => {
   cancelScheduledPrefetch();
+  clearScrollbarHideTimer();
   cancelDrag();
   clearPreviewOpenTimer();
   if (popupTimer) clearTimeout(popupTimer);
@@ -1135,13 +1242,18 @@ onUnmounted(() => {
   user-select: none;
 }
 
-.xlsx-sheettabs__scroll {
+.xlsx-sheettabs__scroll-area {
+  position: relative;
+  inline-size: 100%;
   block-size: 2.5rem;
+}
+
+.xlsx-sheettabs__scroll {
+  block-size: 100%;
   inline-size: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   padding-block-end: 0.875rem;
-  scroll-behavior: smooth;
   scrollbar-width: none;
 }
 
@@ -1153,7 +1265,7 @@ onUnmounted(() => {
   gap: 2px;
 }
 
-.xlsx-sheettabs--actions .xlsx-sheettabs__scroll {
+.xlsx-sheettabs--actions .xlsx-sheettabs__scroll-area {
   flex: 1 1 0%;
   min-inline-size: 0;
 }
@@ -1163,8 +1275,24 @@ onUnmounted(() => {
 }
 
 /* Upstream grows the viewport when the tabs overflow the gutter. */
-.xlsx-sheettabs__scroll[data-has-overflow-x] {
+.xlsx-sheettabs__scroll-area[data-has-overflow-x] {
   block-size: 3.125rem;
+}
+
+/* Upstream ScrollArea's transient horizontal bar: 6px thumb, 4px inset,
+ * foreground at 20%, visible only while scrolling. */
+.xlsx-sheettabs__scrollbar {
+  position: absolute;
+  inset-inline: 4px;
+  inset-block-end: 4px;
+  block-size: 6px;
+  pointer-events: none;
+}
+
+.xlsx-sheettabs__scrollbar-thumb {
+  block-size: 100%;
+  border-radius: var(--office-radius-full);
+  background: color-mix(in oklab, var(--office-foreground) 20%, transparent);
 }
 
 .xlsx-sheettabs__row {
@@ -1392,17 +1520,24 @@ onUnmounted(() => {
 }
 
 .xlsx-sheettabs__thumbnail {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-width: 212px;
+  display: block;
+}
+
+.xlsx-sheettabs__thumbnail-media {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 11 / 7;
+  overflow: hidden;
 }
 
 .xlsx-sheettabs__thumbnail canvas {
-  border-radius: var(--office-radius-sm);
+  position: absolute;
+  inset: 0;
+  inset-block-start: 2px;
+  inset-inline-start: 3px;
   display: block;
-  height: auto;
-  width: 100%;
+  inline-size: auto !important;
+  block-size: 100% !important;
 }
 
 .xlsx-sheettabs__add-btn,

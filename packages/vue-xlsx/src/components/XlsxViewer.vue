@@ -257,12 +257,15 @@
       @close="closeAuthoring"
     />
     <XlsxSheetTabs
-      v-if="showSheetTabs && controller.tabs.length > 0"
+      v-if="showSheetTabs && controller.tabs.length > 0 && (controller.tabs.length > 1 || showSingleSheetTabs)"
       :controller="controller"
       :is-dark="isDark ?? false"
       :read-only="effectiveReadOnly"
       :panel-id="controller.activeSheet ? gridId : undefined"
       :show-sheet-actions="showSheetActions"
+      :enable-sheet-management="enableSheetManagement"
+      :show-scrollbar="showScrollbar"
+      :show-single-sheet-tabs="showSingleSheetTabs"
     />
     <XlsxStatusBar
       v-if="showStatusBar && controller.activeSheet"
@@ -361,6 +364,23 @@ const props = withDefaults(
      */
     showSheetActions?: boolean;
     /**
+     * Enables the subject-only sheet-management extensions (drag/reorder, tab
+     * context menu, double-click rename and hidden-sheet unhide). Off by
+     * default so a host that wants the upstream strip does not get Excel's
+     * management surface implicitly.
+     */
+    enableSheetManagement?: boolean;
+    /**
+     * Renders the transient horizontal scrollbar while the strip is scrolling,
+     * matching the upstream ScrollArea. Set `false` to hide scrollbars.
+     */
+    showScrollbar?: boolean;
+    /**
+     * Keeps a one-tab strip for a single-sheet workbook. Off by default because
+     * upstream returns `null` when `sheets.length <= 1`.
+     */
+    showSingleSheetTabs?: boolean;
+    /**
      * Renders the selection status bar under the sheet tabs. It shows the
      * selected cell/range, non-empty and numeric counts, sum, average, min and
      * max, and marks filtered or budget-truncated selections.
@@ -409,6 +429,9 @@ const props = withDefaults(
     showImages: true,
     showSheetTabs: true,
     showSheetActions: false,
+    enableSheetManagement: false,
+    showScrollbar: true,
+    showSingleSheetTabs: false,
     showStatusBar: true,
     showUpload: false,
     enableGestureZoom: true,

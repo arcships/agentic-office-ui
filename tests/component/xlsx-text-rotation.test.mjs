@@ -403,9 +403,9 @@ test("XLSX thumbnails rotate and shrink the same header cells", async (t) => {
   assert.deepEqual(
     clips.map((clip) => ({ height: clip.height, width: clip.width })),
     [
-      { height: 24, width: 80 },
-      { height: 24, width: 80 },
-      { height: 24, width: 80 },
+      { height: 20, width: 70.66666666666666 },
+      { height: 20, width: 70.66666666666666 },
+      { height: 20, width: 70.66666666666666 },
     ],
     "each rotated thumbnail cell clips to its own rectangle",
   );
