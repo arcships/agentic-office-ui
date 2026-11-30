@@ -45,6 +45,18 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./src/shims/vue-ui.ts", import.meta.url)),
       },
       {
+        find: "@arcships/pptx-core/browser",
+        replacement: fileURLToPath(
+          new URL("../../packages/pptx-core/src/browser.ts", import.meta.url),
+        ),
+      },
+      {
+        find: "@arcships/pptx-core",
+        replacement: fileURLToPath(
+          new URL("../../packages/pptx-core/src/index.ts", import.meta.url),
+        ),
+      },
+      {
         find: "@arcships/docx-core",
         replacement: fileURLToPath(
           new URL("../../packages/docx-core/src/index.ts", import.meta.url),

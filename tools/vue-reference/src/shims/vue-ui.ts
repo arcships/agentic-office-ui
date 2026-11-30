@@ -6,6 +6,7 @@
  */
 export {
   isEditableViewerTarget,
+  isInteractiveViewerTarget,
   resolveViewerKeyCommand,
   VIEWER_KEYBOARD_SHORTCUTS,
   useViewerKeys,
@@ -43,6 +44,7 @@ export { default as OfficeErrorState } from "../../../../packages/vue-ui/src/com
 export { default as OfficeLoadingState } from "../../../../packages/vue-ui/src/components/chrome/OfficeLoadingState.vue";
 export { default as OfficeStatusBar } from "../../../../packages/vue-ui/src/components/chrome/OfficeStatusBar.vue";
 export { default as OfficeLiveStatus } from "../../../../packages/vue-ui/src/components/OfficeLiveStatus.vue";
+export { default as OfficeSpinner } from "../../../../packages/vue-ui/src/components/ui/OfficeSpinner.vue";
 export { default as DocumentViewerSidebar } from "../../../../packages/vue-ui/src/components/chrome/DocumentViewerSidebar.vue";
 export { default as DocumentViewerSidebarSkeleton } from "../../../../packages/vue-ui/src/components/chrome/DocumentViewerSidebarSkeleton.vue";
 export { default as FileThumbnail } from "../../../../packages/vue-ui/src/components/FileThumbnail.vue";

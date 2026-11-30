@@ -1,0 +1,15 @@
+.pptx-study-surface {
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--office-background);
+}
+.pptx-study-stage {
+  width: 1200px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.pptx-study-viewer {
+  height: 708px;
+  overflow: hidden;
+}
