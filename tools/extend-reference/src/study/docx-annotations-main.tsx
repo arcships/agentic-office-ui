@@ -1,0 +1,12 @@
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/parity.css";
+import "./docx-annotations-study.css";
+import { createRoot } from "react-dom/client";
+import { DocxAnnotationsStudy } from "./DocxAnnotationsStudy";
+const theme = new URLSearchParams(window.location.search).get("theme") === "dark" ? "dark" : "light";
+document.documentElement.classList.toggle("dark", theme === "dark");
+document.documentElement.style.colorScheme = theme;
+const root = document.getElementById("docx-study-root");
+if (!root) throw new Error("#docx-study-root missing");
+createRoot(root).render(<DocxAnnotationsStudy />);

@@ -1,0 +1,14 @@
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@arcships/vue-ui/theme.css";
+import "@arcships/vue-ui/style.css";
+import "../parity.css";
+import "../../../../packages/vue-ui/src/styles/chrome.css";
+import "./docx-annotations-study.css";
+import { createApp } from "vue";
+import DocxAnnotationsStudy from "./DocxAnnotationsStudy.vue";
+const theme = new URLSearchParams(window.location.search).get("theme") === "dark" ? "dark" : "light";
+document.documentElement.dataset.officeTheme = theme;
+const root = document.getElementById("docx-study-root");
+if (!root) throw new Error("#docx-study-root missing");
+createApp(DocxAnnotationsStudy).mount(root);

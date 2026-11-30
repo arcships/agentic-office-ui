@@ -1,0 +1,3 @@
+.docx-annotations-surface { min-height: 100vh; padding: 24px; box-sizing: border-box; background: var(--background); }
+.docx-annotations-stage { width: min(1200px, calc(100vw - 48px)); box-sizing: border-box; }
+.docx-annotations-editor { height: 720px; overflow: hidden; }
