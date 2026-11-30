@@ -39,3 +39,14 @@ body {
   min-width: 0;
   background: var(--office-background);
 }
+
+
+/* Tabs study: the strip is the whole slice; no editor grid above it. */
+.xlsx-tabs-study-stage {
+  width: 1200px;
+}
+
+.xlsx-tabs-study-chrome {
+  min-width: 0;
+  background: var(--office-background);
+}

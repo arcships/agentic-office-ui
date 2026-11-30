@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XLSX sheet tabs — simplified renderable spec (#273)</title>
+    <style>
+      @font-face {
+        font-family: "Geist Variable";
+        src: url("../../vue-reference/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+          format("woff2-variations");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --background: oklch(1 0 0);
+        --foreground: oklch(26.9% 0 0);
+        --muted: color-mix(in oklab, black 4%, transparent);
+        --muted-foreground: oklch(55.6% 0 0);
+        --border: color-mix(in oklab, black 8%, transparent);
+        --ring: oklch(70.8% 0 0);
+      }
+
+      html[data-theme="dark"] {
+        --background: oklch(14.5% 0 0);
+        --foreground: oklch(97% 0 0);
+        --muted: color-mix(in oklab, white 4%, transparent);
+        --muted-foreground: oklch(70.8% 0 0);
+        --border: color-mix(in oklab, white 6%, transparent);
+        --ring: oklch(55.6% 0 0);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        border-width: 0;
+        border-style: solid;
+        border-color: currentColor;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-synthesis-weight: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      .stage {
+        width: min(1200px, calc(100vw - 48px));
+        margin: 24px;
+      }
+
+      .strip {
+        position: relative;
+        padding: 8px 12px;
+        border-top: 1px solid var(--border);
+        background: color-mix(in oklab, var(--muted) 40%, transparent);
+        user-select: none;
+      }
+
+      .viewport {
+        height: 40px;
+        width: 100%;
+        padding-bottom: 14px;
+        overflow: hidden;
+      }
+
+      .stage[data-state="overflow"] .viewport,
+      .stage[data-state="scrolled"] .viewport,
+      .stage[data-state="active-end"] .viewport {
+        height: 50px;
+      }
+
+      .row {
+        display: flex;
+        height: 100%;
+        align-items: center;
+      }
+
+      .list {
+        position: relative;
+        display: flex;
+        width: fit-content;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        gap: 0 2px;
+        padding: 2px;
+        border-radius: 10px;
+        background: var(--muted);
+        color: color-mix(in oklab, var(--muted-foreground) 72%, transparent);
+        transition: transform 150ms;
+      }
+
+      .tab {
+        position: relative;
+        display: flex;
+        height: 36px;
+        max-width: 12rem;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 9px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: inherit;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.5rem;
+        white-space: nowrap;
+        outline: none;
+      }
+
+      .tab-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .tab[data-active] {
+        color: var(--foreground);
+        background: var(--background);
+        box-shadow:
+          0 1px 3px 0 color-mix(in srgb, black 5%, transparent),
+          0 1px 2px -1px color-mix(in srgb, black 5%, transparent);
+      }
+
+      html[data-theme="dark"] .tab[data-active] {
+        background: color-mix(in oklab, white 8%, transparent);
+      }
+
+      .tab[data-hover] {
+        color: var(--muted-foreground);
+      }
+
+      .tab[data-active][data-hover] {
+        color: var(--foreground);
+      }
+
+      .tab[data-focus] {
+        box-shadow: 0 0 0 2px var(--ring);
+      }
+
+      @media (min-width: 640px) {
+        .tab {
+          height: 32px;
+          font-size: 14px;
+          line-height: 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage" data-study-stage data-spec-stage data-state="default">
+      <div class="strip" data-spec-strip>
+        <div class="viewport" data-spec-viewport>
+          <div class="row">
+            <div class="list" data-spec-list role="tablist" aria-label="Sheets"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const state = params.get("state") ?? "default";
+      const theme = params.get("theme") === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      const stage = document.querySelector("[data-spec-stage]");
+      stage.dataset.state = state;
+      const list = document.querySelector("[data-spec-list]");
+      const names = state === "overflow" || state === "scrolled" || state === "active-end"
+        ? ["Assumptions", "P&L", "Notes", "Revenue Model", "Cash Flow", "Scenarios", "Inputs", "Outputs", "Charts", "Summary", "Archive", "Validation", "Forecast", "Budget", "Actuals"]
+        : ["Assumptions", "P&L", "Notes"];
+      const activeIndex = state === "active" ? 1 : state === "active-end" ? names.length - 1 : 0;
+      const hoverIndex = state === "hover" ? 1 : -1;
+      const focusIndex = state === "focus" ? 1 : -1;
+      for (const [index, name] of names.entries()) {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "tab";
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-selected", String(index === activeIndex));
+        tab.tabIndex = index === activeIndex ? 0 : -1;
+        if (index === activeIndex) tab.dataset.active = "";
+        if (index === hoverIndex) tab.dataset.hover = "";
+        if (index === focusIndex) tab.dataset.focus = "";
+        tab.innerHTML = `<span class="tab-name"></span>`;
+        tab.querySelector(".tab-name").textContent = name;
+        list.append(tab);
+      }
+      if (state === "scrolled" || state === "active-end") {
+        setTimeout(() => {
+          const viewport = list.closest(".viewport");
+          const overflow = list.scrollWidth - viewport.clientWidth;
+          list.style.transform = `translateX(${Math.min(0, -overflow)}px)`;
+        }, 50);
+      }
+      document.documentElement.dataset.studyReady = "true";
+    </script>
+  </body>
+</html>

@@ -26,3 +26,14 @@ body {
   height: 626px;
   overflow: hidden;
 }
+
+
+/* Tabs study: keep the editor tall enough that WorkbookSheetTabs is not clipped. */
+.xlsx-tabs-study-stage {
+  width: 1200px;
+}
+
+.xlsx-tabs-study-editor {
+  height: 680px;
+  overflow: hidden;
+}
