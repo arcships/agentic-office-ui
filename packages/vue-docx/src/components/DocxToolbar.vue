@@ -152,7 +152,7 @@
           <OfficeSelect
             :model-value="styleSelectValue"
             :display-value="styleDisplayValue"
-            :options="paragraphStyleOptions"
+            :options="pageParagraphStyleOptions"
             :aria-label="m.docx.editor.paragraphStyle"
             :disabled="readOnly"
             size="sm"
@@ -1058,6 +1058,12 @@ const paragraphStyleOptions = computed<OfficeSelectOption[]>(() => [
   { value: "", label: m.value.docx.editor.normal },
   ...props.controller.availableParagraphStyles.map((style) => ({ value: style.id, label: style.name })),
 ])
+// Reka's SelectItem rejects an empty string. The page-rendered select starts
+// at "No Spacing" like the reference; the native fallback keeps the "Normal"
+// empty option for its HTML select.
+const pageParagraphStyleOptions = computed(() =>
+  paragraphStyleOptions.value.filter((option) => option.value !== ""),
+)
 const styleSelectValue = computed(() => props.controller.selectedParagraphStyleId ?? "")
 const styleDisplayValue = computed(() =>
   props.controller.availableParagraphStyles.find((style) => style.id === styleSelectValue.value)?.name
