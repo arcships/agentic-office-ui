@@ -4,7 +4,8 @@ Phase 2 PDF slice: **toolbar, ribbon/modes, panels, menus, search, page edit,
 dialogs and zoom**. Reference is upstream `pdf-editor.tsx` / `PDFEditor`;
 subject is `PdfEditor.vue`.
 
-Study only. No product implementation.
+Study baseline; implemented in #287
+([implementation-287.md](implementation-287.md)).
 
 ## Artifacts
 
@@ -55,7 +56,7 @@ States: `default`, `focus`, `left-open`, `right-open`, `search-open`,
 `shortcuts-dialog`, `mode-view`, `mode-sign`, `mode-forms`, `mode-redact`.
 
 - Reference: 14 states.
-- Subject: 13 (`zoom-open` is a native select, not capturable).
+- Subject: 14; #287 replaced the native select with a page-rendered zoom listbox.
 - Spec: `default`, `focus`, `mode-view`.
 - Focus is keyboard Tab to the Pages sidebar.
 - Panels are opened from the Pages/Details toolbar buttons.
@@ -78,11 +79,10 @@ PNGs for paired states.
 
 ## Limitations
 
-- Subject `zoom-open` is a native `<select>`; no page popup exists. Declared
-  unknown / not applicable.
-- Subject `search-open` and `more-open` are clipped by the toolbar viewport:
-  captures show the ribbon where the popup should be. This is a finding.
-- Dialogs are not pixel-paired: the subject uses a 420 px card over a backdrop; reference cards are 512 / 448 wide.
+- Subject `zoom-open` is implemented as a page-rendered listbox (#287).
+- Subject `search-open` and `more-open` are body-portalled since #287; the
+  captures show the visible popup/menu.
+- Dialogs use the reference 512×699 / 448×670 cards since #287.
 - Right panel at 390 differs by 1 px in clip width, so pixel comparison pairs
   desktop only.
 - Toolbar hover, selection/annotation menus, print/security/signature/capture

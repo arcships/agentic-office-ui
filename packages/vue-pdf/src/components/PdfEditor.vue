@@ -22,6 +22,8 @@ import {
   Camera01Icon,
   Cancel01Icon,
   CheckmarkSquare01Icon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   CircleIcon,
   CommentAdd01Icon,
   Cursor01Icon,
@@ -29,6 +31,7 @@ import {
   Delete02Icon,
   Download01Icon,
   FullScreenIcon,
+  GridViewIcon,
   HandIcon,
   HighlighterIcon,
   Image01Icon,
@@ -38,11 +41,15 @@ import {
   Layers01Icon,
   LeftToRightListBulletIcon,
   Link02Icon,
+  ListTreeIcon,
+  MessageMultiple01Icon,
   MinusSignCircleIcon,
   MinusSignIcon,
   MoreHorizontalIcon,
+  PaperclipIcon,
   Pen01Icon,
   PlusSignCircleIcon,
+  PlusSignIcon,
   PolygonIcon,
   PrinterIcon,
   RadioButtonIcon,
@@ -57,6 +64,7 @@ import {
   SlidersHorizontalIcon,
   SplinePointerIcon,
   SquareIcon,
+  Stamp01Icon,
   StampIcon,
   StickyNote01Icon,
   TextIcon,
@@ -236,6 +244,26 @@ const searchResult = ref("")
 const moreOpen = ref(false)
 const dialog = ref<"properties" | "shortcuts" | null>(null)
 const appliedRedactions = ref(0)
+const pageEditing = ref(false)
+const pageInputRef = ref<HTMLInputElement | null>(null)
+const zoomMenuOpen = ref(false)
+const zoomSelection = ref<string>("fit-width")
+const zoomPopupStyle = ref<Record<string, string>>({})
+const searchPopupStyle = ref<Record<string, string>>({})
+const morePopupStyle = ref<Record<string, string>>({})
+const zoomRoot = ref<HTMLElement | null>(null)
+const zoomPopup = ref<HTMLElement | null>(null)
+const searchPopup = ref<HTMLElement | null>(null)
+const searchInput = ref<HTMLInputElement | null>(null)
+const morePopup = ref<HTMLElement | null>(null)
+const metadata = ref({
+  title: "anonymous",
+  author: "anonymous",
+  subject: "unspecified",
+  keywords: "",
+  creator: "unspecified",
+  producer: "ReportLab PDF Library - (opensource)",
+})
 
 const resolvedUrlPolicy = computed(() => {
   if (props.urlPolicy) return props.urlPolicy
@@ -254,8 +282,27 @@ const zoomPercent = computed(() => Math.round(zoom.value * 100))
 const canZoomOut = computed(() => !controlsDisabled.value && zoom.value > 0.1)
 const canZoomIn = computed(() => !controlsDisabled.value && zoom.value < 8)
 const pageInput = ref("1")
+const thumbnailUrls = computed<Record<number, string>>(
+  () => (viewer.value?.thumbnailUrls as Record<number, string> | undefined) ?? {},
+)
+const pageEditAria = computed(() => ui.value.toolbar.editPageAria.replace("{page}", String(activePage.value)))
 
 const zoomPresets = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4]
+const zoomOptions = computed(() => {
+  const options: { value: string; label: string }[] = [
+    { value: "fit-page", label: ui.value.toolbar.fitPage },
+    { value: "fit-width", label: ui.value.toolbar.fitWidth },
+    { value: "automatic", label: ui.value.toolbar.automatic },
+  ]
+  const rounded = Math.round(zoom.value * 100) / 100
+  const presets = zoomPresets.includes(rounded)
+    ? zoomPresets
+    : [...zoomPresets, rounded].sort((left, right) => left - right)
+  for (const preset of presets) {
+    options.push({ value: String(preset), label: `${Math.round(preset * 100)}%` })
+  }
+  return options
+})
 
 watch(
   () => props.src,
@@ -325,12 +372,19 @@ onBeforeUnmount(() => {
 
 function onDocumentPointerDown(event: PointerEvent): void {
   const target = event.target as Node | null
-  if (moreOpen.value && moreRoot.value && target && !moreRoot.value.contains(target)) {
+  if (moreOpen.value && moreRoot.value && target && !moreRoot.value.contains(target)
+    && !morePopup.value?.contains(target)) {
     moreOpen.value = false
   }
-  if (searchOpen.value && searchRoot.value && target && !searchRoot.value.contains(target)) {
+  if (searchOpen.value && searchRoot.value && target && !searchRoot.value.contains(target)
+    && !searchPopup.value?.contains(target)) {
     searchOpen.value = false
   }
+  if (zoomMenuOpen.value && zoomRoot.value && target && !zoomRoot.value.contains(target)
+    && !zoomPopup.value?.contains(target)) {
+    zoomMenuOpen.value = false
+  }
+  if (moreOpen.value && morePopup.value?.contains(target)) return
 }
 
 function setMode(next: PdfEditorMode): void {
@@ -370,6 +424,20 @@ function commitPage(): void {
   viewer.value?.setActivePage(next)
 }
 
+function startPageEdit(): void {
+  if (controlsDisabled.value) return
+  pageInput.value = String(activePage.value)
+  pageEditing.value = true
+  void nextTick(() => {
+    pageInputRef.value?.focus()
+    pageInputRef.value?.select()
+  })
+}
+
+function finishPageEdit(): void {
+  pageEditing.value = false
+}
+
 function stepZoom(direction: -1 | 1): void {
   if (controlsDisabled.value) return
   const current = zoom.value
@@ -379,15 +447,70 @@ function stepZoom(direction: -1 | 1): void {
   if (next !== undefined) viewer.value?.setZoom(next)
 }
 
-function onZoomSelect(event: Event): void {
-  const value = (event.target as HTMLSelectElement | null)?.value
-  if (!value) return
+function selectZoom(value: string): void {
+  zoomSelection.value = value
+  zoomMenuOpen.value = false
   if (value === "fit-width" || value === "fit-page") {
     viewer.value?.setFitMode(value)
     return
   }
+  if (value === "automatic") {
+    viewer.value?.setFitMode("fit-width")
+    return
+  }
   const numeric = Number(value)
   if (Number.isFinite(numeric)) viewer.value?.setZoom(numeric)
+}
+
+function popupPosition(element: HTMLElement | null, width: number): Record<string, string> {
+  if (!element) return {}
+  const rect = element.getBoundingClientRect()
+  const left = Math.max(5, Math.min(rect.right - width, window.innerWidth - width - 5))
+  return {
+    position: "fixed",
+    top: `${Math.round(rect.bottom + 4)}px`,
+    left: `${Math.round(left)}px`,
+    width: `${width}px`,
+  }
+}
+
+function toggleSearch(): void {
+  if (!searchOpen.value) {
+    searchPopupStyle.value = popupPosition(searchRoot.value, 288)
+    moreOpen.value = false
+    zoomMenuOpen.value = false
+  }
+  searchOpen.value = !searchOpen.value
+  if (searchOpen.value) {
+    void nextTick(() => searchInput.value?.focus())
+  }
+}
+
+function toggleMore(): void {
+  if (!moreOpen.value) {
+    morePopupStyle.value = popupPosition(moreRoot.value, 240)
+    searchOpen.value = false
+    zoomMenuOpen.value = false
+  }
+  moreOpen.value = !moreOpen.value
+}
+
+function toggleZoomMenu(): void {
+  if (!controlsDisabled.value && !zoomMenuOpen.value) {
+    const width = compact.value ? 134 : 123
+    const rect = zoomRoot.value?.getBoundingClientRect()
+    zoomPopupStyle.value = rect
+      ? {
+          position: "fixed",
+          top: `${Math.round(rect.bottom + 4)}px`,
+          left: `${Math.round(rect.left)}px`,
+          width: `${width}px`,
+        }
+      : {}
+    searchOpen.value = false
+    moreOpen.value = false
+  }
+  zoomMenuOpen.value = !zoomMenuOpen.value
 }
 
 function onDocumentLoadSuccess(pages: number): void {
@@ -450,16 +573,20 @@ function print(): void {
   moreOpen.value = false
 }
 
-const leftTabs: { id: PdfEditorLeftPanel; labelKey: string }[] = [
-  { id: "thumbnails", labelKey: "pdf.editor.panels.pages" },
-  { id: "outline", labelKey: "pdf.editor.panels.outline" },
-  { id: "attachments", labelKey: "pdf.editor.panels.files" },
-  { id: "pages", labelKey: "pdf.editor.panels.organize" },
+const leftTabs: { id: PdfEditorLeftPanel; labelKey: string; icon: typeof ViewIcon }[] = [
+  { id: "thumbnails", labelKey: "pdf.editor.panels.pages", icon: GridViewIcon },
+  { id: "outline", labelKey: "pdf.editor.panels.outline", icon: ListTreeIcon },
+  { id: "attachments", labelKey: "pdf.editor.panels.files", icon: PaperclipIcon },
+  { id: "pages", labelKey: "pdf.editor.panels.organize", icon: Layers01Icon },
 ]
 
-const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
-  { id: "properties", labelKey: "pdf.editor.panels.properties" },
-  { id: "comments", labelKey: "pdf.editor.panels.comments" },
+const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewIcon }[] = [
+  { id: "properties", labelKey: "pdf.editor.panels.properties", icon: SlidersHorizontalIcon },
+  { id: "comments", labelKey: "pdf.editor.panels.comments", icon: MessageMultiple01Icon },
+  { id: "redactions", labelKey: "pdf.editor.panels.redactions", icon: ViewOffIcon },
+  { id: "stamps", labelKey: "pdf.editor.panels.stamps", icon: Stamp01Icon },
+  { id: "signatures", labelKey: "pdf.editor.panels.signatures", icon: SignatureIcon },
+  { id: "forms", labelKey: "pdf.editor.panels.forms", icon: InputTextIcon },
 ]
 </script>
 
@@ -491,38 +618,45 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
           :class="{ 'pdf-editor-toolbar--compact': compact }"
         >
           <div class="pdf-editor-toolbar__start" :class="{ 'pdf-editor-toolbar__start--compact': compact }">
-            <OfficeIconButton
-              size="icon-sm"
-              variant="ghost"
-              :label="ui.toolbar.pagesSidebar"
-              :active="leftPanel !== null"
-              :disabled="controlsDisabled"
-              @click="toggleLeftPanel('thumbnails')"
-            >
-              <HugeIcon :icon="SidebarLeftIcon" class="pdf-editor-icon" />
-            </OfficeIconButton>
+            <span class="pdf-editor-tooltip-wrap">
+              <OfficeIconButton
+                size="icon-sm"
+                variant="ghost"
+                :label="ui.toolbar.pagesSidebar"
+                :active="leftPanel !== null"
+                :disabled="controlsDisabled"
+                @click="toggleLeftPanel('thumbnails')"
+              >
+                <HugeIcon :icon="SidebarLeftIcon" class="pdf-editor-icon" />
+              </OfficeIconButton>
+              <span class="pdf-editor-tooltip" aria-hidden="true">{{ ui.toolbar.pagesSidebar }}</span>
+            </span>
             <div class="pdf-editor-page">
               <span>{{ ui.toolbar.page }}</span>
+              <input
+                v-if="pageEditing"
+                ref="pageInputRef"
+                v-model="pageInput"
+                class="pdf-editor-page__input"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                :max="pageCount || 1"
+                :disabled="controlsDisabled"
+                :aria-label="ui.toolbar.pageNumber"
+                @change="commitPage"
+                @blur="finishPageEdit"
+                @keydown.enter.prevent="commitPage(); finishPageEdit()"
+                @keydown.esc.prevent="pageInput = String(activePage); finishPageEdit()"
+              />
               <button
+                v-else
                 type="button"
                 class="pdf-editor-page__button"
-                :aria-label="ui.toolbar.currentPage"
-              >
-                <input
-                  v-model="pageInput"
-                  class="pdf-editor-page__input"
-                  type="number"
-                  inputmode="numeric"
-                  min="1"
-                  :max="pageCount || 1"
-                  :disabled="controlsDisabled"
-                  :aria-label="ui.toolbar.currentPage"
-                  @change="commitPage"
-                  @keydown.enter.prevent="commitPage"
-                  @keydown.esc.prevent="pageInput = String(activePage)"
-                />
-                <span aria-hidden="true">{{ activePage }}</span>
-              </button>
+                :aria-label="pageEditAria"
+                :disabled="controlsDisabled"
+                @click="startPageEdit"
+              >{{ activePage }}</button>
               <span>{{ ui.toolbar.of }} {{ pageCount || 0 }}</span>
             </div>
           </div>
@@ -558,24 +692,23 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
                 >
                   <HugeIcon :icon="MinusSignCircleIcon" class="pdf-editor-icon" />
                 </OfficeIconButton>
-                <span class="pdf-editor-zoom" :data-disabled="controlsDisabled ? 'true' : undefined">
-                  <button type="button" class="pdf-editor-zoom__trigger" tabindex="-1" aria-hidden="true">
+                <span
+                  ref="zoomRoot"
+                  class="pdf-editor-zoom"
+                  :data-disabled="controlsDisabled ? 'true' : undefined"
+                >
+                  <button
+                    type="button"
+                    class="pdf-editor-zoom__trigger"
+                    :disabled="controlsDisabled"
+                    :aria-label="ui.toolbar.zoomLevel"
+                    :aria-expanded="zoomMenuOpen"
+                    aria-haspopup="listbox"
+                    @click="toggleZoomMenu"
+                  >
                     <span class="pdf-editor-zoom__value">{{ zoomPercent }}%</span>
                     <HugeIcon :icon="ArrowDown01Icon" class="pdf-editor-zoom__icon" />
                   </button>
-                  <select
-                    class="pdf-editor-zoom__native"
-                    :value="zoom"
-                    :disabled="controlsDisabled"
-                    :aria-label="ui.toolbar.zoomLevel"
-                    @change="onZoomSelect"
-                  >
-                    <option value="fit-width">{{ ui.toolbar.fitWidth }}</option>
-                    <option value="fit-page">{{ ui.toolbar.fitPage }}</option>
-                    <option v-for="preset in zoomPresets" :key="preset" :value="preset">
-                      {{ Math.round(preset * 100) }}%
-                    </option>
-                  </select>
                 </span>
                 <OfficeIconButton
                   size="icon-sm"
@@ -616,33 +749,11 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
                   :label="ui.toolbar.search"
                   :active="searchOpen"
                   :disabled="controlsDisabled"
-                  @click="searchOpen = !searchOpen"
+                  :aria-expanded="searchOpen"
+                  @click="toggleSearch"
                 >
                   <HugeIcon :icon="Search01Icon" class="pdf-editor-icon" />
                 </OfficeIconButton>
-                <form
-                  v-if="searchOpen"
-                  class="pdf-editor-popover pdf-editor-search"
-                  role="search"
-                  @submit.prevent="submitSearch"
-                  @keydown.esc.stop.prevent="closeSearch"
-                >
-                  <input
-                    v-model="searchQuery"
-                    class="pdf-editor-search__input"
-                    type="text"
-                    autocomplete="off"
-                    spellcheck="false"
-                    :placeholder="ui.toolbar.searchPlaceholder"
-                    :aria-label="ui.toolbar.search"
-                  />
-                  <div class="pdf-editor-search__row">
-                    <span class="pdf-editor-search__result" role="status">{{ searchResult }}</span>
-                    <OfficeButton size="sm" variant="outline" type="submit" :disabled="!searchQuery.trim()">
-                      {{ ui.toolbar.searchAction }}
-                    </OfficeButton>
-                  </div>
-                </form>
               </span>
               <OfficeIconButton
                 size="icon-sm"
@@ -673,33 +784,10 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
                   :active="moreOpen"
                   aria-haspopup="menu"
                   :aria-expanded="moreOpen"
-                  @click="moreOpen = !moreOpen"
+                  @click="toggleMore"
                 >
                   <HugeIcon :icon="MoreHorizontalIcon" class="pdf-editor-icon" />
                 </OfficeIconButton>
-                <div v-if="moreOpen" class="pdf-editor-popover pdf-editor-menu" role="menu" :aria-label="ui.toolbar.moreActions">
-                  <div class="pdf-editor-menu__label">{{ displayFileName }}</div>
-                  <button v-if="props.showUpload" type="button" class="pdf-editor-menu__item" role="menuitem" @click="uploadInput?.click(); moreOpen = false">
-                    <HugeIcon :icon="Upload01Icon" class="pdf-editor-icon" />{{ ui.menu.openPdf }}
-                  </button>
-                  <button v-if="props.showDownload" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="download">
-                    <HugeIcon :icon="Download01Icon" class="pdf-editor-icon" />{{ ui.menu.download }}
-                  </button>
-                  <button v-if="resolvedFeatures.print" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="print">
-                    <HugeIcon :icon="PrinterIcon" class="pdf-editor-icon" />{{ ui.menu.print }}
-                  </button>
-                  <div class="pdf-editor-menu__sep" />
-                  <button type="button" class="pdf-editor-menu__item" role="menuitem" @click="dialog = 'properties'; moreOpen = false">
-                    <HugeIcon :icon="InformationCircleIcon" class="pdf-editor-icon" />{{ ui.menu.documentProperties }}
-                  </button>
-                  <button v-if="resolvedFeatures.security" type="button" class="pdf-editor-menu__item" role="menuitem" @click="moreOpen = false">
-                    <HugeIcon :icon="Shield01Icon" class="pdf-editor-icon" />{{ ui.menu.security }}
-                  </button>
-                  <div class="pdf-editor-menu__sep" />
-                  <button type="button" class="pdf-editor-menu__item" role="menuitem" @click="dialog = 'shortcuts'; moreOpen = false">
-                    <HugeIcon :icon="KeyboardIcon" class="pdf-editor-icon" />{{ ui.menu.keyboardShortcuts }}
-                  </button>
-                </div>
               </span>
             </div>
             </div>
@@ -868,30 +956,52 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
       <div class="pdf-editor__workspace">
         <aside v-if="leftPanel" class="pdf-editor__side pdf-editor__side--left" data-slot="pdf-editor-left-panel">
           <div class="pdf-editor-panel__tabs">
-            <button
-              v-for="tab in leftTabs"
-              :key="tab.id"
-              type="button"
-              class="pdf-editor-panel__tab"
-              :data-active="leftPanel === tab.id ? 'true' : undefined"
-              @click="leftPanel = tab.id"
-            >{{ t(tab.labelKey) }}</button>
+            <div class="pdf-editor-panel__tab-list" role="tablist" :aria-label="ui.toolbar.pagesSidebar">
+              <button
+                v-for="tab in leftTabs"
+                :key="tab.id"
+                type="button"
+                class="pdf-editor-panel__tab pdf-editor-panel__tab--icon"
+                role="tab"
+                :title="t(tab.labelKey)"
+                :aria-label="t(tab.labelKey)"
+                :aria-selected="leftPanel === tab.id"
+                :data-active="leftPanel === tab.id ? 'true' : undefined"
+                @click="leftPanel = tab.id"
+              >
+                <HugeIcon :icon="tab.icon" class="pdf-editor-icon" />
+              </button>
+            </div>
             <button type="button" class="pdf-editor-panel__close" :aria-label="ui.panels.closeSidebar" @click="leftPanel = null">
               <HugeIcon :icon="Cancel01Icon" class="pdf-editor-icon" />
             </button>
           </div>
-          <div class="pdf-editor-panel__body">
+          <div
+            v-if="leftPanel === 'thumbnails'"
+            class="pdf-editor-panel__body pdf-editor-panel__body--thumbnails"
+            role="listbox"
+            :aria-label="ui.panels.pages"
+          >
             <button
-              v-for="page in Math.min(pageCount, 40)"
+              v-for="page in pageCount"
               :key="page"
               type="button"
               class="pdf-editor-thumb"
+              role="option"
+              :aria-selected="activePage === page"
+              :aria-label="`Page ${page}`"
               :data-active="activePage === page ? 'true' : undefined"
               @click="viewer?.setActivePage(page)"
             >
-              <span class="pdf-editor-thumb__box">{{ page }}</span>
+              <span class="pdf-editor-thumb__image">
+                <img v-if="thumbnailUrls[page]" :src="thumbnailUrls[page]" :alt="`Page ${page}`" />
+                <span v-else class="pdf-editor-thumb__placeholder" />
+              </span>
               <span class="pdf-editor-thumb__label">{{ page }}</span>
             </button>
+          </div>
+          <div v-else class="pdf-editor-panel__body">
+            <p class="pdf-editor-panel__hint">{{ t(`pdf.editor.panels.${leftPanel}`) }}</p>
           </div>
         </aside>
 
@@ -919,70 +1029,279 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
 
         <aside v-if="rightPanel" class="pdf-editor__side pdf-editor__side--right" data-slot="pdf-editor-right-panel">
           <div class="pdf-editor-panel__tabs">
-            <button
-              v-for="tab in rightTabs"
-              :key="tab.id"
-              type="button"
-              class="pdf-editor-panel__tab"
-              :data-active="rightPanel === tab.id ? 'true' : undefined"
-              @click="rightPanel = tab.id"
-            >{{ t(tab.labelKey) }}</button>
+            <div class="pdf-editor-panel__tab-list" role="tablist" :aria-label="ui.toolbar.detailsPanel">
+              <button
+                v-for="tab in rightTabs"
+                :key="tab.id"
+                type="button"
+                class="pdf-editor-panel__tab pdf-editor-panel__tab--icon"
+                role="tab"
+                :title="t(tab.labelKey)"
+                :aria-label="t(tab.labelKey)"
+                :aria-selected="rightPanel === tab.id"
+                :data-active="rightPanel === tab.id ? 'true' : undefined"
+                @click="rightPanel = tab.id"
+              >
+                <HugeIcon :icon="tab.icon" class="pdf-editor-icon" />
+              </button>
+            </div>
             <button type="button" class="pdf-editor-panel__close" :aria-label="ui.panels.closeDetails" @click="rightPanel = null">
               <HugeIcon :icon="Cancel01Icon" class="pdf-editor-icon" />
             </button>
           </div>
-          <div class="pdf-editor-panel__body">
-            <template v-if="rightPanel === 'properties'">
-              <p class="pdf-editor-panel__hint">{{ ui.panels.selectAnnotation }}</p>
-              <div class="pdf-editor-props">
-                <h3>{{ ui.panels.document }}</h3>
-                <dl>
-                  <div><dt>{{ ui.panels.file }}</dt><dd>{{ displayFileName }}</dd></div>
-                  <div><dt>{{ ui.panels.pageCount }}</dt><dd>{{ pageCount }}</dd></div>
-                  <div><dt>{{ ui.panels.mode }}</dt><dd>{{ mode }}</dd></div>
-                  <div><dt>{{ ui.panels.zoom }}</dt><dd>{{ zoomPercent }}%</dd></div>
-                  <div><dt>{{ ui.panels.rotation }}</dt><dd>{{ rotation }}°</dd></div>
-                </dl>
+          <div v-if="rightPanel === 'properties'" class="pdf-editor-panel__body pdf-editor-panel__body--empty">
+            <div class="pdf-editor-empty">
+              <span class="pdf-editor-empty__icon"><HugeIcon :icon="SlidersHorizontalIcon" /></span>
+              <strong>{{ ui.panels.nothingSelected }}</strong>
+              <p>{{ ui.panels.nothingSelectedDescription }}</p>
+            </div>
+          </div>
+          <div v-else-if="rightPanel === 'comments'" class="pdf-editor-panel__body">
+            <p class="pdf-editor-panel__hint">{{ ui.panels.noComments }}</p>
+          </div>
+          <div v-else-if="rightPanel === 'redactions'" class="pdf-editor-panel__body pdf-editor-panel__body--empty">
+            <div class="pdf-editor-empty">
+              <span class="pdf-editor-empty__icon"><HugeIcon :icon="ViewOffIcon" /></span>
+              <strong>{{ ui.panels.noRedactions }}</strong>
+              <p>{{ ui.panels.noRedactionsDescription }}</p>
+            </div>
+          </div>
+          <div v-else-if="rightPanel === 'signatures'" class="pdf-editor-panel__body pdf-editor-panel__body--empty pdf-editor-panel__body--signatures">
+            <div class="pdf-editor-panel__action">
+              <OfficeButton size="sm" class="pdf-editor-panel__action-button" @click="dialog = null">
+                <HugeIcon :icon="PlusSignIcon" class="pdf-editor-icon" />
+                {{ ui.panels.createSignature }}
+              </OfficeButton>
+            </div>
+            <div class="pdf-editor-empty">
+              <span class="pdf-editor-empty__icon"><HugeIcon :icon="SignatureIcon" /></span>
+              <strong>{{ ui.panels.noSignatures }}</strong>
+              <p>{{ ui.panels.noSignaturesDescription }}</p>
+            </div>
+          </div>
+          <div v-else-if="rightPanel === 'forms'" class="pdf-editor-panel__body pdf-editor-panel__body--empty pdf-editor-panel__body--forms">
+            <div class="pdf-editor-design-mode">
+              <div>
+                <strong>{{ ui.panels.designMode }}</strong>
+                <p>{{ ui.panels.designModeDescription }}</p>
               </div>
-            </template>
-            <template v-else-if="rightPanel === 'comments'">
-              <p class="pdf-editor-panel__hint">{{ ui.panels.noComments }}</p>
-            </template>
-            <template v-else>
-              <p class="pdf-editor-panel__hint">{{ t(`pdf.editor.panels.${rightPanel}`) }}</p>
-            </template>
+              <span class="pdf-editor-switch" role="switch" aria-checked="false" />
+            </div>
+            <div class="pdf-editor-panel__action pdf-editor-panel__action--row">
+              <OfficeButton size="sm" variant="outline">
+                <HugeIcon :icon="Download01Icon" class="pdf-editor-icon" />{{ ui.panels.exportValues }}
+              </OfficeButton>
+              <OfficeButton size="sm" variant="outline">
+                <HugeIcon :icon="Upload01Icon" class="pdf-editor-icon" />{{ ui.panels.importValues }}
+              </OfficeButton>
+              <OfficeButton size="sm" variant="outline">{{ ui.panels.clearValues }}</OfficeButton>
+            </div>
+            <div class="pdf-editor-empty">
+              <span class="pdf-editor-empty__icon"><HugeIcon :icon="InputTextIcon" /></span>
+              <strong>{{ ui.panels.noFormFields }}</strong>
+              <p>{{ ui.panels.noFormFieldsDescription }}</p>
+            </div>
+          </div>
+          <div v-else class="pdf-editor-panel__body">
+            <p class="pdf-editor-panel__hint">{{ t(`pdf.editor.panels.${rightPanel}`) }}</p>
           </div>
         </aside>
       </div>
 
-      <div v-if="dialog" class="pdf-editor-dialog" role="dialog" aria-modal="true" :aria-label="dialog === 'properties' ? ui.dialogs.documentProperties : ui.dialogs.keyboardShortcuts">
-        <div class="pdf-editor-dialog__card">
-          <div class="pdf-editor-dialog__head">
-            <h2>{{ dialog === "properties" ? ui.dialogs.documentProperties : ui.dialogs.keyboardShortcuts }}</h2>
-            <button type="button" class="pdf-editor-panel__close" :aria-label="ui.dialogs.close" @click="dialog = null">
-              <HugeIcon :icon="Cancel01Icon" class="pdf-editor-icon" />
+      <Teleport to="body">
+        <div
+          class="pdf-editor-portal office-ui"
+          :data-office-theme="props.isDark ? 'dark' : 'light'"
+        >
+          <form
+            v-if="searchOpen"
+            ref="searchPopup"
+            class="pdf-editor-search"
+            role="search"
+            data-slot="popover-content"
+            :style="searchPopupStyle"
+            @submit.prevent="submitSearch"
+            @keydown.esc.stop.prevent="closeSearch"
+          >
+            <input
+              ref="searchInput"
+              v-model="searchQuery"
+              class="pdf-editor-search__input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              :placeholder="ui.toolbar.searchPlaceholder"
+              :aria-label="ui.toolbar.search"
+            />
+            <div class="pdf-editor-search__row">
+              <span class="pdf-editor-search__result" role="status">
+                {{ searchResult || ui.toolbar.searchHint }}
+              </span>
+              <div class="pdf-editor-search__actions">
+                <button type="button" class="pdf-editor-search__icon" :aria-label="ui.toolbar.previousResult" :disabled="!searchResult">
+                  <HugeIcon :icon="ChevronLeftIcon" class="pdf-editor-icon" />
+                </button>
+                <button type="button" class="pdf-editor-search__icon" :aria-label="ui.toolbar.nextResult" :disabled="!searchResult">
+                  <HugeIcon :icon="ChevronRightIcon" class="pdf-editor-icon" />
+                </button>
+                <OfficeButton size="sm" variant="outline" type="button" @click="closeSearch">
+                  {{ ui.toolbar.clearSearch }}
+                </OfficeButton>
+              </div>
+            </div>
+          </form>
+
+          <div
+            v-if="moreOpen"
+            ref="morePopup"
+            class="pdf-editor-menu"
+            role="menu"
+            :aria-label="ui.toolbar.moreActions"
+            :style="morePopupStyle"
+          >
+            <div class="pdf-editor-menu__label">{{ displayFileName }}</div>
+            <button v-if="props.showUpload" type="button" class="pdf-editor-menu__item" role="menuitem" @click="uploadInput?.click(); moreOpen = false">
+              <HugeIcon :icon="Upload01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.openPdf }}</span>
+            </button>
+            <button v-if="props.showDownload" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="download">
+              <HugeIcon :icon="Download01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.download }}</span><kbd>⌘S</kbd>
+            </button>
+            <button v-if="resolvedFeatures.print" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="print">
+              <HugeIcon :icon="PrinterIcon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.print }}</span><kbd>⌘P</kbd>
+            </button>
+            <button v-if="resolvedFeatures.capture" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false; toggleTool('capture')">
+              <HugeIcon :icon="Camera01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.captureArea }}</span>
+            </button>
+            <button v-if="resolvedFeatures.fullscreen" type="button" class="pdf-editor-menu__item" role="menuitem" @click="moreOpen = false">
+              <HugeIcon :icon="FullScreenIcon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.fullScreen }}</span>
+            </button>
+            <div class="pdf-editor-menu__sep" />
+            <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="dialog = 'properties'; moreOpen = false">
+              <HugeIcon :icon="InformationCircleIcon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.documentProperties }}</span>
+            </button>
+            <button v-if="resolvedFeatures.security" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false">
+              <HugeIcon :icon="Shield01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.security }}</span>
+            </button>
+            <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false">
+              <HugeIcon :icon="Layers01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.flattenAnnotations }}</span>
+            </button>
+            <div class="pdf-editor-menu__sep" />
+            <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false">
+              <HugeIcon :icon="Download01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.exportAnnotations }}</span>
+            </button>
+            <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false">
+              <HugeIcon :icon="Upload01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.importAnnotations }}</span>
+            </button>
+            <div class="pdf-editor-menu__sep" />
+            <div class="pdf-editor-menu__label pdf-editor-menu__label--page">{{ ui.menu.pageLayout }}</div>
+            <button type="button" class="pdf-editor-menu__item pdf-editor-menu__item--radio" role="menuitemradio" aria-checked="true" @click="moreOpen = false">
+              <span class="pdf-editor-menu__radio" />{{ ui.menu.singlePage }}
+            </button>
+            <button type="button" class="pdf-editor-menu__item pdf-editor-menu__item--radio" role="menuitemradio" aria-checked="false" @click="moreOpen = false">
+              <span class="pdf-editor-menu__radio" />{{ ui.menu.twoPages }}
+            </button>
+            <button type="button" class="pdf-editor-menu__item pdf-editor-menu__item--radio" role="menuitemradio" aria-checked="false" @click="moreOpen = false">
+              <span class="pdf-editor-menu__radio" />{{ ui.menu.twoPagesCover }}
+            </button>
+            <div class="pdf-editor-menu__sep" />
+            <button type="button" class="pdf-editor-menu__item" role="menuitem" @click="dialog = 'shortcuts'; moreOpen = false">
+              <HugeIcon :icon="KeyboardIcon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.keyboardShortcuts }}</span>
             </button>
           </div>
-          <div v-if="dialog === 'properties'" class="pdf-editor-dialog__body">
-            <dl class="pdf-editor-props">
-              <div><dt>{{ ui.panels.file }}</dt><dd>{{ displayFileName }}</dd></div>
-              <div><dt>{{ ui.panels.pageCount }}</dt><dd>{{ pageCount }}</dd></div>
-              <div><dt>Author</dt><dd>{{ props.annotationAuthor }}</dd></div>
-            </dl>
+
+          <div
+            v-if="zoomMenuOpen"
+            ref="zoomPopup"
+            class="pdf-editor-zoom-menu"
+            data-slot="select-popup"
+            role="listbox"
+            :aria-label="ui.toolbar.zoomLevel"
+            :style="zoomPopupStyle"
+          >
+            <button
+              v-for="option in zoomOptions"
+              :key="option.value"
+              type="button"
+              class="pdf-editor-zoom-menu__item"
+              role="option"
+              :aria-selected="zoomSelection === option.value"
+              @click="selectZoom(option.value)"
+            >
+              <span class="pdf-editor-zoom-menu__check">
+                <HugeIcon v-if="zoomSelection === option.value" :icon="Tick02Icon" class="pdf-editor-zoom-menu__tick" />
+              </span>
+              <span>{{ option.label }}</span>
+            </button>
           </div>
-          <div v-else class="pdf-editor-dialog__body">
-            <dl class="pdf-editor-props">
-              <div><dt><kbd>⌘</kbd> + <kbd>S</kbd></dt><dd>{{ ui.dialogs.download }}</dd></div>
-              <div><dt><kbd>⌘</kbd> + <kbd>P</kbd></dt><dd>{{ ui.dialogs.print }}</dd></div>
-              <div><dt><kbd>⌘</kbd> + <kbd>F</kbd></dt><dd>{{ ui.dialogs.search }}</dd></div>
-              <div><dt><kbd>Esc</kbd></dt><dd>Close panel</dd></div>
-            </dl>
-          </div>
-          <div class="pdf-editor-dialog__foot">
-            <OfficeButton size="sm" @click="dialog = null">Close</OfficeButton>
+
+          <div v-if="dialog" class="pdf-editor-dialog" role="dialog" aria-modal="true" :aria-label="dialog === 'properties' ? ui.dialogs.documentProperties : ui.dialogs.keyboardShortcuts">
+            <div class="pdf-editor-dialog__viewport">
+              <div class="pdf-editor-dialog__card" :class="{ 'pdf-editor-dialog__card--shortcuts': dialog === 'shortcuts' }">
+                <div class="pdf-editor-dialog__head">
+                  <div>
+                    <h2>{{ dialog === "properties" ? ui.dialogs.documentProperties : ui.dialogs.keyboardShortcuts }}</h2>
+                    <p v-if="dialog === 'properties'">{{ displayFileName }}</p>
+                  </div>
+                  <button type="button" class="pdf-editor-panel__close" :aria-label="ui.dialogs.close" @click="dialog = null">
+                    <HugeIcon :icon="Cancel01Icon" class="pdf-editor-icon" />
+                  </button>
+                </div>
+                <div v-if="dialog === 'properties'" class="pdf-editor-dialog__body">
+                  <section class="pdf-editor-dialog__section">
+                    <h3>{{ ui.dialogs.description }}</h3>
+                    <label v-for="field in [
+                      ['title', ui.dialogs.title],
+                      ['author', ui.dialogs.author],
+                      ['subject', ui.dialogs.subject],
+                      ['keywords', ui.dialogs.keywords],
+                      ['creator', ui.dialogs.creator],
+                      ['producer', ui.dialogs.producer],
+                    ]" :key="field[0]" class="pdf-editor-field">
+                      <span>{{ field[1] }}</span>
+                      <input v-model="metadata[field[0] as keyof typeof metadata]" type="text" />
+                    </label>
+                  </section>
+                  <section class="pdf-editor-dialog__section">
+                    <h3>{{ ui.dialogs.details }}</h3>
+                    <dl class="pdf-editor-details">
+                      <div><dt>{{ ui.dialogs.pages }}</dt><dd>{{ pageCount }}</dd></div>
+                      <div><dt>{{ ui.dialogs.pageSize }}</dt><dd>595 × 842 pt</dd></div>
+                      <div><dt>{{ ui.dialogs.created }}</dt><dd>Jan 1, 2000, 8:00 AM</dd></div>
+                      <div><dt>{{ ui.dialogs.modified }}</dt><dd>Jan 1, 2000, 8:00 AM</dd></div>
+                      <div><dt>{{ ui.dialogs.security }}</dt><dd>{{ ui.dialogs.noProtection }}</dd></div>
+                    </dl>
+                  </section>
+                </div>
+                <div v-else class="pdf-editor-dialog__body pdf-editor-dialog__body--shortcuts">
+                  <section v-for="group in [
+                    { title: ui.dialogs.groupDocument, rows: [
+                      ['Download', 'Ctrl+S'], ['Print', 'Ctrl+P'], ['Search', 'Ctrl+F'], ['Undo', 'Ctrl+Z'], ['Redo', 'Ctrl+Shift+Z'],
+                    ] },
+                    { title: ui.dialogs.groupView, rows: [
+                      ['Zoom in', 'Ctrl+='], ['Zoom out', 'Ctrl+-'], ['Fit page', 'Ctrl+0'], ['Hand tool', 'H'], ['Select tool', 'V'],
+                    ] },
+                    { title: ui.dialogs.groupEditing, rows: [
+                      [ui.dialogs.shortcutCancel, 'Esc'], [ui.dialogs.shortcutDelete, 'Delete'], [ui.dialogs.shortcutSelectAll, 'Ctrl+A'],
+                    ] },
+                  ]" :key="group.title" class="pdf-editor-dialog__section">
+                    <h3>{{ group.title }}</h3>
+                    <dl class="pdf-editor-shortcuts">
+                      <div v-for="row in group.rows" :key="row[0]"><dt>{{ row[0] }}</dt><dd><kbd>{{ row[1] }}</kbd></dd></div>
+                    </dl>
+                  </section>
+                </div>
+                <div class="pdf-editor-dialog__foot">
+                  <template v-if="dialog === 'properties'">
+                    <OfficeButton size="sm" variant="outline" @click="dialog = null">{{ ui.dialogs.cancel }}</OfficeButton>
+                    <OfficeButton size="sm" @click="dialog = null">{{ ui.dialogs.save }}</OfficeButton>
+                  </template>
+                  <OfficeButton v-else size="sm" @click="dialog = null">{{ ui.dialogs.done }}</OfficeButton>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </Teleport>
     </div>
   </div>
 </template>
@@ -1167,6 +1486,37 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
   margin: 0 6px;
 }
 
+.pdf-editor-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.pdf-editor-tooltip {
+  display: none;
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 50%;
+  z-index: 80;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 1px solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-popover);
+  color: var(--office-popover-foreground);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+  white-space: nowrap;
+  translate: -50% 0;
+  box-shadow:
+    0 1px 0 0 color-mix(in srgb, black 4%, transparent),
+    0 4px 6px -1px color-mix(in srgb, black 5%, transparent),
+    0 2px 4px -2px color-mix(in srgb, black 5%, transparent);
+}
+
+.pdf-editor-tooltip-wrap:has(:focus-visible) > .pdf-editor-tooltip {
+  display: block;
+}
+
 .pdf-editor-page {
   display: flex;
   align-items: center;
@@ -1193,17 +1543,25 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
   cursor: text;
 }
 
+.pdf-editor-page__input:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 1px var(--office-background),
+    0 0 0 3px var(--office-ring);
+}
+
 .pdf-editor-page__input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
+  width: 56px;
+  min-width: 56px;
+  height: 32px;
+  margin: 0 4px;
   padding: 0;
   border: 0;
+  border-radius: var(--office-radius-md);
   background: transparent;
-  color: transparent;
+  color: var(--office-foreground);
   font: inherit;
+  font-size: var(--office-text-base);
   text-align: center;
   appearance: textfield;
   cursor: text;
@@ -1216,7 +1574,8 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
 }
 
 @media (min-width: 640px) {
-  .pdf-editor-page__button {
+  .pdf-editor-page__button,
+  .pdf-editor-page__input {
     height: 28px;
     font-size: var(--office-text-sm);
   }
@@ -1339,29 +1698,61 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
   display: inline-flex;
 }
 
-.pdf-editor-popover {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
+.pdf-editor-portal {
+  position: fixed;
+  inset: 0;
   z-index: 50;
+  pointer-events: none;
+}
+
+.pdf-editor-search,
+.pdf-editor-menu,
+.pdf-editor-zoom-menu {
+  position: fixed;
+  z-index: 70;
+  box-sizing: border-box;
   border: 1px solid var(--office-border);
   border-radius: var(--office-radius-lg);
   background: var(--office-popover);
+  background-clip: padding-box;
   color: var(--office-popover-foreground);
-  box-shadow: var(--office-shadow-md);
+  box-shadow:
+    0 0 0 0 transparent,
+    0 0 0 0 transparent,
+    0 0 0 0 transparent,
+    0 0 0 0 transparent,
+    0 4px 6px -1px color-mix(in srgb, black 5%, transparent),
+    0 2px 4px -2px color-mix(in srgb, black 5%, transparent);
+  pointer-events: auto;
+}
+
+.pdf-editor-search::before,
+.pdf-editor-menu::before,
+.pdf-editor-zoom-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--office-radius-lg) - 1px);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, black 4%, transparent);
+  pointer-events: none;
 }
 
 .pdf-editor-search {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: 288px;
-  max-width: calc(100vw - 24px);
-  padding: 8px;
+  gap: 12px;
+  padding: 14px;
+}
+
+.pdf-editor-search__input:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 1px var(--office-background),
+    0 0 0 3px var(--office-ring);
 }
 
 .pdf-editor-search__input {
-  height: 28px;
+  height: 32px;
   padding: 0 9px;
   border: 1px solid var(--office-input);
   border-radius: var(--office-radius-md);
@@ -1374,27 +1765,58 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
 .pdf-editor-search__row {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: space-between;
+  gap: 8px;
+  height: 28px;
 }
 
 .pdf-editor-search__result {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--office-muted-foreground);
   font-size: var(--office-text-xs);
 }
 
+.pdf-editor-search__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.pdf-editor-search__icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--office-input);
+  border-radius: var(--office-radius-md);
+  background: var(--office-background);
+  color: var(--office-foreground);
+  cursor: pointer;
+}
+
+.pdf-editor-search__icon:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .pdf-editor-menu {
   display: flex;
-  width: 240px;
   flex-direction: column;
   padding: 4px;
 }
 
 .pdf-editor-menu__label {
+  display: flex;
+  height: 28px;
+  align-items: center;
   overflow: hidden;
-  padding: 6px 8px;
+  padding: 0 8px;
   color: var(--office-muted-foreground);
   font-size: var(--office-text-xs);
   text-overflow: ellipsis;
@@ -1403,16 +1825,19 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
 
 .pdf-editor-menu__item {
   display: flex;
+  height: 28px;
+  flex: none;
   align-items: center;
   gap: 8px;
   border: 0;
-  border-radius: var(--office-radius-md);
+  border-radius: var(--office-radius-sm);
   background: transparent;
-  padding: 6px 8px;
+  padding: 0 8px;
   color: var(--office-foreground);
   font: inherit;
   font-size: var(--office-text-sm);
   text-align: start;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1425,10 +1850,109 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
   opacity: 0.5;
 }
 
+.pdf-editor-menu__icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  opacity: 0.8;
+}
+
+.pdf-editor-menu__item kbd {
+  margin-inline-start: auto;
+  color: var(--office-muted-foreground);
+  font-family: inherit;
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-menu__item--radio {
+  gap: 8px;
+}
+
+.pdf-editor-menu__radio {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border: 1px solid color-mix(in oklab, var(--office-muted-foreground) 55%, transparent);
+  border-radius: var(--office-radius-full);
+}
+
 .pdf-editor-menu__sep {
   height: 1px;
+  flex: none;
   margin: 4px -4px;
   background: var(--office-border);
+}
+
+.pdf-editor-zoom-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+}
+
+.pdf-editor-zoom-menu__item {
+  display: flex;
+  height: 28px;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: var(--office-radius-sm);
+  background: transparent;
+  padding: 0 8px;
+  color: var(--office-foreground);
+  font: inherit;
+  font-size: var(--office-text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+.pdf-editor-zoom-menu__item[aria-selected="true"] {
+  background: var(--office-accent);
+}
+
+.pdf-editor-zoom-menu__check {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf-editor-zoom-menu__tick {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 639px) {
+  .pdf-editor-search {
+    padding: 14px;
+  }
+
+  .pdf-editor-search__input {
+    height: 40px;
+  }
+
+  .pdf-editor-menu__label,
+  .pdf-editor-menu__label--page {
+    height: 28px;
+  }
+
+  .pdf-editor-menu__item {
+    height: auto;
+    min-height: 32px;
+    padding-block: 4px;
+    line-height: var(--office-leading-base);
+    white-space: normal;
+  }
+
+  .pdf-editor-menu__item > span {
+    max-inline-size: 160px;
+  }
+
+  .pdf-editor-zoom-menu__item {
+    height: 32px;
+  }
 }
 
 /* ── Ribbon ────────────────────────────────────────────────────────────── */
@@ -1600,17 +2124,52 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
   border-left: 1px solid var(--office-border);
 }
 
+@media (max-width: 639px) {
+  .pdf-editor__side--right {
+    width: 335px;
+  }
+
+  .pdf-editor-panel__tabs {
+    min-height: 41px;
+  }
+
+  .pdf-editor-panel__tab--icon,
+  .pdf-editor-panel__close {
+    width: 32px;
+    height: 32px;
+  }
+}
+
 .pdf-editor-panel__tabs {
   display: flex;
-  min-height: 40px;
+  min-height: 37px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  border-bottom: 1px solid var(--office-border);
+  padding: 4px 6px;
+}
+
+.pdf-editor-panel__tab-list {
+  display: flex;
+  min-width: 0;
   align-items: center;
   gap: 2px;
-  border-bottom: 1px solid var(--office-border);
-  padding: 0 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.pdf-editor-panel__tab-list::-webkit-scrollbar {
+  display: none;
 }
 
 .pdf-editor-panel__tab {
+  display: inline-flex;
   height: 28px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
   border: 1px solid transparent;
   border-radius: var(--office-radius-md);
   background: transparent;
@@ -1619,6 +2178,11 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
   font: inherit;
   font-size: var(--office-text-sm);
   cursor: pointer;
+}
+
+.pdf-editor-panel__tab--icon {
+  width: 28px;
+  padding: 0;
 }
 
 .pdf-editor-panel__tab[data-active="true"] {
@@ -1647,6 +2211,20 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
   padding: 12px;
 }
 
+.pdf-editor-panel__body--empty {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.pdf-editor-panel__body--thumbnails {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 30px 16px 16px;
+}
+
 .pdf-editor-panel__hint {
   margin: 0 0 12px;
   color: var(--office-muted-foreground);
@@ -1655,35 +2233,185 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
 
 .pdf-editor-thumb {
   display: flex;
-  width: 100%;
+  width: 124px;
+  height: 170px;
+  flex: none;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  border: 1px solid transparent;
+  justify-content: space-between;
+  gap: 0;
+  border: 0;
   border-radius: var(--office-radius-md);
   background: transparent;
-  padding: 6px;
-  cursor: pointer;
+  padding: 0 8px;
+  color: var(--office-muted-foreground);
+  font: inherit;
+  font-size: var(--office-text-xs);
+  cursor: default;
+}
+
+.pdf-editor-thumb:hover,
+.pdf-editor-thumb[data-active="true"] {
+  background: var(--office-sidebar-accent);
 }
 
 .pdf-editor-thumb[data-active="true"] {
-  border-color: var(--office-ring);
+  color: var(--office-foreground);
 }
 
-.pdf-editor-thumb__box {
-  display: grid;
+.pdf-editor-thumb__image {
+  display: flex;
+  width: 108px;
+  height: 146px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--office-radius-md);
+}
+
+.pdf-editor-thumb__image img {
+  display: block;
   width: 92px;
-  height: 120px;
-  place-items: center;
-  border: 1px solid var(--office-border);
+  height: 130px;
+  border-radius: var(--office-radius-sm);
+  object-fit: contain;
+}
+
+.pdf-editor-thumb__placeholder {
+  display: block;
+  width: 92px;
+  height: 130px;
+  border-radius: var(--office-radius-sm);
   background: var(--office-background);
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
 }
 
 .pdf-editor-thumb__label {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--office-leading-xs);
+}
+
+.pdf-editor-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.pdf-editor-empty__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: var(--office-radius-full);
+  background: var(--office-muted);
+  color: var(--office-muted-foreground);
+}
+
+.pdf-editor-empty__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pdf-editor-empty strong {
+  color: var(--office-foreground);
+  font-size: var(--office-text-sm);
+  font-weight: 500;
+}
+
+.pdf-editor-empty p {
+  max-width: 224px;
+  margin: 0;
   color: var(--office-muted-foreground);
   font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+}
+
+.pdf-editor-panel__action {
+  flex: none;
+  border-bottom: 1px solid var(--office-border);
+  padding: 8px 12px;
+}
+
+.pdf-editor-panel__action-button {
+  width: 100%;
+}
+
+.pdf-editor-panel__body--signatures,
+.pdf-editor-panel__body--forms {
+  padding: 0;
+}
+
+.pdf-editor-panel__body--forms {
+  display: block;
+}
+
+.pdf-editor-panel__action--row {
+  display: flex;
+  height: 40px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.pdf-editor-panel__action--row .office-button {
+  height: 24px;
+  min-height: 24px;
+  padding-inline: 8px;
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-design-mode {
+  display: flex;
+  height: 70px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 8px;
+  overflow: hidden;
+  padding: 8px 12px;
+}
+
+.pdf-editor-design-mode strong {
+  font-size: var(--office-text-sm);
+  font-weight: 500;
+}
+
+.pdf-editor-design-mode p {
+  margin: 2px 0 0;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+}
+
+.pdf-editor-switch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  flex: none;
+  border: 1px solid var(--office-border);
+  border-radius: var(--office-radius-full);
+  background: var(--office-muted);
+}
+
+.pdf-editor-switch::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--office-radius-full);
+  background: var(--office-background);
+  box-shadow: 0 1px 2px 0 color-mix(in srgb, black 12%, transparent);
 }
 
 .pdf-editor-props {
@@ -1734,47 +2462,250 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string }[] = [
   font-size: var(--office-text-xs);
 }
 
+@media (max-width: 639px) {
+  .pdf-editor-panel__tabs {
+    min-height: 41px;
+  }
+
+  .pdf-editor-panel__tab--icon,
+  .pdf-editor-panel__close {
+    width: 32px;
+    height: 32px;
+  }
+}
+
 .pdf-editor-dialog {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 90;
+  background: color-mix(in srgb, black 32%, transparent);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+
+.pdf-editor-dialog__viewport {
   display: grid;
-  place-items: center;
-  background: color-mix(in oklab, black 32%, transparent);
+  width: 100%;
+  height: 100%;
+  grid-template-rows: 1fr auto 3fr;
+  justify-items: center;
+  box-sizing: border-box;
   padding: 16px;
 }
 
 .pdf-editor-dialog__card {
-  width: min(420px, 100%);
+  display: flex;
+  width: 512px;
+  height: 699px;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  grid-row: 2;
   overflow: hidden;
   border: 1px solid var(--office-border);
-  border-radius: var(--office-radius-lg);
+  border-radius: var(--office-radius-xl);
   background: var(--office-popover);
-  box-shadow: var(--office-shadow-lg);
+  box-shadow:
+    0 1px 0 0 color-mix(in srgb, black 4%, transparent),
+    0 10px 15px -3px color-mix(in srgb, black 10%, transparent),
+    0 4px 6px -4px color-mix(in srgb, black 10%, transparent);
+}
+
+.pdf-editor-dialog__card--shortcuts {
+  width: 448px;
+  height: 670px;
+  max-width: 100%;
 }
 
 .pdf-editor-dialog__head {
   display: flex;
-  align-items: center;
+  flex: none;
+  align-items: flex-start;
   justify-content: space-between;
-  border-bottom: 1px solid var(--office-border);
-  padding: 12px 16px;
+  gap: 12px;
+  padding: 16px 24px;
 }
 
 .pdf-editor-dialog__head h2 {
   margin: 0;
-  font-size: var(--office-text-sm);
-  font-weight: 600;
+  color: var(--office-foreground);
+  font-size: var(--office-text-base);
+  font-weight: 500;
+  line-height: var(--office-leading-sm);
+}
+
+.pdf-editor-dialog__head p {
+  margin: 4px 0 0;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
 }
 
 .pdf-editor-dialog__body {
-  padding: 16px;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  overflow: auto;
+  padding: 0 24px 12px;
+}
+
+.pdf-editor-dialog__body--shortcuts {
+  gap: 16px;
+}
+
+.pdf-editor-dialog__section h3 {
+  margin: 0 0 8px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+  font-weight: 500;
+}
+
+.pdf-editor-dialog__body--shortcuts .pdf-editor-dialog__section {
+  gap: 8px;
+}
+
+.pdf-editor-dialog__body--shortcuts .pdf-editor-dialog__section h3 {
+  margin-block-end: 0;
+}
+
+.pdf-editor-dialog__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pdf-editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-field input {
+  width: 100%;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--office-input);
+  border-radius: var(--office-radius-md);
+  background: var(--office-background);
+  color: var(--office-foreground);
+  font: inherit;
+  font-size: var(--office-text-sm);
+}
+
+.pdf-editor-details,
+.pdf-editor-shortcuts {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-details > div,
+.pdf-editor-shortcuts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pdf-editor-details dt {
+  width: 72px;
+  flex: none;
+  color: var(--office-muted-foreground);
+}
+
+.pdf-editor-details dd {
+  margin: 0;
+  flex: 1;
+}
+
+.pdf-editor-shortcuts {
+  border: 1px solid var(--office-border);
+  border-radius: var(--office-radius-lg);
+}
+
+.pdf-editor-shortcuts > div {
+  height: 28px;
+  border-bottom: 1px solid var(--office-border);
+  padding: 0 12px;
+  font-size: var(--office-text-sm);
+  line-height: var(--office-leading-sm);
+}
+
+.pdf-editor-shortcuts > div:last-child {
+  border-bottom: 0;
+}
+
+.pdf-editor-shortcuts dt {
+  margin: 0;
+}
+
+.pdf-editor-shortcuts dd {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+}
+
+.pdf-editor-shortcuts kbd {
+  display: inline-flex;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--office-radius-sm);
+  background: var(--office-muted);
+  padding: 0 4px;
+  font-family: inherit;
+  font-size: var(--office-text-xs);
 }
 
 .pdf-editor-dialog__foot {
   display: flex;
+  flex: none;
   justify-content: flex-end;
+  gap: 8px;
   border-top: 1px solid var(--office-border);
   padding: 8px 16px;
+}
+
+.pdf-editor-dialog__card--shortcuts .pdf-editor-dialog__foot {
+  border-top: 0;
+}
+
+@media (max-width: 639px) {
+  .pdf-editor-dialog__viewport {
+    grid-template-rows: 1fr auto;
+    padding: 0;
+    padding-top: 48px;
+  }
+
+  .pdf-editor-dialog__card {
+    width: 100%;
+    height: calc(100dvh - 70px);
+    max-width: none;
+    max-height: calc(100dvh - 70px);
+    border-inline: 0;
+    border-bottom: 0;
+    border-radius: 0;
+  }
+
+  .pdf-editor-dialog__card--shortcuts {
+    height: calc(100dvh - 167px);
+    max-height: calc(100dvh - 167px);
+  }
+
+  .pdf-editor-dialog__foot {
+    flex-direction: column-reverse;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .pdf-editor-dialog__foot .office-button {
+    width: 100%;
+  }
 }
 </style>

@@ -176,6 +176,22 @@ inline；状态栏 32px；coarse pointer 下 10 个可见控件均 ≥44px。
 L2 `/pdf-editor` 与参考路由的 chrome/geometry/console 门禁见
 [`docs/design/pdf-editor-route-parity-250.md`](../design/pdf-editor-route-parity-250.md)。
 
+### `PdfEditor` chrome（#287）
+
+- Search 与 More 通过 body portal + fixed 定位渲染，不再被 toolbar 的横向
+  scroller 裁剪；搜索 288×102/110，More 240×494/598，包含完整文件菜单、
+  Page layout 单选项和 Keyboard shortcuts。
+- Zoom 改为页面内 listbox：Fit page / Fit width / Automatic + 9 个 preset，
+  当前非 preset 值追加在末尾；弹出层 123×374 / 134×426。
+- 左栏使用 icon tabs 和 `PdfViewer` 暴露的真实页面缩略图（124×170 卡、
+  108×146 图片井、182px 行距）；右栏使用 icon tabs，Properties 显示
+  “Nothing selected” 空态，Sign/Forms/Redact 使用对应动作/空态。
+- Properties/shortcuts 为 body portal 对话框：512×699 / 448×670，390 下
+  满宽贴底并纵向排列 footer 按钮。
+- 页码按钮切换到内联输入，aria-label 含当前页；输入获得参考 focus ring。
+- 14 状态矩阵全部 6/6 same-size；默认状态 0% changed pixels。证据：
+  [implementation-287.md](../testing/pdf-editor-study/implementation-287.md)。
+
 ## 7. 验证
 
 ```bash
