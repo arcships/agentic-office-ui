@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
 
 import { defineConfig } from "vite";
@@ -8,6 +9,14 @@ import vue from "@vitejs/plugin-vue";
 const require = createRequire(import.meta.url);
 const here = fileURLToPath(new URL(".", import.meta.url));
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
+
+// One HTML entry per harness page, so study routes are one file and not a
+// build-config edit.
+const htmlEntries = Object.fromEntries(
+  readdirSync(here)
+    .filter((file) => file.endsWith(".html"))
+    .map((file) => [path.basename(file, ".html"), path.join(here, file)]),
+);
 
 /**
  * The comparison app imports @arcships/vue-ui and @arcships/vue-pdf sources
@@ -47,6 +56,9 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     target: "chrome120",
+    rollupOptions: {
+      input: htmlEntries,
+    },
     // Keep CSS colour functions (oklch / color-mix) verbatim. The parity gate
     // compares computed colours with the reference page; colour minification
     // rewrites them to 8-bit hex and adds a channel delta on large fills.

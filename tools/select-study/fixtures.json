@@ -1,0 +1,74 @@
+{
+  "formats": {
+    "label": "Document format",
+    "value": "Word document",
+    "placeholder": "Choose a format",
+    "groups": [
+      {
+        "label": "Documents",
+        "options": [
+          { "value": "word", "label": "Word document" },
+          { "value": "pdf", "label": "PDF" },
+          { "value": "slides", "label": "Presentation" },
+          { "value": "xlsx", "label": "Spreadsheet" },
+          { "value": "csv", "label": "CSV" }
+        ]
+      },
+      {
+        "label": "Other",
+        "options": [
+          { "value": "md", "label": "Markdown" },
+          { "value": "txt", "label": "Plain text" },
+          { "value": "rtf", "label": "Rich text" },
+          { "value": "epub", "label": "EPUB" },
+          { "value": "html", "label": "HTML" },
+          { "value": "latex", "label": "LaTeX" },
+          { "value": "legacy", "label": "Legacy format", "disabled": true }
+        ]
+      }
+    ]
+  },
+  "fonts": {
+    "label": "Font family",
+    "value": "Geist",
+    "placeholder": "Choose a font",
+    "options": [
+      "Geist",
+      "Geist Mono",
+      "Inter",
+      "Roboto",
+      "Open Sans",
+      "Lato",
+      "Montserrat",
+      "Source Sans 3",
+      "IBM Plex Sans",
+      "IBM Plex Serif",
+      "IBM Plex Mono",
+      "Noto Sans",
+      "Noto Serif",
+      "Noto Sans SC",
+      "Noto Serif SC",
+      "Noto Sans JP",
+      "Noto Sans KR",
+      "Source Han Sans",
+      "Source Han Serif",
+      "Helvetica Neue",
+      "Arial",
+      "Times New Roman",
+      "Georgia",
+      "Garamond",
+      "Palatino",
+      "Cambria",
+      "Calibri",
+      "Segoe UI",
+      "SF Pro Text",
+      "Menlo",
+      "Monaco",
+      "JetBrains Mono",
+      "Fira Code",
+      "Cascadia Code",
+      "Courier New",
+      "Liberation Serif"
+    ]
+  }
+}
