@@ -16,6 +16,7 @@ export type {
   ViewerKeyMode,
 } from "../../../../packages/vue-ui/src/composables/viewer-keys";
 export { FILE_DROP_OUTLINE, useFileDrop } from "../../../../packages/vue-ui/src/composables/file-drop";
+export { resolveOfficeMenuKeyCommand } from "../../../../packages/vue-ui/src/composables/office-menu-keyboard";
 
 export { default as OfficeButton } from "../../../../packages/vue-ui/src/components/ui/OfficeButton.vue";
 export { default as OfficeIconButton } from "../../../../packages/vue-ui/src/components/ui/OfficeIconButton.vue";
@@ -41,6 +42,7 @@ export { default as OfficeEmptyState } from "../../../../packages/vue-ui/src/com
 export { default as OfficeErrorState } from "../../../../packages/vue-ui/src/components/chrome/OfficeErrorState.vue";
 export { default as OfficeLoadingState } from "../../../../packages/vue-ui/src/components/chrome/OfficeLoadingState.vue";
 export { default as OfficeStatusBar } from "../../../../packages/vue-ui/src/components/chrome/OfficeStatusBar.vue";
+export { default as OfficeLiveStatus } from "../../../../packages/vue-ui/src/components/OfficeLiveStatus.vue";
 export { default as DocumentViewerSidebar } from "../../../../packages/vue-ui/src/components/chrome/DocumentViewerSidebar.vue";
 export { default as DocumentViewerSidebarSkeleton } from "../../../../packages/vue-ui/src/components/chrome/DocumentViewerSidebarSkeleton.vue";
 export { default as FileThumbnail } from "../../../../packages/vue-ui/src/components/FileThumbnail.vue";

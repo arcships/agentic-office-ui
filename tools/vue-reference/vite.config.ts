@@ -45,6 +45,12 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./src/shims/vue-ui.ts", import.meta.url)),
       },
       {
+        find: "@arcships/docx-core",
+        replacement: fileURLToPath(
+          new URL("../../packages/docx-core/src/index.ts", import.meta.url),
+        ),
+      },
+      {
         find: "@arcships/office-interaction",
         replacement: fileURLToPath(
           new URL("../../packages/office-interaction/src/index.ts", import.meta.url),

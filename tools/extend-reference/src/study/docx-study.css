@@ -1,0 +1,17 @@
+.docx-study-surface {
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--background);
+}
+
+.docx-study-stage {
+  width: 1200px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.docx-study-editor {
+  height: 702px;
+  overflow: hidden;
+}
