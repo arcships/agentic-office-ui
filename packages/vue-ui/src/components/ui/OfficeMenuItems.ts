@@ -265,6 +265,13 @@ function renderEntry(
           () => h(parts.ItemIndicator, null, () => h(OfficeIcon, { name: "check" })),
         ),
         renderIcon(entry),
+        entry.swatchColor
+          ? h("span", {
+              class: "office-menu__item-swatch",
+              style: { backgroundColor: entry.swatchColor },
+              "aria-hidden": "true",
+            })
+          : null,
         h("span", { class: "office-menu__item-label" }, entry.label),
         entry.shortcut
           ? h("span", { class: "office-menu__item-shortcut" }, entry.shortcut)

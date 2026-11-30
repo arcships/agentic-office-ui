@@ -1,5 +1,8 @@
 # DOCX editor chrome — subject gap report (issue #277)
 
+> Historical study baseline. The #279 implementation supersedes the subject
+> deltas below; see [implementation-279.md](implementation-279.md).
+
 Reference: upstream `DocxEditorToolbar` in
 `tools/extend-reference/src/upstream/components/extend/docx-editor.tsx:938-1869`,
 full editor route with the 9-page fixture.

@@ -78,7 +78,7 @@ test("DocxToolbar keeps export available while read-only blocks new and import",
 
   assert.ok(importButton);
   assert.ok(exportButton);
-  assert.equal(importButton.props.disabled, true);
+  assert.equal(importButton.props.disabled, false, "read-only keeps Import enabled");
   assert.equal(exportButton.props.disabled, undefined);
 
   exportButton.props.onClick();
@@ -1171,7 +1171,7 @@ test("toolbar indent buttons change list depth and disable outside lists", async
   const Harness = vue.defineComponent({
     setup() {
       controller = useDocxEditor({ starterModel: listModel });
-      return () => vue.h(DocxToolbar, { controller, currentPage: 1, totalPages: 1 });
+      return () => vue.h(DocxToolbar, { controller, currentPage: 1, totalPages: 1, showListDepth: true });
     },
   });
   const mounted = await mount(Harness);

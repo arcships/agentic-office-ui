@@ -17,6 +17,7 @@ Study tooling only. No product implementation.
 | `../../docs/testing/docx-editor-learning-277.md` | corpus, passes, state graph, old-audit report, unknowns |
 | `../../docs/testing/docx-editor-study/spec.md` | semantic tree, constraints, states, subject mapping |
 | `../../docs/testing/docx-editor-study/gap-report.md` | measured deltas, old-audit gaps |
+| `../../docs/testing/docx-editor-study/implementation-279.md` | #279 product implementation and after-metrics |
 | `../../docs/testing/docx-editor-study/captures/` | 150 captures + comparison sheets + logs |
 
 ## Routes
@@ -59,7 +60,8 @@ States: `default`, `focus`, `style-open`, `style-preview`, `font-open`,
 `find-open`.
 
 - Reference: 14 states (no `page-setup-dialog`, no `find-open`).
-- Subject: 8 states (no Select/menu/color open states; those are native).
+- Subject: all 16 states; the Select/menu/ColorPicker surfaces are page-rendered
+  since #279, and page setup/find/style preview are host opt-ins.
 - Spec: 3 states (`default`, `focus`, `read-only`).
 
 The host page's `DocxEditorPage` extras (Find, Display for review, Accept/Reject

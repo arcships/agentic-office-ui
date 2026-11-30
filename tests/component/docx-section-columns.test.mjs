@@ -199,7 +199,7 @@ async function mountEditor(model, layoutOptions) {
       controller = useDocxEditor({ starterModel: model });
       return () =>
         vue.h("div", [
-          vue.h(DocxToolbar, { controller }),
+          vue.h(DocxToolbar, { controller, showColumnControls: true }),
           vue.h(DocxViewerRoot, {
             model: controller.model,
             controller,

@@ -153,7 +153,7 @@ async function mountEditor(model) {
       controller = useDocxEditor({ starterModel: model });
       return () =>
         vue.h("div", [
-          vue.h(DocxToolbar, { controller }),
+          vue.h(DocxToolbar, { controller, showPageSetup: true }),
           vue.h(DocxViewerRoot, {
             model: controller.model,
             controller,
@@ -446,7 +446,7 @@ test("the header band and dialog use the message catalog", async () => {
         const controller = useDocxEditor({ starterModel: modelWithHeader(45) });
         return () =>
           vue.h("div", [
-            vue.h(DocxToolbar, { controller }),
+            vue.h(DocxToolbar, { controller, showPageSetup: true }),
             vue.h(DocxViewerRoot, {
               model: controller.model,
               controller,

@@ -5,8 +5,22 @@
   "exemptDependencies": [],
   "entries": [
     {
+      "file": "packages/vue-docx/src/components/DocxToolbar.vue",
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
+      "track": "office-chrome",
+      "surface": "docx-toolbar",
+      "upstreamSource": "tools/extend-reference/src/upstream/components/extend/docx-editor.tsx",
+      "issue": "#279",
+      "reason": "The editor app bar and format row use the pinned DocxEditorToolbar Hugeicons (Comment01, FileDiff, EditOff, text toggles, align/list, border, insert and zoom glyphs); replacing them with Lucide changes the chrome stroke geometry measured by the study replay.",
+      "reviewBy": "2027-05-21"
+    },
+    {
       "file": "packages/vue-docx/src/components/DocxViewerToolbar.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "office-chrome",
       "surface": "docx-toolbar",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/docx-toolbar.tsx",
@@ -16,7 +30,9 @@
     },
     {
       "file": "packages/vue-pdf/src/components/PdfEditor.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "office-chrome",
       "surface": "pdf-toolbar",
       "upstreamSource": "tools/extend-reference/src/upstream/components/extend/pdf-editor.tsx",
@@ -26,7 +42,9 @@
     },
     {
       "file": "packages/vue-pdf/src/components/PdfViewerToolbar.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "office-chrome",
       "surface": "pdf-toolbar",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/pdf-toolbar.tsx",
@@ -36,7 +54,9 @@
     },
     {
       "file": "packages/vue-pptx/src/PptxViewerToolbar.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "office-chrome",
       "surface": "pptx-toolbar",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/pptx-toolbar.tsx",
@@ -46,7 +66,9 @@
     },
     {
       "file": "packages/vue-ui/src/components/BoundingBoxCitations.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "extend-parity",
       "surface": "bounding-box-citations",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/bounding-box-citations.tsx",
@@ -56,7 +78,9 @@
     },
     {
       "file": "packages/vue-ui/src/components/DocumentSplits.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "extend-parity",
       "surface": "document-splits",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/document-splits.tsx",
@@ -66,7 +90,9 @@
     },
     {
       "file": "packages/vue-ui/src/components/ESignatureFields.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "extend-parity",
       "surface": "e-signature",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/signature-fields.tsx",
@@ -76,7 +102,9 @@
     },
     {
       "file": "packages/vue-ui/src/components/FileThumbnail.vue",
-      "iconPackages": ["@lucide/vue"],
+      "iconPackages": [
+        "@lucide/vue"
+      ],
       "track": "default-adapter",
       "issue": "#180",
       "reason": "历史直连：文件类型 glyph 用了 7 个不在 OFFICE_ICONS 的 Lucide 图标（file-archive/audio/image/spreadsheet/video 等）。迁到注册表需要新增 5 个注册名，登记为显式例外；新代码仍然只能走 OFFICE_ICONS。",
@@ -84,7 +112,9 @@
     },
     {
       "file": "packages/vue-ui/src/components/FileUpload.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "extend-parity",
       "surface": "file-upload",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/file-upload.tsx",
@@ -94,7 +124,9 @@
     },
     {
       "file": "packages/vue-ui/src/components/LayoutBlocks.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "extend-parity",
       "surface": "layout-blocks",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/layout-blocks-panel.tsx",
@@ -104,7 +136,9 @@
     },
     {
       "file": "packages/vue-ui/src/components/SignaturePad.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "extend-parity",
       "surface": "e-signature",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/signature-fields.tsx",
@@ -114,7 +148,9 @@
     },
     {
       "file": "packages/vue-ui/src/icons.ts",
-      "iconPackages": ["@lucide/vue"],
+      "iconPackages": [
+        "@lucide/vue"
+      ],
       "track": "default-adapter",
       "issue": "#180",
       "reason": "唯一允许直连 @lucide/vue 的适配层：新增 Lucide 图标只在这里做命名导入并登记进 OFFICE_ICONS，其他文件通过 <OfficeIcon name=\"...\"> 使用，消费者 bundle 只带注册表里的图标。",
@@ -122,7 +158,9 @@
     },
     {
       "file": "packages/vue-xlsx/src/components/XlsxEditorRibbon.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "office-chrome",
       "surface": "xlsx-ribbon",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/xlsx-ribbon.tsx",
@@ -132,7 +170,9 @@
     },
     {
       "file": "packages/vue-xlsx/src/components/XlsxRibbon.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "office-chrome",
       "surface": "xlsx-ribbon",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/xlsx-ribbon.tsx",
@@ -142,7 +182,9 @@
     },
     {
       "file": "packages/vue-xlsx/src/components/XlsxToolbar.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "office-chrome",
       "surface": "xlsx-toolbar",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx",
@@ -152,7 +194,9 @@
     },
     {
       "file": "packages/vue-xlsx/src/components/XlsxZoomCluster.vue",
-      "iconPackages": ["@hugeicons/core-free-icons"],
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
       "track": "office-chrome",
       "surface": "xlsx-toolbar",
       "upstreamSource": "tools/extend-reference/src/vendor/extend/xlsx-toolbar.tsx",

@@ -352,6 +352,7 @@ test("the toolbar exposes a new-comment action that follows the selection", asyn
           zoom: 100,
           currentPage: 1,
           totalPages: 1,
+          showCommentTools: true,
         });
     },
   });

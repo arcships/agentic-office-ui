@@ -1,6 +1,12 @@
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
+// Reka's forwarded refs test `instanceof Element`; the DOM-free renderer has
+// no browser globals, so feature checks need the same empty constructor the
+// other component suites install.
+if (globalThis.Element === undefined) globalThis.Element = class Element {};
+if (globalThis.DocumentFragment === undefined) globalThis.DocumentFragment = class DocumentFragment {};
+
 const requireFromDemo = createRequire(
   new URL("../../apps/demo/package.json", import.meta.url),
 );

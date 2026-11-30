@@ -1,6 +1,7 @@
 # DOCX editor chrome learning — #277 Phase 2
 
-Status: **study complete for the DOCX editor chrome; no product change.**
+Status: **study complete for the DOCX editor chrome; implemented in #279**
+([implementation-279.md](docx-editor-study/implementation-279.md)).
 Worktree `/tmp/b277`, branch `study/277-docx-editor-chrome`, base `2be94d4f`.
 
 Follows the #264 method used by the Select/XLSX/Tabs pilots.

@@ -1328,10 +1328,16 @@ function pageWrapperStyle(entry: VisiblePageEntry): Record<string, string | numb
   const offsetPx = row && position >= 0
     ? Math.round(row.pageLeftsPx[position] + row.pageWidthsPx[position] / 2 - row.widthPx / 2)
     : 0
+  // When the paper is wider than the scroll viewport, the reference centres
+  // it on the viewport (negative overflow), not on the min-width spacer.
+  const spacerWidthPx = Math.max(containerWidth.value, viewLayout.value.maxRowWidthPx + PAGE_SIDE_PADDING)
+  const viewportClientWidthPx = containerWidth.value + 32
+  const centeringDeltaPx = Math.round((viewportClientWidthPx - spacerWidthPx) / 2 - 16)
+  const leftPx = offsetPx + centeringDeltaPx
   return {
     position: "absolute",
     top: `${Math.max(0, entry.topPx - PAGE_TOP_PADDING)}px`,
-    left: offsetPx === 0 ? "50%" : `calc(50% + ${offsetPx}px)`,
+    left: leftPx === 0 ? "50%" : `calc(50% + ${leftPx}px)`,
     transform: "translateX(-50%)",
     height: `${entry.heightPx}px`,
     width: `${entry.pageWidthPx * zoomFactor.value + gutterVisualWidthPx.value}px`,

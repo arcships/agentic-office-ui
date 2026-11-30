@@ -132,8 +132,7 @@ test("DOCX editor follows dark mode and prints every page", () => {
   assertPrintRule(editor, ".docx-toolbar-shell", "DOCX editor toolbar");
 
   assert.match(toolbar, /docx-toolbar-shell--dark/, "DOCX toolbar must support a dark shell");
-  assert.match(toolbar, /@container docx-shell \(max-width: 900px\)/);
-  assert.match(toolbar, /@container docx-shell \(max-width: 560px\)/);
+  assert.match(toolbar, /@container docx-shell \(max-width: 639px\)/);
   assert.doesNotMatch(toolbar, /@media \(max-width: (?:900|560)px\)/);
 
   assert.match(thumbnailPanel, /docx-thumbnail-panel--dark/);
