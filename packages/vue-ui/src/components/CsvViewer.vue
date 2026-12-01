@@ -21,10 +21,6 @@ import {
   Upload01Icon,
 } from "@hugeicons/core-free-icons"
 import { formatOfficeMessage } from "@arcships/office-interaction"
-import {
-  mountCsvGlideGrid,
-  type CsvGlideHandle,
-} from "../csv-glide"
 import type { OfficeMenuEntry } from "./ui/types"
 import type { OfficeSearchStatus } from "./chrome/types"
 import {
@@ -99,7 +95,7 @@ const m = provideOfficeUiMessages(
 
 const ZOOM_OPTIONS = [75, 100, 125, 150, 200]
 const BASE_ROW_HEIGHT = 34
-const BASE_HEADER_HEIGHT = 36
+const BASE_HEADER_HEIGHT = 37
 const BASE_ZOOM = 100
 
 const emptyParse = (): CsvParseResult => ({
@@ -118,28 +114,10 @@ const isReading = ref(false)
 const zoom = ref(BASE_ZOOM)
 const scrollTop = ref(0)
 const viewportHeight = ref(560)
+const viewportWidth = ref(1200)
 const selectedCell = ref<{ row: number; col: number } | null>(null)
 const viewportRef = ref<HTMLElement | null>(null)
-const glideContainer = ref<HTMLElement | null>(null)
-const glideHandle = ref<CsvGlideHandle | null>(null)
-const glidePending = ref(false)
 const fileInputRef = ref<HTMLInputElement | null>(null)
-function canMountCanvasGrid(): boolean {
-  if (
-    typeof window === "undefined" ||
-    typeof document === "undefined" ||
-    typeof HTMLCanvasElement === "undefined"
-  ) {
-    return false
-  }
-  try {
-    return Boolean(document.createElement("canvas").getContext?.("2d"))
-  } catch {
-    return false
-  }
-}
-
-const isBrowser = canMountCanvasGrid()
 
 const searchQuery = ref("")
 const searchResults = ref<CsvMatch[]>([])
@@ -172,18 +150,19 @@ const headerHeight = computed(() =>
   Math.max(1, Math.round(BASE_HEADER_HEIGHT * zoomScale.value)),
 )
 const rowHeaderWidth = computed(() =>
-  Math.max(24, Math.round(44 * zoomScale.value)),
+  Math.max(18, Math.round(33 * zoomScale.value)),
 )
 const columnWidths = computed(() =>
   parsed.value.headers.map((_, index) =>
     Math.max(80, Math.round((index === 0 ? 180 : 160) * zoomScale.value)),
   ),
 )
-const tableWidth = computed(
+const gridWidth = computed(
   () =>
     rowHeaderWidth.value +
     columnWidths.value.reduce((total, width) => total + width, 0),
 )
+const tableWidth = computed(() => Math.max(gridWidth.value, viewportWidth.value))
 const visibleRange = computed(() =>
   resolveCsvVisibleRange({
     scrollTop: scrollTop.value,
@@ -202,6 +181,13 @@ const renderedRows = computed(() =>
     })),
 )
 
+const fillerColumnWidth = computed(() => Math.max(0, tableWidth.value - gridWidth.value))
+
+const fillerRowCount = computed(() => {
+  const content = viewportHeight.value - headerHeight.value - parsed.value.rows.length * rowHeight.value
+  return Math.max(0, Math.ceil(content / rowHeight.value))
+})
+
 const rootClasses = computed(() =>
   officeClass("office-ui", "office-csv-viewer", props.class),
 )
@@ -213,9 +199,10 @@ const rootStyle = computed(() =>
 )
 
 const tableStyle = computed(() => ({
-  fontSize: `${Math.max(1, Math.round(13 * zoomScale.value))}px`,
+  "--csv-font-size": `${Math.max(1, Math.round(13 * zoomScale.value))}px`,
+  "--csv-marker-font-size": `${Math.max(1, Math.round(11 * zoomScale.value))}px`,
   width: `${tableWidth.value}px`,
-}))
+}) as Record<string, string>)
 
 const zoomSelectOptions = computed(() =>
   ZOOM_OPTIONS.map((value) => ({
@@ -661,18 +648,12 @@ function measureViewport(): void {
   if (element && element.clientHeight > 0) {
     viewportHeight.value = element.clientHeight
   }
+  if (element && element.clientWidth > 0) {
+    viewportWidth.value = element.clientWidth
+  }
 }
 
 async function revealCell(row: number, col: number): Promise<void> {
-  if (glideHandle.value) {
-    await nextTick()
-    await new Promise<void>((resolve) => {
-      if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => resolve())
-      else resolve()
-    })
-    glideHandle.value.scrollToCell(col, row)
-    return
-  }
   const viewport = viewportRef.value
   if (!viewport) return
   const height = viewport.clientHeight || viewportHeight.value
@@ -804,63 +785,8 @@ function getState(): CsvViewerState {
   }
 }
 
-function csvIsDark(): boolean {
-  if (!isBrowser) return false
-  const root = document.documentElement
-  return root.classList.contains("dark") || root.dataset.officeTheme === "dark"
-}
-
-function glideOptions() {
-  return {
-    headers: parsed.value.headers,
-    rows: parsed.value.rows,
-    zoom: zoom.value,
-    isDark: csvIsDark(),
-    selection: selectedCell.value,
-    searchEnabled: props.search,
-    onSelectionChange: (cell: { col: number; row: number } | null) => {
-      selectedCell.value = cell
-    },
-  }
-}
-
-async function syncGlide(): Promise<void> {
-  if (!isBrowser || status.value !== "ready") {
-    glideHandle.value?.destroy()
-    glideHandle.value = null
-    return
-  }
-  await nextTick()
-  const container = glideContainer.value
-  if (!container) return
-  if (!glideHandle.value) {
-    glidePending.value = true
-    try {
-      glideHandle.value = await mountCsvGlideGrid(container, glideOptions())
-    } finally {
-      glidePending.value = false
-    }
-    return
-  }
-  glideHandle.value.update(glideOptions())
-}
-
-watch(
-  () => [
-    status.value,
-    parsed.value.headers,
-    parsed.value.rows,
-    zoom.value,
-    selectedCell.value,
-    props.search,
-  ],
-  () => { void syncGlide() },
-  { flush: "post" },
-)
-
 onMounted(() => {
   void nextTick(measureViewport)
-  void syncGlide()
   if (typeof ResizeObserver !== "undefined" && viewportRef.value) {
     resizeObserver = new ResizeObserver(measureViewport)
     resizeObserver.observe(viewportRef.value)
@@ -874,8 +800,6 @@ onBeforeUnmount(() => {
   cancelPendingSearch()
   resizeObserver?.disconnect()
   resizeObserver = null
-  glideHandle.value?.destroy()
-  glideHandle.value = null
 })
 
 defineExpose({
@@ -1109,19 +1033,7 @@ defineExpose({
         data-testid="csv-viewport"
         @scroll="handleScroll"
       >
-        <div
-          v-if="isBrowser"
-          ref="glideContainer"
-          class="office-csv-viewer__glide"
-          data-testid="csv-glide-grid"
-        >
-          <div v-if="glidePending" class="office-csv-viewer__glide-loading">
-            <span class="office-csv-viewer__spinner" aria-hidden="true" />
-          </div>
-        </div>
         <table
-          v-if="!isBrowser"
-          :key="'fallback'"
           class="office-csv-viewer__table"
           role="grid"
           :aria-label="m.vueUi.csvViewer.label"
@@ -1137,6 +1049,10 @@ defineExpose({
               :key="index"
               :style="{ width: `${width}px` }"
             >
+            <col
+              v-if="fillerColumnWidth > 0"
+              :style="{ width: `${fillerColumnWidth}px` }"
+            >
           </colgroup>
           <thead>
             <tr
@@ -1148,7 +1064,7 @@ defineExpose({
                 role="columnheader"
                 class="office-csv-viewer__row-header"
                 aria-hidden="true"
-              >#</th>
+              />
               <th
                 v-for="(_, index) in parsed.headers"
                 :key="index"
@@ -1157,6 +1073,13 @@ defineExpose({
                 class="office-csv-viewer__header-cell"
                 :title="columnTitle(index)"
               >{{ columnTitle(index) }}</th>
+              <th
+                v-if="fillerColumnWidth > 0"
+                scope="col"
+                role="columnheader"
+                class="office-csv-viewer__filler-cell"
+                aria-hidden="true"
+              />
             </tr>
           </thead>
           <tbody>
@@ -1165,7 +1088,7 @@ defineExpose({
               aria-hidden="true"
               class="office-csv-viewer__spacer"
             >
-              <td :colspan="parsed.columnCount + 1" :style="{ height: `${visibleRange.padTop}px` }" />
+              <td :colspan="parsed.columnCount + (fillerColumnWidth > 0 ? 2 : 1)" :style="{ height: `${visibleRange.padTop}px` }" />
             </tr>
             <tr
               v-for="row in renderedRows"
@@ -1205,13 +1128,36 @@ defineExpose({
                   <template v-else>{{ segment.text }}</template>
                 </template>
               </td>
+              <td
+                v-if="fillerColumnWidth > 0"
+                class="office-csv-viewer__cell office-csv-viewer__filler-cell"
+                aria-hidden="true"
+              />
             </tr>
             <tr
               v-if="visibleRange.padBottom > 0"
               aria-hidden="true"
               class="office-csv-viewer__spacer"
             >
-              <td :colspan="parsed.columnCount + 1" :style="{ height: `${visibleRange.padBottom}px` }" />
+              <td :colspan="parsed.columnCount + (fillerColumnWidth > 0 ? 2 : 1)" :style="{ height: `${visibleRange.padBottom}px` }" />
+            </tr>
+            <tr
+              v-for="filler in fillerRowCount"
+              :key="`filler-${filler}`"
+              aria-hidden="true"
+              class="office-csv-viewer__filler"
+              :style="{ height: `${rowHeight}px` }"
+            >
+              <td class="office-csv-viewer__row-header" />
+              <td
+                v-for="(_, columnIndex) in parsed.headers"
+                :key="columnIndex"
+                class="office-csv-viewer__cell"
+              />
+              <td
+                v-if="fillerColumnWidth > 0"
+                class="office-csv-viewer__cell office-csv-viewer__filler-cell"
+              />
             </tr>
           </tbody>
         </table>

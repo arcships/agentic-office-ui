@@ -52,7 +52,6 @@ export default defineConfig({
         "react",
         "react-dom",
         "react-dom/client",
-        "@glideapps/glide-data-grid",
         "papaparse",
         "@pierre/diffs",
         "@pierre/diffs/react",

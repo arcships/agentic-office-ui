@@ -1,13 +1,9 @@
-@import "@glideapps/glide-data-grid/dist/index.css";
-
 /**
  * CSV viewer surface.
  *
  * The reference block renders a 560px flex column with a 48px toolbar and a
- * canvas grid. This surface keeps the same outer geometry and control order
- * but renders a virtualized semantic table instead of loading
- * `@glideapps/glide-data-grid`, so every visual value resolves from the
- * `--office-*` token layer.
+ * virtualized grid. This surface keeps the same outer geometry and control
+ * order with a native virtualized DOM table; no canvas/React runtime loads.
  */
 
 .office-csv-viewer {
@@ -63,23 +59,22 @@
 }
 
 .office-csv-viewer__table {
-  min-inline-size: 100%;
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
-  background: var(--office-background);
-  color: var(--office-foreground);
-  font-family: var(--office-font-sans);
-  font-size: var(--office-text-sm);
+  background: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+  color: light-dark(oklch(0.205 0 0), oklch(0.922 0 0));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: var(--csv-font-size, 13px);
 }
 
 .office-csv-viewer__table th,
 .office-csv-viewer__table td {
   overflow: hidden;
-  padding: var(--office-ui-space-1) var(--office-ui-space-2);
-  border-block-end: var(--office-border-width) solid var(--office-border);
-  border-inline-end: var(--office-border-width) solid var(--office-border);
-  line-height: var(--office-leading-sm);
+  padding: 3px 8px;
+  border-block-end: 1px solid light-dark(oklch(0.922 0 0), oklch(0.269 0 0));
+  border-inline-end: 1px solid light-dark(oklch(0.922 0 0), oklch(0.269 0 0));
+  line-height: 20px;
   text-align: start;
   text-overflow: ellipsis;
   vertical-align: middle;
@@ -90,19 +85,15 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 2;
-  background: var(--office-surface);
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
+  background: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
+  color: light-dark(oklch(0.205 0 0), oklch(0.961 0 0));
+  font-size: var(--csv-font-size, 13px);
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
-.office-csv-viewer__table tbody tr:hover td {
-  background: var(--office-surface);
-}
-
-.office-csv-viewer__table tbody tr:hover td.office-csv-viewer__cell--selected {
-  background: var(--office-accent);
+.office-csv-viewer__table tbody td.office-csv-viewer__cell:hover {
+  background: light-dark(oklch(0.97 0 0), oklch(0.205 0 0));
 }
 
 .office-csv-viewer__row-header,
@@ -110,10 +101,15 @@
   position: sticky;
   inset-inline-start: 0;
   z-index: 1;
-  color: var(--office-muted-foreground);
+  background: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+  color: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
+  font-size: var(--csv-marker-font-size, 11px);
   font-variant-numeric: tabular-nums;
   text-align: end;
-  background: var(--office-surface);
+}
+
+.office-csv-viewer__table thead .office-csv-viewer__row-header {
+  background: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
 }
 
 .office-csv-viewer__table thead .office-csv-viewer__row-header {
@@ -122,12 +118,21 @@
 
 .office-csv-viewer__cell {
   cursor: default;
-  color: var(--office-foreground);
+  color: light-dark(oklch(0.205 0 0), oklch(0.922 0 0));
 }
 
 .office-csv-viewer__cell--selected {
-  background: var(--office-accent);
-  box-shadow: inset 0 0 0 var(--office-ring-width) var(--office-ring);
+  background: light-dark(oklch(0.932 0.032 255.585), oklch(0.424 0.199 265.638 / 0.15));
+  box-shadow: inset 0 0 0 1px light-dark(oklch(0.546 0.245 262.881), oklch(0.707 0.165 254.624));
+}
+
+.office-csv-viewer__table .office-csv-viewer__filler td {
+  background: transparent;
+}
+
+.office-csv-viewer__filler-cell {
+  border-inline-end: 0 !important;
+  cursor: default;
 }
 
 .office-csv-viewer__cell:focus-visible {
@@ -146,19 +151,6 @@
   padding: 0;
   border: 0;
   background: transparent;
-}
-
-.office-csv-viewer__glide {
-  position: absolute;
-  inset: 0;
-}
-
-.office-csv-viewer__glide-loading {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: var(--office-background);
 }
 
 @keyframes office-csv-spin {

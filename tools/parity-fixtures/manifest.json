@@ -1385,7 +1385,7 @@
       "subjectComponent": "packages/vue-ui/src/components/CsvViewer.vue",
       "subjectStatus": "available",
       "cellWidth": 1200,
-      "notes": "#298 uses the dedicated tools/csv-parity reference/subject/spec matrix (204 captures) because the reference is a Glide canvas. L1 route consolidation remains tracked by the blocks parity program (#301); this surface reserves the icon-ledger id without duplicating the dedicated gate.",
+      "notes": "#298 used the dedicated tools/csv-parity reference/subject/spec matrix because the reference is a Glide canvas. #309 replaced the subject canvas with a native Vue DOM grid; the legacy L1 canvas threshold cannot pass and remains pending the blocks parity program (#301), while the dedicated 204-capture matrix is authoritative.",
       "states": [
         {
           "id": "default",

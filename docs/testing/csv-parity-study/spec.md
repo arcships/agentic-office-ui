@@ -4,6 +4,9 @@ Pinned reference: `extend-hq/ui@70fe70c6f1e1eee53954c6923f3d9f583557a57e`,
 `apps/v4/components/extend/csv-viewer.tsx` (975 lines), rendered with
 `@glideapps/glide-data-grid@6.0.4-alpha24` and `papaparse@5.5.3`.
 
+Product implementation (#309): native Vue virtualized DOM `<table role="grid">`
+with `papaparse`; no React, React DOM or Glide runtime.
+
 ## Surface
 
 | Token | Reference |
@@ -11,10 +14,11 @@ Pinned reference: `extend-hq/ui@70fe70c6f1e1eee53954c6923f3d9f583557a57e`,
 | Root | `h-[560px] w-full flex-col overflow-hidden bg-background` |
 | Toolbar | `min-h-12`, `px-3 py-2`, `gap-2`, bottom border, right aligned |
 | Grid viewport | remaining 512px at 560px height |
-| Row marker | Glide `rowMarkers="number"` |
+| Row marker | number; 33px × zoom |
 | Row height | 34px × zoom |
-| Header height | 36px × zoom |
+| Header height | 37px × zoom |
 | Column width | first 180px, others 160px, × zoom |
+| Grid chrome | full-width horizontal rules + filler column/rows |
 | Zoom presets | 75, 100, 125, 150, 200 |
 | Zoom select | 84px wide, 28px high |
 | Icon buttons | 28×28, 16px glyph |
@@ -25,7 +29,7 @@ Pinned reference: `extend-hq/ui@70fe70c6f1e1eee53954c6923f3d9f583557a57e`,
 | Search input | 32px high, 10px radius, 1px input border, 3px focus halo |
 | File menu | 160px wide, two items |
 
-## Glide theme
+## Reference theme (matched natively)
 
 - accent `#2563eb` light / `#60a5fa` dark; accent light `#dbeafe` / `#1d4ed826`.
 - text dark `#171717` / `#e5e5e5`; medium `#525252` / `#a3a3a3`;
@@ -44,8 +48,8 @@ data | file | src
   ├─ fetch/read failure ─────────────► error text
   ├─ Papa rows == 0 + first error ───► error text
   └─ rows > 0 ───────────────────────► toolbar
-       ├─ Glide pending ──────────────► centered spinner
-       └─ ready ──────────────────────► Glide canvas
+       ├─ loading prop/read ──────────► centered spinner
+       └─ ready ──────────────────────► native virtualized DOM grid
             ├─ hover cell
             ├─ select cell (single current range)
             ├─ scroll (row virtualization)

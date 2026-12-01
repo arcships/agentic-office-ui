@@ -33,7 +33,13 @@ onMounted(async () => {
           class="h-full"
         />
         <div v-else-if="data === null" class="csv-study-loading">Loading</div>
-        <CsvViewer v-else :data="data" search class="h-full" />
+        <CsvViewer
+          v-else
+          :data="data"
+          :loading="state === 'loading'"
+          search
+          class="h-full"
+        />
       </div>
     </section>
   </main>

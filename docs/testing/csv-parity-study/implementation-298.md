@@ -1,5 +1,8 @@
 # CSV viewer parity implementation — #298
 
+> **Superseded by #309:** the React/Glide island described here was removed; see
+> [implementation-309.md](implementation-309.md) for the native Vue grid.
+
 Branch `feat/298-csv-parity`, worktree `/tmp/b298`, base `162245de`.
 
 ## Path

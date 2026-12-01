@@ -503,10 +503,10 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   // adds the upstream CSV state typography, radii and search ring; #300 adds
   // the FileSystem four-view typography/radius, disclosure transition and the
   // generic file-card surface inks.
-  assert.equal(validation.entries.length, 27);
+  assert.equal(validation.entries.length, 29);
   assert.equal(
     validation.entries.reduce((total, entry) => total + entry.count, 0),
-    151,
+    155,
   );
   for (const entry of validation.entries) {
     assert.ok(entry.file.startsWith("packages/"), `${entry.id} must name component CSS`);
@@ -519,6 +519,8 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   assert.deepEqual(
     validation.entries.map((entry) => entry.id).sort(),
     [
+      "csv-native-grid-typography",
+      "csv-native-selection-ring",
       "csv-viewer-search-ring",
       "csv-viewer-state-radius",
       "csv-viewer-state-typography",

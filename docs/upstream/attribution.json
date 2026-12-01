@@ -721,7 +721,7 @@
       "target": "packages/vue-ui/src/components/CsvViewer.vue",
       "status": "adapted",
       "issues": ["#178", "#298"],
-      "notes": "RFC 4180 parsing, toolbar/zoom/search/upload/download, empty/error/loading states. #298 ports the pinned Glide 6.0.4-alpha24 canvas through a React island, with papaparse upstream parsing semantics; path and evidence recorded in docs/design/csv-viewer-adr.md and docs/testing/csv-parity-study/."
+      "notes": "RFC 4180 parsing, toolbar/zoom/search/upload/download, empty/error/loading states. #298 ported the pinned Glide canvas; #309 removes the React/Glide island and renders a native virtualized Vue DOM grid while keeping papaparse upstream parsing semantics. Evidence: docs/design/csv-viewer-adr.md and docs/testing/csv-parity-study/."
     },
     {
       "upstreamFile": "apps/v4/components/extend/schema-builder.tsx",
