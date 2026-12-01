@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:36:35.812Z",
+  "generatedAt": "2026-12-01T07:23:54.921Z",
   "rows": [
     {
       "state": "default",
@@ -18,7 +18,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000017
+      "changedPixelRatio": 0
     },
     {
       "state": "empty",
@@ -37,7 +37,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00013
+      "changedPixelRatio": 0.000114
     },
     {
       "state": "parse-error",
@@ -56,7 +56,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000017
+      "changedPixelRatio": 0
     },
     {
       "state": "error",
@@ -75,7 +75,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000017
+      "changedPixelRatio": 0
     },
     {
       "state": "search-open",
@@ -94,7 +94,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000903
+      "changedPixelRatio": 0.000887
     },
     {
       "state": "search-active",
@@ -113,7 +113,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000864
+      "changedPixelRatio": 0.000848
     },
     {
       "state": "search-next",
@@ -132,7 +132,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0007
+      "changedPixelRatio": 0.000683
     },
     {
       "state": "search-prev",
@@ -151,7 +151,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0007
+      "changedPixelRatio": 0.000683
     },
     {
       "state": "file-menu",
@@ -170,7 +170,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000416
+      "changedPixelRatio": 0.000401
     },
     {
       "state": "zoom-open",
@@ -189,7 +189,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000062
+      "changedPixelRatio": 0.000046
     },
     {
       "state": "wide",
@@ -208,7 +208,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000017
+      "changedPixelRatio": 0
     },
     {
       "state": "long",
@@ -227,7 +227,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000017
+      "changedPixelRatio": 0
     },
     {
       "state": "selection",
@@ -246,7 +246,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000017
+      "changedPixelRatio": 0
     },
     {
       "state": "hover",
@@ -265,7 +265,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000017
+      "changedPixelRatio": 0
     },
     {
       "state": "scroll",
@@ -284,7 +284,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000017
+      "changedPixelRatio": 0
     },
     {
       "state": "loading",
@@ -303,7 +303,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000049
+      "changedPixelRatio": 0.000032
     },
     {
       "state": "default",
@@ -322,7 +322,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000018
+      "changedPixelRatio": 0
     },
     {
       "state": "empty",
@@ -341,7 +341,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000053
+      "changedPixelRatio": 0.000035
     },
     {
       "state": "parse-error",
@@ -360,7 +360,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000018
+      "changedPixelRatio": 0
     },
     {
       "state": "error",
@@ -379,7 +379,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000018
+      "changedPixelRatio": 0
     },
     {
       "state": "search-open",
@@ -398,7 +398,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.001159
+      "changedPixelRatio": 0.001142
     },
     {
       "state": "search-active",
@@ -417,7 +417,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00116
+      "changedPixelRatio": 0.001142
     },
     {
       "state": "search-next",
@@ -436,7 +436,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000949
+      "changedPixelRatio": 0.000932
     },
     {
       "state": "search-prev",
@@ -455,7 +455,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000949
+      "changedPixelRatio": 0.000932
     },
     {
       "state": "file-menu",
@@ -474,7 +474,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000369
+      "changedPixelRatio": 0.000352
     },
     {
       "state": "zoom-open",
@@ -493,7 +493,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000045
+      "changedPixelRatio": 0.000028
     },
     {
       "state": "wide",
@@ -512,7 +512,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000018
+      "changedPixelRatio": 0
     },
     {
       "state": "long",
@@ -531,7 +531,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000018
+      "changedPixelRatio": 0
     },
     {
       "state": "selection",
@@ -550,7 +550,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000018
+      "changedPixelRatio": 0
     },
     {
       "state": "hover",
@@ -569,7 +569,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000018
+      "changedPixelRatio": 0
     },
     {
       "state": "scroll",
@@ -588,7 +588,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000018
+      "changedPixelRatio": 0
     },
     {
       "state": "loading",
@@ -607,7 +607,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000049
+      "changedPixelRatio": 0.000031
     },
     {
       "state": "default",
@@ -626,7 +626,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "empty",
@@ -645,7 +645,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.002034
+      "changedPixelRatio": 0.001973
     },
     {
       "state": "parse-error",
@@ -664,7 +664,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "error",
@@ -683,7 +683,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "search-open",
@@ -702,7 +702,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.006444
+      "changedPixelRatio": 0.006383
     },
     {
       "state": "search-active",
@@ -721,7 +721,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.006829
+      "changedPixelRatio": 0.006768
     },
     {
       "state": "search-next",
@@ -740,7 +740,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.005566
+      "changedPixelRatio": 0.005505
     },
     {
       "state": "search-prev",
@@ -759,7 +759,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.005566
+      "changedPixelRatio": 0.005506
     },
     {
       "state": "file-menu",
@@ -778,7 +778,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.003016
+      "changedPixelRatio": 0.00296
     },
     {
       "state": "zoom-open",
@@ -797,7 +797,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0003
+      "changedPixelRatio": 0.000239
     },
     {
       "state": "wide",
@@ -816,7 +816,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "long",
@@ -835,7 +835,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "selection",
@@ -854,7 +854,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "hover",
@@ -873,7 +873,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "scroll",
@@ -892,7 +892,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "loading",
@@ -911,7 +911,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000175
+      "changedPixelRatio": 0.000114
     },
     {
       "state": "default",
@@ -930,7 +930,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "empty",
@@ -949,7 +949,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.001822
+      "changedPixelRatio": 0.001757
     },
     {
       "state": "parse-error",
@@ -968,7 +968,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "error",
@@ -987,7 +987,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "search-open",
@@ -1006,7 +1006,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.006779
+      "changedPixelRatio": 0.006714
     },
     {
       "state": "search-active",
@@ -1025,7 +1025,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00741
+      "changedPixelRatio": 0.007345
     },
     {
       "state": "search-next",
@@ -1044,7 +1044,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.006129
+      "changedPixelRatio": 0.006064
     },
     {
       "state": "search-prev",
@@ -1063,7 +1063,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.006129
+      "changedPixelRatio": 0.006064
     },
     {
       "state": "file-menu",
@@ -1082,7 +1082,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.002958
+      "changedPixelRatio": 0.002898
     },
     {
       "state": "zoom-open",
@@ -1101,7 +1101,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000201
+      "changedPixelRatio": 0.000136
     },
     {
       "state": "wide",
@@ -1120,7 +1120,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "long",
@@ -1139,7 +1139,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "selection",
@@ -1158,7 +1158,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "hover",
@@ -1177,7 +1177,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "scroll",
@@ -1196,7 +1196,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "loading",
@@ -1215,7 +1215,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000175
+      "changedPixelRatio": 0.00011
     },
     {
       "state": "default",
@@ -1234,7 +1234,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "empty",
@@ -1253,7 +1253,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.002034
+      "changedPixelRatio": 0.001973
     },
     {
       "state": "parse-error",
@@ -1272,7 +1272,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "error",
@@ -1291,7 +1291,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "search-open",
@@ -1310,7 +1310,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.006444
+      "changedPixelRatio": 0.006383
     },
     {
       "state": "search-active",
@@ -1329,7 +1329,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.006829
+      "changedPixelRatio": 0.006768
     },
     {
       "state": "search-next",
@@ -1348,7 +1348,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.005653
+      "changedPixelRatio": 0.005592
     },
     {
       "state": "search-prev",
@@ -1367,7 +1367,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.005653
+      "changedPixelRatio": 0.005592
     },
     {
       "state": "file-menu",
@@ -1386,7 +1386,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00566
+      "changedPixelRatio": 0.005604
     },
     {
       "state": "zoom-open",
@@ -1405,7 +1405,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0003
+      "changedPixelRatio": 0.000239
     },
     {
       "state": "wide",
@@ -1424,7 +1424,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "long",
@@ -1443,7 +1443,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "selection",
@@ -1462,7 +1462,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "hover",
@@ -1481,7 +1481,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "scroll",
@@ -1500,7 +1500,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000061
+      "changedPixelRatio": 0
     },
     {
       "state": "loading",
@@ -1519,7 +1519,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000176
+      "changedPixelRatio": 0.000114
     },
     {
       "state": "default",
@@ -1538,7 +1538,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "empty",
@@ -1557,7 +1557,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.001822
+      "changedPixelRatio": 0.001757
     },
     {
       "state": "parse-error",
@@ -1576,7 +1576,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "error",
@@ -1595,7 +1595,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "search-open",
@@ -1614,7 +1614,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.006779
+      "changedPixelRatio": 0.006714
     },
     {
       "state": "search-active",
@@ -1633,7 +1633,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00741
+      "changedPixelRatio": 0.007345
     },
     {
       "state": "search-next",
@@ -1652,7 +1652,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0062
+      "changedPixelRatio": 0.006135
     },
     {
       "state": "search-prev",
@@ -1671,7 +1671,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0062
+      "changedPixelRatio": 0.006135
     },
     {
       "state": "file-menu",
@@ -1690,7 +1690,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.005934
+      "changedPixelRatio": 0.005873
     },
     {
       "state": "zoom-open",
@@ -1709,7 +1709,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000201
+      "changedPixelRatio": 0.000136
     },
     {
       "state": "wide",
@@ -1728,7 +1728,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "long",
@@ -1747,7 +1747,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "selection",
@@ -1766,7 +1766,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "hover",
@@ -1785,7 +1785,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "scroll",
@@ -1804,7 +1804,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000065
+      "changedPixelRatio": 0
     },
     {
       "state": "loading",
@@ -1823,7 +1823,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000175
+      "changedPixelRatio": 0.000111
     }
   ],
   "subjectOnly": [

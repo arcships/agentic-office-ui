@@ -11,6 +11,7 @@ import {
 import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
+  ChevronDownIcon,
   Download01Icon,
   Loading03Icon,
   MinusSignCircleIcon,
@@ -936,6 +937,7 @@ defineExpose({
                 size="sm"
                 align="end"
                 class="office-csv-viewer__zoom-select"
+                :trigger-hugeicon="ChevronDownIcon"
                 @update:model-value="setZoom(Number($event))"
               />
             </span>
@@ -1048,11 +1050,12 @@ defineExpose({
           <template #trigger>
             <OfficeIconButton
               :label="m.vueUi.csvViewer.actions"
-              icon="more-horizontal"
               size="icon-sm"
               :disabled="isReading"
               data-testid="csv-actions-trigger"
-            />
+            >
+              <HugeIcon :icon="MoreHorizontalIcon" :size="16" />
+            </OfficeIconButton>
           </template>
         </OfficeDropdownMenu>
       </template>

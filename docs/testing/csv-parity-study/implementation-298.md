@@ -68,6 +68,12 @@ pnpm --filter @arcships/vue-ui build
 pnpm lint:style
 ```
 
+L1: `pnpm ui:parity -- --only csv-viewer --gate-mode all` passes **8/8**
+(1440/1280/768/390 × light/dark) with zero geometry, channel or diff-pixel
+violations. A representative dark-theme regression set
+(`button,input,tooltip,docx-toolbar,pptx-toolbar`) also passes 224/224 with only
+the existing #169 waived destructive-button fill.
+
 Component contract: 18/18 CSV tests pass, including recoverable vs fatal parse,
 empty/error/loading, upload, UTF-16, `src`, search/selection, zoom and download.
 

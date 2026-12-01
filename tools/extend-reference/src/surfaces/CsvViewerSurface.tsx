@@ -1,4 +1,5 @@
 import { CsvViewer } from "../upstream/components/extend/csv-viewer";
+import { ParityCell } from "../parity/ParitySurface";
 
 const CSV = [
   "Name,Team,Amount,Notes",
@@ -9,8 +10,10 @@ const CSV = [
 
 export function CsvViewerSurface({ cellWidth }: { cellWidth: number }) {
   return (
-    <div style={{ width: cellWidth, height: 560 }}>
-      <CsvViewer data={CSV} search className="h-full" />
-    </div>
+    <ParityCell state="default" matrixState="default" width={cellWidth}>
+      <div style={{ width: "100%", maxWidth: cellWidth, height: 560 }}>
+        <CsvViewer data={CSV} search className="h-full" />
+      </div>
+    </ParityCell>
   );
 }

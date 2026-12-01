@@ -1,3 +1,4 @@
+import * as React from "react";
 import type { ReactNode } from "react";
 
 export type ParityTheme = "light" | "dark";
@@ -22,6 +23,15 @@ export function ParitySurface({
   theme: ParityTheme;
   children: ReactNode;
 }) {
+  // Upstream components such as the CSV viewer read the document-level `.dark`
+  // class, not only the surface wrapper. The L1 harness must provide the same
+  // signal as the reference app's root.
+  React.useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("dark", theme === "dark");
+    return () => root.classList.remove("dark");
+  }, [theme]);
+
   return (
     <div
       className={theme === "dark" ? "dark" : undefined}

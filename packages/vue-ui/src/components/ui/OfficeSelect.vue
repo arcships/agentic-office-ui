@@ -17,7 +17,7 @@ import {
   SelectViewport,
 } from "reka-ui"
 import { useOfficePortalTarget } from "../../composables/office-portal"
-import { HugeIcon } from "../HugeIcon"
+import { HugeIcon, type HugeIconData } from "../HugeIcon"
 import OfficeIcon from "../OfficeIcon.vue"
 import {
   officeClass,
@@ -37,6 +37,8 @@ export interface OfficeSelectProps {
   size?: OfficeControlSize
   disabled?: boolean
   invalid?: boolean
+  /** Optional Hugeicons glyph for the trigger chevron (pixel-parity hosts). */
+  triggerHugeicon?: HugeIconData
   /** Accessible name for the trigger when no external `<label>` is used. */
   ariaLabel?: string
   /** Native form field name (Reka renders a hidden select). */
@@ -374,7 +376,13 @@ onBeforeUnmount(() => {
         :placeholder="props.placeholder"
       />
       <SelectIcon class="office-select__icon">
-        <OfficeIcon name="chevron-down" />
+        <HugeIcon
+          v-if="props.triggerHugeicon"
+          :icon="props.triggerHugeicon"
+          :size="16"
+          class="office-select__hugeicon"
+        />
+        <OfficeIcon v-else name="chevron-down" />
       </SelectIcon>
     </SelectTrigger>
     <SelectPortal :to="portalTarget ?? undefined" :disabled="!canPortal">
