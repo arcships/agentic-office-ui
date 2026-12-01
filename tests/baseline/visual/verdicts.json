@@ -56,7 +56,7 @@
       "evidence/docx-viewer-comments-zoom50.webp",
       "evidence/docx-viewer-comments-zoom200.webp"
     ],
-    "observed": "review-threads.docx renders 11 cards, 9 inline markers and 9 comment highlights. Cards are ordered by anchor and the 100% layout matches anchor + 4 px collision stacking to 0 px error. At 50% and 200% viewer zoom the card heights stay 71/57 px (no pane scaling).",
+    "observed": "review-threads.docx renders 12 cards, 10 inline markers and 9 comment highlights. Cards are ordered by anchor and the 100% layout follows the gutter's anchor + 4 px collision stacking, including the documented overflow shift-up once 12 cards stop fitting the 1056 px page (0 px error against layoutTrackedChangesForPage). The learned #291 card sizes (276x120 comment, 276x72 tracked) are kept at 50% and 200% viewer zoom (heights stay 72/120 px) because the gutter pane is counter-scaled.",
     "gap": "Card click → anchor reveal and highlight click → card focus were not scripted. The 50/200% screenshots put the gutter outside the narrow viewport, so the height evidence comes from the DOM snapshot."
   },
   {
