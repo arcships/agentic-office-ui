@@ -268,10 +268,18 @@ export function resolveTableCellStyle(
  * whole font object were merged over it. Comparing against the workbook's
  * defaults keeps the header emphasis while a truly customised cell still wins,
  * matching Excel's precedence.
+ *
+ * Family and size are the exception: the resolved font always carries them
+ * (`name: "Calibri"`, `size: 11`), a table style never does (its `dxf` font only
+ * carries emphasis and colour), and the merged style is what the viewer renders.
+ * Dropping a default-valued family therefore does not "keep the header emphasis"
+ * — it erases the font the cell asked for, and the renderer falls back to the UI
+ * stack. They are kept unless the table style declares them itself.
  */
 function explicitFont(
   value: unknown,
   declared: Record<string, unknown> | null | undefined,
+  tableFont: Record<string, unknown> | null | undefined,
 ): Record<string, unknown> {
   const font = asRecord(value);
   if (!font) {
@@ -296,6 +304,14 @@ function explicitFont(
     }
     if (key === "family" || key === "scheme" || key === "charset") {
       // Font metadata only affects font selection, not table emphasis.
+      continue;
+    }
+    if (key === "name" || key === "size") {
+      // The table style owns the family/size only by declaring one; the engine's
+      // resolved default must survive the merge otherwise (see above).
+      if (!tableFont || tableFont[key] === undefined) {
+        explicit[key] = entry;
+      }
       continue;
     }
     if (entry !== FONT_DEFAULTS[key]) {
@@ -348,7 +364,7 @@ function mergeCellOverTableStyle(
 
   const tableFont = asRecord(tableRecord.font);
   const declaredFont = declaredOverrides?.font as Record<string, unknown> | null | undefined;
-  const font = { ...(tableFont ?? {}), ...explicitFont(base.font, declaredFont) };
+  const font = { ...(tableFont ?? {}), ...explicitFont(base.font, declaredFont, tableFont) };
   if (Object.keys(font).length > 0) {
     result.font = font;
   } else {
