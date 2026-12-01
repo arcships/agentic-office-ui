@@ -1992,6 +1992,27 @@ export interface OfficeMessages {
     }
     schemaBuilder: {
       title: string
+      formTab: string
+      jsonTab: string
+      propertyKey: string
+      propertyKeyPlaceholder: string
+      nestedKeyPlaceholder: string
+      /** Template with an `{index}` placeholder. */
+      enumValuePlaceholder: string
+      type: string
+      description: string
+      addProperty: string
+      /** Template with a `{name}` placeholder. */
+      configureSchema: string
+      /** Template with a `{name}` placeholder. */
+      configureEnums: string
+      value: string
+      addEnumValue: string
+      /** Template with a `{name}` placeholder. */
+      dragField: string
+      jsonTypes: string
+      nested: string
+      scalars: string
       addField: string
       /** Template with a `{name}` placeholder. */
       addNestedField: string
@@ -2046,7 +2067,10 @@ export interface OfficeMessages {
       types: {
         string: string
         number: string
+        integer: string
         boolean: string
+        null: string
+        enum: string
         object: string
         array: string
       }
@@ -3773,6 +3797,23 @@ export const officeMessagesEn: OfficeMessages = {
     },
     schemaBuilder: {
       title: "Schema",
+      formTab: "Form",
+      jsonTab: "JSON",
+      propertyKey: "Property key",
+      propertyKeyPlaceholder: "property_key",
+      nestedKeyPlaceholder: "nested_key",
+      enumValuePlaceholder: "value_{index}",
+      type: "Type",
+      description: "Description",
+      addProperty: "Add property",
+      configureSchema: "Configure schema for {name}",
+      configureEnums: "Configure enums for {name}",
+      value: "Value",
+      addEnumValue: "Add enum value",
+      dragField: "Drag {name}",
+      jsonTypes: "JSON types",
+      nested: "Nested",
+      scalars: "Scalars",
       addField: "Add field",
       addNestedField: "Add nested field to {name}",
       fieldName: "Field name",
@@ -3814,7 +3855,10 @@ export const officeMessagesEn: OfficeMessages = {
       types: {
         string: "String",
         number: "Number",
+        integer: "Integer",
         boolean: "Boolean",
+        null: "Null",
+        enum: "Enum",
         object: "Object",
         array: "Array",
       },
@@ -5528,6 +5572,23 @@ export const officeMessagesZhCN: OfficeMessages = {
     },
     schemaBuilder: {
       title: "Schema",
+      formTab: "表单",
+      jsonTab: "JSON",
+      propertyKey: "属性键",
+      propertyKeyPlaceholder: "property_key",
+      nestedKeyPlaceholder: "nested_key",
+      enumValuePlaceholder: "value_{index}",
+      type: "类型",
+      description: "描述",
+      addProperty: "添加属性",
+      configureSchema: "配置 {name} 的 schema",
+      configureEnums: "配置 {name} 的枚举",
+      value: "值",
+      addEnumValue: "添加枚举值",
+      dragField: "拖动 {name}",
+      jsonTypes: "JSON 类型",
+      nested: "嵌套",
+      scalars: "标量",
       addField: "添加字段",
       addNestedField: "向 {name} 添加嵌套字段",
       fieldName: "字段名",
@@ -5569,7 +5630,10 @@ export const officeMessagesZhCN: OfficeMessages = {
       types: {
         string: "字符串",
         number: "数字",
+        integer: "整数",
         boolean: "布尔值",
+        null: "空值",
+        enum: "枚举",
         object: "对象",
         array: "数组",
       },

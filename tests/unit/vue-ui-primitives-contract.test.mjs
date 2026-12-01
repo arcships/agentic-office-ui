@@ -246,8 +246,8 @@ test("the new primitive layer stays inside the 35 KB gzip budget", () => {
   // Sanity cap: #164 document blocks raise the whole-package total above the
   // former 60 KB guard, and #179 (FileSystem + SchemaBuilder, including the
   // tree index, JSON Schema contract and message wiring) raises it again. The
-  // 43 KB delta gate above stays authoritative; #298 adds the pinned Glide
-  // stylesheet, which raises the whole-package gzip total to ~97 KB.
+  // 47 KB delta gate above stays authoritative; #298 adds the pinned Glide stylesheet and #299 the schema table/drag CSS;
+  // this raises the whole-package gzip total to ~101 KB, still under the cap.
   assert.ok(
     total < 105_000,
     `unexpectedly large vue-ui bundle (${total} gzip bytes)`,

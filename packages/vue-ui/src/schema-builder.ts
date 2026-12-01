@@ -17,7 +17,10 @@ import type {
 export const SCHEMA_BUILDER_FIELD_TYPES: readonly SchemaBuilderFieldType[] = [
   "string",
   "number",
+  "integer",
   "boolean",
+  "null",
+  "enum",
   "object",
   "array",
 ]
@@ -25,7 +28,9 @@ export const SCHEMA_BUILDER_FIELD_TYPES: readonly SchemaBuilderFieldType[] = [
 export const SCHEMA_BUILDER_ARRAY_ITEM_TYPES: readonly SchemaBuilderArrayItemType[] = [
   "string",
   "number",
+  "integer",
   "boolean",
+  "enum",
   "object",
 ]
 
@@ -149,6 +154,8 @@ export function validateSchemaBuilderSchema(schema: SchemaBuilderSchema): Schema
 export interface SerializedSchemaField {
   type: string
   description?: string
+  enum?: string[]
+  enumDescriptions?: Record<string, string>
   properties?: Record<string, SerializedSchemaField>
   required?: string[]
   items?: SerializedSchemaField
@@ -178,10 +185,45 @@ function serializeField(field: SchemaBuilderField): SerializedSchemaField {
     return result
   }
 
+  if (field.type === "enum") {
+    result.type = "string"
+    const values = field.enumValues ?? []
+    result.enum = values.map((value) => value.value)
+    const descriptions = Object.fromEntries(
+      values
+        .filter((value) => value.description.trim())
+        .map((value) => [value.value, value.description]),
+    )
+    if (Object.keys(descriptions).length) result.enumDescriptions = descriptions
+    return result
+  }
+
   if (field.type === "array") {
     const itemType = isSchemaBuilderArrayItemType(field.itemType ?? "string")
       ? field.itemType ?? "string"
       : "string"
+    if (itemType === "enum") {
+      result.items = {
+        type: "string",
+        enum: (field.itemEnumValues ?? []).map((value) => value.value),
+        ...(Object.keys(
+          Object.fromEntries(
+            (field.itemEnumValues ?? [])
+              .filter((value) => value.description.trim())
+              .map((value) => [value.value, value.description]),
+          ),
+        ).length
+          ? {
+              enumDescriptions: Object.fromEntries(
+                (field.itemEnumValues ?? [])
+                  .filter((value) => value.description.trim())
+                  .map((value) => [value.value, value.description]),
+              ),
+            }
+          : {}),
+      }
+      return result
+    }
     const items: SerializedSchemaField = { type: itemType }
     if (itemType === "object") {
       items.properties = serializeProperties(field.properties ?? [])
@@ -251,10 +293,7 @@ function isRecord(value: unknown): value is JsonRecord {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value)
 }
 
-const SCALAR_FALLBACK: Record<string, SchemaBuilderFieldType> = {
-  integer: "number",
-  null: "string",
-}
+
 
 function mapFieldType(
   input: unknown,
@@ -263,10 +302,6 @@ function mapFieldType(
   warnings: SchemaBuilderImportWarning[],
 ): SchemaBuilderFieldType {
   if (isSchemaBuilderFieldType(input)) return input
-  if (typeof input === "string" && SCALAR_FALLBACK[input]) {
-    warnings.push({ code: "unsupported-type", path, type: input })
-    return SCALAR_FALLBACK[input]!
-  }
   if (input !== undefined) {
     warnings.push({ code: "unsupported-type", path, type: String(input) })
   }
@@ -305,24 +340,50 @@ export function parseJsonSchema(input: unknown): SchemaBuilderParseResult {
       if (!isRecord(raw)) throw new SchemaBuilderParseError("invalid-property", childPath)
       if (!name.trim()) warnings.push({ code: "missing-name", path: childPath })
       const type = mapFieldType(raw.type, "string", childPath, warnings)
+      const enumValues = Array.isArray(raw.enum)
+        ? raw.enum.map((value, index) => ({
+            id: `enum-${nextId()}-${index}`,
+            value: String(value),
+            description:
+              isRecord(raw.enumDescriptions) &&
+              typeof raw.enumDescriptions[String(value)] === "string"
+                ? String(raw.enumDescriptions[String(value)])
+                : "",
+          }))
+        : undefined
       const field: SchemaBuilderField = {
         id: nextId(),
         name,
-        type,
+        type: type === "string" && enumValues?.length ? "enum" : type,
         required: required.has(name),
         description: typeof raw.description === "string" ? raw.description : "",
       }
+      if (field.type === "enum" && enumValues) field.enumValues = enumValues
       if (type === "object") {
         field.properties = readProperties(raw, childPath)
       }
       if (type === "array") {
         const items = raw.items
         if (isRecord(items)) {
-          const itemTypeInput = items.type
-          if (isSchemaBuilderFieldType(itemTypeInput) && itemTypeInput !== "array") {
+          const itemTypeInput = items.type === "string" && Array.isArray(items.enum)
+            ? "enum"
+            : items.type
+          if (isSchemaBuilderArrayItemType(itemTypeInput)) {
             field.itemType = itemTypeInput
             if (itemTypeInput === "object") {
               field.properties = readProperties(items, `${childPath}[]`)
+            } else if (itemTypeInput === "enum") {
+              field.itemEnumValues = Array.isArray(items.enum)
+                ? items.enum.map((value, index) => ({
+                    id: `enum-${nextId()}-${index}`,
+                    value: String(value),
+                    description:
+                      isRecord(items.enumDescriptions) &&
+                      typeof items.enumDescriptions[String(value)] === "string"
+                        ? String(items.enumDescriptions[String(value)])
+                        : "",
+                  }))
+                : []
             }
           } else {
             warnings.push({

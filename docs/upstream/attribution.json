@@ -729,15 +729,15 @@
       "target": "packages/vue-ui/src/components/SchemaBuilder.vue",
       "status": "adapted",
       "issues": ["#164", "#179"],
-      "notes": "#179 ports the editor: field name/type/required/description rows, nested object and object-array fields, add/remove/reorder buttons, JSON Schema import/export, sibling validation and read-only. dnd-kit drag sorting, enum/integer/null field types and @pierre/diffs rendering are out of scope; see docs/components/schema-builder.md."
+      "notes": "#299 ports the upstream Form/JSON table: enum/integer/null/array types, nested enum/object editors, native pointer+keyboard sorting, and the pinned @pierre/diffs JSON view through a React island. Required remains a persistence-compatible model field but is not shown in the default table; see docs/components/schema-builder.md and docs/testing/schema-parity-study/."
     },
     {
       "upstreamFile": "apps/v4/components/extend/schema-builder.tsx",
-      "purpose": "Recursive schema field row.",
-      "target": "packages/vue-ui/src/components/SchemaBuilderFieldRow.vue",
+      "purpose": "Recursive schema property table.",
+      "target": "packages/vue-ui/src/components/SchemaBuilderTable.vue",
       "status": "adapted",
-      "issues": ["#179"],
-      "notes": "#179 splits the upstream nested editor into a recursive Vue row driven by an injected mutation context."
+      "issues": ["#179", "#299"],
+      "notes": "#299 renders the upstream nested object/array/enum tables through a self-recursive Vue table, with native pointer and keyboard drag handles."
     },
     {
       "upstreamFile": "apps/v4/components/extend/schema-builder.tsx",

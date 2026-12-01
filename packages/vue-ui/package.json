@@ -73,6 +73,7 @@
     "@glideapps/glide-data-grid": "6.0.4-alpha24",
     "@hugeicons/core-free-icons": "4.4.0",
     "@lucide/vue": "^1.76.0",
+    "@pierre/diffs": "1.2.7",
     "papaparse": "5.5.3",
     "react": "19.2.7",
     "react-dom": "19.2.7",

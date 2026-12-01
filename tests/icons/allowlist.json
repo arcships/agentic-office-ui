@@ -147,6 +147,54 @@
       "reviewBy": "2027-05-21"
     },
     {
+      "file": "packages/vue-ui/src/components/SchemaBuilder.vue",
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
+      "track": "extend-parity",
+      "surface": "schema-builder",
+      "upstreamSource": "tools/extend-reference/src/upstream/components/extend/schema-builder.tsx",
+      "issue": "#299",
+      "reason": "The SchemaBuilder Form/JSON tabs use the upstream TableIcon and SourceCodeSquareIcon glyphs; replacing them with Lucide changes the 560px tab bar measured by the schema state matrix.",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "file": "packages/vue-ui/src/components/SchemaBuilderEnumEditor.vue",
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
+      "track": "extend-parity",
+      "surface": "schema-builder",
+      "upstreamSource": "tools/extend-reference/src/upstream/components/extend/schema-builder.tsx",
+      "issue": "#299",
+      "reason": "Enum rows use the upstream Add01 and DragDropVertical icons so the add-value footer and drag handle geometry match the pinned enum editor.",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "file": "packages/vue-ui/src/components/SchemaBuilderTable.vue",
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
+      "track": "extend-parity",
+      "surface": "schema-builder",
+      "upstreamSource": "tools/extend-reference/src/upstream/components/extend/schema-builder.tsx",
+      "issue": "#299",
+      "reason": "The property table uses upstream Add01, ChevronDown and DragDropVertical icons for the add-property footer, nested collapsible and row drag handles.",
+      "reviewBy": "2027-06-01"
+    },
+    {
+      "file": "packages/vue-ui/src/components/SchemaBuilderTypeBadge.vue",
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
+      "track": "extend-parity",
+      "surface": "schema-builder",
+      "upstreamSource": "tools/extend-reference/src/upstream/components/extend/schema-builder.tsx",
+      "issue": "#299",
+      "reason": "Type badges use the upstream Hugeicons glyph set (InputText, InputNumeric, TextCheck, CancelCircle, LeftToRightListBullet, SourceCodeSquare, SecondBracket) so badge width and icon geometry match the reference.",
+      "reviewBy": "2027-06-01"
+    },
+    {
       "file": "packages/vue-ui/src/components/SignaturePad.vue",
       "iconPackages": [
         "@hugeicons/core-free-icons"

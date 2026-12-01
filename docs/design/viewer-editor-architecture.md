@@ -83,7 +83,7 @@
 | PPTX | `pptx-viewer.tsx` 1,419 | `@extend-ai/react-pptx/styles.css`、`@tanstack/react-virtual` | `@extend-ai/react-pptx` 0.5.0（MIT） | `dist/index.js` 7,851 行 + wasm（`pptx_wasm_bg.wasm`） |
 | CSV | `csv-viewer.tsx` 975 | `@glideapps/glide-data-grid` 6.0.4-alpha24（MIT）、`papaparse`（MIT） | 无 | — |
 | FileSystem | `file-system.tsx` 5,381；`document-preview-card.tsx` 71 | `@pierre/trees` 1.0.0-beta.4（Apache-2.0） | 无 | — |
-| SchemaBuilder | `schema-builder.tsx` 2,703 | `@dnd-kit/*`（MIT）、`@pierre/diffs` ^1.2.7（npm latest 1.6.4 同为 Apache-2.0）、`next-themes` | 无 | — |
+| SchemaBuilder | `schema-builder.tsx` 2,703 | native Vue pointer/keyboard drag（#299）、`@pierre/diffs` 1.2.7 React island | 无 | — |
 
 ### 2.3 缺口收口表（每个 missing 行的决定）
 
@@ -429,6 +429,7 @@
 |---|---|
 | A. 复用 `XlsxViewer` | 保留为兼容入口；CSV 专属 API/视觉不做 |
 | B. 独立 `CsvViewer` | **#178 采用**；#298 改为 pinned Glide canvas React island + Papa 解析，保留 Vue API 与语义回退 |
+| B. 独立 `SchemaBuilder` | **#179 采用**；#299 改为上游 Form/JSON 表 + native drag + pinned @pierre/diffs JSON |
 | C. 不提供独立 block | 拒绝：上游公开且宿主有真实消费需求 |
 
 ### 8.6 验收
@@ -497,7 +498,7 @@
 |---|---:|---|---|---|
 | `schema-builder.tsx` | 2,703 | `SchemaBuilderPanel`（:2,338）、`SAMPLE_SCHEMA`（:520）、类型 `SchemaBuilderSchema`/`Property`（:157–216） | 抽取 schema 编辑器：字段树、嵌套 object/array、enum、类型菜单、拖拽排序、JSON 预览 | 全部公开；行标记 `data-schema-builder-property-id`/`-row-id`（:233–234） |
 
-**依赖**：`@dnd-kit/core`/`sortable`/`utilities`（MIT，拖拽）；`@pierre/diffs`（Apache-2.0，JSON 预览 + 虚拟化）；`next-themes`（主题）；`Collapsible`/`DropdownMenu`/`ScrollArea`/`Tabs` primitives。
+**依赖（#299 实现）**：native pointer+keyboard drag（不引入 React-only dnd-kit）；`@pierre/diffs@1.2.7`（Apache-2.0，JSON 预览 + 虚拟化，React island 动态加载）。上游的 dnd-kit/next-themes 不再进入产品依赖。
 
 ### 10.2 状态 / 命令 / 渲染管线
 
@@ -516,24 +517,16 @@
 
 | 能力 | 分类 | 证据 | 缺口 |
 |---|---|---|---|
-| SchemaBuilder block | `product-gap` | `schema-builder.tsx:2338`；`@dnd-kit` MIT、`@pierre/diffs` Apache-2.0 | 无 schema 组件、无持久化契约、无宿主入口 |
-| 许可证论据 | **不成立** | npm registry 同上 | 必须改用“缺 schema 持久化 + 无消费方” |
+| SchemaBuilder block | **done（#299）** | `SchemaBuilder.vue` + `SchemaBuilderTable.vue` + `schema-builder.ts` | Form/JSON 表、enum/integer/null/object/array、native drag、pierre JSON；见 [`../testing/schema-parity-study/`](../testing/schema-parity-study/README.md) |
 
-### 10.5 实现方案（#179 决策）
+- **实现（#299）**：默认表面对齐上游 `SchemaBuilderPanel`：48px Form/JSON bar、
+  560px 表、嵌套 collapsible、类型徽标/菜单、enum 表、pointer+keyboard 排序、
+  `@pierre/diffs@1.2.7` JSON island。`required` 只保留在模型/序列化兼容层。
+  依赖决策与残余见 [schema-builder-drag-diff-adr.md](schema-builder-drag-diff-adr.md)。
+- **若做 L1**：`schema-builder` manifest surface 目前 `fixtures-only` + pending
+  #301；dedicated matrix 才是 #299 的视觉证据。
 
-- **#179 决策（0.8.1）：实现最小可用面并补上持久化契约。** `SchemaBuilder.vue` +
-  `SchemaBuilderFieldRow.vue` + `schema-builder.ts` 已合入：字段行（名称/类型/必填/描述）、嵌套 object
-  与 object 数组、按钮排序、JSON Schema 导入/导出、同级校验与只读；`serializeSchemaBuilderSchema` /
-  `parseJsonSchema` / `validateSchemaBuilderSchema` 就是宿主需要的保存/发布契约。不使用 dnd-kit 与
-  `@pierre/diffs`；enum/integer/null 类型、拖拽排序、JSON 高亮与抽取预览未移植，登记在
-  [`../components/schema-builder.md`](../components/schema-builder.md)。
-- **不做（推荐 0.9 前）**：产品没有 schema 编辑入口；`LayoutBlocks`/`BoundingBoxCitations` 只需要只读 review 数据。
-- **若做**：先定义 `ExtractionSchema` 数据模型与宿主保存/发布流程；`SchemaBuilder.vue` 用 `@dnd-kit/vue`（或 `vue-draggable-plus`）替代 dnd-kit，JSON 预览用 `<pre>` + 轻量高亮替代 `@pierre/diffs`（避免第二套 worker pool）。
-- **工作量/风险**：M–L（4–8 人日）；风险：嵌套拖拽 + 键盘可达性；schema 校验语义。
-
-### 10.6 L1 / L2 验收
-
-- L1：`schema-builder`（空/默认/嵌套/JSON 4 状态）。
+- L1：`schema-builder` surface 登记为 pending #301；#299 使用 dedicated matrix（Form/hover/focus/enum/type/array/JSON/empty/drag + subject host states）。
 - L2：`/schema-builder` vs `schema-builder.mdx`（`schema-builder-demo.tsx:9`，`h-[620px]`）。
 
 ---
@@ -550,7 +543,7 @@
 | `pdf-editor-toolbar` / `pdf-editor-panels` | `pdf-editor.tsx:4069`、`pdf-editor-panels.tsx:144` | 默认壳已接入 `/pdf-editor`；面板内容待补 | #250 |
 | `csv-viewer` | `csv-viewer.tsx:622` | **done（#298）**：Glide canvas 1:1 + 全状态矩阵 | #298 |
 | `file-system` | `file-system.tsx:1440` | 视 #179 | #179 |
-| `schema-builder` | `schema-builder.tsx:2338` | 视 #179 | #179 |
+| `schema-builder` | `schema-builder.tsx:2338` | **done（#299）**：Form/JSON + drag + pierre 矩阵 | #299 |
 | `pptx-presenter` | 无上游（office-reference 截图） | 改造 | #183 |
 
 ### 11.2 L2（route）计划
@@ -573,7 +566,7 @@
 | `/pdf-editor` | `/docs/components/pdf-editor` | `components/pdf-editor-docs.tsx:100` | 已建 demo 页 + 参考路由；blocking（#250） | #250 |
 | `/csv-viewer` | `/docs/components/csv-tsv-viewer` | `components/csv-viewer-docs.tsx:47` | 产品演示；像素证据走 `csv-parity-study`（#298） | P3 |
 | `/file-system` | `/docs/components/file-system` | `components/file-system-docs.tsx:464` | 视 #179 | P3 |
-| `/schema-builder` | `/docs/components/schema-builder` | `components/schema-builder-demo.tsx:9` | 视 #179 | P3 |
+| `/schema-builder` | `/docs/components/schema-builder` | `components/schema-builder-demo.tsx:9` | 产品演示；视觉证据走 schema-parity-study（#299） | P3 |
 
 **Reference 构建策略**
 

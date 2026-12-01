@@ -55,3 +55,5 @@ export { default as OfficeFindBar } from "../../../../packages/vue-ui/src/compon
 export { useElementWidth } from "../../../../packages/vue-ui/src/composables/element-width";
 
 export { default as CsvViewer } from "../../../../packages/vue-ui/src/components/CsvViewer.vue";
+
+export { default as SchemaBuilder } from "../../../../packages/vue-ui/src/components/SchemaBuilder.vue";

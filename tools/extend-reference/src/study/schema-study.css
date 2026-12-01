@@ -1,0 +1,5 @@
+html, body { margin: 0; padding: 0; }
+body { background: var(--office-background, #fff); }
+.schema-study-surface { width: 100%; min-height: 100vh; }
+.schema-study-panel { width: 1200px; height: 560px; }
+@media (max-width: 900px) { .schema-study-panel { width: calc(100vw - 48px); } }

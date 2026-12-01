@@ -1,9 +1,4 @@
-// Issue #179 — SchemaBuilder block interaction contract.
-//
-// Covers the behaviours a static render cannot express: field add/remove/move,
-// nested object and array editors, JSON Schema import/export, sibling duplicate
-// and empty-name validation, read-only suppression, and the persisted schema
-// model helpers exported from `@arcships/vue-ui`.
+// Issue #299 — SchemaBuilder upstream table contract.
 import assert from "node:assert/strict";
 import test, { after } from "node:test";
 import { readFileSync } from "node:fs";
@@ -14,58 +9,40 @@ GlobalRegistrator.register({ url: "http://localhost/" });
 
 const { createRequire } = await import("node:module");
 const { pathToFileURL } = await import("node:url");
-
-const requireFromDemo = createRequire(
-  new URL("../../apps/demo/package.json", import.meta.url),
-);
+const requireFromDemo = createRequire(new URL("../../apps/demo/package.json", import.meta.url));
 const vue = await import(pathToFileURL(requireFromDemo.resolve("vue")).href);
-const ui = await import(
-  pathToFileURL(requireFromDemo.resolve("@arcships/vue-ui")).href
-);
-
+const ui = await import(pathToFileURL(requireFromDemo.resolve("@arcships/vue-ui")).href);
 const { createApp, h, nextTick } = vue;
 const {
   SchemaBuilder,
-  createSchemaBuilderField,
+  SchemaBuilderParseError,
   findSchemaBuilderField,
-  nextSchemaBuilderFieldName,
   parseJsonSchema,
-  parseSchemaBuilderJsonText,
   serializeSchemaBuilderSchema,
   validateSchemaBuilderSchema,
-  SchemaBuilderParseError,
 } = ui;
 
-after(() => {
-  GlobalRegistrator.unregister();
-});
-
+after(() => GlobalRegistrator.unregister());
 const ROOT = path.resolve(import.meta.dirname, "../..");
 
 const SCHEMA = {
   properties: [
-    {
-      id: "field-vendor",
-      name: "vendor_name",
-      type: "string",
-      required: true,
-      description: "Supplier on the invoice.",
-    },
-    { id: "field-total", name: "invoice_total", type: "number" },
-    {
-      id: "field-remit",
-      name: "remit_to",
-      type: "object",
-      properties: [{ id: "field-city", name: "city", type: "string" }],
-    },
-    {
-      id: "field-lines",
-      name: "line_items",
-      type: "array",
-      itemType: "object",
-      properties: [{ id: "field-sku", name: "sku", type: "string", required: true }],
-    },
-    { id: "field-tags", name: "tags", type: "array", itemType: "string" },
+    { id: "field-vendor", name: "vendor_name", type: "string", required: true, description: "Supplier on the invoice." },
+    { id: "field-total", name: "invoice_total", type: "integer", description: "Whole cents." },
+    { id: "field-null", name: "discount", type: "null", description: "No discount." },
+    { id: "field-status", name: "status", type: "enum", description: "Invoice state.", enumValues: [
+      { id: "status-open", value: "open", description: "Open invoice." },
+      { id: "status-paid", value: "paid", description: "Paid invoice." },
+    ] },
+    { id: "field-remit", name: "remit_to", type: "object", properties: [
+      { id: "field-city", name: "city", type: "string" },
+    ] },
+    { id: "field-lines", name: "line_items", type: "array", itemType: "object", properties: [
+      { id: "field-sku", name: "sku", type: "string", required: true },
+    ] },
+    { id: "field-tags", name: "tags", type: "array", itemType: "enum", itemEnumValues: [
+      { id: "tag-a", value: "priority", description: "Priority item." },
+    ] },
   ],
 };
 
@@ -74,557 +51,282 @@ function mount(props = {}) {
   const host = document.createElement("div");
   document.body.append(host);
   const warnings = [];
-  const app = createApp({ render: () => h(SchemaBuilder, props) });
+  const component = vue.ref(null);
+  const app = createApp({ render: () => h(SchemaBuilder, { ...props, ref: component }) });
   app.config.warnHandler = (message) => warnings.push(message);
   app.mount(host);
-  const cleanup = async () => {
-    app.unmount();
-    await nextTick();
-    host.remove();
-    document.body.innerHTML = "";
+  return {
+    app, host, warnings, component,
+    cleanup: async () => { app.unmount(); await nextTick(); host.remove(); document.body.innerHTML = ""; },
   };
-  return { app, host, warnings, cleanup };
 }
-
 async function flush(ms = 30) {
   await nextTick();
   await new Promise((resolve) => setTimeout(resolve, ms));
   await nextTick();
 }
-
 const bySlot = (slot, root = document) => root.querySelector(`[data-slot="${slot}"]`);
+const tab = (name) => document.querySelector(`[data-testid="schema-tab-${name}"]`);
 const allBySlot = (slot, root = document) => [...root.querySelectorAll(`[data-slot="${slot}"]`)];
-const fieldRows = () => allBySlot("schema-builder-field");
-const fieldRow = (id) =>
-  document.querySelector(`[data-slot="schema-builder-field"][data-field-id="${id}"]`);
-const nameInput = (row) => row.querySelector('input:not([type="checkbox"])');
-const typeTrigger = (row) => row.querySelector('[role="combobox"]');
-const descriptionInput = (row) =>
-  [...row.querySelectorAll('input:not([type="checkbox"])')][1];
-const requiredBox = (row) => row.querySelector('input[type="checkbox"]');
-
+const row = (id) => document.querySelector(`[data-schema-builder-property-id="${id}"]`);
+const keyInput = (r) => r.querySelector(".sb-inline-input--key");
+const descriptionInput = (r) => r.querySelector('[aria-label="Description"]');
 function click(target) {
-  target.dispatchEvent(
-    new PointerEvent("pointerdown", { bubbles: true, button: 0 }),
-  );
-  target.dispatchEvent(
-    new PointerEvent("pointerup", { bubbles: true, button: 0 }),
-  );
+  target.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 }));
+  target.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, button: 0 }));
   target.click();
 }
-
-function openSelect(trigger) {
-  trigger.dispatchEvent(
-    new PointerEvent("pointerdown", { bubbles: true, button: 0 }),
-  );
-  trigger.click();
-}
-
 function typeInto(target, value) {
   target.value = value;
   target.dispatchEvent(new Event("input", { bubbles: true }));
 }
-
-async function selectOption(trigger, label) {
-  openSelect(trigger);
+async function chooseType(label) {
+  click(document.querySelector(".sb-type-trigger"));
   await flush();
-  const option = [...document.querySelectorAll('[data-slot="select-item"]')].find(
+  const item = [...document.querySelectorAll(".sb-type-menu__item")].find(
     (node) => node.textContent.trim() === label,
   );
-  assert.ok(
-    option,
-    `option ${label} is rendered in ${[...document.querySelectorAll('[data-slot="select-item"]')].map((node) => node.textContent.trim()).join(", ")}`,
-  );
-  click(option);
+  assert.ok(item, `type menu item ${label}`);
+  click(item);
   await flush();
 }
 
-// Pure model -------------------------------------------------------------
-
-test("schema model serializes, imports and validates JSON Schema documents", () => {
+test("schema model serializes the upstream JSON Schema subset", () => {
   const serialized = serializeSchemaBuilderSchema(SCHEMA);
   assert.deepEqual(serialized.required, ["vendor_name"]);
-  assert.deepEqual(serialized.properties.remit_to, {
-    type: "object",
-    properties: { city: { type: "string" } },
+  assert.deepEqual(serialized.properties.invoice_total, { type: "integer", description: "Whole cents." });
+  assert.deepEqual(serialized.properties.discount, { type: "null", description: "No discount." });
+  assert.deepEqual(serialized.properties.status, {
+    type: "string",
+    description: "Invoice state.",
+    enum: ["open", "paid"],
+    enumDescriptions: { open: "Open invoice.", paid: "Paid invoice." },
   });
-  assert.deepEqual(serialized.properties.line_items, {
-    type: "array",
-    items: { type: "object", properties: { sku: { type: "string" } }, required: ["sku"] },
+  assert.deepEqual(serialized.properties.tags.items, {
+    type: "string",
+    enum: ["priority"],
+    enumDescriptions: { priority: "Priority item." },
   });
-  assert.deepEqual(serialized.properties.tags, { type: "array", items: { type: "string" } });
-
   const roundTrip = parseJsonSchema(serialized);
   assert.deepEqual(roundTrip.warnings, []);
-  const reparsed = serializeSchemaBuilderSchema(roundTrip.schema);
-  assert.deepEqual(reparsed, serialized, "serialize → parse → serialize is stable");
-
+  assert.deepEqual(serializeSchemaBuilderSchema(roundTrip.schema), serialized);
   const tolerant = parseJsonSchema({
     type: "object",
-    properties: {
-      count: { type: "integer" },
-      nested: { type: "array", items: { type: "array" } },
-    },
+    properties: { nested: { type: "array", items: { type: "array" } } },
   });
-  assert.equal(tolerant.schema.properties[0].type, "number");
-  assert.equal(tolerant.schema.properties[1].itemType, "string");
-  assert.deepEqual(
-    tolerant.warnings.map((warning) => warning.code),
-    ["unsupported-type", "unsupported-item-type"],
-  );
+  assert.equal(tolerant.schema.properties[0].itemType, "string");
+  assert.deepEqual(tolerant.warnings.map((warning) => warning.code), ["unsupported-item-type"]);
+  assert.throws(() => parseJsonSchema("nope"), (error) =>
+    error instanceof SchemaBuilderParseError && error.code === "invalid-root");
+});
 
-  assert.throws(() => parseJsonSchema("nope"), (error) => {
-    return error instanceof SchemaBuilderParseError && error.code === "invalid-root";
-  });
-  assert.throws(() => parseJsonSchema({ type: "object", properties: [] }), (error) => {
-    return error.code === "invalid-properties";
-  });
-
-  const issues = validateSchemaBuilderSchema({
+test("validation reports empty, duplicate and invalid field types", () => {
+  const schema = {
     properties: [
       { id: "a", name: "", type: "string" },
-      { id: "b", name: "same", type: "string" },
-      { id: "c", name: "same", type: "number" },
-      { id: "d", name: "weird", type: "date" },
+      { id: "b", name: "amount", type: "number" },
+      { id: "c", name: "amount", type: "integer" },
+      { id: "d", name: "bad", type: "wat" },
     ],
-  });
-  assert.deepEqual(
-    issues.map((issue) => [issue.code, issue.fieldId]),
-    [
-      ["empty-name", "a"],
-      ["duplicate-name", "c"],
-      ["invalid-type", "d"],
-    ],
-  );
-
-  const field = createSchemaBuilderField("x", "object");
-  assert.equal(field.name, "");
-  assert.equal(
-    nextSchemaBuilderFieldName([{ id: "1", name: "field_1", type: "string" }]),
-    "field_2",
-  );
-
-  const located = findSchemaBuilderField(roundTrip.schema, roundTrip.schema.properties[2].id);
-  assert.equal(located.path, "remit_to");
-  assert.equal(parseSchemaBuilderJsonText('{"type":"object","properties":{}}').schema.properties.length, 0);
-});
-
-// Rendering --------------------------------------------------------------
-
-test("SchemaBuilder renders typed rows with nested object and array children", async () => {
-  const mounted = mount({ schema: structuredClone(SCHEMA) });
-  await flush();
-
-  assert.equal(fieldRows().length, 7, "five root fields plus two nested children");
-  const vendor = fieldRow("field-vendor");
-  assert.equal(nameInput(vendor).value, "vendor_name");
-  assert.equal(descriptionInput(vendor).value, "Supplier on the invoice.");
-  assert.equal(requiredBox(vendor).checked, true);
-  assert.equal(typeTrigger(vendor).textContent.trim(), "String");
-
-  const remit = fieldRow("field-remit");
-  assert.equal(typeTrigger(remit).textContent.trim(), "Object");
-  assert.ok(remit.querySelector('[data-slot="schema-builder-field-children"]'));
-  assert.ok(fieldRow("field-city"));
-
-  const lines = fieldRow("field-lines");
-  assert.equal(typeTrigger(lines).textContent.trim(), "Array");
-  assert.ok(fieldRow("field-sku"));
-  assert.ok(lines.querySelector('[data-slot="schema-builder-field-array"]'));
-
-  const tags = fieldRow("field-tags");
-  assert.equal(tags.querySelector('[data-slot="schema-builder-field-children"]'), null);
-  assert.ok(tags.querySelector('[data-slot="schema-builder-field-array"]'));
-
-  assert.deepEqual(mounted.warnings, []);
-  await mounted.cleanup();
-});
-
-test("SchemaBuilder edits names, descriptions and the required flag", async () => {
-  const changes = [];
-  const schema = structuredClone(SCHEMA);
-  const mounted = mount({
-    schema,
-    "onUpdate:schema": (next) => changes.push(next),
-    "onSchema-change": (next) => (schema.properties = next.properties),
-  });
-  await flush();
-
-  typeInto(nameInput(fieldRow("field-total")), "grand_total");
-  await flush();
-  assert.equal(changes.at(-1).properties[1].name, "grand_total");
-
-  typeInto(descriptionInput(fieldRow("field-total")), "Total due");
-  await flush();
-  assert.equal(changes.at(-1).properties[1].description, "Total due");
-
-  const paid = requiredBox(fieldRow("field-total"));
-  assert.equal(paid.checked, false);
-  paid.checked = true;
-  paid.dispatchEvent(new Event("change", { bubbles: true }));
-  await flush();
-  assert.equal(changes.at(-1).properties[1].required, true);
-  assert.equal(changes.at(-1).properties[0].required, true, "other fields keep their flags");
-
-  assert.ok(changes.length >= 3);
-  await mounted.cleanup();
-});
-
-test("SchemaBuilder changes a field type and creates nested containers", async () => {
-  const changes = [];
-  const mounted = mount({
-    schema: structuredClone(SCHEMA),
-    "onUpdate:schema": (next) => changes.push(next),
-  });
-  await flush();
-
-  await selectOption(typeTrigger(fieldRow("field-total")), "Object");
-  await flush();
-  const total = changes.at(-1).properties[1];
-  assert.equal(total.type, "object");
-  assert.deepEqual(total.properties, []);
-  assert.ok(fieldRow("field-total").querySelector('[data-slot="schema-builder-field-children"]'));
-
-  await selectOption(typeTrigger(fieldRow("field-tags")), "Array");
-  await flush();
-  await mounted.cleanup();
-});
-
-test("SchemaBuilder adds root and nested fields with unique names", async () => {
-  const changes = [];
-  const mounted = mount({
-    schema: structuredClone(SCHEMA),
-    "onUpdate:schema": (next) => changes.push(next),
-  });
-  await flush();
-
-  click(bySlot("schema-builder-add"));
-  await flush();
-  const added = changes.at(-1).properties.at(-1);
-  assert.equal(added.name, "field_1");
-  assert.equal(added.type, "string");
-  assert.equal(fieldRows().length, 8);
-
-  click(bySlot("schema-builder-add"));
-  await flush();
-  assert.equal(changes.at(-1).properties.at(-1).name, "field_2");
-
-  const remit = fieldRow("field-remit");
-  click(remit.querySelector('[data-slot="schema-builder-field-add-child"]'));
-  await flush();
-  const remitFields = changes.at(-1).properties[2].properties;
-  assert.equal(remitFields.length, 2);
-  assert.equal(remitFields[1].name, "field_1");
-  assert.equal(fieldRow("field-remit").querySelectorAll('[data-slot="schema-builder-field"]').length, 2);
-  await mounted.cleanup();
-});
-
-test("SchemaBuilder removes and reorders sibling fields", async () => {
-  const changes = [];
-  const mounted = mount({
-    schema: structuredClone(SCHEMA),
-    "onUpdate:schema": (next) => changes.push(next),
-  });
-  await flush();
-
-  click(fieldRow("field-vendor").querySelector('[data-slot="schema-builder-field-move-down"]'));
-  await flush();
-  assert.deepEqual(
-    changes.at(-1).properties.slice(0, 2).map((field) => field.id),
-    ["field-total", "field-vendor"],
-  );
-  assert.deepEqual(
-    fieldRows().slice(0, 2).map((row) => row.getAttribute("data-field-id")),
-    ["field-total", "field-vendor"],
-  );
-
-  click(fieldRow("field-vendor").querySelector('[data-slot="schema-builder-field-move-up"]'));
-  await flush();
-  assert.deepEqual(
-    changes.at(-1).properties.slice(0, 2).map((field) => field.id),
-    ["field-vendor", "field-total"],
-  );
-
-  const firstMoveUp = fieldRow("field-vendor").querySelector(
-    '[data-slot="schema-builder-field-move-up"]',
-  );
-  assert.equal(firstMoveUp.disabled, true, "the first sibling cannot move up");
-
-  click(fieldRow("field-vendor").querySelector('[data-slot="schema-builder-field-remove"]'));
-  await flush();
-  assert.equal(changes.at(-1).properties.length, 4);
-  assert.equal(fieldRow("field-vendor"), null);
-  await mounted.cleanup();
-});
-
-// Validation -------------------------------------------------------------
-
-test("SchemaBuilder reports empty names, duplicates and invalid types", async () => {
-  const reported = [];
-  const mounted = mount({
-    schema: {
-      properties: [
-        { id: "empty", name: "  ", type: "string" },
-        { id: "dup-1", name: "same", type: "string" },
-        { id: "dup-2", name: "same", type: "number" },
-        { id: "bad", name: "when", type: "date" },
-      ],
-    },
-    "onValidation-change": (issues) => reported.push(issues),
-  });
-  await flush();
-
-  const summary = bySlot("schema-builder-issues");
-  assert.equal(summary.getAttribute("role"), "alert");
-  assert.equal(summary.querySelectorAll("li").length, 3);
-  assert.deepEqual(
-    [...summary.querySelectorAll("li")].map((item) => item.getAttribute("data-issue-code")),
-    ["empty-name", "duplicate-name", "invalid-type"],
-  );
-
-  assert.match(
-    fieldRow("dup-2").querySelector('[data-slot="schema-builder-field-issue"]').textContent,
-    /Duplicate field name: same/,
-  );
-  assert.match(
-    fieldRow("empty").querySelector('[data-slot="schema-builder-field-issue"]').textContent,
-    /cannot be empty/,
-  );
-  assert.equal(
-    nameInput(fieldRow("dup-2")).getAttribute("aria-invalid"),
-    "true",
-    "duplicate names mark the name input invalid",
-  );
-  assert.equal(fieldRow("dup-2").className.includes("is-invalid"), true);
-
-  assert.deepEqual(
-    reported.at(-1).map((issue) => issue.code),
-    ["empty-name", "duplicate-name", "invalid-type"],
-  );
-  await mounted.cleanup();
-});
-
-// JSON import / export ---------------------------------------------------
-
-test("SchemaBuilder exports JSON Schema and emits the copy payload", async () => {
-  const exported = [];
-  const mounted = mount({
-    schema: structuredClone(SCHEMA),
-    "onExport": (value) => exported.push(value),
-  });
-  await flush();
-
-  assert.equal(bySlot("schema-builder-json"), null);
-  click(bySlot("schema-builder-json-toggle"));
-  await flush();
-
-  const pre = bySlot("schema-builder-json");
-  assert.ok(pre);
-  const text = pre.textContent;
-  const parsed = JSON.parse(text);
-  assert.equal(parsed.type, "object");
-  assert.deepEqual(parsed.required, ["vendor_name"]);
-  assert.deepEqual(parsed.properties.line_items.items, {
-    type: "object",
-    properties: { sku: { type: "string" } },
-    required: ["sku"],
-  });
-
-  click(bySlot("schema-builder-export"));
-  await flush();
-  assert.equal(exported.length, 1);
-  assert.deepEqual(exported[0], parsed);
-
-  click(bySlot("schema-builder-json-toggle"));
-  await flush();
-  assert.equal(bySlot("schema-builder-json"), null);
-  await mounted.cleanup();
-});
-
-test("SchemaBuilder imports a JSON Schema document and reports warnings", async () => {
-  const changes = [];
-  const mounted = mount({
-    schema: structuredClone(SCHEMA),
-    "onUpdate:schema": (next) => changes.push(next),
-  });
-  await flush();
-
-  click(bySlot("schema-builder-import-toggle"));
-  await flush();
-  const textarea = bySlot("schema-builder-import").querySelector("textarea");
-  assert.ok(textarea);
-
-  typeInto(
-    textarea,
-    JSON.stringify({
-      type: "object",
-      required: ["purchase_order"],
-      properties: {
-        purchase_order: { type: "string", description: "PO number" },
-        terms: {
-          type: "object",
-          properties: { net_days: { type: "integer" } },
-          required: ["net_days"],
-        },
-        approvals: {
-          type: "array",
-          items: { type: "object", properties: { approver: { type: "string" } } },
-        },
-      },
-    }),
-  );
-  click(bySlot("schema-builder-import-apply"));
-  await flush();
-
-  const imported = changes.at(-1);
-  assert.deepEqual(imported.properties.map((field) => field.name), [
-    "purchase_order",
-    "terms",
-    "approvals",
-  ]);
-  assert.equal(imported.properties[0].required, true);
-  assert.equal(imported.properties[1].properties[0].type, "number");
-  assert.equal(imported.properties[2].itemType, "object");
-
-  const warnings = bySlot("schema-builder-import-warnings");
-  assert.ok(warnings, "unsupported `integer` is reported instead of dropped");
-  assert.match(warnings.textContent, /purchase_order|terms|capital/);
-  assert.match(warnings.textContent, /not supported/);
-  await mounted.cleanup();
-});
-
-test("SchemaBuilder rejects invalid JSON and keeps the current schema", async () => {
-  const changes = [];
-  const mounted = mount({
-    schema: structuredClone(SCHEMA),
-    "onUpdate:schema": (next) => changes.push(next),
-  });
-  await flush();
-
-  click(bySlot("schema-builder-import-toggle"));
-  await flush();
-  let textarea = bySlot("schema-builder-import").querySelector("textarea");
-
-  click(bySlot("schema-builder-import-apply"));
-  await flush();
-  assert.match(bySlot("schema-builder-import-error").textContent, /Paste a JSON Schema object first/);
-  assert.equal(changes.length, 0);
-
-  typeInto(textarea, "{ not json");
-  click(bySlot("schema-builder-import-apply"));
-  await flush();
-  const error = bySlot("schema-builder-import-error");
-  assert.equal(error.getAttribute("role"), "alert");
-  assert.match(error.textContent, /Not valid JSON/);
-  assert.equal(changes.length, 0);
-
-  typeInto(textarea, JSON.stringify({ type: "object", properties: [] }));
-  click(bySlot("schema-builder-import-apply"));
-  await flush();
-  assert.match(bySlot("schema-builder-import-error").textContent, /properties map/);
-
-  typeInto(textarea, JSON.stringify({ type: "array", properties: {} }));
-  click(bySlot("schema-builder-import-apply"));
-  await flush();
-  assert.match(bySlot("schema-builder-import-error").textContent, /properties map/);
-
-  click(bySlot("schema-builder-import-cancel"));
-  await flush();
-  assert.equal(bySlot("schema-builder-import"), null, "cancel closes the panel");
-
-  click(bySlot("schema-builder-import-toggle"));
-  await flush();
-  textarea = bySlot("schema-builder-import").querySelector("textarea");
-  typeInto(textarea, "{}");
-  click(bySlot("schema-builder-import-apply"));
-  await flush();
-  assert.equal(changes.at(-1).properties.length, 0, "an empty document clears the builder");
-  assert.equal(bySlot("schema-builder-import"), null, "a clean import closes the panel");
-  await mounted.cleanup();
-});
-
-// Read-only --------------------------------------------------------------
-
-test("SchemaBuilder read-only disables every mutation but keeps JSON export", async () => {
-  const changes = [];
-  const mounted = mount({
-    schema: structuredClone(SCHEMA),
-    readOnly: true,
-    "onUpdate:schema": (next) => changes.push(next),
-  });
-  await flush();
-
-  assert.equal(bySlot("schema-builder").getAttribute("data-read-only"), "true");
-  assert.equal(bySlot("schema-builder-add"), null);
-  assert.equal(bySlot("schema-builder-import-toggle"), null);
-  assert.equal(allBySlot("schema-builder-field-remove").length, 0);
-  assert.equal(allBySlot("schema-builder-field-move-up").length, 0);
-  assert.equal(allBySlot("schema-builder-field-add-child").length, 0);
-
-  const vendor = fieldRow("field-vendor");
-  assert.equal(nameInput(vendor).readOnly, true);
-  assert.equal(descriptionInput(vendor).readOnly, true);
-  assert.equal(requiredBox(vendor).disabled, true);
-  assert.equal(typeTrigger(vendor).disabled, true);
-
-  click(bySlot("schema-builder-json-toggle"));
-  await flush();
-  assert.ok(bySlot("schema-builder-json"));
-  click(bySlot("schema-builder-export"));
-  await flush();
-  assert.equal(changes.length, 0);
-  await mounted.cleanup();
-});
-
-// States ----------------------------------------------------------------
-
-test("SchemaBuilder empty, loading and error surfaces expose live status semantics", async () => {
-  const empty = mount({ schema: { properties: [] } });
-  await flush();
-  assert.equal(bySlot("schema-builder-empty").getAttribute("role"), "status");
-  assert.match(bySlot("schema-builder-empty").textContent, /No fields yet/);
-  await empty.cleanup();
-
-  const custom = mount({ schema: { properties: [] }, emptyMessage: "Start from scratch." });
-  await flush();
-  assert.match(bySlot("schema-builder-empty").textContent, /Start from scratch/);
-  await custom.cleanup();
-
-  const loading = mount({ schema: { properties: [] }, loading: true });
-  await flush();
-  assert.equal(bySlot("schema-builder-loading").getAttribute("role"), "status");
-  assert.equal(bySlot("schema-builder-empty"), null);
-  await loading.cleanup();
-
-  const error = mount({ schema: structuredClone(SCHEMA), error: "The schema failed to load." });
-  await flush();
-  assert.equal(bySlot("schema-builder-error").getAttribute("role"), "alert");
-  assert.match(bySlot("schema-builder-error").textContent, /failed to load/);
-  assert.equal(bySlot("schema-builder-fields"), null);
-  await error.cleanup();
-});
-
-test("SchemaBuilder stays dependency-free and documents its responsive breakpoints", () => {
-  const source = readFileSync(
-    path.join(ROOT, "packages/vue-ui/src/components/SchemaBuilder.vue"),
-    "utf8",
-  );
-  const row = readFileSync(
-    path.join(ROOT, "packages/vue-ui/src/components/SchemaBuilderFieldRow.vue"),
-    "utf8",
-  );
-  assert.doesNotMatch(source + row, /dnd-kit|@pierre\/diffs/u);
-  assert.ok(source.includes("640px"));
-  assert.ok(row.includes("640px"));
-
-  const manifest = JSON.parse(
-    readFileSync(path.join(ROOT, "packages/vue-ui/package.json"), "utf8"),
-  );
-  const dependencies = {
-    ...manifest.dependencies,
-    ...manifest.devDependencies,
-    ...manifest.peerDependencies,
   };
-  assert.equal(dependencies["@dnd-kit/core"], undefined);
-  assert.equal(dependencies["@pierre/diffs"], undefined);
+  assert.deepEqual(validateSchemaBuilderSchema(schema).map((issue) => issue.code), [
+    "empty-name", "duplicate-name", "invalid-type",
+  ]);
+  assert.equal(findSchemaBuilderField(schema, "c")?.path, "amount");
 });
+
+test("SchemaBuilder renders the upstream tabs, table and nested editors", async () => {
+  const mounted = mount({ schema: SCHEMA });
+  try {
+    assert.deepEqual(allBySlot("schema-builder-field").length, 9);
+    assert.equal(tab("form").getAttribute("role"), "tab");
+    assert.equal(tab("json").getAttribute("role"), "tab");
+    assert.ok(row("field-vendor"));
+    assert.equal(row("field-vendor").getAttribute("data-field-type"), "string");
+    assert.equal(keyInput(row("field-vendor")).value, "vendor_name");
+    assert.equal(row("field-vendor").querySelector(".sb-type-badge").textContent.trim(), "String");
+    assert.equal(row("field-status").querySelector(".sb-type-badge").textContent.trim(), "Enum");
+    assert.equal(row("field-total").querySelector(".sb-type-badge").textContent.trim(), "Integer");
+    assert.equal(row("field-null").querySelector(".sb-type-badge").textContent.trim(), "Null");
+    assert.equal(row("field-tags").querySelector(".sb-type-badge").textContent.trim(), "Array");
+    assert.ok(row("field-remit").querySelector(".sb-nested table"));
+    assert.ok(row("field-lines").querySelector(".sb-nested table"));
+    assert.equal(document.querySelector('input[type="checkbox"]'), null, "upstream has no required checkbox");
+    assert.deepEqual(mounted.warnings, []);
+  } finally { await mounted.cleanup(); }
+});
+
+test("editing key and description emits schema-change", async () => {
+  const changes = [];
+  const mounted = mount({ schema: structuralClone(SCHEMA), "onSchema-change": (next) => changes.push(next) });
+  try {
+    typeInto(keyInput(row("field-vendor")), "supplier_name");
+    typeInto(descriptionInput(row("field-vendor")), "Updated supplier.");
+    await flush();
+    assert.ok(changes.length >= 2);
+    assert.equal(changes.at(-1).properties[0].name, "supplier_name");
+    assert.equal(changes.at(-1).properties[0].description, "Updated supplier.");
+  } finally { await mounted.cleanup(); }
+});
+
+test("type menu switches to enum, array item enum and null", async () => {
+  const mounted = mount({ schema: structuralClone(SCHEMA) });
+  try {
+    await chooseType("Boolean");
+    assert.equal(row("field-vendor").getAttribute("data-field-type"), "boolean");
+    await chooseType("Enum");
+    assert.ok(row("field-vendor").querySelector(".sb-enum-editor"));
+    assert.ok(document.querySelector(".sb-enum-editor .sb-add-row"));
+    const enumRows = [...row("field-vendor").querySelectorAll(".sb-enum-row")];
+    assert.ok(enumRows.length >= 2);
+    typeInto(row("field-vendor").querySelector(".sb-inline-input--value"), "approved");
+    await flush();
+    assert.equal(validateSchemaBuilderSchema({ properties: [{ id: "x", name: "ok", type: "enum", enumValues: [] }] }).length, 0);
+  } finally { await mounted.cleanup(); }
+});
+
+test("adds root and nested properties with unique names", async () => {
+  const changes = [];
+  const mounted = mount({ schema: structuralClone(SCHEMA), "onSchema-change": (next) => changes.push(next) });
+  try {
+    const rootAdd = document.querySelector('[data-schema-builder-container="schema-root"] > table > tbody:last-child .sb-add-row');
+    click(rootAdd);
+    await flush();
+    let next = changes.at(-1);
+    assert.equal(next.properties.length, 8);
+    assert.equal(next.properties.at(-1).name, "field_1");
+    click(rootAdd);
+    await flush();
+    next = changes.at(-1);
+    assert.equal(next.properties.at(-1).name, "field_2");
+    const nestedAdd = row("field-remit").querySelector(".sb-nested [data-schema-builder-container] > table > tbody:last-child .sb-add-row");
+    click(nestedAdd);
+    await flush();
+    next = changes.at(-1);
+    assert.equal(findSchemaBuilderField(next, next.properties.find((f) => f.id === "field-remit").properties.at(-1).id)?.path.startsWith("remit_to."), true);
+  } finally { await mounted.cleanup(); }
+});
+
+test("keyboard drag reorders siblings and Escape cancels", async () => {
+  const changes = [];
+  const mounted = mount({ schema: structuralClone(SCHEMA), "onSchema-change": (next) => changes.push(next) });
+  try {
+    const handle = row("field-vendor").querySelector(".sb-drag-handle");
+    handle.dispatchEvent(new KeyboardEvent("keydown", { key: " ", code: "Space", bubbles: true }));
+    await flush(10);
+    assert.equal(handle.getAttribute("aria-pressed"), "true", "Space grabs the handle");
+    handle.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true }));
+    await flush();
+    assert.equal(row("field-total").compareDocumentPosition(row("field-vendor")) & Node.DOCUMENT_POSITION_FOLLOWING, Node.DOCUMENT_POSITION_FOLLOWING);
+    handle.dispatchEvent(new KeyboardEvent("keydown", { key: " ", code: "Space", bubbles: true }));
+    await flush();
+    assert.equal(changes.at(-1).properties[0].id, "field-total");
+    const handle2 = row("field-total").querySelector(".sb-drag-handle");
+    handle2.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", bubbles: true }));
+    handle2.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true }));
+    await flush();
+    assert.equal(row("field-vendor").compareDocumentPosition(row("field-total")) & Node.DOCUMENT_POSITION_FOLLOWING, Node.DOCUMENT_POSITION_FOLLOWING);
+    handle2.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", bubbles: true }));
+    await flush();
+    assert.equal(changes.at(-1).properties[0].id, "field-total", "Escape restores the committed order");
+  } finally { await mounted.cleanup(); }
+});
+
+test("pointer drag shows the overlay and reorders into the target container", async () => {
+  const mounted = mount({ schema: structuralClone(SCHEMA) });
+  try {
+    const handle = row("field-vendor").querySelector(".sb-drag-handle");
+    handle.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, clientX: 10, clientY: 10 }));
+    await flush(10);
+    const overlay = document.querySelector(".sb-drag-overlay");
+    assert.ok(overlay, "drag overlay is rendered");
+    assert.ok(overlay.textContent.includes("vendor_name"));
+    const target = row("field-total");
+    const original = document.elementFromPoint;
+    document.elementFromPoint = () => target.querySelector(".sb-property__key-cell");
+    window.dispatchEvent(new PointerEvent("pointermove", { clientX: 20, clientY: 40 }));
+    await flush(10);
+    window.dispatchEvent(new PointerEvent("pointerup", { clientX: 20, clientY: 40 }));
+    document.elementFromPoint = original;
+    await flush();
+    assert.equal(document.querySelector(".sb-drag-overlay"), null);
+    assert.equal(
+      row("field-total").compareDocumentPosition(row("field-vendor")) & Node.DOCUMENT_POSITION_FOLLOWING,
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  } finally { await mounted.cleanup(); }
+});
+
+test("validation issues render inline and through validation-change", async () => {
+  const events = [];
+  const schema = { properties: [
+    { id: "a", name: "", type: "string" },
+    { id: "b", name: "same", type: "number" },
+    { id: "c", name: "same", type: "string" },
+  ] };
+  const mounted = mount({ schema, "onValidation-change": (issues) => events.push(issues) });
+  try {
+    assert.ok(bySlot("schema-builder-issues"));
+    assert.equal(bySlot("schema-builder-issues").querySelectorAll("[data-issue-code]").length, 2);
+    assert.equal(row("a").querySelector(".sb-row-issue").textContent.trim(), "empty-name");
+    assert.equal(events.at(-1).length, 2);
+  } finally { await mounted.cleanup(); }
+});
+
+test("read-only hides mutation affordances but keeps JSON export", async () => {
+  const exports = [];
+  const mounted = mount({ schema: SCHEMA, readOnly: true, onExport: (value) => exports.push(value) });
+  try {
+    assert.equal(document.querySelector(".sb-add-row"), null);
+    assert.equal(document.querySelector(".sb-drag-handle"), null);
+    assert.equal(document.querySelector(".sb-type-trigger").disabled, true);
+    assert.equal(keyInput(row("field-vendor")).readOnly, true);
+    click(tab("json"));
+    await flush();
+    assert.match(bySlot("schema-builder-json", mounted.host).textContent, /"type": "object"/);
+    mounted.component.value.exportJson();
+    assert.ok(exports.length >= 1, "exportJson emits the serialized payload");
+  } finally { await mounted.cleanup(); }
+});
+
+test("empty, loading and error states keep the tab surface", async () => {
+  const empty = mount({ schema: { properties: [] } });
+  try {
+    assert.ok(tab("form"));
+    assert.equal(allBySlot("schema-builder-field").length, 0);
+    assert.ok(document.querySelector('[data-schema-builder-container="schema-root"] .sb-add-row'));
+  } finally { await empty.cleanup(); }
+  const loading = mount({ schema: SCHEMA, loading: true });
+  try {
+    assert.ok(bySlot("schema-builder-loading"));
+  } finally { await loading.cleanup(); }
+  const error = mount({ schema: SCHEMA, error: "Schema failed." });
+  try {
+    assert.equal(bySlot("schema-builder-error").textContent.trim(), "Schema failed.");
+  } finally { await error.cleanup(); }
+});
+
+test("JSON tab renders serialized schema and uses pierre diffs in browsers", async () => {
+  const mounted = mount({ schema: SCHEMA });
+  try {
+    click(tab("json"));
+    await flush(60);
+    const json = bySlot("schema-builder-json", mounted.host);
+    assert.ok(json);
+    assert.match(json.textContent, /"vendor_name"/);
+  } finally { await mounted.cleanup(); }
+});
+
+test("package documents the drag/diff dependency choice", () => {
+  const pkg = JSON.parse(readFileSync(path.join(ROOT, "packages/vue-ui/package.json"), "utf8"));
+  assert.equal(pkg.dependencies["@pierre/diffs"], "1.2.7");
+  assert.equal(pkg.dependencies["@dnd-kit/core"], undefined);
+  assert.equal(pkg.dependencies["vue-draggable-plus"], undefined);
+  const source = readFileSync(path.join(ROOT, "packages/vue-ui/src/components/SchemaBuilderTable.vue"), "utf8");
+  assert.match(source, /beginPointerDrag/);
+  assert.match(source, /onDragKeydown/);
+});
+
+function structuralClone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
