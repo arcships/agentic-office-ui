@@ -195,6 +195,18 @@
       "reviewBy": "2027-06-01"
     },
     {
+      "file": "packages/vue-ui/src/components/SchemaBuilderTypeMenu.vue",
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
+      "track": "extend-parity",
+      "surface": "schema-builder",
+      "upstreamSource": "tools/extend-reference/src/upstream/components/extend/schema-builder.tsx",
+      "issue": "#299",
+      "reason": "The type menu Array row uses the upstream Hugeicons ChevronRight submenu affordance; the Lucide chevron-right glyph has different stroke geometry in the open menu captured by the schema state matrix.",
+      "reviewBy": "2027-06-01"
+    },
+    {
       "file": "packages/vue-ui/src/components/SignaturePad.vue",
       "iconPackages": [
         "@hugeicons/core-free-icons"
