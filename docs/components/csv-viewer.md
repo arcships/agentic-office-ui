@@ -1,8 +1,17 @@
 # CSV Viewer
 
-`CsvViewer` 是 `@arcships/vue-ui` 的只读分隔文本查看器：CSV/TSV 解析、虚拟化表格、单元格搜索、缩放、上传和下载。它复用共享 Office chrome，不依赖 XLSX controller，也不加载 Glide canvas。
+`CsvViewer` 是 `@arcships/vue-ui` 的只读分隔文本查看器：CSV/TSV 解析、Glide canvas 表格、单元格选择/搜索、缩放、上传和下载。浏览器中通过一个 React island 挂载上游同版本 Glide canvas（#298）；无 canvas/DOM 环境或组件测试使用语义表格回退。它不依赖 XLSX controller。
 
-决策与视觉差异见 [CSV Viewer ADR](../design/csv-viewer-adr.md)；`XlsxViewer` 的 CSV 兼容路径见 [XLSX guide](../guide/xlsx.md#csv-输入)。
+决策与视觉证据见 [CSV Viewer ADR](../design/csv-viewer-adr.md) 和
+[CSV parity study](../testing/csv-parity-study/README.md)；`XlsxViewer` 的 CSV 兼容路径见
+[XLSX guide](../guide/xlsx.md#csv-输入)。
+
+## 运行时依赖
+
+浏览器网格动态加载 `@glideapps/glide-data-grid@6.0.4-alpha24`、`react@19.2.7`、
+`react-dom@19.2.7` 和 `papaparse@5.5.3`（均 MIT）。这些依赖从包构建外部化，
+宿主随 `@arcships/vue-ui` 安装；只有在浏览器 ready 状态才会加载 canvas 岛。
+无 2D canvas 的测试/SSR 环境保持语义 `<table role="grid">`。
 
 ## 最小用法
 
@@ -71,10 +80,10 @@ viewer.value?.getState()
 
 | 状态 | 触发 | 渲染 |
 |---|---|---|
-| `empty` | 没有数据，或只有表头/空行 | `OfficeEmptyState` + 上传按钮 |
-| `loading` | `loading` prop、上传读取中、`src` 拉取中 | `OfficeLoadingState` |
-| `error` | 解析失败、读取失败、HTTP 失败、超限 | `OfficeErrorState` + 重试/上传 |
-| `ready` | 至少一行数据 | 工具栏 + 虚拟化表格 |
+| `empty` | 没有数据，或只有表头/空行 | 上游 `max-w-md` 上传卡 |
+| `loading` | `loading` prop、上传读取中、`src` 拉取中、Glide chunk 未就绪 | 居中 16px spinner |
+| `error` | 不可恢复解析失败、读取失败、HTTP 失败、超限 | 居中 destructive 文案 |
+| `ready` | 至少一行数据 | 工具栏 + Glide canvas（或语义回退） |
 
 ## 解析合同
 
@@ -85,15 +94,16 @@ viewer.value?.getState()
 - `decodeCsvBuffer()` 识别 UTF-8 BOM、UTF-16LE/BE BOM；没有 BOM 时按 UTF-8。
 - `serializeCsv()` 用 RFC 4180 引号规则，默认 `\r\n`。
 
-## 搜索与虚拟化
+## 搜索与滚动
 
 - 搜索是大小写不敏感的子串匹配，扫描所有数据行；大表按 500 行分批让出事件循环。
-- `nextResult()` / `previousResult()` 循环切换，活动单元格滚动到行窗口内。
-- 表格只渲染视口附近的行（默认 overscan 6 行）；上下 spacer row 保持滚动条总高度。
-- 窄视口或 200% 缩放时仍使用固定行高，列宽按 zoom 缩放。
+- `nextResult()` / `previousResult()` 循环切换；活动单元格成为 Glide 单选并居中滚动。
+- 搜索浮层显示 `当前 / 总数`、`列名!A1`、上一项/下一项和 Clear。
+- 浏览器由 Glide 处理行虚拟化、平滑滚动和 34px/36px 行高；语义回退使用行窗口 + spacer。
 
 ## 可访问性
 
-- `<table role="grid">`，列头 `role="columnheader"`，行号 `role="rowheader"`，单元格 `role="gridcell"`；选中单元格 `aria-selected`。
-- 工具栏、缩放、搜索、动作菜单全部来自共享 chrome，标签走 `vueUi.csvViewer.*` 消息目录（en / zh-CN）。
-- 上传 input 有可访问名称；错误状态是 `role="alert"`，加载状态是 `role="status"`。
+- 浏览器 canvas 的可访问性由 Glide 提供；无 canvas 环境回退到
+  `<table role="grid">`（列头/行号/gridcell、`aria-selected`）。
+- 工具栏、缩放、搜索输入、菜单均为语义按钮/输入，标签走 `vueUi.csvViewer.*`（en / zh-CN）。
+- 上传 input 有可访问名称；加载 spinner 有 `role="status"`。

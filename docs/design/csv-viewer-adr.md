@@ -1,6 +1,12 @@
-# ADR: CSV Viewer block（#178）
+# ADR: CSV Viewer block（#178 / #298）
 
-- 状态：**Accepted**（0.8.1 实现，0.9 保持）
+> **2026-12-01 / #298 superseding decision:** the “no pixel parity” exception is
+> retired. The current implementation ports the pinned
+> `@glideapps/glide-data-grid@6.0.4-alpha24` canvas through a React island and
+> matches the upstream default 1:1. Fetch error remains a product-only extension.
+> See [§7](#2026-12-01-298--superseding-decision-port-glide).
+
+- 状态：**Superseded for the visual path by #298**（#178 historical context below）
 - 日期：2026-11-21
 - 关联：[#178](https://github.com/arcships/agentic-office-ui/issues/178)、[#160](https://github.com/arcships/agentic-office-ui/issues/160)、[#166](https://github.com/arcships/agentic-office-ui/issues/166)
 - 上游基准：[`extend-hq/ui@70fe70c6f1e1eee53954c6923f3d9f583557a57e`](https://github.com/extend-hq/ui/tree/70fe70c6f1e1eee53954c6923f3d9f583557a57e)（MIT）`apps/v4/components/extend/csv-viewer.tsx`（975 行）
@@ -24,7 +30,9 @@
 | B. 独立 `CsvViewer`（采用） | Vue 组件 + 共享 Office chrome + 语义表格 | `data` / `file` / `src` / `fileName` / `delimiter` / `search` / `height` | 560px surface、48px toolbar、语义 grid；不加载 Glide canvas | **只读**：选择单元格、搜索、缩放、上传/下载；没有编辑事务 | 无新运行时依赖；解析器与表格 ~1k 行，复用 `OfficeToolbar`/`OfficeZoomControl`/`OfficeSearchPopover`/states | **接受** |
 | C. 不提供独立 block | 明确 `not planned` + 产品理由 | — | — | — | 最低 | 拒绝：上游公开可移植，宿主需要“看 CSV”而不创建 Workbook |
 
-## 3. 决定
+## 3. 决定（#178 历史）
+
+> Historical. The visual implementation was replaced in §7.
 
 采用 **B：独立 `@arcships/vue-ui` 的 `CsvViewer`**，同时保留 A 作为 `XlsxViewer` 的兼容 CSV 路径。
 
@@ -71,9 +79,13 @@ import type {
 
 纯函数（根入口）：`parseCsvText`、`decodeCsvBuffer`、`serializeCsv`、`detectCsvDelimiter`、`normalizeCsvDelimiter`、`findCsvMatches`、`resolveCsvVisibleRange`、`csvCellLetters`、`csvCellAddress`。
 
-## 5. 与上游的精确视觉差异
+## 5. 与上游的精确视觉差异（#178 历史）
 
-上游是 Glide canvas，本 block 是 DOM table。**没有像素对照，也不声称 pixel parity**。差异清单：
+> Historical gap list. #298 replaced these states with the pinned Glide canvas and
+> the reference DOM; current evidence is in
+> [csv-parity-study](../testing/csv-parity-study/README.md).
+
+上游是 Glide canvas，本 block 曾是 DOM table。以下差异已不再适用：
 
 | 区域 | 上游 | 本 block | 影响 |
 |---|---|---|---|
@@ -94,3 +106,54 @@ import type {
 - **负面**：没有 Glide 的多行选择、列宽拖拽、冻结列、单元格编辑；超宽 CSV 只做行虚拟化，不做列虚拟化。
 - **后续**：若需要大文件分块解析，可在 `parseCsvText` 之外增加 Worker；若需要像素对照，需要先决定是否接受 Glide alpha 依赖。
 - **兼容性**：全部为新增导出；`XlsxViewer` 的 CSV 行为不变，`docs/guide/xlsx.md` 增加只读/格式丢失/编码限制。
+
+
+## 7. 2026-12-01 / #298 — superseding decision: port Glide
+
+**Status: Accepted.** The #178 “no pixel parity” exception is withdrawn.
+
+### Decision
+
+Port the pinned Glide canvas as a small React island mounted by the Vue
+`CsvViewer`. The reference and subject now share the same renderer, theme,
+selection model and scroll geometry, so default CSV UI is 1:1 rather than an
+approximation.
+
+| Item | Pinned value |
+|---|---|
+| `@glideapps/glide-data-grid` | `6.0.4-alpha24` (MIT) |
+| `papaparse` | `5.5.3` (MIT) |
+| `react` / `react-dom` | `19.2.7` (MIT) |
+| Integration | `packages/vue-ui/src/csv-glide.ts`, dynamically imported |
+| Parser | `packages/vue-ui/src/csv-papa.ts` |
+| Grid fallback | semantic table when no canvas 2D context (tests/SSR) |
+| Bundle | React/Glide/Papa externalized from the package build |
+
+### Why path A
+
+- Glide's AA, header markers, hover/selection rings and scroll viewport are the
+  reference; a custom canvas would duplicate the whole renderer and still drift.
+- The Vue public API, `getState()`, upload/download, `src`, locale and
+  `XlsxViewer` CSV compatibility stay unchanged.
+- The dynamic island is browser-only; DOM-free tests and SSR keep the semantic
+  table fallback.
+
+### Evidence
+
+204 captures (198 reference/subject plus 6 spec) at 1440/390/touch × light/dark, plus a static
+spec sheet. Default, wide, long, selection, hover, scroll, parse recovery and
+fatal error are **0.002–0.006%**; loading **0.005–0.017%**; search/open menus
+**<0.12% desktop, <0.8% mobile**. No accepted default divergence.
+
+### Residual unknowns
+
+- Fetch error is not an upstream state: upstream only accepts `data`. The
+  product `src` failure is a subject-only extension.
+- Download bytes keep the product RFC 4180 serializer; upstream uses
+  `Papa.unparse`.
+- Glide is alpha pinned. Any bump requires a new full matrix and ADR update.
+- Canvas accessibility is Glide's; the semantic fallback remains available.
+
+Evidence: [spec](../testing/csv-parity-study/spec.md),
+[gap report](../testing/csv-parity-study/gap-report.md),
+[implementation](../testing/csv-parity-study/implementation-298.md).

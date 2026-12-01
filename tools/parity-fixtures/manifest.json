@@ -1377,6 +1377,26 @@
       ],
       "core": false,
       "gateStatus": "blocking"
+    },
+    {
+      "id": "csv-viewer",
+      "title": "CSV viewer",
+      "referenceComponent": "tools/extend-reference/src/upstream/components/extend/csv-viewer.tsx (pinned Extend CSV viewer + Glide canvas)",
+      "subjectComponent": "packages/vue-ui/src/components/CsvViewer.vue",
+      "subjectStatus": "available",
+      "cellWidth": 1200,
+      "notes": "#298 uses the dedicated tools/csv-parity reference/subject/spec matrix (204 captures) because the reference is a Glide canvas. L1 route consolidation remains tracked by the blocks parity program (#301); this surface reserves the icon-ledger id without duplicating the dedicated gate.",
+      "states": [
+        {
+          "id": "default",
+          "label": "default",
+          "matrixState": "default",
+          "interaction": { "type": "none" }
+        }
+      ],
+      "core": false,
+      "gateStatus": "pending",
+      "gatePendingIssue": "#301"
     }
   ],
   "coreSubset": {

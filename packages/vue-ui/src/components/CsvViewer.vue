@@ -8,35 +8,48 @@ import {
   ref,
   watch,
 } from "vue"
+import {
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  Download01Icon,
+  Loading03Icon,
+  MinusSignCircleIcon,
+  MoreHorizontalIcon,
+  PlusSignCircleIcon,
+  Search01Icon,
+  Upload01Icon,
+} from "@hugeicons/core-free-icons"
 import { formatOfficeMessage } from "@arcships/office-interaction"
+import {
+  mountCsvGlideGrid,
+  type CsvGlideHandle,
+} from "../csv-glide"
 import type { OfficeMenuEntry } from "./ui/types"
 import type { OfficeSearchStatus } from "./chrome/types"
 import {
   decodeCsvBuffer,
   findCsvMatches,
-  parseCsvText,
   resolveCsvVisibleRange,
   serializeCsv,
   type CsvMatch,
   type CsvParseResult,
 } from "../csv"
+import { parseCsvTextUpstream } from "../csv-papa"
 import {
   provideOfficeUiMessages,
   useOfficeUiLocale,
   useOfficeUiMessages,
 } from "../i18n"
+import { HugeIcon } from "./HugeIcon"
 import OfficeIconButton from "./ui/OfficeIconButton.vue"
+import OfficePopover from "./ui/OfficePopover.vue"
+import OfficeSelect from "./ui/OfficeSelect.vue"
 import OfficeButton from "./ui/OfficeButton.vue"
 import OfficeDropdownMenu from "./ui/OfficeDropdownMenu.vue"
 import { officeClass, toCssLength } from "./ui/types"
-import OfficeEmptyState from "./chrome/OfficeEmptyState.vue"
-import OfficeErrorState from "./chrome/OfficeErrorState.vue"
-import OfficeLoadingState from "./chrome/OfficeLoadingState.vue"
-import OfficeSearchPopover from "./chrome/OfficeSearchPopover.vue"
 import OfficeToolbar from "./chrome/OfficeToolbar.vue"
 import OfficeToolbarGroup from "./chrome/OfficeToolbarGroup.vue"
 import OfficeToolbarSeparator from "./chrome/OfficeToolbarSeparator.vue"
-import OfficeZoomControl from "./chrome/OfficeZoomControl.vue"
 import type {
   CsvViewerDownloadEvent,
   CsvViewerError,
@@ -106,12 +119,32 @@ const scrollTop = ref(0)
 const viewportHeight = ref(560)
 const selectedCell = ref<{ row: number; col: number } | null>(null)
 const viewportRef = ref<HTMLElement | null>(null)
+const glideContainer = ref<HTMLElement | null>(null)
+const glideHandle = ref<CsvGlideHandle | null>(null)
+const glidePending = ref(false)
 const fileInputRef = ref<HTMLInputElement | null>(null)
+function canMountCanvasGrid(): boolean {
+  if (
+    typeof window === "undefined" ||
+    typeof document === "undefined" ||
+    typeof HTMLCanvasElement === "undefined"
+  ) {
+    return false
+  }
+  try {
+    return Boolean(document.createElement("canvas").getContext?.("2d"))
+  } catch {
+    return false
+  }
+}
+
+const isBrowser = canMountCanvasGrid()
 
 const searchQuery = ref("")
 const searchResults = ref<CsvMatch[]>([])
 const activeResultIndex = ref(0)
 const searchStatus = ref<OfficeSearchStatus>("idle")
+const searchOpen = ref(false)
 const searchRequestId = ref(0)
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 let readRequestId = 0
@@ -183,6 +216,30 @@ const tableStyle = computed(() => ({
   width: `${tableWidth.value}px`,
 }))
 
+const zoomSelectOptions = computed(() =>
+  ZOOM_OPTIONS.map((value) => ({
+    value: String(value),
+    label: formatOfficeMessage(m.value.common.zoom.percent, { value }),
+  })),
+)
+
+const activeSearchResult = computed<CsvMatch | null>(
+  () => searchResults.value[activeResultIndex.value] ?? null,
+)
+
+const searchResultLabel = computed(() => {
+  if (searchStatus.value === "searching") return m.value.vueUi.csvViewer.searching
+  if (!searchQuery.value.trim()) return m.value.vueUi.csvViewer.noSearch
+  if (!searchResults.value.length) return m.value.vueUi.csvViewer.noResults
+  return `${activeResultIndex.value + 1} / ${searchResults.value.length}`
+})
+
+const searchResultAddress = computed(() => {
+  const result = activeSearchResult.value
+  if (!result) return ""
+  return `${columnTitle(result.col)}!${result.address}`
+})
+
 const toolbarStatus = computed(() => {
   const csv = m.value.vueUi.csvViewer
   if (isReading.value) return csv.uploadPending
@@ -207,6 +264,8 @@ const errorMessage = computed(() => {
       return csv.invalidDelimiter
     case "UNTERMINATED_QUOTE":
       return csv.unterminatedQuote
+    case "PARSE_ERROR":
+      return error.detail || csv.parseError
     case "FILE_TOO_LARGE":
       return formatOfficeMessage(csv.fileTooLarge, {
         actual: error.actual ?? 0,
@@ -273,7 +332,10 @@ function resetState(name: string | null = null): void {
 }
 
 function applyText(text: string, name: string | null): void {
-  const result = parseCsvText(text, { delimiter: delimiterForFile(name) })
+  const delimiter = delimiterForFile(name)
+  const result = parseCsvTextUpstream(text, {
+    delimiter: delimiter === "auto" ? undefined : delimiter,
+  })
   fileName.value = fileDisplayName(name)
   selectedCell.value = null
   scrollTop.value = 0
@@ -601,6 +663,15 @@ function measureViewport(): void {
 }
 
 async function revealCell(row: number, col: number): Promise<void> {
+  if (glideHandle.value) {
+    await nextTick()
+    await new Promise<void>((resolve) => {
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => resolve())
+      else resolve()
+    })
+    glideHandle.value.scrollToCell(col, row)
+    return
+  }
   const viewport = viewportRef.value
   if (!viewport) return
   const height = viewport.clientHeight || viewportHeight.value
@@ -628,9 +699,14 @@ function activateResult(index: number): void {
   }
   const total = searchResults.value.length
   const next = ((index % total) + total) % total
-  activeResultIndex.value = next
   const result = searchResults.value[next]
   if (!result) return
+  const sameCell =
+    activeResultIndex.value === next &&
+    selectedCell.value?.row === result.row &&
+    selectedCell.value?.col === result.col
+  activeResultIndex.value = next
+  if (sameCell) return
   selectedCell.value = { row: result.row, col: result.col }
   void revealCell(result.row, result.col)
 }
@@ -700,6 +776,18 @@ function onSearchSubmit(value: string): void {
   void runSearch(value)
 }
 
+function onSearchKeydown(event: KeyboardEvent): void {
+  if (event.key !== "Enter") return
+  event.preventDefault()
+  if (event.shiftKey && searchResults.value.length) {
+    previousResult()
+  } else if (searchResults.value.length) {
+    nextResult()
+  } else if (searchQuery.value.trim()) {
+    void runSearch(searchQuery.value)
+  }
+}
+
 function getState(): CsvViewerState {
   return {
     status: status.value,
@@ -715,8 +803,63 @@ function getState(): CsvViewerState {
   }
 }
 
+function csvIsDark(): boolean {
+  if (!isBrowser) return false
+  const root = document.documentElement
+  return root.classList.contains("dark") || root.dataset.officeTheme === "dark"
+}
+
+function glideOptions() {
+  return {
+    headers: parsed.value.headers,
+    rows: parsed.value.rows,
+    zoom: zoom.value,
+    isDark: csvIsDark(),
+    selection: selectedCell.value,
+    searchEnabled: props.search,
+    onSelectionChange: (cell: { col: number; row: number } | null) => {
+      selectedCell.value = cell
+    },
+  }
+}
+
+async function syncGlide(): Promise<void> {
+  if (!isBrowser || status.value !== "ready") {
+    glideHandle.value?.destroy()
+    glideHandle.value = null
+    return
+  }
+  await nextTick()
+  const container = glideContainer.value
+  if (!container) return
+  if (!glideHandle.value) {
+    glidePending.value = true
+    try {
+      glideHandle.value = await mountCsvGlideGrid(container, glideOptions())
+    } finally {
+      glidePending.value = false
+    }
+    return
+  }
+  glideHandle.value.update(glideOptions())
+}
+
+watch(
+  () => [
+    status.value,
+    parsed.value.headers,
+    parsed.value.rows,
+    zoom.value,
+    selectedCell.value,
+    props.search,
+  ],
+  () => { void syncGlide() },
+  { flush: "post" },
+)
+
 onMounted(() => {
   void nextTick(measureViewport)
+  void syncGlide()
   if (typeof ResizeObserver !== "undefined" && viewportRef.value) {
     resizeObserver = new ResizeObserver(measureViewport)
     resizeObserver.observe(viewportRef.value)
@@ -730,6 +873,8 @@ onBeforeUnmount(() => {
   cancelPendingSearch()
   resizeObserver?.disconnect()
   resizeObserver = null
+  glideHandle.value?.destroy()
+  glideHandle.value = null
 })
 
 defineExpose({
@@ -759,43 +904,127 @@ defineExpose({
     :data-row-count="parsed.rows.length"
     :data-column-count="parsed.columnCount"
   >
+    <span
+      class="office-csv-viewer__meta office-csv-viewer__meta--sr-only"
+      role="status"
+      aria-live="polite"
+      data-testid="csv-meta"
+    >{{ toolbarStatus }}</span>
     <OfficeToolbar>
-      <template #leading>
-        <span
-          class="office-csv-viewer__meta"
-          role="status"
-          aria-live="polite"
-          data-testid="csv-meta"
-        >{{ toolbarStatus }}</span>
-      </template>
       <template #trailing>
         <OfficeToolbarGroup>
-          <OfficeZoomControl
-            :model-value="zoom"
-            :min="75"
-            :max="200"
-            :options="ZOOM_OPTIONS"
-            :show-fit="false"
-            @update:model-value="setZoom"
-          />
+          <div
+            class="office-zoom-control office-csv-viewer__zoom"
+            role="group"
+            :aria-label="m.common.zoom.level"
+            data-testid="office-zoom-control"
+          >
+            <OfficeIconButton
+              :label="m.common.zoom.out"
+              size="icon-sm"
+              :disabled="zoom <= 75"
+              data-testid="office-zoom-out"
+              @click="zoomOut"
+            >
+              <HugeIcon :icon="MinusSignCircleIcon" :size="16" />
+            </OfficeIconButton>
+            <span class="office-zoom-control__select">
+              <OfficeSelect
+                :model-value="String(zoom)"
+                :options="zoomSelectOptions"
+                :aria-label="m.common.zoom.level"
+                size="sm"
+                align="end"
+                class="office-csv-viewer__zoom-select"
+                @update:model-value="setZoom(Number($event))"
+              />
+            </span>
+            <OfficeIconButton
+              :label="m.common.zoom.in"
+              size="icon-sm"
+              :disabled="zoom >= 200"
+              data-testid="office-zoom-in"
+              @click="zoomIn"
+            >
+              <HugeIcon :icon="PlusSignCircleIcon" :size="16" />
+            </OfficeIconButton>
+          </div>
         </OfficeToolbarGroup>
         <template v-if="props.search">
           <OfficeToolbarSeparator />
-          <OfficeSearchPopover
-            :model-value="searchQuery"
-            :status="searchStatus"
-            :result-count="searchResults.length"
-            :active-index="activeResultIndex"
-            :disabled="!canSearch"
-            :show-options="false"
-            :trigger-label="m.vueUi.csvViewer.searchLabel"
-            :placeholder="m.vueUi.csvViewer.searchPlaceholder"
-            test-id-prefix="csv-search"
-            @update:model-value="onSearchInput"
-            @submit="onSearchSubmit"
-            @next="nextResult"
-            @previous="previousResult"
-          />
+          <OfficePopover
+            v-model:open="searchOpen"
+            align="end"
+            :side-offset="4"
+            content-class="office-csv-viewer__search-popover"
+            content-test-id="csv-search-popover"
+          >
+            <template #trigger>
+              <OfficeIconButton
+                :label="m.vueUi.csvViewer.searchLabel"
+                size="icon-sm"
+                :disabled="!canSearch"
+                data-testid="csv-search-trigger"
+              >
+                <HugeIcon :icon="Search01Icon" :size="16" />
+              </OfficeIconButton>
+            </template>
+            <div class="office-csv-viewer__search-form">
+              <input
+                class="office-csv-viewer__search-input"
+                type="text"
+                :placeholder="m.vueUi.csvViewer.searchPlaceholder"
+                :value="searchQuery"
+                data-testid="csv-search-input"
+                @input="onSearchInput(($event.target as HTMLInputElement).value)"
+                @keydown="onSearchKeydown"
+              >
+              <div class="office-csv-viewer__search-status-row">
+                <div class="office-csv-viewer__search-status">
+                  <div class="office-csv-viewer__search-count">
+                    <template v-if="searchResults.length">
+                      <span class="office-csv-viewer__search-current">{{ activeResultIndex + 1 }}</span>{{ ` / ${searchResults.length}` }}
+                    </template>
+                    <template v-else>{{ searchResultLabel }}</template>
+                  </div>
+                  <div
+                    v-if="activeSearchResult"
+                    class="office-csv-viewer__search-address"
+                  >{{ searchResultAddress }}</div>
+                </div>
+                <div class="office-csv-viewer__search-arrows">
+                  <OfficeButton
+                    variant="outline"
+                    size="icon-sm"
+                    :aria-label="m.vueUi.csvViewer.previousResult"
+                    :disabled="searchStatus === 'searching' || searchResults.length === 0"
+                    data-testid="csv-search-previous"
+                    @click="previousResult"
+                  >
+                    <HugeIcon :icon="ArrowLeft01Icon" :size="16" />
+                  </OfficeButton>
+                  <OfficeButton
+                    variant="outline"
+                    size="icon-sm"
+                    :aria-label="m.vueUi.csvViewer.nextResult"
+                    :disabled="searchStatus === 'searching' || searchResults.length === 0"
+                    data-testid="csv-search-next"
+                    @click="nextResult"
+                  >
+                    <HugeIcon :icon="ArrowRight01Icon" :size="16" />
+                  </OfficeButton>
+                </div>
+              </div>
+              <div class="office-csv-viewer__search-clear-row">
+                <OfficeButton
+                  variant="outline"
+                  size="sm"
+                  data-testid="csv-search-clear"
+                  @click="clearSearch"
+                >{{ m.vueUi.csvViewer.clear }}</OfficeButton>
+              </div>
+            </div>
+          </OfficePopover>
         </template>
         <OfficeToolbarSeparator />
         <input
@@ -811,6 +1040,8 @@ defineExpose({
           :items="actionItems"
           :disabled="isReading"
           :menu-label="m.vueUi.csvViewer.actions"
+          align="end"
+          content-class="office-csv-viewer__actions-menu"
           content-test-id="csv-actions-menu"
           @select="handleActionSelect"
         >
@@ -828,60 +1059,46 @@ defineExpose({
     </OfficeToolbar>
 
     <div class="office-csv-viewer__body" data-testid="csv-body">
-      <OfficeLoadingState
+      <div
         v-if="status === 'loading'"
-        class="office-csv-viewer__state"
-        :title="m.vueUi.csvViewer.loadingTitle"
-        :description="m.vueUi.csvViewer.loadingDescription"
+        class="office-csv-viewer__loading"
         data-testid="csv-loading"
-      />
-      <OfficeErrorState
-        v-else-if="status === 'error'"
-        class="office-csv-viewer__state"
-        :title="m.vueUi.csvViewer.errorTitle"
-        :description="errorMessage"
-        :show-retry="false"
-        data-testid="csv-error"
-        @retry="retryLastLoad"
       >
-        <template #actions>
-          <OfficeButton
-            v-if="lastLoad"
-            variant="outline"
-            size="sm"
-            data-testid="csv-error-retry"
-            @click="retryLastLoad"
-          >
-            {{ m.common.chrome.retry }}
-          </OfficeButton>
-          <OfficeButton
-            variant="outline"
-            size="sm"
-            data-testid="csv-error-upload"
-            @click="openFilePicker"
-          >
-            {{ m.vueUi.csvViewer.upload }}
-          </OfficeButton>
-        </template>
-      </OfficeErrorState>
-      <OfficeEmptyState
+        <HugeIcon
+          :icon="Loading03Icon"
+          :size="16"
+          class="office-csv-viewer__spinner"
+          role="status"
+          :aria-label="m.vueUi.csvViewer.loadingLabel"
+        />
+      </div>
+      <div
+        v-else-if="status === 'error'"
+        class="office-csv-viewer__error"
+        data-testid="csv-error"
+      >{{ errorMessage }}</div>
+      <div
         v-else-if="status === 'empty'"
-        class="office-csv-viewer__state"
-        :title="m.vueUi.csvViewer.emptyTitle"
-        :description="m.vueUi.csvViewer.emptyDescription"
+        class="office-csv-viewer__empty"
         data-testid="csv-empty"
       >
-        <template #actions>
+        <div class="office-csv-viewer__empty-card">
+          <p class="office-csv-viewer__empty-title">{{ m.vueUi.csvViewer.emptyTitle }}</p>
+          <p class="office-csv-viewer__empty-description">
+            {{ m.vueUi.csvViewer.emptyDescriptionLead }}<code>data</code>{{ m.vueUi.csvViewer.emptyDescriptionTail }}
+          </p>
           <OfficeButton
             variant="outline"
             size="sm"
+            class="office-csv-viewer__empty-upload"
             data-testid="csv-empty-upload"
             @click="openFilePicker"
           >
+            <HugeIcon :icon="Upload01Icon" :size="16" />
             {{ m.vueUi.csvViewer.upload }}
           </OfficeButton>
-        </template>
-      </OfficeEmptyState>
+        </div>
+      </div>
       <div
         v-else
         ref="viewportRef"
@@ -889,7 +1106,19 @@ defineExpose({
         data-testid="csv-viewport"
         @scroll="handleScroll"
       >
+        <div
+          v-if="isBrowser"
+          ref="glideContainer"
+          class="office-csv-viewer__glide"
+          data-testid="csv-glide-grid"
+        >
+          <div v-if="glidePending" class="office-csv-viewer__glide-loading">
+            <span class="office-csv-viewer__spinner" aria-hidden="true" />
+          </div>
+        </div>
         <table
+          v-if="!isBrowser"
+          :key="'fallback'"
           class="office-csv-viewer__table"
           role="grid"
           :aria-label="m.vueUi.csvViewer.label"

@@ -3,6 +3,7 @@ import manifest from "../../parity-fixtures/manifest.json";
 import { readQuery } from "./fixtures";
 import ParitySurface from "./parity/ParitySurface.vue";
 import ButtonSurface from "./surfaces/ButtonSurface.vue";
+import CsvViewerSurface from "./surfaces/CsvViewerSurface.vue";
 import BoundingBoxCitationsSurface from "./surfaces/BoundingBoxCitationsSurface.vue";
 import DialogSurface from "./surfaces/DialogSurface.vue";
 import DocumentSidebarSurface from "./surfaces/DocumentSidebarSurface.vue";
@@ -84,6 +85,10 @@ function subjectStatus(surface: Surface): "available" | "missing" {
     />
     <FileUploadSurface
       v-else-if="surface.id === 'file-upload'"
+      :cell-width="surface.cellWidth"
+    />
+    <CsvViewerSurface
+      v-else-if="surface.id === 'csv-viewer'"
       :cell-width="surface.cellWidth"
     />
     <FileThumbnailSurface
