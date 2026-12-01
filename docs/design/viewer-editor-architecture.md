@@ -385,7 +385,7 @@
 
 ## 8. CSV
 
-> **状态（#178，2026-11-21）**：已实现独立 `CsvViewer`（`@arcships/vue-ui`）。决策、API 和视觉差异见 [csv-viewer-adr.md](csv-viewer-adr.md)；组件合同见 [../components/csv-viewer.md](../components/csv-viewer.md)。
+> **状态（#178/#298）**：独立 `CsvViewer`（`@arcships/vue-ui`）。默认浏览器 UI 通过 pinned Glide React island 与上游 1:1；决策与证据见 [csv-viewer-adr.md](csv-viewer-adr.md) 和 [csv-parity-study](../testing/csv-parity-study/README.md)。
 
 ### 8.1 上游组件树
 
@@ -412,13 +412,13 @@
 | core | CSV 解析/序列化/搜索/可见窗口在 `vue-ui/src/csv.ts`（纯函数，公共导出） | 独立 `*-core` 包（当前 UI 包内足够；若需要 Worker 分块再下沉） |
 | interaction | 无 | CSV 单元格/区域引用（0.9 候选） |
 | vue | `CsvViewer`（`@arcships/vue-ui`）；`XlsxViewer` 保留 CSV 兼容路径 | 编辑事务、冻结列、列宽拖拽 |
-| ui | `CsvViewer` 复用 `OfficeToolbar`/`OfficeToolbarGroup`/`OfficeToolbarSeparator`/`OfficeZoomControl`/`OfficeSearchPopover`/`OfficeEmptyState`/`OfficeErrorState`/`OfficeLoadingState`/`OfficeDropdownMenu` | 独立 `csv-viewer` L1 像素 surface（canvas 与 DOM 不可逐像素比较） |
+| ui | `CsvViewer` 复用共享 chrome/菜单/弹出层；canvas 由 `csv-glide.ts` 的 React island 挂载 | `csv-parity-study` reference/subject/spec 像素矩阵（#298） |
 
 ### 8.4 参考可行性
 
 | 能力 | 分类 | 证据 | 缺口 |
 |---|---|---|---|
-| CSV viewer block | `public-vendored` **done**（结构/行为） | `apps/v4/components/extend/csv-viewer.tsx:622` 全公开；`CsvViewer.vue` 带 MIT 来源头 | 无 Glide canvas；视觉差异记录在 ADR，L1 不设 blocking surface |
+| CSV viewer block | `public-vendored` **done**（#298 像素 1:1） | `apps/v4/components/extend/csv-viewer.tsx:622` 全公开；`CsvViewer.vue` 带 MIT 来源头 + pinned Glide island | 全状态矩阵见 [csv-parity-study](../testing/csv-parity-study/README.md) |
 | CSV 读取能力 | `public-vendored`（经 XLSX）**done** | `docs/guide/xlsx.md` “CSV 输入” + “CSV 路径的限制” | 无独立 CSV 编辑能力（明确只读） |
 
 ### 8.5 决策（#178 ADR）
@@ -428,7 +428,7 @@
 | 选项 | 结论 |
 |---|---|
 | A. 复用 `XlsxViewer` | 保留为兼容入口；CSV 专属 API/视觉不做 |
-| B. 独立 `CsvViewer` | **采用**：不引入 Glide/papaparse，复用共享 chrome；语义表格 + 行虚拟化 |
+| B. 独立 `CsvViewer` | **#178 采用**；#298 改为 pinned Glide canvas React island + Papa 解析，保留 Vue API 与语义回退 |
 | C. 不提供独立 block | 拒绝：上游公开且宿主有真实消费需求 |
 
 ### 8.6 验收
@@ -436,7 +436,7 @@
 - 组件：`tests/component/csv-viewer.test.mjs`（解析/搜索/缩放/上传/下载/空/错误/loading/UTF-16/src/大表）。
 - fixture：`test-data/csv/sales-pipeline.csv`（UTF-8 BOM、引号逗号、引号换行、CJK、短行）。
 - demo：`/csv-viewer`（`apps/demo/src/pages/CsvViewerPage.vue`）。
-- L1：不新增 `csv-viewer` 像素 surface；共享 chrome surface 继续覆盖 toolbar/zoom/search/states。L2：`/csv-viewer` 为产品演示，不作为上游路由像素对照。
+- 像素：`tools/csv-parity/capture.mjs` 覆盖 reference/subject/spec；192 状态矩阵在 1440/390/touch × light/dark 同尺寸。
 
 ---
 
@@ -548,7 +548,7 @@
 | `xlsx-ribbon` | `xlsx-editor.tsx:1319` 格式行（静态 resting 子集，vendored） | **done（#170）**：32/32 pass、0px、有基线 | #170 |
 | `xlsx-page-setup` | 无上游（office-reference） | 视 #171 | #171 |
 | `pdf-editor-toolbar` / `pdf-editor-panels` | `pdf-editor.tsx:4069`、`pdf-editor-panels.tsx:144` | 默认壳已接入 `/pdf-editor`；面板内容待补 | #250 |
-| `csv-viewer` | `csv-viewer.tsx:622` | **done（#178）**：结构/行为测试；不做 Glide canvas 像素对照 | #178 |
+| `csv-viewer` | `csv-viewer.tsx:622` | **done（#298）**：Glide canvas 1:1 + 全状态矩阵 | #298 |
 | `file-system` | `file-system.tsx:1440` | 视 #179 | #179 |
 | `schema-builder` | `schema-builder.tsx:2338` | 视 #179 | #179 |
 | `pptx-presenter` | 无上游（office-reference 截图） | 改造 | #183 |
@@ -571,7 +571,7 @@
 | `/pptx-viewer` | `/docs/components/pptx-viewer` | `components/pptx-viewer-demo.tsx:33` | 同上 | P1 |
 | `/pdf-viewer` | `/docs/components/pdf-viewer` | `components/pdf-viewer-docs.tsx:207` | 同上 | P1 |
 | `/pdf-editor` | `/docs/components/pdf-editor` | `components/pdf-editor-docs.tsx:100` | 已建 demo 页 + 参考路由；blocking（#250） | #250 |
-| `/csv-viewer` | `/docs/components/csv-tsv-viewer` | `components/csv-viewer-docs.tsx:47` | 产品演示；Glide canvas 与 DOM table 不做像素对照（#178 ADR） | P3 |
+| `/csv-viewer` | `/docs/components/csv-tsv-viewer` | `components/csv-viewer-docs.tsx:47` | 产品演示；像素证据走 `csv-parity-study`（#298） | P3 |
 | `/file-system` | `/docs/components/file-system` | `components/file-system-docs.tsx:464` | 视 #179 | P3 |
 | `/schema-builder` | `/docs/components/schema-builder` | `components/schema-builder-demo.tsx:9` | 视 #179 | P3 |
 
@@ -691,7 +691,7 @@
 - **#183**：`unreachableReason` 中“presenter 在私有 `@extend-ai/react-pptx` 内”不成立（0.5.0 dist 中 `presenter` 出现 0 次，只有 `showNotes`/`.rpv-notes`）。presenter 应归 `office-reference`；`pptx-presenter` 的验收改为 office-reference 截图 + 组件测试。
 - **#184**：已产出 [chart-internals-reference.md](chart-internals-reference.md) + `office-interaction` geometry 合同 + XLSX 2-D bar/line/combo provider（fixture 几何与 SVG parity 各一条测试）；PPTX 只留 `PptxChartSnapshot.geometry?` 接缝，pie/scatter/3-D/手动 layout/Surface 消费列为 follow-up。
 - **#176**：PPTX chart internals 行改 `provider-dependent`（#184 geometry + `geometryViewport` 已由对象索引消费，Surface 渲染仍待接入）；PDF 附件/OCG/签名/权限保持 `provider-dependent`（视觉识别器需 provider）；DOCX 页眉/脚注字段与嵌套表格已实现（`tests/unit/docx-object-index.test.mjs`）。
-- **#178（已实现）**：CSV 不是 `not-used`；采用独立 `CsvViewer`（语义表格 + 行虚拟化，不引入 Glide/papaparse），新增 fixture/测试/demo 和 ADR；`/csv-viewer` 是产品演示而非上游像素 surface。
+- **#178/#298（已实现）**：CSV 独立 `CsvViewer`；#298 通过 pinned Glide React island 达到默认 1:1，新增 reference/subject/spec 矩阵、fixture/测试/demo 并更新 ADR。
 - **#179**：FileSystem/SchemaBuilder 的“私有依赖”理由不成立（Apache-2.0）。若不做，写成 “无宿主消费方 + 文件模型/schema 契约缺失”；若做，按 §9.5/§10.5 拆 issue。
 - **#171**（已实现）：上游没有独立 page setup dialog，所以参考是 office-reference（Excel 页面设置），不是上游像素；规格与未做项见 [xlsx-page-setup-reference.md](xlsx-page-setup-reference.md)。
 - **#172**（已实现）：PDF editor 的 toolbar 在 `pdf-editor.tsx` 内是公开的；`PdfSurface` 选择方案 B——增加可选 `showToolbar`（默认 `false`），复用 `PdfViewerToolbar`，layout 组因 `pageLayout` 受控而 disabled。默认足迹、现有事件/expose 不变；`PdfEditor` 本体由 #250 实现默认壳（annotate/fit-width/720px，L2 blocking），编辑命令层继续后续 issue。

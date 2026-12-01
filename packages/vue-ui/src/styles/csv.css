@@ -1,3 +1,5 @@
+@import "@glideapps/glide-data-grid/dist/index.css";
+
 /**
  * CSV viewer surface.
  *
@@ -144,4 +146,193 @@
   padding: 0;
   border: 0;
   background: transparent;
+}
+
+.office-csv-viewer__glide {
+  position: absolute;
+  inset: 0;
+}
+
+.office-csv-viewer__glide-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--office-background);
+}
+
+@keyframes office-csv-spin {
+  to { transform: rotate(360deg); }
+}
+
+.office-csv-viewer__meta--sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.office-select__trigger.office-csv-viewer__zoom-select,
+.office-csv-viewer__zoom .office-zoom-control__select {
+  inline-size: 84px;
+  min-inline-size: 84px;
+}
+
+.office-csv-viewer__loading {
+  display: grid;
+  block-size: 100%;
+  place-items: center;
+  background: var(--office-background);
+}
+
+.office-csv-viewer__error {
+  display: flex;
+  block-size: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 16px;
+  color: var(--office-destructive);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.office-csv-viewer__empty {
+  display: grid;
+  block-size: 100%;
+  place-items: center;
+  padding: 16px;
+  background: color-mix(in oklab, var(--office-muted) 30%, transparent);
+}
+
+.office-csv-viewer__empty-card {
+  max-inline-size: 448px;
+  border: 1px solid var(--office-border);
+  border-radius: 8px;
+  background: var(--office-background);
+  padding: 16px;
+  box-shadow: var(--office-shadow-xs);
+  color: var(--office-foreground);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.office-csv-viewer__empty-title {
+  margin: 0;
+  font-weight: 500;
+}
+
+.office-csv-viewer__empty-description {
+  margin: 4px 0 0;
+  color: var(--office-muted-foreground);
+}
+
+.office-csv-viewer__empty-description code {
+  font-family: var(--office-font-mono, ui-monospace, monospace);
+  font-size: 14px;
+}
+
+.office-csv-viewer__empty-upload {
+  margin-block-start: 16px;
+}
+
+.office-csv-viewer__search-popover {
+  inline-size: 288px;
+  padding: 16px;
+}
+
+.office-csv-viewer__search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.office-csv-viewer__search-input {
+  block-size: 32px;
+  inline-size: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--office-input);
+  border-radius: 10px;
+  background: var(--office-background);
+  padding: 0 11px;
+  color: var(--office-foreground);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 30px;
+  outline: none;
+}
+
+.office-csv-viewer__search-input::placeholder {
+  color: var(--office-muted-foreground);
+}
+
+.office-csv-viewer__search-input:focus-visible {
+  border-color: var(--office-ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--office-ring) 30%, transparent);
+}
+
+.office-csv-viewer__search-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.office-csv-viewer__search-status {
+  min-inline-size: 0;
+  color: var(--office-muted-foreground);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.office-csv-viewer__search-count,
+.office-csv-viewer__search-address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.office-csv-viewer__search-address {
+  margin-block-start: 2px;
+}
+
+.office-csv-viewer__search-current {
+  color: var(--office-primary);
+}
+
+.office-csv-viewer__search-arrows {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.office-csv-viewer__search-clear-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.office-csv-viewer__actions-menu {
+  inline-size: 160px;
+}
+
+.office-csv-viewer__spinner {
+  animation: office-csv-spin 1s linear infinite;
+}
+
+.office-csv-viewer > .office-toolbar {
+  justify-content: flex-end;
+}
+
+.office-csv-viewer > .office-toolbar .office-toolbar__trailing {
+  flex: 0 1 auto;
+}
+
+@media (max-width: 480px) {
+  .office-csv-viewer__search-popover {
+    translate: 5px 0;
+  }
 }

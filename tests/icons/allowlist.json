@@ -77,6 +77,18 @@
       "reviewBy": "2027-05-21"
     },
     {
+      "file": "packages/vue-ui/src/components/CsvViewer.vue",
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
+      "track": "extend-parity",
+      "surface": "csv-viewer",
+      "upstreamSource": "tools/extend-reference/src/upstream/components/extend/csv-viewer.tsx",
+      "issue": "#298",
+      "reason": "The CSV toolbar/search/file controls use the upstream ToolbarTooltip/IconPlaceholder Hugeicons (MinusSignCircle, PlusSignCircle, Search01, MoreHorizontal, ArrowLeft01/ArrowRight01, Download01/Upload01, Loading03); replacing them with Lucide changes the chrome glyphs measured by the CSV state matrix.",
+      "reviewBy": "2027-06-01"
+    },
+    {
       "file": "packages/vue-ui/src/components/DocumentSplits.vue",
       "iconPackages": [
         "@hugeicons/core-free-icons"

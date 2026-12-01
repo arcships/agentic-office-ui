@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CSV viewer parity spec</title>
+<style>
+:root { color-scheme: light; font-family: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+html,body { margin:0; background:#fff; color:#171717; }
+body.dark { background:#0a0a0a; color:#f5f5f5; }
+.spec { width:1200px; height:560px; border:0; overflow:hidden; background:var(--bg,#fff); }
+.toolbar { display:flex; min-height:48px; box-sizing:border-box; align-items:center; justify-content:flex-end; gap:4px; padding:8px 12px; border-bottom:1px solid #e5e5e5; }
+.control { height:28px; min-width:28px; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; border:1px solid #e5e5e5; border-radius:8px; background:#fff; padding:0 9px; font-size:13px; }
+.zoom { width:84px; justify-content:space-between; }
+.sep { width:1px; height:16px; background:#e5e5e5; margin:0 4px; }
+.grid { position:relative; height:512px; overflow:hidden; }
+.header,.row { display:flex; }
+.header { height:36px; background:#fafafa; border-bottom:1px solid #e5e5e5; }
+.row { height:34px; border-bottom:1px solid #e5e5e5; }
+.marker { width:44px; flex:none; border-right:1px solid #e5e5e5; color:#a3a3a3; display:flex; align-items:center; justify-content:flex-end; padding-right:8px; font-size:11px; }
+.cell { box-sizing:border-box; flex:none; padding:0 8px; border-right:1px solid #e5e5e5; display:flex; align-items:center; font-size:13px; white-space:nowrap; overflow:hidden; }
+.header .cell { font-weight:600; }
+.w1 { width:180px; } .w2 { width:160px; }
+.empty-note,.popover-note { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); box-sizing:border-box; }
+.empty-note { width:448px; border:1px solid #e5e5e5; border-radius:8px; background:#fff; padding:16px; text-align:center; box-shadow:0 1px 2px rgb(0 0 0 / 4%); }
+.empty-note strong { display:block; font-size:14px; font-weight:500; line-height:20px; }
+.empty-note span { display:block; margin-top:4px; color:#737373; font-size:14px; line-height:20px; }
+.popover-note { top:42px; left:auto; right:24px; transform:none; width:288px; padding:16px; border:1px solid #e5e5e5; border-radius:8px; background:#fff; font-size:12px; color:#737373; }
+.legend { position:fixed; left:12px; bottom:8px; font:11px ui-monospace, monospace; color:#737373; }
+body.dark .spec { --bg:#0a0a0a; }
+body.dark .toolbar, body.dark .header, body.dark .control { background:#171717; border-color:#262626; color:#f5f5f5; }
+body.dark .row, body.dark .cell, body.dark .marker { border-color:#262626; color:#e5e5e5; }
+</style></head>
+<body>
+<main class="spec" data-spec-stage>
+  <div class="toolbar">
+    <span class="control" aria-label="Zoom out">−</span><span class="control zoom">100%</span><span class="control" aria-label="Zoom in">+</span><span class="sep"></span><span class="control" aria-label="Search CSV">⌕</span><span class="sep"></span><span class="control" aria-label="Open CSV actions">⋯</span>
+  </div>
+  <div class="grid">
+    <div class="header"><div class="marker">#</div><div class="cell w1">Opportunity</div><div class="cell w2">Account</div><div class="cell w2">Amount</div><div class="cell w2">Stage</div><div class="cell w2">Owner</div><div class="cell w2">Notes</div></div>
+    <div class="row"><div class="marker">1</div><div class="cell w1">Enterprise renewal</div><div class="cell w2">Acme, Inc.</div><div class="cell w2">48000</div><div class="cell w2">Closing</div><div class="cell w2">Ada Lovelace</div><div class="cell w2">Follow-up in Q1</div></div>
+    <div class="row"><div class="marker">2</div><div class="cell w1">Data platform</div><div class="cell w2">上海远航</div><div class="cell w2">36000</div><div class="cell w2">Discovery</div><div class="cell w2">Grace Hopper</div><div class="cell w2">Initial call complete</div></div>
+    <div class="row"><div class="marker">3</div><div class="cell w1">Pilot expansion</div><div class="cell w2">Globex</div><div class="cell w2">12000</div><div class="cell w2">Proposal</div><div class="cell w2">Alan Turing</div><div class="cell w2">Needs security review</div></div>
+    <div class="empty-note"><strong>Upload a CSV to preview</strong><span>Pass delimited text with the data prop or upload a CSV file.</span></div>
+    <div class="popover-note">Search popover — 288px · 16px padding · 32px input · 12px stack</div>
+  </div>
+  <div class="legend">spec: toolbar 48 · header 36 · row 34 · first col 180 · others 160 · card 448 · search 288</div>
+</main>
+<script>
+const theme = new URLSearchParams(location.search).get("theme");
+document.body.classList.toggle("dark", theme === "dark");
+document.documentElement.dataset.studyReady = "true";
+</script>
+</body></html>

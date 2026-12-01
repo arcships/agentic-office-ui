@@ -19,7 +19,7 @@
 export type CsvDelimiter = "," | "\t" | ";" | "|" | "auto"
 
 /** Parsing failures that a caller can turn into a localized message. */
-export type CsvParseErrorCode = "INVALID_DELIMITER" | "UNTERMINATED_QUOTE"
+export type CsvParseErrorCode = "INVALID_DELIMITER" | "UNTERMINATED_QUOTE" | "PARSE_ERROR"
 
 export interface CsvParseError {
   code: CsvParseErrorCode

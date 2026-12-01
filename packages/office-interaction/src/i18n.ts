@@ -1935,8 +1935,17 @@ export interface OfficeMessages {
       label: string
       searchLabel: string
       searchPlaceholder: string
+      searching: string
+      noSearch: string
+      noResults: string
+      clear: string
+      previousResult: string
+      nextResult: string
+      loadingLabel: string
       emptyTitle: string
       emptyDescription: string
+      emptyDescriptionLead: string
+      emptyDescriptionTail: string
       upload: string
       uploadShort: string
       uploadPending: string
@@ -3713,9 +3722,18 @@ export const officeMessagesEn: OfficeMessages = {
       label: "CSV viewer",
       searchLabel: "Search CSV",
       searchPlaceholder: "Search CSV",
+      searching: "Searching",
+      noSearch: "No search",
+      noResults: "No results",
+      clear: "Clear",
+      previousResult: "Previous result",
+      nextResult: "Next result",
+      loadingLabel: "Loading",
       emptyTitle: "Upload a CSV to preview",
       emptyDescription:
         "Pass delimited text with the data prop or upload a CSV file.",
+      emptyDescriptionLead: "Pass delimited text with the ",
+      emptyDescriptionTail: " prop or upload a CSV file.",
       upload: "Upload CSV",
       uploadShort: "Upload",
       uploadPending: "Reading CSV…",
@@ -5461,8 +5479,17 @@ export const officeMessagesZhCN: OfficeMessages = {
       label: "CSV 查看器",
       searchLabel: "搜索 CSV",
       searchPlaceholder: "搜索 CSV",
+      searching: "正在搜索",
+      noSearch: "未搜索",
+      noResults: "没有结果",
+      clear: "清除",
+      previousResult: "上一个结果",
+      nextResult: "下一个结果",
+      loadingLabel: "正在加载",
       emptyTitle: "上传 CSV 以预览",
       emptyDescription: "通过 data 属性传入分隔文本，或上传 CSV 文件。",
+      emptyDescriptionLead: "通过 ",
+      emptyDescriptionTail: " 属性传入分隔文本，或上传 CSV 文件。",
       upload: "上传 CSV",
       uploadShort: "上传",
       uploadPending: "正在读取 CSV…",

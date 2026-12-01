@@ -2,6 +2,7 @@ import manifest from "../../parity-fixtures/manifest.json";
 import type { ParityTheme } from "./parity/ParitySurface";
 import { ParitySurface } from "./parity/ParitySurface";
 import { ButtonSurface } from "./surfaces/ButtonSurface";
+import { CsvViewerSurface } from "./surfaces/CsvViewerSurface";
 import { BoundingBoxCitationsSurface } from "./surfaces/BoundingBoxCitationsSurface";
 import { DialogSurface } from "./surfaces/DialogSurface";
 import { DocumentSplitsSurface } from "./surfaces/DocumentSplitsSurface";
@@ -39,6 +40,7 @@ const renderers: Record<
   select: SelectSurface,
   dialog: DialogSurface,
   tooltip: TooltipSurface,
+  "csv-viewer": CsvViewerSurface,
   "file-upload": FileUploadSurface,
   "file-thumbnail": FileThumbnailSurface,
   "pdf-toolbar": PdfToolbarSurface,

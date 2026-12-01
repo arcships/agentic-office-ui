@@ -1,11 +1,10 @@
 // Issue #178 — CSV viewer behaviour.
 //
-// The upstream Extend block parses with papaparse and renders a Glide canvas
-// grid. This Vue surface keeps the observable behaviour (header row, RFC 4180
-// quoting, greedy blank-line skipping, case-insensitive cell search) while
-// rendering a virtualized semantic table on the shared Office chrome. These
-// tests pin the parser, the toolbar, the empty/error/loading states, upload,
-// download, zoom and the search navigation contract.
+// The upstream Extend block parses with papaparse and renders a Glide canvas.
+// Browser builds mount the pinned Glide canvas through a React island (#298);
+// this DOM-based suite exercises the semantic fallback that is used when no 2D
+// canvas exists. It pins the parser, toolbar, empty/error/loading states,
+// upload, download, zoom and search navigation contract.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -439,7 +438,7 @@ test("upload size limit surfaces the localized FILE_TOO_LARGE error", async () =
   }
 });
 
-test("empty, error and external loading states use the shared state components", async () => {
+test("empty, recoverable parse, fatal parse and loading match the reference states", async () => {
   const empty = await mountDom(CsvViewer, {});
   try {
     assert.ok(byTestId(empty.host, "csv-empty"));
@@ -449,16 +448,29 @@ test("empty, error and external loading states use the shared state components",
     empty.cleanup();
   }
 
+  const recoveredErrors = [];
+  const recovered = await mountDom(CsvViewer, {
+    data: 'A,B\n"unclosed,2',
+    onError: (error) => recoveredErrors.push(error),
+  });
+  try {
+    assert.equal(recovered.component.value.getState().status, "ready");
+    assert.equal(recoveredErrors.length, 0, "Papa recovery keeps rows visible");
+    assert.equal(cellAt(recovered.host, 0, 0)?.getAttribute("title"), "unclosed,2");
+  } finally {
+    recovered.cleanup();
+  }
+
   const brokenErrors = [];
   const broken = await mountDom(CsvViewer, {
-    data: 'A,B\n"unclosed,2',
+    data: '"unclosed',
     onError: (error) => brokenErrors.push(error),
   });
   try {
     assert.ok(byTestId(broken.host, "csv-error"));
-    assert.match(byTestId(broken.host, "csv-error").textContent, /not closed/);
-    assert.equal(broken.component.value.getState().error.code, "UNTERMINATED_QUOTE");
-    assert.equal(brokenErrors.at(-1)?.code, "UNTERMINATED_QUOTE");
+    assert.match(byTestId(broken.host, "csv-error").textContent, /Quoted field unterminated/);
+    assert.equal(broken.component.value.getState().error.code, "PARSE_ERROR");
+    assert.equal(brokenErrors.at(-1)?.code, "PARSE_ERROR");
   } finally {
     broken.cleanup();
   }
