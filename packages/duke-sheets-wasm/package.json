@@ -4,6 +4,9 @@
   "license": "MIT",
   "description": "Patched duke-sheets 0.1.24 WebAssembly bindings for @arcships/xlsx-core",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./duke_sheets_wasm.js",
   "types": "./duke_sheets_wasm.d.ts",
   "exports": {

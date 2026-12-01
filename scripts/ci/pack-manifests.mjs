@@ -14,6 +14,7 @@ const output = path.resolve(
 const tgzDir = path.join(output, "tgz");
 const packageDirs = [
   "packages/office-interaction",
+  "packages/duke-sheets-wasm",
   "packages/docx-core",
   "packages/xlsx-core",
   "packages/vue-docx",
@@ -55,12 +56,15 @@ for (const packageDir of packageDirs) {
 
   let report;
   try {
-    const jsonStart = packed.stdout.lastIndexOf("\n[\n");
+    const prefixedStart = packed.stdout.lastIndexOf("\n[\n");
+    const jsonStart = prefixedStart >= 0
+      ? prefixedStart + 1
+      : packed.stdout.startsWith("[\n") ? 0 : -1;
     const jsonEnd = packed.stdout.lastIndexOf("]");
     if (jsonStart < 0 || jsonEnd < jsonStart) {
       throw new Error("npm pack JSON array was not found in command output");
     }
-    report = JSON.parse(packed.stdout.slice(jsonStart + 1, jsonEnd + 1)).at(0);
+    report = JSON.parse(packed.stdout.slice(jsonStart, jsonEnd + 1)).at(0);
   } catch (error) {
     failures.push(`${packageDir}: invalid npm pack JSON: ${error.message}`);
     continue;
