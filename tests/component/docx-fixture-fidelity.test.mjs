@@ -167,10 +167,17 @@ test("every visible comment renders exactly one card across the document's pages
   const { model } = await loadFixture("review-threads.docx");
   const comments = core.collectCommentsFromModel(model);
   const commentsById = new Map(comments.map((comment) => [comment.commentId, comment]));
-  const hiddenResolved = comments
-    .filter((comment) => core.commentThreadIsResolved(comment, commentsById))
-    .map((comment) => comment.commentId);
-  assert.deepEqual(hiddenResolved.sort((a, b) => a - b), [8, 9], "the resolved thread is hidden");
+  const bodyComments = comments.filter(
+    (comment) => (comment.region ?? "body") === "body",
+  );
+  assert.deepEqual(
+    bodyComments
+      .filter((comment) => core.commentThreadIsResolved(comment, commentsById))
+      .map((comment) => comment.commentId)
+      .sort((a, b) => a - b),
+    [8, 9],
+    "resolved body comments are rendered",
+  );
 
   const pages = pageWrappers(mounted.root);
   assert.ok(pages.length >= 1, "the fixture renders at least one page");
@@ -181,8 +188,7 @@ test("every visible comment renders exactly one card across the document's pages
       .map((card) => card.props["data-docx-gutter-card-id"])
       .filter((id) => String(id).startsWith("comment:")),
   );
-  const expected = comments
-    .filter((comment) => !hiddenResolved.includes(comment.commentId))
+  const expected = bodyComments
     .map((comment) => `comment:${comment.id}`)
     .sort();
   assert.deepEqual(
@@ -201,12 +207,9 @@ test("every visible comment renders exactly one card across the document's pages
   const bodyCommentOrder = commentCardIds.filter(
     (id) => !String(id).includes("header:"),
   );
-  const expectedBodyOrder = comments
-    .filter(
-      (comment) =>
-        !hiddenResolved.includes(comment.commentId) && comment.region === "body",
-    )
-    .map((comment) => `comment:${comment.id}`);
+  const expectedBodyOrder = bodyComments.map(
+    (comment) => `comment:${comment.id}`,
+  );
   assert.deepEqual(
     bodyCommentOrder,
     expectedBodyOrder,

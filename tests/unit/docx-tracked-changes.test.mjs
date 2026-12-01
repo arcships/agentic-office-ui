@@ -336,9 +336,10 @@ test("gutter labels and accents reuse the core helpers for moves and table kinds
   assert.equal(cards[0].props["data-docx-gutter-balloon"], "true");
   assert.equal(cards[1].props["data-docx-gutter-balloon"], "false");
   const moveBadge = walk(cards[0]).find((node) =>
-    String(node.props?.class ?? "").includes("docx-gutter-card-index")
+    String(node.props?.class ?? "").includes("docx-gutter-card-badge")
   );
-  assert.equal(moveBadge?.props.style.backgroundColor, "#70ad47");
+  assert.match(textContent(moveBadge), /Moved from/);
+  assert.match(String(moveBadge?.props?.class), /docx-gutter-card-badge--error/);
   mounted.app.unmount();
 });
 

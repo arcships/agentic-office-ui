@@ -80,6 +80,7 @@
             :page-borders="entry.pageBorders ?? null"
             :theme="theme"
             :annotation-drawer-mode="annotationDrawerMode"
+            :annotation-viewport-width-px="containerWidth + 48"
             :on-internal-link-click="revealBookmark"
             :bookmark-target="bookmarkTarget"
             :render-comment-card="renderCommentCard"
@@ -839,7 +840,10 @@ const trackedChanges = computed<readonly DocxTrackedChange[]>(() => {
 })
 const comments = computed<readonly DocxComment[]>(() => {
   if (!commentsEnabled.value) return EMPTY_ANNOTATIONS
-  return props.controller?.comments ?? collectCommentsFromModel(props.model)
+  const source = props.controller?.comments ?? collectCommentsFromModel(props.model)
+  // Only body comments belong in the page card column; header/footer comments
+  // remain in the model but have no gutter surface in the reference.
+  return source.filter((comment) => (comment.region ?? "body") === "body")
 })
 
 // Each annotation is owned by exactly one page: a change inside row 3 of a

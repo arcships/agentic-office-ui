@@ -1,5 +1,8 @@
 # DOCX comments / tracked-change gutter — subject gap report (issue #289)
 
+> Historical study baseline. The #291 implementation supersedes the subject
+> deltas below; see [implementation-291.md](implementation-291.md).
+
 Reference: `docx-annotation-card.tsx` + upstream `DocxEditor` gutter.
 Subject: `DocxTrackedChangeGutter.vue` in `DocxEditor`.
 

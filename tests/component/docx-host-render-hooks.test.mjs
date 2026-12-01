@@ -170,8 +170,8 @@ test("gutter cards keep their default markup when no host renderer is provided",
   const [card] = gutterCards(mounted.root);
   assert.ok(card, "the comment gutter card renders");
   assert.ok(
-    walk(card).some((node) => hasClass(node, "docx-gutter-card-type")),
-    "the default card header is unchanged",
+    walk(card).some((node) => hasClass(node, "docx-gutter-card-badge")),
+    "the default card badge is unchanged",
   );
   assert.match(textContent(card), /Please confirm\./u);
   assert.ok(findByTestId(card, "docx-gutter-comment-resolve"), "default resolve stays");

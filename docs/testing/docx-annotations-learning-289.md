@@ -1,6 +1,7 @@
 # DOCX comments / tracked-change gutter learning — #289 Phase 2
 
-Status: **study complete for the annotation content slice; no product change.**
+Status: **study complete for the annotation content slice; implemented in #291**
+([implementation-291.md](docx-annotations-study/implementation-291.md)).
 Worktree `/tmp/b289`, branch `study/289-docx-annotations`, base `085461d8`.
 
 | Artifact | Purpose |

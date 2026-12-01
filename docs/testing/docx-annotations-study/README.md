@@ -5,7 +5,8 @@ resolved thread, read-only, dark/390/touch**. Reference is upstream
 `docx-editor.tsx` + `docx-annotation-card.tsx`; subject is
 `DocxTrackedChangeGutter.vue` inside `DocxEditor` / `DocxViewerRoot`.
 
-Study only. No product implementation.
+Study baseline; implemented in #291
+([implementation-291.md](implementation-291.md)).
 
 ## Artifacts
 
@@ -63,8 +64,8 @@ States: `default`, `comments-open`, `tracked-insert`, `tracked-delete`,
 - Subject: 9 states.
 - Spec: `comment`, `tracked`, `resolved`.
 - Reference comments/tracked are opened through the editor toolbar.
-- At 390 reference is horizontally scrolled to the annotation column; subject
-  uses its drawer.
+- At 390 reference is horizontally scrolled to the annotation column; the
+  subject drawer now remains inside the viewport (#291).
 
 ## Compare
 
@@ -79,6 +80,8 @@ reported for all states; card pixels only for the simplified prototype.
 
 - Reference comments are individually positioned; there is no pane container,
   so "gutter" width is the card column (300) rather than a DOM box.
+- The reference metric selector omits reply-only cards 1 and 2 even though the
+  reference DOM renders them; the subject data-attribute count includes them.
 - Reference at 390 is horizontally scrolled by the harness; the subject drawer
   starts offscreen (finding).
 - Tracked insertion produces no gutter card on either side; it is inline-only
