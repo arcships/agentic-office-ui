@@ -324,17 +324,19 @@ function rowBoxes(
   frame: { x: number; y: number; width: number; height: number },
   nodeCount: number,
 ): readonly PptxSmartArtBox[] {
-  const { insetX, insetY, gap } = PPTX_SMARTART_ROW_GEOMETRY
+  const { designWidth, insetX, gap, insetYRatio, heightRatio } = PPTX_SMARTART_ROW_GEOMETRY
   if (nodeCount < 1 || frame.width <= 0 || frame.height <= 0) return Object.freeze([])
-  const width = Math.max(0, (frame.width - insetX * 2 - gap * (nodeCount - 1)) / nodeCount)
-  const height = Math.max(0, frame.height - insetY * 2)
+  const designBox = Math.max(0, (designWidth - insetX * 2 - gap * (nodeCount - 1)) / nodeCount)
+  const width = Math.max(0, frame.width * designBox / designWidth)
+  const height = Math.max(0, frame.height * heightRatio)
   const boxes: PptxSmartArtBox[] = []
   for (let index = 0; index < nodeCount; index += 1) {
+    const designLeft = insetX + index * (designBox + gap)
     boxes.push(Object.freeze({
       index,
       nodeIndex: index,
-      x: frame.x + insetX + index * (width + gap),
-      y: frame.y + insetY,
+      x: frame.x + frame.width * designLeft / designWidth,
+      y: frame.y + frame.height * insetYRatio,
       width,
       height,
     }))

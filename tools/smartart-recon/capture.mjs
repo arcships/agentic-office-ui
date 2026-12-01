@@ -21,13 +21,35 @@ function inspectScript() {
   const visible = (e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && Number(s.opacity) > 0.01 && r.width > 1 && r.height > 1; };
   const viewer = document.querySelector("[data-slot=component-preview]") ?? document.querySelector("[data-testid=pptx-viewer]");
   const refNodes = [...document.querySelectorAll("[data-rpv-node-id*='smartart']")];
+  const subBoxes = [...document.querySelectorAll(".pptx-smartart__box")];
   const subGroup = [...document.querySelectorAll("[data-pptx-node-id]")].find((e) => e.getAttribute("data-pptx-node-id") === "5" && /Plan|设计|Deliver/.test(e.textContent ?? ""));
-  const subShapes = subGroup ? [...subGroup.querySelectorAll("[data-pptx-node-id]")].filter((e) => e.getAttribute("data-pptx-node-type") === "shape") : [];
-  const nodes = refNodes.length ? refNodes : subShapes;
+  const nodes = refNodes.length ? refNodes : subBoxes;
+  const smartart = document.querySelector("[data-pptx-smartart]");
   return {
     viewer: viewer ? rect(viewer) : null,
     slide: [...document.querySelectorAll("[data-rpv-slide-wrapper], [data-slide-index]")].filter(visible).slice(0, 3).map(rect),
-    nodes: nodes.map((e) => ({ id: e.getAttribute("data-rpv-node-id") ?? e.getAttribute("data-pptx-node-id"), text: (e.textContent ?? "").trim().slice(0, 60), rect: rect(e), background: getComputedStyle(e).backgroundColor, color: getComputedStyle(e).color, radius: getComputedStyle(e).borderRadius })),
+    nodes: nodes.map((e) => {
+      const style = getComputedStyle(e);
+      const span = e.querySelector("span");
+      const textStyle = span ? getComputedStyle(span) : null;
+      return {
+        id: e.getAttribute("data-rpv-node-id") ?? e.getAttribute("data-pptx-smartart-node") ?? e.getAttribute("data-pptx-node-id"),
+        text: (e.textContent ?? "").trim().slice(0, 60),
+        rect: rect(e),
+        background: style.backgroundColor,
+        color: style.color,
+        radius: style.borderRadius,
+        border: style.border,
+        textAlign: style.textAlign,
+        fontSize: style.fontSize,
+        fontFamily: style.fontFamily,
+        textFontSize: textStyle?.fontSize ?? null,
+        textFontFamily: textStyle?.fontFamily ?? null,
+        textColor: textStyle?.color ?? null,
+        textLineHeight: textStyle?.lineHeight ?? null,
+      };
+    }),
+    smartartStatus: smartart?.getAttribute("data-pptx-smartart") ?? null,
     hasPlan: document.body.innerText.includes("Plan"), hasDesign: document.body.innerText.includes("设计"), hasDeliver: document.body.innerText.includes("Deliver"),
     images: [...document.querySelectorAll("img")].filter(visible).length, svgCount: document.querySelectorAll("svg").length, bodyText: document.body.innerText.slice(0, 1200),
   };

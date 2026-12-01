@@ -97,10 +97,10 @@ function assertReferenceRow(model, { slideX = 240 } = {}) {
   approx(model.frame.height, 125.9843);
   assert.equal(model.boxes.length, 3);
   for (const [index, box] of model.boxes.entries()) {
-    approx(box.width, 238.9694);
-    approx(box.height, 112.9843);
-    approx(box.y, 394.9514);
-    approx(slideX + box.x, [342, 584, 826][index] + (slideX - 240));
+    approx(box.width, 238.65625);
+    approx(box.height, 113.359375);
+    approx(box.y, 394.734375);
+    approx(slideX + box.x, [342.296875, 584.109375, 825.921875][index] + (slideX - 240));
     assert.equal(box.nodeIndex, index);
   }
   assert.equal(model.layout.responsive, "none");
@@ -118,6 +118,13 @@ test("SmartArt row matches the reference geometry and text order", () => {
   assert.equal(model.nodes[2].runs[0].text, "Deliver");
   assert.deepEqual(model.nodes.map((node) => node.modelId), ["1", "2", "3"]);
   assert.equal(smartart.PPTX_SMARTART_FALLBACK_STYLE.textAlign, "center");
+  assert.equal(smartart.PPTX_SMARTART_FALLBACK_STYLE.fill, "#E8EEF8");
+  assert.equal(smartart.PPTX_SMARTART_FALLBACK_STYLE.borderColor, "#5273A8");
+  assert.equal(smartart.PPTX_SMARTART_FALLBACK_STYLE.borderWidth, 1);
+  assert.equal(smartart.PPTX_SMARTART_FALLBACK_STYLE.textColor, "#172033");
+  assert.equal(smartart.PPTX_SMARTART_FALLBACK_STYLE.fontSizePx, 13.6);
+  assert.match(smartart.PPTX_SMARTART_FALLBACK_STYLE.fontFamily, /Segoe UI Symbol/u);
+  assert.match(smartart.PPTX_SMARTART_FALLBACK_STYLE.cjkFontFamily, /Noto Sans CJK SC/u);
 });
 
 test("SmartArt row is unchanged at the 390 clip origin", () => {

@@ -84,19 +84,34 @@ export interface PptxSmartArtModel {
 /** Reference fallback visuals; #297 owns DOM/styling. */
 export const PPTX_SMARTART_FALLBACK_STYLE = Object.freeze({
   fill: "#E8EEF8",
-  textColor: "#000000",
-  /** The ADR fallback centers every box label. */
+  borderColor: "#5273A8",
+  borderWidth: 1,
+  textColor: "#172033",
+  /** The reference fallback centers every box label. */
   textAlign: "center" as const,
   /** Corner radius as a fraction of the shorter box side. */
   radius: 0.1,
+  /** Reference run metrics at 100% (10.2pt). */
+  fontFamily: 'Arial, Arimo, "Liberation Sans", Helvetica, sans-serif, "Noto Sans", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans Arabic", "Noto Sans Hebrew", "Segoe UI Symbol"',
+  cjkFontFamily: '"PingFang SC", "Noto Sans CJK SC", sans-serif, "Noto Sans", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans Arabic", "Noto Sans Hebrew", "Segoe UI Symbol"',
+  fontSizePx: 13.6,
+  lineHeight: 1.035,
+  paddingX: 11.9334,
+  paddingY: 9.44882,
 })
 
-/** Row geometry in slide CSS pixels at 100%. */
+/**
+ * Row geometry. The reference lays out against a 700-unit design width and
+ * converts the result to percentages of the actual frame, so zoom levels stay
+ * on the same fractional edges (5% top, 90% height, 6+3 inset/gap units).
+ */
 export const PPTX_SMARTART_ROW_GEOMETRY = Object.freeze({
   maxNodes: 3,
+  designWidth: 700,
   insetX: 6,
-  insetY: 6.5,
   gap: 3,
+  insetYRatio: 0.05,
+  heightRatio: 0.9,
 })
 
 export const PPTX_SMARTART_LAYOUT_POLICY: PptxSmartArtLayoutPolicy = Object.freeze({

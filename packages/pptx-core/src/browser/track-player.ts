@@ -182,7 +182,11 @@ function elementState(element: HTMLElement): Readonly<PptxObjectPropertyState> {
   const baseline = transformBaseline(style)
   transformBaselines.set(element, baseline)
   return Object.freeze({
-    display: style.visibility !== "hidden" && style.display !== "none",
+    // Capture the object's own visibility. An ancestor can be temporarily
+    // hidden while the slide is being installed (for example switching into
+    // present mode); inheriting that computed value would hide the whole slide
+    // before the first playback step.
+    display: element.style.visibility !== "hidden" && style.display !== "none",
     opacity: numericStyle(style.opacity, 1),
     "translate-x": round(baseline.translateX),
     "translate-y": round(baseline.translateY),

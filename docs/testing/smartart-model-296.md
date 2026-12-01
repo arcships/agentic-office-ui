@@ -44,23 +44,27 @@ Reference row policy, exported as `PPTX_SMARTART_ROW_GEOMETRY`:
 | Constant | Value |
 |---|---:|
 | `maxNodes` | 3 |
-| `insetX` | 6 px |
-| `insetY` | 6.5 px |
-| `gap` | 3 px |
+| `designWidth` | 700 units |
+| `insetX` | 6 design units |
+| `gap` | 3 design units |
+| `insetYRatio` | 0.05 |
+| `heightRatio` | 0.9 |
 
 For `n` nodes (1–3):
 
 ```text
-box.width  = (frame.width  - 2*insetX - gap*(n-1)) / n
-box.height =  frame.height - 2*insetY
-box.x(i)   =  frame.x + insetX + i*(box.width + gap)
-box.y      =  frame.y + insetY
+designBox = (700 - 2*6 - 3*(n-1)) / n
+box.width = frame.width * designBox / 700
+box.x(i)  = frame.x + frame.width * (6 + i*(designBox + 3)) / 700
+box.y     = frame.y + frame.height * 0.05
+box.height= frame.height * 0.9
 ```
 
 For the fixture frame (`96,388.451,734.908,125.984` slide px) the three boxes
-are `238.969×112.984` at slide-local x `102 / 343.969 / 585.938`. With the 1440
-slide origin `x=240`, that is the captured reference `239×113` at
-`342 / 584 / 826`; y `528`. Tests use a 0.1 px rounding tolerance.
+are `238.670×113.386` at slide-local x `102.299 / 344.119 / 585.939`. With the
+1440 slide origin `x=240`, that is the measured reference box at
+`342.297 / 584.109 / 825.922`, y `527.734` (rounded capture: `239×113` at
+`342 / 584 / 826`, y `528`). Tests use a 0.1 px rounding tolerance.
 
 ### 390 clip contract
 
@@ -105,7 +109,9 @@ labelled placeholder:
 - `placeholderLabel`: `"SmartArt: N nodes"` for overflow, otherwise
   `"SmartArt"`.
 - `PPTX_SMARTART_FALLBACK_STYLE.textAlign` is the literal `"center"`; #297
-  must center box text (the ADR fallback is centered text).
+  must center box text (the ADR fallback is centered text). The same constant
+  carries the measured border, text colour, font stack, run size, line-height
+  and text-body padding.
 - `label`: all non-empty node texts joined by spaces, or the placeholder label.
   This preserves the semantic text for accessibility even when box rendering is
   refused.
@@ -149,8 +155,13 @@ the model/arrays are frozen. Frames beyond `maxDiagramsPerSlide` become
    slide-local rect, containing `nodes[box.nodeIndex].text`. Use the run
    properties for text styling.
 3. Use `PPTX_SMARTART_FALLBACK_STYLE` for the reference card look:
-   fill `#E8EEF8`, black text, `textAlign: "center"`, radius 10% of the
-   shorter box side. Center every box label horizontally and vertically.
+   fill `#E8EEF8`, `1px solid #5273A8` border, text `#172033`,
+   `textAlign: "center"`, radius 10% of the shorter box side, Arial/Arimo
+   plus the Noto CJK/Arabic/Hebrew/Segoe UI Symbol stack at 10.2pt
+   (13.6px), line-height 1.035. Explicit typefaces use the CJK fallback stack
+   (`cjkFontFamily`) without Arial. Center every
+   box label horizontally and vertically; the reference text-body padding is
+   `11.9334px` horizontal / `9.44882px` vertical.
 4. Do not render connectors. Do not consult layout/quickStyle/colors for
    geometry.
 5. For `status: "placeholder"`, render `placeholderLabel` inside the frame and
