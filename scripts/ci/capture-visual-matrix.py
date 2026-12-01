@@ -1299,14 +1299,43 @@ def evidence_assertions(
         ]
         if deltas:
             result.metrics["commentAnchorDeltas"] = deltas
-            previous_bottom = None
-            layout_errors = []
-            for card in docx["cards"]:
-                desired = card["anchor"] - 8
-                if previous_bottom is not None:
-                    desired = max(desired, previous_bottom + 4)
-                layout_errors.append(abs(card["top"] - desired))
-                previous_bottom = card["top"] + card.get("height", 0)
+            # Reproduce `layoutTrackedChangesForPage` (@arcships/docx-core)
+            # instead of assuming every card sits at `anchor - 8`: the gutter
+            # stacks cards against their anchors, then shifts the whole stack up
+            # when it no longer fits the page. The learned 276x120 cards (#291,
+            # tracked cards are 276x72) mean 12 cards overflow a 1056 px page,
+            # so the first card is clamped at the 8 px gutter inset and every
+            # later card follows the same 4 px collision gap. The captured tops
+            # match this layout exactly at 50/100/200%, so 2 px is the smallest
+            # tolerance that still absorbs rounding.
+            zoom_factor = max(spec.zoom, 1) / 100
+            page_height = docx["pageSurfaces"][0][3] if docx["pageSurfaces"] else 0
+            # `height`, `anchor` and `top` come from the structure dump: anchors
+            # and tops are page space while measured card heights are screen px
+            # (the gutter pane is counter-scaled), which is what the layout
+            # compares against the dumped page rect height.
+            heights_page = [
+                card.get("height", 0) / zoom_factor for card in docx["cards"]
+            ]
+            expected_tops = []
+            cursor = 8
+            for card, height in zip(docx["cards"], heights_page):
+                top = max(card["anchor"] - 8, cursor)
+                expected_tops.append(top)
+                cursor = top + height + 4
+            overflow = (cursor - 4) - max(0, page_height - 8)
+            if overflow > 0:
+                shifted_tops = []
+                cursor = 8
+                for top, height in zip(expected_tops, heights_page):
+                    shifted_top = max(top - overflow, cursor)
+                    shifted_tops.append(shifted_top)
+                    cursor = shifted_top + height + 4
+                expected_tops = shifted_tops
+            layout_errors = [
+                abs(card["top"] - expected)
+                for card, expected in zip(docx["cards"], expected_tops)
+            ]
             result.metrics["commentLayoutErrors"] = layout_errors
             if spec.zoom == 100:
                 result.check(
@@ -1321,9 +1350,12 @@ def evidence_assertions(
             heights = [card.get("height", 0) for card in docx["cards"]]
             result.metrics["commentCardHeights"] = heights
             if spec.id.endswith("zoom200"):
+                # #291: the learned card is 276x120 (tracked 276x72) and the pane
+                # is counter-scaled, so a correct gutter keeps the 120 px card at
+                # 200% instead of doubling it to 240.
                 result.check(
-                    max(heights) <= 90,
-                    f"gutter cards do not scale with a 200% viewer zoom (max height {max(heights)}px)",
+                    max(heights) <= 120,
+                    f"gutter cards keep the learned 120px card at a 200% viewer zoom (max height {max(heights)}px)",
                 )
             if spec.id.endswith("zoom50"):
                 result.check(

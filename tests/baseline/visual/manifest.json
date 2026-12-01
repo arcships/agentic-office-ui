@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "product-visual-matrix-baseline",
   "label": "pre-ui-migration",
-  "generatedAt": "2026-12-01T01:17:03.527016+00:00",
-  "gitHead": "69705f23b01ef30cfbcf9a7fdaa3aa5bb8452053",
+  "generatedAt": "2026-12-01T01:36:43.186063+00:00",
+  "gitHead": "c53fa1400f83f1508b60524fd638f9ef9daf21a6",
   "browser": "149.0.7827.55",
   "determinism": {
     "deviceScaleFactor": 1,
@@ -3460,10 +3460,10 @@
       "theme": "light",
       "zoom": 100,
       "screenshot": "tests/baseline/visual/evidence/docx-viewer-comments.webp",
-      "screenshotSha256": "705d0ed10110e51bcc9a3f92530277fe2fc35ed9313b6cef9b21cd4328b5786b",
-      "screenshotBytes": 57264,
+      "screenshotSha256": "860b4e5ad625ce732c3885fe34b340c197c32423889dfdf042580eb1c909d6ef",
+      "screenshotBytes": 54526,
       "structure": "tests/baseline/visual/evidence/docx-viewer-comments.json",
-      "structureSha256": "41789a4f58435c7f3311fdcaca085707c6beffa58fc44d807cb099b12f0cad74",
+      "structureSha256": "535d10451d130696861216cc79c0745fecf578455e52cbabab62065c070a3b52",
       "structural": "PASS"
     },
     {
@@ -3544,10 +3544,10 @@
       "theme": "light",
       "zoom": 200,
       "screenshot": "tests/baseline/visual/evidence/docx-viewer-comments-zoom200.webp",
-      "screenshotSha256": "6cba7f80de3b9facfb399e9f538b690466123f431f306f2f271dd5be338a8cab",
-      "screenshotBytes": 38842,
+      "screenshotSha256": "4e7c0dedc9c7120cbba9f65f72a9f62c577720a611430552b847974864370419",
+      "screenshotBytes": 37410,
       "structure": "tests/baseline/visual/evidence/docx-viewer-comments-zoom200.json",
-      "structureSha256": "0b3a3864ed8f95e38b2408ad2c604eabbde69fdfd86d3114d13ad4169699e5d8",
+      "structureSha256": "d275c1abba63ef97d517a2a882aa57b3833efb02f26f1de249fa23fd4b431770",
       "structural": "PASS"
     },
     {
