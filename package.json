@@ -53,6 +53,7 @@
     "ui:baseline:verify": "node scripts/ci/visual-baseline.mjs verify --require-approval",
     "ui:baseline:status": "node scripts/ci/visual-baseline.mjs status",
     "lint:style": "node scripts/ci/lint-styles.mjs",
+    "vue:purity": "node scripts/ci/verify-vue-package-purity.mjs",
     "lint:style:baseline": "node scripts/ci/lint-styles.mjs --write-baseline",
     "test:a11y": "node scripts/ci/a11y-check.mjs",
     "ui:tokens": "node scripts/ci/extract-extend-tokens.mjs",

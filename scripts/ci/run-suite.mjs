@@ -73,6 +73,7 @@ const suites = {
       "tests/unit/product-visual-matrix.test.mjs",
       "tests/unit/vue-ui-chrome-contract.test.mjs",
       "tests/unit/icon-policy.test.mjs",
+      "tests/unit/vue-package-purity.test.mjs",
 
 
       "tests/unit/runtime-demo-limits.test.mjs",
@@ -736,6 +737,15 @@ command("vue-component-behavior-5", process.execPath, [
   ],
   test: [
     ...(prebuilt ? [] : [command("build", pnpm, ["build"])]),
+    // #311 framework boundary: no React/React DOM imports, dependencies or
+    // build externals in any product packages/vue-* package.
+    command("vue-package-purity", process.execPath, [
+      "scripts/ci/verify-vue-package-purity.mjs",
+    ], {
+      env: {
+        VUE_PURITY_EVIDENCE_DIR: path.join(suiteDir, "vue-package-purity"),
+      },
+    }),
     childSuite("unit", "test:unit"),
     childSuite("component", "test:component"),
   ],
@@ -750,6 +760,15 @@ command("vue-component-behavior-5", process.execPath, [
     ], {
       env: {
         STYLE_GUARD_EVIDENCE_DIR: path.join(suiteDir, "style-token-guard"),
+      },
+    }),
+    // #311 framework boundary: no React/React DOM imports, dependencies or
+    // build externals in any product packages/vue-* package.
+    command("vue-package-purity", process.execPath, [
+      "scripts/ci/verify-vue-package-purity.mjs",
+    ], {
+      env: {
+        VUE_PURITY_EVIDENCE_DIR: path.join(suiteDir, "vue-package-purity"),
       },
     }),
     childSuite("unit", "test:unit"),

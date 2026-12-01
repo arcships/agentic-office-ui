@@ -12,6 +12,7 @@
 | 文档 | 用途 |
 |---|---|
 | [design/office-theme.md](design/office-theme.md) | Office 设计 token、light/dark/system 主题、Geist 字体与 Lucide 图标适配（0.8） |
+| [design/vue-package-framework-boundary.md](design/vue-package-framework-boundary.md) | `packages/vue-*` 的 React/ReactDOM 边界：导入、依赖、build external 与 `pnpm vue:purity` 门禁（#311） |
 | [design/icon-policy.md](design/icon-policy.md) | 图标策略：`OfficeIcon` 默认 Lucide、Hugeicons viewer-chrome 例外清单、新增图标规则与 `pnpm icons:check` 门禁（#180） |
 | [design/extend-parity-harness.md](design/extend-parity-harness.md) | Extend UI 对照 harness：矩阵、阈值、DOM 协议、产物与各 issue 的 delta（#155） |
 | [design/extend-tokens.md](design/extend-tokens.md) | `docs/design/extend-tokens.json` 的生成方式、解析规则与 `--office-*` 映射差异（#155） |
@@ -30,7 +31,7 @@
 | [design/xlsx-page-setup-reference.md](design/xlsx-page-setup-reference.md) | XLSX 页面设置参考：Excel 对话框四选项卡、0.8 采用子集、未做项的产品理由与交互验收（#171） |
 | [testing/csv-parity-study/README.md](testing/csv-parity-study/README.md) | CSV viewer 原生 Vue grid、204 状态矩阵、spec 与 residual unknowns（#298/#309） |
 | [testing/file-system-parity-study/README.md](testing/file-system-parity-study/README.md) | FileSystem 四视图、列表树、columns/gallery、工具栏与状态矩阵（#300） |
-| [testing/schema-parity-study/README.md](testing/schema-parity-study/README.md) | SchemaBuilder Form/JSON 表、enum/array、native drag、pierre JSON 与状态矩阵（#299） |
+| [testing/schema-parity-study/README.md](testing/schema-parity-study/README.md) | SchemaBuilder Form/JSON 表、enum/array、native drag、Vue 原生 JSON 与状态矩阵（#299/#310） |
 | [design/csv-viewer-adr.md](design/csv-viewer-adr.md) | CSV 独立 block 的 A/B/C 决策、原生 DOM grid（#309）与参考差异边界 |
 | [design/viewer-editor-architecture.md](design/viewer-editor-architecture.md) | PDF/DOCX/XLSX/PPTX/CSV/FileSystem/SchemaBuilder 的上游组件树、包边界、层映射、参考可行性分类与 L1/L2 验收计划（#185） |
 | [design/pdf-editor-route-parity-250.md](design/pdf-editor-route-parity-250.md) | `/pdf-editor` 参考/产品路由安装、默认 chrome 清单、四组 L2 指标与已分类环境差异（#250） |

@@ -84,6 +84,13 @@ jobs:
       - name: Lint component styles against the token layer
         run: pnpm lint:style
 
+      # Product packages/vue-* must stay framework-neutral: no React/React DOM
+      # imports, dependency declarations or build externals (#311).
+      - name: Verify the Vue package framework boundary
+        run: pnpm vue:purity
+        env:
+          VUE_PURITY_EVIDENCE_DIR: output/vue-purity
+
       # Typecheck plus every workspace build: the unit suite inspects
       # apps/demo/dist to verify published chunk separation.
       - name: Build workspace packages and demo apps
