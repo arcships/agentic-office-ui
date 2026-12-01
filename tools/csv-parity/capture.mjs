@@ -46,7 +46,7 @@ async function applyState(page, state){
   if(state==="zoom-open"){await clickIf(page,'[aria-label="Zoom level"]');await page.waitForTimeout(350);}
   if(state==="hover"){
     const target=await page.evaluate(()=>{
-      const cell=document.querySelector('[data-study-stage] [data-csv-cell="0:1"]');
+      const cell=document.querySelector('[data-study-stage] [data-csv-cell="1:1"]');
       if(cell){const r=cell.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};}
       const canvas=[...document.querySelectorAll("[data-study-stage] canvas")].map(e=>{const r=e.getBoundingClientRect();return{area:r.width*r.height,r};}).sort((a,b)=>b.area-a.area)[0]?.r;
       return canvas?{x:canvas.x+220,y:canvas.y+90}:null;
@@ -55,7 +55,7 @@ async function applyState(page, state){
   }
   if(state==="selection"){
     const target=await page.evaluate(()=>{
-      const cell=document.querySelector('[data-study-stage] [data-csv-cell="0:1"]');
+      const cell=document.querySelector('[data-study-stage] [data-csv-cell="1:1"]');
       if(cell){const r=cell.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};}
       const canvas=[...document.querySelectorAll("[data-study-stage] canvas")].map(e=>{const r=e.getBoundingClientRect();return{area:r.width*r.height,r};}).sort((a,b)=>b.area-a.area)[0]?.r;
       return canvas?{x:canvas.x+220,y:canvas.y+90}:null;

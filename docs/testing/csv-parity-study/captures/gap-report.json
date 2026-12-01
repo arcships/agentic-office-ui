@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T12:37:33.121Z",
+  "generatedAt": "2026-12-01T12:58:10.141Z",
   "rows": [
     {
       "state": "default",
@@ -18,7 +18,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.009072
+      "changedPixelRatio": 0.009014
     },
     {
       "state": "empty",
@@ -246,7 +246,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.010576
+      "changedPixelRatio": 0.010064
     },
     {
       "state": "hover",
@@ -322,7 +322,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.008635
+      "changedPixelRatio": 0.008573
     },
     {
       "state": "empty",
@@ -550,7 +550,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.010471
+      "changedPixelRatio": 0.009889
     },
     {
       "state": "hover",
@@ -854,7 +854,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.023941
+      "changedPixelRatio": 0.022683
     },
     {
       "state": "hover",
@@ -1158,7 +1158,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.024184
+      "changedPixelRatio": 0.022737
     },
     {
       "state": "hover",
@@ -1462,7 +1462,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.023941
+      "changedPixelRatio": 0.022683
     },
     {
       "state": "hover",
@@ -1766,7 +1766,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.024184
+      "changedPixelRatio": 0.022737
     },
     {
       "state": "hover",

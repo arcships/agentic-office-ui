@@ -38,5 +38,7 @@ search/menu 0.85–2.3%; selection/hover/scroll 0.9–2.5%.
 
 - DOM vs Glide canvas text AA/baseline; no pixel-identical claim.
 - Native scrollbars vs painted Glide scrollbars.
+- Cell text intentionally uses `text-overflow: clip` to match Glide's mid-glyph
+  clipping; DOM glyph clipping can still differ by fractional pixel.
 - No Glide multi-range drag selection/column resize/canvas accessibility.
 - Product `<mark>` search highlight and RFC 4180 download stay.

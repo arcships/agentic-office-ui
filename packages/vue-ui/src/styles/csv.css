@@ -76,7 +76,7 @@
   border-inline-end: 1px solid light-dark(oklch(0.922 0 0), oklch(0.269 0 0));
   line-height: 20px;
   text-align: start;
-  text-overflow: ellipsis;
+  text-overflow: clip;
   vertical-align: middle;
   white-space: nowrap;
 }

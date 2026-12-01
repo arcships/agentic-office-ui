@@ -1,10 +1,10 @@
 # CSV viewer — automated parity
 
-Generated 2026-12-01T12:37:33.122Z.
+Generated 2026-12-01T12:58:10.141Z.
 
 | State | Viewport | Theme | Ref size | Subject size | Same size | Changed px |
 |---|---|---|---|---|---:|---:|
-| default | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.907% |
+| default | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.901% |
 | empty | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.011% |
 | parse-error | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.034% |
 | error | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.000% |
@@ -16,11 +16,11 @@ Generated 2026-12-01T12:37:33.122Z.
 | zoom-open | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.894% |
 | wide | 1440x900 | light | 1200×560 | 1200×560 | yes | 1.312% |
 | long | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.799% |
-| selection | 1440x900 | light | 1200×560 | 1200×560 | yes | 1.058% |
+| selection | 1440x900 | light | 1200×560 | 1200×560 | yes | 1.006% |
 | hover | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.936% |
 | scroll | 1440x900 | light | 1200×560 | 1200×560 | yes | 1.027% |
 | loading | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.005% |
-| default | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.864% |
+| default | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.857% |
 | empty | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.003% |
 | parse-error | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.032% |
 | error | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.000% |
@@ -32,7 +32,7 @@ Generated 2026-12-01T12:37:33.122Z.
 | zoom-open | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.849% |
 | wide | 1440x900 | dark | 1200×560 | 1200×560 | yes | 1.248% |
 | long | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.787% |
-| selection | 1440x900 | dark | 1200×560 | 1200×560 | yes | 1.047% |
+| selection | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.989% |
 | hover | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.901% |
 | scroll | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.965% |
 | loading | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.002% |
@@ -48,7 +48,7 @@ Generated 2026-12-01T12:37:33.122Z.
 | zoom-open | 390x844 | light | 342×560 | 342×560 | yes | 1.730% |
 | wide | 390x844 | light | 342×560 | 342×560 | yes | 2.288% |
 | long | 390x844 | light | 342×560 | 342×560 | yes | 2.040% |
-| selection | 390x844 | light | 342×560 | 342×560 | yes | 2.394% |
+| selection | 390x844 | light | 342×560 | 342×560 | yes | 2.268% |
 | hover | 390x844 | light | 342×560 | 342×560 | yes | 2.067% |
 | scroll | 390x844 | light | 342×560 | 342×560 | yes | 2.486% |
 | loading | 390x844 | light | 342×560 | 342×560 | yes | 0.006% |
@@ -64,7 +64,7 @@ Generated 2026-12-01T12:37:33.122Z.
 | zoom-open | 390x844 | dark | 342×560 | 342×560 | yes | 1.662% |
 | wide | 390x844 | dark | 342×560 | 342×560 | yes | 2.251% |
 | long | 390x844 | dark | 342×560 | 342×560 | yes | 2.041% |
-| selection | 390x844 | dark | 342×560 | 342×560 | yes | 2.418% |
+| selection | 390x844 | dark | 342×560 | 342×560 | yes | 2.274% |
 | hover | 390x844 | dark | 342×560 | 342×560 | yes | 2.023% |
 | scroll | 390x844 | dark | 342×560 | 342×560 | yes | 2.463% |
 | loading | 390x844 | dark | 342×560 | 342×560 | yes | 0.006% |
@@ -80,7 +80,7 @@ Generated 2026-12-01T12:37:33.122Z.
 | zoom-open | 390x844:touch | light | 342×560 | 342×560 | yes | 1.730% |
 | wide | 390x844:touch | light | 342×560 | 342×560 | yes | 2.288% |
 | long | 390x844:touch | light | 342×560 | 342×560 | yes | 2.040% |
-| selection | 390x844:touch | light | 342×560 | 342×560 | yes | 2.394% |
+| selection | 390x844:touch | light | 342×560 | 342×560 | yes | 2.268% |
 | hover | 390x844:touch | light | 342×560 | 342×560 | yes | 2.067% |
 | scroll | 390x844:touch | light | 342×560 | 342×560 | yes | 2.486% |
 | loading | 390x844:touch | light | 342×560 | 342×560 | yes | 0.007% |
@@ -96,7 +96,7 @@ Generated 2026-12-01T12:37:33.122Z.
 | zoom-open | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.662% |
 | wide | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.251% |
 | long | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.041% |
-| selection | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.418% |
+| selection | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.274% |
 | hover | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.023% |
 | scroll | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.463% |
 | loading | 390x844:touch | dark | 342×560 | 342×560 | yes | 0.017% |

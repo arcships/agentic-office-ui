@@ -31,5 +31,7 @@ collision offsets. Geometry (toolbar 48, row 34, header 37, marker 33,
   not reproduced; selection is a single cell with search highlighting.
 - Download bytes use the product RFC 4180 serializer, not `Papa.unparse`.
 - Native scrollbar chrome differs from Glide's painted scrollbars.
+- Cell overflow is hard-clipped (`text-overflow: clip`) like Glide; fractional
+  glyph clipping can still differ by a pixel.
 - `react`/`react-dom` remain package dependencies only for SchemaBuilder's JSON
   island until #310; no CSV file imports them.
