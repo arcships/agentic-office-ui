@@ -1,4 +1,4 @@
-# ADR: SchemaBuilder drag sorting and JSON diff renderer (#299)
+# ADR: SchemaBuilder drag sorting and JSON renderer (#299/#310)
 
 - Status: Accepted
 - Date: 2026-12-01
@@ -31,22 +31,30 @@ read-only/loading/error host states remain available.
   table is the only sortable surface; a 100-line native layer is smaller than a
   second drag runtime and keeps focus/ARIA under our control.
 
-### JSON tab: pinned `@pierre/diffs` React island
+### JSON tab: Vue-native line-numbered renderer (#310, supersedes #299)
 
-- Add `@pierre/diffs@1.2.7` (Apache-2.0) and mount `File` through the existing
-  React island bridge (`schema-json-view.ts`).
-- This is the same renderer/theme/version as the reference, so JSON syntax
-  colors, line numbers and virtualization match instead of being approximated.
-- React/React DOM and `@pierre/diffs` stay external in the library build; the
-  package dynamically imports them only when the JSON tab opens.
-- Non-browser/Fallback environments render the serialized JSON in `<pre>`.
+- Render serialized JSON in `SchemaJsonView.vue` with Vue only.
+- Tokenize each line into keys, strings, numbers, literals and punctuation;
+  use the pinned pierre-soft foreground/key/string/number/literal colors, 12.8px
+  monospace and 1.625 line height, with a sticky line-number gutter.
+- Schema updates patch the same scroll container in place, preserving
+  `scrollTop`; tab activation still mounts a fresh view.
+- Remove `schema-json-view.ts`, React/React DOM/`@pierre/diffs` dependencies and
+  Vite externals. `@pierre/diffs` remains a reference-only package because its
+  package-level peer dependencies include React.
+
+### Residual
+
+- No Shiki worker or virtual file header; long JSON documents render all lines.
+- Token colors are close but not byte-identical to pierre's Shiki output.
+- Desktop 0.98–1.06%, mobile 2.71–3.06% in the dedicated JSON state.
 
 ## Consequences
 
-- Package adds one Apache-2.0 dependency and a dynamic JSON chunk. No worker is
-  created by our package; consumers that bundle `@pierre/diffs` may receive its
-  worker/Shiki assets. The default Form tab does not load them.
+- The package has no React/pierre runtime dependency or JSON worker chunk.
 - Native drag needs its own tests; pointer and keyboard paths are covered in
   `tests/component/schema-builder.test.mjs`.
+- The JSON view needs its own tokenizer tests; line numbers, theme and
+  scroll-preserving updates are covered there.
 - A future Vue dnd binding can replace the native layer without changing the
   public `SchemaBuilder` API.

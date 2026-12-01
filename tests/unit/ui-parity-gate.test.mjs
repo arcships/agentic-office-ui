@@ -342,10 +342,10 @@ test("component style guards keep the four token rules and freeze only existing 
   // derived-radius literals; #287 adds the PDF editor focus/popover/dialog
   // shadow and popover-radius literals. They stay explicit parity entries,
   // never legacy-debt baseline rows.
-  assert.equal(parityAllowlist.entries.length, 29);
+  assert.equal(parityAllowlist.entries.length, 30);
   assert.equal(
     parityAllowlist.entries.reduce((total, entry) => total + entry.count, 0),
-    155,
+    156,
   );
   for (const entry of parityAllowlist.entries) {
     assert.ok(entry.file && !entry.file.includes("*"));
@@ -362,7 +362,7 @@ test("component style guards keep the four token rules and freeze only existing 
     STYLE_GUARD_EVIDENCE_DIR: path.join(rootPath, "output/style-guard-test"),
   });
   assert.equal(lint.status, 0, `${lint.stdout}\n${lint.stderr}`);
-  assert.match(lint.stdout, /155 parity-literal/);
+  assert.match(lint.stdout, /156 parity-literal/);
   assert.match(lint.stdout, /0 new/);
 });
 

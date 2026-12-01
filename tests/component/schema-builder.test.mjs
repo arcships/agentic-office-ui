@@ -1,7 +1,7 @@
 // Issue #299 — SchemaBuilder upstream table contract.
 import assert from "node:assert/strict";
 import test, { after } from "node:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 
@@ -319,25 +319,77 @@ test("empty, loading and error states keep the tab surface", async () => {
   } finally { await error.cleanup(); }
 });
 
-test("JSON tab renders serialized schema and uses pierre diffs in browsers", async () => {
-  const mounted = mount({ schema: SCHEMA });
+test("JSON tab renders the native highlighted view and preserves scroll on update", async () => {
+  const mounted = mount({ schema: structuralClone(SCHEMA) });
   try {
     click(tab("json"));
     await flush(60);
     const json = bySlot("schema-builder-json", mounted.host);
     assert.ok(json);
+    assert.equal(json.getAttribute("data-json-theme"), "light");
     assert.match(json.textContent, /"vendor_name"/);
+    assert.equal(json.querySelector(".sb-json-line__number").textContent.trim(), "1");
+    assert.ok(json.querySelector(".sb-json-token--key"));
+    assert.ok(json.querySelector(".sb-json-token--string"));
+    json.scrollTop = 42;
+    typeInto(keyInput(row("field-vendor")), "supplier_name");
+    await flush(40);
+    assert.match(json.textContent, /"supplier_name"/);
+    assert.equal(json.scrollTop, 42, "code updates keep the reader's scroll position");
   } finally { await mounted.cleanup(); }
 });
 
-test("package documents the drag/diff dependency choice", () => {
+test("JSON theme follows the document theme", async () => {
+  document.documentElement.classList.add("dark");
+  const mounted = mount({ schema: SCHEMA });
+  try {
+    click(tab("json"));
+    await flush(40);
+    assert.equal(bySlot("schema-builder-json", mounted.host).getAttribute("data-json-theme"), "dark");
+  } finally {
+    await mounted.cleanup();
+    document.documentElement.classList.remove("dark");
+  }
+});
+
+test("vue-ui stays React-free and documents the native drag/JSON choices", () => {
   const pkg = JSON.parse(readFileSync(path.join(ROOT, "packages/vue-ui/package.json"), "utf8"));
-  assert.equal(pkg.dependencies["@pierre/diffs"], "1.2.7");
+  for (const dependency of ["@pierre/diffs", "react", "react-dom"]) {
+    assert.equal(pkg.dependencies[dependency], undefined, `${dependency} must not be a runtime dependency`);
+  }
+  assert.equal(pkg.devDependencies["@types/react"], undefined);
+  assert.equal(pkg.devDependencies["@types/react-dom"], undefined);
   assert.equal(pkg.dependencies["@dnd-kit/core"], undefined);
   assert.equal(pkg.dependencies["vue-draggable-plus"], undefined);
-  const source = readFileSync(path.join(ROOT, "packages/vue-ui/src/components/SchemaBuilderTable.vue"), "utf8");
-  assert.match(source, /beginPointerDrag/);
-  assert.match(source, /onDragKeydown/);
+  assert.equal(existsSync(path.join(ROOT, "packages/vue-ui/src/schema-json-view.ts")), false);
+
+  const sourceRoot = path.join(ROOT, "packages/vue-ui/src");
+  const files = [];
+  const visit = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) visit(full);
+      else if (/\.(vue|ts|tsx)$/u.test(entry.name)) files.push(full);
+    }
+  };
+  visit(sourceRoot);
+  for (const file of files) {
+    const source = readFileSync(file, "utf8");
+    assert.doesNotMatch(
+      source,
+      /(?:from|import)\s*\(?\s*["'](?:react|react-dom(?:\/client)?|@pierre\/diffs(?:\/react)?)["']/u,
+      `${path.relative(ROOT, file)} imports React/pierre`,
+    );
+  }
+
+  const vite = readFileSync(path.join(ROOT, "packages/vue-ui/vite.config.ts"), "utf8");
+  assert.doesNotMatch(vite, /react|@pierre\/diffs/u);
+  const jsonView = readFileSync(path.join(ROOT, "packages/vue-ui/src/components/SchemaJsonView.vue"), "utf8");
+  assert.match(jsonView, /sb-json-line__number/);
+  assert.match(jsonView, /sb-json-token--/);
+  const table = readFileSync(path.join(ROOT, "packages/vue-ui/src/components/SchemaBuilderTable.vue"), "utf8");
+  assert.match(table, /beginPointerDrag/);
+  assert.match(table, /onDragKeydown/);
 });
 
 function structuralClone(value) {

@@ -1,6 +1,6 @@
 # SchemaBuilder — automated parity
 
-Generated 2026-12-01T09:30:37.892Z.
+Generated 2026-12-01T13:31:02.249Z.
 
 | State | Viewport | Theme | Ref size | Subject size | Same size | Changed px |
 |---|---|---|---|---|---:|---:|
@@ -11,7 +11,7 @@ Generated 2026-12-01T09:30:37.892Z.
 | type-menu | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.782% |
 | array-open | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.474% |
 | array-menu | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.864% |
-| json | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.063% |
+| json | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.977% |
 | empty | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.055% |
 | drag | 1440x900 | light | 1200×560 | 1200×560 | yes | 1.285% |
 | default | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.606% |
@@ -21,7 +21,7 @@ Generated 2026-12-01T09:30:37.892Z.
 | type-menu | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.840% |
 | array-open | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.573% |
 | array-menu | 1440x900 | dark | 1200×560 | 1200×560 | yes | 1.027% |
-| json | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.088% |
+| json | 1440x900 | dark | 1200×560 | 1200×560 | yes | 1.058% |
 | empty | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.077% |
 | drag | 1440x900 | dark | 1200×560 | 1200×560 | yes | 1.163% |
 | default | 390x844 | light | 342×560 | 342×560 | yes | 1.093% |
@@ -31,7 +31,7 @@ Generated 2026-12-01T09:30:37.892Z.
 | type-menu | 390x844 | light | 342×560 | 342×560 | yes | 1.593% |
 | array-open | 390x844 | light | 342×560 | 342×560 | yes | 1.132% |
 | array-menu | 390x844 | light | 342×560 | 342×560 | yes | 2.334% |
-| json | 390x844 | light | 342×560 | 342×560 | yes | 0.245% |
+| json | 390x844 | light | 342×560 | 342×560 | yes | 2.714% |
 | empty | 390x844 | light | 342×560 | 342×560 | yes | 0.227% |
 | drag | 390x844 | light | 342×560 | 342×560 | yes | 2.138% |
 | default | 390x844 | dark | 342×560 | 342×560 | yes | 1.195% |
@@ -41,7 +41,7 @@ Generated 2026-12-01T09:30:37.892Z.
 | type-menu | 390x844 | dark | 342×560 | 342×560 | yes | 1.709% |
 | array-open | 390x844 | dark | 342×560 | 342×560 | yes | 1.479% |
 | array-menu | 390x844 | dark | 342×560 | 342×560 | yes | 2.807% |
-| json | 390x844 | dark | 342×560 | 342×560 | yes | 0.354% |
+| json | 390x844 | dark | 342×560 | 342×560 | yes | 3.057% |
 | empty | 390x844 | dark | 342×560 | 342×560 | yes | 0.328% |
 | drag | 390x844 | dark | 342×560 | 342×560 | yes | 2.069% |
 | default | 390x844:touch | light | 342×560 | 342×560 | yes | 1.093% |
@@ -51,7 +51,7 @@ Generated 2026-12-01T09:30:37.892Z.
 | type-menu | 390x844:touch | light | 342×560 | 342×560 | yes | 1.603% |
 | array-open | 390x844:touch | light | 342×560 | 342×560 | yes | 1.038% |
 | array-menu | 390x844:touch | light | 342×560 | 342×560 | yes | 2.228% |
-| json | 390x844:touch | light | 342×560 | 342×560 | yes | 0.245% |
+| json | 390x844:touch | light | 342×560 | 342×560 | yes | 2.714% |
 | empty | 390x844:touch | light | 342×560 | 342×560 | yes | 0.227% |
 | drag | 390x844:touch | light | 342×560 | 342×560 | yes | 2.138% |
 | default | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.195% |
@@ -61,7 +61,7 @@ Generated 2026-12-01T09:30:37.892Z.
 | type-menu | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.715% |
 | array-open | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.374% |
 | array-menu | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.645% |
-| json | 390x844:touch | dark | 342×560 | 342×560 | yes | 0.354% |
+| json | 390x844:touch | dark | 342×560 | 342×560 | yes | 3.057% |
 | empty | 390x844:touch | dark | 342×560 | 342×560 | yes | 0.328% |
 | drag | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.069% |
 

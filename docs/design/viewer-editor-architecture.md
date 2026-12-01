@@ -83,7 +83,7 @@
 | PPTX | `pptx-viewer.tsx` 1,419 | `@extend-ai/react-pptx/styles.css`、`@tanstack/react-virtual` | `@extend-ai/react-pptx` 0.5.0（MIT） | `dist/index.js` 7,851 行 + wasm（`pptx_wasm_bg.wasm`） |
 | CSV | `csv-viewer.tsx` 975 | native Vue DOM grid（#309）、`papaparse`（MIT） | 无 | — |
 | FileSystem | `file-system.tsx` 5,382；`document-preview-card.tsx` 71 | native Vue tree（#300），不使用 `@pierre/trees` beta | 无 | — |
-| SchemaBuilder | `schema-builder.tsx` 2,703 | native Vue pointer/keyboard drag（#299）、`@pierre/diffs` 1.2.7 React island | 无 | — |
+| SchemaBuilder | `schema-builder.tsx` 2,703 | native Vue pointer/keyboard drag（#299）、Vue-native JSON highlighter（#310） | 无 | — |
 
 ### 2.3 缺口收口表（每个 missing 行的决定）
 
@@ -495,7 +495,7 @@
 |---|---:|---|---|---|
 | `schema-builder.tsx` | 2,703 | `SchemaBuilderPanel`（:2,338）、`SAMPLE_SCHEMA`（:520）、类型 `SchemaBuilderSchema`/`Property`（:157–216） | 抽取 schema 编辑器：字段树、嵌套 object/array、enum、类型菜单、拖拽排序、JSON 预览 | 全部公开；行标记 `data-schema-builder-property-id`/`-row-id`（:233–234） |
 
-**依赖（#299 实现）**：native pointer+keyboard drag（不引入 React-only dnd-kit）；`@pierre/diffs@1.2.7`（Apache-2.0，JSON 预览 + 虚拟化，React island 动态加载）。上游的 dnd-kit/next-themes 不再进入产品依赖。
+**依赖（#299/#310 实现）**：native pointer+keyboard drag（不引入 React-only dnd-kit）；Vue-native JSON token highlighter（不引入 React/pierre）。上游的 dnd-kit/next-themes/diffs 不再进入产品依赖。
 
 ### 10.2 状态 / 命令 / 渲染管线
 

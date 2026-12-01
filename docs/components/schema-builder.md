@@ -17,8 +17,8 @@
   表和 “Add enum value” footer。
 - 行 hover/focus 显示拖拽手柄；指针拖拽有浮层和落点提示，键盘用
   Space/Enter 抓起、方向键移动、Space/Enter 提交、Escape 还原。
-- JSON 标签用 pinned `@pierre/diffs` 渲染序列化 schema（行号、主题和
-  worker 虚拟化与上游同源）；无 Worker 环境回退 `<pre>`。
+- JSON 标签是 Vue 原生行号视图 + 轻量 JSON token 高亮（pierre-soft 颜色、
+  等宽 12.8px），无 React/pierre runtime；schema 变化原地更新并保留滚动位置。
 
 ## 2. 数据模型
 
@@ -87,9 +87,10 @@ enum-array，并对数组的数组等不支持形状返回 warning。
 
 ## 6. 依赖与残余差异
 
-- `@pierre/diffs@1.2.7`（Apache-2.0）通过 React island 动态加载，包构建保持
-  external；JSON 标签才加载 worker/Shiki 资产。
+- `@arcships/vue-ui` 不再依赖 React、React DOM、`@pierre/diffs` 或 Glide；
+  JSON 标签完全由 Vue 渲染。
 - 不引入 `@dnd-kit/*` 或 SortableJS：native Vue pointer+keyboard 层覆盖嵌套
   列表、浮层和 Escape 回滚。
 - 残余：native drag 不复制 dnd-kit 的全部 collision heuristic；数组类型菜单
-  使用单个 popover 而非嵌套 portal；移动端 popover 有少量 collision/AA 差异。
+  使用单个 popover 而非嵌套 portal；JSON 使用轻量 tokenizer 而非 Shiki
+  worker（无自动换行/虚拟文件头），桌面约 1.0%、移动约 2.7–3.1%。

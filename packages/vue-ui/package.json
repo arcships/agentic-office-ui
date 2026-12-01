@@ -59,8 +59,6 @@
     "vue": ">=3.2.25 <4"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0",
     "@vitejs/plugin-vue": "^5.0.0",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0",
@@ -72,10 +70,7 @@
     "@arcships/office-interaction": "^0.8.1",
     "@hugeicons/core-free-icons": "4.4.0",
     "@lucide/vue": "^1.76.0",
-    "@pierre/diffs": "1.2.7",
     "papaparse": "5.5.3",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
     "reka-ui": "^2.11",
     "signature_pad": "^5.1.3"
   }

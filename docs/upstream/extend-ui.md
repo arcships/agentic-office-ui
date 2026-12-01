@@ -195,7 +195,7 @@ adapted/copied 文件必须在文件顶部（前 15 行内）包含：
 | `apps/v4/components/extend/pdf-block-resizable-shell.tsx` | 文档站 PDF block 可缩放外壳 | `packages/vue-ui/src/components/LayoutBlocks.vue` | reference-only | 只有 PDF 叠加块支持缩放时才相关 |
 | `apps/v4/components/extend/document-scroll-content.tsx` | Radix ScrollArea content 的薄封装 | — | not-used | 没有可移植行为 |
 | `apps/v4/components/extend/csv-viewer.tsx` | CSV 表格查看器 | `packages/vue-ui/src/components/CsvViewer.vue` | adapted | #178 独立组件；#309 改为原生 Vue 虚拟化 DOM grid（无 React/Glide），Papa 解析、toolbar/zoom/search/upload/download、空/错/loading；见 [ADR](../design/csv-viewer-adr.md) 与 [parity](../testing/csv-parity-study/README.md) |
-| `apps/v4/components/extend/schema-builder.tsx` | 抽取 schema 编辑器 | `packages/vue-ui/src/components/SchemaBuilder.vue` | adapted | #299 实现 Form/JSON tabs、enum/integer/null/object/array、嵌套/数组和 enum 编辑器、native pointer+keyboard 排序、pinned `@pierre/diffs` JSON 视图；见 [schema parity](../testing/schema-parity-study/README.md) |
+| `apps/v4/components/extend/schema-builder.tsx` | 抽取 schema 编辑器 | `packages/vue-ui/src/components/SchemaBuilder.vue` | adapted | #299 实现 Form/JSON tabs、enum/integer/null/object/array、嵌套/数组和 enum 编辑器、native pointer+keyboard 排序、Vue 原生 JSON 行号/token 视图（#310）；见 [schema parity](../testing/schema-parity-study/README.md) |
 | `apps/v4/components/extend/schema-builder.tsx` | 递归字段表 | `packages/vue-ui/src/components/SchemaBuilderTable.vue` | adapted | #299 用自递归 Vue 表复现上游嵌套对象/数组/enum 表和 native 拖拽手柄 |
 | `apps/v4/components/extend/schema-builder.tsx` | 抽取 schema 模型与 JSON Schema 契约 | `packages/vue-ui/src/schema-builder.ts` | adapted | #179/#299 JSON 安全树、enum/integer/null/enum-array、确定性序列化、宽容导入与结构校验 |
 | `apps/v4/components/extend/ui-toast.tsx` | Toast manager provider | — | not-used | 通知归宿主，库不内置 toast manager |

@@ -5,7 +5,8 @@ Generated matrix: [captures/comparison.md](captures/comparison.md).
 - All reference states are same-size at 1440/390/touch × light/dark.
 - Default Form, hover/focus, enum collapse and array editor stay ~0.5–0.8%
   desktop; drag is ~1.3%.
-- JSON is **~0.06% desktop / ~0.25% mobile**; the pierre renderer/theme matches.
+- JSON is **~0.98–1.06% desktop / ~2.71–3.06% mobile light/dark**. The native
+  tokenizer matches line numbers/theme/scroll but not pierre's Shiki raster.
 - Mobile Form is ~1.1%; residual is text AA and popover collision after exact
   table/tab/nested geometry.
 - Type menu is ~0.78% desktop. The Array row now carries the upstream `›`
@@ -26,6 +27,6 @@ Generated matrix: [captures/comparison.md](captures/comparison.md).
   cross-container drags.
 - The array type submenu is rendered as a single popover rather than dnd-kit’s
   nested menu portal; labels and order match.
-- `@pierre/diffs` worker/Shiki assets are consumer-bundled; the package keeps
-  the dependency external.
+- JSON uses a lightweight Vue tokenizer rather than Shiki/pierre; long files
+  render all lines and token colors differ by a few channel values.
 - Upstream has no read-only/loading/error UI; those remain host contracts.
