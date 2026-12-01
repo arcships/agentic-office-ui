@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T09:10:37.560Z",
+  "generatedAt": "2026-12-01T09:30:37.892Z",
   "rows": [
     {
       "state": "default",
@@ -94,7 +94,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.007815
+      "changedPixelRatio": 0.007824
     },
     {
       "state": "array-open",
@@ -132,7 +132,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00862
+      "changedPixelRatio": 0.008637
     },
     {
       "state": "json",
@@ -284,7 +284,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00839
+      "changedPixelRatio": 0.008397
     },
     {
       "state": "array-open",
@@ -322,7 +322,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.010301
+      "changedPixelRatio": 0.010268
     },
     {
       "state": "json",
@@ -474,7 +474,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.015906
+      "changedPixelRatio": 0.015931
     },
     {
       "state": "array-open",
@@ -512,7 +512,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.023116
+      "changedPixelRatio": 0.023335
     },
     {
       "state": "json",
@@ -664,7 +664,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.017075
+      "changedPixelRatio": 0.017095
     },
     {
       "state": "array-open",
@@ -702,7 +702,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.027767
+      "changedPixelRatio": 0.028071
     },
     {
       "state": "json",
@@ -854,7 +854,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.016003
+      "changedPixelRatio": 0.016028
     },
     {
       "state": "array-open",
@@ -892,7 +892,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.022058
+      "changedPixelRatio": 0.022277
     },
     {
       "state": "json",
@@ -1044,7 +1044,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.01713
+      "changedPixelRatio": 0.01715
     },
     {
       "state": "array-open",
@@ -1082,7 +1082,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.026144
+      "changedPixelRatio": 0.026448
     },
     {
       "state": "json",

@@ -1,6 +1,6 @@
 # SchemaBuilder — automated parity
 
-Generated 2026-12-01T09:10:37.560Z.
+Generated 2026-12-01T09:30:37.892Z.
 
 | State | Viewport | Theme | Ref size | Subject size | Same size | Changed px |
 |---|---|---|---|---|---:|---:|
@@ -10,7 +10,7 @@ Generated 2026-12-01T09:10:37.560Z.
 | enum-collapsed | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.546% |
 | type-menu | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.782% |
 | array-open | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.474% |
-| array-menu | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.862% |
+| array-menu | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.864% |
 | json | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.063% |
 | empty | 1440x900 | light | 1200×560 | 1200×560 | yes | 0.055% |
 | drag | 1440x900 | light | 1200×560 | 1200×560 | yes | 1.285% |
@@ -18,9 +18,9 @@ Generated 2026-12-01T09:10:37.560Z.
 | hover | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.646% |
 | focus | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.629% |
 | enum-collapsed | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.596% |
-| type-menu | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.839% |
+| type-menu | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.840% |
 | array-open | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.573% |
-| array-menu | 1440x900 | dark | 1200×560 | 1200×560 | yes | 1.030% |
+| array-menu | 1440x900 | dark | 1200×560 | 1200×560 | yes | 1.027% |
 | json | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.088% |
 | empty | 1440x900 | dark | 1200×560 | 1200×560 | yes | 0.077% |
 | drag | 1440x900 | dark | 1200×560 | 1200×560 | yes | 1.163% |
@@ -28,9 +28,9 @@ Generated 2026-12-01T09:10:37.560Z.
 | hover | 390x844 | light | 342×560 | 342×560 | yes | 1.211% |
 | focus | 390x844 | light | 342×560 | 342×560 | yes | 1.172% |
 | enum-collapsed | 390x844 | light | 342×560 | 342×560 | yes | 1.588% |
-| type-menu | 390x844 | light | 342×560 | 342×560 | yes | 1.591% |
+| type-menu | 390x844 | light | 342×560 | 342×560 | yes | 1.593% |
 | array-open | 390x844 | light | 342×560 | 342×560 | yes | 1.132% |
-| array-menu | 390x844 | light | 342×560 | 342×560 | yes | 2.312% |
+| array-menu | 390x844 | light | 342×560 | 342×560 | yes | 2.334% |
 | json | 390x844 | light | 342×560 | 342×560 | yes | 0.245% |
 | empty | 390x844 | light | 342×560 | 342×560 | yes | 0.227% |
 | drag | 390x844 | light | 342×560 | 342×560 | yes | 2.138% |
@@ -38,9 +38,9 @@ Generated 2026-12-01T09:10:37.560Z.
 | hover | 390x844 | dark | 342×560 | 342×560 | yes | 1.321% |
 | focus | 390x844 | dark | 342×560 | 342×560 | yes | 1.274% |
 | enum-collapsed | 390x844 | dark | 342×560 | 342×560 | yes | 1.774% |
-| type-menu | 390x844 | dark | 342×560 | 342×560 | yes | 1.708% |
+| type-menu | 390x844 | dark | 342×560 | 342×560 | yes | 1.709% |
 | array-open | 390x844 | dark | 342×560 | 342×560 | yes | 1.479% |
-| array-menu | 390x844 | dark | 342×560 | 342×560 | yes | 2.777% |
+| array-menu | 390x844 | dark | 342×560 | 342×560 | yes | 2.807% |
 | json | 390x844 | dark | 342×560 | 342×560 | yes | 0.354% |
 | empty | 390x844 | dark | 342×560 | 342×560 | yes | 0.328% |
 | drag | 390x844 | dark | 342×560 | 342×560 | yes | 2.069% |
@@ -48,9 +48,9 @@ Generated 2026-12-01T09:10:37.560Z.
 | hover | 390x844:touch | light | 342×560 | 342×560 | yes | 1.264% |
 | focus | 390x844:touch | light | 342×560 | 342×560 | yes | 1.172% |
 | enum-collapsed | 390x844:touch | light | 342×560 | 342×560 | yes | 1.556% |
-| type-menu | 390x844:touch | light | 342×560 | 342×560 | yes | 1.600% |
+| type-menu | 390x844:touch | light | 342×560 | 342×560 | yes | 1.603% |
 | array-open | 390x844:touch | light | 342×560 | 342×560 | yes | 1.038% |
-| array-menu | 390x844:touch | light | 342×560 | 342×560 | yes | 2.206% |
+| array-menu | 390x844:touch | light | 342×560 | 342×560 | yes | 2.228% |
 | json | 390x844:touch | light | 342×560 | 342×560 | yes | 0.245% |
 | empty | 390x844:touch | light | 342×560 | 342×560 | yes | 0.227% |
 | drag | 390x844:touch | light | 342×560 | 342×560 | yes | 2.138% |
@@ -58,9 +58,9 @@ Generated 2026-12-01T09:10:37.560Z.
 | hover | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.388% |
 | focus | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.274% |
 | enum-collapsed | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.724% |
-| type-menu | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.713% |
+| type-menu | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.715% |
 | array-open | 390x844:touch | dark | 342×560 | 342×560 | yes | 1.374% |
-| array-menu | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.614% |
+| array-menu | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.645% |
 | json | 390x844:touch | dark | 342×560 | 342×560 | yes | 0.354% |
 | empty | 390x844:touch | dark | 342×560 | 342×560 | yes | 0.328% |
 | drag | 390x844:touch | dark | 342×560 | 342×560 | yes | 2.069% |

@@ -542,6 +542,11 @@
   background: var(--office-accent);
 }
 
+.sb-type-menu__chevron {
+  margin-inline-start: auto;
+  color: var(--office-muted-foreground);
+}
+
 .sb-type-menu__separator {
   block-size: 1px;
   margin: 4px -4px;

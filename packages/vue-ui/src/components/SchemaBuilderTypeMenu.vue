@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
+import { ChevronRightIcon } from "@hugeicons/core-free-icons"
 import {
   SCHEMA_BUILDER_ARRAY_ITEM_TYPES,
   SCHEMA_BUILDER_FIELD_TYPES,
 } from "../schema-builder"
 import { useOfficeUiMessages } from "../i18n"
+import { HugeIcon } from "./HugeIcon"
 import OfficePopover from "./ui/OfficePopover.vue"
 import SchemaBuilderTypeBadge from "./SchemaBuilderTypeBadge.vue"
 import type {
@@ -36,13 +38,16 @@ const itemType = computed<SchemaBuilderArrayItemType>(
   () => props.field.itemType ?? "string",
 )
 const badgeType = computed(() =>
-  props.item ? `array-${itemType.value}` : props.field.type,
+  props.item || props.field.type === "array"
+    ? `array-${itemType.value}`
+    : props.field.type,
 )
-const badgeLabel = computed(() =>
-  props.item
-    ? `Array<${copy.value.types[itemType.value].toLowerCase()}>`
-    : copy.value.types[props.field.type],
-)
+const badgeLabel = computed(() => {
+  if (props.item || props.field.type === "array") {
+    return `Array<${copy.value.types[itemType.value].toLowerCase()}>`
+  }
+  return copy.value.types[props.field.type]
+})
 
 function selectType(type: SchemaBuilderFieldType): void {
   open.value = false
@@ -148,6 +153,12 @@ function selectItemType(type: SchemaBuilderArrayItemType): void {
         </button>
         <button type="button" class="sb-type-menu__item" @click="selectType('array')">
           <SchemaBuilderTypeBadge type="array" :label="copy.types.array" />
+          <HugeIcon
+            :icon="ChevronRightIcon"
+            :size="14"
+            class="sb-type-menu__chevron"
+            aria-hidden="true"
+          />
         </button>
       </template>
     </div>

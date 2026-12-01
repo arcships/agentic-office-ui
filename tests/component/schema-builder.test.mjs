@@ -148,7 +148,7 @@ test("SchemaBuilder renders the upstream tabs, table and nested editors", async 
     assert.equal(row("field-status").querySelector(".sb-type-badge").textContent.trim(), "Enum");
     assert.equal(row("field-total").querySelector(".sb-type-badge").textContent.trim(), "Integer");
     assert.equal(row("field-null").querySelector(".sb-type-badge").textContent.trim(), "Null");
-    assert.equal(row("field-tags").querySelector(".sb-type-badge").textContent.trim(), "Array");
+    assert.equal(row("field-tags").querySelector(".sb-type-badge").textContent.trim(), "Array<enum>");
     assert.ok(row("field-remit").querySelector(".sb-nested table"));
     assert.ok(row("field-lines").querySelector(".sb-nested table"));
     assert.equal(document.querySelector('input[type="checkbox"]'), null, "upstream has no required checkbox");
@@ -182,6 +182,19 @@ test("type menu switches to enum, array item enum and null", async () => {
     typeInto(row("field-vendor").querySelector(".sb-inline-input--value"), "approved");
     await flush();
     assert.equal(validateSchemaBuilderSchema({ properties: [{ id: "x", name: "ok", type: "enum", enumValues: [] }] }).length, 0);
+  } finally { await mounted.cleanup(); }
+});
+
+test("type menu Array row exposes the submenu chevron", async () => {
+  const mounted = mount({ schema: structuralClone(SCHEMA) });
+  try {
+    click(document.querySelector(".sb-type-trigger"));
+    await flush();
+    const arrayItem = [...document.querySelectorAll(".sb-type-menu__item")].find(
+      (node) => node.textContent.trim() === "Array",
+    );
+    assert.ok(arrayItem, "Array row is in the type menu");
+    assert.ok(arrayItem.querySelector(".sb-type-menu__chevron"), "Array row shows the submenu chevron");
   } finally { await mounted.cleanup(); }
 });
 

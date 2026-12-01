@@ -8,8 +8,15 @@ Generated matrix: [captures/comparison.md](captures/comparison.md).
 - JSON is **~0.06% desktop / ~0.25% mobile**; the pierre renderer/theme matches.
 - Mobile Form is ~1.1%; residual is text AA and popover collision after exact
   table/tab/nested geometry.
-- Type menu is ~0.78% desktop; array item menu is ~1.1% desktop and ~2.3%
-  mobile because the portalled submenu is wider/right-clamped differently.
+- Type menu is ~0.78% desktop. The Array row now carries the upstream `›`
+  submenu affordance, and array property badges now read `Array<object>` /
+  `Array<enum>` instead of the root `Array` label.
+- Array item menu remains ~0.9–1.0% desktop and ~2.3–2.8% mobile. That residual is not
+  only AA: the array submenu is a flat popover rather than the upstream nested
+  portal, so its width/right collision differs at 390; labels, order and badge
+  glyphs match.
+- Drag remains ~1.3% desktop / ~2.1% mobile because native collision/drop
+  previews are not dnd-kit’s exact transforms.
 - Empty is ~0.06%.
 - Validation/read-only/loading/error are subject-only extensions.
 
