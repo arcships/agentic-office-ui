@@ -503,10 +503,10 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   // adds the upstream CSV state typography, radii and search ring; #300 adds
   // the FileSystem four-view typography/radius, disclosure transition and the
   // generic file-card surface inks.
-  assert.equal(validation.entries.length, 29);
+  assert.equal(validation.entries.length, 30);
   assert.equal(
     validation.entries.reduce((total, entry) => total + entry.count, 0),
-    155,
+    156,
   );
   for (const entry of validation.entries) {
     assert.ok(entry.file.startsWith("packages/"), `${entry.id} must name component CSS`);
@@ -543,6 +543,7 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
       "schema-builder-radius",
       "schema-builder-transition",
       "schema-builder-typography",
+      "schema-json-native-typography",
       "xlsx-formula-fx-dark-surface",
       "xlsx-formula-group-dark-bottom-border",
       "xlsx-formula-group-dark-top-border",

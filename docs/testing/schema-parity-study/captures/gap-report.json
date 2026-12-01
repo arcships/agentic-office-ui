@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T09:30:37.892Z",
+  "generatedAt": "2026-12-01T13:31:02.249Z",
   "rows": [
     {
       "state": "default",
@@ -151,7 +151,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000628
+      "changedPixelRatio": 0.009772
     },
     {
       "state": "empty",
@@ -341,7 +341,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.000878
+      "changedPixelRatio": 0.010582
     },
     {
       "state": "empty",
@@ -531,7 +531,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.002451
+      "changedPixelRatio": 0.027145
     },
     {
       "state": "empty",
@@ -721,7 +721,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.003545
+      "changedPixelRatio": 0.030569
     },
     {
       "state": "empty",
@@ -911,7 +911,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.002451
+      "changedPixelRatio": 0.027145
     },
     {
       "state": "empty",
@@ -1101,7 +1101,7 @@
         "height": 560
       },
       "sameSize": true,
-      "changedPixelRatio": 0.003545
+      "changedPixelRatio": 0.030569
     },
     {
       "state": "empty",

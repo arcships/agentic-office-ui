@@ -14,7 +14,8 @@ Branch `feat/299-schema-parity`, worktree `/tmp/b299`, base `e6d23ff0`.
 - Keyboard drag: Space/Enter grab, arrows stage, Space/Enter commit, Escape
   restore.
 - JSON tab through the pinned `@pierre/diffs@1.2.7` React island; `<pre>`
-  fallback where workers/DOM are unavailable.
+  fallback where workers/DOM are unavailable. **Superseded by #310:** the React
+  wrapper is replaced by a Vue-native line-numbered token view.
 - Public model/serializer/import/validation extended for enum, integer, null and
   enum arrays. `required` remains a model/API field for compatibility but is not
   shown in the upstream default table.

@@ -90,7 +90,7 @@ toolbar / sheet tabs / status strip 的 markup 与 class 串全部来自固定 c
 | `apps/v4/components/extend/document-splits.tsx` + `registry/new-york-v4/blocks/document-splits-block.tsx` | adapted | `DocumentSplits` | `document-splits` | ✅ blocking | 区间/缩略图/增删/键盘排序；8 状态 0px（#164） |
 | `apps/v4/components/extend/csv-viewer.tsx` | adapted | `CsvViewer` | `csv-viewer` | ⏳ pending #301 | #309 原生 Vue 虚拟化 DOM grid（无 React/Glide）；解析/搜索/缩放/上传/下载和空/错/loading；结构测试 + 204 状态矩阵，见 [CSV parity](../testing/csv-parity-study/README.md) |
 | `apps/v4/components/extend/file-system.tsx` | adapted | `FileSystem` | `file-system` | ⏳ pending #301 | icons/list/columns/gallery、原生树、排序/筛选/搜索、selection、gallery preview、host preview slot；见 [file-system parity](../testing/file-system-parity-study/README.md)（#300） |
-| `apps/v4/components/extend/schema-builder.tsx` | adapted | `SchemaBuilder` | `schema-builder` | ⏳ pending #301 | Form/JSON tabs、enum/integer/null/object/array、pointer+keyboard drag、pierre JSON；dedicated `schema-parity-study` 矩阵（#299） |
+| `apps/v4/components/extend/schema-builder.tsx` | adapted | `SchemaBuilder` | `schema-builder` | ⏳ pending #301 | Form/JSON tabs、enum/integer/null/object/array、pointer+keyboard drag、native JSON；dedicated `schema-parity-study` 矩阵（#299） |
 | Extend 选区/标注 blocks | reference-only | `OfficeRegionSelector` / `OfficeRegionAnnotator` / `OfficeObjectOutlineLayer` | — | — | 规范坐标选区原语，见[组件手册](README.md) |
 
 ## 6. Viewer 外壳

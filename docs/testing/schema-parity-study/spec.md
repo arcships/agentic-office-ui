@@ -2,7 +2,7 @@
 
 Pinned reference: `extend-hq/ui@70fe70c6f1e1eee53954c6923f3d9f583557a57e`,
 `apps/v4/components/extend/schema-builder.tsx`; dnd-kit 6.3.1/sortable 10.0.0;
-`@pierre/diffs` 1.2.7.
+Reference JSON uses `@pierre/diffs` 1.2.7; product JSON is Vue-native (#310).
 
 ## Surface
 
@@ -21,7 +21,7 @@ Pinned reference: `extend-hq/ui@70fe70c6f1e1eee53954c6923f3d9f583557a57e`,
 | Drag handle | 20px circle, appears on row hover/focus |
 | Nested header | 32px, 12px/16px label, chevron 14px |
 | Enum table | 34%/66% columns, 37px rows, 36px add footer |
-| JSON | pierre `File`, 12.8px/1.625, line numbers, soft themes |
+| JSON | 12.8px/1.625 mono, sticky line numbers, pierre-soft token colors |
 
 ## Types
 
@@ -38,7 +38,7 @@ schema
  ├─ readOnly ───────────────────────► controls hidden/readonly
  ├─ loading / error ────────────────► host state replacing content
  ├─ Form tab ───────────────────────► table; hover/focus drag; type menu
- └─ JSON tab ───────────────────────► serialized pierre code view
+ └─ JSON tab ───────────────────────► Vue line-numbered token highlight
 ```
 
 ## Interactions
