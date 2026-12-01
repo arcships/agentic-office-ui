@@ -4,6 +4,7 @@ Study only. No product code.
 
 - Decision: [ADR-295](adr-295-smartart-renderer.md)
 - Implemented model contract for #297: [smartart-model-296](../smartart-model-296.md)
+- Renderer/harness for #297: [smartart-renderer-297](../smartart-renderer-297.md)
 - Learning notes/corpus: [learning-295-smartart.md](learning-295-smartart.md)
 - Evidence: `captures/` (64 screenshots + `capture-log.json`)
 

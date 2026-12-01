@@ -162,6 +162,7 @@ void main()
   await waitForServer(appUrl)
   const browserCheck = path.join(consumer, "browser-check.py")
   writeFileSync(browserCheck, `
+import re
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as playwright:
@@ -174,7 +175,7 @@ with sync_playwright() as playwright:
     assert page.locator("[data-pptx-object-key]").count() > 0
     viewer = page.locator('[data-testid="pptx-viewer"]')
     assert int(viewer.get_attribute("data-slide-index") or "0") == 0
-    page.get_by_role("button", name="下一步").click()
+    page.get_by_role("button", name=re.compile(r"^(Next step|下一步)$")).click()
     page.wait_for_function("() => Number(document.querySelector('[data-testid=\\"pptx-viewer\\"]')?.dataset.clickBoundary ?? 0) >= 1", timeout=5000)
     assert int(viewer.get_attribute("data-slide-index") or "0") == 0
     assert not errors, errors

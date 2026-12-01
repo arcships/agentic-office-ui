@@ -33,6 +33,7 @@ import { resolvePptxExternalMediaUrl } from "./media-policy"
 import { applyPptxObjectMarkers } from "./browser/renderer-markers"
 import { applyPptxTextLayoutDefaults } from "./browser/text-layout"
 import { applyPptxVideoPosters } from "./browser/media-placeholders"
+import { applyPptxSmartArt, smartArtModelsForSlide } from "./browser/smartart-render"
 import { parsePptxPlaybackDocument } from "./browser/playback-parser"
 import { createPptxPlaybackController } from "./browser/controller"
 import type {
@@ -246,8 +247,15 @@ export function createPptxDocumentSession(
       const objects = viewer.presentationData === renderPresentation
         ? renderPlaybackDocument?.slides[index]?.objects
         : currentPlaybackDocument?.slides[index]?.objects
-      applyPptxObjectMarkers(element, slide.slidePath, objects)
       const archive = viewer.presentationData === renderPresentation ? renderArchive : currentArchive
+      if (archive) {
+        applyPptxSmartArt(
+          element,
+          smartArtModelsFor(slide.slidePath, archive),
+          slide.slidePath,
+        )
+      }
+      applyPptxObjectMarkers(element, slide.slidePath, objects)
       if (archive) {
         void applyPptxVideoPosters(
           element,
@@ -283,12 +291,22 @@ export function createPptxDocumentSession(
   const searchCache = new Map<string, TextSearchResult>()
   const mediaUrls = new Map<string, string>()
   const posterUrls = new Map<string, string>()
+  const smartArtCache = new Map<string, ReturnType<typeof smartArtModelsForSlide>>()
+
+  const smartArtModelsFor = (slidePath: string, archive: PptxFiles) => {
+    const cached = smartArtCache.get(slidePath)
+    if (cached) return cached
+    const models = smartArtModelsForSlide(archive, slidePath)
+    smartArtCache.set(slidePath, models)
+    return models
+  }
 
   const releaseMediaUrls = () => {
     for (const url of mediaUrls.values()) URL.revokeObjectURL(url)
     mediaUrls.clear()
     for (const url of posterUrls.values()) URL.revokeObjectURL(url)
     posterUrls.clear()
+    smartArtCache.clear()
   }
 
   const resolveMediaSource = async (item: PptxMediaItem): Promise<string | undefined> => {
@@ -502,7 +520,19 @@ export function createPptxDocumentSession(
     },
     renderThumbnail(index, target, width = 148) {
       assertUsable()
-      return viewer.renderThumbnailToContainer(index, target, { width })
+      const raw = viewer.renderThumbnailToContainer(index, target, { width })
+      if (!raw) return null
+      const slide = viewer.presentationData?.slides[index]
+      const archive = currentArchive
+      const ready = raw.ready.then(() => {
+        if (!slide || !archive || !raw.element.isConnected) return
+        applyPptxSmartArt(raw.element, smartArtModelsFor(slide.slidePath, archive), slide.slidePath)
+      })
+      return {
+        element: raw.element,
+        ready,
+        dispose: raw.dispose,
+      }
     },
     searchText(query) {
       assertUsable()
