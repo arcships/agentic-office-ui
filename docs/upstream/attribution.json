@@ -681,7 +681,7 @@
       "target": "packages/vue-ui/src/components/FileSystem.vue",
       "status": "adapted",
       "issues": ["#164", "#179"],
-      "notes": "#179 ports the browser shell: breadcrumb navigation, list/grid views, FileThumbnail previews, selection/open/delete events, empty/loading/error states and keyboard navigation. The @pierre/trees FileTree, sort/filter/search, columns/gallery views, drag and drop and the embedded four-viewer dialog are out of scope; see docs/components/file-system.md."
+      "notes": "#300 ports the pinned four-view block: icons/list/columns/gallery, toolbar sort/filter/search, selection/navigation, list disclosure tree, gallery stage, empty/loading/error and compact responsive toolbar. A native Vue tree replaces @pierre/trees beta; previews use getFileUrl plus the host preview slot. The pinned source has no rename/new/delete/drag/hover preview. See docs/components/file-system.md and docs/testing/file-system-parity-study/."
     },
     {
       "upstreamFile": "apps/v4/components/extend/file-system.tsx",

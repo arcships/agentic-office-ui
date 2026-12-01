@@ -189,8 +189,8 @@ adapted/copied 文件必须在文件顶部（前 15 行内）包含：
 | `apps/v4/components/extend/layout-blocks.tsx` | Layout blocks viewer、OCR blocks、PDF 叠加 | `packages/vue-ui/src/components/LayoutBlocks.vue` | adapted | #164：页图/宿主 viewer slot、block 叠加几何、类型配色 |
 | `apps/v4/components/extend/layout-blocks-panel.tsx` | block 列表、置信度、markdown | `packages/vue-ui/src/components/LayoutBlocks.vue` | adapted | #164：卡片列表、置信度/页码、空/加载/错误、安全 markdown 子集 |
 | `apps/v4/components/extend/document-splits.tsx` | 拆分区间选择与结果列表 | `packages/vue-ui/src/components/DocumentSplits.vue` | adapted | #164：拆分卡片、页缩略图、增删、拖放与键盘重排 |
-| `apps/v4/components/extend/file-system.tsx` | Finder 风格文件浏览 | `packages/vue-ui/src/components/FileSystem.vue` | adapted | #179 移植浏览外壳：面包屑、列表/网格、FileThumbnail 预览、选择/打开/删除事件、空/加载/错误与键盘导航。`@pierre/trees` FileTree、排序/筛选/搜索、columns/gallery 视图、拖放与四 viewer 内嵌对话框不在范围内；见 [`../components/file-system.md`](../components/file-system.md) |
-| `apps/v4/components/extend/file-system.tsx` | 文件树索引与文件夹辅助 | `packages/vue-ui/src/file-system.ts` | adapted | #179 用显式嵌套树替代上游按路径推断的扁平 manifest：子项排序、祖先链、大小格式化与预览 URL 解析 |
+| `apps/v4/components/extend/file-system.tsx` | Finder 风格文件浏览 | `packages/vue-ui/src/components/FileSystem.vue` | adapted | #300 实现 icons/list/columns/gallery、排序/筛选/搜索、native 树、gallery、selection/navigation、390 工具栏与 host preview slot；@pierre/trees beta 用等价 Vue 树替代，见 [file-system parity](../testing/file-system-parity-study/README.md) |
+| `apps/v4/components/extend/file-system.tsx` | 文件树索引与文件夹辅助 | `packages/vue-ui/src/file-system.ts` | adapted | #179/#300 显式嵌套树、祖先链、预览 URL 与上游十进制大小格式化 |
 | `apps/v4/components/extend/document-preview-card.tsx` | 文档引用悬浮预览卡 | `packages/vue-ui/src/components/DocumentPreviewCard.vue` | reference-only | 仍未移植：#179 的 FileSystem 通过 `open-file` 把 URL 交给宿主，自身没有悬浮预览卡；先登记避免以后从头找来源 |
 | `apps/v4/components/extend/pdf-block-resizable-shell.tsx` | 文档站 PDF block 可缩放外壳 | `packages/vue-ui/src/components/LayoutBlocks.vue` | reference-only | 只有 PDF 叠加块支持缩放时才相关 |
 | `apps/v4/components/extend/document-scroll-content.tsx` | Radix ScrollArea content 的薄封装 | — | not-used | 没有可移植行为 |

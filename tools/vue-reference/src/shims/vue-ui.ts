@@ -57,3 +57,5 @@ export { useElementWidth } from "../../../../packages/vue-ui/src/composables/ele
 export { default as CsvViewer } from "../../../../packages/vue-ui/src/components/CsvViewer.vue";
 
 export { default as SchemaBuilder } from "../../../../packages/vue-ui/src/components/SchemaBuilder.vue";
+
+export { default as FileSystem } from "../../../../packages/vue-ui/src/components/FileSystem.vue";

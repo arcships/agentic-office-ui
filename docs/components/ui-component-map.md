@@ -89,7 +89,7 @@ toolbar / sheet tabs / status strip 的 markup 与 class 串全部来自固定 c
 | `apps/v4/registry/new-york-v4/blocks/e-signature.tsx` | adapted | `ESignatureFields` / `SignaturePad` | `e-signature` | ✅ blocking | Unsigned/Signed/Exporting/Preview；6 状态 0px（#164） |
 | `apps/v4/components/extend/document-splits.tsx` + `registry/new-york-v4/blocks/document-splits-block.tsx` | adapted | `DocumentSplits` | `document-splits` | ✅ blocking | 区间/缩略图/增删/键盘排序；8 状态 0px（#164） |
 | `apps/v4/components/extend/csv-viewer.tsx` | adapted | `CsvViewer` | `csv-viewer` | ⏳ pending #301 | #298 通过 React island 挂载 pinned Glide canvas；解析/搜索/缩放/上传/下载和空/错/loading 按上游 1:1；结构测试 + 204 状态像素矩阵，见 [CSV parity](../testing/csv-parity-study/README.md) |
-| `apps/v4/components/extend/file-system.tsx` + `registry/new-york-v4/blocks/file-system-block.tsx` | reference-only | — | — | — | 延期：私有文件系统依赖，已记录在 [document-blocks.md](document-blocks.md) |
+| `apps/v4/components/extend/file-system.tsx` | adapted | `FileSystem` | `file-system` | ⏳ pending #301 | icons/list/columns/gallery、原生树、排序/筛选/搜索、selection、gallery preview、host preview slot；见 [file-system parity](../testing/file-system-parity-study/README.md)（#300） |
 | `apps/v4/components/extend/schema-builder.tsx` | adapted | `SchemaBuilder` | `schema-builder` | ⏳ pending #301 | Form/JSON tabs、enum/integer/null/object/array、pointer+keyboard drag、pierre JSON；dedicated `schema-parity-study` 矩阵（#299） |
 | Extend 选区/标注 blocks | reference-only | `OfficeRegionSelector` / `OfficeRegionAnnotator` / `OfficeObjectOutlineLayer` | — | — | 规范坐标选区原语，见[组件手册](README.md) |
 

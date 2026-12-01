@@ -1977,6 +1977,47 @@ export interface OfficeMessages {
       view: string
       listView: string
       gridView: string
+      iconsView: string
+      columnsView: string
+      galleryView: string
+      sort: string
+      sortName: string
+      sortKind: string
+      sortDate: string
+      sortSize: string
+      ascending: string
+      descending: string
+      filter: string
+      fileType: string
+      dateCreated: string
+      dateModifiedLower: string
+      search: string
+      searchPlaceholder: string
+      clear: string
+      /** Template with a `{query}` placeholder. */
+      noResults: string
+      noFilterResults: string
+      itemCount: string
+      resultCount: string
+      /** Template with a `{name}` placeholder. */
+      selected: string
+      name: string
+      dateModified: string
+      size: string
+      information: string
+      preview: string
+      closePreview: string
+      previewUnavailable: string
+      fileKinds: {
+        default: string
+        pdf: string
+        docx: string
+        txt: string
+        pptx: string
+        xlsx: string
+        png: string
+        jpg: string
+      }
       /** Template with a `{name}` placeholder. */
       openFolder: string
       /** Template with a `{name}` placeholder. */
@@ -3786,6 +3827,45 @@ export const officeMessagesEn: OfficeMessages = {
       view: "View",
       listView: "List view",
       gridView: "Grid view",
+      iconsView: "Grid view",
+      columnsView: "Columns view",
+      galleryView: "Gallery view",
+      sort: "Sort",
+      sortName: "Name",
+      sortKind: "Kind",
+      sortDate: "Date modified",
+      sortSize: "Size",
+      ascending: "Ascending",
+      descending: "Descending",
+      filter: "Filter",
+      fileType: "File type",
+      dateCreated: "Date created",
+      dateModifiedLower: "Date modified",
+      search: "Search",
+      searchPlaceholder: "Search",
+      clear: "Clear",
+      noResults: "No results for “{query}”",
+      noFilterResults: "No items match the active filters",
+      itemCount: "{count} items",
+      resultCount: "{count} results",
+      selected: "“{name}” selected",
+      name: "Name",
+      dateModified: "Date Modified",
+      size: "Size",
+      information: "Information",
+      preview: "Preview",
+      closePreview: "Close preview",
+      previewUnavailable: "Preview unavailable",
+      fileKinds: {
+        default: "Document",
+        pdf: "PDF Document",
+        docx: "Word Document",
+        txt: "Plain Text",
+        pptx: "PowerPoint Presentation",
+        xlsx: "Excel Workbook",
+        png: "PNG Image",
+        jpg: "JPEG Image",
+      },
       openFolder: "Open folder {name}",
       openFile: "Open {name}",
       deleteItem: "Delete {name}",
@@ -5561,6 +5641,45 @@ export const officeMessagesZhCN: OfficeMessages = {
       view: "视图",
       listView: "列表视图",
       gridView: "网格视图",
+      iconsView: "网格视图",
+      columnsView: "分栏视图",
+      galleryView: "画廊视图",
+      sort: "排序",
+      sortName: "名称",
+      sortKind: "种类",
+      sortDate: "修改日期",
+      sortSize: "大小",
+      ascending: "升序",
+      descending: "降序",
+      filter: "筛选",
+      fileType: "文件类型",
+      dateCreated: "创建日期",
+      dateModifiedLower: "修改日期",
+      search: "搜索",
+      searchPlaceholder: "搜索",
+      clear: "清除",
+      noResults: "没有与“{query}”匹配的结果",
+      noFilterResults: "没有符合当前筛选条件的项目",
+      itemCount: "{count} 项",
+      resultCount: "{count} 个结果",
+      selected: "已选择“{name}”",
+      name: "名称",
+      dateModified: "修改日期",
+      size: "大小",
+      information: "信息",
+      preview: "预览",
+      closePreview: "关闭预览",
+      previewUnavailable: "无法预览",
+      fileKinds: {
+        default: "文档",
+        pdf: "PDF 文档",
+        docx: "Word 文档",
+        txt: "纯文本",
+        pptx: "PowerPoint 演示文稿",
+        xlsx: "Excel 工作簿",
+        png: "PNG 图片",
+        jpg: "JPEG 图片",
+      },
       openFolder: "打开文件夹 {name}",
       openFile: "打开 {name}",
       deleteItem: "删除 {name}",

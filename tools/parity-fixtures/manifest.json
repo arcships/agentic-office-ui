@@ -1399,6 +1399,22 @@
       "gatePendingIssue": "#301"
     },
     {
+      "id": "file-system",
+      "title": "FileSystem",
+      "referenceComponent": "tools/extend-reference/src/upstream/components/extend/file-system.tsx (pinned FileSystem block)",
+      "subjectComponent": "packages/vue-ui/src/components/FileSystem.vue",
+      "subjectStatus": "available",
+      "referenceStatus": "fixtures-only",
+      "cellWidth": 1200,
+      "notes": "#300 uses tools/file-system-parity for the four default views, expansion, selection, search/filter/sort and host preview routing. The block stays fixtures-only pending the L2 route consolidation in #301; @pierre/trees is replaced by an equivalent native Vue tree, documented in docs/design/file-system-tree-adr.md.",
+      "states": [
+        { "id": "default", "label": "default", "matrixState": "default", "interaction": { "type": "none" } }
+      ],
+      "core": false,
+      "gateStatus": "pending",
+      "gatePendingIssue": "#301"
+    },
+    {
       "id": "schema-builder",
       "title": "SchemaBuilder",
       "referenceComponent": "tools/extend-reference/src/upstream/components/extend/schema-builder.tsx (pinned SchemaBuilderPanel)",
