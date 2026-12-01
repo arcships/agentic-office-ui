@@ -82,7 +82,7 @@
 | XLSX | `xlsx-viewer.tsx` 1,844；`xlsx-editor.tsx` 2,835；`xlsx-controls.tsx` 464；`xlsx-pivot-controls.tsx` 2,034；`xlsx-pivot-header.tsx` 503；`workbook-select.tsx` 8 | 同上 | `@extend-ai/react-xlsx` 0.23.0（MIT） | `XlsxViewer.tsx` 19,030 行 + `controller.tsx` 4,845 行 |
 | PPTX | `pptx-viewer.tsx` 1,419 | `@extend-ai/react-pptx/styles.css`、`@tanstack/react-virtual` | `@extend-ai/react-pptx` 0.5.0（MIT） | `dist/index.js` 7,851 行 + wasm（`pptx_wasm_bg.wasm`） |
 | CSV | `csv-viewer.tsx` 975 | `@glideapps/glide-data-grid` 6.0.4-alpha24（MIT）、`papaparse`（MIT） | 无 | — |
-| FileSystem | `file-system.tsx` 5,381；`document-preview-card.tsx` 71 | `@pierre/trees` 1.0.0-beta.4（Apache-2.0） | 无 | — |
+| FileSystem | `file-system.tsx` 5,382；`document-preview-card.tsx` 71 | native Vue tree（#300），不使用 `@pierre/trees` beta | 无 | — |
 | SchemaBuilder | `schema-builder.tsx` 2,703 | native Vue pointer/keyboard drag（#299）、`@pierre/diffs` 1.2.7 React island | 无 | — |
 
 ### 2.3 缺口收口表（每个 missing 行的决定）
@@ -470,22 +470,19 @@
 
 | 能力 | 分类 | 证据 | 缺口 |
 |---|---|---|---|
-| FileSystem block | `product-gap`（`reference-only`） | `file-system.tsx:1440`；`data-slot="file-system"`；`@pierre/trees` Apache-2.0 | `FileSystem.vue`、`DocumentPreviewCard.vue`、文件树模型、4 个视图、宿主 API |
+| FileSystem block | **done（#300）** | `file-system.tsx:1440`；`data-slot="file-system"`；native Vue tree + host preview slot | `FileSystem.vue`、`file-system.ts`、4 视图、排序/筛选/搜索、demo `FileSystemPreviewHost.vue` |
 | 依赖“私有”论据 | **不成立** | npm registry：`@pierre/trees@1.0.0` license=`apache-2.0`；`@pierre/diffs@1.6.4` license=`apache-2.0` | 文档需改为“工作量/产品范围”理由 |
 
 ### 9.5 实现方案（#179 决策）
 
-- **#179 决策（0.8.1）：实现最小可用面。** `FileSystem.vue` + `file-system.ts` 已合入：显式嵌套树、
-  面包屑、前进/后退、列表/网格、`FileThumbnail` 缩略图、选择/打开/删除事件、空/加载/错误、键盘与只读；
-  不引入 `@pierre/trees`。排序/筛选/搜索、columns/gallery、拖放、内嵌四 viewer 预览与
-  `DocumentPreviewCard` 仍未移植，逐条登记在 [`../components/file-system.md`](../components/file-system.md)。
-- **不做的产品理由（若选不做）**：0.8/0.9 没有文件浏览宿主；`FileUpload` + `FileThumbnail` 已覆盖上传与缩略图；引入文件树要同时定义文件模型、权限/URL 解析、四个 viewer 的预览集成，属于新产品面而非 viewer 对齐。
-- **若做**：拆 `file-system-core`（index/排序/筛选/懒加载）+ `FileSystem.vue` + `DocumentPreviewCard.vue`；provider：`getFileUrl`、`loadChildren`、`loadPreviewImageUrl`；L1 `file-system`（4 视图 × 空/加载/错误）；L2 `/file-system` vs `/docs/components/file-system`。
-- **工作量/风险**：L（≥ #163 的 1.5 倍）；风险：`@pierre/trees` beta API、四 viewer 懒加载的包体积、拖放与键盘可达性。
+- **#300 实现**：四视图、排序/筛选/搜索、native Vue 树、gallery、390 工具栏与 host preview slot 已合入；`@pierre/trees` beta 不进入产品依赖，四 viewer 由 demo `FileSystemPreviewHost.vue` 通过 slot 挂载。证据见 [`../testing/file-system-parity-study/`](../testing/file-system-parity-study/README.md)。
+- **#300 完成**：`FileSystem.vue` + `file-system.ts` 实现上游四视图、工具栏排序/筛选/搜索、native Vue 树、gallery 与 host `preview` slot；`getFileUrl` 是宿主 URL provider，四个 viewer 由 demo `FileSystemPreviewHost.vue` 通过 slot 挂载。`@pierre/trees` beta、rename/new/delete/drag/hover-preview（上游 pinned 源码中并不存在）不进入默认 UI。见 [file-system-tree-adr.md](file-system-tree-adr.md)。
+- **L1/L2**：`file-system` manifest surface 为 fixtures-only pending #301；dedicated matrix 是 #300 的视觉证据。L2 `/file-system` 仍由产品 demo 承载。
+- **风险**：native tree 与 shadow DOM 的深层展开细节、host-owned viewer 生命周期、文件图标 sprite 近似。
 
 ### 9.6 L1 / L2 验收
 
-- L1：`file-system`（icons/list/columns/gallery、空、加载、错误）。
+- L1：`file-system` 已登记 pending #301；#300 dedicated matrix 覆盖 icons/list/columns/gallery、空、搜索/筛选/排序。
 - L2：`/file-system` vs `file-system.mdx` 演示（`file-system-docs.tsx:464`，容器内 `p-4 sm:p-6`）。
 
 ---
@@ -542,7 +539,7 @@
 | `xlsx-page-setup` | 无上游（office-reference） | 视 #171 | #171 |
 | `pdf-editor-toolbar` / `pdf-editor-panels` | `pdf-editor.tsx:4069`、`pdf-editor-panels.tsx:144` | 默认壳已接入 `/pdf-editor`；面板内容待补 | #250 |
 | `csv-viewer` | `csv-viewer.tsx:622` | **done（#298）**：Glide canvas 1:1 + 全状态矩阵 | #298 |
-| `file-system` | `file-system.tsx:1440` | 视 #179 | #179 |
+| `file-system` | `file-system.tsx:1440` | **done（#300）**：四视图/工具栏/状态矩阵 | #300 |
 | `schema-builder` | `schema-builder.tsx:2338` | **done（#299）**：Form/JSON + drag + pierre 矩阵 | #299 |
 | `pptx-presenter` | 无上游（office-reference 截图） | 改造 | #183 |
 
@@ -565,7 +562,7 @@
 | `/pdf-viewer` | `/docs/components/pdf-viewer` | `components/pdf-viewer-docs.tsx:207` | 同上 | P1 |
 | `/pdf-editor` | `/docs/components/pdf-editor` | `components/pdf-editor-docs.tsx:100` | 已建 demo 页 + 参考路由；blocking（#250） | #250 |
 | `/csv-viewer` | `/docs/components/csv-tsv-viewer` | `components/csv-viewer-docs.tsx:47` | 产品演示；像素证据走 `csv-parity-study`（#298） | P3 |
-| `/file-system` | `/docs/components/file-system` | `components/file-system-docs.tsx:464` | 视 #179 | P3 |
+| `/file-system` | `/docs/components/file-system` | `components/file-system-docs.tsx:464` | 产品 demo + dedicated matrix（#300） | P3 |
 | `/schema-builder` | `/docs/components/schema-builder` | `components/schema-builder-demo.tsx:9` | 产品演示；视觉证据走 schema-parity-study（#299） | P3 |
 
 **Reference 构建策略**

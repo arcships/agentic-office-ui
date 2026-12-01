@@ -404,7 +404,7 @@ export interface CsvViewerState {
   error: CsvViewerError | null
 }
 
-export type FileSystemView = "list" | "grid"
+export type FileSystemView = "icons" | "list" | "columns" | "gallery"
 
 export type FileSystemItemKind = "folder" | "file"
 
@@ -426,8 +426,16 @@ export interface FileSystemItem {
   mime?: string
   /** Pre-generated preview image (thumbnail server, page-1 render, data URL). */
   thumbnailUrl?: string
+  /** Additional page thumbnails; the first entry is the cover. */
+  previewImageUrls?: string[]
+  /** Total pages when larger than the eagerly supplied URLs. */
+  previewPageCount?: number
+  /** Thumbnail width / height. Defaults to a portrait page. */
+  previewAspectRatio?: number
   /** Resolved download/open URL, forwarded to `open-file`. */
   url?: string
+  /** ISO timestamp shown in the list view. */
+  createdAt?: string
   /** ISO timestamp shown in the list view. */
   updatedAt?: string
 }
@@ -451,6 +459,8 @@ export interface FileSystemProps {
   error?: string
   emptyMessage?: string
   className?: string
+  /** Resolve a download/preview URL lazily when a file is opened. */
+  getFileUrl?: (item: FileSystemItem) => string | Promise<string>
 }
 
 export type SchemaBuilderScalarType =

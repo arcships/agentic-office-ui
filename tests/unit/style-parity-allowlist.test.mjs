@@ -500,11 +500,13 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   // asymmetric group borders) because the office tokens resolve differently.
   // #283 added the focused-tooltip shadow and derived-radius literals; #287
   // adds the PDF editor focus/popover/dialog shadow and popover radius; #298
-  // adds the upstream CSV state typography, radii and search ring.
-  assert.equal(validation.entries.length, 19);
+  // adds the upstream CSV state typography, radii and search ring; #300 adds
+  // the FileSystem four-view typography/radius, disclosure transition and the
+  // generic file-card surface inks.
+  assert.equal(validation.entries.length, 27);
   assert.equal(
     validation.entries.reduce((total, entry) => total + entry.count, 0),
-    104,
+    151,
   );
   for (const entry of validation.entries) {
     assert.ok(entry.file.startsWith("packages/"), `${entry.id} must name component CSS`);
@@ -520,6 +522,14 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
       "csv-viewer-search-ring",
       "csv-viewer-state-radius",
       "csv-viewer-state-typography",
+      "file-system-disclosure-transition",
+      "file-system-file-icon-ink",
+      "file-system-file-icon-label",
+      "file-system-file-icon-radius",
+      "file-system-file-icon-surface",
+      "file-system-file-icon-typography",
+      "file-system-radius",
+      "file-system-typography",
       "pdf-editor-chrome-radius",
       "pdf-editor-chrome-shadow",
       "pptx-slide-card-transition",

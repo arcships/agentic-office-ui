@@ -1,0 +1,5 @@
+html, body { margin: 0; padding: 0; }
+body { background: var(--office-background, #fff); }
+.fs-study-surface { width: 100%; min-height: 100vh; }
+.fs-study-panel { width: 1200px; height: 480px; }
+@media (max-width: 900px) { .fs-study-panel { width: calc(100vw - 48px); } }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
+import FileSystemPreviewHost from "../components/FileSystemPreviewHost.vue"
 import {
   FileSystem,
   OfficeThemeProvider,
@@ -11,7 +12,7 @@ import { FILE_SYSTEM_FIXTURE } from "../lib/file-system-fixture"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
 const theme = ref<OfficeTheme>(readDemoTheme())
-const view = ref<FileSystemView>("grid")
+const view = ref<FileSystemView>("icons")
 const readOnly = ref(false)
 const currentFolderId = ref<string | null>(null)
 const selectedId = ref<string | null>(null)
@@ -80,8 +81,8 @@ function reset(): void {
           <p class="fs-page__eyebrow">@arcships/vue-ui</p>
           <h2>FileSystem</h2>
           <p class="fs-page__lead">
-            Finder-style browser: breadcrumb navigation, list/grid toggle, image
-            thumbnails via FileThumbnail, selection and open events. Resize to
+            Finder-style four-view browser: icons, list tree, columns and gallery,
+            toolbar sort/filter/search, selection and open events. Resize to
             390 / 768 / 1440 to inspect the responsive states.
           </p>
         </div>
@@ -97,8 +98,10 @@ function reset(): void {
           <label>
             View
             <select v-model="view" data-testid="file-system-view">
-              <option value="grid">Grid</option>
+              <option value="icons">Icons</option>
               <option value="list">List</option>
+              <option value="columns">Columns</option>
+              <option value="gallery">Gallery</option>
             </select>
           </label>
           <label class="fs-page__toggle">
@@ -124,7 +127,11 @@ function reset(): void {
           @open-file="onOpenFile"
           @delete-item="onDeleteItem"
           @selection-change="onSelectionChange"
-        />
+        >
+          <template #preview="{ item, url }">
+            <FileSystemPreviewHost :item="item" :url="url" />
+          </template>
+        </FileSystem>
 
         <aside class="fs-page__panel">
           <h3>Events</h3>
@@ -139,9 +146,9 @@ function reset(): void {
             <dd data-testid="file-system-opened">{{ openedFile?.name ?? "—" }}</dd>
           </dl>
           <p class="fs-page__hint">
-            Click selects, double click opens, Enter/Space opens the focused row.
-            Arrow keys move the selection, Backspace/Left goes up one folder, and
-            Delete removes the focused entry (disabled when read-only).
+            Click selects, double click opens; the block resolves getFileUrl and
+            routes PDF, DOCX, PPTX and XLSX files through the host preview slot.
+            Arrow keys move the selection; Enter/Space opens the focused entry.
           </p>
         </aside>
       </div>

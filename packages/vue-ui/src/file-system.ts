@@ -145,20 +145,22 @@ export function resolveFileSystemFolder(
   return node.item.id
 }
 
-const SIZE_UNITS = ["B", "KB", "MB", "GB", "TB"] as const
-
-/** Human readable byte size; unit suffixes stay untranslated (SI symbols). */
+/** Human readable byte size using the upstream decimal units. */
 export function formatFileSystemSize(size: number | undefined): string | null {
-  if (typeof size !== "number" || !Number.isFinite(size) || size < 0) return null
-  if (size < 1024) return `${Math.round(size)} ${SIZE_UNITS[0]}`
+  if (size === undefined || !Number.isFinite(size) || size < 0) return null
+  if (size < 1000) return `${size} bytes`
+  const units = ["KB", "MB", "GB", "TB"] as const
   let value = size
-  let unit = 0
-  while (value >= 1024 && unit < SIZE_UNITS.length - 1) {
-    value /= 1024
-    unit += 1
+  for (const unit of units) {
+    value /= 1000
+    if (value < 1000 || unit === "TB") {
+      const rounded = value >= 100
+        ? String(Math.round(value))
+        : value.toFixed(value >= 10 ? 1 : 2).replace(/\.?0+$/u, "")
+      return `${rounded} ${unit}`
+    }
   }
-  const rounded = value >= 10 ? Math.round(value) : Math.round(value * 10) / 10
-  return `${rounded} ${SIZE_UNITS[unit]}`
+  return null
 }
 
 /** Lowercase extension without the dot; empty when the name has none. */

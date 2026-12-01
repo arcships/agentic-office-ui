@@ -77,6 +77,7 @@ test("manifest declares an 8-state capable surface set with stable ids", () => {
       "xlsx-status-bar",
       "xlsx-ribbon",
       "csv-viewer",
+      "file-system",
       "schema-builder",
     ],
   );

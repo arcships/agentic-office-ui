@@ -113,6 +113,18 @@
       "reviewBy": "2027-05-21"
     },
     {
+      "file": "packages/vue-ui/src/components/FileSystem.vue",
+      "iconPackages": [
+        "@hugeicons/core-free-icons"
+      ],
+      "track": "extend-parity",
+      "surface": "file-system",
+      "upstreamSource": "tools/extend-reference/src/upstream/components/extend/file-system.tsx",
+      "issue": "#300",
+      "reason": "The toolbar back/forward, four view modes, sort/filter/search, compact view select and list/column chevrons use the pinned upstream Hugeicons set so icon geometry matches the four-view state matrix.",
+      "reviewBy": "2027-06-01"
+    },
+    {
       "file": "packages/vue-ui/src/components/FileThumbnail.vue",
       "iconPackages": [
         "@lucide/vue"

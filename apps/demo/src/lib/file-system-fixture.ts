@@ -26,7 +26,7 @@ export const FILE_SYSTEM_FIXTURE: FileSystemItem[] = [
             size: 482_304,
             mime: "application/pdf",
             updatedAt: "2026-10-14T09:30:00.000Z",
-            url: "/samples/sample.pdf",
+            url: "/samples/cjk-report.pdf",
           },
           {
             id: "file-northwind-amendment",
@@ -35,6 +35,7 @@ export const FILE_SYSTEM_FIXTURE: FileSystemItem[] = [
             size: 96_256,
             mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             updatedAt: "2026-11-02T16:05:00.000Z",
+            url: "/samples/demo.docx",
           },
         ],
       },
@@ -68,6 +69,7 @@ export const FILE_SYSTEM_FIXTURE: FileSystemItem[] = [
         size: 38_912,
         mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         updatedAt: "2026-11-18T07:20:00.000Z",
+        url: "/samples/financial-model.xlsx",
       },
       {
         id: "file-invoice-0881-scan",
@@ -93,6 +95,7 @@ export const FILE_SYSTEM_FIXTURE: FileSystemItem[] = [
     size: 4_718_592,
     mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     updatedAt: "2026-11-20T10:00:00.000Z",
+    url: "/samples/deck-structure.pptx",
   },
   {
     id: "file-reconciliation",

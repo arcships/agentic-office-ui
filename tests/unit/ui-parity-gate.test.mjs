@@ -200,7 +200,7 @@ test("manifest marks every surface core/blocking with an owner for pending ones"
     .sort();
   // The presenter panel and the CSV canvas matrix stay out of the L1 gate;
   // CSV has its own reference/subject/spec harness (#298).
-  assert.deepEqual(pending, ["csv-viewer:#301", "pptx-presenter:#161", "schema-builder:#301"]);
+  assert.deepEqual(pending, ["csv-viewer:#301", "file-system:#301", "pptx-presenter:#161", "schema-builder:#301"]);
 });
 
 test("committed baselines cover exactly the gate-blocking matrix", () => {
@@ -342,10 +342,10 @@ test("component style guards keep the four token rules and freeze only existing 
   // derived-radius literals; #287 adds the PDF editor focus/popover/dialog
   // shadow and popover-radius literals. They stay explicit parity entries,
   // never legacy-debt baseline rows.
-  assert.equal(parityAllowlist.entries.length, 19);
+  assert.equal(parityAllowlist.entries.length, 27);
   assert.equal(
     parityAllowlist.entries.reduce((total, entry) => total + entry.count, 0),
-    104,
+    151,
   );
   for (const entry of parityAllowlist.entries) {
     assert.ok(entry.file && !entry.file.includes("*"));
@@ -362,7 +362,7 @@ test("component style guards keep the four token rules and freeze only existing 
     STYLE_GUARD_EVIDENCE_DIR: path.join(rootPath, "output/style-guard-test"),
   });
   assert.equal(lint.status, 0, `${lint.stdout}\n${lint.stderr}`);
-  assert.match(lint.stdout, /104 parity-literal/);
+  assert.match(lint.stdout, /151 parity-literal/);
   assert.match(lint.stdout, /0 new/);
 });
 

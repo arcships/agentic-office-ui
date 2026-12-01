@@ -1,0 +1,6251 @@
+{
+  "generatedAt": "2026-12-01T11:07:44.039Z",
+  "entries": [
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 84,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 113,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 142,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/light/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 84,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 113,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 142,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/1440x900/dark/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 84,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 113,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 142,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/light/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 84,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 113,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 142,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844/dark/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 84,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 113,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 142,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/light/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 84,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 113,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 142,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 387,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": []
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "reference",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/reference/390x844:touch/dark/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": ":root { --fs-file-icon-astro: #a631be; --fs-file-icon-babel: #d5a910; --fs-file-icon-bash: #199f43; --fs-file-icon-biome: #1a85d4; --fs-file-icon-bootstrap: #693acf; --fs-file-icon-browserslist: #d5a910; --fs-file-icon-bun: #594c5b; --fs-file-icon-c: #1a85d4; --fs-file-icon-claude: #d47628; --fs-file-icon-cpp: #1a85d4; --fs-file-icon-css: #693acf; --fs-file-icon-database: #a631be; --fs-file-icon-d",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 1198,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamebrand-assets.pdfcontractsinvoicesnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 83,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 111,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 139,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFPDFbrand-assets.pdfPDF Document - 1.24 MBInformationSize1.24 MBPDFTXT4 items",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "contractsNameName ^Date ModifiedSizemaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KB2 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 1198,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsmaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KBinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 194,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 222,
+            "width": 1198,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items· “brand-assets.pdf” selected",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameinvoices1 results",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameFile typeDate modifiedDate createdPDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameNameDate ModifiedSizePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "light",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/light/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 1198,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamebrand-assets.pdfcontractsinvoicesnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 83,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 111,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 139,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFPDFbrand-assets.pdfPDF Document - 1.24 MBInformationSize1.24 MBPDFTXT4 items",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "contractsNameName ^Date ModifiedSizemaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KB2 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 1198,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsmaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KBinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 194,
+            "width": 1198,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 222,
+            "width": 1198,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items· “brand-assets.pdf” selected",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameinvoices1 results",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameFile typeDate modifiedDate createdPDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNameNameDate ModifiedSizePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/1440x900/dark/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 131,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 249,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          },
+          {
+            "x": 366,
+            "y": 61,
+            "width": 114,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamebrand-assets.pdfcontractsinvoicesnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 83,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 111,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 139,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFPDFbrand-assets.pdfPDF Document - 1.24 MBInformationSize1.24 MBPDFTXT4 items",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "contractsNameName ^Date ModifiedSizemaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KB2 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsmaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KBinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 194,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 222,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items· “brand-assets.pdf” selected",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameinvoices1 results",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameFile typeDate modifiedDate createdPDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameNameDate ModifiedSizePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "light",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/light/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamebrand-assets.pdfcontractsinvoicesnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 83,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 111,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 139,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFPDFbrand-assets.pdfPDF Document - 1.24 MBInformationSize1.24 MBPDFTXT4 items",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "contractsNameName ^Date ModifiedSizemaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KB2 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsmaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KBinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 194,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 222,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items· “brand-assets.pdf” selected",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameinvoices1 results",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameFile typeDate modifiedDate createdPDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameNameDate ModifiedSizePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844",
+      "theme": "dark",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844/dark/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamebrand-assets.pdfcontractsinvoicesnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 83,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 111,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 139,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFPDFbrand-assets.pdfPDF Document - 1.24 MBInformationSize1.24 MBPDFTXT4 items",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "contractsNameName ^Date ModifiedSizemaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KB2 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsmaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KBinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 194,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 222,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items· “brand-assets.pdf” selected",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameinvoices1 results",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameFile typeDate modifiedDate createdPDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameNameDate ModifiedSizePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "light",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/light/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "icons",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/icons.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "list",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/list.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "columns",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/columns.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamebrand-assets.pdfcontractsinvoicesnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 7,
+            "y": 55,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 83,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 111,
+            "width": 227,
+            "height": 28
+          },
+          {
+            "x": 7,
+            "y": 139,
+            "width": 227,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "gallery",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/gallery.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFPDFbrand-assets.pdfPDF Document - 1.24 MBInformationSize1.24 MBPDFTXT4 items",
+        "tiles": [
+          {
+            "x": 9,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 71,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 133,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          },
+          {
+            "x": 195,
+            "y": 384,
+            "width": 56,
+            "height": 56
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "list-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/list-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "contractsNameName ^Date ModifiedSizemaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KB2 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "list-expanded",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/list-expanded.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameName ^Date ModifiedSizecontracts—2 itemsmaster-services-agreement.pdf—248 KBvendor-terms.docx—38 KBinvoices—3 itemsbrand-assets.pdf—1.24 MBnotes.txt—1.2 KB4 items",
+        "tiles": [
+          {
+            "x": 1,
+            "y": 82,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 110,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 138,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 166,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 194,
+            "width": 340,
+            "height": 28
+          },
+          {
+            "x": 1,
+            "y": 222,
+            "width": 340,
+            "height": 28
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "selection",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/selection.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items· “brand-assets.pdf” selected",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "gallery-folder",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/gallery-folder.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "search",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/search.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameinvoices1 results",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "filter",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/filter.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameFile typeDate modifiedDate createdPDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "sort-open",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/sort-open.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNameNameDate ModifiedSizePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    },
+    {
+      "app": "subject",
+      "viewport": "390x844:touch",
+      "theme": "dark",
+      "state": "empty",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 342,
+        "height": 480
+      },
+      "screenshot": "docs/testing/file-system-parity-study/captures/subject/390x844:touch/dark/empty.png",
+      "metrics": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 480
+        },
+        "text": "FilesNamePDFbrand-assets.pdfcontractsinvoicesTXTnotes.txt4 items",
+        "tiles": [
+          {
+            "x": 13,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 61,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 13,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          },
+          {
+            "x": 173,
+            "y": 175,
+            "width": 156,
+            "height": 102
+          }
+        ]
+      }
+    }
+  ]
+}
