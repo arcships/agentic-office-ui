@@ -14,10 +14,11 @@ const {
   verifyVuePackagePurity,
 } = await import(script);
 
-function fixture({ manifest = {}, source = "", config = null, files = {} } = {}) {
+function fixture({ manifest = {}, source = "", config = null, files = {}, withSrc = true } = {}) {
   const root = mkdtempSync(path.join(tmpdir(), "vue-purity-"));
   const packageDir = path.join(root, "packages", "vue-clean");
-  mkdirSync(path.join(packageDir, "src"), { recursive: true });
+  mkdirSync(packageDir, { recursive: true });
+  if (withSrc) mkdirSync(path.join(packageDir, "src"), { recursive: true });
   writeFileSync(
     path.join(packageDir, "package.json"),
     `${JSON.stringify({
@@ -40,6 +41,60 @@ function fixture({ manifest = {}, source = "", config = null, files = {} } = {})
 function cleanup(root) {
   rmSync(root, { recursive: true, force: true });
 }
+
+test("React-like relative specifiers are not package bridge entries", () => {
+  assert.equal(isForbiddenReactSpecifier("./react"), false);
+  assert.equal(isForbiddenReactSpecifier("../react"), false);
+  assert.equal(isForbiddenReactSpecifier("@/react"), false);
+  assert.equal(isForbiddenReactSpecifier("/react"), false);
+  assert.equal(isForbiddenReactSpecifier("react"), true);
+  assert.equal(isForbiddenReactSpecifier("react-dom/client"), true);
+  assert.equal(isForbiddenReactSpecifier("@pierre/diffs"), false);
+  assert.equal(isForbiddenReactSpecifier("@pierre/diffs/react"), true);
+  assert.equal(isForbiddenReactSpecifier("@base-ui/react"), true);
+});
+
+test("a package without src/ is skipped cleanly", () => {
+  const root = fixture({ withSrc: false });
+  try {
+    const summary = verifyVuePackagePurity(root);
+    assert.equal(summary.result, "PASS");
+    assert.equal(summary.packages.length, 1);
+    assert.equal(summary.scannedFiles, 0, "no source/config files are discovered");
+  } finally {
+    cleanup(root);
+  }
+});
+
+test("a package without src/ still checks build configs", () => {
+  const root = fixture({
+    withSrc: false,
+    config: "export default { build: { rollupOptions: { external: [\"react\"] } } };\n",
+  });
+  try {
+    const summary = verifyVuePackagePurity(root);
+    assert.equal(summary.result, "FAIL");
+    assert.deepEqual(summary.violations.map((violation) => violation.kind), ["build-external"]);
+  } finally {
+    cleanup(root);
+  }
+});
+
+test("regex-literal build externals are detected", () => {
+  const root = fixture({
+    config: "export default { build: { rollupOptions: { external: [/^react/, /react-dom/] } } };\n",
+  });
+  try {
+    const summary = verifyVuePackagePurity(root);
+    assert.equal(summary.result, "FAIL");
+    assert.deepEqual(
+      summary.violations.map((violation) => [violation.kind, violation.specifier]),
+      [["build-external", "/^react/"], ["build-external", "/react-dom/"]],
+    );
+  } finally {
+    cleanup(root);
+  }
+});
 
 test("the current product packages pass the boundary gate", () => {
   const summary = verifyVuePackagePurity(ROOT);

@@ -26,12 +26,26 @@ const SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx",
 const EXCLUDED_DIRS = new Set(["node_modules", "dist", "coverage", "tests", "__tests__", "fixtures", ".git"]);
 const BUILD_CONFIG = /^(?:vite|tsup|rollup|webpack|build)\.config\.[cm]?[jt]s$/u;
 
+function isBarePackageSpecifier(specifier) {
+  return (
+    typeof specifier === "string" &&
+    specifier.length > 0 &&
+    !specifier.startsWith(".") &&
+    !specifier.startsWith("/") &&
+    !specifier.startsWith("@/") &&
+    !specifier.startsWith("#") &&
+    !/^[A-Za-z]:[\\/]/u.test(specifier)
+  );
+}
+
 export function isForbiddenReactSpecifier(specifier) {
   if (typeof specifier !== "string" || !specifier) return false;
   const normalized = specifier.split("?")[0];
   if (normalized === "react" || normalized === "react-dom") return true;
   if (normalized.startsWith("react/") || normalized.startsWith("react-dom/")) return true;
-  if (normalized.endsWith("/react")) return true;
+  // Relative files such as `./react`, aliases such as `@/react`, and absolute
+  // paths are not package bridge entries.
+  if (isBarePackageSpecifier(normalized) && normalized.endsWith("/react")) return true;
   return FORBIDDEN_BRIDGES.has(normalized);
 }
 
@@ -128,10 +142,8 @@ function scanManifest({ root, packageDir, violations, keys }) {
 function scanBuildConfig({ root, file, violations, keys }) {
   const source = stripComments(readFileSync(file, "utf8"));
   const relative = toPosix(path.relative(root, file));
-  for (const match of source.matchAll(/["'`]([^"'`]+)["'`]/gu)) {
-    const specifier = match[1];
-    if (!isForbiddenReactSpecifier(specifier)) continue;
-    const position = lineAt(source, match.index ?? 0);
+  const report = (specifier, index) => {
+    const position = lineAt(source, index);
     addViolation(violations, keys, {
       kind: "build-external",
       file: relative,
@@ -140,10 +152,23 @@ function scanBuildConfig({ root, file, violations, keys }) {
       specifier,
       message: `forbidden React build external "${specifier}"`,
     });
+  };
+  for (const match of source.matchAll(/["'`]([^"'`]+)["'`]/gu)) {
+    const specifier = match[1];
+    if (isForbiddenReactSpecifier(specifier)) report(specifier, match.index ?? 0);
+  }
+  // Build tools also accept regex literals such as `/^react/`; inspect their
+  // source text even though it is not a quoted string.
+  for (const match of source.matchAll(/(?:^|[=(,\[:\s])\/((?:\\.|[^/\\\n])+)\/[dgimsuvy]*/gu)) {
+    const pattern = match[1];
+    if (!/react(?:-dom)?|pierre\/diffs\/react|glideapps/iu.test(pattern)) continue;
+    report(`/${pattern}/`, (match.index ?? 0) + match[0].indexOf("/"));
   }
 }
 
 function walkSource(packageDir, visit) {
+  const sourceRoot = path.join(packageDir, "src");
+  if (!statSync(sourceRoot, { throwIfNoEntry: false })?.isDirectory()) return;
   const visitDirectory = (directory) => {
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
       if (entry.isDirectory()) {
@@ -157,7 +182,7 @@ function walkSource(packageDir, visit) {
       visit(path.join(directory, entry.name));
     }
   };
-  visitDirectory(path.join(packageDir, "src"));
+  visitDirectory(sourceRoot);
 }
 
 export function verifyVuePackagePurity(root = path.resolve(import.meta.dirname, "../..")) {
