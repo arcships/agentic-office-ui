@@ -5,13 +5,14 @@ import PptxViewer from "../../../../packages/vue-pptx/src/PptxViewer.vue";
 const params = new URLSearchParams(window.location.search);
 const state = params.get("state") ?? "default";
 const theme = params.get("theme") === "dark" ? "dark" : "light";
+const doc = params.get("doc") ?? "pptx-viewer.pptx";
 const source = ref<File | null>(null);
 let poll: ReturnType<typeof setInterval> | null = null;
 
 onMounted(async () => {
-  const response = await fetch("/fixtures/pptx-viewer.pptx");
+  const response = await fetch(`/fixtures/${doc}`);
   const buffer = await response.arrayBuffer();
-  source.value = new File([buffer], "pptx-viewer.pptx", {
+  source.value = new File([buffer], doc, {
     type: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   });
   poll = setInterval(() => {
