@@ -115,7 +115,7 @@ const core = await import(
   pathToFileURL(requireFromXlsxCore.resolve("@arcships/xlsx-core")).href
 );
 const sheetsWasm = await import(
-  pathToFileURL(requireFromXlsxCore.resolve("@dukelib/sheets-wasm")).href
+  pathToFileURL(requireFromXlsxCore.resolve("@arcships/duke-sheets-wasm")).href
 );
 
 const wasmBytes = readFileSync(

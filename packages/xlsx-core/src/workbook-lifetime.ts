@@ -1,4 +1,4 @@
-import type { CellValue, Workbook, Worksheet } from "@dukelib/sheets-wasm";
+import type { CellValue, Workbook, Worksheet } from "@arcships/duke-sheets-wasm";
 
 const WORKBOOK_LIFETIME = Symbol("@arcships/xlsx-core/workbook-lifetime");
 const DISPOSE_SYMBOL = (Symbol as SymbolConstructor & { dispose?: symbol }).dispose;

@@ -33,10 +33,10 @@ const {
 } = await import(typedDatesModuleUrl);
 
 const wasmEntry = pathToFileURL(
-  requireFromXlsxCore.resolve("@dukelib/sheets-wasm"),
+  requireFromXlsxCore.resolve("@arcships/duke-sheets-wasm"),
 ).href;
 const wasmPath = requireFromXlsxCore.resolve(
-  "@dukelib/sheets-wasm/duke_sheets_wasm_bg.wasm",
+  "@arcships/duke-sheets-wasm/duke_sheets_wasm_bg.wasm",
 );
 const { default: initWasm, Workbook } = await import(wasmEntry);
 await initWasm({ module_or_path: readFileSync(wasmPath) });

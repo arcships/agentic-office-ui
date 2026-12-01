@@ -1,7 +1,6 @@
 import { defineConfig } from "tsup"
 import { copyFileSync } from "node:fs"
-import { createRequire } from "node:module"
-import { dirname, join } from "node:path"
+import { fileURLToPath } from "node:url"
 
 export default defineConfig([
   {
@@ -15,14 +14,12 @@ export default defineConfig([
     format: ["esm"],
     dts: true,
     clean: true,
-    external: ["@dukelib/sheets-wasm"],
+    external: ["@arcships/duke-sheets-wasm"],
     noExternal: ["@arcships/office-runtime", "@xmldom/xmldom"],
     skipNodeModulesBundle: true,
     onSuccess: () => {
-      const require = createRequire(import.meta.url)
-      const wasmPath = join(
-        dirname(require.resolve("@dukelib/sheets-wasm")),
-        "duke_sheets_wasm_bg.wasm",
+      const wasmPath = fileURLToPath(
+        new URL("../duke-sheets-wasm/duke_sheets_wasm_bg.wasm", import.meta.url),
       )
       copyFileSync(wasmPath, new URL("dist/duke_sheets_wasm_bg.wasm", import.meta.url))
       console.log("Copied duke_sheets_wasm_bg.wasm to dist/")

@@ -8,7 +8,7 @@ import {
   type OfficeSource,
   type OfficeUrlPolicy,
 } from "@arcships/office-runtime";
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/xlsx-core";
 import type {
   UseXlsxViewerControllerOptions,
   XlsxCellAddress,

@@ -1,4 +1,4 @@
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/xlsx-core";
 import type { XlsxTableSortDirection } from "@arcships/xlsx-core";
 import { applyCellMutationState, resolveCellFallbackStyle, type CellMutationState, type RangeCellMutation } from "./internal";
 import { decodeHtmlEntities } from "./formatting";

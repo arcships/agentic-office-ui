@@ -1,0 +1,26 @@
+{
+  "name": "@arcships/duke-sheets-wasm",
+  "version": "0.1.24",
+  "license": "MIT",
+  "description": "Patched duke-sheets 0.1.24 WebAssembly bindings for @arcships/xlsx-core",
+  "type": "module",
+  "main": "./duke_sheets_wasm.js",
+  "types": "./duke_sheets_wasm.d.ts",
+  "exports": {
+    ".": {
+      "types": "./duke_sheets_wasm.d.ts",
+      "import": "./duke_sheets_wasm.js",
+      "default": "./duke_sheets_wasm.js"
+    },
+    "./duke_sheets_wasm_bg.wasm": "./duke_sheets_wasm_bg.wasm",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "duke_sheets_wasm.js",
+    "duke_sheets_wasm.d.ts",
+    "duke_sheets_wasm_bg.wasm",
+    "duke_sheets_wasm_bg.wasm.d.ts",
+    "provenance.json",
+    "LICENSE"
+  ]
+}

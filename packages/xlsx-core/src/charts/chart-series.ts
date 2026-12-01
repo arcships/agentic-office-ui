@@ -1,4 +1,4 @@
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/duke-sheets-wasm";
 import {
   normalizeHexColor,
   EMU_PER_PIXEL,

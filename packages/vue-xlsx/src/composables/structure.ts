@@ -1,4 +1,4 @@
-import type { Workbook, Worksheet } from "@dukelib/sheets-wasm";
+import type { Workbook, Worksheet } from "@arcships/xlsx-core";
 import {
   XLSX_MAX_COLUMNS,
   XLSX_MAX_ROWS,

@@ -5,7 +5,7 @@ import {
   type XlsxHiddenSheet,
   type XlsxSheetVisibility,
 } from "@arcships/xlsx-core";
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/xlsx-core";
 import { normalizeWorksheetVisibility, type XlsxControllerContext } from "./internal";
 import { buildSheetList, buildVisibleSheetIndexMap } from "./workbook-state";
 import { commitWorkbookRebuild, rebuildWorkbookFromBytes } from "./workbook-rebuild";

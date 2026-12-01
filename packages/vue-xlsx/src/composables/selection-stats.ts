@@ -1,5 +1,5 @@
 import { computed, ref, shallowRef, watch, type ComputedRef, type Ref } from "vue";
-import type { Worksheet } from "@dukelib/sheets-wasm";
+import type { Worksheet } from "@arcships/xlsx-core";
 import {
   XLSX_SELECTION_STATS_CELL_LIMIT,
   summarizeSelectionValues,
