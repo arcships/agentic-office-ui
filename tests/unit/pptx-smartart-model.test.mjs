@@ -52,6 +52,36 @@ function loadDeckStructure() {
   };
 }
 
+const SMARTART_NS = 'xmlns:dgm="http://schemas.openxmlformats.org/drawingml/2006/diagram" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"';
+
+function dataModelXml(points) {
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dgm:dataModel ${SMARTART_NS}><dgm:ptLst><dgm:pt modelId="0" type="doc"><dgm:t><a:p><a:endParaRPr/></a:p></dgm:t></dgm:pt>
+${points.join("\n")}
+</dgm:ptLst></dgm:dataModel>`;
+}
+
+function loadMultiDiagramSource() {
+  const source = loadDeckStructure();
+  const frame = source.slideXml.match(/<p:graphicFrame>[\s\S]*?<\/p:graphicFrame>/u)?.[0];
+  assert.ok(frame, "fixture has a SmartArt graphicFrame");
+  const secondFrame = frame
+    .replace('<p:cNvPr id="5" name="SmartArt Fixture"/>', '<p:cNvPr id="6" name="SmartArt Second"/>')
+    .replace('<a:off x="914400"', '<a:off x="457200"')
+    .replace('r:dm="rIdDgmData"', 'r:dm="rIdDgmData2"');
+  source.slideXml = source.slideXml.replace(frame, `${frame}${secondFrame}`);
+  source.slideRelsXml = source.slideRelsXml.replace(
+    "</Relationships>",
+    '<Relationship Id="rIdDgmData2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramData" Target="../diagrams/data2.xml"/></Relationships>',
+  );
+  source.diagramParts.set("ppt/diagrams/data2.xml", dataModelXml([
+    '<dgm:pt modelId="alpha"><dgm:t><a:p><a:r><a:t>Alpha</a:t></a:r></a:p></dgm:t></dgm:pt>',
+    '<dgm:pt modelId="beta"><dgm:t><a:p><a:r><a:t>Beta</a:t></a:r></a:p></dgm:t></dgm:pt>',
+    '<dgm:pt modelId="gamma"><dgm:t><a:p><a:r><a:t>Gamma</a:t></a:r></a:p></dgm:t></dgm:pt>',
+  ]));
+  return source;
+}
+
 function approx(actual, expected, epsilon = 0.1) {
   assert.ok(Math.abs(actual - expected) <= epsilon, `${actual} !~ ${expected}`);
 }
@@ -86,6 +116,8 @@ test("SmartArt row matches the reference geometry and text order", () => {
   assert.equal(model.nodes[1].runs[0].language, "zh-CN");
   assert.equal(model.nodes[1].runs[0].typeface, "Microsoft YaHei");
   assert.equal(model.nodes[2].runs[0].text, "Deliver");
+  assert.deepEqual(model.nodes.map((node) => node.modelId), ["1", "2", "3"]);
+  assert.equal(smartart.PPTX_SMARTART_FALLBACK_STYLE.textAlign, "center");
 });
 
 test("SmartArt row is unchanged at the 390 clip origin", () => {
@@ -126,6 +158,72 @@ test("SmartArt over three points is an explicit labelled overflow placeholder", 
   assert.equal(model.nodes.length, 4);
   assert.equal(model.label, "Plan Design Deliver Operate");
   assert.equal(model.placeholderLabel, "SmartArt: 4 nodes");
+});
+
+test("SmartArt missing xfrm is a labelled missing-frame placeholder", () => {
+  const source = loadDeckStructure();
+  source.slideXml = source.slideXml.replace(/<p:xfrm>[\s\S]*?<\/p:xfrm>/u, "");
+  const model = smartart.buildPptxSmartArtModels(source)[0];
+  assert.equal(model.status, "placeholder");
+  assert.equal(model.reason, "missing-frame");
+  assert.equal(model.source, "data");
+  assert.deepEqual(model.frame, { x: 0, y: 0, width: 0, height: 0 });
+  assert.equal(model.boxes.length, 0);
+  assert.equal(model.nodes.length, 3);
+  assert.equal(model.label, "Plan 设计 Deliver");
+  assert.equal(model.placeholderLabel, "SmartArt");
+});
+
+test("SmartArt multiple diagrams keep document order and frame ids", () => {
+  const models = smartart.buildPptxSmartArtModels(loadMultiDiagramSource());
+  assert.equal(models.length, 2);
+  assert.deepEqual(models.map((model) => model.shapeId), ["5", "6"]);
+  assert.deepEqual(models.map((model) => model.name), ["SmartArt Fixture", "SmartArt Second"]);
+  assert.deepEqual(models[0].nodes.map((node) => node.text), ["Plan", "设计", "Deliver"]);
+  assert.deepEqual(models[1].nodes.map((node) => node.text), ["Alpha", "Beta", "Gamma"]);
+  assert.deepEqual(models[1].nodes.map((node) => node.modelId), ["alpha", "beta", "gamma"]);
+  approx(models[0].frame.x, 96);
+  approx(models[1].frame.x, 48);
+  assert.equal(models[0].boxes.length, 3);
+  assert.equal(models[1].boxes.length, 3);
+});
+
+test("SmartArt keeps a:br, multi-paragraph and a:fld runs in order", () => {
+  const source = loadDeckStructure();
+  source.diagramParts.delete("ppt/diagrams/drawing1.xml");
+  source.diagramParts.set("ppt/diagrams/data1.xml", dataModelXml([
+    '<dgm:pt modelId="p1"><dgm:t><a:p><a:r><a:rPr lang="en-US" b="1"/><a:t>Line 1</a:t></a:r><a:br/><a:r><a:t>Line 2</a:t></a:r></a:p><a:p><a:fld><a:rPr lang="zh-CN"/><a:t>字段</a:t></a:fld></a:p></dgm:t></dgm:pt>',
+  ]));
+  const model = smartart.buildPptxSmartArtModels(source)[0];
+  assert.equal(model.status, "row");
+  assert.equal(model.nodes[0].text, "Line 1\nLine 2\n字段");
+  assert.deepEqual(model.nodes[0].runs.map((run) => run.text), ["Line 1", "Line 2", "字段"]);
+  assert.equal(model.nodes[0].runs[0].bold, true);
+  assert.equal(model.nodes[0].runs[0].language, "en-US");
+  assert.equal(model.nodes[0].runs[2].language, "zh-CN");
+});
+
+test("SmartArt maxDiagramsPerSlide and run budgets are explicit placeholders", () => {
+  const diagrams = smartart.buildPptxSmartArtModels({
+    ...loadMultiDiagramSource(),
+    limits: { maxDiagramsPerSlide: 1 },
+  });
+  assert.equal(diagrams.length, 2);
+  assert.equal(diagrams[0].status, "row");
+  assert.equal(diagrams[1].status, "placeholder");
+  assert.equal(diagrams[1].reason, "budget");
+  assert.equal(diagrams[1].source, "none");
+  assert.equal(diagrams[1].boxes.length, 0);
+  assert.equal(diagrams[1].placeholderLabel, "SmartArt");
+
+  const source = loadDeckStructure();
+  source.diagramParts.delete("ppt/diagrams/drawing1.xml");
+  source.diagramParts.set("ppt/diagrams/data1.xml", dataModelXml([
+    '<dgm:pt modelId="1"><dgm:t><a:p><a:r><a:t>One</a:t></a:r><a:r><a:t>Two</a:t></a:r></a:p></dgm:t></dgm:pt>',
+  ]));
+  const runs = smartart.buildPptxSmartArtModels({ ...source, limits: { maxRunsPerPoint: 1 } })[0];
+  assert.equal(runs.status, "placeholder");
+  assert.equal(runs.reason, "budget");
 });
 
 test("SmartArt malformed data falls back to drawing only when the drawing has shapes", () => {

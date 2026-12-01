@@ -104,6 +104,8 @@ labelled placeholder:
 
 - `placeholderLabel`: `"SmartArt: N nodes"` for overflow, otherwise
   `"SmartArt"`.
+- `PPTX_SMARTART_FALLBACK_STYLE.textAlign` is the literal `"center"`; #297
+  must center box text (the ADR fallback is centered text).
 - `label`: all non-empty node texts joined by spaces, or the placeholder label.
   This preserves the semantic text for accessibility even when box rendering is
   refused.
@@ -147,7 +149,8 @@ the model/arrays are frozen. Frames beyond `maxDiagramsPerSlide` become
    slide-local rect, containing `nodes[box.nodeIndex].text`. Use the run
    properties for text styling.
 3. Use `PPTX_SMARTART_FALLBACK_STYLE` for the reference card look:
-   fill `#E8EEF8`, black text, radius 10% of the shorter box side.
+   fill `#E8EEF8`, black text, `textAlign: "center"`, radius 10% of the
+   shorter box side. Center every box label horizontally and vertically.
 4. Do not render connectors. Do not consult layout/quickStyle/colors for
    geometry.
 5. For `status: "placeholder"`, render `placeholderLabel` inside the frame and
@@ -170,4 +173,9 @@ the model/arrays are frozen. Frames beyond `maxDiagramsPerSlide` become
 | `smartart-drawing-complete` | 3-node row, data source (drawing ignored) |
 | `deck-structure` slide 2 | 3-node row, `Plan / 设计 / Deliver` |
 
-Tests: `tests/unit/pptx-smartart-model.test.mjs`.
+Tests: `tests/unit/pptx-smartart-model.test.mjs` covers all fixtures plus
+missing `p:xfrm` (missing-frame placeholder), two diagrams in document order,
+`a:br` / multi-paragraph / `a:fld` runs, `modelId` preservation,
+`maxDiagramsPerSlide` and `maxRunsPerPoint` budget placeholders, overflow,
+malformed/missing/no-text data, drawing fallback, determinism and browser-free
+sources.

@@ -85,6 +85,8 @@ export interface PptxSmartArtModel {
 export const PPTX_SMARTART_FALLBACK_STYLE = Object.freeze({
   fill: "#E8EEF8",
   textColor: "#000000",
+  /** The ADR fallback centers every box label. */
+  textAlign: "center" as const,
   /** Corner radius as a fraction of the shorter box side. */
   radius: 0.1,
 })
