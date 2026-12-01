@@ -1,5 +1,8 @@
 # CSV viewer full-corpus learning (#298)
 
+> **Superseded by #309:** the Glide React island decision was reversed by the
+> Vue purity program; the native DOM grid is documented in #309.
+
 Status: **implemented in #298**; see
 [implementation-298](csv-parity-study/implementation-298.md).
 

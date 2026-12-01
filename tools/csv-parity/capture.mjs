@@ -45,20 +45,31 @@ async function applyState(page, state){
   if(state==="file-menu"){await clickIf(page,'[aria-label="Open CSV actions"]');await page.waitForTimeout(350);}
   if(state==="zoom-open"){await clickIf(page,'[aria-label="Zoom level"]');await page.waitForTimeout(350);}
   if(state==="hover"){
-    const box=await page.evaluate(()=>{const cs=[...document.querySelectorAll("[data-study-stage] canvas")].map(e=>{const r=e.getBoundingClientRect();return{area:r.width*r.height,r};}).sort((a,b)=>b.area-a.area);const r=cs[0]?.r;return r?{x:r.x,y:r.y}:null;});
-    if(box){await page.mouse.move(box.x+220,box.y+90);await page.waitForTimeout(300);}
-  }
-  if(state==="selection"||state==="scroll"){
-    const box=await page.evaluate(()=>{
-      const canvases=[...document.querySelectorAll("[data-study-stage] canvas")];
-      const ranked=canvases.map(e=>{const r=e.getBoundingClientRect();return{area:r.width*r.height,rect:r};}).sort((a,b)=>b.area-a.area);
-      const r=ranked[0]?.rect;return r?{x:r.x,y:r.y,width:r.width,height:r.height}:null;
+    const target=await page.evaluate(()=>{
+      const cell=document.querySelector('[data-study-stage] [data-csv-cell="1:1"]');
+      if(cell){const r=cell.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};}
+      const canvas=[...document.querySelectorAll("[data-study-stage] canvas")].map(e=>{const r=e.getBoundingClientRect();return{area:r.width*r.height,r};}).sort((a,b)=>b.area-a.area)[0]?.r;
+      return canvas?{x:canvas.x+220,y:canvas.y+90}:null;
     });
-    if(box){
-      if(state==="selection") await page.mouse.click(box.x+220,box.y+90);
-      else { await page.mouse.move(box.x+box.width/2,box.y+box.height/2); await page.mouse.wheel(0,900); }
-      await page.waitForTimeout(600);
-    }
+    if(target){await page.mouse.move(target.x,target.y);await page.waitForTimeout(300);}
+  }
+  if(state==="selection"){
+    const target=await page.evaluate(()=>{
+      const cell=document.querySelector('[data-study-stage] [data-csv-cell="1:1"]');
+      if(cell){const r=cell.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};}
+      const canvas=[...document.querySelectorAll("[data-study-stage] canvas")].map(e=>{const r=e.getBoundingClientRect();return{area:r.width*r.height,r};}).sort((a,b)=>b.area-a.area)[0]?.r;
+      return canvas?{x:canvas.x+220,y:canvas.y+90}:null;
+    });
+    if(target){await page.mouse.click(target.x,target.y);await page.waitForTimeout(400);}
+  }
+  if(state==="scroll"){
+    const target=await page.evaluate(()=>{
+      const viewport=document.querySelector('[data-study-stage] [data-testid="csv-viewport"]');
+      if(viewport){const r=viewport.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};}
+      const canvas=[...document.querySelectorAll("[data-study-stage] canvas")].map(e=>{const r=e.getBoundingClientRect();return{area:r.width*r.height,r};}).sort((a,b)=>b.area-a.area)[0]?.r;
+      return canvas?{x:canvas.x+canvas.width/2,y:canvas.y+canvas.height/2}:null;
+    });
+    if(target){await page.mouse.move(target.x,target.y);await page.mouse.wheel(0,900);await page.waitForTimeout(600);}
   }
 }
 async function capture(page, app, viewport, theme, state){

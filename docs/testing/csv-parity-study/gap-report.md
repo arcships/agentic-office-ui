@@ -1,28 +1,37 @@
-# CSV viewer parity gap report (#298)
+# CSV viewer parity gap report (#309)
 
 Generated matrix: [captures/comparison.md](captures/comparison.md).
-The L1 manifest surface is pending (#301); this dedicated matrix is the evidence.
+The L1 manifest surface remains pending (#301); its old canvas-derived pixel gate
+cannot pass with the native DOM renderer (measured 0.44–0.84% at the L1
+viewports). The dedicated 204-capture matrix is the authoritative evidence.
+
+## Implementation
+
+The CSV grid is a native Vue virtualized `<table role="grid">`. The Glide
+React island, `csv-glide.ts`, Glide CSS import, Vite external and dependency are
+removed. Papa Parse remains.
 
 ## Measured
 
-- All reference states are same-size at 1440/390/touch × light/dark.
-- Glide canvas states (default, wide, long, selection, hover, scroll, parse
-  recovery, fatal error) are **0.002–0.006%**.
-- Loading is **0.005–0.017%**.
-- File menu **0.02–0.6%**; zoom menu **0.005–0.03%**.
-- Search popovers **0.07–0.12%** desktop and **0.56–0.75%** mobile. Residual is
-  portalled popover collision offset/2px content height, not a visible layout
-  divergence.
-- Empty state **0.005–0.2%**; residual is mobile text wrap/AA in the reference
-  DOM card.
+- All 204 reference/subject/spec captures are same-size; zero errors.
+- Default: **0.91% desktop / 1.99% mobile light**, 0.86% / 1.92% dark.
+- Empty/error/loading: **0.00–0.2%**.
+- Search/menu states: **0.85–1.0% desktop**, **1.6–2.3% mobile**.
+- Selection/hover/scroll: **0.9–1.1% desktop**, **2.0–2.5% mobile**.
+- Wide/long: **0.8–1.3% desktop**, **2.0–2.3% mobile**.
+
+Residuals are DOM vs canvas text AA/baseline, native scrollbars, and portal
+collision offsets. Geometry (toolbar 48, row 34, header 37, marker 33,
+180/160 columns, full-width rules) matches within 1px.
 
 ## Non-comparable / unknowns
 
-- **Fetch error:** upstream `CsvViewer` only accepts `data`; it has no fetch
-  state. The product `src` path is captured subject-only and documented as an
-  extension beyond the pinned block.
-- **Upload/download:** the reference exposes them through the file menu; the
-  harness captures the menu. Browser download bytes and upload picker are
-  covered by component tests, not screenshots.
-- Canvas AA can vary by platform; the matrix pins Chromium at DPR 2.
-- Glide alpha24 is pinned; a version bump invalidates the matrix.
+- **Fetch error** is a product extension; upstream only accepts `data`.
+- Glide multi-range drag selection, column resize and canvas accessibility are
+  not reproduced; selection is a single cell with search highlighting.
+- Download bytes use the product RFC 4180 serializer, not `Papa.unparse`.
+- Native scrollbar chrome differs from Glide's painted scrollbars.
+- Cell overflow is hard-clipped (`text-overflow: clip`) like Glide; fractional
+  glyph clipping can still differ by a pixel.
+- `react`/`react-dom` remain package dependencies only for SchemaBuilder's JSON
+  island until #310; no CSV file imports them.

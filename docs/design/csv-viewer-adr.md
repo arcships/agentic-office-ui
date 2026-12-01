@@ -2,7 +2,7 @@
 
 > **2026-12-01 / #298 superseding decision:** the “no pixel parity” exception is
 > retired. The current implementation ports the pinned
-> `@glideapps/glide-data-grid@6.0.4-alpha24` canvas through a React island and
+> a native Vue virtualized DOM grid; #309 removes the React/Glide island and
 > matches the upstream default 1:1. Fetch error remains a product-only extension.
 > See [§7](#2026-12-01-298--superseding-decision-port-glide).
 
@@ -108,7 +108,7 @@ import type {
 - **兼容性**：全部为新增导出；`XlsxViewer` 的 CSV 行为不变，`docs/guide/xlsx.md` 增加只读/格式丢失/编码限制。
 
 
-## 7. 2026-12-01 / #298 — superseding decision: port Glide
+## 7. 2026-12-01 / #298 — superseded by #309: port Glide
 
 **Status: Accepted.** The #178 “no pixel parity” exception is withdrawn.
 
@@ -157,3 +157,36 @@ fatal error are **0.002–0.006%**; loading **0.005–0.017%**; search/open menu
 Evidence: [spec](../testing/csv-parity-study/spec.md),
 [gap report](../testing/csv-parity-study/gap-report.md),
 [implementation](../testing/csv-parity-study/implementation-298.md).
+
+
+## 8. 2026-12-01 / #309 — superseding decision: native Vue DOM grid
+
+**Status: Accepted.** Section 7's React/Glide island is removed.
+
+- `packages/vue-ui/src/csv-glide.ts`, React/ReactDOM imports in CSV files,
+  Glide CSS import, Glide Vite external and the `@glideapps/glide-data-grid`
+  dependency are deleted.
+- `CsvViewer` always renders a native virtualized `<table role="grid">`:
+  48px toolbar, 34px row, 37px header, 33px row marker, 180/160px columns,
+  row markers, sticky header/marker, selection and search highlighting.
+- The table adds filler rows and a full-width filler column so Glide's
+  full-width horizontal rules extend across the viewport.
+- `papaparse` remains for upstream parsing semantics. React deps may remain in
+  the package only for SchemaBuilder JSON until #310.
+- No canvas/React runtime is loaded for CSV; the same DOM path is used in
+  browsers, SSR and component tests.
+
+### Evidence
+
+204 captures (reference/subject/spec) at 1440/390/touch × light/dark, zero
+errors and zero size mismatches. Default 0.91% desktop / 1.99% mobile;
+empty/error/loading ≤0.2%; search/menus ~0.9–2.3%. Residuals are DOM vs canvas
+text AA/baseline, not geometry or state divergence.
+
+### Residuals
+
+- No Glide multi-range drag selection, column resize or canvas accessibility.
+- Browser scrollbars are native; Glide painted its own scrollbars.
+- Search uses visible `<mark>` text highlighting (product behavior) while the
+  reference only selects a cell.
+- `serializeCsv` download bytes and `src` fetch state remain product extensions.

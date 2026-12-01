@@ -379,6 +379,34 @@
       "value": "#737373",
       "count": 1,
       "reason": "The extension label uses the darker neutral ink used by the upstream generic preview."
+    },
+    {
+      "file": "packages/vue-ui/src/styles/csv.css",
+      "rule": "declaration-property-unit-disallowed-list",
+      "upstreamPath": "apps/v4/components/extend/csv-viewer.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#309",
+      "reviewBy": "2027-06-01",
+      "source": "upstream",
+      "id": "csv-native-grid-typography",
+      "property": "font-size",
+      "value": "px",
+      "count": 3,
+      "reason": "The native table reproduces Glide's 13px cell/header and 11px row-marker font sizes from the pinned CSV theme instead of the office type scale."
+    },
+    {
+      "file": "packages/vue-ui/src/styles/csv.css",
+      "rule": "declaration-property-unit-disallowed-list",
+      "upstreamPath": "apps/v4/components/extend/csv-viewer.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#309",
+      "reviewBy": "2027-06-01",
+      "source": "upstream",
+      "id": "csv-native-selection-ring",
+      "property": "box-shadow",
+      "value": "px",
+      "count": 1,
+      "reason": "The selected cell uses Glide's 1px inset accent ring around the 34px row."
     }
   ]
 }

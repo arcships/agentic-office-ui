@@ -44,7 +44,7 @@ These are intentionally not normalized by the reference:
   toolbar overflow.
 - XLSX: subject authoring ribbon/formula/status chrome vs upstream viewer
   `XlsxViewerPreview`, which has only the viewer toolbar.
-- CSV: Glide canvas reference vs our DOM table; compare structure/behaviour,
+- CSV: Glide canvas reference vs native Vue DOM grid (#309); compare structure/behaviour,
   not pixels (#178 ADR).
 - File system / schema builder: @pierre/trees + dnd-kit/diffs references;
   structural/behavioural comparison only, no pixel gate.

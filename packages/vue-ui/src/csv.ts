@@ -2,7 +2,7 @@
  * CSV parsing, serialization, search and viewport helpers for `CsvViewer`.
  *
  * The upstream Extend block hands parsing to `papaparse` and rendering to
- * `@glideapps/glide-data-grid`. This module keeps the same observable
+ * grid. This module keeps the same observable
  * behaviour (header row, quoted cells, greedy blank-line skipping, substring
  * search) without another canvas grid runtime or parser dependency:
  *

@@ -1,13 +1,13 @@
 // Issue #178 — CSV viewer behaviour.
 //
 // The upstream Extend block parses with papaparse and renders a Glide canvas.
-// Browser builds mount the pinned Glide canvas through a React island (#298);
-// this DOM-based suite exercises the semantic fallback that is used when no 2D
-// canvas exists. It pins the parser, toolbar, empty/error/loading states,
+// #309 replaces the React/Glide island with a native Vue virtualized DOM grid;
+// this suite pins the parser, grid geometry, toolbar, empty/error/loading states,
 // upload, download, zoom and search navigation contract.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import path from "node:path";
 import test, { after } from "node:test";
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 
@@ -16,6 +16,7 @@ GlobalRegistrator.register({ url: "http://localhost/" });
 const { importFromDemo, vue, waitFor } = await import(
   "./vue-test-renderer.mjs"
 );
+const ROOT = path.resolve(import.meta.dirname, "../..");
 
 const {
   CsvViewer,
@@ -247,7 +248,7 @@ test("CsvViewer renders the 560px surface, toolbar and semantic grid", async () 
 
     const headers = [...mounted.host.querySelectorAll('th[role="columnheader"]')];
     assert.deepEqual(
-      headers.slice(1).map((node) => node.textContent.trim()),
+      headers.slice(1).map((node) => node.textContent.trim()).filter(Boolean),
       ["Name", "Team", "Amount", "Notes"],
     );
 
@@ -564,4 +565,27 @@ test("large tables render an overscanned window and reveal searched rows", async
   } finally {
     mounted.cleanup();
   }
+});
+
+
+test("CSV product files are free of React and Glide runtime imports", () => {
+  const pkg = JSON.parse(readFileSync(path.join(ROOT, "packages/vue-ui/package.json"), "utf8"));
+  assert.equal(pkg.dependencies["@glideapps/glide-data-grid"], undefined);
+  const csvSources = [
+    "packages/vue-ui/src/components/CsvViewer.vue",
+    "packages/vue-ui/src/csv.ts",
+    "packages/vue-ui/src/csv-papa.ts",
+    "packages/vue-ui/src/styles/csv.css",
+  ].map((file) => readFileSync(path.join(ROOT, file), "utf8"));
+  for (const source of csvSources) {
+    assert.doesNotMatch(source, /@glideapps|glide-data-grid|from ["']react|react-dom/i);
+  }
+  const viewer = csvSources[0];
+  assert.match(viewer, /class="office-csv-viewer__table"/);
+  assert.match(viewer, /data-csv-cell/);
+  assert.match(viewer, /BASE_ROW_HEIGHT = 34/);
+  assert.match(viewer, /BASE_HEADER_HEIGHT = 37/);
+  assert.match(viewer, /\(index === 0 \? 180 : 160\)/);
+  const vite = readFileSync(path.join(ROOT, "packages/vue-ui/vite.config.ts"), "utf8");
+  assert.doesNotMatch(vite, /@glideapps/);
 });
