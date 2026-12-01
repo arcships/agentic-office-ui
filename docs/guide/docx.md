@@ -87,6 +87,19 @@ OpenDocument 没有写入器，因此：
 | `balloons` | 删除内容离开正文，插入内容仍留在正文 | 显示删除、移动和格式修订卡片 |
 | `none` | 只显示最终文本，没有内联修订 | 隐藏修订卡片；批注卡片仍显示 |
 
+### 批注与修订 gutter（#291）
+
+- 批注卡 **276×120**，修订卡 **276×72**；只读状态隐藏操作行但不改变高度。
+- 卡片顶部显示作者/时间、Comment/Reply/Resolved 或 Inserted/Removed/Formatted
+  徽标；批注带被注释文本摘录；底部保留 Reply/Resolve/Delete 或
+  Accept/Reject 操作。
+- 已解决 thread 保留在 gutter 中，root 带 **Resolved** 徽标和回复；页眉页脚
+  批注不进入页面卡片列。
+- 卡片、锚点、徽标、操作和 drawer 全部使用 `--office-*` token；暗色不再是
+  写死的奶油/红色卡片。
+- 桌面 gutter 300px；窄视口 drawer 会按页面水平溢出左移，保持在 390
+  视口内，而不是从屏幕右侧开始。
+
 默认值是 `balloons`：原来的“正文内联删除 + 同一删除的卡片”重复显示会被消除。`reviewDisplayModel(model, display)` 生成只读显示模型，`reviewDisplayParagraph()`、`hiddenParagraphChildIndexes()`、`hiddenParagraphTextRanges()`、`displayTextOffsetForSourceOffset()` 和 `sourceTextOffsetForDisplayOffset()` 可供自定义表面复用；`renderParagraphRuns()` 的 `revisionDisplay` 默认 `inline`，保证直接调用渲染器时行为不变。编辑器和查看器工具栏都提供“审阅显示方式”选择器；编辑器也可以通过 `controller.setRevisionDisplay()` 切换。
 
 DOM 选区使用显示文本偏移，控制器区间使用源模型偏移：写入选区前会把 DOM 的显示偏移映射回源偏移，恢复 DOM 选区和右键菜单定位时再把控制器/源区间映射回显示偏移。正文、表格单元格、页眉页脚和脚注/尾注段落都可以复用 `paragraphDisplayOffsetToSourceOffset()` / `paragraphSourceOffsetToDisplayOffset()`；因此删除内容隐藏后，光标仍落在 Word 最终文本对应的源位置，撤销/重做也能恢复到正确的可见位置。

@@ -745,6 +745,8 @@ export interface OfficeDocxMessages {
     resolved: string
     inserted: string
     deleted: string
+    /** Reference annotation-card badge for a deletion. */
+    removed: string
     movedFrom: string
     movedTo: string
     format: string
@@ -762,6 +764,7 @@ export interface OfficeDocxMessages {
     rejectTitle: string
     hideComments: string
     showComments: string
+    unknownAuthor: string
     comments: string
     /** Template with a `{ordinal}` placeholder. */
     commentMarker: string
@@ -2651,6 +2654,7 @@ export const officeMessagesEn: OfficeMessages = {
       resolved: "Resolved",
       inserted: "Inserted",
       deleted: "Deleted",
+      removed: "Removed",
       movedFrom: "Moved from",
       movedTo: "Moved to",
       format: "Formatted",
@@ -2668,6 +2672,7 @@ export const officeMessagesEn: OfficeMessages = {
       rejectTitle: "Reject this revision",
       hideComments: "Hide comments",
       showComments: "Show comments",
+      unknownAuthor: "Unknown author",
       comments: "Comments",
       commentMarker: "Comment {ordinal}",
       commentMarkerWithAuthor: "Comment {ordinal} — {author}",
@@ -4397,6 +4402,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       resolved: "已解决",
       inserted: "插入",
       deleted: "删除",
+      removed: "已移除",
       movedFrom: "移出",
       movedTo: "移入",
       format: "格式更改",
@@ -4414,6 +4420,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       rejectTitle: "拒绝此修订",
       hideComments: "隐藏批注",
       showComments: "显示批注",
+      unknownAuthor: "未知作者",
       comments: "批注",
       commentMarker: "批注 {ordinal}",
       commentMarkerWithAuthor: "批注 {ordinal} — {author}",

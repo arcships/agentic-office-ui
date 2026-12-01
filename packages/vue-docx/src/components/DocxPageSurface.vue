@@ -262,6 +262,8 @@
       :positioned="positionedAnnotations"
       :zoom-factor="annotationZoomFactor"
       :page-height-px="annotationPageHeightPx"
+      :page-width-px="pageWidthPx"
+      :viewport-width-px="annotationViewportWidthPx"
       :document-theme="theme"
       :active-annotation-id="activeAnnotationId"
       :drawer-mode="annotationDrawerMode"
@@ -355,6 +357,8 @@ interface DocxPageSurfaceProps {
   zoomFactor?: number
   /** Render the annotation pane as an overlay drawer (narrow viewports). */
   annotationDrawerMode?: boolean
+  /** Viewer viewport width, used to keep the drawer on screen. */
+  annotationViewportWidthPx?: number
   pageWidthPx: number
   pageContentWidthPx: number
   pageNumber: number
@@ -418,6 +422,7 @@ const props = withDefaults(
     theme: "light" as const,
     zoomFactor: 1,
     annotationDrawerMode: false,
+    annotationViewportWidthPx: 0,
   }
 )
 
@@ -708,6 +713,7 @@ const pageAnnotations = computed(() =>
     pageSegments: props.pageNodeSegments,
     showComments: props.commentsEnabled,
     showTrackedChanges: trackedChangeCardsEnabled.value,
+    showResolvedComments: true,
     headerPartName: props.headerSection?.partName,
     footerPartName: props.footerSection?.partName,
   })

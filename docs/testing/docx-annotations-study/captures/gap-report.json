@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T22:53:14.014Z",
+  "generatedAt": "2026-12-01T00:38:30.513Z",
   "geometry": [
     {
       "state": "default",
@@ -17,25 +17,25 @@
       "viewport": "1440x900",
       "theme": "light",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -60,19 +60,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 240,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -86,19 +86,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 240,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -106,25 +106,25 @@
       "viewport": "1440x900",
       "theme": "light",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -132,25 +132,25 @@
       "viewport": "1440x900",
       "theme": "light",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -158,25 +158,25 @@
       "viewport": "1440x900",
       "theme": "light",
       "referenceCards": 8,
-      "subjectCards": 6,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -184,25 +184,25 @@
       "viewport": "1440x900",
       "theme": "light",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 85
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -221,25 +221,25 @@
       "viewport": "1440x900",
       "theme": "dark",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -264,19 +264,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 240,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -290,19 +290,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 240,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -310,25 +310,25 @@
       "viewport": "1440x900",
       "theme": "dark",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -336,25 +336,25 @@
       "viewport": "1440x900",
       "theme": "dark",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -362,25 +362,25 @@
       "viewport": "1440x900",
       "theme": "dark",
       "referenceCards": 8,
-      "subjectCards": 6,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -388,25 +388,25 @@
       "viewport": "1440x900",
       "theme": "dark",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 240,
-        "height": 85
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 920,
+        "x": 890,
         "y": 40,
-        "width": 240,
+        "width": 300,
         "height": 1056,
         "top": 40,
-        "right": 1160,
+        "right": 1190,
         "bottom": 1096,
-        "left": 920
+        "left": 890
       }
     },
     {
@@ -425,25 +425,25 @@
       "viewport": "390x844",
       "theme": "light",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -468,19 +468,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 279,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -494,19 +494,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 279,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -514,25 +514,25 @@
       "viewport": "390x844",
       "theme": "light",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -540,25 +540,25 @@
       "viewport": "390x844",
       "theme": "light",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 86,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 366,
+        "right": 350,
         "bottom": 1096,
-        "left": 86
+        "left": 54
       }
     },
     {
@@ -566,25 +566,25 @@
       "viewport": "390x844",
       "theme": "light",
       "referenceCards": 8,
-      "subjectCards": 6,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -592,25 +592,25 @@
       "viewport": "390x844",
       "theme": "light",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 85
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -629,25 +629,25 @@
       "viewport": "390x844",
       "theme": "dark",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -672,19 +672,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 279,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -698,19 +698,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 279,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -718,25 +718,25 @@
       "viewport": "390x844",
       "theme": "dark",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -744,25 +744,25 @@
       "viewport": "390x844",
       "theme": "dark",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 86,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 366,
+        "right": 350,
         "bottom": 1096,
-        "left": 86
+        "left": 54
       }
     },
     {
@@ -770,25 +770,25 @@
       "viewport": "390x844",
       "theme": "dark",
       "referenceCards": 8,
-      "subjectCards": 6,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -796,25 +796,25 @@
       "viewport": "390x844",
       "theme": "dark",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 85
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -833,25 +833,25 @@
       "viewport": "390x844:touch",
       "theme": "light",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -876,19 +876,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 279,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -902,19 +902,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 279,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -922,25 +922,25 @@
       "viewport": "390x844:touch",
       "theme": "light",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -948,25 +948,25 @@
       "viewport": "390x844:touch",
       "theme": "light",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 86,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 366,
+        "right": 350,
         "bottom": 1096,
-        "left": 86
+        "left": 54
       }
     },
     {
@@ -974,25 +974,25 @@
       "viewport": "390x844:touch",
       "theme": "light",
       "referenceCards": 8,
-      "subjectCards": 6,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -1000,25 +1000,25 @@
       "viewport": "390x844:touch",
       "theme": "light",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 85
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -1037,25 +1037,25 @@
       "viewport": "390x844:touch",
       "theme": "dark",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -1080,19 +1080,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 279,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -1106,19 +1106,19 @@
         "height": 72
       },
       "subjectCard": {
-        "width": 279,
-        "height": 92
+        "width": 276,
+        "height": 72
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -1126,25 +1126,25 @@
       "viewport": "390x844:touch",
       "theme": "dark",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -1152,25 +1152,25 @@
       "viewport": "390x844:touch",
       "theme": "dark",
       "referenceCards": 8,
-      "subjectCards": 9,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 86,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 366,
+        "right": 350,
         "bottom": 1096,
-        "left": 86
+        "left": 54
       }
     },
     {
@@ -1178,25 +1178,25 @@
       "viewport": "390x844:touch",
       "theme": "dark",
       "referenceCards": 8,
-      "subjectCards": 6,
+      "subjectCards": 10,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 110
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     },
     {
@@ -1204,25 +1204,25 @@
       "viewport": "390x844:touch",
       "theme": "dark",
       "referenceCards": 10,
-      "subjectCards": 11,
+      "subjectCards": 12,
       "referenceCard": {
         "width": 276,
         "height": 120
       },
       "subjectCard": {
-        "width": 279,
-        "height": 85
+        "width": 276,
+        "height": 120
       },
       "referenceGutter": null,
       "subjectGutter": {
-        "x": 323,
+        "x": 54,
         "y": 40,
-        "width": 280,
+        "width": 296,
         "height": 1056,
         "top": 40,
-        "right": 603,
+        "right": 350,
         "bottom": 1096,
-        "left": 323
+        "left": 54
       }
     }
   ],

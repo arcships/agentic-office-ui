@@ -10,7 +10,7 @@
 // `@arcships/docx-core`'s layout pipeline, are measured against the page's
 // untransformed box, and are converted to screen px at the edges of this module.
 
-export const DOCX_ANNOTATION_GUTTER_WIDTH_PX = 240
+export const DOCX_ANNOTATION_GUTTER_WIDTH_PX = 300
 export const DOCX_ANNOTATION_GUTTER_GAP_PX = 16
 export const DOCX_ANNOTATION_GUTTER_MIN_ZOOM = 0.25
 export const DOCX_ANNOTATION_GUTTER_MAX_ZOOM = 2
@@ -24,7 +24,7 @@ export const DOCX_ANNOTATION_GUTTER_MAX_ZOOM = 2
  */
 export const DOCX_ANNOTATION_GUTTER_DRAWER_MAX_WIDTH_PX = 1024
 /** Width of the drawer panel, in screen px. */
-export const DOCX_ANNOTATION_GUTTER_DRAWER_WIDTH_PX = 280
+export const DOCX_ANNOTATION_GUTTER_DRAWER_WIDTH_PX = 296
 /** Width of the closed drawer's tab, in screen px. */
 export const DOCX_ANNOTATION_GUTTER_DRAWER_TAB_WIDTH_PX = 28
 
@@ -94,16 +94,39 @@ export function annotationGutterPaneStyle(
 export function annotationGutterDrawerPaneStyle(
   zoomFactor: number | undefined,
   pageHeightPx: number,
-  drawerOpen = true
+  drawerOpen = true,
+  pageWidthPx = 0,
+  viewportWidthPx = 0
 ): Record<string, string> {
   const zoom = normalizeAnnotationGutterZoom(zoomFactor)
   const pageHeight = Number.isFinite(pageHeightPx) ? Math.max(0, pageHeightPx) : 0
+  const pageWidth = Number.isFinite(pageWidthPx) ? Math.max(0, pageWidthPx) : 0
+  const viewportWidth =
+    Number.isFinite(viewportWidthPx) && viewportWidthPx > 0 ? viewportWidthPx : 0
+  const maxDrawerWidth =
+    viewportWidth > 24
+      ? Math.min(DOCX_ANNOTATION_GUTTER_DRAWER_WIDTH_PX, viewportWidth - 24)
+      : DOCX_ANNOTATION_GUTTER_DRAWER_WIDTH_PX
+  const width = drawerOpen
+    ? maxDrawerWidth
+    : DOCX_ANNOTATION_GUTTER_DRAWER_TAB_WIDTH_PX
+  // The paper may be wider than the viewport and centred with a horizontal
+  // overflow. Move the drawer left by that overflow plus the 24px viewport
+  // margin so it lands inside the visible frame instead of at the paper's
+  // off-screen right edge.
+  const pageRightOverflow = Math.max(
+    0,
+    (pageWidth * zoom - viewportWidth) / 2
+  )
+  const screenRight =
+    viewportWidth > 0 ? pageRightOverflow + 24 : 0
+  const right = screenRight > 0 ? screenRight / zoom : 0
 
   return {
     left: "auto",
-    right: "0px",
+    right: `${roundToHundredth(right)}px`,
     top: "0px",
-    width: `${drawerOpen ? DOCX_ANNOTATION_GUTTER_DRAWER_WIDTH_PX : DOCX_ANNOTATION_GUTTER_DRAWER_TAB_WIDTH_PX}px`,
+    width: `${width}px`,
     height: `${Math.round(pageHeight * zoom)}px`,
     transform: `scale(${roundToHundredth(1 / zoom)})`,
     transformOrigin: "right top",

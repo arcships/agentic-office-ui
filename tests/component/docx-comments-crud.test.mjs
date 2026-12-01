@@ -13,6 +13,7 @@ import {
   findByTestId,
   importFromDemo,
   mount,
+  textContent,
   vue,
   walk,
 } from "./vue-test-renderer.mjs";
@@ -290,7 +291,8 @@ test("a created thread survives export and reopen with its resolved state", asyn
         core.commentThreadIsResolved(commentsById.get(2), commentsById),
         true,
       );
-      assert.equal(cardIds(root).length, 0, "resolved threads stay hidden by default");
+      assert.equal(cardIds(root).length, 3, "resolved threads stay visible");
+      assert.match(textContent(root), /Resolved/u);
     } finally {
       secondApp.unmount();
     }
@@ -427,13 +429,14 @@ test("comment cards reply, resolve and delete through the page gutter", async ()
     assert.equal(controller.comments[2].text, "Reply from the page");
     assert.equal(controller.comments[2].parentId, created.commentId);
 
-    // Resolve hides the thread's cards (resolved threads are filtered out).
+    // Resolve keeps the thread's cards and marks the root badge Resolved.
     click(nodesByTestId(root, "docx-gutter-comment-resolve")[0]);
     await vue.nextTick();
     assert.equal(controller.model.metadata.comments[0].resolved, true);
-    assert.deepEqual(cardIds(root), [], "resolved thread cards are hidden");
+    assert.equal(cardIds(root).length, 3, "resolved thread cards stay visible");
+    assert.match(textContent(root), /Resolved/u);
 
-    // Undo restores the cards, then delete removes the thread.
+    // Undo restores the open thread, then delete removes the thread.
     controller.undo();
     await vue.nextTick();
     assert.equal(cardIds(root).length, 3);

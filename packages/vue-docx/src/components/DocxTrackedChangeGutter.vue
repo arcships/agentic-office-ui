@@ -39,7 +39,7 @@
       :key="entry.annotation.id"
       :ref="(element) => registerCardElement(entry.annotation.id, cardElement(element))"
       class="docx-gutter-card"
-      :class="cardClasses(entry).join(' ')"
+      :class="cardWrapperClasses(entry)"
       :style="cardStyle(entry)"
       :data-docx-gutter-card-id="entry.annotation.id"
       :data-docx-gutter-card-index="entry.annotation.ordinal"
@@ -64,13 +64,17 @@
       />
       <template v-else>
         <div class="docx-gutter-card-header">
-          <span
-            class="docx-gutter-card-index"
-            :style="{ backgroundColor: accentColor(entry) }"
-          >{{ entry.annotation.ordinal }}</span>
-          <span class="docx-gutter-card-type">{{ cardTypeLabel(entry) }}</span>
-          <span class="docx-gutter-card-author">{{ authorOf(entry) }}</span>
+          <div class="docx-gutter-card-meta">
+            <span class="docx-gutter-card-author">{{ authorOf(entry) || m.docx.gutter.unknownAuthor }}</span>
+            <span v-if="dateOf(entry)" class="docx-gutter-card-date">{{ formatDate(dateOf(entry)) }}</span>
+          </div>
+          <span class="docx-gutter-card-badge" :class="badgeTone(entry)">{{ cardBadgeLabel(entry) }}</span>
         </div>
+        <div
+          v-if="entry.annotation.comment?.anchorText"
+          class="docx-gutter-card-anchor"
+          :title="entry.annotation.comment.anchorText"
+        >{{ entry.annotation.comment.anchorText }}</div>
         <div class="docx-gutter-card-text">
           {{ cardText(entry) }}
         </div>
@@ -180,12 +184,6 @@
             </button>
           </div>
         </div>
-        <div v-if="entry.annotation.comment?.resolved" class="docx-gutter-card-resolved">
-          ✓ {{ m.docx.trackedChange.resolved }}
-        </div>
-        <div v-if="dateOf(entry)" class="docx-gutter-card-date">
-          {{ formatDate(dateOf(entry)) }}
-        </div>
       </template>
     </OfficeCard>
 
@@ -267,6 +265,10 @@ const props = withDefaults(
     zoomFactor: number
     /** Page height in page space, used to size the pane. */
     pageHeightPx: number
+    /** Page width in page space, used to place the narrow drawer. */
+    pageWidthPx?: number
+    /** Viewer viewport width, used to keep the drawer inside the viewport. */
+    viewportWidthPx?: number
     documentTheme?: DocxDocumentTheme
     activeAnnotationId?: string
     /** True when the host can accept/reject revisions on the cards. */
@@ -292,6 +294,8 @@ const props = withDefaults(
   {
     zoomFactor: 1,
     pageHeightPx: 0,
+    pageWidthPx: 0,
+    viewportWidthPx: 0,
     documentTheme: "light" as DocxDocumentTheme,
     decidable: false,
     drawerMode: false,
@@ -484,7 +488,9 @@ const paneStyle = computed(() =>
     ? annotationGutterDrawerPaneStyle(
         props.zoomFactor,
         props.pageHeightPx,
-        drawerOpen.value
+        drawerOpen.value,
+        props.pageWidthPx,
+        props.viewportWidthPx
       )
     : annotationGutterPaneStyle(props.zoomFactor, props.pageHeightPx)
 )
@@ -551,6 +557,17 @@ function accentColor(entry: PositionedGutterAnnotation): string {
     : "#9ca3af"
 }
 
+function cardWrapperClasses(entry: PositionedGutterAnnotation): string {
+  const classes = [...cardClasses(entry)]
+  if (customCards.value[entry.annotation.id]) {
+    classes.push("docx-gutter-card--host")
+  }
+  if (replyComposerFor(entry)) {
+    classes.push("docx-gutter-card--with-composer")
+  }
+  return classes.join(" ")
+}
+
 function cardClasses(entry: PositionedGutterAnnotation): string[] {
   const classes = ["docx-gutter-card--annotation"]
   if (entry.annotation.comment) {
@@ -599,6 +616,55 @@ function cardTypeLabel(entry: PositionedGutterAnnotation): string {
 
   const change = entry.annotation.trackedChange
   return change ? changeLabel(change) : m.value.docx.trackedChange.annotation
+}
+
+function cardBadgeLabel(entry: PositionedGutterAnnotation): string {
+  const comment = entry.annotation.comment
+  if (comment) {
+    if (comment.resolved) return m.value.docx.trackedChange.resolved
+    if (comment.parentId !== undefined) return m.value.docx.gutter.reply
+    return m.value.docx.trackedChange.comment
+  }
+
+  const change = entry.annotation.trackedChange
+  switch (change?.kind) {
+    case "insertion":
+      return m.value.docx.trackedChange.inserted
+    case "deletion":
+      return m.value.docx.trackedChange.removed
+    case "move-from":
+      return m.value.docx.trackedChange.movedFrom
+    case "move-to":
+      return m.value.docx.trackedChange.movedTo
+    case "format-change":
+    case "paragraph-format-change":
+    case "table-format-change":
+    case "row-format-change":
+    case "cell-format-change":
+      return m.value.docx.trackedChange.format
+    default:
+      return cardTypeLabel(entry)
+  }
+}
+
+function badgeTone(entry: PositionedGutterAnnotation): string {
+  const comment = entry.annotation.comment
+  if (comment) {
+    return comment.resolved
+      ? "docx-gutter-card-badge--secondary"
+      : "docx-gutter-card-badge--info"
+  }
+
+  switch (entry.annotation.trackedChange?.kind) {
+    case "insertion":
+    case "move-to":
+      return "docx-gutter-card-badge--success"
+    case "deletion":
+    case "move-from":
+      return "docx-gutter-card-badge--error"
+    default:
+      return "docx-gutter-card-badge--warning"
+  }
 }
 
 function gutterBalloonFlag(entry: PositionedGutterAnnotation): string | undefined {
@@ -710,119 +776,226 @@ watch(
      `annotationGutterCardTopPx`; the pane only provides the scrolling frame. */
   position: absolute;
   top: 0;
-  width: 240px;
+  width: 300px;
+  padding-inline: 12px;
   z-index: 8;
 }
 .docx-gutter-card {
-  background: var(--office-card, #f9fafb);
-  border: 0;
-  border-left: 3px solid #d1d5db;
-  border-radius: 4px;
+  background: var(--office-card, #ffffff);
+  border: 1px solid var(--office-border);
+  border-left: 3px solid var(--office-muted-foreground);
+  border-radius: 8px;
   box-sizing: border-box;
+  color: var(--office-card-foreground, var(--office-foreground));
   cursor: pointer;
   font-size: 12px;
-  left: 0;
+  left: 12px;
+  line-height: 1.25;
   margin-bottom: 4px;
+  overflow: hidden;
   padding: 6px 8px;
   position: absolute;
-  right: 0;
+  width: 276px;
+  box-shadow: var(--office-shadow-sm);
+}
+.docx-gutter-card--comment,
+.docx-gutter-card--annotation {
+  height: 120px;
+}
+.docx-gutter-card--insertion,
+.docx-gutter-card--deletion,
+.docx-gutter-card--format,
+.docx-gutter-card--move {
+  height: 72px;
+  padding-block: 5px;
+}
+.docx-gutter-card--host,
+.docx-gutter-card--with-composer {
+  height: auto;
+  min-height: 72px;
 }
 .docx-gutter-card :deep(.office-card__content) {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
   padding: 0;
 }
 .docx-gutter-card:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--office-ring);
   outline-offset: 1px;
 }
 .docx-gutter-card--active {
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.45);
+  /* The reference display cards have no active ring; activation only scrolls
+     the card into view. */
+  box-shadow: var(--office-shadow-sm);
 }
 .docx-gutter-card--insertion {
-  background: #f0fdf4;
-  border-left-color: #22c55e;
+  border-left-color: var(--office-success);
 }
 .docx-gutter-card--deletion {
-  background: #fef2f2;
-  border-left-color: #ef4444;
+  border-left-color: var(--office-destructive);
 }
 .docx-gutter-card--format {
-  background: #eff6ff;
-  border-left-color: #3b82f6;
+  border-left-color: var(--office-info);
 }
 .docx-gutter-card--move {
-  background: #f0fdf4;
-  border-left-color: #70ad47;
+  border-left-color: var(--office-success);
 }
 .docx-gutter-card--comment {
-  background: #fffbeb;
-  border-left-color: #f59e0b;
+  border-left-color: var(--office-warning);
 }
 .docx-gutter-card--resolved {
-  opacity: 0.7;
+  border-left-color: var(--office-muted-foreground);
 }
 .docx-gutter-card-header {
-  align-items: baseline;
+  align-items: flex-start;
   display: flex;
-  gap: 6px;
-  margin-bottom: 2px;
+  flex: none;
+  gap: 8px;
+  justify-content: space-between;
+  min-width: 0;
 }
-.docx-gutter-card-index {
-  border-radius: 999px;
-  color: #ffffff;
-  flex: 0 0 auto;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 14px;
-  min-width: 14px;
-  padding: 0 4px;
-  text-align: center;
-}
-.docx-gutter-card-type {
-  color: #374151;
-  flex: 1 1 auto;
-  font-weight: 600;
-}
-.docx-gutter-card-author {
-  color: #6b7280;
-  flex: 0 0 auto;
+.docx-gutter-card-meta {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  color: var(--office-muted-foreground);
   font-size: 11px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.docx-gutter-card-author,
+.docx-gutter-card-date {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docx-gutter-card-date {
+  margin-top: 1px;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.docx-gutter-card--insertion .docx-gutter-card-meta,
+.docx-gutter-card--deletion .docx-gutter-card-meta,
+.docx-gutter-card--format .docx-gutter-card-meta,
+.docx-gutter-card--move .docx-gutter-card-meta {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 10px;
+}
+
+.docx-gutter-card--insertion .docx-gutter-card-date,
+.docx-gutter-card--deletion .docx-gutter-card-date,
+.docx-gutter-card--format .docx-gutter-card-date,
+.docx-gutter-card--move .docx-gutter-card-date {
+  margin-top: 0;
+  font-size: 9px;
+}
+
+.docx-gutter-card--insertion .docx-gutter-card-text,
+.docx-gutter-card--deletion .docx-gutter-card-text,
+.docx-gutter-card--format .docx-gutter-card-text,
+.docx-gutter-card--move .docx-gutter-card-text {
+  line-height: 1.2;
+}
+.docx-gutter-card-badge {
+  max-width: 92px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--office-border);
+  border-radius: var(--office-radius-full);
+  padding: 0 6px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docx-gutter-card-badge--secondary {
+  background: var(--office-muted);
+  color: var(--office-muted-foreground);
+}
+.docx-gutter-card-badge--info {
+  background: color-mix(in oklab, var(--office-info) 10%, transparent);
+  color: var(--office-info);
+  border-color: color-mix(in oklab, var(--office-info) 22%, transparent);
+}
+.docx-gutter-card-badge--success {
+  background: color-mix(in oklab, var(--office-success) 10%, transparent);
+  color: var(--office-success);
+  border-color: color-mix(in oklab, var(--office-success) 22%, transparent);
+}
+.docx-gutter-card-badge--error {
+  background: color-mix(in oklab, var(--office-destructive) 10%, transparent);
+  color: var(--office-destructive);
+  border-color: color-mix(in oklab, var(--office-destructive) 22%, transparent);
+}
+.docx-gutter-card-badge--warning {
+  background: color-mix(in oklab, var(--office-warning) 12%, transparent);
+  color: var(--office-warning);
+  border-color: color-mix(in oklab, var(--office-warning) 24%, transparent);
+}
+.docx-gutter-card-anchor {
+  flex: none;
+  overflow: hidden;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--office-muted) 75%, transparent);
+  padding: 1px 8px;
+  color: var(--office-muted-foreground);
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .docx-gutter-card-text {
-  color: #4b5563;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--office-card-foreground, var(--office-foreground));
+  font-size: 12px;
+  line-height: 1.35;
   white-space: pre-wrap;
   word-break: break-word;
 }
 .docx-gutter-card-actions {
   display: flex;
-  gap: 4px;
-  margin-top: 6px;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: auto;
 }
 .docx-gutter-card-action {
-  background: #ffffff;
-  border: 1px solid #d1d5db;
-  border-radius: 3px;
-  color: #374151;
+  height: 18px;
+  border: 1px solid var(--office-border);
+  border-radius: 4px;
+  background: var(--office-background);
+  color: var(--office-foreground);
   cursor: pointer;
-  font-size: 11px;
-  line-height: 1.4;
-  padding: 1px 6px;
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 16px;
+  padding: 0 5px;
 }
 .docx-gutter-card-action--accept:hover {
-  background: #ecfdf5;
-  border-color: #22c55e;
+  background: color-mix(in oklab, var(--office-success) 12%, transparent);
+  border-color: var(--office-success);
 }
-.docx-gutter-card-action--reject:hover {
-  background: #fef2f2;
-  border-color: #ef4444;
+.docx-gutter-card-action--reject:hover,
+.docx-gutter-card-action--comment:hover {
+  background: var(--office-accent);
+  border-color: var(--office-muted-foreground);
 }
 .docx-gutter-card-action:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--office-ring);
   outline-offset: 1px;
 }
 .docx-gutter-card-resolved {
-  color: #22c55e;
-  font-size: 11px;
-  margin-top: 4px;
+  display: none;
 }
 .docx-gutter-card--composer {
   cursor: default;
@@ -830,12 +1003,12 @@ watch(
   z-index: 1;
 }
 .docx-gutter-card-composer {
-  border-top: 1px dashed #d1d5db;
+  border-top: 1px dashed var(--office-border);
   margin-top: 6px;
   padding-top: 6px;
 }
 .docx-gutter-card-composer-title {
-  color: #374151;
+  color: var(--office-foreground);
   font-weight: 600;
   margin-bottom: 4px;
 }
@@ -848,26 +1021,18 @@ watch(
   resize: vertical;
   width: 100%;
 }
-.docx-gutter-card-action--comment:hover {
-  background: #fffbeb;
-  border-color: #f59e0b;
-}
-.docx-gutter-card-date {
-  color: #9ca3af;
-  font-size: 10px;
-  margin-top: 2px;
-}
+
 
 /* Drawer mode: an overlay that slides over the paper's right edge. The pane is
    counter-scaled by `annotationGutterDrawerPaneStyle`, so these sizes are
    screen px at every zoom level. */
 .docx-tracked-change-gutter--drawer {
-  background: rgba(255, 255, 255, 0.97);
-  border-left: 1px solid #e5e7eb;
-  box-shadow: -4px 0 16px rgba(15, 23, 42, 0.12);
+  background: color-mix(in srgb, var(--office-background) 97%, transparent);
+  border-left: 1px solid var(--office-border);
+  box-shadow: -4px 0 16px color-mix(in srgb, black 12%, transparent);
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 28px 8px 8px 6px;
+  padding: 28px 12px 8px;
   pointer-events: auto;
 }
 .docx-tracked-change-gutter--drawer-closed {
@@ -879,14 +1044,15 @@ watch(
 }
 .docx-gutter-drawer-tab {
   align-items: center;
-  background: #1f2937;
+  background: var(--office-foreground);
   border: none;
-  border-radius: 4px 0 0 4px;
-  color: #ffffff;
+  border-radius: var(--office-radius-sm) 0 0 var(--office-radius-sm);
+  color: var(--office-background);
   cursor: pointer;
+  margin-inline-end: -12px;
   display: flex;
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--office-text-xs);
   gap: 4px;
   justify-content: center;
   padding: 4px 6px;
@@ -896,10 +1062,10 @@ watch(
   z-index: 2;
 }
 .docx-gutter-drawer-tab:hover {
-  background: #374151;
+  opacity: 0.88;
 }
 .docx-gutter-drawer-tab:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--office-ring);
   outline-offset: 1px;
 }
 .docx-gutter-drawer-tab-count {
