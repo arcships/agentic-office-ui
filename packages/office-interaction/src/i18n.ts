@@ -1982,6 +1982,7 @@ export interface OfficeMessages {
       galleryView: string
       sort: string
       sortName: string
+      sortKind: string
       sortDate: string
       sortSize: string
       ascending: string
@@ -3831,7 +3832,8 @@ export const officeMessagesEn: OfficeMessages = {
       galleryView: "Gallery view",
       sort: "Sort",
       sortName: "Name",
-      sortDate: "Date Modified",
+      sortKind: "Kind",
+      sortDate: "Date modified",
       sortSize: "Size",
       ascending: "Ascending",
       descending: "Descending",
@@ -5644,6 +5646,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       galleryView: "画廊视图",
       sort: "排序",
       sortName: "名称",
+      sortKind: "种类",
       sortDate: "修改日期",
       sortSize: "大小",
       ascending: "升序",

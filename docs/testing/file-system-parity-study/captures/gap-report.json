@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T11:07:55.430Z",
+  "generatedAt": "2026-12-01T11:40:28.729Z",
   "rows": [
     {
       "state": "icons",
@@ -37,7 +37,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00555501
+      "changedPixelRatio": 0.00552064
     },
     {
       "state": "columns",
@@ -75,7 +75,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00678784
+      "changedPixelRatio": 0.00600496
     },
     {
       "state": "list-folder",
@@ -208,7 +208,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00405877
+      "changedPixelRatio": 0.00562129
     },
     {
       "state": "empty",
@@ -265,7 +265,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00715657
+      "changedPixelRatio": 0.00719689
     },
     {
       "state": "columns",
@@ -303,7 +303,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0127796
+      "changedPixelRatio": 0.012093
     },
     {
       "state": "list-folder",
@@ -436,7 +436,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.00638303
+      "changedPixelRatio": 0.00777853
     },
     {
       "state": "empty",
@@ -493,7 +493,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0129509
+      "changedPixelRatio": 0.0128222
     },
     {
       "state": "columns",
@@ -531,7 +531,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0102706
+      "changedPixelRatio": 0.00752789
     },
     {
       "state": "list-folder",
@@ -550,7 +550,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0126063
+      "changedPixelRatio": 0.0126015
     },
     {
       "state": "list-expanded",
@@ -569,7 +569,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0158511
+      "changedPixelRatio": 0.015843
     },
     {
       "state": "selection",
@@ -664,7 +664,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0150255
+      "changedPixelRatio": 0.0129587
     },
     {
       "state": "empty",
@@ -721,7 +721,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0171463
+      "changedPixelRatio": 0.0172799
     },
     {
       "state": "columns",
@@ -759,7 +759,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0262753
+      "changedPixelRatio": 0.0238522
     },
     {
       "state": "list-folder",
@@ -778,7 +778,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0161725
+      "changedPixelRatio": 0.0161677
     },
     {
       "state": "list-expanded",
@@ -797,7 +797,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0219068
+      "changedPixelRatio": 0.0218992
     },
     {
       "state": "selection",
@@ -892,7 +892,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0291022
+      "changedPixelRatio": 0.0191451
     },
     {
       "state": "empty",
@@ -949,7 +949,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0129509
+      "changedPixelRatio": 0.0129423
     },
     {
       "state": "columns",
@@ -987,7 +987,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0102706
+      "changedPixelRatio": 0.00902545
     },
     {
       "state": "list-folder",
@@ -1006,7 +1006,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0126063
+      "changedPixelRatio": 0.0126015
     },
     {
       "state": "list-expanded",
@@ -1025,7 +1025,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0158511
+      "changedPixelRatio": 0.015843
     },
     {
       "state": "selection",
@@ -1120,7 +1120,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0150255
+      "changedPixelRatio": 0.0167238
     },
     {
       "state": "empty",
@@ -1177,7 +1177,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0171463
+      "changedPixelRatio": 0.0171383
     },
     {
       "state": "columns",
@@ -1215,7 +1215,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0262753
+      "changedPixelRatio": 0.0253674
     },
     {
       "state": "list-folder",
@@ -1234,7 +1234,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0161725
+      "changedPixelRatio": 0.0161677
     },
     {
       "state": "list-expanded",
@@ -1253,7 +1253,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0219068
+      "changedPixelRatio": 0.0218992
     },
     {
       "state": "selection",
@@ -1348,7 +1348,7 @@
         "height": 480
       },
       "sameSize": true,
-      "changedPixelRatio": 0.0291022
+      "changedPixelRatio": 0.0285625
     },
     {
       "state": "empty",

@@ -21,8 +21,8 @@ Branch `feat/300-file-system`, worktree `/tmp/b300`, base `40391fee`.
 `tools/file-system-parity` captures icons/list/columns/gallery, folder
 navigation, expansion, selection, gallery-folder, search, filter, sort and empty
 at 1440/390/touch light/dark. All paired captures are same-size; default icons
-~0.28% desktop / ~0.71% mobile, other views ~0.3–1.6%; worst paired state is
-the 390 dark sort popover at ~2.9%.
+~0.28% desktop / ~0.71% mobile, other views ~0.3–1.7%; worst paired state is
+the 390 touch-dark sort popover at ~2.9%.
 
 ## Verification
 

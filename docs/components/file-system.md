@@ -73,7 +73,7 @@ PPTX 先 fetch 为 ArrayBuffer；XLSX 用 `useXlsxViewerController` + `XlsxViewe
 ## 5. 上游没有的能力
 
 在 pinned 源码中检索确认：**没有 rename、new folder/file、delete、drag/drop，
-也没有调用 DocumentPreviewCard 的 hover preview**。这些不加入默认 UI，避免
+也没有调用 DocumentPreviewCard 的 hover preview card；gallery/columns 只有页码 pager**。这些不加入默认 UI，避免
 制造与参考不同的控件；宿主写操作继续通过自己的工具栏/事件完成。
 
 ## 6. 与上游的差异

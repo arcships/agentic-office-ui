@@ -23,7 +23,7 @@ selection/open events.
   `preview({ item, url })` slot. The default dialog shows the file card; hosts
   mount PDF/DOCX/PPTX/XLSX viewers. `FileSystemPage` demonstrates the four
   viewer integration with `FileSystemPreviewHost.vue`.
-- Upstream has **no rename/new/delete/drag/drop or hover preview card** in this
+- Upstream has **no rename/new/delete/drag/drop or hover preview card** (gallery/columns do have a page pager) in this
   pinned file (verified by corpus search). Those commands are not invented for
   the default surface; only the actual toolbar/view/selection/filter behavior is
   reproduced.

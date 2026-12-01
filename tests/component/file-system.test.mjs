@@ -261,13 +261,13 @@ test("sort menu changes name order and direction", async () => {
     click(size);
     await flush();
     assert.equal(rowFor("sheet").getAttribute("data-item-id"), "sheet");
-    assert.equal(allBySlot("file-system-item")[0].getAttribute("data-item-id"), "archive");
+    assert.equal(allBySlot("file-system-item")[0].getAttribute("data-item-id"), "alpha");
     click(document.querySelector('button[aria-label="Sort"]'));
     await flush();
     const sizeAgain = [...document.querySelectorAll(".fs-sort-menu .fs-menu-item")].find((node) => node.textContent.trim() === "Size");
     click(sizeAgain);
     await flush();
-    assert.equal(allBySlot("file-system-item")[0].getAttribute("data-item-id"), "alpha");
+    assert.equal(allBySlot("file-system-item")[0].getAttribute("data-item-id"), "archive");
   } finally { await mounted.cleanup(); }
 });
 

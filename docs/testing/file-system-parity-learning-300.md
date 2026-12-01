@@ -24,7 +24,7 @@ Status: **implemented in #300**.
 3. Columns is a 240px Finder trail with an optional file information pane.
 4. Gallery is a 296×288 stage plus 240px info pane and an 80px strip.
 5. Upstream search/filter alter the folder tree with hide-non-matches semantics.
-6. No rename/new/delete/drag/drop/hover-preview commands exist in the pinned
+6. No rename/new/delete/drag/drop/hover-preview-card commands exist (page pager does) in the pinned
    source despite the issue prose.
 7. Four previews are lazy React viewer imports inside the dialog; product Vue
    cannot import viewer packages from `vue-ui` without a cycle.

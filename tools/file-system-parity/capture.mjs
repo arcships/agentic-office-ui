@@ -47,7 +47,8 @@ async function apply(page,state){
     const filter=page.locator('button[aria-label=Filter]').first();if(await filter.count()){await filter.click();await page.waitForTimeout(300);}
   }
   if(state==="sort-open"){
-    const sort=page.locator('button[aria-label=Sort]').first();if(await sort.count()){await sort.click();await page.waitForTimeout(300);}
+    const sort=page.locator('button[aria-label="Sort by"], button[aria-label="Sort"]').first();
+    if(await sort.count()){await sort.click();await page.waitForTimeout(350);}
   }
 }
 async function capture(page,app,viewport,theme,state){

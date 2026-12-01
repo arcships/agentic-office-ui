@@ -8,9 +8,16 @@ const extension = computed(() => fileSystemExtension(props.name).toUpperCase())
 
 <template>
   <span class="fs-file-icon" aria-hidden="true">
-    <svg viewBox="0 0 64 80" focusable="false">
-      <path d="M8 2h32l16 16v60H8z" fill="#d4d4d4" />
-      <path d="M40 2v16h16" fill="#a8a8a8" />
+    <svg viewBox="0 0 16 16" focusable="false">
+      <path
+        d="M8 1v3a3 3 0 0 0 3 3h3v5.5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 12.5v-9A2.5 2.5 0 0 1 4.5 1z"
+        fill="currentColor"
+        opacity=".4"
+      />
+      <path
+        d="M9.5 1a.5.5 0 0 1 .354.146l4 4A.5.5 0 0 1 14 5.5V6h-3a2 2 0 0 1-2-2V1z"
+        fill="currentColor"
+      />
     </svg>
     <span v-if="extension && !props.compact" class="fs-file-icon__ext">{{ extension }}</span>
   </span>

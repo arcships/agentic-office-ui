@@ -16,6 +16,7 @@ import {
   LayoutThreeColumnIcon,
   LeftToRightListBulletIcon,
   Search01Icon,
+  Tick02Icon,
 } from "@hugeicons/core-free-icons"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 import { HugeIcon } from "./HugeIcon"
@@ -56,7 +57,7 @@ const emit = defineEmits<{
   "delete-item": [item: FileSystemItem]
 }>()
 
-type SortKey = "name" | "date" | "size"
+type SortKey = "name" | "kind" | "dateCreated" | "date" | "size"
 const fileTypeIcon = File01Icon
 const CalendarIcon = Calendar03Icon
 const VIEW_OPTIONS = [
@@ -146,12 +147,21 @@ const visibleEntries = computed(() => {
     list = [...list].sort((a, b) => nameCompare(a.item, b.item))
   }
   const direction = sortAscending.value ? 1 : -1
-  if (sortKey.value === "date") {
+  if (sortKey.value === "date" || sortKey.value === "dateCreated") {
+    const field = sortKey.value === "date" ? "updatedAt" : "createdAt"
     list = [...list].sort((a, b) =>
-      direction * ((a.item.updatedAt ?? "").localeCompare(b.item.updatedAt ?? "")),
+      direction * ((a.item[field] ?? "").localeCompare(b.item[field] ?? "")),
     )
   } else if (sortKey.value === "size") {
-    list = [...list].sort((a, b) => direction * ((a.item.size ?? 0) - (b.item.size ?? 0)))
+    list = [...list].sort((a, b) => {
+      const aSize = a.item.kind === "file" ? (a.item.size ?? 0) : -1
+      const bSize = b.item.kind === "file" ? (b.item.size ?? 0) : -1
+      return direction * (aSize - bSize)
+    })
+  } else if (sortKey.value === "kind") {
+    list = [...list].sort((a, b) =>
+      direction * typeLabel(a.item).localeCompare(typeLabel(b.item), "en", { sensitivity: "base" }),
+    )
   } else if (!sortAscending.value) {
     list = [...list].reverse()
   }
@@ -279,11 +289,15 @@ function toggleFolder(item: FileSystemItem): void {
   expandedFolders.value = next
 }
 
+function defaultSortDirection(key: SortKey): boolean {
+  return key === "date" || key === "dateCreated" || key === "size" ? false : true
+}
+
 function setSort(key: SortKey): void {
   if (sortKey.value === key) sortAscending.value = !sortAscending.value
   else {
     sortKey.value = key
-    sortAscending.value = true
+    sortAscending.value = defaultSortDirection(key)
   }
   sortOpen.value = false
 }
@@ -291,9 +305,13 @@ function setSort(key: SortKey): void {
 const sortLabel = computed(() =>
   sortKey.value === "date"
     ? copy.value.sortDate
-    : sortKey.value === "size"
-      ? copy.value.sortSize
-      : copy.value.sortName,
+    : sortKey.value === "dateCreated"
+      ? copy.value.dateCreated
+      : sortKey.value === "kind"
+        ? copy.value.sortKind
+        : sortKey.value === "size"
+          ? copy.value.sortSize
+          : copy.value.sortName,
 )
 
 function openFilter(): void {
@@ -520,9 +538,26 @@ defineExpose({
             <HugeIcon :icon="ArrowDown01Icon" :size="14" />
           </button>
           <div v-if="sortOpen" class="fs-popover fs-sort-menu">
-            <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'name' }]" @click="setSort('name')">{{ copy.sortName }}</button>
-            <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'date' }]" @click="setSort('date')">{{ copy.sortDate }}</button>
-            <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'size' }]" @click="setSort('size')">{{ copy.sortSize }}</button>
+            <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'name' }]" @click="setSort('name')">
+              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'name' }" />
+              {{ copy.sortName }}
+            </button>
+            <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'kind' }]" @click="setSort('kind')">
+              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'kind' }" />
+              {{ copy.sortKind }}
+            </button>
+            <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'dateCreated' }]" @click="setSort('dateCreated')">
+              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'dateCreated' }" />
+              {{ copy.dateCreated }}
+            </button>
+            <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'date' }]" @click="setSort('date')">
+              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'date' }" />
+              {{ copy.sortDate }}
+            </button>
+            <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'size' }]" @click="setSort('size')">
+              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'size' }" />
+              {{ copy.sortSize }}
+            </button>
           </div>
         </div>
         <div class="fs-menu-wrap fs-filter-wrap">
@@ -876,7 +911,11 @@ defineExpose({
   box-shadow: var(--office-shadow-md);
 }
 .fs-sort-menu {
+  min-inline-size: 152px;
   inset-inline-end: 0;
+}
+.fs-sort-menu .is-hidden {
+  visibility: hidden;
 }
 .fs-filter-menu {
   inset-inline-end: 0;
@@ -1112,6 +1151,14 @@ defineExpose({
 .fs-list__date,
 .fs-list__size {
   color: var(--office-muted-foreground);
+  text-align: start;
+}
+
+.fs-list__date {
+  padding-inline: 0;
+}
+
+.fs-list__size {
   padding-inline: 12px;
   text-align: end;
 }
@@ -1251,7 +1298,16 @@ defineExpose({
 }
 .fs-gallery__file {
   inline-size: 74px;
+  block-size: auto;
+}
+
+.fs-gallery__file :deep(svg) {
+  inline-size: 74px;
   block-size: 95px;
+}
+
+.fs-gallery__file :deep(.fs-file-icon__ext) {
+  font-size: var(--office-text-xs);
 }
 .fs-gallery__image {
   max-inline-size: 100%;
