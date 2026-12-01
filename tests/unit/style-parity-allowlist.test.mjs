@@ -501,10 +501,10 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   // #283 added the focused-tooltip shadow and derived-radius literals; #287
   // adds the PDF editor focus/popover/dialog shadow and popover radius; #298
   // adds the upstream CSV state typography, radii and search ring.
-  assert.equal(validation.entries.length, 15);
+  assert.equal(validation.entries.length, 19);
   assert.equal(
     validation.entries.reduce((total, entry) => total + entry.count, 0),
-    74,
+    104,
   );
   for (const entry of validation.entries) {
     assert.ok(entry.file.startsWith("packages/"), `${entry.id} must name component CSS`);
@@ -527,6 +527,10 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
       "pptx-viewer-toolbar-ring-shadow",
       "pptx-viewer-toolbar-tooltip-radius",
       "pptx-viewer-toolbar-tooltip-shadow",
+      "schema-builder-drag-shadow",
+      "schema-builder-radius",
+      "schema-builder-transition",
+      "schema-builder-typography",
       "xlsx-formula-fx-dark-surface",
       "xlsx-formula-group-dark-bottom-border",
       "xlsx-formula-group-dark-top-border",

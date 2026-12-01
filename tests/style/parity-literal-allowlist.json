@@ -211,6 +211,62 @@
       "issue": "#298",
       "reviewBy": "2027-06-01",
       "source": "upstream"
+    },
+    {
+      "file": "packages/vue-ui/src/styles/schema-builder.css",
+      "rule": "declaration-property-unit-disallowed-list",
+      "upstreamPath": "apps/v4/components/extend/schema-builder.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#299",
+      "reviewBy": "2027-06-01",
+      "source": "upstream",
+      "id": "schema-builder-typography",
+      "property": "font-size",
+      "value": "px",
+      "count": 18,
+      "reason": "The upstream table/tab/badge/JSON typography uses text-sm/text-xs and the pierre code font sizes (14px/12px/12.8px); these DOM values are the measured reference."
+    },
+    {
+      "file": "packages/vue-ui/src/styles/schema-builder.css",
+      "rule": "declaration-property-unit-disallowed-list",
+      "upstreamPath": "apps/v4/components/extend/schema-builder.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#299",
+      "reviewBy": "2027-06-01",
+      "source": "upstream",
+      "id": "schema-builder-radius",
+      "property": "border-radius",
+      "value": "px",
+      "count": 10,
+      "reason": "The upstream table, type badge, tab pill, drag handle and popover use rounded-md/lg/full (6/8/10/999px); the office radius scale does not expose every derived value."
+    },
+    {
+      "file": "packages/vue-ui/src/styles/schema-builder.css",
+      "rule": "declaration-property-unit-disallowed-list",
+      "upstreamPath": "apps/v4/components/extend/schema-builder.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#299",
+      "reviewBy": "2027-06-01",
+      "source": "upstream",
+      "id": "schema-builder-drag-shadow",
+      "property": "box-shadow",
+      "value": "px",
+      "count": 1,
+      "reason": "The row drag handle reproduces the upstream shadow-sm around a 20px floating grip button."
+    },
+    {
+      "file": "packages/vue-ui/src/styles/schema-builder.css",
+      "rule": "declaration-property-unit-disallowed-list",
+      "upstreamPath": "apps/v4/components/extend/schema-builder.tsx",
+      "upstreamCommit": "70fe70c6f1e1eee53954c6923f3d9f583557a57e",
+      "issue": "#299",
+      "reviewBy": "2027-06-01",
+      "source": "upstream",
+      "id": "schema-builder-transition",
+      "property": "transition",
+      "value": "ms",
+      "count": 1,
+      "reason": "The nested chevron uses the upstream 180ms rotate transition for the collapsible editor."
     }
   ]
 }

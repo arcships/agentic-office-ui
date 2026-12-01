@@ -8,6 +8,7 @@ import "./print.css"
 import "./styles/ui.css"
 import "./styles/chrome.css"
 import "./styles/csv.css"
+import "./styles/schema-builder.css"
 
 // Signature pad
 export { default as SignaturePad } from "./components/SignaturePad.vue"

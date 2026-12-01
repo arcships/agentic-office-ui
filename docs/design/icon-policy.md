@@ -25,7 +25,7 @@ viewer chrome 与上游 Extend 参考页做 0px 像素对照，`PdfViewerToolbar
 | C. 单一 Lucide | viewer chrome 放弃厂商字形，接受图标 delta | 与 0.8 的像素目标冲突，会让已归档的 parity 基线全部失效 |
 
 关键约束：**例外是文件级的，不是目录级的，也不是“第二个默认”**。新增文件默认拿不到
-Hugeicons；要拿，必须像现有 18 个文件一样，在 ledger 里写清 parity surface、上游快照、
+Hugeicons；要拿，必须像现有 23 个文件一样，在 ledger 里写清 parity surface、上游快照、
 owner issue 和复核日期。
 
 ## 2. 两条轨道
@@ -65,19 +65,24 @@ owner issue 和复核日期。
 `XlsxRibbon` 另有 `xlsx-office-chrome` 测试断言 29 个 Hugeicons 字形；`XlsxEditorRibbon` 是 #242
 的 lean editor 组合，复用同一批上游字形。
 
-### 3.2 Extend 对齐组件（extend-parity，7 个文件）
+### 3.2 Extend 对齐组件（extend-parity，12 个文件）
 
 | 文件 | parity surface | 上游快照 | issue |
 |---|---|---|---|
 | `packages/vue-ui/src/components/FileUpload.vue` | `file-upload` | `tools/extend-reference/src/vendor/extend/file-upload.tsx` | #163 |
 | `packages/vue-ui/src/components/BoundingBoxCitations.vue` | `bounding-box-citations` | `tools/extend-reference/src/vendor/extend/bounding-box-citations.tsx` | #164 |
 | `packages/vue-ui/src/components/CsvViewer.vue` | `csv-viewer` | `tools/extend-reference/src/upstream/components/extend/csv-viewer.tsx` | #298 |
+| `packages/vue-ui/src/components/SchemaBuilder.vue` | `schema-builder` | `tools/extend-reference/src/upstream/components/extend/schema-builder.tsx` | #299 |
+| `packages/vue-ui/src/components/SchemaBuilderTable.vue` | `schema-builder` | `tools/extend-reference/src/upstream/components/extend/schema-builder.tsx` | #299 |
+| `packages/vue-ui/src/components/SchemaBuilderTypeBadge.vue` | `schema-builder` | `tools/extend-reference/src/upstream/components/extend/schema-builder.tsx` | #299 |
+| `packages/vue-ui/src/components/SchemaBuilderEnumEditor.vue` | `schema-builder` | `tools/extend-reference/src/upstream/components/extend/schema-builder.tsx` | #299 |
+| `packages/vue-ui/src/components/SchemaBuilderTypeMenu.vue` | `schema-builder` | `tools/extend-reference/src/upstream/components/extend/schema-builder.tsx` | #299 |
 | `packages/vue-ui/src/components/LayoutBlocks.vue` | `layout-blocks` | `tools/extend-reference/src/vendor/extend/layout-blocks-panel.tsx` | #164 |
 | `packages/vue-ui/src/components/DocumentSplits.vue` | `document-splits` | `tools/extend-reference/src/vendor/extend/document-splits.tsx` | #164 |
 | `packages/vue-ui/src/components/SignaturePad.vue` | `e-signature` | `tools/extend-reference/src/vendor/extend/signature-fields.tsx` | #164 |
 | `packages/vue-ui/src/components/ESignatureFields.vue` | `e-signature` | `tools/extend-reference/src/vendor/extend/signature-fields.tsx` | #164 |
 
-理由同上：这 7 个组件是 Extend 组件的 Vue 重写，#163/#164 的像素 case（file 组件 19 个
+理由同上：这 12 个组件是 Extend 组件的 Vue 重写，#163/#164 的像素 case（file 组件 19 个
 `pass-with-AA`、document blocks 232/232）都建立在同一份 icon data 上；本批不重写它们。
 
 ### 3.3 默认轨道的直连（default-adapter，2 个文件）

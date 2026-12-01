@@ -29,6 +29,7 @@
 | [design/xlsx-office-chrome-migration.md](design/xlsx-office-chrome-migration.md) | XLSX viewer/authoring 的 toolbar、ribbon、菜单、对话框、状态栏迁移到共享 chrome 的接法与已知差异（#160） |
 | [design/xlsx-page-setup-reference.md](design/xlsx-page-setup-reference.md) | XLSX 页面设置参考：Excel 对话框四选项卡、0.8 采用子集、未做项的产品理由与交互验收（#171） |
 | [testing/csv-parity-study/README.md](testing/csv-parity-study/README.md) | CSV viewer Glide canvas 1:1 路径、204 状态矩阵、spec 与 residual unknowns（#298） |
+| [testing/schema-parity-study/README.md](testing/schema-parity-study/README.md) | SchemaBuilder Form/JSON 表、enum/array、native drag、pierre JSON 与状态矩阵（#299） |
 | [design/csv-viewer-adr.md](design/csv-viewer-adr.md) | CSV 独立 block 的 A/B/C 决策、API、与 Glide 上游的精确视觉差异和后续边界（#178） |
 | [design/viewer-editor-architecture.md](design/viewer-editor-architecture.md) | PDF/DOCX/XLSX/PPTX/CSV/FileSystem/SchemaBuilder 的上游组件树、包边界、层映射、参考可行性分类与 L1/L2 验收计划（#185） |
 | [design/pdf-editor-route-parity-250.md](design/pdf-editor-route-parity-250.md) | `/pdf-editor` 参考/产品路由安装、默认 chrome 清单、四组 L2 指标与已分类环境差异（#250） |

@@ -453,9 +453,29 @@ export interface FileSystemProps {
   className?: string
 }
 
-export type SchemaBuilderFieldType = "string" | "number" | "boolean" | "object" | "array"
+export type SchemaBuilderScalarType =
+  | "string"
+  | "number"
+  | "integer"
+  | "boolean"
+  | "null"
 
-export type SchemaBuilderArrayItemType = "string" | "number" | "boolean" | "object"
+export type SchemaBuilderFieldType =
+  | SchemaBuilderScalarType
+  | "object"
+  | "array"
+  | "enum"
+
+export type SchemaBuilderArrayItemType =
+  | Exclude<SchemaBuilderScalarType, "null">
+  | "object"
+  | "enum"
+
+export interface SchemaBuilderEnumValue {
+  id: string
+  value: string
+  description: string
+}
 
 /** One extraction field. Nested `properties` describe objects and array items. */
 export interface SchemaBuilderField {
@@ -471,6 +491,10 @@ export interface SchemaBuilderField {
   properties?: SchemaBuilderField[]
   /** Element type for `type: "array"`. Defaults to `string`. */
   itemType?: SchemaBuilderArrayItemType
+  /** Values for `type: "enum"`. */
+  enumValues?: SchemaBuilderEnumValue[]
+  /** Values when `type: "array"` and `itemType: "enum"`. */
+  itemEnumValues?: SchemaBuilderEnumValue[]
 }
 
 export interface SchemaBuilderSchema {

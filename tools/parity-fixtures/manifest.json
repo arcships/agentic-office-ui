@@ -1397,6 +1397,27 @@
       "core": false,
       "gateStatus": "pending",
       "gatePendingIssue": "#301"
+    },
+    {
+      "id": "schema-builder",
+      "title": "SchemaBuilder",
+      "referenceComponent": "tools/extend-reference/src/upstream/components/extend/schema-builder.tsx (pinned SchemaBuilderPanel)",
+      "subjectComponent": "packages/vue-ui/src/components/SchemaBuilder.vue",
+      "subjectStatus": "available",
+      "referenceStatus": "fixtures-only",
+      "cellWidth": 1200,
+      "notes": "#299 uses the dedicated tools/schema-parity reference/subject matrix because drag/diff worker behavior is not an L1 chip. Form/JSON tabs, enum/null/integer/object/array editors, native pointer+keyboard drag and pierre JSON view are covered there; L2 route consolidation remains #301.",
+      "states": [
+        {
+          "id": "default",
+          "label": "default",
+          "matrixState": "default",
+          "interaction": { "type": "none" }
+        }
+      ],
+      "core": false,
+      "gateStatus": "pending",
+      "gatePendingIssue": "#301"
     }
   ],
   "coreSubset": {
