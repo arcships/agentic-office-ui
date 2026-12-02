@@ -100,13 +100,18 @@ Run `46826330577` after the split:
 | Component suite (1/4) | PASS | 7m00s | fresh runner/cgroup; no OOM |
 | Component suite (4/4) | PASS | 5m39s | fresh runner/cgroup; no OOM |
 | Component suite (2/4) | FAIL | 4m13s | known `i18n-source` DOCX assertion (`DocxParagraphHost.vue` aria-label), not a memory kill |
-| Component suite (3/4) | FAIL | 5m48s | logs unavailable from the Actions blob endpoint; local shard 3 reproduces the pre-existing missing `duke_sheets_wasm.js` issue |
+| Component suite (3/4) | FAIL | 5m48s | pre-fix missing `duke_sheets_wasm.js`; fixed in the follow-up commit below |
 | Build, test and package | SKIPPED | — | correctly gated on the component matrix |
 
 The memory probe reported `component-2` at 8.4s with peak RSS 542MB and cgroup 3.0GB before the
 i18n assertion; it did not report an OOM signal. The shard runs that reached the end passed,
 and the unit self-test completes.
 
-The two non-memory failures are outside this issue and are not modified here: the current master
-contains a DOCX #336/#337 i18n assertion and the local checkout lacks the generated
-`duke_sheets_wasm.js` asset. They must be resolved separately before the PR can be green.
+The remaining non-memory failure is outside this issue and is not modified here: the current
+master contains a DOCX #336/#337 i18n assertion in `DocxParagraphHost.vue`. It must be resolved
+separately before the PR can be green.
+
+The shard-3 failure was the stale test import, not the runner. `xlsx-data-validation.test.mjs`
+now resolves `@arcships/duke-sheets-wasm` and its exported wasm subpath through
+`requireFromXlsxCore.resolve(...)`, matching the #318 `dist/` package layout. Local shard 3/4
+then passed: 50 tests, including the WASM validation/protection case.

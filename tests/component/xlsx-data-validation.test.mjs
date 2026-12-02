@@ -237,10 +237,10 @@ test("sheet protection parsing exposes enabled flags", () => {
 
 test("WASM worksheet validation and protection records are parsed", async () => {
   const wasmModule = await import(
-    pathToFileURL(path.join(ROOT, "packages/xlsx-core/node_modules/@arcships/duke-sheets-wasm/duke_sheets_wasm.js")).href
+    pathToFileURL(requireFromXlsxCore.resolve("@arcships/duke-sheets-wasm")).href
   );
   const wasmBytes = readFileSync(
-    path.join(ROOT, "packages/xlsx-core/node_modules/@arcships/duke-sheets-wasm/duke_sheets_wasm_bg.wasm"),
+    requireFromXlsxCore.resolve("@arcships/duke-sheets-wasm/duke_sheets_wasm_bg.wasm"),
   );
   await wasmModule.default({ module_or_path: new Uint8Array(wasmBytes) });
   const workbook = wasmModule.Workbook.fromBytes(createValidationWorkbookBytes());
