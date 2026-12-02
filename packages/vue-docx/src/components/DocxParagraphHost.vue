@@ -64,6 +64,8 @@
         @keyup="onKeyup"
         @select="onMirrorSelection"
         @blur="onMirrorBlur"
+        @compositionstart="onCompositionStart"
+        @compositionend="onCompositionEnd"
       />
     </Teleport>
   </div>
@@ -120,6 +122,8 @@ const props = withDefaults(
      * contenteditable.
      */
     inputSurface?: "contenteditable" | "mirror"
+    /** Page zoom factor; the teleported overlay re-measures when it changes. */
+    zoomFactor?: number
     documentTheme?: DocxDocumentTheme
     controller?: DocxEditorController
     numberingLabel?: string | ParagraphNumberingLabel
@@ -204,18 +208,27 @@ const mirrorEl = ref<HTMLTextAreaElement | undefined>()
 const mirrorActive = ref(false)
 const mirrorInput = computed(() => props.editable && props.inputSurface === "mirror")
 const mirrorValue = computed(() => paragraphText(displayParagraph.value))
-const mirrorStyle = computed<Record<string, string>>(() => {
+const mirrorRect = ref<{ top: number; left: number; width: number; height: number }>()
+
+function measureMirrorRect(): void {
   const rect = paragraphEl.value?.getBoundingClientRect()
-  const top = rect ? `${rect.top}px` : "0px"
-  const left = rect ? `${rect.left}px` : "0px"
-  const width = rect ? `${rect.width}px` : "100%"
-  const height = rect ? `${rect.height}px` : "1em"
+  if (!rect) return
+  mirrorRect.value = {
+    top: rect.top,
+    left: rect.left,
+    width: rect.width,
+    height: rect.height,
+  }
+}
+
+const mirrorStyle = computed<Record<string, string>>(() => {
+  const rect = mirrorRect.value
   return {
     position: "fixed",
-    top,
-    left,
-    width,
-    height,
+    top: `${rect?.top ?? 0}px`,
+    left: `${rect?.left ?? 0}px`,
+    width: `${rect?.width ?? 0}px`,
+    height: `${rect?.height ?? 0}px`,
     margin: "0",
     padding: "inherit",
     border: "0",
@@ -232,6 +245,42 @@ const mirrorStyle = computed<Record<string, string>>(() => {
     zIndex: "30",
   }
 })
+
+/**
+ * Keep the overlay glued to the paragraph while the reader scrolls, resizes,
+ * zooms or the document re-renders. The overlay lives on `<body>` (teleported),
+ * so it cannot inherit the paragraph's own position.
+ */
+function trackMirrorRect(): void {
+  measureMirrorRect()
+  if (typeof window === "undefined") return
+  window.addEventListener("scroll", measureMirrorRect, true)
+  window.addEventListener("resize", measureMirrorRect)
+  window.addEventListener("wheel", measureMirrorRect, { passive: true })
+}
+
+function untrackMirrorRect(): void {
+  if (typeof window === "undefined") return
+  window.removeEventListener("scroll", measureMirrorRect, true)
+  window.removeEventListener("resize", measureMirrorRect)
+  window.removeEventListener("wheel", measureMirrorRect)
+}
+
+watch(mirrorActive, (active) => {
+  if (active) trackMirrorRect()
+  else untrackMirrorRect()
+})
+
+// The paragraph text, index or slice can change under an open overlay.
+watch(
+  () => [props.paragraph, props.lineRange, props.zoomFactor],
+  () => {
+    if (mirrorActive.value) measureMirrorRect()
+  }
+)
+
+onBeforeUnmount(untrackMirrorRect)
+
 const draftText = ref<string | null>(null)
 const draftDirty = ref(false)
 const isComposing = ref(false)
@@ -511,6 +560,12 @@ function syncCurrentSelection(options?: { preservePendingRunStyle?: boolean }): 
 }
 
 function currentSelectionOffsets(textLength: number): { start: number; end: number } {
+  if (mirrorInput.value && mirrorActive.value && mirrorEl.value) {
+    const el = mirrorEl.value
+    const start = Math.max(0, Math.min(el.selectionStart ?? 0, textLength))
+    const end = Math.max(start, Math.min(el.selectionEnd ?? start, textLength))
+    return { start, end }
+  }
   syncCurrentSelection()
   const range = props.controller?.activeTextRange
   const startsHere = range?.start.location.kind === "paragraph" &&
@@ -724,10 +779,7 @@ function onPointerDown(event?: Event): void {
   }
   if (!props.editable || !props.controller || isSectionStory.value) return
   props.controller.beginSelectionSession("pointer", { settleAfterMs: 250 })
-  if (mirrorInput.value) {
-    activateMirror(event)
-    return
-  }
+  if (mirrorInput.value) activateMirror(event)
   startPointerSelection(event)
 }
 
@@ -751,7 +803,15 @@ function startPointerSelection(event?: Event): void {
       clientX: pointerEvent?.clientX ?? 0,
       clientY: pointerEvent?.clientY ?? 0,
     },
-    onExtend: () => syncCurrentSelection(),
+    onExtend: () => {
+      if (mirrorInput.value) {
+        // A drag that crossed hosts owns the selection now; dropping the overlay
+        // keeps one selection path live instead of letting the textarea caret
+        // overwrite the multi-paragraph range.
+        mirrorActive.value = false
+      }
+      syncCurrentSelection()
+    },
     onEnd: (extended) => {
       endPointerSelection = undefined
       if (extended) syncCurrentSelection()

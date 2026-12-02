@@ -272,8 +272,13 @@ test("the paragraph host and page body use the bridge", () => {
   assert.match(host, /beginDocxPointerSelection\(/, "the host starts the drag bridge");
   assert.match(
     host,
-    /onExtend: \(\) => syncCurrentSelection\(\)/,
+    /onExtend: \(\) => \{/,
     "the host syncs the controller range when the drag extends",
+  );
+  assert.match(
+    host,
+    /syncCurrentSelection\(\)/,
+    "the extended range is handed to the controller",
   );
   const pageBody = readFileSync(
     new URL(

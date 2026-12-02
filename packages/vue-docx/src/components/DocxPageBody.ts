@@ -11,6 +11,7 @@ import {
   h,
   computed,
   defineComponent,
+  inject,
   nextTick,
   onMounted,
   onUnmounted,
@@ -52,6 +53,7 @@ import {
 } from "../composables/editor-selection"
 import type { DocxBookmarkTargetHighlight } from "../composables/docx-bookmarks"
 import { consumeDocxPointerSelectionClick } from "../composables/docx-pointer-selection"
+import { DOCX_INPUT_SURFACE_KEY } from "../composables/docx-input-surface"
 
 // ── Types ──────────────────────────────────────────────────────────
 interface PageLayoutInfo {
@@ -308,6 +310,8 @@ export default defineComponent({
     )
     onUnmounted(detachSelectionTracking)
 
+    const injectedInputSurface = inject(DOCX_INPUT_SURFACE_KEY, "contenteditable")
+
     // ── Helpers ────────────────────────────────────────────────────
     function segmentKey(segment: DocumentPageNodeSegment, index: number): string {
       const base = `node-${segment.nodeIndex}`
@@ -432,6 +436,12 @@ export default defineComponent({
       }
     }
 
+    // The editor route opts into the mirror input surface (reference
+    // architecture); the viewer and table cells keep contenteditable.
+    const bodyInputSurface = computed<"contenteditable" | "mirror">(() =>
+      props.editable && injectedInputSurface === "mirror" ? "mirror" : "contenteditable"
+    )
+
     function ensureParagraphSelection(nodeIndex: number): void {
       const controller = props.controller
       if (!controller) return
@@ -510,6 +520,8 @@ export default defineComponent({
               // document read-only, otherwise a document with revisions can
               // never be edited or cleaned up.
               editable: props.editable,
+              inputSurface: bodyInputSurface.value,
+              zoomFactor: props.zoomFactor,
               documentTheme: props.theme,
               controller: props.controller,
               floatingPageOriginPx: floatingPageOrigin(),
