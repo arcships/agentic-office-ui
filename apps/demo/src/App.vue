@@ -1,6 +1,15 @@
+<script setup lang="ts">
+import { computed } from "vue"
+import { useRoute } from "vue-router"
+import { isBareBlockRoute } from "./lib/host-layout"
+
+const route = useRoute()
+const bare = computed(() => isBareBlockRoute(route.path, route.query))
+</script>
+
 <template>
-  <div class="app">
-    <nav class="nav">
+  <div :class="['app', { 'app--bare': bare }]">
+    <nav v-if="!bare" class="nav">
       <h1 class="nav-title">Agentic Office UI</h1>
       <div class="nav-links">
         <router-link to="/">Home</router-link>
@@ -24,7 +33,7 @@
         <router-link to="/chrome">Chrome</router-link>
       </div>
     </nav>
-    <main class="main">
+    <main :class="['main', { 'main--bare': bare }]">
       <router-view />
     </main>
   </div>
@@ -47,6 +56,8 @@
 .nav-links a:hover { color: var(--foreground); background: var(--accent); }
 .nav-links a.router-link-active { color: var(--foreground); background: var(--secondary); font-weight: 600; }
 .main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-x: hidden; }
+.app--bare { min-height: 100dvh; height: 100dvh; overflow: hidden; }
+.main--bare { flex: 1 1 auto; min-height: 0; overflow: hidden; }
 @media (max-width: 640px) {
   .nav { gap: 8px; padding: 10px 12px; align-items: flex-start; }
   .nav-title { width: 100%; }

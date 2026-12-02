@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
+import { useRoute } from "vue-router"
+import { isBareBlockRoute } from "../lib/host-layout"
 import FileSystemPreviewHost from "../components/FileSystemPreviewHost.vue"
 import {
   FileSystem,
@@ -11,6 +13,8 @@ import {
 import { FILE_SYSTEM_FIXTURE } from "../lib/file-system-fixture"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
+const route = useRoute()
+const bare = computed(() => isBareBlockRoute(route.path, route.query))
 const theme = ref<OfficeTheme>(readDemoTheme())
 const view = ref<FileSystemView>("icons")
 const readOnly = ref(false)
@@ -75,8 +79,8 @@ function reset(): void {
 
 <template>
   <OfficeThemeProvider :theme="theme">
-    <section class="fs-page" data-testid="file-system-demo">
-      <header class="fs-page__header">
+    <section :class="['fs-page', { 'fs-page--bare': bare }]" data-testid="file-system-demo">
+      <header v-if="!bare" class="fs-page__header">
         <div>
           <p class="fs-page__eyebrow">@arcships/vue-ui</p>
           <h2>FileSystem</h2>
@@ -133,7 +137,7 @@ function reset(): void {
           </template>
         </FileSystem>
 
-        <aside class="fs-page__panel">
+        <aside v-if="!bare" class="fs-page__panel">
           <h3>Events</h3>
           <dl>
             <dt>Last event</dt>
@@ -215,6 +219,20 @@ function reset(): void {
 .fs-page__panel dt { color: var(--office-muted-foreground); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
 .fs-page__panel dd { margin: 0 0 10px; font-size: 13px; overflow-wrap: anywhere; }
 .fs-page__hint { margin: 0; color: var(--office-muted-foreground); font-size: 12px; line-height: 1.5; }
+.fs-page--bare {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 17px;
+  gap: 0;
+}
+.fs-page--bare .fs-page__layout {
+  display: block;
+  height: 100%;
+}
+.fs-page--bare .fs-page__layout :deep(.file-system) {
+  height: 100%;
+  block-size: 100%;
+}
 @media (max-width: 900px) {
   .fs-page__layout { grid-template-columns: minmax(0, 1fr); }
 }

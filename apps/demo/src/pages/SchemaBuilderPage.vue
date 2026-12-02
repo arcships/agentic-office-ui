@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
+import { useRoute } from "vue-router"
+import { isBareBlockRoute } from "../lib/host-layout"
 import {
   OfficeThemeProvider,
   SchemaBuilder,
@@ -12,6 +14,8 @@ import {
 import { SCHEMA_BUILDER_FIXTURE, SCHEMA_BUILDER_IMPORT_SAMPLE } from "../lib/schema-builder-fixture"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
+const route = useRoute()
+const bare = computed(() => isBareBlockRoute(route.path, route.query))
 const theme = ref<OfficeTheme>(readDemoTheme())
 const readOnly = ref(false)
 const schema = ref<SchemaBuilderSchema>(structuredClone(SCHEMA_BUILDER_FIXTURE))
@@ -60,8 +64,8 @@ function reset(): void {
 
 <template>
   <OfficeThemeProvider :theme="theme">
-    <section class="sb-page" data-testid="schema-builder-demo">
-      <header class="sb-page__header">
+    <section :class="['sb-page', { 'sb-page--bare': bare }]" data-testid="schema-builder-demo">
+      <header v-if="!bare" class="sb-page__header">
         <div>
           <p class="sb-page__eyebrow">@arcships/vue-ui</p>
           <h2>SchemaBuilder</h2>
@@ -104,7 +108,7 @@ function reset(): void {
           @export="onExport"
         />
 
-        <aside class="sb-page__panel">
+        <aside v-if="!bare" class="sb-page__panel">
           <h3>Events</h3>
           <dl>
             <dt>Last event</dt>
@@ -188,6 +192,20 @@ function reset(): void {
 .sb-page__panel dt { color: var(--office-muted-foreground); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
 .sb-page__panel dd { margin: 0 0 10px; font-size: 13px; overflow-wrap: anywhere; }
 .sb-page__hint { margin: 0; color: var(--office-muted-foreground); font-size: 12px; line-height: 1.5; }
+.sb-page--bare {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 17px;
+  gap: 0;
+}
+.sb-page--bare .sb-page__layout {
+  display: block;
+  height: 100%;
+}
+.sb-page--bare .sb-page__layout :deep(.schema-builder) {
+  height: 100%;
+  block-size: 100%;
+}
 @media (max-width: 900px) {
   .sb-page__layout { grid-template-columns: minmax(0, 1fr); }
 }

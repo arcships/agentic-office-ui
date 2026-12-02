@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
+import { useRoute } from "vue-router"
+import { isBareBlockRoute } from "../lib/host-layout"
 import { CsvViewer, OfficeThemeProvider, type OfficeTheme } from "@arcships/vue-ui"
 
+const route = useRoute()
+const bare = computed(() => isBareBlockRoute(route.path, route.query))
 const theme = ref<OfficeTheme>("light")
 const locale = ref<"en" | "zh-CN">("en")
 const height = ref(560)
@@ -40,8 +44,8 @@ function onError(error: { code: string }) {
 
 <template>
   <OfficeThemeProvider :theme="theme" :locale="locale">
-    <section class="csv-page" data-testid="csv-viewer-page">
-      <header class="csv-page__header">
+    <section :class="['csv-page', { 'csv-page--bare': bare }]" data-testid="csv-viewer-page">
+      <header v-if="!bare" class="csv-page__header">
         <div>
           <p class="csv-page__eyebrow">@arcships/vue-ui · issue #178</p>
           <h2>CSV Viewer</h2>
@@ -80,10 +84,10 @@ function onError(error: { code: string }) {
         </div>
       </header>
 
-      <p class="csv-page__status" data-testid="csv-page-status">{{ status }}</p>
+      <p v-if="!bare" class="csv-page__status" data-testid="csv-page-status">{{ status }}</p>
 
       <section class="csv-page__section">
-        <div class="csv-page__section-heading">
+        <div v-if="!bare" class="csv-page__section-heading">
           <h3>Delimited text with search</h3>
           <p>
             {{ stats }}. Search highlights every visible match and scrolls the
@@ -92,7 +96,7 @@ function onError(error: { code: string }) {
         </div>
         <CsvViewer
           :data="sampleText"
-          :height="height"
+          :height="bare ? undefined : height"
           :locale="locale"
           file-name="sales-pipeline.csv"
           search
@@ -103,7 +107,7 @@ function onError(error: { code: string }) {
         />
       </section>
 
-      <section class="csv-page__section">
+      <section v-if="!bare" class="csv-page__section">
         <div class="csv-page__section-heading">
           <h3>Empty / error / loading</h3>
           <p>
@@ -245,6 +249,21 @@ function onError(error: { code: string }) {
   margin: 0 0 10px;
   font-size: 13px;
   color: var(--muted-foreground);
+}
+.csv-page--bare {
+  height: 100%;
+  box-sizing: border-box;
+  max-width: none;
+  padding: 17px;
+  gap: 0;
+}
+.csv-page--bare .csv-page__section {
+  height: 100%;
+}
+.csv-page--bare .csv-page__viewer,
+.csv-page--bare :deep(.office-csv-viewer) {
+  height: 100%;
+  block-size: 100%;
 }
 @media (max-width: 720px) {
   .csv-page {

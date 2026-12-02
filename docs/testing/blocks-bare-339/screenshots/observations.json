@@ -1,0 +1,497 @@
+{
+  "bare-csv-1440": {
+    "url": "http://127.0.0.1:4173/?theme=light#/csv-viewer?bare=1",
+    "bodyH": 900,
+    "bodyW": 1440,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [
+      "csv-viewer-page",
+      "csv-viewer",
+      "csv-meta",
+      "office-toolbar",
+      "office-toolbar-group",
+      "office-zoom-control",
+      "office-zoom-out",
+      "office-zoom-in",
+      "office-toolbar-separator",
+      "csv-search-trigger",
+      "office-toolbar-separator",
+      "csv-file-input",
+      "csv-actions-trigger",
+      "csv-body",
+      "csv-viewport",
+      "csv-grid"
+    ],
+    "block": {
+      "csv": {
+        "x": 17,
+        "y": 17,
+        "w": 1406,
+        "h": 866
+      },
+      "fs": null,
+      "schema": null
+    },
+    "table": {
+      "x": 18,
+      "y": 66,
+      "w": 1404,
+      "h": 819
+    },
+    "canvas": [],
+    "text": "7 rows × 6 columns\n100%\n\tOpportunity\tAccount\tAmount\tStage\tOwner\tNotes\t\n1\tEnterprise renewal\tAcme, Inc.\t48000\tClosing\tAda Lovelace\tFollow-up in Q1; legal review pending.\t\n2\tData platform\t上海远航\t36000\tDiscovery\tGrace Hopper\tInitial call complet"
+  },
+  "reference-csv-1440": {
+    "url": "http://127.0.0.1:4174/route.html?route=csv-viewer",
+    "bodyH": 596,
+    "bodyW": 1440,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [
+      "data-grid-canvas",
+      "glide-cell-1-0",
+      "glide-cell-2-0",
+      "glide-cell-3-0",
+      "glide-cell-4-0",
+      "glide-cell-5-0",
+      "glide-cell-6-0",
+      "glide-cell-1-1",
+      "glide-cell-2-1",
+      "glide-cell-3-1",
+      "glide-cell-4-1",
+      "glide-cell-5-1",
+      "glide-cell-6-1",
+      "glide-cell-1-2",
+      "glide-cell-2-2",
+      "glide-cell-3-2",
+      "glide-cell-4-2",
+      "glide-cell-5-2",
+      "glide-cell-6-2",
+      "glide-cell-1-3",
+      "glide-cell-2-3",
+      "glide-cell-3-3",
+      "glide-cell-4-3",
+      "glide-cell-5-3",
+      "glide-cell-6-3",
+      "glide-cell-1-4",
+      "glide-cell-2-4",
+      "glide-cell-3-4",
+      "glide-cell-4-4",
+      "glide-cell-5-4"
+    ],
+    "block": {
+      "csv": null,
+      "fs": null,
+      "schema": null
+    },
+    "table": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "canvas": [
+      {
+        "x": 18,
+        "y": 66,
+        "w": 1404,
+        "h": 512
+      },
+      {
+        "x": 18,
+        "y": 66,
+        "w": 1404,
+        "h": 37
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    ],
+    "text": "100%"
+  },
+  "bare-csv-390": {
+    "url": "http://127.0.0.1:4173/?theme=light#/csv-viewer?bare=1",
+    "bodyH": 844,
+    "bodyW": 390,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [
+      "csv-viewer-page",
+      "csv-viewer",
+      "csv-meta",
+      "office-toolbar",
+      "office-toolbar-group",
+      "office-zoom-control",
+      "office-zoom-out",
+      "office-zoom-in",
+      "office-toolbar-separator",
+      "csv-search-trigger",
+      "office-toolbar-separator",
+      "csv-file-input",
+      "csv-actions-trigger",
+      "csv-body",
+      "csv-viewport",
+      "csv-grid"
+    ],
+    "block": {
+      "csv": {
+        "x": 14,
+        "y": 20,
+        "w": 362,
+        "h": 788
+      },
+      "fs": null,
+      "schema": null
+    },
+    "table": {
+      "x": 15,
+      "y": 69,
+      "w": 1013,
+      "h": 751
+    },
+    "canvas": [],
+    "text": "7 rows × 6 columns\n100%\n\tOpportunity\tAccount\tAmount\tStage\tOwner\tNotes\n1\tEnterprise renewal\tAcme, Inc.\t48000\tClosing\tAda Lovelace\tFollow-up in Q1; legal review pending.\n2\tData platform\t上海远航\t36000\tDiscovery\tGrace Hopper\tInitial call complete\n"
+  },
+  "reference-csv-390": {
+    "url": "http://127.0.0.1:4174/route.html?route=csv-viewer",
+    "bodyH": 596,
+    "bodyW": 390,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [
+      "data-grid-canvas",
+      "glide-cell-1-0",
+      "glide-cell-2-0",
+      "glide-cell-1-1",
+      "glide-cell-2-1",
+      "glide-cell-1-2",
+      "glide-cell-2-2",
+      "glide-cell-1-3",
+      "glide-cell-2-3",
+      "glide-cell-1-4",
+      "glide-cell-2-4",
+      "glide-cell-1-5",
+      "glide-cell-2-5",
+      "glide-cell-1-6",
+      "glide-cell-2-6"
+    ],
+    "block": {
+      "csv": null,
+      "fs": null,
+      "schema": null
+    },
+    "table": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "canvas": [
+      {
+        "x": 18,
+        "y": 67,
+        "w": 354,
+        "h": 511
+      },
+      {
+        "x": 18,
+        "y": 67,
+        "w": 354,
+        "h": 37
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    ],
+    "text": "100%"
+  },
+  "bare-fs-1440": {
+    "url": "http://127.0.0.1:4173/?theme=light#/file-system?bare=1",
+    "bodyH": 900,
+    "bodyW": 1440,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [
+      "file-system-demo",
+      "file-system-block"
+    ],
+    "block": {
+      "csv": null,
+      "fs": {
+        "x": 17,
+        "y": 17,
+        "w": 1406,
+        "h": 866
+      },
+      "schema": null
+    },
+    "table": null,
+    "canvas": [],
+    "text": "Workspace\nName\nArchive\nPPTX\nboard-deck-q4.pptx\nContracts\nInvoices\nTXT\nreconciliation-notes.txt\n5 items"
+  },
+  "reference-fs-1440": {
+    "url": "http://127.0.0.1:4174/route.html?route=file-system",
+    "bodyH": 654,
+    "bodyW": 1440,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [],
+    "block": {
+      "csv": null,
+      "fs": null,
+      "schema": null
+    },
+    "table": null,
+    "canvas": [],
+    "text": "Files\nName\nPDF\nbrand-assets.pdf\ncontracts\ninvoices\nTXT\nnotes.txt\n4 items"
+  },
+  "bare-fs-390": {
+    "url": "http://127.0.0.1:4173/?theme=light#/file-system?bare=1",
+    "bodyH": 844,
+    "bodyW": 390,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [
+      "file-system-demo",
+      "file-system-block"
+    ],
+    "block": {
+      "csv": null,
+      "fs": {
+        "x": 12,
+        "y": 16,
+        "w": 366,
+        "h": 812
+      },
+      "schema": null
+    },
+    "table": null,
+    "canvas": [],
+    "text": "Archive\nPPTX\nboard-deck-q4.pptx\nContracts\nInvoices\nTXT\nreconciliation-notes.txt\n5 items"
+  },
+  "reference-fs-390": {
+    "url": "http://127.0.0.1:4174/route.html?route=file-system",
+    "bodyH": 654,
+    "bodyW": 390,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [],
+    "block": {
+      "csv": null,
+      "fs": null,
+      "schema": null
+    },
+    "table": null,
+    "canvas": [],
+    "text": "PDF\nbrand-assets.pdf\ncontracts\ninvoices\nTXT\nnotes.txt\n4 items"
+  },
+  "bare-schema-1440": {
+    "url": "http://127.0.0.1:4173/?theme=light#/schema-builder?bare=1",
+    "bodyH": 900,
+    "bodyW": 1440,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 1,
+    "testids": [
+      "schema-builder-demo",
+      "schema-builder-block",
+      "schema-tab-form",
+      "schema-tab-json",
+      "schema-drag-field-vendor",
+      "schema-type-trigger",
+      "schema-drag-field-total",
+      "schema-type-trigger",
+      "schema-drag-field-paid",
+      "schema-type-trigger",
+      "schema-drag-field-remit",
+      "schema-type-trigger",
+      "schema-drag-field-remit-street",
+      "schema-type-trigger",
+      "schema-drag-field-remit-city",
+      "schema-type-trigger",
+      "schema-drag-field-remit-country",
+      "schema-type-trigger",
+      "schema-drag-field-lines",
+      "schema-type-trigger",
+      "schema-type-item-trigger",
+      "schema-drag-field-lines-sku",
+      "schema-type-trigger",
+      "schema-drag-field-lines-qty",
+      "schema-type-trigger",
+      "schema-drag-field-lines-amount",
+      "schema-type-trigger",
+      "schema-drag-field-tags",
+      "schema-type-trigger"
+    ],
+    "block": {
+      "csv": null,
+      "fs": null,
+      "schema": {
+        "x": 17,
+        "y": 17,
+        "w": 1406,
+        "h": 866
+      }
+    },
+    "table": {
+      "x": 30,
+      "y": 110,
+      "w": 1380,
+      "h": 753
+    },
+    "canvas": [],
+    "text": "Invoice extraction schema used by the review surfaces.\n\nForm\nJSON\nProperty key\tType\tDescription\n\n\t\nString\n\t\n\n\t\nNumber\n\t\n\n\t\nBoolean\n\t\n\n\t\nObject\n\t\n\nConfigure schema for remit_to\nProperty key\tType\tDescription\n\n\t\nString\n\t\n\n\t\nString\n\t\n\n\t\nString\n"
+  },
+  "reference-schema-1440": {
+    "url": "http://127.0.0.1:4174/route.html?route=schema-builder",
+    "bodyH": 754,
+    "bodyW": 1440,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [],
+    "block": {
+      "csv": null,
+      "fs": null,
+      "schema": null
+    },
+    "table": {
+      "x": 31,
+      "y": 79,
+      "w": 1378,
+      "h": 1030
+    },
+    "canvas": [],
+    "text": "Form\nJSON\nProperty key\tType\tDescription\n\n\t\nString\n\t\n\n\t\nEnum\n\t\n\nConfigure enums for account_type\nValue\tDescription\n\n\t\n\n\t\n\nAdd enum value\n\n\n\t\nObject\n\t\n\nConfigure schema for account_holder\nProperty key\tType\tDescription\n\n\t\nString\n\t\n\n\t\nObject\n\t\n"
+  },
+  "bare-schema-390": {
+    "url": "http://127.0.0.1:4173/?theme=light#/schema-builder?bare=1",
+    "bodyH": 844,
+    "bodyW": 390,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 1,
+    "testids": [
+      "schema-builder-demo",
+      "schema-builder-block",
+      "schema-tab-form",
+      "schema-tab-json",
+      "schema-drag-field-vendor",
+      "schema-type-trigger",
+      "schema-drag-field-total",
+      "schema-type-trigger",
+      "schema-drag-field-paid",
+      "schema-type-trigger",
+      "schema-drag-field-remit",
+      "schema-type-trigger",
+      "schema-drag-field-remit-street",
+      "schema-type-trigger",
+      "schema-drag-field-remit-city",
+      "schema-type-trigger",
+      "schema-drag-field-remit-country",
+      "schema-type-trigger",
+      "schema-drag-field-lines",
+      "schema-type-trigger",
+      "schema-type-item-trigger",
+      "schema-drag-field-lines-sku",
+      "schema-type-trigger",
+      "schema-drag-field-lines-qty",
+      "schema-type-trigger",
+      "schema-drag-field-lines-amount",
+      "schema-type-trigger",
+      "schema-drag-field-tags",
+      "schema-type-trigger"
+    ],
+    "block": {
+      "csv": null,
+      "fs": null,
+      "schema": {
+        "x": 12,
+        "y": 16,
+        "w": 366,
+        "h": 812
+      }
+    },
+    "table": {
+      "x": 25,
+      "y": 109,
+      "w": 340,
+      "h": 849
+    },
+    "canvas": [],
+    "text": "Invoice extraction schema used by the review surfaces.\n\nForm\nJSON\nProperty key\tType\tDescription\n\n\t\nString\n\t\n\n\t\nNumber\n\t\n\n\t\nBoolean\n\t\n\n\t\nObject\n\t\n\nConfigure schema for remit_to\nProperty key\tType\tDescription\n\n\t\nString\n\t\n\n\t\nString\n\t\n\n\t\nString\n"
+  },
+  "reference-schema-390": {
+    "url": "http://127.0.0.1:4174/route.html?route=schema-builder",
+    "bodyH": 754,
+    "bodyW": 390,
+    "scrollY": 0,
+    "nav": 0,
+    "events": 0,
+    "headers": 0,
+    "testids": [],
+    "block": {
+      "csv": null,
+      "fs": null,
+      "schema": null
+    },
+    "table": {
+      "x": 31,
+      "y": 79,
+      "w": 328,
+      "h": 1138
+    },
+    "canvas": [],
+    "text": "Form\nJSON\nProperty key\tType\tDescription\n\n\t\nString\n\t\n\n\t\nEnum\n\t\n\nConfigure enums for account_type\nValue\tDescription\n\n\t\n\n\t\n\nAdd enum value\n\n\n\t\nObject\n\t\n\nConfigure schema for account_holder\nProperty key\tType\tDescription\n\n\t\nString\n\t\n\n\t\nObject\n\t\n"
+  }
+}
