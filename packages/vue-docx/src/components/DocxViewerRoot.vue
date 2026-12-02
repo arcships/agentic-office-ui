@@ -3,6 +3,8 @@
     ref="scrollContainerRef"
     class="docx-viewer-root"
     :data-docx-page-count="pageCount"
+    :data-docx-paragraph-count="documentParagraphCount"
+    :data-docx-active-node-index="activeParagraphNodeIndex"
     :data-docx-document-id="documentId"
     :data-docx-page-count-target="paginationPageCountTarget.targetPageCount ?? 'none'"
     :data-docx-pagination-state="paginationState"
@@ -619,6 +621,17 @@ const pages = computed(() => paginationPlan.value.pages)
 const pageNodeSegments = computed(() => paginationPlan.value.pageNodeSegments)
 const pageColumns = computed(() => paginationPlan.value.pageColumns)
 const pageCount = computed(() => pages.value.length)
+// Model-level signals: host counts are virtualized (only the mounted page window
+// renders hosts), so behaviour assertions must read the document itself.
+const documentParagraphCount = computed(
+  () =>
+    props.controller?.model.nodes.filter((node) => node.type === "paragraph")
+      .length ?? 0
+)
+const activeParagraphNodeIndex = computed(() => {
+  const location = props.controller?.activeTextRange?.start.location
+  return location?.kind === "paragraph" ? String(location.nodeIndex) : "none"
+})
 const FIT_ZOOM_MIN = 0.25
 const FIT_ZOOM_MAX = 2
 const FIT_ZOOM_SIDE_PAD = 48
@@ -1633,6 +1646,12 @@ function pageIdentityKey(pageIndex: number): string {
   return documentPageNodeSegmentsIdentityKey(pageNodeSegments.value[pageIndex] ?? [])
 }
 
+/**
+ * Coalesce rapid measurement reports (typing bursts, commit-per-keystroke)
+ * into one loop iteration. The loop itself stays synchronous once flushed.
+ */
+const PAGINATION_MEASUREMENT_FLUSH_DELAY_MS = 120
+
 function schedulePaginationMeasurementFlush(): void {
   if (measurementFlushScheduled) return
   measurementFlushScheduled = true
@@ -1640,7 +1659,13 @@ function schedulePaginationMeasurementFlush(): void {
     measurementFlushScheduled = false
     measurementFlushHandle = undefined
     flushPaginationMeasurementFeedback()
-  }, 0)
+    // The loop just asked for a repaginate: observe the re-rendered plan once
+    // more so the published state can settle on `converged` instead of staying
+    // on the last `repaginating` decision.
+    if (paginationState.value === "repaginating") {
+      schedulePaginationMeasurementFlush()
+    }
+  }, PAGINATION_MEASUREMENT_FLUSH_DELAY_MS)
 }
 
 function onParagraphMeasure(nodeIndex: number, heightPx: number): void {

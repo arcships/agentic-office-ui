@@ -375,6 +375,8 @@ export interface OfficeDocxMessages {
     insertTable: string
     /** Tooltip of the drag handle that floats a table. */
     moveTableHandle: string
+    /** Accessible name of the paragraph editing surface (mirror overlay). */
+    paragraphText: string
     zoom: string
     /** Template with a `{url}` placeholder. */
     removeLink: string
@@ -2395,6 +2397,7 @@ export const officeMessagesEn: OfficeMessages = {
       insertImage: "Insert image",
       insertTable: "Insert table",
       moveTableHandle: "Drag to move or float this table",
+      paragraphText: "Paragraph text",
       zoom: "Zoom",
       removeLink: 'Remove link "{url}"?',
       unsupportedLink: "Only http, https, mailto, internal #fragment, and relative links are allowed.",
@@ -4217,6 +4220,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       insertImage: "插入图片",
       insertTable: "插入表格",
       moveTableHandle: "拖动以移动或浮动表格",
+      paragraphText: "段落文本",
       zoom: "缩放",
       removeLink: "移除链接“{url}”？",
       unsupportedLink: "仅允许 http、https、mailto、内部 #片段和相对链接。",
