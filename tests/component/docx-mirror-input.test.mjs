@@ -126,3 +126,24 @@ test("the overlay geometry carries no reactive viewport tracking", () => {
     "scrolling must not write overlay state",
   );
 });
+
+test("the overlay does not double-bind keydown (one Enter = one split)", () => {
+  const source = readFileSync(
+    new URL(
+      "../../packages/vue-docx/src/components/DocxParagraphHost.vue",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  const textarea = source.slice(
+    source.indexOf("class=\"docx-paragraph-mirror\""),
+    source.indexOf("/>", source.indexOf("class=\"docx-paragraph-mirror\"")),
+  );
+  assert.doesNotMatch(textarea, /@keydown=/, "no keydown on the overlay");
+  assert.doesNotMatch(textarea, /@keyup=/, "no keyup on the overlay");
+  assert.equal(
+    (source.match(/@keydown="onKeydown"/g) ?? []).length,
+    2,
+    "one keydown binding per root, not one per nested surface",
+  );
+});
