@@ -128,6 +128,9 @@ test("the overlay geometry carries no reactive viewport tracking", () => {
 });
 
 test("the overlay does not double-bind keydown (one Enter = one split)", () => {
+  // The overlay is a child of the mirror root, which already binds keydown and
+  // keyup. Binding them on the textarea as well ran the handler twice per key,
+  // so a single Enter split the paragraph into two new ones (issue #341).
   const source = readFileSync(
     new URL(
       "../../packages/vue-docx/src/components/DocxParagraphHost.vue",
@@ -141,6 +144,7 @@ test("the overlay does not double-bind keydown (one Enter = one split)", () => {
   );
   assert.doesNotMatch(textarea, /@keydown=/, "no keydown on the overlay");
   assert.doesNotMatch(textarea, /@keyup=/, "no keyup on the overlay");
+  // Both roots keep exactly one structural-key handler each.
   assert.equal(
     (source.match(/@keydown="onKeydown"/g) ?? []).length,
     2,
