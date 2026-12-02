@@ -99,12 +99,12 @@ jobs:
       - name: Run the unit suite
         run: pnpm test:unit
         env:
-          NODE_OPTIONS: --max-old-space-size=2048
+          NODE_OPTIONS: --max-old-space-size=1024
 
       - name: Run the component suite
         run: pnpm test:component
         env:
-          NODE_OPTIONS: --max-old-space-size=2048
+          NODE_OPTIONS: --max-old-space-size=1024
 
       - name: Upload acceptance evidence
         if: always()
@@ -263,7 +263,7 @@ jobs:
       - name: Run acceptance shard ${{ matrix.shard }}
         run: node scripts/ci/run-acceptance-shard.mjs ${{ matrix.shard }}
         env:
-          NODE_OPTIONS: --max-old-space-size=2048
+          NODE_OPTIONS: --max-old-space-size=1024
 
       - name: Upload shard evidence
         if: always()
