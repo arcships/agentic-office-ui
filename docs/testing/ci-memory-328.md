@@ -115,3 +115,13 @@ The shard-3 failure was the stale test import, not the runner. `xlsx-data-valida
 now resolves `@arcships/duke-sheets-wasm` and its exported wasm subpath through
 `requireFromXlsxCore.resolve(...)`, matching the #318 `dist/` package layout. Local shard 3/4
 then passed: 50 tests, including the WASM validation/protection case.
+
+## Post-merge verification
+
+After merging master `bac12777` (DOCX #337/#340), the four component shards were rerun locally
+against the merged tree with `CI_PREBUILT=1`:
+
+- shard 1/4: PASS
+- shard 2/4: PASS (DOCX i18n assertion resolved on master)
+- shard 3/4: PASS (wasm package-export fix)
+- shard 4/4: PASS
