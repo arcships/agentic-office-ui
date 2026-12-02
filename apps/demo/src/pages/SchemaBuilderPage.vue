@@ -117,10 +117,11 @@ function reset(): void {
             <dd data-testid="schema-builder-exported">{{ exported }}</dd>
           </dl>
           <p class="sb-page__hint">
-            Reorder with the arrow buttons (no drag and drop), add nested fields on
-            object rows and on array rows whose item type is object. “Show JSON”
-            renders the serialized JSON Schema; “Import JSON” accepts a JSON Schema
-            object and reports unsupported keywords as warnings.
+            Reorder with the drag handles, or focus a handle and use Space/Enter
+            then ArrowUp/ArrowDown. Add nested fields on object rows and on array
+            rows whose item type is object. The JSON tab renders the serialized
+            JSON Schema; “Load sample JSON” imports a JSON Schema object and
+            reports unsupported keywords as warnings.
           </p>
         </aside>
       </div>
