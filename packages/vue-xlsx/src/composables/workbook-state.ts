@@ -1,6 +1,6 @@
 import { computed } from "vue";
 import { formatOfficeMessage, officeMessagesEn } from "@arcships/office-interaction";
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/xlsx-core";
 import {
   getSheetsWasmModule,
   isWorksheetTabListed,

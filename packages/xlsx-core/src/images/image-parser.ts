@@ -1,4 +1,4 @@
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/duke-sheets-wasm";
 import { strFromU8 } from "fflate";
 import type {
   XlsxImage,

@@ -42,7 +42,7 @@ function sourceToWorkerSource(source: XlsxWasmSource): WorkerWasmSource | undefi
 }
 
 function createLegacyDefaultWasmRuntime() {
-  let modulePromise: Promise<typeof import("@dukelib/sheets-wasm")> | undefined;
+  let modulePromise: Promise<typeof import("@arcships/duke-sheets-wasm")> | undefined;
   let hasConfiguredSource = false;
   let source: XlsxWasmSource | undefined;
   let workerSource: WorkerWasmSource | undefined;
@@ -63,9 +63,9 @@ function createLegacyDefaultWasmRuntime() {
     getWorkerSource(): WorkerWasmSource | undefined {
       return workerSource;
     },
-    getModule(): Promise<typeof import("@dukelib/sheets-wasm")> {
+    getModule(): Promise<typeof import("@arcships/duke-sheets-wasm")> {
       if (!modulePromise) {
-        modulePromise = import("@dukelib/sheets-wasm").then(async (mod) => {
+        modulePromise = import("@arcships/duke-sheets-wasm").then(async (mod) => {
           await mod.default({ module_or_path: source ?? bundledXlsxWasmUrl });
           return mod;
         });

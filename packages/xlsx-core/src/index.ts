@@ -1,3 +1,4 @@
+export type { Workbook, Worksheet } from "@arcships/duke-sheets-wasm";
 export { initWasm, setWasmSource, canUseConfiguredWasmSourceInWorker, getConfiguredWorkerWasmSource, getSheetsWasmModule } from "./wasm";
 export type { XlsxWasmSource, WorkerWasmSource } from "./wasm";
 export { bundledXlsxWasmUrl } from "./wasm-asset";

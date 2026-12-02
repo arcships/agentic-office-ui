@@ -5,7 +5,6 @@ import { defineConfig, type Plugin } from "vite"
 import vue from "@vitejs/plugin-vue"
 
 const workspaceRoot = path.resolve(__dirname, "../..")
-const xlsxRequire = createRequire(path.resolve(workspaceRoot, "packages/xlsx-core/package.json"))
 const pdfRequire = createRequire(path.resolve(workspaceRoot, "packages/vue-pdf/package.json"))
 
 const workspaceSourceAliasIds = [
@@ -94,9 +93,9 @@ const devStyleAliases = [
 
 const devWasmCopies = [
   {
-    source: path.join(
-      path.dirname(xlsxRequire.resolve("@dukelib/sheets-wasm")),
-      "duke_sheets_wasm_bg.wasm",
+    source: path.resolve(
+      workspaceRoot,
+      "packages/duke-sheets-wasm/duke_sheets_wasm_bg.wasm",
     ),
     target: path.resolve(
       workspaceRoot,

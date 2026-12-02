@@ -1,4 +1,4 @@
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/duke-sheets-wasm";
 
 import type { WorkbookChartStyleAssets, WorkbookImageAssets, WorkbookImageSheetOrigin } from "../images";
 import type {
@@ -1142,13 +1142,44 @@ export function loadWorkbookChartAssets(
   const chartsByWorkbookSheetIndex = Array.from({ length: workbook.sheetCount }, (_, workbookSheetIndex) => {
     const worksheet = workbook.getSheet(workbookSheetIndex);
     try {
-    const workbookCharts = Array.isArray(worksheet.charts) ? worksheet.charts : [];
+    const workbookCharts = Array.isArray(worksheet.charts)
+      ? worksheet.charts.map((entry) => {
+          const raw = entry && typeof entry === "object" ? entry as unknown as Record<string, unknown> : {};
+          const chart = raw.chart && typeof raw.chart === "object"
+            ? raw.chart as unknown as Record<string, unknown>
+            : raw;
+          return {
+            ...chart,
+            anchor: raw.anchor ?? chart.anchor,
+            drawingPath: raw.drawingPath ?? chart.drawingPath,
+          };
+        })
+      : [];
     const fallbackCharts = imageAssets
       ? buildClassicChartFallbacksFromXml(imageAssets, workbookSheetIndex)
       : [];
-    const rawCharts = workbookCharts.length >= fallbackCharts.length
-      ? workbookCharts
-      : [...workbookCharts, ...fallbackCharts.slice(workbookCharts.length)];
+    // The archive fallback keeps the exact chart XML (cached values, styles and
+    // user shapes); the engine model is a thinner normalized view. Prefer the
+    // fallback when it is available.
+    const rawCharts = fallbackCharts.length > 0
+      ? fallbackCharts.map((fallback, chartIndex) => {
+          const engineChart = workbookCharts[chartIndex];
+          if (!engineChart) return fallback;
+          const fallbackSeries = Array.isArray((fallback as Record<string, unknown>).series)
+            ? (fallback as Record<string, unknown>).series as Array<Record<string, unknown>>
+            : [];
+          const engineSeries = Array.isArray((engineChart as Record<string, unknown>).series)
+            ? (engineChart as Record<string, unknown>).series as Array<Record<string, unknown>>
+            : [];
+          return {
+            ...fallback,
+            series: fallbackSeries.map((series, seriesIndex) => ({
+              ...series,
+              shapeProperties: engineSeries[seriesIndex]?.shapeProperties ?? series.shapeProperties,
+            })),
+          };
+        })
+      : workbookCharts;
     // The engine's chartEx model is thinner than the part itself (it does not
     // report binning, cached points or per-series layouts), so prefer the parts
     // read from the archive whenever they are available.

@@ -211,6 +211,51 @@ test("default cell fonts do not erase the table header emphasis", () => {
   assert.deepEqual(header.numberFormat, { formatType: "general" });
 });
 
+test("a cell's default-valued font family survives the table merge", () => {
+  // duke 0.1.24 resolves a full font for every styled cell, so the merge must not
+  // treat the workbook default family/size as "not explicit": a table style never
+  // declares one, and dropping it left the renderer with no font at all.
+  const table = makeTable();
+  const bodyStyle = {
+    font: {
+      bold: false,
+      color: { colorType: "auto" },
+      italic: false,
+      name: "Calibri",
+      size: 11,
+      strikethrough: false,
+      underline: "none",
+      verticalAlign: "baseline",
+    },
+    numberFormat: { formatType: "general" },
+  };
+  const banded = core.withTableCellStyle(bodyStyle, [table], { col: 1, row: 2 });
+  assert.equal(banded.font.name, "Calibri", "the resolved family reaches the renderer");
+  assert.equal(banded.font.size, 11, "the resolved size reaches the renderer");
+  assert.deepEqual(banded.font.color, { theme: 1 }, "the table stripe still tints the text");
+
+  const header = core.withTableCellStyle(bodyStyle, [table], { col: 1, row: 0 });
+  assert.equal(header.font.bold, true, "header emphasis still wins over the default font");
+  assert.equal(header.font.name, "Calibri");
+  assert.equal(header.font.size, 11);
+});
+
+test("a table style that declares its own family keeps it over the inherited default", () => {
+  const table = makeTable({
+    styleInfo: { name: "GeorgiaTable", showFirstColumn: false, showLastColumn: false, showRowStripes: true },
+  });
+  const style = {
+    font: { bold: false, italic: false, name: "Calibri", size: 11, strikethrough: false, underline: "none" },
+  };
+  const resolved = core.withTableCellStyle(style, [table], { col: 0, row: 2 }, {
+    tableStyleByName: {
+      GeorgiaTable: { wholeTable: { font: { name: "Georgia", size: 14 } } },
+    },
+  });
+  assert.equal(resolved.font.name, "Georgia", "the table's declared family wins");
+  assert.equal(resolved.font.size, 14, "the table's declared size wins");
+});
+
 test("headerless tables paint the first body stripe instead of header style", () => {
   const table = makeTable({
     end: { col: 2, row: 3 },

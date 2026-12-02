@@ -1,4 +1,4 @@
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/xlsx-core";
 import type {
   XlsxBorderPresetInput,
   XlsxCellAddress,

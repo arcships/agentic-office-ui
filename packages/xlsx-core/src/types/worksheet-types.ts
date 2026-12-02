@@ -1,4 +1,4 @@
-import type { Workbook, Worksheet } from "@dukelib/sheets-wasm";
+import type { Workbook, Worksheet } from "@arcships/duke-sheets-wasm";
 import type { XlsxChart, XlsxChartElementSelection, XlsxChartFamily, XlsxChartsheet } from "./chart-types";
 import type { XlsxThemePalette } from "./theme-types";
 import type { XlsxSelectionStatsQuery, XlsxSelectionSummary } from "../selection-stats";

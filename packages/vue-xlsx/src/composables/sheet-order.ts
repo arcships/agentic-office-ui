@@ -1,4 +1,4 @@
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/xlsx-core";
 import { applyWorkbookSheetOrder, type XlsxWorkbookTab } from "@arcships/xlsx-core";
 import type { XlsxControllerContext } from "./internal";
 import { commitWorkbookRebuild, rebuildWorkbookFromBytes } from "./workbook-rebuild";

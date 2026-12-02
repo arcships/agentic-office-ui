@@ -1,7 +1,7 @@
 import { shallowRef, watch } from "vue";
 import { XLSX_MIME_TYPE, CSV_MIME_TYPE, INTERNAL_CLIPBOARD_MIME } from "./internal";
 import type { ClipboardPayload, ClipboardMatrixCell, ClipboardMerge } from "./internal";
-import type { Workbook } from "@dukelib/sheets-wasm";
+import type { Workbook } from "@arcships/xlsx-core";
 import type {
   XlsxCellAddress,
   XlsxCellRange,

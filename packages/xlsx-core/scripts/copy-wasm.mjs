@@ -1,10 +1,7 @@
 import { copyFileSync, mkdirSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const require = createRequire(new URL("../package.json", import.meta.url));
-const dukeEntrypoint = require.resolve("@dukelib/sheets-wasm");
-const wasmSource = join(dirname(dukeEntrypoint), "duke_sheets_wasm_bg.wasm");
+const wasmSource = fileURLToPath(new URL("../../duke-sheets-wasm/duke_sheets_wasm_bg.wasm", import.meta.url));
 const distDir = new URL("../dist/", import.meta.url);
 
 mkdirSync(distDir, { recursive: true });
