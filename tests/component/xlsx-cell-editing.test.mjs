@@ -104,6 +104,7 @@ async function loadInlineEditor(controller) {
     "commitAndTab",
     "commitEditingDraft",
     "hasRangeSelection",
+    "keepMergedRegionSelected",
   ];
   const bodies = required.map((name) => {
     const node = functionNode(name);
@@ -155,6 +156,9 @@ async function loadInlineEditor(controller) {
     // surface, which this harness does not provide; the assertions below cover
     // seeding and committing the formula, not scrolling.
     function scrollToCell() {}
+    // These cases edit plain cells; a merged anchor is covered by
+    // tests/component/xlsx-grid-merge-edit.test.mjs.
+    function mergeRegionAtAnchor() { return undefined; }
     ${inputValueHelper ? "" : "function getCellInputValue(cell) { return props.controller.getCellDisplayValue(cell); }"}
   `;
   const output = ts.transpileModule(
