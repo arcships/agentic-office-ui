@@ -51,6 +51,7 @@ import {
   syncDomSelectionToEditor,
 } from "../composables/editor-selection"
 import type { DocxBookmarkTargetHighlight } from "../composables/docx-bookmarks"
+import { consumeDocxPointerSelectionClick } from "../composables/docx-pointer-selection"
 
 // ── Types ──────────────────────────────────────────────────────────
 interface PageLayoutInfo {
@@ -434,6 +435,10 @@ export default defineComponent({
     function ensureParagraphSelection(nodeIndex: number): void {
       const controller = props.controller
       if (!controller) return
+      // A pointer drag that crossed into another host already produced a
+      // multi-paragraph range; the click that ends it must not collapse that
+      // range back to one paragraph.
+      if (consumeDocxPointerSelectionClick()) return
       const range = controller.activeTextRange
       const rangeStartsHere = range?.start.location.kind === "paragraph" &&
         range.start.location.nodeIndex === nodeIndex

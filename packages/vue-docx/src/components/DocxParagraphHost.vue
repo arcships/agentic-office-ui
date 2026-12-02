@@ -65,6 +65,7 @@ import {
   paragraphSourceOffsetToDisplayOffset,
 } from "../composables/editor-selection"
 import { docxBookmarkNameFromClick } from "../composables/docx-bookmarks"
+import { beginDocxPointerSelection } from "../composables/docx-pointer-selection"
 
 // ── Props ──────────────────────────────────────────────────────────
 const props = withDefaults(
@@ -561,6 +562,8 @@ function onInput(_event: Event): void {
   syncCurrentSelection({ preservePendingRunStyle: true })
 }
 
+let endPointerSelection: (() => void) | undefined
+
 function onPointerDown(event?: Event): void {
   if (docxBookmarkNameFromClick(event?.target)) {
     // An internal link is navigation, not a caret move: keep the click from
@@ -570,12 +573,42 @@ function onPointerDown(event?: Event): void {
   }
   if (!props.editable || !props.controller || isSectionStory.value) return
   props.controller.beginSelectionSession("pointer", { settleAfterMs: 250 })
+  startPointerSelection(event)
+}
+
+/**
+ * A drag that leaves this host must keep selecting into the next paragraph.
+ * The hosts are separate `contenteditable` roots, so the browser collapses the
+ * range back onto this one; `beginDocxPointerSelection` rebuilds it across
+ * hosts and hands the result to the controller (issue #320, Option B).
+ */
+function startPointerSelection(event?: Event): void {
+  const control = paragraphEl.value
+  const root = control?.closest?.(".docx-viewer-root") as HTMLElement | null
+  if (!control || !root) return
+  const pointerEvent = event as PointerEvent | undefined
+  endPointerSelection?.()
+  endPointerSelection = beginDocxPointerSelection({
+    host: control,
+    root,
+    event: {
+      pointerId: pointerEvent?.pointerId,
+      clientX: pointerEvent?.clientX ?? 0,
+      clientY: pointerEvent?.clientY ?? 0,
+    },
+    onExtend: () => syncCurrentSelection(),
+    onEnd: (extended) => {
+      endPointerSelection = undefined
+      if (extended) syncCurrentSelection()
+    },
+  })
 }
 
 function onMouseUp(): void {
   if (!props.editable || !props.controller || isSectionStory.value) return
   syncCurrentSelection()
   props.controller.clearSelectionSession("pointer")
+  endPointerSelection = undefined
 }
 
 function onKeydown(event: KeyboardEvent): void {
