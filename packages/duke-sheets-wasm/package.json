@@ -7,23 +7,18 @@
   "publishConfig": {
     "access": "public"
   },
-  "main": "./duke_sheets_wasm.js",
-  "types": "./duke_sheets_wasm.d.ts",
+  "main": "./dist/duke_sheets_wasm.js",
+  "types": "./dist/duke_sheets_wasm.d.ts",
   "exports": {
     ".": {
-      "types": "./duke_sheets_wasm.d.ts",
-      "import": "./duke_sheets_wasm.js",
-      "default": "./duke_sheets_wasm.js"
+      "types": "./dist/duke_sheets_wasm.d.ts",
+      "import": "./dist/duke_sheets_wasm.js",
+      "default": "./dist/duke_sheets_wasm.js"
     },
-    "./duke_sheets_wasm_bg.wasm": "./duke_sheets_wasm_bg.wasm",
+    "./duke_sheets_wasm_bg.wasm": "./dist/duke_sheets_wasm_bg.wasm",
     "./package.json": "./package.json"
   },
   "files": [
-    "duke_sheets_wasm.js",
-    "duke_sheets_wasm.d.ts",
-    "duke_sheets_wasm_bg.wasm",
-    "duke_sheets_wasm_bg.wasm.d.ts",
-    "provenance.json",
-    "LICENSE"
+    "dist"
   ]
 }

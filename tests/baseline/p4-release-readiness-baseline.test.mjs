@@ -17,6 +17,7 @@ import test from "node:test";
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const PACKAGE_DIRS = [
   "packages/office-interaction",
+  "packages/duke-sheets-wasm",
   "packages/docx-core",
   "packages/xlsx-core",
   "packages/vue-docx",
