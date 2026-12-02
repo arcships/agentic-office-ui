@@ -57,7 +57,6 @@
         ref="mirrorEl"
         class="docx-paragraph-mirror"
         aria-label="Paragraph text"
-        :value="mirrorDraftValue"
         :style="mirrorStyle"
         @input="onMirrorInput"
         @keydown="onKeydown"
@@ -703,15 +702,17 @@ function deleteAdjacentParagraph(direction: "backward" | "forward"): boolean {
 
 function onMirrorInput(event: Event): void {
   if (!props.editable || !props.controller) return
-  if (isComposing.value) return
-  const value = (event.target as HTMLTextAreaElement).value
+  const el = event.target as HTMLTextAreaElement
   if (draftText.value === null) {
     draftBaseText = paragraphText(displayParagraph.value)
     draftDocumentNonce = props.controller.documentLoadNonce
   }
-  draftText.value = value
-  draftDirty.value = value !== paragraphText(displayParagraph.value)
+  draftText.value = el.value
+  draftDirty.value = el.value !== paragraphText(displayParagraph.value)
   syncMirrorSelection()
+  // Commit every keystroke, like the reference textarea path: the model owns
+  // the text, and nothing re-renders the overlay value underneath the caret.
+  if (!isComposing.value) commitDraft(true)
 }
 
 function onMirrorSelection(): void {
@@ -756,6 +757,7 @@ function activateMirror(event?: Event): void {
       : undefined
     const value = mirrorValue.value
     const caret = Math.max(0, Math.min(offset ?? value.length, value.length))
+    if (el.value !== value) el.value = value
     el.focus({ preventScroll: true })
     el.setSelectionRange(caret, caret)
     syncMirrorSelection()
