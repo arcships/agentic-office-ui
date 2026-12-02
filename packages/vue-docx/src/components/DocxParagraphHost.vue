@@ -42,7 +42,7 @@
     data-testid="editor-paragraph"
     :data-node-index="paragraphIndex"
     :dir="paragraph.style?.direction"
-    :style="paragraphStyle"
+    :style="[paragraphStyle, mirrorHostStyle]"
     @pointerdown="onPointerDown"
     @mouseup="onMouseUp"
     @keydown="onKeydown"
@@ -52,22 +52,20 @@
     @blur="onBlur"
   >
     <div class="docx-paragraph-host__static" v-html="displayHtml" />
-    <Teleport v-if="mirrorActive" to="body">
-      <textarea
-        ref="mirrorEl"
-        class="docx-paragraph-mirror"
-        aria-label="Paragraph text"
-        :value="mirrorValue"
-        :style="mirrorStyle"
-        @input="onMirrorInput"
-        @keydown="onKeydown"
-        @keyup="onKeyup"
-        @select="onMirrorSelection"
-        @blur="onMirrorBlur"
-        @compositionstart="onCompositionStart"
-        @compositionend="onCompositionEnd"
-      />
-    </Teleport>
+    <textarea
+      v-if="mirrorActive"
+      ref="mirrorEl"
+      class="docx-paragraph-mirror"
+      :aria-label="m.docx.editor.paragraphText"
+      data-docx-pagination-ignore="true"
+      :style="mirrorStyle"
+      @pointerdown="onPointerDown"
+      @input="onMirrorInput"
+      @select="onMirrorSelection"
+      @blur="onMirrorBlur"
+      @compositionstart="onCompositionStart"
+      @compositionend="onCompositionEnd"
+    />
   </div>
 </template>
 
@@ -106,7 +104,10 @@ import {
   textOffsetAtDomPoint,
 } from "../composables/editor-selection"
 import { docxBookmarkNameFromClick } from "../composables/docx-bookmarks"
-import { beginDocxPointerSelection } from "../composables/docx-pointer-selection"
+import {
+  beginDocxPointerSelection,
+  domPointAtTextOffset,
+} from "../composables/docx-pointer-selection"
 
 // ── Props ──────────────────────────────────────────────────────────
 const props = withDefaults(
@@ -124,6 +125,13 @@ const props = withDefaults(
     inputSurface?: "contenteditable" | "mirror"
     /** Page zoom factor; the teleported overlay re-measures when it changes. */
     zoomFactor?: number
+    /**
+     * Whether this paragraph owns the mirror overlay. The page body owns the
+     * state so a re-paginated segment re-render cannot drop it.
+     */
+    mirrorOpen?: boolean
+    /** Caret the page body wants restored when the overlay re-attaches. */
+    mirrorCaret?: number
     documentTheme?: DocxDocumentTheme
     controller?: DocxEditorController
     numberingLabel?: string | ParagraphNumberingLabel
@@ -195,6 +203,8 @@ const emit = defineEmits<{
   blur: [nodeIndex: number]
   click: [nodeIndex: number, event: MouseEvent]
   measure: [nodeIndex: number, heightPx: number]
+  mirrorActivate: [nodeIndex: number, caret: number]
+  mirrorDeactivate: [nodeIndex: number]
 }>()
 
 // ── State ──────────────────────────────────────────────────────────
@@ -205,81 +215,83 @@ const paragraphClasses = computed(() => ({
   "docx-paragraph-host--bookmark-target": props.bookmarkTarget,
 }))
 const mirrorEl = ref<HTMLTextAreaElement | undefined>()
-const mirrorActive = ref(false)
+const mirrorActive = computed(
+  () => mirrorInput.value && props.mirrorOpen === true
+)
 const mirrorInput = computed(() => props.editable && props.inputSurface === "mirror")
 const mirrorValue = computed(() => paragraphText(displayParagraph.value))
-const mirrorRect = ref<{ top: number; left: number; width: number; height: number }>()
+const mirrorDraftValue = computed(() => draftText.value ?? mirrorValue.value)
+// Absolute inside the paragraph (the reference textarea sits inside the
+// wrapped-paragraph surface): it scrolls with the page, inherits the zoom
+// transform, and its rect never has to be tracked. Nothing here is reactive.
+// Containing block for the absolute overlay: without it `inset: 0` resolves
+// against the page and the textarea covers every paragraph below this one.
+const mirrorHostStyle: Record<string, string> = { position: "relative" }
 
-function measureMirrorRect(): void {
-  const rect = paragraphEl.value?.getBoundingClientRect()
-  if (!rect) return
-  mirrorRect.value = {
-    top: rect.top,
-    left: rect.left,
-    width: rect.width,
-    height: rect.height,
-  }
+const mirrorStyle: Record<string, string> = {
+  position: "absolute",
+  inset: "0",
+  width: "100%",
+  height: "100%",
+  margin: "0",
+  padding: "inherit",
+  border: "0",
+  outline: "none",
+  resize: "none",
+  overflow: "hidden",
+  background: "transparent",
+  color: "transparent",
+  caretColor: "currentColor",
+  font: "inherit",
+  lineHeight: "inherit",
+  letterSpacing: "inherit",
+  whiteSpace: "pre-wrap",
+  zIndex: "30",
 }
 
-const mirrorStyle = computed<Record<string, string>>(() => {
-  const rect = mirrorRect.value
-  return {
-    position: "fixed",
-    top: `${rect?.top ?? 0}px`,
-    left: `${rect?.left ?? 0}px`,
-    width: `${rect?.width ?? 0}px`,
-    height: `${rect?.height ?? 0}px`,
-    margin: "0",
-    padding: "inherit",
-    border: "0",
-    outline: "none",
-    resize: "none",
-    overflow: "hidden",
-    background: "transparent",
-    color: "transparent",
-    caretColor: "currentColor",
-    font: "inherit",
-    lineHeight: "inherit",
-    letterSpacing: "inherit",
-    whiteSpace: "pre-wrap",
-    zIndex: "30",
-  }
-})
-
-/**
- * Keep the overlay glued to the paragraph while the reader scrolls, resizes,
- * zooms or the document re-renders. The overlay lives on `<body>` (teleported),
- * so it cannot inherit the paragraph's own position.
- */
-function trackMirrorRect(): void {
-  measureMirrorRect()
-  if (typeof window === "undefined") return
-  window.addEventListener("scroll", measureMirrorRect, true)
-  window.addEventListener("resize", measureMirrorRect)
-  window.addEventListener("wheel", measureMirrorRect, { passive: true })
-}
-
-function untrackMirrorRect(): void {
-  if (typeof window === "undefined") return
-  window.removeEventListener("scroll", measureMirrorRect, true)
-  window.removeEventListener("resize", measureMirrorRect)
-  window.removeEventListener("wheel", measureMirrorRect)
-}
-
-watch(mirrorActive, (active) => {
-  if (active) trackMirrorRect()
-  else untrackMirrorRect()
-})
-
-// The paragraph text, index or slice can change under an open overlay.
 watch(
-  () => [props.paragraph, props.lineRange, props.zoomFactor],
-  () => {
-    if (mirrorActive.value) measureMirrorRect()
-  }
+  mirrorActive,
+  (active) => {
+    if (active) reattachMirror()
+  },
+  { immediate: true }
 )
 
-onBeforeUnmount(untrackMirrorRect)
+/**
+ * The page re-paginates after a commit and may re-create this host. Re-seed the
+ * overlay from the model and restore the caret the page body kept, so typing
+ * survives the segment re-render.
+ */
+function reattachMirror(): void {
+  nextTick(() => {
+    const el = mirrorEl.value
+    if (!el || !mirrorActive.value) return
+    const value = mirrorValue.value
+    const focused = paragraphEl.value?.ownerDocument?.activeElement === el
+    if (!focused) {
+      // Focus happens once per activation; a re-render must not steal it back
+      // from another control.
+      el.value = value
+      const caret = Math.max(
+        0,
+        Math.min(props.mirrorCaret ?? value.length, value.length)
+      )
+      el.focus?.({ preventScroll: true })
+      el.setSelectionRange?.(caret, caret)
+      return
+    }
+    if (el.value === value) return
+    // The model is authoritative after undo/redo/commands: re-seed in place.
+    const caret = Math.max(
+      0,
+      Math.min(el.selectionStart ?? value.length, value.length)
+    )
+    el.value = value
+    el.setSelectionRange?.(caret, caret)
+  })
+}
+
+
 
 const draftText = ref<string | null>(null)
 const draftDirty = ref(false)
@@ -309,6 +321,7 @@ const isActiveParagraph = computed(() => {
   }
   return false
 })
+
 
 const m = useDocxMessages()
 const paragraphStyle = computed<Record<string, any>>(() => {
@@ -559,6 +572,14 @@ function syncCurrentSelection(options?: { preservePendingRunStyle?: boolean }): 
   })
 }
 
+/** The paragraph's live text: the overlay owns it while the mirror is open. */
+function currentParagraphText(): string {
+  if (mirrorInput.value && mirrorActive.value && mirrorEl.value) {
+    return mirrorEl.value.value
+  }
+  return readCurrentDomText()
+}
+
 function currentSelectionOffsets(textLength: number): { start: number; end: number } {
   if (mirrorInput.value && mirrorActive.value && mirrorEl.value) {
     const el = mirrorEl.value
@@ -694,15 +715,17 @@ function deleteAdjacentParagraph(direction: "backward" | "forward"): boolean {
 
 function onMirrorInput(event: Event): void {
   if (!props.editable || !props.controller) return
-  if (isComposing.value) return
-  const value = (event.target as HTMLTextAreaElement).value
+  const el = event.target as HTMLTextAreaElement
   if (draftText.value === null) {
     draftBaseText = paragraphText(displayParagraph.value)
     draftDocumentNonce = props.controller.documentLoadNonce
   }
-  draftText.value = value
-  draftDirty.value = value !== paragraphText(displayParagraph.value)
+  draftText.value = el.value
+  draftDirty.value = el.value !== paragraphText(displayParagraph.value)
   syncMirrorSelection()
+  // Commit every keystroke, like the reference textarea path: the model owns
+  // the text, and nothing re-renders the overlay value underneath the caret.
+  if (!isComposing.value) commitDraft(true)
 }
 
 function onMirrorSelection(): void {
@@ -710,26 +733,52 @@ function onMirrorSelection(): void {
   syncMirrorSelection()
 }
 
+let mirrorSettlingUntil = 0
+
 function onMirrorBlur(): void {
   if (!props.editable || !props.controller) return
   commitDraft(true)
-  mirrorActive.value = false
+  // The pointerup/click that follows a pointerdown lands on the host and blurs
+  // the overlay immediately. Keep the overlay mounted while this paragraph is
+  // the active one and give the caret back, otherwise the click would create
+  // and destroy the textarea in the same gesture.
+  // During the activation gesture the click that follows pointerdown blurs the
+  // freshly mounted overlay; give the caret back so the same gesture cannot
+  // mount and immediately discard the input surface.
+  if (mirrorActive.value && Date.now() < mirrorSettlingUntil) {
+    nextTick(() => {
+      const el = mirrorEl.value
+      if (!el || !mirrorActive.value) return
+      if (paragraphEl.value?.ownerDocument?.activeElement === el) return
+      el.focus({ preventScroll: true })
+    })
+  }
 }
 
 /** Activate the overlay textarea for this paragraph at a pointer position. */
 function activateMirror(event?: Event): void {
   if (!mirrorInput.value || isSectionStory.value) return
-  mirrorActive.value = true
+  mirrorSettlingUntil = Date.now() + 400
   const pointer = event as PointerEvent | undefined
+  const control = paragraphEl.value
+  const value = mirrorValue.value
+  const caretFromPointer = pointer && control
+    ? textOffsetAtDomPoint(control, pointer.clientX ?? 0, pointer.clientY ?? 0)
+    : undefined
+  emit(
+    "mirrorActivate",
+    props.paragraphIndex,
+    Math.max(0, Math.min(caretFromPointer ?? value.length, value.length))
+  )
   nextTick(() => {
     const el = mirrorEl.value
-    const control = paragraphEl.value
     if (!el || !control) return
     const offset = pointer && control
       ? textOffsetAtDomPoint(control, pointer.clientX ?? 0, pointer.clientY ?? 0)
       : undefined
     const value = mirrorValue.value
     const caret = Math.max(0, Math.min(offset ?? value.length, value.length))
+    if (el.value !== value) el.value = value
     el.focus({ preventScroll: true })
     el.setSelectionRange(caret, caret)
     syncMirrorSelection()
@@ -791,12 +840,33 @@ function onPointerDown(event?: Event): void {
  */
 function startPointerSelection(event?: Event): void {
   const control = paragraphEl.value
-  const root = control?.closest?.(".docx-viewer-root") as HTMLElement | null
+  const root = control?.closest?.(
+    ".docx-editor-viewer, .docx-viewer-root"
+  ) as HTMLElement | null
   if (!control || !root) return
   const pointerEvent = event as PointerEvent | undefined
   endPointerSelection?.()
+  // A press on the overlay textarea hit-tests to the textarea, which is not part
+  // of the rendered paragraph text. Resolve the anchor from the host's own text
+  // offset so the drag can extend across paragraphs.
+  const pressTarget = pointerEvent?.target as HTMLElement | undefined
+  const onOverlay = Boolean(
+    pressTarget?.closest?.("textarea.docx-paragraph-mirror")
+  )
+  const overlayOffset = onOverlay
+    ? textOffsetAtDomPoint(
+        control,
+        pointerEvent?.clientX ?? 0,
+        pointerEvent?.clientY ?? 0
+      )
+    : undefined
+  const anchorPoint =
+    overlayOffset === undefined
+      ? undefined
+      : domPointAtTextOffset(control, overlayOffset)
   endPointerSelection = beginDocxPointerSelection({
     host: control,
+    anchorPoint,
     root,
     event: {
       pointerId: pointerEvent?.pointerId,
@@ -808,7 +878,7 @@ function startPointerSelection(event?: Event): void {
         // A drag that crossed hosts owns the selection now; dropping the overlay
         // keeps one selection path live instead of letting the textarea caret
         // overwrite the multi-paragraph range.
-        mirrorActive.value = false
+        emit("mirrorDeactivate", props.paragraphIndex)
       }
       syncCurrentSelection()
     },
@@ -835,7 +905,7 @@ function onKeydown(event: KeyboardEvent): void {
   props.controller.beginSelectionSession("keyboard", { settleAfterMs: 120 })
 
   if (event.key === "Tab" && !event.ctrlKey && !event.metaKey && !event.altKey) {
-    const currentText = readCurrentDomText()
+    const currentText = currentParagraphText()
     if (!paragraphIsList(props.paragraph, currentText)) return
     event.preventDefault()
     syncDraftFromDom()
@@ -849,7 +919,7 @@ function onKeydown(event: KeyboardEvent): void {
 
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault()
-    const currentText = readCurrentDomText()
+    const currentText = currentParagraphText()
     const offsets = currentSelectionOffsets(currentText.length)
     const target = { kind: "paragraph" as const, nodeIndex: props.paragraphIndex }
     const result = paragraphIsList(props.paragraph, currentText)
@@ -886,6 +956,18 @@ function onKeydown(event: KeyboardEvent): void {
 
 function onKeyup(_event: KeyboardEvent): void {
   if (!props.editable) return
+  if (mirrorInput.value && mirrorActive.value) {
+    // Only a diverged model (undo/redo/command) needs a re-seed; re-focusing
+    // on every key release keeps the measurement loop repaginating.
+    const el = mirrorEl.value
+    if (el && el.value !== mirrorValue.value && !isComposing.value) {
+      const caret = el.selectionStart ?? el.value.length
+      el.value = mirrorValue.value
+      const next = Math.max(0, Math.min(caret, mirrorValue.value.length))
+      el.setSelectionRange(next, next)
+    }
+    return
+  }
   syncDraftFromDom()
   syncCurrentSelection()
 }
@@ -926,6 +1008,20 @@ function onCompositionStart(): void {
 
 function onCompositionEnd(_event: Event): void {
   isComposing.value = false
+  if (mirrorInput.value && mirrorActive.value) {
+    const el = mirrorEl.value
+    if (el) {
+      if (draftText.value === null) {
+        draftBaseText = paragraphText(displayParagraph.value)
+        draftDocumentNonce = props.controller?.documentLoadNonce
+      }
+      draftText.value = el.value
+      draftDirty.value = el.value !== paragraphText(displayParagraph.value)
+      commitDraft(true)
+      syncMirrorSelection()
+    }
+    return
+  }
   syncDraftFromDom()
   syncCurrentSelection({ preservePendingRunStyle: true })
   if (isSectionStory.value) return
@@ -1050,6 +1146,13 @@ defineExpose({
 </script>
 
 <style scoped>
+/* The static wrapper must not add a layout box: the rendered runs have to lay
+   out exactly as they did on the contenteditable root, or every paragraph
+   measures a different height and pagination never converges. */
+.docx-paragraph-host__static {
+  display: contents;
+}
+
 .docx-paragraph-host {
   margin: 0;
   min-height: 1em;

@@ -16,6 +16,7 @@ import {
   onMounted,
   onUnmounted,
   ref,
+  reactive,
   watch,
   type PropType,
   type VNode,
@@ -442,6 +443,24 @@ export default defineComponent({
       props.editable && injectedInputSurface === "mirror" ? "mirror" : "contenteditable"
     )
 
+    // The mirror overlay outlives a segment re-render: the page owns which
+    // paragraph has it open and where the caret sits, so a commit that
+    // re-paginates the page re-attaches instead of dropping the input surface.
+    const activeMirrorNodeIndex = ref<number | undefined>()
+    const activeMirrorCaret = ref<number | undefined>()
+
+    function activateMirror(nodeIndex: number, caret: number): void {
+      activeMirrorNodeIndex.value = nodeIndex
+      activeMirrorCaret.value = caret
+    }
+
+    function deactivateMirror(nodeIndex: number): void {
+      if (activeMirrorNodeIndex.value === nodeIndex) {
+        activeMirrorNodeIndex.value = undefined
+        activeMirrorCaret.value = undefined
+      }
+    }
+
     function ensureParagraphSelection(nodeIndex: number): void {
       const controller = props.controller
       if (!controller) return
@@ -521,6 +540,15 @@ export default defineComponent({
               // never be edited or cleaned up.
               editable: props.editable,
               inputSurface: bodyInputSurface.value,
+              mirrorOpen: activeMirrorNodeIndex.value === segment.nodeIndex,
+              mirrorCaret:
+                activeMirrorNodeIndex.value === segment.nodeIndex
+                  ? activeMirrorCaret.value
+                  : undefined,
+              onMirrorActivate: (nodeIndex: number, caret: number) =>
+                activateMirror(nodeIndex, caret),
+              onMirrorDeactivate: (nodeIndex: number) =>
+                deactivateMirror(nodeIndex),
               zoomFactor: props.zoomFactor,
               documentTheme: props.theme,
               controller: props.controller,

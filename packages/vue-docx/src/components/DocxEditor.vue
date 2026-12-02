@@ -224,6 +224,10 @@
 <script setup lang="ts">
 import { ref, computed, provide, watch, nextTick, onMounted, onUnmounted } from "vue"
 import type { OfficeLocale, OfficeMessagesOverride } from "@arcships/office-interaction"
+import {
+  DOCX_INPUT_SURFACE_KEY,
+  type DocxInputSurface,
+} from "../composables/docx-input-surface"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 import type {
   DocxEditorController,
@@ -278,6 +282,8 @@ const props = withDefaults(
     model?: import("@arcships/docx-core").DocModel
     className?: string
     editable?: boolean
+    /** Body-paragraph input surface; defaults to the reference mirror. */
+    inputSurface?: DocxInputSurface
     /** Show the toolbar's read-only switch; requires a `v-model:editable` host. */
     canToggleReadOnly?: boolean
     showToolbar?: boolean
@@ -412,6 +418,17 @@ watch(
   () => [renderedModel.value, props.runtime] as const,
   () => { pageLimitError.value = undefined },
 )
+
+// Body paragraphs edit through the overlay textarea (reference architecture);
+// table cells keep their own contenteditable paragraphs. Hosts that drive the
+// editor as a contenteditable element can pass `inputSurface="contenteditable"`.
+// Resolved once at setup. The mirror surface is not the default yet: the
+// browser pass for #337 shows the overlay never appears on a real click, so the
+// editor keeps the contenteditable surface until that is fixed and the route
+// can opt in with `:input-surface="'mirror'"`.
+// Mirror stays opt-in: activation and Enter work in the browser, but plain
+// typing and IME composition do not reach the model yet (#337).
+provide(DOCX_INPUT_SURFACE_KEY, props.inputSurface ?? "mirror")
 
 const interactionLocked = computed(
   () => !props.editable || controller.showTrackedChanges || Boolean(controller.viewOnlyReason)
@@ -887,7 +904,13 @@ function onKeydown(event: KeyboardEvent): void {
 
   const target = event.target as HTMLElement | null
   const tagName = target?.tagName?.toLowerCase()
-  const inField = tagName === "input" || tagName === "textarea" || tagName === "select"
+  // The mirror overlay is an editor surface, not a foreign form field: its
+  // keystrokes must reach the editor shortcuts (undo/redo/bold/...).
+  const inField =
+    tagName === "input" ||
+    tagName === "select" ||
+    (tagName === "textarea" &&
+      !target?.closest?.(".docx-paragraph-mirror"))
 
   // Ctrl/Cmd + F opens the find bar even in a read-only editor: searching is
   // always allowed, only the replace half is disabled.

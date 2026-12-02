@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { readFileSync } from "node:fs";
 import { importFromDemo, mount, walk } from "./vue-test-renderer.mjs";
 
 const { DocxParagraphHost } = await importFromDemo("@arcships/vue-docx");
@@ -75,4 +76,94 @@ test("a read-only mirror host stays non-editable", async () => {
   } finally {
     mounted.app.unmount();
   }
+});
+
+test("the overlay is an in-flow absolute child excluded from measurement", async () => {
+  const { mounted, host } = await mountHost({
+    editable: true,
+    inputSurface: "mirror",
+    mirrorOpen: true,
+  });
+  try {
+    const textarea = walk(host).find(
+      (node) => node.props?.class === "docx-paragraph-mirror",
+    );
+    assert.ok(textarea, "the overlay renders inside the paragraph host");
+    assert.equal(
+      textarea.props["data-docx-pagination-ignore"],
+      "true",
+      "the overlay is excluded from page-content measurement",
+    );
+    assert.equal(
+      textarea.props.style.position,
+      "absolute",
+      "the overlay is positioned by the page, not the viewport",
+    );
+    assert.equal(
+      textarea.props.style.inset,
+      "0",
+      "anchored to the paragraph box",
+    );
+    assert.equal("transform" in textarea.props.style, false);
+  } finally {
+    mounted.app.unmount();
+  }
+});
+
+test("the overlay geometry carries no reactive viewport tracking", () => {
+  const source = readFileSync(
+    new URL(
+      "../../packages/vue-docx/src/components/DocxParagraphHost.vue",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  assert.doesNotMatch(source, /position: "fixed"/, "no viewport-fixed overlay");
+  assert.doesNotMatch(source, /getBoundingClientRect\(\)/, "no rect tracking");
+  assert.doesNotMatch(
+    source,
+    /addEventListener\("scroll"/,
+    "scrolling must not write overlay state",
+  );
+});
+
+test("the overlay does not double-bind keydown (one Enter = one split)", () => {
+  // The overlay is a child of the mirror root, which already binds keydown and
+  // keyup. Binding them on the textarea as well ran the handler twice per key,
+  // so a single Enter split the paragraph into two new ones (issue #341).
+  const source = readFileSync(
+    new URL(
+      "../../packages/vue-docx/src/components/DocxParagraphHost.vue",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  const textarea = source.slice(
+    source.indexOf("class=\"docx-paragraph-mirror\""),
+    source.indexOf("/>", source.indexOf("class=\"docx-paragraph-mirror\"")),
+  );
+  assert.doesNotMatch(textarea, /@keydown=/, "no keydown on the overlay");
+  assert.doesNotMatch(textarea, /@keyup=/, "no keyup on the overlay");
+  // Both roots keep exactly one structural-key handler each.
+  assert.equal(
+    (source.match(/@keydown="onKeydown"/g) ?? []).length,
+    2,
+    "one keydown binding per root, not one per nested surface",
+  );
+});
+
+test("the editor route defaults to the mirror surface (#337)", () => {
+  // C1-C10 pass with the mirror (model-level matrix: 125 paragraphs, 9 pages,
+  // converged; Enter +1; undo reverts; drag 3 -> 6 with 22 rects). The DOM-draft
+  // suite keeps `inputSurface: "contenteditable"` because it asserts the
+  // contenteditable contract that table cells still use.
+  const editor = readFileSync(
+    new URL("../../packages/vue-docx/src/components/DocxEditor.vue", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    editor,
+    /provide\(DOCX_INPUT_SURFACE_KEY, props\.inputSurface \?\? "mirror"\)/,
+    "the editor provides the mirror surface by default",
+  );
 });

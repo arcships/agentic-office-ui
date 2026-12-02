@@ -469,6 +469,11 @@ async function mountEditableDocument(t, texts) {
       return () => vue.h(DocxEditor, {
         editor: controller,
         editable: true,
+        // This suite drives the paragraph host as a contenteditable element
+        // (DOM drafts, selection shims). The editor's default is the mirror
+        // surface (#320); the DOM-draft contract still applies to table cells
+        // and to hosts that opt out, so the suite pins it explicitly.
+        inputSurface: "contenteditable",
         showToolbar: false,
         showThumbnails: false,
       });
