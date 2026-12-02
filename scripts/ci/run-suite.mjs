@@ -188,7 +188,7 @@ const coreBehaviorFiles = [
   "tests/unit/attribution-contract.test.mjs",
 ];
 
-const coreBehaviorChunkSize = 8;
+const coreBehaviorChunkSize = 2;
 const coreBehaviorChunks = Array.from(
   { length: Math.ceil(coreBehaviorFiles.length / coreBehaviorChunkSize) },
   (_, index) => coreBehaviorFiles.slice(index * coreBehaviorChunkSize, (index + 1) * coreBehaviorChunkSize),
@@ -264,7 +264,6 @@ const suites = {
       "--test-concurrency=1",
 
       "tests/component/vue-component-behavior.test.mjs",
-      "tests/component/vue-components.test.mjs",
       "tests/component/file-components.test.mjs",
       "tests/component/document-blocks.test.mjs",
       "tests/component/file-system.test.mjs",
@@ -307,6 +306,20 @@ const suites = {
       "tests/component/vue-ui-chrome.test.mjs",
       "tests/component/csv-viewer.test.mjs",
 
+    ]),
+command("vue-components-non-pdf", process.execPath, [
+      "--test",
+      "--expose-gc",
+      "--test-concurrency=1",
+      "--test-skip-pattern=PdfViewer|PdfSurface",
+      "tests/component/vue-components.test.mjs",
+    ]),
+    command("vue-components-pdf", process.execPath, [
+      "--test",
+      "--expose-gc",
+      "--test-concurrency=1",
+      "--test-name-pattern=PdfViewer|PdfSurface",
+      "tests/component/vue-components.test.mjs",
     ]),
 command("vue-component-behavior-2", process.execPath, [
       "--test",
