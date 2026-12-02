@@ -1,12 +1,13 @@
 <template>
+  <!-- Default: one contenteditable root whose innerHTML is the rendered
+       paragraph. Mirror mode keeps a single root too, so attribute fallthrough
+       never warns; the visible text moves into a child and the overlay
+       textarea is teleported to `<body>`. -->
   <div
+    v-if="!mirrorInput"
     ref="paragraphEl"
     class="docx-paragraph-host docx-viewer-paragraph"
-    :class="{
-      'docx-paragraph-host--editable': editable,
-      'docx-paragraph-host--active': isActiveParagraph,
-      'docx-paragraph-host--bookmark-target': bookmarkTarget,
-    }"
+    :class="paragraphClasses"
     :contenteditable="editable ? 'true' : undefined"
     :data-docx-paragraph-host="true"
     :data-docx-paragraph-node-index="paragraphIndex"
@@ -30,6 +31,42 @@
     @paste="onPaste"
     v-html="displayHtml"
   />
+  <div
+    v-else
+    ref="paragraphEl"
+    class="docx-paragraph-host docx-viewer-paragraph docx-paragraph-host--mirror"
+    :class="paragraphClasses"
+    :data-docx-paragraph-host="true"
+    :data-docx-paragraph-node-index="paragraphIndex"
+    :data-docx-source-id="sourceId"
+    data-testid="editor-paragraph"
+    :data-node-index="paragraphIndex"
+    :dir="paragraph.style?.direction"
+    :style="paragraphStyle"
+    @pointerdown="onPointerDown"
+    @mouseup="onMouseUp"
+    @keydown="onKeydown"
+    @keyup="onKeyup"
+    @click="onClick"
+    @focus="onFocus"
+    @blur="onBlur"
+  >
+    <div class="docx-paragraph-host__static" v-html="displayHtml" />
+    <Teleport v-if="mirrorActive" to="body">
+      <textarea
+        ref="mirrorEl"
+        class="docx-paragraph-mirror"
+        aria-label="Paragraph text"
+        :value="mirrorValue"
+        :style="mirrorStyle"
+        @input="onMirrorInput"
+        @keydown="onKeydown"
+        @keyup="onKeyup"
+        @select="onMirrorSelection"
+        @blur="onMirrorBlur"
+      />
+    </Teleport>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -62,7 +99,9 @@ import {
   syncDomSelectionToEditor,
   readDocxTextHostText,
   displayTextRangeToSourceTextRange,
+  paragraphDisplayOffsetToSourceOffset,
   paragraphSourceOffsetToDisplayOffset,
+  textOffsetAtDomPoint,
 } from "../composables/editor-selection"
 import { docxBookmarkNameFromClick } from "../composables/docx-bookmarks"
 import { beginDocxPointerSelection } from "../composables/docx-pointer-selection"
@@ -75,6 +114,12 @@ const props = withDefaults(
     /** Source id consumed by block/word geometry (`data-docx-source-id`). */
     sourceId?: string
     editable?: boolean
+    /**
+     * `"mirror"` renders the paragraph statically and edits it through a single
+     * overlay textarea (reference architecture); the default keeps the host
+     * contenteditable.
+     */
+    inputSurface?: "contenteditable" | "mirror"
     documentTheme?: DocxDocumentTheme
     controller?: DocxEditorController
     numberingLabel?: string | ParagraphNumberingLabel
@@ -134,6 +179,7 @@ const props = withDefaults(
   }>(),
   {
     editable: false,
+    inputSurface: "contenteditable",
     documentTheme: "light" as DocxDocumentTheme,
     revisionDisplay: "inline" as DocxRevisionDisplay,
   }
@@ -149,6 +195,43 @@ const emit = defineEmits<{
 
 // ── State ──────────────────────────────────────────────────────────
 const paragraphEl = ref<HTMLElement | undefined>()
+const paragraphClasses = computed(() => ({
+  "docx-paragraph-host--editable": props.editable,
+  "docx-paragraph-host--active": isActiveParagraph.value,
+  "docx-paragraph-host--bookmark-target": props.bookmarkTarget,
+}))
+const mirrorEl = ref<HTMLTextAreaElement | undefined>()
+const mirrorActive = ref(false)
+const mirrorInput = computed(() => props.editable && props.inputSurface === "mirror")
+const mirrorValue = computed(() => paragraphText(displayParagraph.value))
+const mirrorStyle = computed<Record<string, string>>(() => {
+  const rect = paragraphEl.value?.getBoundingClientRect()
+  const top = rect ? `${rect.top}px` : "0px"
+  const left = rect ? `${rect.left}px` : "0px"
+  const width = rect ? `${rect.width}px` : "100%"
+  const height = rect ? `${rect.height}px` : "1em"
+  return {
+    position: "fixed",
+    top,
+    left,
+    width,
+    height,
+    margin: "0",
+    padding: "inherit",
+    border: "0",
+    outline: "none",
+    resize: "none",
+    overflow: "hidden",
+    background: "transparent",
+    color: "transparent",
+    caretColor: "currentColor",
+    font: "inherit",
+    lineHeight: "inherit",
+    letterSpacing: "inherit",
+    whiteSpace: "pre-wrap",
+    zIndex: "30",
+  }
+})
 const draftText = ref<string | null>(null)
 const draftDirty = ref(false)
 const isComposing = ref(false)
@@ -554,6 +637,74 @@ function deleteAdjacentParagraph(direction: "backward" | "forward"): boolean {
   return Boolean(nextRange)
 }
 
+function onMirrorInput(event: Event): void {
+  if (!props.editable || !props.controller) return
+  if (isComposing.value) return
+  const value = (event.target as HTMLTextAreaElement).value
+  if (draftText.value === null) {
+    draftBaseText = paragraphText(displayParagraph.value)
+    draftDocumentNonce = props.controller.documentLoadNonce
+  }
+  draftText.value = value
+  draftDirty.value = value !== paragraphText(displayParagraph.value)
+  syncMirrorSelection()
+}
+
+function onMirrorSelection(): void {
+  if (!mirrorActive.value) return
+  syncMirrorSelection()
+}
+
+function onMirrorBlur(): void {
+  if (!props.editable || !props.controller) return
+  commitDraft(true)
+  mirrorActive.value = false
+}
+
+/** Activate the overlay textarea for this paragraph at a pointer position. */
+function activateMirror(event?: Event): void {
+  if (!mirrorInput.value || isSectionStory.value) return
+  mirrorActive.value = true
+  const pointer = event as PointerEvent | undefined
+  nextTick(() => {
+    const el = mirrorEl.value
+    const control = paragraphEl.value
+    if (!el || !control) return
+    const offset = pointer && control
+      ? textOffsetAtDomPoint(control, pointer.clientX ?? 0, pointer.clientY ?? 0)
+      : undefined
+    const value = mirrorValue.value
+    const caret = Math.max(0, Math.min(offset ?? value.length, value.length))
+    el.focus({ preventScroll: true })
+    el.setSelectionRange(caret, caret)
+    syncMirrorSelection()
+  })
+}
+
+/** Project the textarea caret into the controller's text range. */
+function syncMirrorSelection(): void {
+  const controller = props.controller
+  const el = mirrorEl.value
+  if (!controller || !el || isSectionStory.value) return
+  const value = mirrorValue.value
+  const start = Math.max(0, Math.min(el.selectionStart ?? 0, value.length))
+  const end = Math.max(start, Math.min(el.selectionEnd ?? start, value.length))
+  const location = { kind: "paragraph" as const, nodeIndex: props.paragraphIndex }
+  const toSource = (offset: number): number =>
+    paragraphDisplayOffsetToSourceOffset(
+      sourceParagraph.value,
+      effectiveRevisionDisplay.value,
+      offset
+    )
+  controller.setActiveTextRange(
+    {
+      start: { location, offset: toSource(start) },
+      end: { location, offset: toSource(end) },
+    },
+    { preservePendingRunStyle: true }
+  )
+}
+
 function onInput(_event: Event): void {
   if (!props.editable || isComposing.value) return
   syncDraftFromDom()
@@ -573,6 +724,10 @@ function onPointerDown(event?: Event): void {
   }
   if (!props.editable || !props.controller || isSectionStory.value) return
   props.controller.beginSelectionSession("pointer", { settleAfterMs: 250 })
+  if (mirrorInput.value) {
+    activateMirror(event)
+    return
+  }
   startPointerSelection(event)
 }
 
