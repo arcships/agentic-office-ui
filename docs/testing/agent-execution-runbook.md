@@ -749,3 +749,7 @@ PASS / FAIL / BLOCKED
 - 清理完成，工作区用户改动未受影响。
 
 缺少任何一项时，只能报告当前进度或 BLOCKED，不能宣布完成。
+
+## CI memory diagnostics
+
+See [ci-memory-328.md](ci-memory-328.md) for the #328 memory evidence, component shard matrix, and `scripts/ci/memory-probe.mjs`.

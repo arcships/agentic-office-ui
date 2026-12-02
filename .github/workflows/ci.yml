@@ -23,6 +23,10 @@ env:
 jobs:
   check:
     name: Build, test and package
+    # Component shards run on fresh runners first; packaging and unit tests
+    # only start after every shard has passed. This keeps the release candidate
+    # gated on the split component matrix (#328).
+    needs: component
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -97,14 +101,11 @@ jobs:
         run: pnpm build
 
       - name: Run the unit suite
-        run: pnpm test:unit
+        run: node scripts/ci/memory-probe.mjs --label unit -- pnpm test:unit
         env:
           NODE_OPTIONS: --max-old-space-size=2048
+          CI_MEMORY_EVIDENCE: output/acceptance/memory/unit.jsonl
 
-      - name: Run the component suite
-        run: pnpm test:component
-        env:
-          NODE_OPTIONS: --max-old-space-size=2048
 
       - name: Upload acceptance evidence
         if: always()
@@ -135,6 +136,72 @@ jobs:
           path: output/release-candidate/
           if-no-files-found: error
           retention-days: 90
+
+  component:
+    name: Component suite (${{ matrix.shard }}/4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Each matrix shard is a fresh runner/cgroup. The runner still splits
+      # every component command into six-file chunks, so a single test-runner
+      # parent cannot accumulate hundreds of tests. See #328.
+      CI_PREBUILT: "1"
+      CI_COMPONENT_SHARDS: "4"
+      CI_COMPONENT_SHARD: ${{ matrix.shard }}
+      CI_RUN_ID: ${{ github.run_id }}-component-${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Enable corepack for the pinned package manager
+        run: |
+          corepack enable
+          pnpm --version
+
+      - name: Locate the pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
+
+      - name: Install locked JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace packages and demo apps
+        run: pnpm build
+
+      - name: Run component shard
+        run: >-
+          node scripts/ci/memory-probe.mjs
+          --label component-${{ matrix.shard }}
+          -- pnpm test:component
+        env:
+          NODE_OPTIONS: --max-old-space-size=2048
+          CI_MEMORY_EVIDENCE: output/acceptance/memory/component-${{ matrix.shard }}.jsonl
+
+      - name: Upload component shard evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: component-acceptance-${{ matrix.shard }}-${{ github.sha }}
+          path: output/acceptance/
+          if-no-files-found: ignore
+          retention-days: 14
 
   pdf:
     name: PDF suite
