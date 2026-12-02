@@ -1646,6 +1646,12 @@ function schedulePaginationMeasurementFlush(): void {
     measurementFlushScheduled = false
     measurementFlushHandle = undefined
     flushPaginationMeasurementFeedback()
+    // The loop just asked for a repaginate: observe the re-rendered plan once
+    // more so the published state can settle on `converged` instead of staying
+    // on the last `repaginating` decision.
+    if (paginationState.value === "repaginating") {
+      schedulePaginationMeasurementFlush()
+    }
   }, PAGINATION_MEASUREMENT_FLUSH_DELAY_MS)
 }
 
