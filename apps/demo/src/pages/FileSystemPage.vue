@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue"
+import { computed, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 import { isBareBlockRoute } from "../lib/host-layout"
 import FileSystemPreviewHost from "../components/FileSystemPreviewHost.vue"
@@ -11,6 +11,7 @@ import {
   type OfficeTheme,
 } from "@arcships/vue-ui"
 import { FILE_SYSTEM_FIXTURE } from "../lib/file-system-fixture"
+import { FILE_SYSTEM_REFERENCE_FIXTURE } from "../lib/file-system-reference-fixture"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
 const route = useRoute()
@@ -20,7 +21,16 @@ const view = ref<FileSystemView>("icons")
 const readOnly = ref(false)
 const currentFolderId = ref<string | null>(null)
 const selectedId = ref<string | null>(null)
-const items = ref<FileSystemItem[]>(structuredClone(FILE_SYSTEM_FIXTURE))
+// Bare mode mirrors the reference route's fixture (#348); the docs demo keeps
+// its richer workspace fixture.
+const activeFixture = () =>
+  bare.value ? FILE_SYSTEM_REFERENCE_FIXTURE : FILE_SYSTEM_FIXTURE
+const items = ref<FileSystemItem[]>(structuredClone(activeFixture()))
+watch(bare, () => {
+  items.value = structuredClone(activeFixture())
+  currentFolderId.value = null
+  selectedId.value = null
+})
 const lastEvent = ref("—")
 const openedFile = ref<FileSystemItem | null>(null)
 
@@ -69,7 +79,7 @@ function onSelectionChange(item: FileSystemItem | null): void {
 }
 
 function reset(): void {
-  items.value = structuredClone(FILE_SYSTEM_FIXTURE)
+  items.value = structuredClone(activeFixture())
   currentFolderId.value = null
   selectedId.value = null
   openedFile.value = null
@@ -119,13 +129,14 @@ function reset(): void {
       </header>
 
       <div class="fs-page__layout">
-        <FileSystem
+        <div class="fs-page__stage">
+          <FileSystem
           v-model:current-folder-id="currentFolderId"
           v-model:selected-id="selectedId"
           v-model:view="view"
           :items="items"
           :read-only="readOnly"
-          title="Workspace"
+          :title="bare ? 'Files' : 'Workspace'"
           data-testid="file-system-block"
           @open-folder="onOpenFolder"
           @open-file="onOpenFile"
@@ -136,6 +147,7 @@ function reset(): void {
             <FileSystemPreviewHost :item="item" :url="url" />
           </template>
         </FileSystem>
+        </div>
 
         <aside v-if="!bare" class="fs-page__panel">
           <h3>Events</h3>
@@ -161,6 +173,25 @@ function reset(): void {
 </template>
 
 <style scoped>
+/* Bare 390 matches the reference stage height (#348); wider hosts keep the
+   block's own auto height. */
+/* The reference wraps the block in a fixed 620 px stage at phone widths
+   (#348). The stage is `display: contents` elsewhere so the 1440 layout is
+   byte-identical. */
+.fs-page__stage {
+  display: contents;
+}
+@media (max-width: 480px) {
+  .fs-page__stage {
+    display: block;
+    height: 620px;
+  }
+  .fs-page__stage > * {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
 .fs-page {
   display: flex;
   flex-direction: column;

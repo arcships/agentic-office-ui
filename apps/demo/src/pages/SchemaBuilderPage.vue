@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue"
+import { computed, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 import { isBareBlockRoute } from "../lib/host-layout"
 import {
@@ -12,13 +12,24 @@ import {
   type SerializedSchema,
 } from "@arcships/vue-ui"
 import { SCHEMA_BUILDER_FIXTURE, SCHEMA_BUILDER_IMPORT_SAMPLE } from "../lib/schema-builder-fixture"
+import { SCHEMA_BUILDER_REFERENCE_FIXTURE } from "../lib/schema-builder-reference-fixture"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
 const route = useRoute()
 const bare = computed(() => isBareBlockRoute(route.path, route.query))
 const theme = ref<OfficeTheme>(readDemoTheme())
 const readOnly = ref(false)
-const schema = ref<SchemaBuilderSchema>(structuredClone(SCHEMA_BUILDER_FIXTURE))
+// Bare mode mirrors the reference route's sample schema (#348); the docs demo
+// keeps the invoice fixture.
+const activeFixture = () =>
+  bare.value ? SCHEMA_BUILDER_REFERENCE_FIXTURE : SCHEMA_BUILDER_FIXTURE
+const schema = ref<SchemaBuilderSchema>(structuredClone(activeFixture()))
+watch(bare, () => {
+  schema.value = structuredClone(activeFixture())
+  issues.value = []
+  lastEvent.value = "—"
+  exported.value = "—"
+})
 const issues = ref<SchemaBuilderIssue[]>([])
 const lastEvent = ref("—")
 const exported = ref("—")
@@ -57,7 +68,7 @@ function loadImportSample(): void {
 }
 
 function reset(): void {
-  schema.value = structuredClone(SCHEMA_BUILDER_FIXTURE)
+  schema.value = structuredClone(activeFixture())
   lastEvent.value = "reset"
 }
 </script>
@@ -98,15 +109,19 @@ function reset(): void {
       </header>
 
       <div class="sb-page__layout">
-        <SchemaBuilder
+        <div class="sb-page__stage">
+          <SchemaBuilder
           v-model:schema="schema"
           :read-only="readOnly"
-          description="Invoice extraction schema used by the review surfaces."
+          :description="
+            bare ? undefined : 'Invoice extraction schema used by the review surfaces.'
+          "
           data-testid="schema-builder-block"
           @schema-change="onSchemaChange"
           @validation-change="onValidationChange"
           @export="onExport"
         />
+        </div>
 
         <aside v-if="!bare" class="sb-page__panel">
           <h3>Events</h3>
@@ -134,6 +149,22 @@ function reset(): void {
 </template>
 
 <style scoped>
+/* Bare 390 matches the reference stage height (#348). */
+/* Reference stage height at phone widths (#348); transparent above 480. */
+.sb-page__stage {
+  display: contents;
+}
+@media (max-width: 480px) {
+  .sb-page__stage {
+    display: block;
+    height: 720px;
+  }
+  .sb-page__stage > * {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
 .sb-page {
   display: flex;
   flex-direction: column;
