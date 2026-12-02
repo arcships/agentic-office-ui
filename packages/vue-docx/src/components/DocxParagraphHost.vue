@@ -61,8 +61,6 @@
       :style="mirrorStyle"
       @pointerdown="onPointerDown"
       @input="onMirrorInput"
-      @keydown="onKeydown"
-      @keyup="onKeyup"
       @select="onMirrorSelection"
       @blur="onMirrorBlur"
       @compositionstart="onCompositionStart"
