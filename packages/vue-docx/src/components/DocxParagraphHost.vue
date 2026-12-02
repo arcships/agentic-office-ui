@@ -58,6 +58,7 @@
         class="docx-paragraph-mirror"
         aria-label="Paragraph text"
         :style="mirrorStyle"
+        @pointerdown="onPointerDown"
         @input="onMirrorInput"
         @keydown="onKeydown"
         @keyup="onKeyup"
@@ -601,6 +602,14 @@ function syncCurrentSelection(options?: { preservePendingRunStyle?: boolean }): 
   })
 }
 
+/** The paragraph's live text: the overlay owns it while the mirror is open. */
+function currentParagraphText(): string {
+  if (mirrorInput.value && mirrorActive.value && mirrorEl.value) {
+    return mirrorEl.value.value
+  }
+  return readCurrentDomText()
+}
+
 function currentSelectionOffsets(textLength: number): { start: number; end: number } {
   if (mirrorInput.value && mirrorActive.value && mirrorEl.value) {
     const el = mirrorEl.value
@@ -905,7 +914,7 @@ function onKeydown(event: KeyboardEvent): void {
   props.controller.beginSelectionSession("keyboard", { settleAfterMs: 120 })
 
   if (event.key === "Tab" && !event.ctrlKey && !event.metaKey && !event.altKey) {
-    const currentText = readCurrentDomText()
+    const currentText = currentParagraphText()
     if (!paragraphIsList(props.paragraph, currentText)) return
     event.preventDefault()
     syncDraftFromDom()
@@ -919,7 +928,7 @@ function onKeydown(event: KeyboardEvent): void {
 
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault()
-    const currentText = readCurrentDomText()
+    const currentText = currentParagraphText()
     const offsets = currentSelectionOffsets(currentText.length)
     const target = { kind: "paragraph" as const, nodeIndex: props.paragraphIndex }
     const result = paragraphIsList(props.paragraph, currentText)
@@ -956,7 +965,18 @@ function onKeydown(event: KeyboardEvent): void {
 
 function onKeyup(_event: KeyboardEvent): void {
   if (!props.editable) return
-  if (mirrorInput.value && mirrorActive.value) return
+  if (mirrorInput.value && mirrorActive.value) {
+    // Only a diverged model (undo/redo/command) needs a re-seed; re-focusing
+    // on every key release keeps the measurement loop repaginating.
+    const el = mirrorEl.value
+    if (el && el.value !== mirrorValue.value && !isComposing.value) {
+      const caret = el.selectionStart ?? el.value.length
+      el.value = mirrorValue.value
+      const next = Math.max(0, Math.min(caret, mirrorValue.value.length))
+      el.setSelectionRange(next, next)
+    }
+    return
+  }
   syncDraftFromDom()
   syncCurrentSelection()
 }
