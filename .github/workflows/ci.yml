@@ -102,6 +102,15 @@ jobs:
       - name: Run the component suite
         run: pnpm test:component
 
+      - name: Upload acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-acceptance-${{ github.sha }}
+          path: output/acceptance/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Package the npm candidate
         if: github.event_name == 'push'
         env:
