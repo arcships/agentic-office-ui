@@ -38,6 +38,7 @@ export function XlsxSheetTabs({
   sheets,
 }: XlsxSheetTabsProps): React.ReactElement {
   const viewportRef = React.useRef<HTMLDivElement | null>(null);
+  const listRef = React.useRef<HTMLDivElement | null>(null);
   const [overflowing, setOverflowing] = React.useState(false);
 
   React.useEffect(() => {
@@ -49,10 +50,30 @@ export function XlsxSheetTabs({
     };
     measure();
 
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
+    // Observe the viewport and its content. A transient wider layout (font
+    // swap, initial zero-width host, late content) can overflow once and then
+    // shrink without changing the viewport itself; observing only the viewport
+    // leaves the 50px overflow variant stuck. The upstream Base UI ScrollArea
+    // re-evaluates content overflow, so the static parity adaptation must too.
+    const cleanups: Array<() => void> = [];
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(measure);
+      observer.observe(element);
+      if (listRef.current) observer.observe(listRef.current);
+      cleanups.push(() => observer.disconnect());
+    }
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      let cancelled = false;
+      void document.fonts.ready.then(() => {
+        if (!cancelled) measure();
+      });
+      cleanups.push(() => {
+        cancelled = true;
+      });
+    }
+    return () => {
+      for (const cleanup of cleanups) cleanup();
+    };
   }, [sheets.length]);
 
   return (
@@ -73,6 +94,7 @@ export function XlsxSheetTabs({
           >
             <div className="flex h-full items-center">
               <div
+                ref={listRef}
                 className={cn(TABS_LIST_CLASSNAME, "shrink-0")}
                 data-slot="tabs-list"
                 role="tablist"
