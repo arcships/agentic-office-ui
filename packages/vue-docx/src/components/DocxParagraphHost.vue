@@ -57,7 +57,7 @@
         ref="mirrorEl"
         class="docx-paragraph-mirror"
         aria-label="Paragraph text"
-        :value="mirrorValue"
+        :value="mirrorDraftValue"
         :style="mirrorStyle"
         @input="onMirrorInput"
         @keydown="onKeydown"
@@ -208,6 +208,7 @@ const mirrorEl = ref<HTMLTextAreaElement | undefined>()
 const mirrorActive = ref(false)
 const mirrorInput = computed(() => props.editable && props.inputSurface === "mirror")
 const mirrorValue = computed(() => paragraphText(displayParagraph.value))
+const mirrorDraftValue = computed(() => draftText.value ?? mirrorValue.value)
 const mirrorRect = ref<{ top: number; left: number; width: number; height: number }>()
 
 function measureMirrorRect(): void {
@@ -911,6 +912,7 @@ function onKeydown(event: KeyboardEvent): void {
 
 function onKeyup(_event: KeyboardEvent): void {
   if (!props.editable) return
+  if (mirrorInput.value && mirrorActive.value) return
   syncDraftFromDom()
   syncCurrentSelection()
 }
@@ -951,6 +953,20 @@ function onCompositionStart(): void {
 
 function onCompositionEnd(_event: Event): void {
   isComposing.value = false
+  if (mirrorInput.value && mirrorActive.value) {
+    const el = mirrorEl.value
+    if (el) {
+      if (draftText.value === null) {
+        draftBaseText = paragraphText(displayParagraph.value)
+        draftDocumentNonce = props.controller?.documentLoadNonce
+      }
+      draftText.value = el.value
+      draftDirty.value = el.value !== paragraphText(displayParagraph.value)
+      commitDraft(true)
+      syncMirrorSelection()
+    }
+    return
+  }
   syncDraftFromDom()
   syncCurrentSelection({ preservePendingRunStyle: true })
   if (isSectionStory.value) return
