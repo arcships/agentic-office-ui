@@ -201,6 +201,10 @@ test("PdfSurface single page mode rasterizes only the page it snapped to", async
 
   const surface = findByTestId(mounted.root, "pdf-surface");
   assert.equal(surface.props["data-page-layout"], "single");
+  await waitFor(
+    () => fake.calls.renderPage.some((call) => call.pageIndex === 0),
+    "page 1 initial raster before scrolling",
+  );
   const scroll = makeScrollable(surface, { clientHeight: 800, scrollTop: 900 });
   surface.props.onScrollPassive();
 
