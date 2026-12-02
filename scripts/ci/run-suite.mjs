@@ -188,11 +188,39 @@ const coreBehaviorFiles = [
   "tests/unit/attribution-contract.test.mjs",
 ];
 
-const coreBehaviorChunkSize = 2;
+// One file per process keeps the test runner's parent heap and V8 heap from
+// accumulating across the whole unit corpus. Issue #328 moved the kill between
+// files/tests; a bounded process is the only stable cap.
+const coreBehaviorChunkSize = 1;
 const coreBehaviorChunks = Array.from(
   { length: Math.ceil(coreBehaviorFiles.length / coreBehaviorChunkSize) },
   (_, index) => coreBehaviorFiles.slice(index * coreBehaviorChunkSize, (index + 1) * coreBehaviorChunkSize),
 );
+
+// Component groups were still large enough for one node --test parent to
+// accumulate hundreds of tests. Split every multi-file component command into
+// small chunks; each chunk gets a fresh test-runner process.
+const componentChunkSize = 6;
+
+function chunkComponentCommand(step) {
+  if (!step.args.includes("--test")) return [step];
+  const files = step.args.filter((argument) => argument.startsWith("tests/"));
+  if (files.length <= componentChunkSize) return [step];
+  const flags = step.args.filter((argument) => !argument.startsWith("tests/"));
+  const chunks = [];
+  for (let index = 0; index < files.length; index += componentChunkSize) {
+    chunks.push(files.slice(index, index + componentChunkSize));
+  }
+  return chunks.map((chunk, index) => ({
+    ...step,
+    id: `${step.id}-chunk-${index + 1}`,
+    args: [...flags, ...chunk],
+  }));
+}
+
+function chunkComponentSteps(steps) {
+  return steps.flatMap(chunkComponentCommand);
+}
 
 const suites = {
   unit: [
@@ -893,6 +921,10 @@ command("vue-component-behavior-5", process.execPath, [
   ],
 };
 
+if (suites.component) {
+  suites.component = chunkComponentSteps(suites.component);
+}
+
 if (!suiteName || !Object.hasOwn(suites, suiteName)) {
   console.error(
     `Unknown CI suite ${JSON.stringify(suiteName)}. Expected one of: ${Object.keys(suites).join(", ")}`,
@@ -900,7 +932,23 @@ if (!suiteName || !Object.hasOwn(suites, suiteName)) {
   process.exit(2);
 }
 
-const steps = suites[suiteName];
+let steps = suites[suiteName];
+// Component jobs use a fixed matrix in CI. The chunks are deterministic
+// (generated above), so round-robin sharding keeps every file exactly once
+// while giving each GitHub job a fresh cgroup/process tree.
+const componentShard = Number.parseInt(process.env.CI_COMPONENT_SHARD || "0", 10);
+const componentShards = Number.parseInt(process.env.CI_COMPONENT_SHARDS || "0", 10);
+if (suiteName === "component" && componentShard > 0 && componentShards > 0) {
+  if (!prebuilt) {
+    console.error("CI_COMPONENT_SHARD requires CI_PREBUILT=1; the workflow builds once in each shard job");
+    process.exit(2);
+  }
+  if (componentShard > componentShards) {
+    console.error(`CI_COMPONENT_SHARD=${componentShard} exceeds CI_COMPONENT_SHARDS=${componentShards}`);
+    process.exit(2);
+  }
+  steps = steps.filter((_step, index) => index % componentShards === componentShard - 1);
+}
 if (steps.length === 0) {
   console.error(`CI suite ${suiteName} has no registered steps.`);
   process.exit(2);
