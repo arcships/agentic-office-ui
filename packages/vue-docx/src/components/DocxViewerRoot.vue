@@ -1633,6 +1633,12 @@ function pageIdentityKey(pageIndex: number): string {
   return documentPageNodeSegmentsIdentityKey(pageNodeSegments.value[pageIndex] ?? [])
 }
 
+/**
+ * Coalesce rapid measurement reports (typing bursts, commit-per-keystroke)
+ * into one loop iteration. The loop itself stays synchronous once flushed.
+ */
+const PAGINATION_MEASUREMENT_FLUSH_DELAY_MS = 120
+
 function schedulePaginationMeasurementFlush(): void {
   if (measurementFlushScheduled) return
   measurementFlushScheduled = true
@@ -1640,7 +1646,7 @@ function schedulePaginationMeasurementFlush(): void {
     measurementFlushScheduled = false
     measurementFlushHandle = undefined
     flushPaginationMeasurementFeedback()
-  }, 0)
+  }, PAGINATION_MEASUREMENT_FLUSH_DELAY_MS)
 }
 
 function onParagraphMeasure(nodeIndex: number, heightPx: number): void {

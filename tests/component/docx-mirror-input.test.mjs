@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { readFileSync } from "node:fs";
 import { importFromDemo, mount, walk } from "./vue-test-renderer.mjs";
 
 const { DocxParagraphHost } = await importFromDemo("@arcships/vue-docx");
@@ -75,4 +76,53 @@ test("a read-only mirror host stays non-editable", async () => {
   } finally {
     mounted.app.unmount();
   }
+});
+
+test("the overlay is an in-flow absolute child excluded from measurement", async () => {
+  const { mounted, host } = await mountHost({
+    editable: true,
+    inputSurface: "mirror",
+    mirrorOpen: true,
+  });
+  try {
+    const textarea = walk(host).find(
+      (node) => node.props?.class === "docx-paragraph-mirror",
+    );
+    assert.ok(textarea, "the overlay renders inside the paragraph host");
+    assert.equal(
+      textarea.props["data-docx-pagination-ignore"],
+      "true",
+      "the overlay is excluded from page-content measurement",
+    );
+    assert.equal(
+      textarea.props.style.position,
+      "absolute",
+      "the overlay is positioned by the page, not the viewport",
+    );
+    assert.equal(
+      textarea.props.style.inset,
+      "0",
+      "anchored to the paragraph box",
+    );
+    assert.equal("transform" in textarea.props.style, false);
+  } finally {
+    mounted.app.unmount();
+  }
+});
+
+test("the overlay geometry carries no reactive viewport tracking", () => {
+  const source = readFileSync(
+    new URL(
+      "../../packages/vue-docx/src/components/DocxParagraphHost.vue",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  assert.doesNotMatch(source, /position: "fixed"/, "no viewport-fixed overlay");
+  assert.doesNotMatch(source, /getBoundingClientRect\(\)/, "no rect tracking");
+  assert.doesNotMatch(
+    source,
+    /addEventListener\("scroll"/,
+    "scrolling must not write overlay state",
+  );
 });
