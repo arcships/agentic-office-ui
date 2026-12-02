@@ -69,6 +69,7 @@ const coreBehaviorFiles = [
   "tests/unit/icon-policy.test.mjs",
   "tests/unit/vue-package-purity.test.mjs",
   "tests/unit/runtime-demo-limits.test.mjs",
+  "tests/unit/demo-host-layout.test.mjs",
   "tests/unit/office-interaction.test.mjs",
   "tests/unit/office-interaction-objects.test.mjs",
   "tests/unit/docx-object-index.test.mjs",

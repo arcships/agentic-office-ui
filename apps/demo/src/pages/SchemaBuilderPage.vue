@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useRoute } from "vue-router"
+import { isBareBlockRoute } from "../lib/host-layout"
 import {
   OfficeThemeProvider,
   SchemaBuilder,
@@ -14,7 +15,7 @@ import { SCHEMA_BUILDER_FIXTURE, SCHEMA_BUILDER_IMPORT_SAMPLE } from "../lib/sch
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
 const route = useRoute()
-const bare = computed(() => route.query.bare === "1")
+const bare = computed(() => isBareBlockRoute(route.path, route.query))
 const theme = ref<OfficeTheme>(readDemoTheme())
 const readOnly = ref(false)
 const schema = ref<SchemaBuilderSchema>(structuredClone(SCHEMA_BUILDER_FIXTURE))

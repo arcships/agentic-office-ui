@@ -4,18 +4,27 @@ Status: implemented on `fix/339b`.
 
 ## Usage
 
-The demo uses hash routing. The canonical bare URLs are:
+The demo uses hash routing. Block routes are **bare by default**:
 
 ```text
-/?theme=light#/csv-viewer?bare=1
-/?theme=light#/file-system?bare=1
-/?theme=light#/schema-builder?bare=1
+/?theme=light#/csv-viewer
+/?theme=light#/file-system
+/?theme=light#/schema-builder
 ```
 
-`App.vue` hides the demo nav and sets a full-viewport host class when
-`route.query.bare === "1"`. Each of the three pages hides its own header,
-controls, status copy, and Events panel in bare mode. The existing non-bare
-routes render the same page markup as before.
+Use `?demo=1` to restore the old docs/demo page (nav, page header, controls,
+status copy, Events panel):
+
+```text
+/?theme=light#/csv-viewer?demo=1
+/?theme=light#/file-system?demo=1
+/?theme=light#/schema-builder?demo=1
+```
+
+`?bare=1` remains a no-op compatibility alias for the default. The route policy
+lives in `apps/demo/src/lib/host-layout.ts`; `App.vue` hides the demo nav and the
+three pages hide their host chrome through that helper. Non-block routes keep
+the demo nav unconditionally.
 
 No block internals were edited; the host only changes the wrapper height and
 visibility of host chrome.
@@ -48,8 +57,8 @@ At both 1440 and 390 on all three bare routes:
   SchemaBuilder block's own description line);
 - body height equals the viewport (900 / 844), with no page scroll.
 
-Existing non-bare pages remain gated by `!bare`; no non-bare markup or styles
-were removed.
+Non-block routes keep the demo chrome. `?demo=1` on a block route restores the
+same non-bare markup; no block internals were removed.
 
 ### CSV
 
@@ -126,6 +135,7 @@ Screenshots:
 
 - `pnpm build` — **PASS** (25/25 tasks).
 - `pnpm test:component` — **PASS** (all 27 + 17 regression tests; suite PASS).
+- `node --test tests/unit/demo-host-layout.test.mjs` — **PASS**.
 - Playwright: one corrected sequential capture pass at 1440×900 and 390×844,
   light theme; browser and both local servers closed afterward.
 - No block component, model, or behavior files were changed.

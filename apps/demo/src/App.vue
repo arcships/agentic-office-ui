@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { useRoute } from "vue-router"
+import { isBareBlockRoute } from "./lib/host-layout"
 
 const route = useRoute()
-const bare = computed(() => route.query.bare === "1")
+const bare = computed(() => isBareBlockRoute(route.path, route.query))
 </script>
 
 <template>

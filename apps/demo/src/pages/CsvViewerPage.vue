@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useRoute } from "vue-router"
+import { isBareBlockRoute } from "../lib/host-layout"
 import { CsvViewer, OfficeThemeProvider, type OfficeTheme } from "@arcships/vue-ui"
 
 const route = useRoute()
-const bare = computed(() => route.query.bare === "1")
+const bare = computed(() => isBareBlockRoute(route.path, route.query))
 const theme = ref<OfficeTheme>("light")
 const locale = ref<"en" | "zh-CN">("en")
 const height = ref(560)
