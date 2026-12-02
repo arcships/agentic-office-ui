@@ -44,3 +44,7 @@ packages/xlsx-core/src/assets/duke_sheets_wasm_bg.wasm
 packages/vue-pdf/src/pdf/pdfium.wasm
 # Route reference wasm copy prepared by tools/extend-reference/scripts/copy-pdfium.mjs
 tools/extend-reference/public/pdfium.wasm
+
+# The public duke runtime ships a committed dist (no build step).
+!packages/duke-sheets-wasm/dist/
+!packages/duke-sheets-wasm/dist/**
