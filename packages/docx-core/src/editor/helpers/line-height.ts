@@ -46,6 +46,7 @@ import {
 import { twipsToSignedPixels } from "./ooxml-helpers";
 import { cssFontFamily } from "./style-to-css";
 import { fontAdvanceWidthPx } from "../../viewer/font-advances";
+import { fontVerticalMetrics } from "../../viewer/line-metrics";
 import { resolveDocxFontFeatureSettings } from "../../viewer/font-features";
 import {
   measuredFontSizePt,
@@ -56,7 +57,7 @@ import {
   segmentTextByDocxScriptFont,
   type DocxScriptFontSegment
 } from "../../viewer/script-fonts";
-import { formFieldDisplayValue } from "./paragraph-inspect";
+import { firstRunStyle, formFieldDisplayValue } from "./paragraph-inspect";
 import { isTableOfContentsParagraph } from "./paragraph-toc";
 import {
   paragraphHasCheckboxFormField,
@@ -809,6 +810,54 @@ export function resolveParagraphDocGridLinePitchPx(
   }
 
   return Math.max(1, Math.round(docGridLinePitchPx as number));
+}
+
+/**
+ * Word's single line for Calibri/Carlito is 2500/2048 em: ascender + descender
+ * + line gap. Canvas measurement can report a smaller box for the Carlito
+ * alias, so this value is a floor (upstream parity).
+ */
+const CALIBRI_NATURAL_LINE_HEIGHT_EM = 2500 / 2048
+
+/** Canvas font string for a paragraph's dominant family at `fontSizePx`. */
+function measureFontForFamily(
+  paragraph: ParagraphNode,
+  fontSizePx: number,
+  fontFamily?: string
+): string {
+  const style = firstRunStyle(paragraph);
+  const fontStyle = style?.italic ? "italic" : "normal";
+  const fontWeight = style?.bold ? "700" : "400";
+  const fontVariant = style?.smallCaps && !style.caps ? "small-caps" : "normal";
+  const resolvedFamily =
+    cssFontFamily(fontFamily ?? style?.fontFamily) ??
+    cssFontFamily(DEFAULT_UNSPECIFIED_DOCX_FONT_FAMILY) ??
+    '"Calibri", sans-serif';
+  return `${fontStyle} ${fontVariant} ${fontWeight} ${fontSizePx}px ${resolvedFamily}`;
+}
+
+/**
+ * Natural single-line height of the paragraph's dominant font, in pixels.
+ *
+ * Word's auto line rule multiplies the font's own line (ascender, descender and
+ * line gap), not the em square: `w:line="240" w:lineRule="auto"` renders a
+ * 26 pt Calibri run at 42.3 px, where CSS `line-height: 1` would give 34.7 px.
+ * The box is measured from the font so a fallback face keeps its own metrics.
+ */
+export function paragraphNaturalLineHeightPx(
+  paragraph: ParagraphNode
+): number {
+  const baseFontPx = paragraphBaseFontSizePx(paragraph);
+  const fontFamily = paragraphDominantFontFamily(paragraph);
+  const { ascentPx, descentPx } = fontVerticalMetrics(
+    measureFontForFamily(paragraph, baseFontPx, fontFamily)
+  );
+  const measured = ascentPx + descentPx;
+  const natural =
+    normalizeFontFamilyToken(fontFamily) === "calibri"
+      ? Math.max(measured, baseFontPx * CALIBRI_NATURAL_LINE_HEIGHT_EM)
+      : measured;
+  return Math.max(1, natural);
 }
 
 export function estimateParagraphLineHeightPx(
