@@ -56,7 +56,7 @@
       v-if="mirrorActive"
       ref="mirrorEl"
       class="docx-paragraph-mirror"
-      aria-label="Paragraph text"
+      :aria-label="m.docx.editor.paragraphText"
       data-docx-pagination-ignore="true"
       :style="mirrorStyle"
       @pointerdown="onPointerDown"
