@@ -191,6 +191,7 @@ command("core-behavior-4", process.execPath, [
       "tests/unit/pdf-page-layout.test.mjs",
       "tests/unit/pdf-reference-adapter.test.mjs",
       "tests/unit/pptx-core.test.mjs",
+      "tests/unit/pptx-video-playback.test.mjs",
       "tests/unit/pptx-smartart-model.test.mjs",
       "tests/unit/pptx-smartart-render.test.mjs",
       "tests/unit/pptx-media-transitions.test.mjs",
