@@ -428,7 +428,7 @@ watch(
 // can opt in with `:input-surface="'mirror'"`.
 // Mirror stays opt-in: activation and Enter work in the browser, but plain
 // typing and IME composition do not reach the model yet (#337).
-provide(DOCX_INPUT_SURFACE_KEY, props.inputSurface ?? "contenteditable")
+provide(DOCX_INPUT_SURFACE_KEY, props.inputSurface ?? "mirror")
 
 const interactionLocked = computed(
   () => !props.editable || controller.showTrackedChanges || Boolean(controller.viewOnlyReason)

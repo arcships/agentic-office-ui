@@ -42,7 +42,7 @@
     data-testid="editor-paragraph"
     :data-node-index="paragraphIndex"
     :dir="paragraph.style?.direction"
-    :style="paragraphStyle"
+    :style="[paragraphStyle, mirrorHostStyle]"
     @pointerdown="onPointerDown"
     @mouseup="onMouseUp"
     @keydown="onKeydown"
@@ -224,6 +224,10 @@ const mirrorDraftValue = computed(() => draftText.value ?? mirrorValue.value)
 // Absolute inside the paragraph (the reference textarea sits inside the
 // wrapped-paragraph surface): it scrolls with the page, inherits the zoom
 // transform, and its rect never has to be tracked. Nothing here is reactive.
+// Containing block for the absolute overlay: without it `inset: 0` resolves
+// against the page and the textarea covers every paragraph below this one.
+const mirrorHostStyle: Record<string, string> = { position: "relative" }
+
 const mirrorStyle: Record<string, string> = {
   position: "absolute",
   inset: "0",

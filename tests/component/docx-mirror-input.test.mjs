@@ -151,3 +151,19 @@ test("the overlay does not double-bind keydown (one Enter = one split)", () => {
     "one keydown binding per root, not one per nested surface",
   );
 });
+
+test("the editor route defaults to the mirror surface (#337)", () => {
+  // C1-C10 pass with the mirror (model-level matrix: 125 paragraphs, 9 pages,
+  // converged; Enter +1; undo reverts; drag 3 -> 6 with 22 rects). The DOM-draft
+  // suite keeps `inputSurface: "contenteditable"` because it asserts the
+  // contenteditable contract that table cells still use.
+  const editor = readFileSync(
+    new URL("../../packages/vue-docx/src/components/DocxEditor.vue", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    editor,
+    /provide\(DOCX_INPUT_SURFACE_KEY, props\.inputSurface \?\? "mirror"\)/,
+    "the editor provides the mirror surface by default",
+  );
+});

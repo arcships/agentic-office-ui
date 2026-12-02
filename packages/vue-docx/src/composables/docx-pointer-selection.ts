@@ -45,6 +45,20 @@ const DRAG_THRESHOLD_PX = 4
 
 let clickSuppressed = false
 
+// Diagnostics for the drag bridge. Enabled by setting
+// `globalThis.__DOCX_SELECTION_DEBUG = true` before the drag starts; the log is
+// read with `globalThis.__docxSelectionLog()`.
+const traceEntries: unknown[] = []
+function trace(entry: Record<string, unknown>): void {
+  if (!(globalThis as { __DOCX_SELECTION_DEBUG?: boolean }).__DOCX_SELECTION_DEBUG) {
+    return
+  }
+  traceEntries.push({ t: Math.round(performance.now()), ...entry })
+  if (traceEntries.length > 200) traceEntries.shift()
+}
+;(globalThis as { __docxSelectionLog?: () => unknown }).__docxSelectionLog =
+  () => traceEntries
+
 /**
  * True exactly once after a drag that crossed a paragraph host. The page body
  * consumes it so the click that follows a drag cannot re-select the paragraph.
@@ -151,17 +165,37 @@ export function beginDocxPointerSelection(
 
   let extended = false
   let finished = false
+  let moveCount = 0
+  trace({
+    phase: "begin",
+    anchorNode: anchor.node.nodeName,
+    anchorOffset: anchor.offset,
+    anchorIsTextarea: (anchor.node as Element)?.classList?.contains?.("docx-paragraph-mirror") ?? false,
+    active: doc.activeElement?.tagName ?? null,
+  })
 
   const applyRange = (bounds: DocxPointerSelectionBounds): boolean => {
     const range = doc.createRange()
     try {
       range.setStart(anchor.node, anchor.offset)
       range.setEnd(bounds.node, bounds.offset)
-    } catch {
+    } catch (error) {
+      trace({ phase: "applyRange", ok: false, error: String(error).slice(0, 80) })
       return false
     }
     selection.removeAllRanges()
     selection.addRange(range)
+    const after = doc.getSelection?.()
+    trace({
+      phase: "applyRange",
+      ok: true,
+      rangeCount: after?.rangeCount ?? -1,
+      anchorNode: after?.anchorNode?.nodeName ?? null,
+      anchorText: (after?.anchorNode as Text | undefined)?.data?.slice?.(0, 12) ?? null,
+      focusNode: after?.focusNode?.nodeName ?? null,
+      rects: after?.rangeCount ? after.getRangeAt(0).getClientRects().length : 0,
+      active: doc.activeElement?.tagName ?? null,
+    })
     options.onExtend?.()
     return true
   }
@@ -180,7 +214,18 @@ export function beginDocxPointerSelection(
     ) {
       return
     }
+    moveCount += 1
     const target = hostAtPoint(doc, options.root, event.clientX, event.clientY)
+    const hit = doc.elementFromPoint?.(event.clientX, event.clientY) as HTMLElement | null
+    trace({
+      phase: "move",
+      n: moveCount,
+      x: Math.round(event.clientX),
+      y: Math.round(event.clientY),
+      hitTag: hit?.tagName ?? null,
+      hitClass: (hit as HTMLElement | null)?.className ?? null,
+      targetHost: target?.getAttribute("data-docx-paragraph-node-index") ?? null,
+    })
     if (!target || target === options.host) {
       return
     }
