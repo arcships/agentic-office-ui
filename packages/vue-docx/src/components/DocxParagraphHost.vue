@@ -836,7 +836,9 @@ function onPointerDown(event?: Event): void {
  */
 function startPointerSelection(event?: Event): void {
   const control = paragraphEl.value
-  const root = control?.closest?.(".docx-viewer-root") as HTMLElement | null
+  const root = control?.closest?.(
+    ".docx-editor-viewer, .docx-viewer-root"
+  ) as HTMLElement | null
   if (!control || !root) return
   const pointerEvent = event as PointerEvent | undefined
   endPointerSelection?.()

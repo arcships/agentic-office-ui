@@ -904,7 +904,13 @@ function onKeydown(event: KeyboardEvent): void {
 
   const target = event.target as HTMLElement | null
   const tagName = target?.tagName?.toLowerCase()
-  const inField = tagName === "input" || tagName === "textarea" || tagName === "select"
+  // The mirror overlay is an editor surface, not a foreign form field: its
+  // keystrokes must reach the editor shortcuts (undo/redo/bold/...).
+  const inField =
+    tagName === "input" ||
+    tagName === "select" ||
+    (tagName === "textarea" &&
+      !target?.closest?.(".docx-paragraph-mirror"))
 
   // Ctrl/Cmd + F opens the find bar even in a read-only editor: searching is
   // always allowed, only the replace half is disabled.
