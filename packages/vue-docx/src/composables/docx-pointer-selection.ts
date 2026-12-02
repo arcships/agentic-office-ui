@@ -21,6 +21,8 @@ export interface DocxPointerSelectionBounds {
 }
 
 export interface DocxPointerSelectionOptions {
+  /** Explicit anchor (host text point), used when the press lands on an overlay. */
+  anchorPoint?: DocxPointerSelectionBounds
   /** Element the drag started in (a paragraph host). */
   host: HTMLElement
   /** Container that owns every host taking part in the selection. */
@@ -91,6 +93,30 @@ function boundaryAtPoint(
   return fallback ? { node: fallback, offset: 0 } : undefined
 }
 
+/**
+ * Resolve a character offset inside a paragraph host to a DOM point, skipping
+ * the mirror overlay (its text is not part of the rendered text nodes).
+ */
+export function domPointAtTextOffset(
+  host: HTMLElement,
+  offset: number
+): DocxPointerSelectionBounds | undefined {
+  const walker = host.ownerDocument?.createTreeWalker?.(host, 4 /* SHOW_TEXT */)
+  if (!walker) {
+    const first = host.firstChild
+    return first ? { node: first, offset: 0 } : undefined
+  }
+  let remaining = Math.max(0, Math.round(offset))
+  let node: Node | null = walker.currentNode
+  while ((node = walker.nextNode())) {
+    if (node.parentElement?.classList?.contains("docx-paragraph-mirror")) continue
+    const length = (node.textContent ?? "").length
+    if (remaining <= length) return { node, offset: remaining }
+    remaining -= length
+  }
+  return { node: host, offset: 0 }
+}
+
 function hostAtPoint(
   doc: Document,
   root: HTMLElement,
@@ -117,7 +143,8 @@ export function beginDocxPointerSelection(
 
   const startX = options.event.clientX ?? 0
   const startY = options.event.clientY ?? 0
-  const anchor = boundaryAtPoint(doc, options.host, startX, startY)
+  const anchor =
+    options.anchorPoint ?? boundaryAtPoint(doc, options.host, startX, startY)
   if (!anchor) {
     return () => {}
   }

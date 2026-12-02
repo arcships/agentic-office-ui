@@ -3,6 +3,8 @@
     ref="scrollContainerRef"
     class="docx-viewer-root"
     :data-docx-page-count="pageCount"
+    :data-docx-paragraph-count="documentParagraphCount"
+    :data-docx-active-node-index="activeParagraphNodeIndex"
     :data-docx-document-id="documentId"
     :data-docx-page-count-target="paginationPageCountTarget.targetPageCount ?? 'none'"
     :data-docx-pagination-state="paginationState"
@@ -619,6 +621,17 @@ const pages = computed(() => paginationPlan.value.pages)
 const pageNodeSegments = computed(() => paginationPlan.value.pageNodeSegments)
 const pageColumns = computed(() => paginationPlan.value.pageColumns)
 const pageCount = computed(() => pages.value.length)
+// Model-level signals: host counts are virtualized (only the mounted page window
+// renders hosts), so behaviour assertions must read the document itself.
+const documentParagraphCount = computed(
+  () =>
+    props.controller?.model.nodes.filter((node) => node.type === "paragraph")
+      .length ?? 0
+)
+const activeParagraphNodeIndex = computed(() => {
+  const location = props.controller?.activeTextRange?.start.location
+  return location?.kind === "paragraph" ? String(location.nodeIndex) : "none"
+})
 const FIT_ZOOM_MIN = 0.25
 const FIT_ZOOM_MAX = 2
 const FIT_ZOOM_SIDE_PAD = 48

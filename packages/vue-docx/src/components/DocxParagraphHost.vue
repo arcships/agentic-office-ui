@@ -106,7 +106,10 @@ import {
   textOffsetAtDomPoint,
 } from "../composables/editor-selection"
 import { docxBookmarkNameFromClick } from "../composables/docx-bookmarks"
-import { beginDocxPointerSelection } from "../composables/docx-pointer-selection"
+import {
+  beginDocxPointerSelection,
+  domPointAtTextOffset,
+} from "../composables/docx-pointer-selection"
 
 // ── Props ──────────────────────────────────────────────────────────
 const props = withDefaults(
@@ -839,8 +842,27 @@ function startPointerSelection(event?: Event): void {
   if (!control || !root) return
   const pointerEvent = event as PointerEvent | undefined
   endPointerSelection?.()
+  // A press on the overlay textarea hit-tests to the textarea, which is not part
+  // of the rendered paragraph text. Resolve the anchor from the host's own text
+  // offset so the drag can extend across paragraphs.
+  const pressTarget = pointerEvent?.target as HTMLElement | undefined
+  const onOverlay = Boolean(
+    pressTarget?.closest?.("textarea.docx-paragraph-mirror")
+  )
+  const overlayOffset = onOverlay
+    ? textOffsetAtDomPoint(
+        control,
+        pointerEvent?.clientX ?? 0,
+        pointerEvent?.clientY ?? 0
+      )
+    : undefined
+  const anchorPoint =
+    overlayOffset === undefined
+      ? undefined
+      : domPointAtTextOffset(control, overlayOffset)
   endPointerSelection = beginDocxPointerSelection({
     host: control,
+    anchorPoint,
     root,
     event: {
       pointerId: pointerEvent?.pointerId,
