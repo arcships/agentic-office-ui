@@ -426,6 +426,8 @@ watch(
 // browser pass for #337 shows the overlay never appears on a real click, so the
 // editor keeps the contenteditable surface until that is fixed and the route
 // can opt in with `:input-surface="'mirror'"`.
+// Mirror stays opt-in: activation and Enter work in the browser, but plain
+// typing and IME composition do not reach the model yet (#337).
 provide(DOCX_INPUT_SURFACE_KEY, props.inputSurface ?? "contenteditable")
 
 const interactionLocked = computed(

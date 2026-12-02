@@ -310,6 +310,14 @@ const isActiveParagraph = computed(() => {
   return false
 })
 
+watch(
+  () => isActiveParagraph.value,
+  (active) => {
+    if (!active) mirrorActive.value = false
+  }
+)
+
+
 const m = useDocxMessages()
 const paragraphStyle = computed<Record<string, any>>(() => {
   const resolved: Record<string, any> = {
@@ -710,16 +718,33 @@ function onMirrorSelection(): void {
   syncMirrorSelection()
 }
 
+let mirrorSettlingUntil = 0
+
 function onMirrorBlur(): void {
   if (!props.editable || !props.controller) return
   commitDraft(true)
-  mirrorActive.value = false
+  // The pointerup/click that follows a pointerdown lands on the host and blurs
+  // the overlay immediately. Keep the overlay mounted while this paragraph is
+  // the active one and give the caret back, otherwise the click would create
+  // and destroy the textarea in the same gesture.
+  // During the activation gesture the click that follows pointerdown blurs the
+  // freshly mounted overlay; give the caret back so the same gesture cannot
+  // mount and immediately discard the input surface.
+  if (mirrorActive.value && Date.now() < mirrorSettlingUntil) {
+    nextTick(() => {
+      const el = mirrorEl.value
+      if (!el || !mirrorActive.value) return
+      if (paragraphEl.value?.ownerDocument?.activeElement === el) return
+      el.focus({ preventScroll: true })
+    })
+  }
 }
 
 /** Activate the overlay textarea for this paragraph at a pointer position. */
 function activateMirror(event?: Event): void {
   if (!mirrorInput.value || isSectionStory.value) return
   mirrorActive.value = true
+  mirrorSettlingUntil = Date.now() + 400
   const pointer = event as PointerEvent | undefined
   nextTick(() => {
     const el = mirrorEl.value
