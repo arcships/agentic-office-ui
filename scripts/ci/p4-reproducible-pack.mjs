@@ -28,6 +28,7 @@ const output = path.resolve(
 );
 const packageDirectories = [
   "packages/office-interaction",
+  "packages/duke-sheets-wasm",
   "packages/docx-core",
   "packages/xlsx-core",
   "packages/vue-docx",
@@ -38,6 +39,7 @@ const packageDirectories = [
   "packages/vue-pptx",
 ];
 const generatedDirectoryNames = new Set(["node_modules", "dist", "output"]);
+const preservedGeneratedDirectories = new Set(["packages/duke-sheets-wasm/dist"]);
 
 function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -111,9 +113,14 @@ function removeGeneratedDirectories(directory, removed = [], base = directory) {
   if (!existsSync(directory)) return removed;
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const absolute = path.join(directory, entry.name);
+    const relative = path.relative(base, absolute).split(path.sep).join("/");
     if (generatedDirectoryNames.has(entry.name)) {
+      if (preservedGeneratedDirectories.has(relative)) {
+        removeGeneratedDirectories(absolute, removed, base);
+        continue;
+      }
       rmSync(absolute, { recursive: true, force: true });
-      removed.push(path.relative(base, absolute));
+      removed.push(relative);
       continue;
     }
     if (entry.isDirectory()) removeGeneratedDirectories(absolute, removed, base);

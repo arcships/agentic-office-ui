@@ -19,7 +19,7 @@ export default defineConfig([
     skipNodeModulesBundle: true,
     onSuccess: () => {
       const wasmPath = fileURLToPath(
-        new URL("../duke-sheets-wasm/duke_sheets_wasm_bg.wasm", import.meta.url),
+        new URL("../duke-sheets-wasm/dist/duke_sheets_wasm_bg.wasm", import.meta.url),
       )
       copyFileSync(wasmPath, new URL("dist/duke_sheets_wasm_bg.wasm", import.meta.url))
       console.log("Copied duke_sheets_wasm_bg.wasm to dist/")

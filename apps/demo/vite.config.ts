@@ -95,7 +95,7 @@ const devWasmCopies = [
   {
     source: path.resolve(
       workspaceRoot,
-      "packages/duke-sheets-wasm/duke_sheets_wasm_bg.wasm",
+      "packages/duke-sheets-wasm/dist/duke_sheets_wasm_bg.wasm",
     ),
     target: path.resolve(
       workspaceRoot,
