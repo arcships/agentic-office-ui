@@ -2003,6 +2003,41 @@ function mergeRegionAtAnchor(cell: XlsxCellAddress): GridMergeRegion | undefined
   return paintedMergeRegionsByAnchor.get(cellKey(cell.row, cell.col));
 }
 
+/**
+ * Visible spans of a column (`axis: "column"`, `boundary` is a display column
+ * index) or row boundary, minus the spans covered by a merged region that the
+ * boundary crosses. A merged region has no interior cell boundaries, so the 1px
+ * gridline and the 2px freeze-pane divider both stop at its edges; otherwise a
+ * merged cell crossing a column boundary looks split in half.
+ */
+function boundarySpans(axis: "column" | "row", boundary: number, from: number, to: number): Array<[number, number]> {
+  const blocked: Array<[number, number]> = [];
+  for (const region of paintedMergeRegions) {
+    const start = getDisplayCell(region.start);
+    const end = getDisplayCell(region.end);
+    if (!start || !end) continue;
+    if (axis === "column") {
+      if (boundary <= start.col || boundary > end.col) continue;
+      blocked.push([getRowOffsetSum(start.row), getRowOffsetSum(end.row + 1)]);
+    } else {
+      if (boundary <= start.row || boundary > end.row) continue;
+      blocked.push([getColOffsetSum(start.col), getColOffsetSum(end.col + 1)]);
+    }
+  }
+  if (blocked.length === 0) return [[from, to]];
+  blocked.sort((left, right) => left[0] - right[0]);
+  const spans: Array<[number, number]> = [];
+  let cursor = from;
+  for (const [start, end] of blocked) {
+    if (end <= cursor) continue;
+    if (start > cursor) spans.push([cursor, Math.min(start, to)]);
+    cursor = Math.max(cursor, end);
+    if (cursor >= to) break;
+  }
+  if (cursor < to) spans.push([cursor, to]);
+  return spans.filter(([start, end]) => end > start);
+}
+
 function hitTestCell(clientX: number, clientY: number): XlsxCellAddress | null {
   const point = resolvePanePoint(clientX, clientY);
   if (!point) return null;
@@ -4270,12 +4305,27 @@ function paintBody(worksheet: ActiveWorksheet | null) {
       const gridBottom = getRowOffsetSum(rowRange.end + 1);
       const gridLeft = getColLayoutBoundary(colRange.start);
       const gridRight = getColLayoutBoundary(colRange.end + 1);
-      ctx.fillStyle = gridColor;
+      // A merged region has no interior cell boundary: the rule stops at its
+      // edges, and the freeze-pane divider is the same rule with the 2px
+      // emphasis, so it stops there too (the merged cell stays whole).
+      const freezeCols = displayCols.value.filter((actual) => actual < (sheet.freezePanes?.col ?? 0)).length;
+      const freezeRows = displayRows.value.filter((actual) => actual < (sheet.freezePanes?.row ?? 0)).length;
+      const dividerColor = props.isDark ? "#71717a" : "#a1a1aa";
       for (let c = colRange.start; c <= colRange.end + 1 && c <= widths.length; c += 1) {
-        ctx.fillRect(Math.floor(getColLayoutBoundary(c)) - 1, gridTop, 1, gridBottom - gridTop);
+        const x = Math.floor(getColLayoutBoundary(c)) - 1;
+        const isDivider = freezeCols > 0 && c === freezeCols;
+        ctx.fillStyle = isDivider ? dividerColor : gridColor;
+        for (const [top, bottom] of boundarySpans("column", c, gridTop, gridBottom)) {
+          ctx.fillRect(x, top, isDivider ? 2 : 1, bottom - top);
+        }
       }
       for (let r = rowRange.start; r <= rowRange.end + 1 && r <= heights.length; r += 1) {
-        ctx.fillRect(gridLeft, Math.floor(getRowOffsetSum(r)) - 1, gridRight - gridLeft, 1);
+        const y = Math.floor(getRowOffsetSum(r)) - 1;
+        const isDivider = freezeRows > 0 && r === freezeRows;
+        ctx.fillStyle = isDivider ? dividerColor : gridColor;
+        for (const [left, right] of boundarySpans("row", r, gridLeft, gridRight)) {
+          ctx.fillRect(left, y, right - left, isDivider ? 2 : 1);
+        }
       }
     }
   } finally {
@@ -4408,15 +4458,6 @@ function paintFrozenPanes(
     for (const row of frozenRows) for (const col of frozenCols) paintCell(row.displayIndex, col.displayIndex, true);
     ctx.restore();
   }
-  ctx.save();
-  ctx.strokeStyle = props.isDark ? "#71717a" : "#a1a1aa";
-  ctx.lineWidth = 2;
-  if (frozenWidth > 0) {
-    const dividerX = isRightToLeft.value ? bodyWidth - frozenWidth : frozenWidth;
-    ctx.beginPath(); ctx.moveTo(dividerX, 0); ctx.lineTo(dividerX, bodyHeight); ctx.stroke();
-  }
-  if (frozenHeight > 0) { ctx.beginPath(); ctx.moveTo(0, frozenHeight); ctx.lineTo(bodyWidth, frozenHeight); ctx.stroke(); }
-  ctx.restore();
 }
 
 function paintColHeaders() {
@@ -5005,6 +5046,19 @@ function onDblClick(event: MouseEvent) {
 }
 
 /**
+ * Keeps a merged cell selected as its whole region after an edit. The engine
+ * paints the merge as one cell but the selection border follows `selection`, so
+ * a collapsed anchor-only selection drew a cell-sized box inside the merge; the
+ * pinned reference leaves the region selected.
+ */
+function keepMergedRegionSelected(cell: XlsxCellAddress): boolean {
+  const merge = mergeRegionAtAnchor(cell);
+  if (!merge) return false;
+  props.controller.selectRange({ start: merge.start, end: merge.end });
+  return true;
+}
+
+/**
  * Writes the inline draft where Excel puts it.
  *
  * A single cell takes the entry as usual. Only `Enter` asks for
@@ -5026,6 +5080,7 @@ function commitEdit() {
   if (!editingCell.value) return;
   formulaReferenceEditing.end(FORMULA_REFERENCE_OWNER_GRID);
   commitEditingDraft(editingCell.value);
+  keepMergedRegionSelected(editingCell.value);
   editingCell.value = null;
   editingValue.value = "";
   isEditComposing.value = false;
@@ -5038,6 +5093,7 @@ function commitEditFillingSelection() {
   if (!editingCell.value) return;
   formulaReferenceEditing.end(FORMULA_REFERENCE_OWNER_GRID);
   commitEditingDraft(editingCell.value, true);
+  keepMergedRegionSelected(editingCell.value);
   editingCell.value = null;
   editingValue.value = "";
   isEditComposing.value = false;
@@ -5247,10 +5303,13 @@ function commitAndMoveCell(rowDelta: number, colDelta: number) {
   editingValue.value = "";
   isEditComposing.value = false;
   commitEditOnCompositionEnd = false;
-  const nextCell = getAdjacentCell(cell, rowDelta, colDelta);
-  if (nextCell) {
-    props.controller.selectCell(nextCell);
-    scrollToCell(nextCell);
+  // A merged cell keeps the whole region selected instead of stepping off it.
+  if (!keepMergedRegionSelected(cell)) {
+    const nextCell = getAdjacentCell(cell, rowDelta, colDelta);
+    if (nextCell) {
+      props.controller.selectCell(nextCell);
+      scrollToCell(nextCell);
+    }
   }
   void nextTick(() => containerRef.value?.focus());
 }
@@ -5602,6 +5661,11 @@ function onGridKeydown(event: KeyboardEvent) {
   if (handler) { event.preventDefault(); handler(); return; }
 
   if (!editingLocked.value && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    // The character is seeded into the draft here and the editor takes focus on
+    // the next microtask, which is still inside this keydown's default action:
+    // without preventDefault the browser would insert the same character into
+    // the freshly focused textarea, so typing "R3" produced "RR3".
+    event.preventDefault();
     editingCell.value = active;
     editingValue.value = event.key;
     editorCaret.value = event.key.length;

@@ -677,10 +677,38 @@ export function createEditingDomain(ctx: XlsxControllerContext) {
       return;
     }
 
+    // The engine only removes a merge whose range matches the argument exactly,
+    // and clicking a merged cell selects its anchor cell alone (`A7`), so
+    // `unmergeCells("A7")` was a silent no-op. Unmerge every merge the selection
+    // touches, by its own range, and leave the former region selected so the
+    // same multi-cell selection can merge again.
+    const selection = normalizeRange(ctx.selection.value);
+    const merges = (ctx.activeSheet.value?.mergedRegions ?? resolveWorksheetMergedRegions(worksheet))
+      .filter((region) => region.start.row <= selection.end.row
+        && region.end.row >= selection.start.row
+        && region.start.col <= selection.end.col
+        && region.end.col >= selection.start.col);
+    if (merges.length === 0) {
+      return;
+    }
+
     ctx.recordHistoryBeforeMutation();
-    worksheet.unmergeCells(rangeToA1(ctx.selection.value));
+    for (const region of merges) {
+      worksheet.unmergeCells(rangeToA1(region));
+    }
     syncMergedRegions(worksheet);
     ctx.refreshWorkbookState(ctx.workbook.value);
+    const start = {
+      row: Math.min(...merges.map((region) => region.start.row)),
+      col: Math.min(...merges.map((region) => region.start.col)),
+    };
+    const end = {
+      row: Math.max(...merges.map((region) => region.end.row)),
+      col: Math.max(...merges.map((region) => region.end.col)),
+    };
+    ctx.selectionAnchorRef.value = start;
+    ctx.activeCell.value = start;
+    ctx.selection.value = { start, end };
   }
 
   function addSheet(name?: string) {
