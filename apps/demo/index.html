@@ -118,8 +118,8 @@
     button:not(.office-ui):not(.product-surface *):focus-visible, button:not(.office-ui):not(.product-surface *):focus,
     select:not(.office-ui):not(.product-surface *):focus-visible, select:not(.office-ui):not(.product-surface *):focus,
     input:not(.office-ui):not(.product-surface *):focus-visible, input:not(.office-ui):not(.product-surface *):focus,
-    textarea:focus-visible, textarea:focus,
-    [contenteditable="true"]:focus-visible, [contenteditable="true"]:focus {
+    textarea:not(.product-surface *):focus-visible, textarea:not(.product-surface *):focus,
+    [contenteditable="true"]:not(.product-surface *):focus-visible, [contenteditable="true"]:not(.product-surface *):focus {
       outline: 2px solid var(--ring);
       outline-offset: 2px;
       box-shadow: 0 0 0 4px color-mix(in oklch, var(--ring) 18%, transparent);

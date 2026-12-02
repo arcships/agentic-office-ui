@@ -95,13 +95,16 @@ test("paragraph host applies auto line spacing as a true multiple", async () => 
       );
     },
   );
+  // Multiples above one scale the same natural line: the default font measures
+  // 1.15 em here, so 1.5 lines is 1.725 and 2 lines is 2.3 — never the raw
+  // twip ratio.
   await withParagraph(
     paragraph({ spacing: { lineTwips: 360, lineRule: "auto" } }),
-    (style) => assert.equal(style.lineHeight, 1.5),
+    (style) => assert.equal(style.lineHeight, 1.725),
   );
   await withParagraph(
     paragraph({ spacing: { lineTwips: 480, lineRule: "auto" } }),
-    (style) => assert.equal(style.lineHeight, 2),
+    (style) => assert.equal(style.lineHeight, 2.3),
   );
   await withParagraph(paragraph(undefined), (style) => {
     assert.equal(style.lineHeight, undefined);
@@ -311,11 +314,15 @@ test("demo.docx paragraph hosts match the reference text layout", async () => {
 
   // Normal body text keeps the document's 1.15 auto multiple.
   const body = await styleOf(1);
-  assert.equal(body.style.lineHeight, 1.15);
+  // 10.5 pt Microsoft YaHei at `w:line="276" auto`: the natural line (1.15 em
+  // in the headless metric fallback) x 1.15, matching the reference composer.
+  assert.equal(body.style.lineHeight, 1.323);
   assert.equal(body.style.marginBottom, "13px");
 
   // Heading 1: 32 px (480 twips) before, no space after (explicit zero).
   const heading = await styleOf(2);
+  // 14 pt Calibri: the 2500/2048 natural line x 1.15 = 1.404 (reference 26.2164 px).
+  assert.equal(heading.style.lineHeight, 1.404);
   assert.equal(heading.style.marginTop, "32px");
   assert.equal(heading.style.marginBottom, "0px");
 

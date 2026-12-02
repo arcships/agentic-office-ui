@@ -34,6 +34,7 @@ const core = await import(
 );
 
 const PAGES = new URL("../../apps/demo/src/pages/", import.meta.url);
+const DEMO_SHELL = new URL("../../apps/demo/index.html", import.meta.url);
 const SAMPLES = new URL("../../apps/demo/public/samples/", import.meta.url);
 
 function pageShape(index, overrides = {}) {
@@ -238,4 +239,29 @@ test("surface demo loads through the latest-wins gate", () => {
   assert.match(surface, /request\.signal\.addEventListener\(\"abort\"/);
   assert.match(surface, /data-testid="page-status"/);
   assert.match(surface, /data-testid="loaded-file"/);
+});
+
+// Issue #320: the reference editor paints no focus ring on a document
+// paragraph. The demo shell used to outline every `[contenteditable=true]`
+// element, which painted a 4 px halo on the focused paragraph host; the rule
+// must stay scoped away from product surfaces (and from their future overlay
+// textarea).
+test("the demo shell does not outline editable document surfaces", () => {
+  const html = readFileSync(DEMO_SHELL, "utf8");
+  const focusRule = html.slice(html.indexOf("textarea:"));
+  assert.match(
+    focusRule,
+    /textarea:not\(\.product-surface \*\):focus/,
+    "the textarea focus ring is scoped away from product surfaces",
+  );
+  assert.match(
+    focusRule,
+    /\[contenteditable="true"\]:not\(\.product-surface \*\):focus/,
+    "the contenteditable focus ring is scoped away from product surfaces",
+  );
+  assert.doesNotMatch(
+    html,
+    /^\s*\[contenteditable="true"\]:focus/m,
+    "no unscoped contenteditable focus selector remains",
+  );
 });
