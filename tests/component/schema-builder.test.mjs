@@ -245,9 +245,18 @@ test("keyboard drag reorders siblings and Escape cancels", async () => {
   } finally { await mounted.cleanup(); }
 });
 
-test("pointer drag shows the overlay and reorders into the target container", async () => {
-  const mounted = mount({ schema: structuralClone(SCHEMA) });
+// SchemaBuilder uses its native pointer/keyboard sortable layer (ADR #299),
+// not dnd-kit. This is the deterministic headless equivalent: a real pointer
+// grab, move and drop must swap two sibling fields and emit one schema-change.
+test("pointer drag swaps two fields and emits schema-change", async () => {
+  const changes = [];
+  const mounted = mount({
+    schema: structuralClone(SCHEMA),
+    "onSchema-change": (next) => changes.push(next),
+  });
   try {
+    const initialKeys = Object.keys(mounted.component.value.toJSONSchema().properties ?? {});
+    assert.deepEqual(initialKeys.slice(0, 2), ["vendor_name", "invoice_total"], "precondition order");
     const handle = row("field-vendor").querySelector(".sb-drag-handle");
     handle.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, clientX: 10, clientY: 10 }));
     await flush(10);
@@ -266,6 +275,12 @@ test("pointer drag shows the overlay and reorders into the target container", as
     assert.equal(
       row("field-total").compareDocumentPosition(row("field-vendor")) & Node.DOCUMENT_POSITION_FOLLOWING,
       Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    assert.equal(changes.length, 1, "one schema-change emitted for the drop");
+    assert.deepEqual(
+      changes[0].properties.slice(0, 2).map((field) => field.id),
+      ["field-total", "field-vendor"],
+      "vendor moved after invoice_total",
     );
   } finally { await mounted.cleanup(); }
 });

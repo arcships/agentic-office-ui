@@ -6,6 +6,7 @@
 | [gap-report.md](gap-report.md) | measured deltas and residuals |
 | [implementation-299.md](implementation-299.md) | historical implementation (JSON wrapper superseded) |
 | [implementation-310.md](implementation-310.md) | Vue-native JSON view and purity result |
+| [host-follow-up-339.md](host-follow-up-339.md) | host chrome/Events panel removal deferred from #339 |
 | [captures/comparison.md](captures/comparison.md) | generated matrix |
 | `../../../tools/schema-parity/capture.mjs` | reference/subject screenshot + interaction harness |
 | `../../../tools/schema-parity/compare.mjs` | size/changed-pixel report |
