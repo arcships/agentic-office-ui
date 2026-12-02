@@ -284,7 +284,6 @@ const thumbnailsLoading = computed(() =>
   !!renderDocument.value && Object.keys(thumbnailUrls.value).length === 0
 )
 const pdfPageLabels = ref<readonly string[]>([])
-const currentSearchHit = computed(() => searchHits.value[searchHitIndex.value])
 const pageImageStyle = computed(() => {
   const document = renderDocument.value
   const page = document?.pages[renderedPageNumber.value - 1]
@@ -1124,6 +1123,15 @@ function clearSearchAndRestoreFocus(): void {
   viewerRef.value?.focus({ preventScroll: true })
 }
 
+function clearSearchResults(): void {
+  searchDraft.value = ""
+  searchGeneration++
+  searchAbort?.abort()
+  searchAbort = undefined
+  resetSearch()
+  void nextTick(() => toolbarRef.value?.focusSearch())
+}
+
 function onViewerKeydown(event: KeyboardEvent): void {
   // The print shortcut is PDF-specific, but it still follows the shared
   // scope rules: never fire from a focused input/textarea/select or when a
@@ -1565,10 +1573,9 @@ async function submitSearch(): Promise<void> {
     if (hits.length) {
       searchHitIndex.value = 0
       setActivePage(hits[0].pageIndex + 1)
-      searchResult.value = formatOfficeMessage(m.value.pdf.viewer.searchResult, {
+      searchResult.value = formatOfficeMessage(m.value.pdf.viewer.searchResultCount, {
         current: 1,
         total: hits.length,
-        page: hits[0].pageIndex + 1,
       })
     } else {
       searchResult.value = m.value.pdf.viewer.searchNoResults
@@ -1593,10 +1600,9 @@ function moveSearch(delta: number): void {
   searchHitIndex.value = next
   const hit = searchHits.value[next]
   setActivePage(hit.pageIndex + 1)
-  searchResult.value = formatOfficeMessage(m.value.pdf.viewer.searchResult, {
+  searchResult.value = formatOfficeMessage(m.value.pdf.viewer.searchResultCount, {
     current: next + 1,
     total: searchHits.value.length,
-    page: hit.pageIndex + 1,
   })
 }
 
@@ -1861,6 +1867,7 @@ defineExpose({
       @search-previous="moveSearch(-1)"
       @search-next="moveSearch(1)"
       @search-close="clearSearchAndRestoreFocus"
+      @clear-search="clearSearchResults"
       @download="handleDownload"
       @print="printAllPages"
     />
@@ -1928,9 +1935,6 @@ defineExpose({
         :data-page-layout="pageLayoutMode"
         @scroll.passive="onFrameScroll"
       >
-        <div v-if="currentSearchHit" class="pdf-search-context" role="status">
-          <span>{{ currentSearchHit.before }}</span><mark>{{ currentSearchHit.match }}</mark><span>{{ currentSearchHit.after }}</span>
-        </div>
         <div
           class="pdf-page-stack"
           :class="{ 'pdf-page-stack--stacked': isStackedLayout }"
@@ -2182,8 +2186,6 @@ defineExpose({
 .pdf-page-image { display: block; max-width: none; height: auto; border: 0; background: var(--pdf-page-bg); box-shadow: var(--pdf-page-shadow); filter: var(--pdf-page-filter); }
 .page-loading { position: absolute; z-index: 2; top: 12px; left: 50%; transform: translateX(-50%); border: 1px solid var(--pdf-control-border); border-radius: 999px; background: var(--pdf-control-bg); color: var(--pdf-link); padding: 5px 12px; font-size: 12px; white-space: nowrap; }
 .page-error { min-height: 0; min-width: min(300px, 100%); border-radius: 8px; background: var(--pdf-control-bg); padding: 24px; box-shadow: 0 2px 8px rgb(0 0 0 / 12%); }
-.pdf-search-context { position: sticky; top: 0; z-index: 3; width: fit-content; max-width: min(720px, 90%); margin: 0 auto 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--pdf-control-border); border-radius: 8px; background: var(--pdf-control-bg); color: var(--pdf-fg); font-size: 12px; padding: 6px 10px; }
-.pdf-search-context mark { background: #fde047; color: #111827; padding: 1px 2px; }
 /* Floating text-selection toolbar. The zero-size fixed anchor is the Reka
    popover trigger, so the surface opens next to the pointer that ended the
    selection without owning any page geometry. */
@@ -2226,7 +2228,7 @@ defineExpose({
 
 @media print {
   .pdf-viewer { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; color: #000 !important; }
-  .pdf-toolbar, .pdf-thumbnails, .pdf-sidebar, .pdf-status, .pdf-status-bar, .pdf-search-context, .download-error, .page-loading { display: none !important; }
+  .pdf-toolbar, .pdf-thumbnails, .pdf-sidebar, .pdf-status, .pdf-status-bar, .download-error, .page-loading { display: none !important; }
   .pdf-viewer--print .pdf-body { display: none !important; }
   .pdf-body { display: block !important; min-height: 0 !important; background: #fff !important; }
   .pdf-frame-wrap { overflow: visible !important; min-height: 0 !important; padding: 0 !important; }

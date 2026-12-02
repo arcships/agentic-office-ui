@@ -590,22 +590,19 @@ def run_pdf(browser, attempt_dir: Path) -> dict[str, object]:
         page.locator('[data-testid="pdf-search-input"]').fill(query)
         page.locator('[data-testid="pdf-search-submit"]').click()
         page.wait_for_function(
-            """() => /第\\s*\\d+\\s*\\/\\s*\\d+\\s*项/.test(
+            """() => /\\d+\\s*\\/\\s*\\d+/.test(
               document.querySelector('[data-testid="pdf-search-result"]')?.textContent ?? ''
             )""",
             timeout=45_000,
         )
         result_text = page.locator('[data-testid="pdf-search-result"]').inner_text()
-        status = re.search(r"第\s*(\d+)\s*/\s*(\d+)\s*项", result_text)
+        status = re.search(r"(\d+)\s*/\s*(\d+)", result_text)
         expect(status is not None, f"搜索状态缺少命中计数: {result_text}")
         assert status is not None
-        context_text = page.locator(".pdf-search-context").inner_text()
-        expect(query in context_text, f"搜索上下文未包含 {query}: {context_text}")
         return {
             "status": result_text,
             "activeIndex": int(status.group(1)),
             "total": int(status.group(2)),
-            "context": context_text,
         }
 
     try:
@@ -631,14 +628,14 @@ def run_pdf(browser, attempt_dir: Path) -> dict[str, object]:
         page.wait_for_function(
             """previous => {
               const text = document.querySelector('[data-testid="pdf-search-result"]')?.textContent ?? '';
-              const match = text.match(/第\\s*(\\d+)\\s*\\/\\s*(\\d+)\\s*项/);
+              const match = text.match(/(\\d+)\\s*\\/\\s*(\\d+)/);
               return match && Number(match[1]) !== previous;
             }""",
             arg=first_index,
             timeout=45_000,
         )
         moved = page.locator('[data-testid="pdf-search-result"]').inner_text()
-        moved_status = re.search(r"第\s*(\d+)\s*/\s*(\d+)\s*项", moved)
+        moved_status = re.search(r"(\d+)\s*/\s*(\d+)", moved)
         assert moved_status is not None
         expect(
             int(moved_status.group(2)) == int(multi_hit["total"]),

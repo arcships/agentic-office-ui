@@ -323,9 +323,10 @@ test("vue-pdf announces viewer state and search hits through live regions", () =
     /data-testid="pdf-search-result"[^>]*role="status"[^>]*aria-atomic="true"/,
     "PDF search hits need an atomic status region",
   );
-  // The announced hit carries the current index, the total and the page.
-  assert.match(pdf, /m\.value\.pdf\.viewer\.searchResult, \{\s*current: 1,\s*total: hits\.length,\s*page: hits\[0\]\.pageIndex \+ 1,/);
-  assert.match(pdf, /m\.value\.pdf\.viewer\.searchResult, \{\s*current: next \+ 1,\s*total: searchHits\.value\.length,\s*page: hit\.pageIndex \+ 1,/);
+  // The announced hit carries the upstream compact current/total count.
+  assert.match(pdf, /m\.value\.pdf\.viewer\.searchResultCount, \{\s*current: 1,\s*total: hits\.length,?\s*\}/);
+  assert.match(pdf, /m\.value\.pdf\.viewer\.searchResultCount, \{\s*current: next \+ 1,\s*total: searchHits\.value\.length,?\s*\}/);
+  assert.match(toolbar, /data-testid="pdf-search-clear"/);
   assert.match(pdf, /m\.value\.pdf\.viewer\.searchNoResults/);
 });
 

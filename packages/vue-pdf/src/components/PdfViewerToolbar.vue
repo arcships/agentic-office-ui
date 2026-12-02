@@ -51,7 +51,7 @@ export interface PdfViewerToolbarProps {
   pageLayoutDisabled?: boolean
   /** Controlled search draft. */
   searchQuery?: string
-  /** Announced search result, for example `Result 1 / 1, page 3`. */
+  /** Announced compact search count, for example `1 / 1`. */
   searchResult?: string
   /** Disable the previous/next hit buttons when there are no hits. */
   searchHasHits?: boolean
@@ -81,6 +81,7 @@ const emit = defineEmits<{
   searchPrevious: []
   searchNext: []
   searchClose: []
+  clearSearch: []
   download: []
   print: []
   /** Escape was pressed with neither search nor the actions menu open. */
@@ -521,6 +522,15 @@ defineExpose({
               <OfficeIcon name="chevron-right" />
             </OfficeIconButton>
           </div>
+          <div class="pdf-toolbar__search-row pdf-toolbar__search-row--clear">
+            <OfficeButton
+              variant="outline"
+              size="sm"
+              type="button"
+              data-testid="pdf-search-clear"
+              @click="emit('clearSearch')"
+            >{{ m.pdf.viewer.searchClear }}</OfficeButton>
+          </div>
         </form>
       </span>
 
@@ -950,6 +960,10 @@ defineExpose({
   align-items: center;
   gap: 4px;
   min-inline-size: 0;
+}
+
+.pdf-toolbar__search-row--clear {
+  justify-content: flex-end;
 }
 
 .pdf-toolbar__search-input {

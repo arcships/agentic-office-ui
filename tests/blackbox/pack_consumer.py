@@ -463,15 +463,14 @@ def run_attempt(playwright, attempt_number: int) -> dict[str, object]:
         page.locator('[data-testid="pdf-search-input"]').fill("ALPHA-4")
         page.locator('[data-testid="pdf-search-submit"]').click()
         page.wait_for_function(
-            """() => /(?:page|第)\\s*4/.test(
+            """() => /\\d+\\s*\\/\\s*\\d+/.test(
               document.querySelector('[data-testid="pdf-search-result"]')?.textContent ?? ''
             )""",
             timeout=45_000,
         )
         wait_for_pdf_page(page, 4)
         pdf_search_result_text = page.locator('[data-testid="pdf-search-result"]').inner_text()
-        pdf_search_context_text = page.locator(".pdf-search-context").inner_text()
-        assert "ALPHA-4" in pdf_search_context_text
+        assert re.search(r"\d+\s*/\s*\d+", pdf_search_result_text), pdf_search_result_text
         page.locator('[data-testid="pdf-thumbnail"][data-page-number="1"]').click()
         wait_for_pdf_page(page, 1)
 
@@ -517,7 +516,7 @@ def run_attempt(playwright, attempt_number: int) -> dict[str, object]:
             "pdfZoom": int(zoomed_pdf["naturalWidth"]) > int(initial_pdf["naturalWidth"]),
             "pdfRotation": page.locator('[data-testid="pdf-document"]').get_attribute("data-rotation") == "90",
             "pdfThumbnails": page.locator('[data-testid="pdf-thumbnail"]').count() == 4,
-            "pdfSearch": bool(re.search(r"(?:page|第)\s*4", pdf_search_result_text)),
+            "pdfSearch": bool(re.search(r"\d+\s*/\s*\d+", pdf_search_result_text)),
             "pdfDownload": downloaded_pdf == expected_pdf,
             "pdfMaxFileSize50MiB": page.locator('[data-testid="consumer-pdf-max-file-size"]').inner_text().strip() == str(50 * 1024 * 1024),
             "pdfRenderedFromVerifiedBytes": str(initial_pdf["src"]).startswith("blob:") and native_pdf_embeds == 0,
@@ -547,7 +546,6 @@ def run_attempt(playwright, attempt_number: int) -> dict[str, object]:
             "pdfInitial": initial_pdf,
             "pdfZoomed": zoomed_pdf,
             "pdfSearchResult": pdf_search_result_text,
-            "pdfSearchContext": pdf_search_context_text,
             "downloadSha256": hashlib.sha256(downloaded_pdf).hexdigest(),
         }
     except Exception as caught:

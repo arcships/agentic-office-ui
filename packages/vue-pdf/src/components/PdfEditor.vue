@@ -238,6 +238,7 @@ const source = ref<{ kind: "url"; url: string } | undefined>(
   props.src ? { kind: "url", url: props.src } : undefined,
 )
 const activeTool = ref<string | null>(null)
+const formDesignMode = ref(false)
 const searchOpen = ref(false)
 const searchQuery = ref("")
 const searchResult = ref("")
@@ -413,6 +414,11 @@ function toggleTool(toolId: string): void {
   activeTool.value = activeTool.value === toolId ? null : toolId
 }
 
+function setFormDesignMode(value: boolean): void {
+  formDesignMode.value = value
+  if (!value) activeTool.value = null
+}
+
 function commitPage(): void {
   const parsed = Number.parseInt(pageInput.value, 10)
   if (!Number.isInteger(parsed) || pageCount.value < 1) {
@@ -586,7 +592,7 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   { id: "redactions", labelKey: "pdf.editor.panels.redactions", icon: ViewOffIcon },
   { id: "stamps", labelKey: "pdf.editor.panels.stamps", icon: Stamp01Icon },
   { id: "signatures", labelKey: "pdf.editor.panels.signatures", icon: SignatureIcon },
-  { id: "forms", labelKey: "pdf.editor.panels.forms", icon: InputTextIcon },
+  { id: "forms", labelKey: "pdf.editor.panels.formFields", icon: InputTextIcon },
 ]
 </script>
 
@@ -861,6 +867,7 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                     size="icon-sm"
                     variant="ghost"
                     :label="ui.tools.comments"
+                    data-testid="pdf-editor-comments"
                     :active="rightPanel === 'comments'"
                     :disabled="controlsDisabled"
                     @click="toggleRightPanel('comments')"
@@ -913,21 +920,65 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                   <HugeIcon :icon="Cursor01Icon" class="pdf-editor-icon" />
                 </OfficeIconButton>
                 <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.textField" @click="toggleTool('formTextField')">
-                  <HugeIcon :icon="InputTextIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.checkbox" @click="toggleTool('formCheckbox')">
-                  <HugeIcon :icon="CheckmarkSquare01Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.radioButton" @click="toggleTool('formRadioButton')">
-                  <HugeIcon :icon="RadioButtonIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.combobox" @click="toggleTool('formCombobox')">
-                  <HugeIcon :icon="UnfoldMoreIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.listbox" @click="toggleTool('formListbox')">
-                  <HugeIcon :icon="LeftToRightListBulletIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
+                <div class="pdf-editor-form-mode" role="group" :aria-label="ui.panels.forms">
+                  <button
+                    type="button"
+                    class="pdf-editor-form-mode__button"
+                    :class="{ 'pdf-editor-form-mode__button--active': !formDesignMode }"
+                    :aria-label="ui.panels.fill"
+                    :aria-pressed="!formDesignMode"
+                    @click="setFormDesignMode(false)"
+                  >{{ ui.panels.fill }}</button>
+                  <button
+                    type="button"
+                    class="pdf-editor-form-mode__button"
+                    :class="{ 'pdf-editor-form-mode__button--active': formDesignMode }"
+                    :aria-label="ui.panels.design"
+                    :aria-pressed="formDesignMode"
+                    @click="setFormDesignMode(true)"
+                  >{{ ui.panels.design }}</button>
+                </div>
+                <template v-if="formDesignMode">
+                  <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
+                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.textField" :active="activeTool === 'formTextField'" @click="toggleTool('formTextField')">
+                    <HugeIcon :icon="InputTextIcon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.checkbox" :active="activeTool === 'formCheckbox'" @click="toggleTool('formCheckbox')">
+                    <HugeIcon :icon="CheckmarkSquare01Icon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.radioButton" :active="activeTool === 'formRadioButton'" @click="toggleTool('formRadioButton')">
+                    <HugeIcon :icon="RadioButtonIcon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.combobox" :active="activeTool === 'formCombobox'" @click="toggleTool('formCombobox')">
+                    <HugeIcon :icon="UnfoldMoreIcon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.listbox" :active="activeTool === 'formListbox'" @click="toggleTool('formListbox')">
+                    <HugeIcon :icon="LeftToRightListBulletIcon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                </template>
+                <div class="pdf-editor-ribbon__tail">
+                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.deleteSelected" disabled>
+                    <HugeIcon :icon="Delete02Icon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                  <OfficeIconButton
+                    size="icon-sm"
+                    variant="ghost"
+                    :label="ui.panels.formFields"
+                    :active="rightPanel === 'forms'"
+                    @click="toggleRightPanel('forms')"
+                  >
+                    <HugeIcon :icon="InputTextIcon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                  <OfficeIconButton
+                    size="icon-sm"
+                    variant="ghost"
+                    :label="ui.tools.properties"
+                    :active="rightPanel === 'properties'"
+                    @click="toggleRightPanel('properties')"
+                  >
+                    <HugeIcon :icon="SlidersHorizontalIcon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                </div>
               </template>
               <template v-else>
                 <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.select" :active="activeTool === null" @click="activeTool = null">
@@ -1056,8 +1107,12 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
               <p>{{ ui.panels.nothingSelectedDescription }}</p>
             </div>
           </div>
-          <div v-else-if="rightPanel === 'comments'" class="pdf-editor-panel__body">
-            <p class="pdf-editor-panel__hint">{{ ui.panels.noComments }}</p>
+          <div v-else-if="rightPanel === 'comments'" class="pdf-editor-panel__body pdf-editor-panel__body--empty">
+            <div class="pdf-editor-empty">
+              <span class="pdf-editor-empty__icon"><HugeIcon :icon="MessageMultiple01Icon" /></span>
+              <strong>{{ ui.panels.noComments }}</strong>
+              <p>{{ ui.panels.noCommentsDescription }}</p>
+            </div>
           </div>
           <div v-else-if="rightPanel === 'redactions'" class="pdf-editor-panel__body pdf-editor-panel__body--empty">
             <div class="pdf-editor-empty">
@@ -1085,7 +1140,15 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                 <strong>{{ ui.panels.designMode }}</strong>
                 <p>{{ ui.panels.designModeDescription }}</p>
               </div>
-              <span class="pdf-editor-switch" role="switch" aria-checked="false" />
+              <button
+                type="button"
+                class="pdf-editor-switch"
+                :class="{ 'pdf-editor-switch--on': formDesignMode }"
+                role="switch"
+                :aria-checked="formDesignMode"
+                :aria-label="ui.panels.designMode"
+                @click="setFormDesignMode(!formDesignMode)"
+              />
             </div>
             <div class="pdf-editor-panel__action pdf-editor-panel__action--row">
               <OfficeButton size="sm" variant="outline">
@@ -1976,6 +2039,40 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   padding: 2px;
 }
 
+.pdf-editor-form-mode {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  border-radius: var(--office-radius-lg);
+  background: var(--office-muted);
+  padding: 2px;
+}
+
+.pdf-editor-form-mode__button {
+  display: inline-flex;
+  height: 24px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--office-radius-md);
+  background: transparent;
+  padding: 0 8px;
+  color: var(--office-muted-foreground);
+  font: inherit;
+  font-size: var(--office-text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pdf-editor-form-mode__button--active {
+  border-color: var(--office-primary);
+  background: var(--office-primary);
+  color: var(--office-primary-foreground);
+}
+
 .pdf-editor-mode__button {
   display: inline-flex;
   height: 24px;
@@ -2400,6 +2497,13 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   border: 1px solid var(--office-border);
   border-radius: var(--office-radius-full);
   background: var(--office-muted);
+  padding: 0;
+  cursor: pointer;
+}
+
+.pdf-editor-switch--on {
+  border-color: var(--office-primary);
+  background: var(--office-primary);
 }
 
 .pdf-editor-switch::after {
@@ -2412,6 +2516,10 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   border-radius: var(--office-radius-full);
   background: var(--office-background);
   box-shadow: 0 1px 2px 0 color-mix(in srgb, black 12%, transparent);
+}
+
+.pdf-editor-switch--on::after {
+  transform: translateX(14px);
 }
 
 .pdf-editor-props {

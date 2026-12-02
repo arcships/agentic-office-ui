@@ -447,13 +447,14 @@ def pdf_003_zoom_rotate_search(
     page.locator('[data-testid="pdf-search-input"]').fill("ALPHA-4")
     page.locator('[data-testid="pdf-search-submit"]').click()
     page.wait_for_function(
-        """() => document.querySelector('[data-testid="pdf-search-result"]')?.textContent?.includes('第 4 页')""",
+        """() => /\\d+\\s*\\/\\s*\\d+/.test(
+          document.querySelector('[data-testid="pdf-search-result"]')?.textContent ?? ''
+        )""",
         timeout=45_000,
     )
     wait_for_rendered_page(page, 4, "sample.pdf")
     search_result = page.locator('[data-testid="pdf-search-result"]').inner_text()
-    context_text = page.locator(".pdf-search-context").inner_text()
-    assert "ALPHA-4" in context_text, context_text
+    assert "/" in search_result, search_result
     assert_no_native_pdf_embed(page)
     screenshot(page, attempt_dir, "PDF-003-search-alpha-4.png")
     return {
@@ -464,7 +465,6 @@ def pdf_003_zoom_rotate_search(
         "rotated": rotated,
         "rotatedPixels": rotated_pixels,
         "searchResult": search_result,
-        "searchContext": context_text,
     }
 
 

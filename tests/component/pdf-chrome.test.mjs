@@ -18,8 +18,8 @@ const PDF_SOURCE = {
   blob: new Blob(["%PDF-1.4\n%%EOF"], { type: "application/pdf" }),
 };
 
-function createRuntime({ pageCount = 3, failOpen } = {}) {
-  const calls = { dispose: [], openDocument: [], renderPage: [], renderThumbnail: [] };
+function createRuntime({ pageCount = 3, failOpen, searchHits = [] } = {}) {
+  const calls = { dispose: [], openDocument: [], renderPage: [], renderThumbnail: [], search: [] };
   const document = {
     id: "pdf-chrome-document",
     pageCount,
@@ -60,8 +60,9 @@ function createRuntime({ pageCount = 3, failOpen } = {}) {
       async getTextSlices(_document, slices) {
         return slices.map(() => "");
       },
-      async search() {
-        return [];
+      async search(currentDocument, query) {
+        calls.search.push({ document: currentDocument, query });
+        return searchHits;
       },
       async closeDocument() {},
       async dispose() {
@@ -169,6 +170,57 @@ test("PdfViewer toolbar uses the upstream PDF row with an actions menu", async (
   } finally {
     mounted.app.unmount();
   }
+});
+
+test("PdfViewer search reports the compact upstream count", async (t) => {
+  stubObjectUrls(t);
+  const fake = createRuntime({
+    searchHits: [
+      {
+        pageIndex: 0,
+        before: "Section",
+        match: "needle",
+        after: "text",
+        rects: [{ origin: { x: 10, y: 20 }, size: { width: 40, height: 12 } }],
+      },
+    ],
+  });
+  let api;
+  const Harness = vue.defineComponent({
+    setup() {
+      const viewer = vue.ref(null);
+      vue.watch(viewer, (value) => { api = value; }, { flush: "sync" });
+      return () => vue.h(PdfViewer, { ref: viewer, source: PDF_SOURCE, runtime: fake.runtime });
+    },
+  });
+  const mounted = await mount(Harness);
+  try {
+    await waitFor(
+      () => findByTestId(mounted.root, "pdf-status")?.props["data-state"] === "ready",
+      "rendered PDF page",
+    );
+    const result = await api.search("needle");
+    assert.equal(result, "1 / 1", "the viewer exposes the compact upstream count");
+    assert.deepEqual(fake.calls.search.map((call) => call.query), ["needle"]);
+  } finally {
+    mounted.app.unmount();
+  }
+});
+
+test("PdfViewer search popover source has Clear and no context snippet", async () => {
+  const { readFileSync } = await import("node:fs");
+  const toolbar = readFileSync(
+    new URL("../../packages/vue-pdf/src/components/PdfViewerToolbar.vue", import.meta.url),
+    "utf8",
+  );
+  const viewer = readFileSync(
+    new URL("../../packages/vue-pdf/src/components/PdfViewer.vue", import.meta.url),
+    "utf8",
+  );
+  assert.match(toolbar, /data-testid="pdf-search-clear"/);
+  assert.match(toolbar, /pdf\.viewer\.searchClear/);
+  assert.doesNotMatch(viewer, /pdf-search-context/);
+  assert.doesNotMatch(viewer, /Result \{current\} \/ \{total\}, page/);
 });
 
 test("PdfViewer print command rasterizes every page through the toolbar", async (t) => {
