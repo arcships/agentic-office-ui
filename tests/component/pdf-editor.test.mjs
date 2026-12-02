@@ -13,6 +13,7 @@ import {
   importFromDemo,
   mount,
   textContent,
+  vue,
   walk,
 } from "./vue-test-renderer.mjs";
 
@@ -125,6 +126,53 @@ test("PdfEditor renders the toolbar, ribbon and no side panels by default", asyn
     "the right panel starts closed",
   );
   assert.match(textContent(root), /Page/, "the page control uses the upstream label");
+});
+
+test("PdfEditor Forms uses Fill/Design and reveals form tools only in Design", async (t) => {
+  withDocumentStub(t);
+  const { root } = await mount(PdfEditor, { defaultMode: "annotate" });
+  const formsMode = walk(root).find(
+    (node) =>
+      classes(node).includes("pdf-editor-mode__button") &&
+      textContent(node).trim() === "Forms",
+  );
+  assert.ok(formsMode, "Forms mode is in the mode strip");
+  formsMode.props.onClick();
+  await vue.nextTick();
+
+  const names = labels(root);
+  assert.ok(names.includes("Fill"), "Fill entry is present");
+  assert.ok(names.includes("Design"), "Design entry is present");
+  assert.ok(names.includes("Form fields"), "Form fields entry is present");
+  assert.equal(names.includes("Text field"), false, "form tools stay hidden while filling");
+
+  const design = walk(root).find(
+    (node) =>
+      classes(node).includes("pdf-editor-form-mode__button") &&
+      textContent(node).trim() === "Design",
+  );
+  assert.ok(design, "Design toggle button is rendered");
+  design.props.onClick();
+  await vue.nextTick();
+  const designNames = labels(root);
+  for (const name of ["Text field", "Checkbox", "Radio button", "Combobox", "Listbox"]) {
+    assert.ok(designNames.includes(name), `design mode exposes ${name}`);
+  }
+});
+
+test("PdfEditor comments and forms copy matches the upstream empty state", async () => {
+  const i18n = await import(
+    new URL("../../packages/office-interaction/src/i18n.ts", import.meta.url)
+  );
+  const en = i18n.officeMessagesEn.pdf.editor;
+  assert.equal(en.panels.noComments, "No comments yet");
+  assert.equal(
+    en.panels.noCommentsDescription,
+    "Annotations and notes you add to the document show up here.",
+  );
+  assert.equal(en.panels.formFields, "Form fields");
+  assert.equal(en.panels.fill, "Fill");
+  assert.equal(en.panels.design, "Design");
 });
 
 test("PdfEditor mode switch keeps the upstream five modes and order", async (t) => {

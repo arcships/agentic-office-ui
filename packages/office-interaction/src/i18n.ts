@@ -1558,6 +1558,9 @@ export interface OfficePdfMessages {
     searchError: string
     /** Template with `{current}`, `{total}` and `{page}` placeholders. */
     searchResult: string
+    /** Compact upstream count: template with `{current}` and `{total}`. */
+    searchResultCount: string
+    searchClear: string
     renderFailed: string
     invalidPdf: string
     /** Rejected drop: the file type is not a PDF document. */
@@ -1696,6 +1699,9 @@ export interface OfficePdfMessages {
       stamps: string
       signatures: string
       forms: string
+      formFields: string
+      fill: string
+      design: string
       closeSidebar: string
       closeDetails: string
       document: string
@@ -1705,6 +1711,7 @@ export interface OfficePdfMessages {
       zoom: string
       rotation: string
       noComments: string
+      noCommentsDescription: string
       selectAnnotation: string
       nothingSelected: string
       nothingSelectedDescription: string
@@ -3439,6 +3446,8 @@ export const officeMessagesEn: OfficeMessages = {
       searchNoResults: "No results",
       searchError: "Search failed",
       searchResult: "Result {current} / {total}, page {page}",
+      searchResultCount: "{current} / {total}",
+      searchClear: "Clear",
       renderFailed: "The PDF page could not be rendered.",
       invalidPdf: "The PDF file could not be parsed or rendered.",
       unsupportedDrop: "Only PDF files are supported",
@@ -3570,6 +3579,9 @@ export const officeMessagesEn: OfficeMessages = {
         stamps: "Stamps",
         signatures: "Signatures",
         forms: "Forms",
+        formFields: "Form fields",
+        fill: "Fill",
+        design: "Design",
         closeSidebar: "Close sidebar",
         closeDetails: "Close details",
         document: "Document",
@@ -3578,7 +3590,8 @@ export const officeMessagesEn: OfficeMessages = {
         mode: "Mode",
         zoom: "Zoom",
         rotation: "Rotation",
-        noComments: "No comments yet.",
+        noComments: "No comments yet",
+        noCommentsDescription: "Annotations and notes you add to the document show up here.",
         selectAnnotation: "Select an annotation or form field to edit its properties.",
         nothingSelected: "Nothing selected",
         nothingSelectedDescription: "Select an annotation on the page, or pick a tool to edit its default style.",
@@ -5255,6 +5268,8 @@ export const officeMessagesZhCN: OfficeMessages = {
       searchNoResults: "没有找到",
       searchError: "搜索失败",
       searchResult: "第 {current} / {total} 项，第 {page} 页",
+      searchResultCount: "{current} / {total}",
+      searchClear: "清除",
       renderFailed: "PDF 页面渲染失败。",
       invalidPdf: "PDF 文件无法解析或渲染。",
       unsupportedDrop: "仅支持 PDF 文件",
@@ -5386,6 +5401,9 @@ export const officeMessagesZhCN: OfficeMessages = {
         stamps: "图章",
         signatures: "签名",
         forms: "表单",
+        formFields: "表单字段",
+        fill: "填写",
+        design: "设计",
         closeSidebar: "关闭侧栏",
         closeDetails: "关闭详情",
         document: "文档",
@@ -5394,7 +5412,8 @@ export const officeMessagesZhCN: OfficeMessages = {
         mode: "模式",
         zoom: "缩放",
         rotation: "旋转",
-        noComments: "暂无评论。",
+        noComments: "暂无评论",
+        noCommentsDescription: "你添加到文档中的批注和备注会显示在这里。",
         selectAnnotation: "选择批注或表单字段以编辑属性。",
         nothingSelected: "未选择任何内容",
         nothingSelectedDescription: "在页面上选择注释，或选择工具以编辑其默认样式。",

@@ -1299,7 +1299,7 @@ test("PdfViewer becomes ready only after the injected runtime opens and renders 
   assert.equal(calls.search[0].query, "needle");
   assert.equal(calls.search[0].document.id, document.id);
   assert.equal(findByTestId(ready.root, "pdf-document").props["data-active-page"], 3);
-  assert.match(textContent(findByTestId(ready.root, "pdf-search-result")), /Result 1 \/ 1, page 3/);
+  assert.match(textContent(findByTestId(ready.root, "pdf-search-result")), /1 \/ 1/);
   assert.deepEqual(pages, ["count:3", 1, 2, 3]);
   assert.deepEqual(ready.warnings, []);
   ready.app.unmount();

@@ -32,6 +32,7 @@
       @search-previous="moveSurfaceSearch(-1)"
       @search-next="moveSurfaceSearch(1)"
       @search-close="closeSurfaceSearch"
+      @clear-search="clearSurfaceSearch"
       @download="downloadSurfaceDocument"
       @print="printSurfaceDocument"
       @escape="onToolbarEscape"
@@ -1154,6 +1155,12 @@ function submitSurfaceSearch(): void {
 function moveSurfaceSearch(direction: 1 | -1): void {
   const request = direction > 0 ? surfaceSearch.searchNext() : surfaceSearch.searchPrevious()
   void request.catch(() => undefined)
+}
+
+function clearSurfaceSearch(): void {
+  toolbarSearchQuery.value = ""
+  surfaceSearch.clearSearch()
+  void nextTick(() => surfaceToolbarRef.value?.focusSearch())
 }
 
 function closeSurfaceSearch(): void {
