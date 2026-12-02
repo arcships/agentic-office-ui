@@ -946,6 +946,11 @@ for (const step of steps) {
     status = result.status ?? 1;
     signal = result.signal || null;
     output = `${result.stdout || ""}${result.stderr || ""}`;
+    if (signal) {
+      const signalLine = `\n[${suiteName}] ${step.id} terminated by signal ${signal} (exit ${status})\n`;
+      output += signalLine;
+      console.error(signalLine.trim());
+    }
     if (output) process.stdout.write(output);
     if (result.error) {
       output += `\n${result.error.stack || result.error.message}\n`;
