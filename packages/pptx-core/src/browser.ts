@@ -256,7 +256,7 @@ export function createPptxDocumentSession(
         )
       }
       applyPptxObjectMarkers(element, slide.slidePath, objects)
-      if (archive) {
+      if (archive && renderMode === "list") {
         void applyPptxVideoPosters(
           element,
           slide,
