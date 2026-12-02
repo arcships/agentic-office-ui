@@ -129,7 +129,8 @@ function reset(): void {
       </header>
 
       <div class="fs-page__layout">
-        <FileSystem
+        <div class="fs-page__stage">
+          <FileSystem
           v-model:current-folder-id="currentFolderId"
           v-model:selected-id="selectedId"
           v-model:view="view"
@@ -146,6 +147,7 @@ function reset(): void {
             <FileSystemPreviewHost :item="item" :url="url" />
           </template>
         </FileSystem>
+        </div>
 
         <aside v-if="!bare" class="fs-page__panel">
           <h3>Events</h3>
@@ -173,11 +175,20 @@ function reset(): void {
 <style scoped>
 /* Bare 390 matches the reference stage height (#348); wider hosts keep the
    block's own auto height. */
+/* The reference wraps the block in a fixed 620 px stage at phone widths
+   (#348). The stage is `display: contents` elsewhere so the 1440 layout is
+   byte-identical. */
+.fs-page__stage {
+  display: contents;
+}
 @media (max-width: 480px) {
-  /* Bare 390 matches the reference stage height (#348); wider hosts keep the
-     block's own auto height. */
-  :deep([data-testid="file-system-block"]) {
+  .fs-page__stage {
+    display: block;
     height: 620px;
+  }
+  .fs-page__stage > * {
+    height: 100%;
+    min-height: 0;
   }
 }
 
