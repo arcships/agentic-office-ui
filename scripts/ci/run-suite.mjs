@@ -289,6 +289,7 @@ const suites = {
       "tests/component/docx-render-parity.test.mjs",
       "tests/component/docx-rtl.test.mjs",
       "tests/component/docx-paragraph-formatting.test.mjs",
+      "tests/component/docx-pointer-selection.test.mjs",
       "tests/component/docx-page-overflow.test.mjs",
       "tests/component/docx-page-clipped-measurement.test.mjs",
       "tests/component/docx-page-appearance.test.mjs",
