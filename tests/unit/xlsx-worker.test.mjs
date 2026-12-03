@@ -107,6 +107,9 @@ class FakeWorkerGlobalScope {
 const workerScope = new FakeWorkerGlobalScope();
 globalThis.self = workerScope;
 
+let createdWorkbooks = [];
+let freedWorkbooks = new WeakSet();
+
 const workerModuleUrl = pathToFileURL(
   requireFromXlsxCore.resolve("@arcships/xlsx-core/worker"),
 ).href;
@@ -127,18 +130,14 @@ const wasmBuffer = wasmBytes.buffer.slice(
 );
 const limits = core.DEFAULT_XLSX_RUNTIME_LIMITS;
 
-let createdWorkbooks = [];
-let freedWorkbooks = new WeakSet();
-const originalFromBytes = sheetsWasm.Workbook.fromBytes;
-const originalFree = sheetsWasm.Workbook.prototype.free;
-sheetsWasm.Workbook.fromBytes = function trackedFromBytes(...args) {
-  const workbook = originalFromBytes.apply(this, args);
-  createdWorkbooks.push(workbook);
-  return workbook;
-};
-sheetsWasm.Workbook.prototype.free = function trackedFree(...args) {
-  freedWorkbooks.add(this);
-  return originalFree.apply(this, args);
+// xlsx-core bundles its own copy of the private runtime. This test also uses
+// the workspace package directly, so initialize that copy explicitly instead
+// of relying on a side effect from xlsx-core's module instance.
+await sheetsWasm.default({ module_or_path: wasmBuffer });
+
+globalThis.__ARCSHIPS_XLSX_TEST_HOOKS__ = {
+  created: (workbook) => createdWorkbooks.push(workbook),
+  freed: (workbook) => freedWorkbooks.add(workbook),
 };
 
 function resetWorkbookTracking() {

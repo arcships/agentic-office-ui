@@ -31,6 +31,16 @@ function rememberFirstError(current: unknown, next: unknown): unknown {
   return current ?? next;
 }
 
+type XlsxWorkbookLifetimeHooks = {
+  created?: (workbook: Workbook) => void;
+  freed?: (workbook: Workbook) => void;
+};
+
+function lifetimeHooks(): XlsxWorkbookLifetimeHooks | undefined {
+  return (globalThis as { __ARCSHIPS_XLSX_TEST_HOOKS__?: XlsxWorkbookLifetimeHooks })
+    .__ARCSHIPS_XLSX_TEST_HOOKS__;
+}
+
 function trackCellValue(
   state: WorkbookLifetimeState,
   worksheetCells: Set<CellValue>,
@@ -110,6 +120,7 @@ function trackWorksheet(
 export function trackXlsxWorkbookLifetime<T extends Workbook>(workbook: T): T {
   const trackedWorkbook = workbook as T & TrackedWorkbook;
   if (trackedWorkbook[WORKBOOK_LIFETIME]) return workbook;
+  lifetimeHooks()?.created?.(workbook);
   if (!Object.isExtensible(workbook)) {
     throw new TypeError("XLSX Workbook 实例不可扩展，无法登记子对象生命周期。");
   }
@@ -157,6 +168,7 @@ export function trackXlsxWorkbookLifetime<T extends Workbook>(workbook: T): T {
       state.worksheets.clear();
       state.disposed = true;
       state.disposing = false;
+      lifetimeHooks()?.freed?.(workbook);
     }
 
     if (firstError) throw firstError;
