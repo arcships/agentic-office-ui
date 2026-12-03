@@ -2,6 +2,16 @@
 
 All notable changes to the `@arcships` package family are documented in this file.
 
+## [0.9.1] - 2026-12-03
+
+0.9.1 completes the 0.9.0 release after the private-runtime correction.
+
+### XLSX packaging
+- `@arcships/duke-sheets-wasm` is now a private build-time workspace package, not a public npm package.
+- `@arcships/xlsx-core` bundles the patched duke-sheets JS and ships `dist/assets/duke_sheets_wasm_bg.wasm`; consumers install only `@arcships/xlsx-core`.
+- The public release set is back to nine packages; public API contract, pack manifests, p4 reproducible pack and release workflow no longer include the runtime package.
+- 0.9.0's npm publish stopped after `@arcships/office-interaction`; 0.9.1 publishes the complete set.
+
 ## [0.9.0] - 2026-12-03
 
 0.9.0 is the upstream-alignment release: DOCX editor input architecture, XLSX editing/merge behavior, PPTX media, PDF chrome, block routes, and release/CI hardening.
@@ -14,7 +24,7 @@ All notable changes to the `@arcships` package family are documented in this fil
 - Known: estimator page budget remains 9 planned vs 10 rendered for `demo.docx`; tracked in the issue.
 
 ### XLSX (#316/#324/#345)
-- Patched `@arcships/duke-sheets-wasm` 0.1.24 is now published at the monorepo version 0.9.0; provenance records the upstream commit/version.
+- The patched duke-sheets 0.1.24 runtime is bundled privately into `@arcships/xlsx-core`; it is not a separate public package. (0.9.0 npm publish was partial; use 0.9.1.)
 - First typed character no longer duplicates; merged cells keep their painted region after edits; Unmerge removes the merge by its own range and keeps the selection for re-merge.
 - L1 sheet-tabs reference fixture settles its overflow state; the 390 dark 20px intermittent mismatch is gone.
 
