@@ -28,7 +28,6 @@ const output = path.resolve(
 );
 const packageDirectories = [
   "packages/office-interaction",
-  "packages/duke-sheets-wasm",
   "packages/docx-core",
   "packages/xlsx-core",
   "packages/vue-docx",

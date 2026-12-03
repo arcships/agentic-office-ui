@@ -68,7 +68,6 @@
   },
   "dependencies": {
     "@arcships/office-interaction": "^0.9.0",
-    "@arcships/duke-sheets-wasm": "0.9.0",
     "@xmldom/xmldom": "0.9.10",
     "d3-geo": "^3.1.1",
     "d3-hierarchy": "^3.1.2",
