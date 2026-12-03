@@ -25,7 +25,7 @@ Agentic Office UI 是一个开源组件库：在浏览器中展示 DOCX、XLSX�
 
 它位于人与 Agent 之间。组件库负责预览和选择；宿主应用负责对话、Agent、文档修改工具和具体产品流程。
 
-> **版本状态：** npm 当前稳定版为 `0.5.4`。仓库正在准备 `0.6.0`，新增跨格式引用合同、四格式阶段一定位器、统一 Surface 事件和区域选择原语。截图采集、标注编辑器与自动修改审阅尚未内置。
+> **版本状态：** npm 当前稳定版为 `0.9.1`，九个公开包统一版本线。该版本包含 DOCX 的静态段落 + textarea mirror 编辑器与自然行高、XLSX 编辑/合并修复（patched duke-sheets WASM 私有打包）、PPTX 视频、PDF chrome 与 bare block routes。截图采集、标注编辑器与自动修改审阅尚未内置。
 
 ## 为什么需要这个库
 
@@ -60,7 +60,7 @@ flowchart LR
 
 ## 支持的格式
 
-| 格式 | 查看器能力 | `0.6.0` 阶段一引用 |
+| 格式 | 查看器能力 | 当前引用 |
 |---|---|---|
 | DOCX | 查看、编辑、分页、搜索、缩略图、批注、修订、导入导出 | 精确文字、页面、页面区域 |
 | XLSX | 工作表、公式、图表、图片、范围选择、编辑、批注、超链接、表格、条件格式、数据验证、冻结窗格、撤销重做 | 工作表、单元格、范围、行、列、图表、工作表区域 |
@@ -99,7 +99,7 @@ defineProps<{ file: File | null }>()
 
 ## 把用户选择变成引用
 
-下面的统一引用 API 属于 `0.6.0` 源码候选。正式发布后，直接导入共享类型或纯函数的应用，应把 `@arcships/office-interaction` 声明为直接依赖。
+下面的统一引用 API 已在 `0.9.1` 提供。直接导入共享类型或纯函数的应用，应把 `@arcships/office-interaction` 声明为直接依赖。
 
 ```vue
 <script setup lang="ts">
@@ -159,7 +159,9 @@ Surface 只发出引用。把它放进聊天输入框、命令面板、多引用
 | [`@arcships/vue-pptx`](packages/vue-pptx/README.md) | PPTX Stage、Viewer、缩略图、Surface 事件和播放组合函数 |
 | [`@arcships/vue-ui`](packages/vue-ui/README.md) | Office 选择原语，以及上传、签名、缩略图、引用框、版面组件和 CSV 查看器 |
 
-九个公开包使用同一发布版本线。npm 稳定版为 `0.5.4`，当前源码候选为 `0.6.0`。PPTX 两包从 `0.3.0` 开始公开，`0.4.0` 增加最小组合接口。
+九个公开包使用同一发布版本线，当前 npm 稳定版与源码版本均为 `0.9.1`。PPTX 两包从 `0.3.0` 开始公开，`0.4.0` 增加最小组合接口。
+
+`@arcships/xlsx-core` 把 patched duke-sheets 0.1.24 WASM 作为私有资产打包；不存在单独的公开 `@arcships/duke-sheets-wasm` 包。
 
 ## 能力边界
 
