@@ -12,10 +12,9 @@ export default defineConfig([
       "src/xlsx-worker.ts",
     ],
     format: ["esm"],
-    dts: true,
+    dts: { resolve: ["@arcships/duke-sheets-wasm"] },
     clean: true,
-    external: ["@arcships/duke-sheets-wasm"],
-    noExternal: ["@arcships/office-runtime", "@xmldom/xmldom"],
+    noExternal: ["@arcships/office-runtime", "@xmldom/xmldom", "@arcships/duke-sheets-wasm"],
     skipNodeModulesBundle: true,
     onSuccess: () => {
       const wasmPath = fileURLToPath(

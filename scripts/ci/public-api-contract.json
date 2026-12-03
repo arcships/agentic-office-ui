@@ -18,24 +18,6 @@
       }
     },
     {
-      "directory": "packages/duke-sheets-wasm",
-      "name": "@arcships/duke-sheets-wasm",
-      "exports": {
-        ".": {
-          "types": "./dist/duke_sheets_wasm.d.ts",
-          "import": "./dist/duke_sheets_wasm.js",
-          "default": "./dist/duke_sheets_wasm.js"
-        },
-        "./duke_sheets_wasm_bg.wasm": "./dist/duke_sheets_wasm_bg.wasm",
-        "./package.json": "./package.json"
-      },
-      "deprecatedSymbols": [],
-      "rootDeclarationFingerprint": {
-        "count": 85,
-        "sha256": "67e458c0b21e14930d78e968644f6b57a9d36d425552c8d01425b87ede8b4f31"
-      }
-    },
-    {
       "directory": "packages/docx-core",
       "name": "@arcships/docx-core",
       "exports": {

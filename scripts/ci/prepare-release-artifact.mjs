@@ -19,7 +19,6 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(import.meta.dirname, "../..");
 const expectedPackages = [
   "@arcships/office-interaction",
-  "@arcships/duke-sheets-wasm",
   "@arcships/docx-core",
   "@arcships/xlsx-core",
   "@arcships/vue-docx",
