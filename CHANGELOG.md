@@ -2,6 +2,38 @@
 
 All notable changes to the `@arcships` package family are documented in this file.
 
+## [0.9.0] - 2026-12-03
+
+0.9.0 is the upstream-alignment release: DOCX editor input architecture, XLSX editing/merge behavior, PPTX media, PDF chrome, block routes, and release/CI hardening.
+
+### DOCX editor architecture (#320/#337)
+- `/docx-editor` now defaults to `inputSurface="mirror"`: body paragraph hosts render statically and one inline absolute `<textarea>` owns the active paragraph. Table-cell paragraphs keep `contenteditable`.
+- The mirror overlay is measurement-neutral (`data-docx-pagination-ignore`, no reactive rect), converges pages at load (125 paragraphs / 9 pages for `demo.docx`), and preserves typing, IME, Enter split (+1), undo, and cross-paragraph drag.
+- Natural line metrics: auto line spacing scales the measured line box instead of raw 1.15 (body 16.1 → 18.396px; H1 21.85 → 26.676px). The demo focus ring is scoped off `/docx-editor`.
+- Cross-paragraph drag sets a native multi-host range; the closing click cannot collapse it. Paragraph aria-label is localized.
+- Known: estimator page budget remains 9 planned vs 10 rendered for `demo.docx`; tracked in the issue.
+
+### XLSX (#316/#324/#345)
+- Patched `@arcships/duke-sheets-wasm` 0.1.24 is now published at the monorepo version 0.9.0; provenance records the upstream commit/version.
+- First typed character no longer duplicates; merged cells keep their painted region after edits; Unmerge removes the merge by its own range and keeps the selection for re-merge.
+- L1 sheet-tabs reference fixture settles its overflow state; the 390 dark 20px intermittent mismatch is gone.
+
+### PPTX (#321)
+- Browse-mode video now creates/reveals a hidden `<video>` on Play, hides the poster, removes Play, and surfaces playback failure via `Media playback unavailable`.
+
+### PDF (#326)
+- Search popover uses compact `1 / 1` + Clear with no context snippet; comments empty state uses the reference copy; Forms has the Fill/Design toggle and conditional tools.
+
+### Blocks (#339/#347/#348)
+- `/csv-viewer`, `/file-system`, `/schema-builder` default to bare host layout (no demo chrome/Events); `?demo=1` restores the old demo page.
+- SchemaBuilder stale “no drag and drop” copy is fixed; pointer drag reorder is covered by a real two-field swap test.
+- CSV remains a DOM table (documented ADR) rather than Glide canvas; File System/Schema fixture differences are tracked separately.
+
+### CI and release (#328)
+- Component tests run in a 4-job matrix; unit tests run one file per process; memory probe records peak RSS/cgroup.
+- Release packaging includes all 10 public packages, the committed duke `dist`, and a version-consistent public set.
+- PDF single-page visual scenario waits for the initial raster; comment-order structural check tolerates 2px anchor quantization.
+
 ## [0.8.1] - 2026-11-21
 
 0.8.1 closes the 0.8 follow-up audit: L1/L2 parity, a11y and style debt, PDF route alignment, XLSX page setup/ribbon, DOCX/PPTX fixes, CSV/FileSystem/SchemaBuilder blocks, and object-selection stage 2–4 rows.
