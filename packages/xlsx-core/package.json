@@ -1,6 +1,6 @@
 {
   "name": "@arcships/xlsx-core",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "license": "Apache-2.0",
   "description": "XLSX workbook model, formulas, charts, images, and instance runtime with Worker/WASM support",
   "keywords": [
@@ -67,8 +67,8 @@
     "copy-wasm": "node scripts/copy-wasm.mjs"
   },
   "dependencies": {
-    "@arcships/office-interaction": "^0.8.1",
-    "@arcships/duke-sheets-wasm": "0.8.1",
+    "@arcships/office-interaction": "^0.9.0",
+    "@arcships/duke-sheets-wasm": "0.9.0",
     "@xmldom/xmldom": "0.9.10",
     "d3-geo": "^3.1.1",
     "d3-hierarchy": "^3.1.2",
