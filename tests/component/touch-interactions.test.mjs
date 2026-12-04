@@ -130,4 +130,11 @@ test("touch hit targets reach 44px on coarse pointers", () => {
     /@media \(pointer: coarse\)[\s\S]*?\.office-menu__item[\s\S]*?min-height: var\(--office-ui-touch-target\)/,
     "the shared Reka menu owns the XLSX 44px target",
   );
+  // The invisible 44px halo must stay hit-testable; `pointer-events: none`
+  // would leave only the 32px visual box clickable.
+  assert.doesNotMatch(
+    UI_STYLES,
+    /\.office-button::after\s*\{[^}]*pointer-events:\s*none/,
+    "the coarse 44px hit area opts into hit testing",
+  );
 });

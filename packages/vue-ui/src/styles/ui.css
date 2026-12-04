@@ -403,7 +403,6 @@
     inline-size: max(100%, var(--office-ui-touch-target));
     block-size: max(100%, var(--office-ui-touch-target));
     translate: -50% -50%;
-    pointer-events: none;
   }
 }
 
