@@ -101,6 +101,14 @@ def launch_browser(playwright) -> tuple[Browser, str]:
     raise RuntimeError("no Chromium executable could launch: " + " | ".join(failures))
 
 
+def pinch_span(box: dict[str, float], margin: float = 6.0) -> tuple[float, float, float, float]:
+    """Center x/y and the start/end finger offsets for a two-finger pinch."""
+    center_x = (box["left"] + box["right"]) / 2
+    center_y = (box["top"] + box["bottom"]) / 2
+    half = max(12.0, (box["right"] - box["left"]) / 2 - margin)
+    return center_x, center_y, half / 2, half
+
+
 class TouchDriver:
     """Chromium CDP touch emulation that produces real pointerType=touch events."""
 
@@ -174,10 +182,8 @@ class TouchDriver:
 
         The gesture ratio stays at two, so a controlled surface lands on 200%.
         """
-        center_x = (box["left"] + box["right"]) / 2
-        center_y = (box["top"] + box["bottom"]) / 2
-        half = max(12.0, (box["right"] - box["left"]) / 2 - margin)
-        self.pinch(center_x, center_y, start=half / 2, end=half)
+        center_x, center_y, start, end = pinch_span(box, margin)
+        self.pinch(center_x, center_y, start=start, end=end)
 
 
 def read_zoom(page: Page, selector: str, kind: str) -> int:
@@ -478,8 +484,17 @@ def case_pointer_cancel(page: Page, spec: SurfaceSpec) -> None:
     if read_zoom(page, spec.zoom_selector, spec.zoom_kind) != zoom_before:
         raise AssertionError(f"{spec.label}: pointercancel changed zoom")
 
+    # The two-finger probes must start on the surface that receives the
+    # gesture, not on the surface root (the PDF root also contains the
+    # overlay thumbnail rail).
+    anchor = pick_visible_target(page, spec.pinch_selector or spec.target_selector)
+    pinch_x, pinch_y, pinch_start, pinch_end = pinch_span(anchor)
+
     # A cancelled two-finger pinch must not start a zoom gesture.
-    driver.touch_start([(x - 40, y), (x + 40, y)], first_id=7)
+    driver.touch_start(
+        [(pinch_x - pinch_start, pinch_y), (pinch_x + pinch_start, pinch_y)],
+        first_id=7,
+    )
     driver.touch_cancel()
     page.wait_for_timeout(350)
     zoom_after_cancel = read_zoom(page, spec.zoom_selector, spec.zoom_kind)
@@ -490,10 +505,22 @@ def case_pointer_cancel(page: Page, spec: SurfaceSpec) -> None:
 
     # Once a pinch has produced a zoom update, pointercancel must stop further
     # updates instead of leaving the gesture stuck.
-    driver.touch_start([(x - 40, y), (x + 40, y)], first_id=8)
-    driver.touch_move([(x - 100, y), (x + 100, y)], first_id=8)
-    page.wait_for_timeout(80)
-    zoom_during = read_zoom(page, spec.zoom_selector, spec.zoom_kind)
+    driver.touch_start(
+        [(pinch_x - pinch_start, pinch_y), (pinch_x + pinch_start, pinch_y)],
+        first_id=8,
+    )
+    driver.touch_move(
+        [(pinch_x - pinch_end, pinch_y), (pinch_x + pinch_end, pinch_y)],
+        first_id=8,
+    )
+    zoom_during = wait_for_zoom(
+        page,
+        spec.zoom_selector,
+        spec.zoom_kind,
+        lambda value: value != zoom_before,
+        f"{spec.label}: pointercancel probe never started a pinch",
+        timeout_ms=2_000,
+    )
     driver.touch_cancel()
     page.wait_for_timeout(350)
     zoom_after_active_cancel = read_zoom(page, spec.zoom_selector, spec.zoom_kind)
