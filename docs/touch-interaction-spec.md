@@ -44,7 +44,10 @@ Mouse and trackpad behaviour is unchanged.
 ## Hit targets
 
 On coarse pointers every toolbar button, menu item, zoom selector and page input
-has a minimum target of `44 × 44 px`. Desktop sizing is unchanged.
+has a minimum target of `44 × 44 px`. Desktop sizing is unchanged. Icon buttons
+keep their visual size and extend the target with a centered `::after` halo; in
+a dense toolbar two halos may overlap, but a tap anywhere in the halo must land
+on a control rather than on toolbar background.
 
 ## Context menus
 
@@ -62,5 +65,8 @@ has a minimum target of `44 × 44 px`. Desktop sizing is unchanged.
   menus on outside pointer down and ships 44 px coarse-pointer targets.
 - `tests/blackbox/touch_mobile.py` drives Chromium touch emulation on the
   `390 × 844` / DPR 3 mobile profile across DOCX, XLSX, PPTX and PDF: real CDP
-  long press, double tap, pinch, `touchCancel` and 44 px toolbar targets. It is
+  long press, double tap, pinch, `touchCancel` and 44 px toolbar targets. Target
+  cases measure the effective hit region with `elementFromPoint` instead of the
+  visual bounding box, and pinch cases stay inside the surface that receives the
+  gesture (the PDF root also contains the overlay thumbnail rail). It is
   registered as `formal-touch-mobile` in the `blackbox` suite.

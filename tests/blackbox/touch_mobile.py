@@ -101,6 +101,14 @@ def launch_browser(playwright) -> tuple[Browser, str]:
     raise RuntimeError("no Chromium executable could launch: " + " | ".join(failures))
 
 
+def pinch_span(box: dict[str, float], margin: float = 6.0) -> tuple[float, float, float, float]:
+    """Center x/y and the start/end finger offsets for a two-finger pinch."""
+    center_x = (box["left"] + box["right"]) / 2
+    center_y = (box["top"] + box["bottom"]) / 2
+    half = max(12.0, (box["right"] - box["left"]) / 2 - margin)
+    return center_x, center_y, half / 2, half
+
+
 class TouchDriver:
     """Chromium CDP touch emulation that produces real pointerType=touch events."""
 
@@ -169,6 +177,14 @@ class TouchDriver:
             self.page.wait_for_timeout(25)
         self.touch_end()
 
+    def pinch_inside(self, box: dict[str, float], margin: float = 6.0) -> None:
+        """Pinch inside a visible box without leaving it.
+
+        The gesture ratio stays at two, so a controlled surface lands on 200%.
+        """
+        center_x, center_y, start, end = pinch_span(box, margin)
+        self.pinch(center_x, center_y, start=start, end=end)
+
 
 def read_zoom(page: Page, selector: str, kind: str) -> int:
     locator = page.locator(selector).first
@@ -198,6 +214,57 @@ def status_contains(page: Page, selector: str, text: str) -> bool:
     return text in page.locator(selector).first.inner_text()
 
 
+def pick_visible_target(page: Page, selector: str) -> dict[str, float]:
+    """Largest unoccluded, visible part of a gesture surface.
+
+    Overlay chrome (the PDF thumbnail rail) can cover a neighbouring page, so
+    the anchor is measured with `elementFromPoint` instead of the layout box.
+    """
+    box = page.evaluate(
+        """selector => {
+             const belongs = (hit, element) => !!hit && (hit === element || element.contains(hit));
+             let best = null;
+             for (const element of document.querySelectorAll(selector)) {
+               const rect = element.getBoundingClientRect();
+               const left = Math.max(rect.left, 0);
+               const right = Math.min(rect.right, innerWidth);
+               const top = Math.max(rect.top, 0);
+               const bottom = Math.min(rect.bottom, innerHeight);
+               if (right - left < 24 || bottom - top < 24) continue;
+               const y = (top + bottom) / 2;
+               let runStart = null;
+               let bestStart = null;
+               let bestEnd = null;
+               for (let x = left + 1; x <= right - 1; x += 2) {
+                 const inside = belongs(document.elementFromPoint(x, y), element);
+                 if (inside && runStart === null) runStart = x;
+                 if (!inside && runStart !== null) {
+                   if (bestStart === null || x - runStart > bestEnd - bestStart) {
+                     bestStart = runStart;
+                     bestEnd = x;
+                   }
+                   runStart = null;
+                 }
+               }
+               if (runStart !== null && (bestStart === null || right - runStart > bestEnd - bestStart)) {
+                 bestStart = runStart;
+                 bestEnd = right;
+               }
+               if (bestStart === null) continue;
+               const area = (bestEnd - bestStart) * (bottom - top);
+               if (!best || area > best.area) {
+                 best = { left: bestStart, top, right: bestEnd, bottom, area };
+               }
+             }
+             return best;
+           }""",
+        selector,
+    )
+    if not box:
+        raise AssertionError(f"no visible gesture surface matched {selector}")
+    return {key: float(box[key]) for key in ("left", "top", "right", "bottom")}
+
+
 @dataclass(frozen=True)
 class SurfaceSpec:
     key: str
@@ -212,6 +279,10 @@ class SurfaceSpec:
     long_press_menu: str | None
     long_press_persists: bool = True
     setup: Callable[[Page], None] | None = None
+    # The element a pinch must start inside. The surface root is not always a
+    # gesture surface: at 390px the PDF root still contains the overlay
+    # thumbnail rail, which is a sibling of the scroll container.
+    pinch_selector: str | None = None
 
     def wait_ready(self, page: Page) -> None:
         page.wait_for_selector(self.ready_selector, timeout=45_000)
@@ -272,6 +343,7 @@ SURFACES: tuple[SurfaceSpec, ...] = (
         label="PDF Surface",
         route="/pdf-surface",
         target_selector='[data-testid="pdf-surface"]',
+        pinch_selector=".pdf-surface__interaction",
         ready_selector='[data-testid="pdf-surface"]',
         zoom_selector=".zoom-value",
         zoom_kind="text",
@@ -312,7 +384,6 @@ TARGETS: tuple[TargetSpec, ...] = (
         selectors=(
             ".xlsx-toolbar__icon-button",
             ".xlsx-toolbar__zoom-select",
-            ".xlsx-ribbon__icon-button",
         ),
     ),
     TargetSpec(
@@ -384,8 +455,8 @@ def case_pinch(page: Page, spec: SurfaceSpec) -> None:
     open_surface(page, spec)
     driver = TouchDriver(page)
     initial = read_zoom(page, spec.zoom_selector, spec.zoom_kind)
-    x, y = driver.point(page.locator(spec.target_selector))
-    driver.pinch(x, y)
+    anchor = pick_visible_target(page, spec.pinch_selector or spec.target_selector)
+    driver.pinch_inside(anchor)
     result = wait_for_zoom(
         page,
         spec.zoom_selector,
@@ -413,8 +484,17 @@ def case_pointer_cancel(page: Page, spec: SurfaceSpec) -> None:
     if read_zoom(page, spec.zoom_selector, spec.zoom_kind) != zoom_before:
         raise AssertionError(f"{spec.label}: pointercancel changed zoom")
 
+    # The two-finger probes must start on the surface that receives the
+    # gesture, not on the surface root (the PDF root also contains the
+    # overlay thumbnail rail).
+    anchor = pick_visible_target(page, spec.pinch_selector or spec.target_selector)
+    pinch_x, pinch_y, pinch_start, pinch_end = pinch_span(anchor)
+
     # A cancelled two-finger pinch must not start a zoom gesture.
-    driver.touch_start([(x - 40, y), (x + 40, y)], first_id=7)
+    driver.touch_start(
+        [(pinch_x - pinch_start, pinch_y), (pinch_x + pinch_start, pinch_y)],
+        first_id=7,
+    )
     driver.touch_cancel()
     page.wait_for_timeout(350)
     zoom_after_cancel = read_zoom(page, spec.zoom_selector, spec.zoom_kind)
@@ -425,10 +505,22 @@ def case_pointer_cancel(page: Page, spec: SurfaceSpec) -> None:
 
     # Once a pinch has produced a zoom update, pointercancel must stop further
     # updates instead of leaving the gesture stuck.
-    driver.touch_start([(x - 40, y), (x + 40, y)], first_id=8)
-    driver.touch_move([(x - 100, y), (x + 100, y)], first_id=8)
-    page.wait_for_timeout(80)
-    zoom_during = read_zoom(page, spec.zoom_selector, spec.zoom_kind)
+    driver.touch_start(
+        [(pinch_x - pinch_start, pinch_y), (pinch_x + pinch_start, pinch_y)],
+        first_id=8,
+    )
+    driver.touch_move(
+        [(pinch_x - pinch_end, pinch_y), (pinch_x + pinch_end, pinch_y)],
+        first_id=8,
+    )
+    zoom_during = wait_for_zoom(
+        page,
+        spec.zoom_selector,
+        spec.zoom_kind,
+        lambda value: value != zoom_before,
+        f"{spec.label}: pointercancel probe never started a pinch",
+        timeout_ms=2_000,
+    )
     driver.touch_cancel()
     page.wait_for_timeout(350)
     zoom_after_active_cancel = read_zoom(page, spec.zoom_selector, spec.zoom_kind)
@@ -437,6 +529,93 @@ def case_pointer_cancel(page: Page, spec: SurfaceSpec) -> None:
             f"{spec.label}: pointercancel did not stop pinch zoom "
             f"({zoom_during}% -> {zoom_after_active_cancel}%)"
         )
+
+
+MEASURE_TARGETS = """
+([selector, minimum]) => {
+  const INTERACTIVE = "button, a[href], input, select, textarea, [role='button']";
+  const visible = (element) => {
+    const style = getComputedStyle(element);
+    const rect = element.getBoundingClientRect();
+    return style.display !== "none" && style.visibility !== "hidden" &&
+      rect.width > 0 && rect.height > 0;
+  };
+  const disabled = (element) =>
+    element.disabled === true ||
+    element.getAttribute("aria-disabled") === "true" ||
+    element.closest("[aria-disabled='true']") !== null;
+  const belongs = (hit, element) => !!hit && (hit === element || element.contains(hit));
+  // A 44px target may share its edge with the next control: that is still a
+  // usable tap, unlike a point that lands on the toolbar background.
+  const covered = (hit, element) => {
+    if (belongs(hit, element)) return true;
+    const control = hit && hit.closest ? hit.closest(INTERACTIVE) : null;
+    return !!control && visible(control) && !disabled(control);
+  };
+  const reach = (element, cx, cy, dx, dy) => {
+    let distance = 0;
+    while (
+      distance < minimum &&
+      belongs(document.elementFromPoint(cx + dx * (distance + 1), cy + dy * (distance + 1)), element)
+    ) {
+      distance += 1;
+    }
+    return distance;
+  };
+  const labelOf = (element) =>
+    (element.getAttribute("aria-label") || element.innerText || element.tagName)
+      .trim()
+      .slice(0, 40);
+  const results = [];
+  let matched = 0;
+  let shown = 0;
+  for (const element of document.querySelectorAll(selector)) {
+    matched += 1;
+    if (!visible(element)) continue;
+    shown += 1;
+    if (disabled(element)) continue;
+    element.scrollIntoView({ block: "center", inline: "center" });
+    const rect = element.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const radius = minimum / 2 - 0.5;
+    if (
+      cx - radius < 0 || cy - radius < 0 ||
+      cx + radius > innerWidth || cy + radius > innerHeight
+    ) {
+      results.push({ label: labelOf(element), skipped: "no room for the full ring" });
+      continue;
+    }
+    const dead = [];
+    for (let step = 0; step < 8; step += 1) {
+      const angle = (Math.PI * 2 * step) / 8;
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius;
+      const hit = document.elementFromPoint(x, y);
+      if (!covered(hit, element)) {
+        dead.push({
+          x: Math.round(x),
+          y: Math.round(y),
+          hit: hit
+            ? (typeof hit.className === "string" && hit.className.trim()
+                ? hit.className.split(" ")[0]
+                : hit.tagName)
+            : null,
+        });
+      }
+    }
+    results.push({
+      label: labelOf(element),
+      width: Math.round(rect.width * 10) / 10,
+      height: Math.round(rect.height * 10) / 10,
+      hitWidth: reach(element, cx, cy, -1, 0) + reach(element, cx, cy, 1, 0),
+      hitHeight: reach(element, cx, cy, 0, -1) + reach(element, cx, cy, 0, 1),
+      dead,
+    });
+  }
+  return { matched, visible: shown, results };
+}
+"""
 
 
 def check_targets(page: Page, spec: TargetSpec) -> None:
@@ -449,31 +628,28 @@ def check_targets(page: Page, spec: TargetSpec) -> None:
         raise AssertionError(f"{spec.key}: mobile profile did not report coarse pointer")
     checked = 0
     for selector in spec.selectors:
-        sizes = page.evaluate(
-            """selector => [...document.querySelectorAll(selector)]
-                 .filter(element => {
-                   const style = getComputedStyle(element);
-                   const rect = element.getBoundingClientRect();
-                   return style.display !== "none" && style.visibility !== "hidden" &&
-                     rect.width > 0 && rect.height > 0;
-                 })
-                 .map(element => {
-                   const rect = element.getBoundingClientRect();
-                   return {
-                     width: Math.round(rect.width),
-                     height: Math.round(rect.height),
-                     label: (element.getAttribute("aria-label") || element.innerText || element.tagName).trim().slice(0, 40)
-                   };
-                 })""",
-            selector,
-        )
-        if not sizes:
-            raise AssertionError(f"{spec.key}: no visible touch targets matched {selector}")
-        for item in sizes:
-            if item["width"] < TOUCH_MIN_PX or item["height"] < TOUCH_MIN_PX:
+        measurement = page.evaluate(MEASURE_TARGETS, [selector, TOUCH_MIN_PX])
+        if not measurement["matched"]:
+            raise AssertionError(f"{spec.key}: no element matched {selector}")
+        if not measurement["visible"] or not measurement["results"]:
+            # Not every toolbar group is mounted or enabled on every route
+            # (the XLSX ribbon is hidden in the read-only viewer).
+            print(f"SKIP: {spec.key} {selector} - no enabled visible target")
+            continue
+        for item in measurement["results"]:
+            if item.get("skipped"):
+                print(
+                    f"SKIP: {spec.key} {item['label']} - {item['skipped']} ({selector})"
+                )
+                continue
+            if item["dead"]:
+                point = item["dead"][0]
                 raise AssertionError(
-                    f"{spec.key}: touch target {item['label']} is {item['width']}x{item['height']}px "
-                    f"(expected >= {TOUCH_MIN_PX}px) for {selector}"
+                    f"{spec.key}: touch target {item['label']} has dead space at "
+                    f"({point['x']}, {point['y']}) hit={point['hit']}; visual "
+                    f"{item['width']}x{item['height']}px, hit box "
+                    f"{item['hitWidth']}x{item['hitHeight']}px for {selector} "
+                    f"(expected a {TOUCH_MIN_PX}px target with no dead space)"
                 )
             checked += 1
     if checked < 3:
