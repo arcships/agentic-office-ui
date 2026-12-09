@@ -37,6 +37,7 @@ import {
   reviewDisplayParagraph,
   resolveParagraphCommentMarkup,
   trackedDeletedStyle,
+  runBorderStyleSignature,
   runStyleToCss,
   linkStyleToCss,
   trackedInlineStyle,
@@ -456,6 +457,87 @@ export function renderParagraphRuns(
    * segment's OOXML slot resolves to. Decoration, comment highlight, tracking
    * colour and transforms from the run style stay intact.
    */
+  const stripInlineBorderStyle = (
+    baseStyle: Record<string, string | number | undefined>
+  ): Record<string, string | number | undefined> => {
+    if (!baseStyle.borderStyle) return baseStyle
+    const {
+      borderStyle: _borderStyle,
+      borderWidth: _borderWidth,
+      borderColor: _borderColor,
+      borderLeftStyle: _borderLeftStyle,
+      borderRightStyle: _borderRightStyle,
+      paddingTop: _paddingTop,
+      paddingRight: _paddingRight,
+      paddingBottom: _paddingBottom,
+      paddingLeft: _paddingLeft,
+      boxDecorationBreak: _boxDecorationBreak,
+      ...rest
+    } = baseStyle
+    return rest
+  }
+
+  const applyMergedInlineBorder = (
+    baseStyle: Record<string, string | number | undefined>,
+    mergeLeft: boolean,
+    mergeRight: boolean
+  ): Record<string, string | number | undefined> => {
+    if (!baseStyle.borderStyle || (!mergeLeft && !mergeRight)) {
+      return baseStyle
+    }
+    return {
+      ...baseStyle,
+      ...(mergeLeft ? { borderLeftStyle: "none", paddingLeft: 0 } : {}),
+      ...(mergeRight ? { borderRightStyle: "none", paddingRight: 0 } : {}),
+    }
+  }
+
+  const adjacentInlineRunBorderMerge = (
+    childIndex: number,
+    child: Extract<ParagraphNode["children"][number], { type: "text" }>,
+    effectiveText: string
+  ): { mergeLeft: boolean; mergeRight: boolean } => {
+    const signature = runBorderStyleSignature(child.style?.runBorder)
+    if (!signature) {
+      return { mergeLeft: false, mergeRight: false }
+    }
+    const isMergeablePlainTextRun = (
+      candidate: ParagraphNode["children"][number] | undefined
+    ): candidate is Extract<ParagraphNode["children"][number], { type: "text" }> =>
+      candidate?.type === "text" &&
+      !candidate.link &&
+      !candidate.noteReference &&
+      candidate.text !== "\t" &&
+      runBorderStyleSignature(candidate.style?.runBorder) === signature
+
+    let prevChild: ParagraphNode["children"][number] | undefined
+    for (let i = childIndex - 1; i >= 0; i -= 1) {
+      const candidate = paragraph.children[i]
+      if (candidate?.type === "text" && candidate.text.length === 0) continue
+      prevChild = candidate
+      break
+    }
+
+    let nextChild: ParagraphNode["children"][number] | undefined
+    for (let i = childIndex + 1; i < paragraph.children.length; i += 1) {
+      const candidate = paragraph.children[i]
+      if (candidate?.type === "text" && candidate.text.length === 0) continue
+      nextChild = candidate
+      break
+    }
+
+    return {
+      mergeLeft:
+        !effectiveText.startsWith("\n") &&
+        isMergeablePlainTextRun(prevChild) &&
+        !prevChild.text.endsWith("\n"),
+      mergeRight:
+        !effectiveText.endsWith("\n") &&
+        isMergeablePlainTextRun(nextChild) &&
+        !nextChild.text.startsWith("\n"),
+    }
+  }
+
   const scriptSegmentTextStyle = (
     baseStyle: Record<string, string | number | undefined>,
     runStyle: TextRunNode["style"] | FormFieldRunNode["style"] | undefined,
@@ -554,6 +636,7 @@ export function renderParagraphRuns(
       textDecoration: hasUnderline ? "none" : textStyle.textDecoration,
       borderBottom: hasUnderline ? "1px solid currentColor" : undefined,
       lineHeight: "1em",
+      textIndent: 0,
     }
   }
 
@@ -584,6 +667,7 @@ export function renderParagraphRuns(
             textDecoration: hasUnderline ? "none" : textStyle.textDecoration,
             borderBottom: hasUnderline ? "1px solid currentColor" : undefined,
             lineHeight: "1em",
+            textIndent: 0,
           },
         },
         "\u00a0"
@@ -889,10 +973,11 @@ export function renderParagraphRuns(
             : [{ start: 0, end: effectiveText.length, commentIds: [] as number[] }]
         for (const window of windows) {
           const windowText = effectiveText.slice(window.start, window.end)
+          const innerLinkStyle = stripInlineBorderStyle(linkStyle)
           const windowStyle =
             window.commentIds.length > 0
-              ? { ...linkStyle, ...commentStyleForIds(window.commentIds) }
-              : linkStyle
+              ? { ...innerLinkStyle, ...commentStyleForIds(window.commentIds) }
+              : innerLinkStyle
           const windowSegments = segmentTextByDocxScriptFont(
             windowText,
             child.style
@@ -956,10 +1041,16 @@ export function renderParagraphRuns(
     }
 
     // Plain text with soft-break control
+    const borderMerge = adjacentInlineRunBorderMerge(
+      childIndex,
+      child,
+      effectiveText
+    )
     appendPlainTextWithSoftBreakControl(
       target, key, effectiveText, textStyle,
       child.style, annotationAttributes, commentTextRanges,
-      effectiveText === child.text ? startOffset : undefined
+      effectiveText === child.text ? startOffset : undefined,
+      borderMerge
     )
   }
 
@@ -972,7 +1063,11 @@ export function renderParagraphRuns(
     measureStyle?: TextRunNode["style"] | FormFieldRunNode["style"],
     spanAttributes?: Record<string, string>,
     commentTextRanges?: readonly ParagraphCommentTextRange[],
-    textOffset?: number
+    textOffset?: number,
+    borderMerge: { mergeLeft: boolean; mergeRight: boolean } = {
+      mergeLeft: false,
+      mergeRight: false,
+    }
   ): void => {
     // One span per resolved script segment. A single-script run keeps its old
     // key and offset attributes; mixed Latin/CJK/RTL text splits so each span
@@ -983,7 +1078,8 @@ export function renderParagraphRuns(
       segmentTextOffset: number | undefined,
       baseStyle: Record<string, string | number | undefined>,
       extraAttributes?: Record<string, string>,
-      extraStyle?: Record<string, string | number | undefined>
+      extraStyle?: Record<string, string | number | undefined>,
+      segmentBorderMerge: { mergeLeft: boolean; mergeRight: boolean } = borderMerge
     ): void => {
       const scriptSegments = segmentTextByDocxScriptFont(
         segmentText,
@@ -995,11 +1091,18 @@ export function renderParagraphRuns(
           key: keyPrefix,
           ...extraAttributes,
           ...textRangeAttributes(segmentTextOffset, segmentText.length),
-          style: base,
+          style: applyMergedInlineBorder(
+            base,
+            segmentBorderMerge.mergeLeft,
+            segmentBorderMerge.mergeRight
+          ),
         }, segmentText))
         return
       }
-      for (const scriptSegment of scriptSegments) {
+      scriptSegments.forEach((scriptSegment, segmentIndex) => {
+        const segMergeLeft = segmentIndex > 0 || segmentBorderMerge.mergeLeft
+        const segMergeRight =
+          segmentIndex < scriptSegments.length - 1 || segmentBorderMerge.mergeRight
         target.push(h("span", {
           key: `${keyPrefix}-s${scriptSegment.startOffset}`,
           ...extraAttributes,
@@ -1009,15 +1112,20 @@ export function renderParagraphRuns(
               : segmentTextOffset + scriptSegment.startOffset,
             scriptSegment.text.length
           ),
-          style: scriptSegmentTextStyle(base, measureStyle, scriptSegment),
+          style: applyMergedInlineBorder(
+            scriptSegmentTextStyle(base, measureStyle, scriptSegment),
+            segMergeLeft,
+            segMergeRight
+          ),
         }, scriptSegment.text))
-      }
+      })
     }
 
     // Exact comment windows: emit one span per run of identically-commented
     // characters, so a range covering half a run highlights only that half.
     if (commentTextRanges && commentTextRanges.length > 0) {
-      for (const segment of commentTextSegments(text, commentTextRanges)) {
+      const windows = commentTextSegments(text, commentTextRanges)
+      windows.forEach((segment, windowIndex) => {
         const segmentStyle = commentStyleForIds(segment.commentIds)
         appendSegmentedText(
           text.slice(segment.start, segment.end),
@@ -1028,9 +1136,13 @@ export function renderParagraphRuns(
             ...spanAttributes,
             ...commentAttributesForIds(segment.commentIds),
           },
-          segmentStyle
+          segmentStyle,
+          {
+            mergeLeft: windowIndex > 0 || borderMerge.mergeLeft,
+            mergeRight: windowIndex < windows.length - 1 || borderMerge.mergeRight,
+          }
         )
-      }
+      })
       trackTextAdvance(text, measureStyle)
       return
     }
@@ -1064,8 +1176,13 @@ export function renderParagraphRuns(
                 maxWidth: "100%",
                 whiteSpace: "pre-wrap",
                 verticalAlign: "baseline",
+                textIndent: 0,
               }
-            : undefined
+            : undefined,
+          {
+            mergeLeft: segmentIndex === 0 && borderMerge.mergeLeft,
+            mergeRight: isLastSegment && borderMerge.mergeRight,
+          }
         )
       }
       segmentOffset = segmentOffset === undefined ? undefined : segmentOffset + segment.length
