@@ -697,6 +697,21 @@ export function prepareMeasuredCached(
  * (e.g. SSR without Canvas); callers should fall back to the general layout
  * path in that case.
  */
+// Word renders some fonts with slightly wider glyph advances than the
+// browser (round 240/242: TNR 14pt Word ~8.0px/char vs canvas 7.31 = 1.094;
+// YaHei 10.5pt ~14.2 vs 14.0 = 1.014). Scaling the wrap width by the ratio
+// reproduces Word wrap points in the plain-text line count.
+const WORD_ADVANCE_WIDTH_RATIO_BY_FAMILY: Record<string, number> = {
+  "times new roman": 1.094,
+  "microsoft yahei": 1.014,
+};
+
+export function wordAdvanceWidthRatioForFont(font: string): number {
+  const m = /"([^"]+)"|'([^']+)'|([^,\s][^,]*)/.exec(font);
+  const family = (m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim().toLowerCase();
+  return WORD_ADVANCE_WIDTH_RATIO_BY_FAMILY[family] ?? 1;
+}
+
 export function measurePretextPlainTextLineCount(
   text: string,
   font: string,
@@ -712,7 +727,8 @@ export function measurePretextPlainTextLineCount(
   }
 
   const wordBreak = options?.wordBreak ?? "normal";
-  const safeWidth = Math.max(1, Math.round(containerWidthPx));
+  const wordRatio = wordAdvanceWidthRatioForFont(font);
+  const safeWidth = Math.max(1, Math.round(containerWidthPx / wordRatio));
   const prepared = prepareMeasuredCached(text, font, wordBreak, {
     fontKerning: options?.fontKerning,
     fontFeatureSettings: options?.fontFeatureSettings,

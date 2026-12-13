@@ -33,13 +33,16 @@ import {
 } from "@arcships/docx-core"
 import {
   DEFAULT_DOC_PAGE_MARGIN,
+  DEFAULT_DOC_PAGE_SIDE_MARGIN,
   buildParagraphNumberingLabels,
   paragraphsSuppressInterParagraphSpacing,
   resolveFloatingPageOriginPx,
   resolveWrappedImageFlowClearancePx,
   resolveDefaultTabStopPx,
+  resolveDocumentInheritedFontSizePt,
   resolveDocumentLayoutDefaults,
   resolveParagraphAutoSpacingInStory,
+  resolveParagraphSpacingPx,
   resolveClippedBodyRenderedBottomPx,
   resolveClippedMeasuredHeightPx,
   docxNodeSourceId,
@@ -54,6 +57,19 @@ import {
 } from "../composables/editor-selection"
 import type { DocxBookmarkTargetHighlight } from "../composables/docx-bookmarks"
 import { consumeDocxPointerSelectionClick } from "../composables/docx-pointer-selection"
+
+// Runs without an explicit `w:sz` inherit this size. Resolving it once per model
+// keeps the O(nodes) scan off the render path.
+const inheritedFontSizePtByModel = new WeakMap<object, number>()
+function inheritedFontSizePt(
+  model: Parameters<typeof resolveDocumentInheritedFontSizePt>[0]
+): number {
+  const cached = inheritedFontSizePtByModel.get(model)
+  if (cached !== undefined) return cached
+  const resolved = resolveDocumentInheritedFontSizePt(model)
+  inheritedFontSizePtByModel.set(model, resolved)
+  return resolved
+}
 import { DOCX_INPUT_SURFACE_KEY } from "../composables/docx-input-surface"
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -61,6 +77,7 @@ interface PageLayoutInfo {
   pageWidthPx: number
   pageHeightPx: number
   marginsPx?: { top: number; bottom: number; left: number; right: number }
+  docGridLinePitchPx?: number
 }
 
 const SELECTION_TRACKING_OWNER = Symbol("docx-selection-tracking-owner")
@@ -376,9 +393,9 @@ export default defineComponent({
         props.pageLayout.pageWidthPx,
         props.pageLayout.marginsPx ?? {
           top: DEFAULT_DOC_PAGE_MARGIN,
-          right: DEFAULT_DOC_PAGE_MARGIN,
+          right: DEFAULT_DOC_PAGE_SIDE_MARGIN,
           bottom: DEFAULT_DOC_PAGE_MARGIN,
-          left: DEFAULT_DOC_PAGE_MARGIN,
+          left: DEFAULT_DOC_PAGE_SIDE_MARGIN,
         }
       )
     }
@@ -555,6 +572,9 @@ export default defineComponent({
               floatingPageOriginPx: floatingPageOrigin(),
               wrapClearanceTopPx,
               lineRange: segment.paragraphLineRange,
+              wrappedImageBodyWidthPx: !props.editable && columnIndex === undefined
+                ? props.pageContentWidthPx
+                : undefined,
               showTrackedChanges: props.trackedChangesEnabled,
               revisionDisplay: effectiveRevisionDisplay.value,
               showCommentHighlights: props.commentsEnabled,
@@ -565,6 +585,7 @@ export default defineComponent({
               autoSpacingBeforePx: autoSpacing.beforePx,
               autoSpacingAfterPx: autoSpacing.afterPx,
               defaultTabStopPx,
+              docGridLinePitchPx: props.pageLayout.docGridLinePitchPx,
               pageNumber: props.pageNumber,
               totalPages: props.totalPages,
               pageNumberFormat: props.pageNumberFormat,
@@ -588,7 +609,12 @@ export default defineComponent({
               onInternalLinkClick: props.onInternalLinkClick,
               bookmarkTarget,
               onMeasure: (nodeIndex: number, heightPx: number) => {
-                emit("paragraphMeasure", nodeIndex, heightPx)
+                // The paginator expects an untrimmed height and subtracts
+                // the model's before-spacing itself when placing a page lead.
+                const pageLeadBeforePx = i === 0
+                  ? resolveParagraphSpacingPx(node, layoutDefaults).beforePx
+                  : 0
+                emit("paragraphMeasure", nodeIndex, heightPx + pageLeadBeforePx)
               },
             })
           )
@@ -621,6 +647,7 @@ export default defineComponent({
                 (columnIndex !== undefined
                   ? props.columnLayout?.widthsPx?.[columnIndex]
                   : undefined) ?? props.pageContentWidthPx,
+              docGridLinePitchPx: props.pageLayout.docGridLinePitchPx,
               noteMarkerLabels: props.noteMarkerLabels,
               onInternalLinkClick: props.onInternalLinkClick,
               bookmarkTarget: props.bookmarkTarget?.nodeIndex === segment.nodeIndex,
@@ -632,8 +659,13 @@ export default defineComponent({
                     cellIndex: props.bookmarkTarget.tableCellIndex,
                   }
                 : undefined,
-              onMeasure: (tableIndex: number, rowHeightsPx: number[]) => {
-                emit("tableRowMeasure", tableIndex, rowHeightsPx)
+              onMeasure: (
+                tableIndex: number,
+                rowHeightsPx: number[],
+                completeRowIndexes?: number[],
+                occupiedSpans?: Record<number, [number, number][]>
+              ) => {
+                emit("tableRowMeasure", tableIndex, rowHeightsPx, completeRowIndexes, occupiedSpans)
               },
             })
           )
@@ -763,6 +795,9 @@ export default defineComponent({
             paddingTop: `${Math.max(0, Math.round(props.headerReservePx))}px`,
             paddingBottom: `${Math.max(0, Math.round(props.footerReservePx))}px`,
             color: props.theme === "dark" ? "#f9fafb" : "#111827",
+            // Base size for runs that carry no explicit `w:sz`; without it they
+            // fall back to the browser default (16px = 12pt) instead of Word's.
+            fontSize: `${inheritedFontSizePt(props.model)}pt`,
           },
         },
         [

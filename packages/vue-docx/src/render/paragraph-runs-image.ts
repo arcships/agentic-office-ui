@@ -109,6 +109,8 @@ export interface ImageRunRenderContext {
     pageWidth?: number
   }
   floatingAnchorOriginCorrectionXPx: number
+  wrappedImageParagraphPaddingLeftPx?: number
+  wrappedImageBodyWidthPx?: number
   withinHeaderFooter?: boolean
   headerFooterRegion?: "header" | "footer"
   /** Bounds of the table cell that contains this paragraph, when applicable. */
@@ -235,10 +237,21 @@ export function renderImageRun(ctx: ImageRunRenderContext): ImageRunRenderResult
       ? ctx.floatingPageOriginPx?.marginLeft
       : ctx.floatingPageOriginPx?.columnLeft
 
+  // A flow image starts at the paragraph content edge, not the paper edge.
+  // Use the external anchor origin for explicit top-and-bottom offsets.
+  const origin = ctx.floatingPageOriginPx
+  const wrappedAnchorCorrectionPx =
+    origin && child.floating?.wrapType === "topAndBottom" &&
+    Number.isFinite(child.floating.xPx) && !ctx.withinHeaderFooter && !tableCellLayout &&
+    (horizontalRelativeTo === "page" || horizontalRelativeTo === "column")
+      ? (horizontalRelativeTo === "page" ? origin.left - (origin.columnLeft ?? origin.marginLeft ?? 0) : 0) -
+        (ctx.wrappedImageParagraphPaddingLeftPx ?? 0)
+      : 0
+
   const floatingStyle = isWrappedFloatingImage
     ? wrappedFloatingImageStyle(child, {
         containerWidthPx: ctx.floatingPageOriginPx?.pageWidth,
-        deltaX: (movePreview?.deltaX ?? 0) + horizontalAnchorCorrectionPx,
+        deltaX: (movePreview?.deltaX ?? 0) + horizontalAnchorCorrectionPx + wrappedAnchorCorrectionPx,
         deltaY: movePreview?.deltaY ?? 0,
         allowNegativeOffsets: true,
       })
@@ -496,18 +509,38 @@ export function renderImageRun(ctx: ImageRunRenderContext): ImageRunRenderResult
       : [cropImageVNode]
 
     if (!rotationSwapsFrame) {
+      const bodyWidth = ctx.wrappedImageBodyWidthPx
+      const paperWidth = origin?.pageWidth
+      const bodyLeft = origin?.columnLeft ?? origin?.marginLeft
+      const style = paragraph.style
+      // A standalone inline crop may extend into the margin in Word. Keep
+      // the baseline and crop, but let the paper (not the body) clip the frame.
+      const paintOnPaper =
+        !child.floating && !tableCellLayout && !ctx.withinHeaderFooter &&
+        !resolveImageRenderTransformStyle(child).transform &&
+        paragraph.children.length === 1 && !style?.indent && !style?.borders &&
+        !style?.numbering && style?.direction !== "rtl" &&
+        (!style?.align || style.align === "left") && !ctx.wrappedImageParagraphPaddingLeftPx &&
+        bodyWidth !== undefined && paperWidth !== undefined && bodyLeft !== undefined &&
+        cropLayout.frameWidthPx > bodyWidth && bodyLeft >= 0 &&
+        bodyLeft + cropLayout.frameWidthPx <= paperWidth
+      const frame = h("span", {
+        key,
+        ...imageLayoutAttributes,
+        style: paintOnPaper ? { ...cropFrameStyle, position: "absolute" } : cropFrameStyle,
+        onPointerdown: onSectionImagePointerDown,
+        onClick: onSectionImageClick,
+      }, cropContents)
       return {
-        vnode: h(
-          "span",
-          {
-            key,
-            ...imageLayoutAttributes,
-            style: cropFrameStyle,
-            onPointerdown: onSectionImagePointerDown,
-            onClick: onSectionImageClick,
+        vnode: paintOnPaper ? h("span", {
+          key,
+          style: {
+            display: "inline-block",
+            verticalAlign: "baseline",
+            width: bodyWidth + "px",
+            height: cropFrameStyle.height,
           },
-          cropContents
-        ),
+        }, [frame]) : frame,
         isWrappedFloating: isWrappedFloatingImage,
         isAbsoluteFloating: isAbsoluteFloatingImage,
       }
@@ -587,36 +620,65 @@ export function renderImageRun(ctx: ImageRunRenderContext): ImageRunRenderResult
     }
   }
 
+  // Preserve paragraph flow while the page, not the body, clips the image.
+  const bodyWidth = ctx.wrappedImageBodyWidthPx
+  const paperWidth = origin?.pageWidth
+  const columnLeft = origin?.columnLeft ?? origin?.marginLeft ?? 0
+  const marginLeft = floatingStyleWithMovePreview.marginLeft
+  const left = typeof marginLeft === "number"
+    ? columnLeft + (ctx.wrappedImageParagraphPaddingLeftPx ?? 0) + marginLeft
+    : undefined
+  const escapesBody =
+    isWrappedFloatingImage && !tableCellLayout && !ctx.withinHeaderFooter &&
+    horizontalRelativeTo === "page" && child.floating?.wrapType === "topAndBottom" &&
+    Number.isFinite(child.floating.xPx) &&
+    left !== undefined && bodyWidth !== undefined && paperWidth !== undefined &&
+    widthPx && heightPx && left >= 0 && left + widthPx <= paperWidth &&
+    (left < columnLeft || left + widthPx > columnLeft + bodyWidth + 0.5)
+  const imagePlacementStyle = escapesBody
+    ? { ...floatingStyleWithMovePreview, position: "absolute", marginLeft: 0,
+        marginRight: 0, marginTop: 0, marginBottom: 0, clear: "none" }
+    : floatingStyleWithMovePreview
+
+  const image = h("img", {
+    key,
+    ...imageLayoutAttributes,
+    src: renderableImageSrc,
+    alt: child.alt ?? imageAltText,
+    draggable: false,
+    loading: "lazy",
+    decoding: "async",
+    "data-image-state": "loading",
+    onLoad: onImageLoad,
+    onError: onImageError,
+    style: buildDirectImageStyle(
+      widthPx,
+      heightPx,
+      isCenteredStandaloneInlineImage,
+      isWrappedFloatingImage,
+      isAbsoluteFloatingImage,
+      imagePlacementStyle,
+      sectionImageCursor,
+      decorativeStyle,
+      imageVisualStyle,
+      resolveImageRenderTransformStyle(child, {
+        frameWidthPx: widthPx,
+        frameHeightPx: heightPx,
+      })
+    ),
+    onPointerdown: onSectionImagePointerDown,
+    onClick: onSectionImageClick,
+  })
+
   return {
-    vnode: h("img", {
+    vnode: escapesBody ? h("span", {
       key,
-      ...imageLayoutAttributes,
-      src: renderableImageSrc,
-      alt: child.alt ?? imageAltText,
-      draggable: false,
-      loading: "lazy",
-      decoding: "async",
-      "data-image-state": "loading",
-      onLoad: onImageLoad,
-      onError: onImageError,
-      style: buildDirectImageStyle(
-        widthPx,
-        heightPx,
-        isCenteredStandaloneInlineImage,
-        isWrappedFloatingImage,
-        isAbsoluteFloatingImage,
-        floatingStyleWithMovePreview,
-        sectionImageCursor,
-        decorativeStyle,
-        imageVisualStyle,
-        resolveImageRenderTransformStyle(child, {
-          frameWidthPx: widthPx,
-          frameHeightPx: heightPx,
-        })
-      ),
-      onPointerdown: onSectionImagePointerDown,
-      onClick: onSectionImageClick,
-    }),
+      style: {
+        ...floatingStyleWithMovePreview,
+        width: 0,
+        height: `${heightPx}px`,
+      },
+    }, [image]) : image,
     isWrappedFloating: isWrappedFloatingImage,
     isAbsoluteFloating: isAbsoluteFloatingImage,
     inlineAdvancePx:

@@ -81,7 +81,7 @@
         :on-internal-link-click="onInternalLinkClick"
         :bookmark-target="bookmarkTarget"
         @paragraph-measure="(nodeIndex: number, heightPx: number) => emit('paragraphMeasure', nodeIndex, heightPx)"
-        @table-row-measure="(nodeIndex: number, rowHeightsPx: number[]) => emit('tableRowMeasure', nodeIndex, rowHeightsPx)"
+        @table-row-measure="(nodeIndex: number, rowHeightsPx: number[], completeRowIndexes?: number[], occupiedSpans?: Record<number, [number, number][]>) => emit('tableRowMeasure', nodeIndex, rowHeightsPx, completeRowIndexes, occupiedSpans)"
         @content-measure="(heightPx: number) => emit('contentMeasure', heightPx)"
       >
         <template v-if="footnotes.length" #footnotes>
@@ -286,7 +286,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch } from "vue"
+import { ref, computed, inject, provide, onMounted, onUnmounted, watch } from "vue"
+import { paragraphRepairPageReaderKey, paragraphRepairWindowKey } from "../composables/paragraph-repair-window-context"
 import type {
   DocModel,
   DocxComment,
@@ -426,10 +427,16 @@ const props = withDefaults(
   }
 )
 
+const readRepairPage = inject(paragraphRepairPageReaderKey, undefined)
+if (readRepairPage) {
+  provide(paragraphRepairWindowKey, (nodeIndex, plannedStartLine) =>
+    props.editable ? undefined : readRepairPage(props.pageIndex, nodeIndex, plannedStartLine))
+}
+
 const emit = defineEmits<{
   measure: [event: { heightPx: number }]
   paragraphMeasure: [nodeIndex: number, heightPx: number]
-  tableRowMeasure: [nodeIndex: number, rowHeightsPx: number[]]
+  tableRowMeasure: [nodeIndex: number, rowHeightsPx: number[], completeRowIndexes?: number[], occupiedSpans?: Record<number, [number, number][]>]
   contentMeasure: [heightPx: number]
 }>()
 

@@ -14,6 +14,10 @@
     :data-docx-fit-mode="fitMode ?? 'none'"
     :style="rootStyle"
     @scroll.passive="onScroll"
+    @wheel.capture.passive="onParagraphRepairInput"
+    @pointerdown.capture.passive="onParagraphRepairInput"
+    @touchstart.capture.passive="onParagraphRepairInput"
+    @keydown.capture="onParagraphRepairInput"
     @dragenter="onDragEnter"
     @dragover="onDragOver"
     @dragleave="onDragLeave"
@@ -37,6 +41,7 @@
         v-for="entry of visiblePageEntries"
         :key="`page-${entry.pageIndex}`"
         :data-docx-page-wrapper="true"
+        :data-docx-repair-pinned="paragraphRepairMountPages?.has(entry.pageIndex) || undefined"
         :data-docx-page-index="entry.pageIndex"
         :data-docx-page-number="entry.pageNumber"
         :data-docx-page-row-index="entry.rowIndex"
@@ -99,7 +104,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, nextTick, onMounted, onUnmounted, watch, watchEffect } from "vue"
+import { ref, shallowRef, computed, nextTick, provide, onMounted, onUnmounted, watch, watchEffect } from "vue"
 import { createTouchGestureTracker } from "@arcships/office-runtime/touch-gestures"
 import { findDocxSearchTargetPage, type DocxSearchPageTarget } from "../composables/docx-search-page"
 import type {
@@ -153,6 +158,10 @@ import {
   DEFAULT_DOC_PAGE_WIDTH,
   DEFAULT_DOC_PAGE_HEIGHT,
 } from "@arcships/docx-core"
+import { paragraphRepairPageReaderKey } from "../composables/paragraph-repair-window-context"
+import { measureParagraphRepairGroup } from "../composables/paragraph-repair-measure-group"
+import { runMountedParagraphRepairGroup } from "../composables/paragraph-repair-mounted-group"
+import { createParagraphRepairViewerState } from "../composables/paragraph-repair-viewer-state"
 import DocxPageSurface from "./DocxPageSurface.vue"
 import { useDocxMessages } from "../i18n"
 import { formatOfficeMessage } from "@arcships/office-interaction"
@@ -308,6 +317,133 @@ const props = withDefaults(
   }
 )
 
+const paragraphRepairState = createParagraphRepairViewerState()
+provide(paragraphRepairPageReaderKey, paragraphRepairState.read)
+let paragraphRepairInput: AbortController | undefined
+const paragraphRepairMountPages = shallowRef<ReadonlySet<number> | null>(null)
+
+function cancelParagraphRepairInput() {
+  const active = paragraphRepairInput
+  paragraphRepairInput = undefined
+  active?.abort()
+}
+
+function beginParagraphRepairInput() {
+  cancelParagraphRepairInput()
+  const controller = new AbortController()
+  paragraphRepairInput = controller
+  return {
+    signal: controller.signal,
+    dispose() {
+      if (paragraphRepairInput === controller) paragraphRepairInput = undefined
+      controller.abort()
+    },
+  }
+}
+
+/** Pin one bounded group without changing the visible range or scrolling. */
+function beginParagraphRepairMount(pageIndexes: readonly number[]) {
+  const indexes = new Set(pageIndexes)
+  if (props.editable || isPrinting.value || viewLayout.value.mode !== "continuous" ||
+    indexes.size !== pageIndexes.length || indexes.size === 0 || indexes.size > 5 ||
+    [...indexes].some(index => !Number.isSafeInteger(index) || index < 0 || index >= pageCount.value)) return null
+  const scope = beginParagraphRepairInput()
+  paragraphRepairMountPages.value = indexes
+  scope.signal.addEventListener("abort", () => {
+    if (paragraphRepairMountPages.value === indexes) paragraphRepairMountPages.value = null
+  }, { once: true })
+  return scope
+}
+
+type ParagraphRepairSnapshotData = {
+  readonly groups: readonly Parameters<typeof measureParagraphRepairGroup>[1][]
+  readonly alignCuts: Parameters<typeof measureParagraphRepairGroup>[3]
+}
+
+const AUTO_PARAGRAPH_REPAIR = false
+const paragraphRepairPlans = new WeakMap<object, ParagraphRepairSnapshotData>()
+const attemptedParagraphRepairGroups = new WeakSet<object>()
+let paragraphRepairTimer: ReturnType<typeof setTimeout> | undefined
+
+function tryCurrentParagraphRepairGroup(once = false) {
+  if (zoomFactor.value !== 1) return Promise.resolve(false)
+  const plan = paginationPlan.value
+  const read: unknown = Object.getOwnPropertyDescriptor(plan.snapshot, Symbol.for("@arcships/docx/paragraph-repair/v1"))?.value
+  if (typeof read !== "function") return Promise.resolve(false)
+  let data = paragraphRepairPlans.get(plan.snapshot)
+  if (!data) {
+    data = read() as ParagraphRepairSnapshotData
+    paragraphRepairPlans.set(plan.snapshot, data)
+  }
+  const { groups, alignCuts } = data
+  const visible = new Set(normalViewerRows.value.flatMap(row => row.pageIndexes))
+  const candidates = groups.find(group => group.some(candidate => candidate.pages.some(page => visible.has(page))))
+  if (!candidates || (once && attemptedParagraphRepairGroups.has(candidates))) return Promise.resolve(false)
+  if (once) attemptedParagraphRepairGroups.add(candidates)
+  return tryParagraphRepairGroup(plan, candidates, alignCuts)
+}
+
+async function tryParagraphRepairGroup(
+  plan: typeof paginationPlan.value,
+  candidates: Parameters<typeof measureParagraphRepairGroup>[1],
+  alignCuts: Parameters<typeof measureParagraphRepairGroup>[3],
+) {
+  const root = scrollContainerRef.value
+  if (!root?.isConnected || zoomFactor.value !== 1 || paginationPlan.value !== plan || candidates.length === 0 || candidates.length > 3) return false
+  const targetPages = new Set<number>()
+  let slices = 0
+  for (const candidate of candidates) {
+    slices += candidate.pages.length
+    if (slices > 6) return false
+    for (const page of candidate.pages) targetPages.add(page)
+  }
+  // This entry only handles groups that intersect the current virtual window.
+  if (!normalViewerRows.value.some(row => row.pageIndexes.some(page => targetPages.has(page)))) return false
+  const layout = paragraphRepairState.captureLayout()
+  const scope = beginParagraphRepairMount([...targetPages])
+  if (!scope) return false
+  const { signal } = scope
+  const current = () => !signal.aborted && scrollContainerRef.value === root && paginationPlan.value === plan &&
+    paragraphRepairState.captureLayout() === layout && viewLayout.value.mode === "continuous"
+  const yieldFrame = () => new Promise<void>(resolve => {
+    if (signal.aborted) return resolve()
+    const finish = () => {
+      cancelAnimationFrame(frame)
+      signal.removeEventListener("abort", finish)
+      resolve()
+    }
+    const frame = requestAnimationFrame(finish)
+    signal.addEventListener("abort", finish, { once: true })
+  })
+  try {
+    await nextTick()
+    await yieldFrame()
+    if (!current()) return false
+    const measured = await measureParagraphRepairGroup(root, candidates, {
+      maxPages: 5, maxSliceReads: 6, maxCodeUnitsPerPage: 4096, maxTotalCodeUnits: 24576,
+      isCurrent: current, signal, yieldBetweenPages: yieldFrame,
+    }, alignCuts)
+    if (!measured || !current()) return false
+    return await runMountedParagraphRepairGroup({
+      ...measured, root, state: paragraphRepairState, layout, signal, flush: nextTick,
+      budget: { pages: 5, hosts: 200, codeUnits: 100000 }, maxFurnitureNodes: 1024, maxBodyElements: 8192,
+    })
+  } finally {
+    scope.dispose()
+  }
+}
+
+function onParagraphRepairInput(event: Event) {
+  if (!paragraphRepairInput || !event.isTrusted || !(event.target instanceof Element) ||
+    event.target.closest(".docx-viewer-root") !== event.currentTarget) return
+  cancelParagraphRepairInput()
+}
+
+function invalidateParagraphRepair() {
+  cancelParagraphRepairInput()
+  paragraphRepairState.invalidate()
+}
+
 const emit = defineEmits<{
   pageCountChange: [count: number]
   visiblePageRange: [range: { startPageIndex: number; endPageIndex: number }]
@@ -335,6 +471,8 @@ const measuredPageHeights = ref<Record<number, { heightPx: number; layoutKey: st
 // from the page body. A bounded convergence gate decides whether another pass
 // is allowed, and resets whenever the document/layout changes.
 const PAGINATION_MEASUREMENT_MAX_ITERATIONS = 3
+const TABLE_SLICE_REPAIR_MAX_PASSES = 3
+let tableSliceRepairPasses = 0
 const PAGINATION_MEASUREMENT_TOLERANCE_PX = 1
 const paginationMeasurementFeedback = ref<PaginationMeasurementFeedback | undefined>()
 const paginationPageCountTarget = computed(() =>
@@ -350,9 +488,45 @@ const paginationFontMetricsRevision = computed(() => fontMetricsRevision.value)
 let stopFontMetricsSubscription: (() => void) | undefined
 const measuredParagraphHeightsPxByNodeIndex = ref<Record<number, number>>({})
 const measuredTableRowHeightsPxByNodeIndex = ref<Record<number, number[]>>({})
+// Survives pagination resets so row coverage can accumulate across passes.
+const tableRowOccupiedSpansByNodeIndex: Record<number, Record<number, [number, number][]>> = {}
+const tableRowMeasurementAccumulator = new Map<
+  number,
+  { extents: Map<number, number>; complete: Set<number> }
+>()
+// Rows whose rendered extent already covers their full height. A table is only
+// fed back to pagination once every row is in this set — a sliced row reports
+// the extent seen so far, not the row height.
+const completeTableRowIndexesByNodeIndex = ref<Record<number, number[]>>({})
+// Row measurements arrive slice by slice and must survive the reactive resets that
+// a new pagination pass triggers, so they are accumulated here (plain Map, no
+// reactivity) and only published once a table is fully covered.
+
 const measuredPageContentHeights = ref<
   Record<number, { heightPx: number; identityKey: string }>
 >({})
+
+// A virtualized page only reports paragraph heights while it is mounted, so a
+// pagination plan that settles on the first screenful is estimated for every
+// page below it — and those estimates are what put blocks past the page bottom.
+// Render every page for the first measurement passes, then hand control back to
+// the virtualized window once coverage is good enough.
+const measureAllPages = ref(true)
+let measurementFlushCount = 0
+const paragraphNodeCount = computed(
+  () => props.model.nodes.filter((node) => node.type === "paragraph").length
+)
+// Measuring every page in one pass is what makes medium documents paginate like
+// Word, but on very large documents the pass is stale long before pagination
+// converges and the plan drifts short (case 0012: 40 pages rendered as 26). Above
+// this size, fall back to measuring the pages the reader actually mounts.
+const MEASURE_ALL_PAGES_PARAGRAPH_LIMIT = 300
+const renderEveryPage = computed(
+  () =>
+    isPrinting.value ||
+    (measureAllPages.value &&
+      paragraphNodeCount.value <= MEASURE_ALL_PAGES_PARAGRAPH_LIMIT)
+)
 
 function createPaginationMeasurementLoop(): PaginationMeasurementLoop<PaginationMeasurementFeedback> {
   return new PaginationMeasurementLoop<PaginationMeasurementFeedback>({
@@ -518,6 +692,42 @@ function pageSegmentationKey(
   ].join("|")
 }
 
+// Computed TOC entries for result-less TOC fields: the document headings
+
+// with their page numbers from the current pagination plan (Word computes
+
+// TOC fields on open; the browser viewer mirrors that behavior).
+
+const tocEntriesForFields = computed(() => {
+
+  const plan = paginationPlan.value?.snapshot
+
+  if (!plan) return []
+
+  const entries: { text: string; level: number; page: number }[] = []
+
+  renderModel.value.nodes.forEach((node, index) => {
+
+    if (node.type !== "paragraph") return
+
+    const match = /^Heading([1-9])$/.exec(node.style?.styleId ?? "")
+
+    if (!match) return
+
+    let page: number | null = null
+    plan.pages.forEach((pageSnapshot, pageIndex) => {
+      if (page === null && pageSnapshot.blocks.some((b) => b.source?.nodeIndex === index)) page = pageIndex
+    })
+
+    entries.push({ text: node.children.map((c) => String((c as { text?: string }).text ?? "")).join(""), level: Number(match[1]), page: (page ?? 0) + 1 })
+
+  })
+
+  return entries
+
+})
+
+provide("docx-toc-entries", tocEntriesForFields)
 const paginationPlan = computed(() => {
   // Track the font-metric revision: a late web font changes measured
   // advances and must re-run segmentation, not just repaint.
@@ -538,6 +748,20 @@ const paginationPlan = computed(() => {
       segment.tableRowRange = {
         startRowIndex: block.tableRowRange.startRowIndex,
         endRowIndex: block.tableRowRange.endRowIndex,
+        repeatHeaderRowCount: block.tableRowRange.repeatHeaderRowCount,
+      }
+    }
+    // The row slice is what lets the renderer clip a row that continues on the
+    // next page; rebuilding the segment without it silently dropped the slice.
+    const rowSlice =
+      (block as { segment?: DocumentPageNodeSegment }).segment?.tableRowSlice ??
+      (block as { tableRowSlice?: DocumentPageNodeSegment["tableRowSlice"] }).tableRowSlice
+    if (block.kind === "table" && rowSlice) {
+      segment.tableRowSlice = {
+        rowIndex: rowSlice.rowIndex,
+        startOffsetPx: rowSlice.startOffsetPx,
+        sliceHeightPx: rowSlice.sliceHeightPx,
+        totalRowHeightPx: rowSlice.totalRowHeightPx,
       }
     }
     if (block.kind === "paragraph" && block.paragraphLineRange) {
@@ -620,6 +844,12 @@ const paginationPlan = computed(() => {
 const pages = computed(() => paginationPlan.value.pages)
 const pageNodeSegments = computed(() => paginationPlan.value.pageNodeSegments)
 const pageColumns = computed(() => paginationPlan.value.pageColumns)
+watch(
+  [renderModel, paginationPlan, containerWidth, fontMetricsRevision, () => props.editable, isPrinting],
+  invalidateParagraphRepair,
+  { flush: "sync" },
+)
+
 const pageCount = computed(() => pages.value.length)
 // Model-level signals: host counts are virtualized (only the mounted page window
 // renders hosts), so behaviour assertions must read the document itself.
@@ -927,6 +1157,10 @@ function getPageHeight(pageIndex: number): number {
 const viewMode = computed<DocxViewMode>(() => normalizeDocxViewMode(props.viewMode))
 const fitMode = computed<DocxFitMode | null>(() => normalizeDocxFitMode(props.fitMode))
 
+// Repair measurements mix visual DOM rectangles with unscaled CSS lengths.
+// Never carry those decisions into a transformed page.
+watch(zoomFactor, invalidateParagraphRepair, { flush: "sync" })
+
 // One geometry for rendering, hit testing, snapping and page navigation. The
 // continuous mode is one page per row, so the row math reduces to the page
 // stack and every existing offset consumer keeps working unchanged.
@@ -1212,6 +1446,44 @@ function buildVisiblePageEntry(
   }
 }
 
+const normalViewerRows = computed(() => {
+  const layout = viewLayout.value
+  const viewportStart = renderEveryPage.value
+    ? Number.NEGATIVE_INFINITY
+    : Math.max(0, scrollTop.value - DOC_PAGE_BREAK_GAP * PAGE_OVERSCAN)
+  const viewportEnd = renderEveryPage.value
+    ? Number.POSITIVE_INFINITY
+    : viewportStart + viewportHeight.value + DOC_PAGE_BREAK_GAP * PAGE_OVERSCAN * 2
+
+  // A spread mounts both of its pages together; single-page mode mounts only
+  // the page the reader currently rests on, so no neighbouring page leaks into
+  // the viewport while the scroll offset snaps to a page boundary.
+  const singleRowIndex = layout.mode === "single" && !renderEveryPage.value
+    ? docxRowIndexAtOffset(layout.rows, scrollTop.value, viewportHeight.value)
+    : -1
+  return renderEveryPage.value
+    ? layout.rows
+    : singleRowIndex >= 0
+      ? [layout.rows[singleRowIndex]].filter((row) => row !== undefined)
+      : docxRowsInViewport(layout.rows, { startPx: viewportStart, endPx: viewportEnd })
+})
+
+if (AUTO_PARAGRAPH_REPAIR) {
+  watch([normalViewerRows, paginationPlan, paginationState, renderEveryPage, () => props.editable], () => {
+    clearTimeout(paragraphRepairTimer)
+    paragraphRepairTimer = undefined
+    if (paginationState.value !== "converged" || renderEveryPage.value || props.editable ||
+      viewLayout.value.mode !== "continuous") return
+    paragraphRepairTimer = setTimeout(() => {
+      paragraphRepairTimer = undefined
+      if (!paragraphRepairInput) void tryCurrentParagraphRepairGroup(true).catch(error => {
+        // Layout repair is optional; a failed trial must not break rendering.
+        void error
+      })
+    }, 150)
+  }, { flush: "post" })
+}
+
 const visiblePageEntries = computed<VisiblePageEntry[]>(() => {
   if (pageCount.value === 0) {
     pageRenderCache.entries = new Map()
@@ -1219,24 +1491,11 @@ const visiblePageEntries = computed<VisiblePageEntry[]>(() => {
   }
 
   const layout = viewLayout.value
-  const viewportStart = isPrinting.value
-    ? Number.NEGATIVE_INFINITY
-    : Math.max(0, scrollTop.value - DOC_PAGE_BREAK_GAP * PAGE_OVERSCAN)
-  const viewportEnd = isPrinting.value
-    ? Number.POSITIVE_INFINITY
-    : viewportStart + viewportHeight.value + DOC_PAGE_BREAK_GAP * PAGE_OVERSCAN * 2
-
-  // A spread mounts both of its pages together; single-page mode mounts only
-  // the page the reader currently rests on, so no neighbouring page leaks into
-  // the viewport while the scroll offset snaps to a page boundary.
-  const singleRowIndex = layout.mode === "single" && !isPrinting.value
-    ? docxRowIndexAtOffset(layout.rows, scrollTop.value, viewportHeight.value)
-    : -1
-  const rows = isPrinting.value
-    ? layout.rows
-    : singleRowIndex >= 0
-      ? [layout.rows[singleRowIndex]].filter((row) => row !== undefined)
-      : docxRowsInViewport(layout.rows, { startPx: viewportStart, endPx: viewportEnd })
+  const normalRows = normalViewerRows.value
+  const pinned = paragraphRepairMountPages.value
+  const rows = pinned && !renderEveryPage.value && layout.mode === "continuous"
+    ? layout.rows.filter(row => normalRows.includes(row) || row.pageIndexes.some(index => pinned.has(index)))
+    : normalRows
 
   const entries: VisiblePageEntry[] = []
   const nextEntryCache = new Map<number, VisiblePageEntry>()
@@ -1420,7 +1679,8 @@ function snapSinglePage(): boolean {
 }
 
 function updateVisibleRange(): void {
-  const entries = visiblePageEntries.value
+  const visibleIndexes = new Set(normalViewerRows.value.flatMap(row => row.pageIndexes))
+  const entries = visiblePageEntries.value.filter(entry => visibleIndexes.has(entry.pageIndex))
   if (entries.length === 0) {
     emit("visiblePageRange", { startPageIndex: 0, endPageIndex: -1 })
     return
@@ -1471,7 +1731,8 @@ function pageIndexForNodeIndex(nodeIndex: number): number | undefined {
 
 function scrollPageIntoView(pageIndex: number, behavior: ScrollBehavior = "smooth"): void {
   const container = scrollContainerRef.value
-  if (!container || pageIndex < 0 || pageIndex >= pageCount.value) return
+  if (!container || !Number.isSafeInteger(pageIndex) || pageIndex < 0 || pageIndex >= pageCount.value) return
+  cancelParagraphRepairInput()
   const top = pageOffsets.value[pageIndex] ?? 0
   // The browser's scroll event is asynchronous, but a bookmark target page has
   // to mount before the DOM lookup below can find its paragraph. Publishing the
@@ -1589,6 +1850,7 @@ async function revealBookmark(name: string): Promise<DocxBookmarkRevealResult> {
     return { status: "missing", name: label }
   }
 
+  cancelParagraphRepairInput()
   const pageIndex = pageIndexForNodeIndex(target.nodeIndex)
   const highlight: DocxBookmarkTargetHighlight = {
     nodeIndex: target.nodeIndex,
@@ -1677,26 +1939,52 @@ function onParagraphMeasure(nodeIndex: number, heightPx: number): void {
   schedulePaginationMeasurementFlush()
 }
 
-function onTableRowMeasure(nodeIndex: number, rowHeightsPx: number[]): void {
+function onTableRowMeasure(
+  nodeIndex: number,
+  rowHeightsPx: number[],
+  completeRowIndexes?: number[],
+  occupiedSpans?: Record<number, [number, number][]>
+): void {
   if (!Number.isFinite(nodeIndex) || rowHeightsPx.length === 0) return
   const node = props.model.nodes[nodeIndex]
   if (!node || node.type !== "table" || node.rows.length === 0) return
 
-  // A paginated table only renders the rows of the current page slice. Merge
-  // those measurements with the rows measured earlier and only feed the table
-  // back once every row has a real height; the segmenter treats a shorter
-  // array as "no measurement" rather than filling the unseen rows from a
-  // guess, and a sparse array would make it look complete.
-  const previous = measuredTableRowHeightsPxByNodeIndex.value[nodeIndex] ?? []
-  const merged = Array.from({ length: node.rows.length }, (_, rowIndex) => {
+  // Row measurements arrive slice by slice and every pagination pass clears the
+  // reactive measurement state, so accumulate outside reactivity: only a fully
+  // covered table is ever published (partial heights beat nothing, but not the
+  // estimate).
+  let accumulator = tableRowMeasurementAccumulator.get(nodeIndex)
+  if (!accumulator) {
+    accumulator = { extents: new Map<number, number>(), complete: new Set<number>() }
+    tableRowMeasurementAccumulator.set(nodeIndex, accumulator)
+  }
+  for (let rowIndex = 0; rowIndex < rowHeightsPx.length; rowIndex += 1) {
     const measured = rowHeightsPx[rowIndex]
-    if (Number.isFinite(measured) && measured > 0) {
-      return Math.max(1, Math.round(measured))
+    if (!Number.isFinite(measured) || measured <= 0) continue
+    accumulator.extents.set(
+      rowIndex,
+      Math.max(accumulator.extents.get(rowIndex) ?? 0, Math.round(measured))
+    )
+  }
+  if (occupiedSpans) {
+    tableRowOccupiedSpansByNodeIndex[nodeIndex] = { ...tableRowOccupiedSpansByNodeIndex[nodeIndex], ...occupiedSpans }
+  }
+  for (const rowIndex of completeRowIndexes ?? []) accumulator.complete.add(rowIndex)
+  const complete = accumulator.complete
+  const merged = Array.from(
+    { length: node.rows.length },
+    (_, rowIndex) => accumulator.extents.get(rowIndex) ?? 0
+  )
+  // Partial row heights are worse than the estimate here: a table is only fed
+  // back once every row is known in full, otherwise mixed measured/estimated
+  // heights made table-heavy documents paginate 3 pages longer.
+  if (!merged.every((heightPx, rowIndex) => heightPx > 0 && complete.has(rowIndex))) {
+    completeTableRowIndexesByNodeIndex.value = {
+      ...completeTableRowIndexesByNodeIndex.value,
+      [nodeIndex]: [...complete],
     }
-    const earlier = previous[rowIndex]
-    return Number.isFinite(earlier) && earlier > 0 ? Math.round(earlier) : 0
-  })
-  if (!merged.every((heightPx) => heightPx > 0)) return
+    return
+  }
 
   measuredTableRowHeightsPxByNodeIndex.value = {
     ...measuredTableRowHeightsPxByNodeIndex.value,
@@ -1715,6 +2003,31 @@ function onPageContentMeasure(pageIndex: number, heightPx: number): void {
     },
   }
   schedulePaginationMeasurementFlush()
+}
+
+function repairTableSliceFeedback(): PaginationMeasurementFeedback | undefined {
+  const applied = paginationMeasurementFeedback.value
+  if (!applied || tableSliceRepairPasses >= TABLE_SLICE_REPAIR_MAX_PASSES) return
+  const occupied = { ...applied.tableRowOccupiedSpansByNodeIndex }
+  let changed = false
+  for (const segments of pageNodeSegments.value) {
+    for (const { nodeIndex, tableRowSlice: slice } of segments) {
+      if (!slice) continue
+      const end = slice.startOffsetPx + slice.sliceHeightPx
+      if (end >= slice.totalRowHeightPx) continue
+      const measured = tableRowOccupiedSpansByNodeIndex[nodeIndex]?.[slice.rowIndex]
+      if (!measured?.some(([top, bottom]) => top + 0.5 < end && end < bottom - 0.5)) continue
+      const previous = occupied[nodeIndex]?.[slice.rowIndex]
+      if (previous?.length === measured.length && measured.every(([top, bottom], i) =>
+        top === previous[i][0] && bottom === previous[i][1]
+      )) continue
+      occupied[nodeIndex] = { ...occupied[nodeIndex], [slice.rowIndex]: measured }
+      changed = true
+    }
+  }
+  if (!changed) return
+  tableSliceRepairPasses += 1
+  return { ...applied, tableRowOccupiedSpansByNodeIndex: occupied }
 }
 
 function flushPaginationMeasurementFeedback(): void {
@@ -1738,9 +2051,23 @@ function flushPaginationMeasurementFeedback(): void {
     return measured && measured.identityKey === key ? measured.heightPx : 0
   })
 
+  // Stop rendering every page once the measurements cover the document; the
+  // flush count is a safety net for documents that never reach full coverage.
+  if (measureAllPages.value) {
+    measurementFlushCount += 1
+    const measuredCount = Object.keys(paragraphHeightsPxByNodeIndex).length
+    const covered =
+      paragraphNodeCount.value === 0 ||
+      measuredCount >= Math.floor(paragraphNodeCount.value * 0.9)
+    if (covered || measurementFlushCount >= 8) {
+      measureAllPages.value = false
+    }
+  }
+
   const feedback: PaginationMeasurementFeedback = {
     paragraphHeightsPxByNodeIndex,
     tableRowHeightsPxByNodeIndex,
+    tableRowOccupiedSpansByNodeIndex: { ...tableRowOccupiedSpansByNodeIndex },
     pageIdentityKeys: keys,
   }
   const decision = paginationMeasurementLoop.observe({
@@ -1749,22 +2076,47 @@ function flushPaginationMeasurementFeedback(): void {
     feedback,
   })
 
+  if ((globalThis as any).__PAG_DEBUG__) {
+    console.log(
+      "[flush] action=" + decision.action +
+      " iter=" + decision.iteration +
+      " paras=" + paragraphNodeCount.value +
+      " measured=" + Object.keys(paragraphHeightsPxByNodeIndex).length +
+      " pages=" + keys.length +
+      " measureAll=" + measureAllPages.value
+    )
+  }
   paginationState.value =
     decision.action === "repaginate" ? "repaginating" : decision.action
   paginationIterations.value = decision.iteration
   paginationTargetReached.value = decision.targetReached
 
-  if (decision.action === "repaginate" && decision.feedback) {
+  // A new cut can be introduced on the last layout pass. Repair cuts that
+  // cross measured content without reopening the paragraph/row height loop.
+  const nextFeedback = decision.action === "repaginate"
+    ? decision.feedback
+    : decision.action === "exhausted" || decision.action === "oscillating"
+      ? repairTableSliceFeedback()
+      : undefined
+  if (nextFeedback) {
+    paginationState.value = "repaginating"
     // Capture the reader's page before offsets move. The watcher on
     // `pageOffsets` restores this exact position after the new plan renders.
     pendingPaginationScrollAnchor = resolvePaginationScrollAnchor(
       pageOffsets.value,
       scrollTop.value
     )
-    paginationMeasurementFeedback.value = decision.feedback
+    paginationMeasurementFeedback.value = nextFeedback
   }
   measuredPageContentHeights.value = {}
 }
+
+// The parent may hand down a fresh but equal `layoutOptions` object on every
+// render; comparing it by identity would reset all measurements each pass and
+// stop them from ever accumulating, so key it by value.
+const layoutOptionsKey = computed(() => JSON.stringify(props.layoutOptions ?? null))
+
+
 
 // A new document (or a new pagination layout) invalidates every cached height:
 // only mounted pages re-measure, so stale values would corrupt offsets for all
@@ -1774,7 +2126,7 @@ watch(
   () => [
     props.model,
     props.controller?.documentLoadNonce,
-    props.layoutOptions,
+    layoutOptionsKey.value,
     effectiveRevisionDisplay.value,
     trackedChangesVisible.value,
   ] as const,
@@ -1782,8 +2134,14 @@ watch(
     measuredPageHeights.value = {}
     measuredParagraphHeightsPxByNodeIndex.value = {}
     measuredTableRowHeightsPxByNodeIndex.value = {}
+    tableRowMeasurementAccumulator.clear()
+    for (const index of Object.keys(tableRowOccupiedSpansByNodeIndex)) delete tableRowOccupiedSpansByNodeIndex[Number(index)]
     measuredPageContentHeights.value = {}
     paginationMeasurementFeedback.value = undefined
+    // A fresh document starts its measurement pass from scratch.
+    measureAllPages.value = true
+    measurementFlushCount = 0
+    tableSliceRepairPasses = 0
     paginationMeasurementLoop = createPaginationMeasurementLoop()
     paginationState.value = "idle"
     paginationIterations.value = 0
@@ -1937,6 +2295,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  invalidateParagraphRepair()
   stopPrintDetection()
   stopFontMetricsSubscription?.()
   stopFontMetricsSubscription = undefined
@@ -1988,6 +2347,7 @@ defineExpose({
       segments.some((segment) => segment.nodeIndex === nodeIndex)
     )
     if (!scrollContainerRef.value || pageIndex < 0) return
+    cancelParagraphRepairInput()
     scrollContainerTo(scrollContainerRef.value, pageOffsets.value[pageIndex] ?? 0, options?.behavior ?? "smooth")
   },
   /** Page rendering a header/footer part or a note body, for search navigation. */
@@ -2001,6 +2361,11 @@ defineExpose({
 </script>
 
 <style scoped>
+/* A trial can replace paragraph descendants and remove pinned pages in one flush. */
+[data-docx-repair-pinned],
+[data-docx-page-wrapper]:has(:deep([data-repair-version])) {
+  overflow-anchor: none;
+}
 .docx-viewer-root {
   flex: 1;
   overflow-y: auto;

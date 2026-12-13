@@ -161,6 +161,75 @@ export function firstExplicitFontFamilyInNodeTree(
   return undefined;
 }
 
+/**
+ * Font size a run inherits when neither the run nor its style sets `w:sz`.
+ *
+ * Word renders those runs at the document default (10pt when the package has no
+ * `w:docDefaults/w:sz`). Leaving it to the browser means 16px — i.e. 12pt — for
+ * every unstyled paragraph, which inflates line heights and pushes text onto
+ * extra pages. Resolve it from the default paragraph style, else from the size
+ * the document's own text actually uses most, else the OOXML default of 10pt.
+ */
+export function resolveDocumentInheritedFontSizePt(model: DocModel): number {
+  const paragraphStyles = model.metadata.paragraphStyles ?? [];
+  const normalizedDefaultStyleId =
+    model.metadata.defaultParagraphStyleId?.trim().toLowerCase() ?? "";
+  const defaultParagraphStyle =
+    paragraphStyles.find(
+      (style) => style.id.trim().toLowerCase() === normalizedDefaultStyleId
+    ) ??
+    paragraphStyles.find((style) => style.isDefault) ??
+    paragraphStyles.find((style) => style.id.trim().toLowerCase() === "normal");
+  const styleFontSizePt = defaultParagraphStyle?.runStyle?.fontSizePt;
+  if (Number.isFinite(styleFontSizePt) && (styleFontSizePt as number) > 0) {
+    return Number(styleFontSizePt);
+  }
+
+  const weightBySize = new Map<number, number>();
+  let totalTextLength = 0;
+  // Walk tables too: in table-heavy documents the body paragraphs are a small
+  // minority, and sampling only them made the body size inherit a heading size.
+  const visitNodes = (nodes: DocModel["nodes"]): void => {
+    for (const node of nodes) {
+      if (node.type === "table") {
+        for (const row of node.rows) {
+          for (const cell of row.cells) {
+            visitNodes(cell.nodes as unknown as DocModel["nodes"]);
+          }
+        }
+        continue;
+      }
+      if (node.type !== "paragraph") continue;
+      for (const child of node.children) {
+        if (child.type !== "text") continue;
+        // Weight by run count, not by text length: a few long table runs at a
+        // small size used to outvote the body size of the whole document.
+        totalTextLength += 1;
+        const size = child.style?.fontSizePt;
+        if (!Number.isFinite(size) || (size as number) <= 0) continue;
+        const key = Number(size);
+        weightBySize.set(key, (weightBySize.get(key) ?? 0) + 1);
+      }
+    }
+  };
+  visitNodes(model.nodes);
+  let dominantSizePt: number | undefined;
+  let dominantWeight = 0;
+  for (const [size, weight] of weightBySize) {
+    if (weight > dominantWeight) {
+      dominantSizePt = size;
+      dominantWeight = weight;
+    }
+  }
+  // A handful of explicitly sized runs (headings, callouts, single words) must
+  // not define the body default; only adopt the dominant size when it covers
+  // most of the text, otherwise fall back to the OOXML default of 10pt.
+  if (dominantSizePt !== undefined && dominantWeight * 2 >= totalTextLength) {
+    return dominantSizePt;
+  }
+  return 10;
+}
+
 export function resolveDocumentInheritedFontFamily(
   model: DocModel
 ): string | undefined {

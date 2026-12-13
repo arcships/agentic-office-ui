@@ -20,6 +20,7 @@
 // are deferred to the line-height-table / table-height / pagination-plan /
 // paragraph-render modules. See docs/docx-editor-helpers-split-plan.md.
 
+import { textMeasurementGeneration } from "../../viewer/text-measurement-generation";
 import type {
   FormFieldRunNode,
   ImageRunNode,
@@ -145,7 +146,8 @@ export interface ParagraphMeasureSegment {
 // ParagraphPretextLayoutSource, which is defined in this module — putting them
 // in cache-utils would create a circular import.
 
-const paragraphPretextLayoutSourceCache = new WeakMap<
+let paragraphPretextSourceGeneration = -1;
+let paragraphPretextLayoutSourceCache = new WeakMap<
   ParagraphNode,
   Map<number, ParagraphPretextLayoutSource | null>
 >();
@@ -323,6 +325,13 @@ export function buildParagraphPretextLayoutSource(
     (options?.expandTabsForLayout && defaultTabStopPx !== DEFAULT_TAB_STOP_PX
       ? defaultTabStopPx * 4
       : 0);
+  // Image and tab spacer text is measured in the current font. Keep only the
+  // current generation so old spacer counts cannot be measured in a new face.
+  const generation = textMeasurementGeneration();
+  if (generation !== paragraphPretextSourceGeneration) {
+    paragraphPretextSourceGeneration = generation;
+    paragraphPretextLayoutSourceCache = new WeakMap();
+  }
   const cachedVariants = paragraphPretextLayoutSourceCache.get(paragraph);
   const cachedSource = cachedVariants?.get(cacheKey);
   if (cachedSource !== undefined) {

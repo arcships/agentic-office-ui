@@ -1,3 +1,5 @@
+import { collectExplicitParagraphRepairCandidates } from "./explicit-paragraph-repair-candidates";
+import { alignMeasuredParagraphBreakCuts } from "./measured-paragraph-break-cuts";
 import type {
   DocModel,
   HeadingLevel,
@@ -23,7 +25,11 @@ import {
   type PaginationMeasurementFeedback,
   type PaginationSectionGeometry
 } from "./pagination-layout";
-import type { ParagraphLineRange, TableRowRange } from "./page-segmentation-core";
+import type {
+  ParagraphLineRange,
+  TableRowRange,
+  TableRowSlice,
+} from "./page-segmentation-core";
 import {
   resolvePaginationPageCountTarget,
   type PaginationPageCountTarget
@@ -194,6 +200,8 @@ export interface LayoutSnapshotTableFragment {
   rows: LayoutSnapshotTableRowFragment[];
   /** Set when the table rows are split across pages by the pagination engine. */
   tableRowRange?: TableRowRange;
+  /** Set when the page ends in the middle of a row (the row continues overleaf). */
+  tableRowSlice?: TableRowSlice;
   source?: LayoutFragmentSource;
 }
 
@@ -419,6 +427,7 @@ function snapshotTableFragment(params: {
   framePx: LayoutSnapshotRect;
   source?: LayoutFragmentSource;
   tableRowRange?: TableRowRange;
+  tableRowSlice?: TableRowSlice;
 }): LayoutSnapshotTableFragment {
   const tableSource = params.source;
   const rowStartIndex = Math.max(0, Math.round(params.tableRowRange?.startRowIndex ?? 0));
@@ -431,6 +440,7 @@ function snapshotTableFragment(params: {
     kind: "table",
     id: params.block.id,
     framePx: params.framePx,
+    tableRowSlice: params.tableRowSlice,
     rows: params.block.rows.slice(rowStartIndex, rowEndIndex).map((row, visibleRowIndex) => {
       const rowIndex = rowStartIndex + visibleRowIndex;
       return {
@@ -495,7 +505,8 @@ function snapshotPageBlock(params: {
       block,
       framePx: params.block.framePx,
       source,
-      tableRowRange: params.block.tableRowRange
+      tableRowRange: params.block.tableRowRange,
+      tableRowSlice: params.block.tableRowSlice
     });
   }
 
@@ -544,7 +555,7 @@ export function buildLayoutSnapshot(
       ? paginateDocumentLayout(model, paginationOptions)
       : paginateDocumentLayoutWithNoteReserve(model, paginationOptions);
 
-  return {
+  const snapshot: LayoutSnapshot = {
     version: 1,
     source: "layout-engine-adapter",
     resolvedDocument,
@@ -572,4 +583,33 @@ export function buildLayoutSnapshot(
         .filter((block): block is LayoutSnapshotBlockFragment => block !== undefined)
     }))
   };
+  // Private versioned handshake, omitted from the public shape and JSON.
+  Object.defineProperty(snapshot, Symbol.for("@arcships/docx/paragraph-repair/v1"), {
+    value: () => {
+      const segments = snapshot.pages.map(page => page.blocks.flatMap(block => {
+        const nodeIndex = block.source?.nodeIndex;
+        return nodeIndex === undefined ? [] : [{
+          nodeIndex,
+          paragraphLineRange: block.kind === "paragraph" ? block.paragraphLineRange : undefined,
+        }];
+      }));
+      const { candidates, groups } = collectExplicitParagraphRepairCandidates(model.nodes, segments);
+      const groupByPage = new Map<number, number>();
+      groups.forEach((pages, index) => pages.forEach(page => groupByPage.set(page, index)));
+      const grouped = groups.map(() => [] as { nodeIndex: number; text: string; pages: number[]; offsets: number[]; plannedCuts: number[] }[]);
+      for (const { nodeIndex, markers, slices } of candidates) {
+        const node = model.nodes[nodeIndex];
+        if (node.type !== "paragraph") continue;
+        grouped[groupByPage.get(slices[0].pageIndex)!].push({
+          nodeIndex,
+          text: node.children.map(child => child.type === "text" ? child.text : "").join(""),
+          pages: slices.map(slice => slice.pageIndex),
+          offsets: markers.map(marker => marker.modelOffset),
+          plannedCuts: [...slices.map(slice => slice.range.startLineIndex), slices.at(-1)!.range.endLineIndex],
+        });
+      }
+      return { groups: grouped, alignCuts: alignMeasuredParagraphBreakCuts };
+    },
+  });
+  return snapshot;
 }

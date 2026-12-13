@@ -17,10 +17,9 @@
 // caller. This module assembles both and projects the resulting segments into
 // page/block frames.
 //
-// Remaining known gap (see issue #25): the Vue renderer still renders whole
-// paragraphs per segment, so paragraph line splitting stays disabled here
-// (`allowParagraphLineSplitting: false`) until `DocxParagraphHost` can clip to a
-// line range. Table row ranges are already rendered by `DocxTableHost`.
+// Paragraph line splitting is enabled: `DocxParagraphHost` clips segments to
+// their line range (`lineRange`), the same mechanism the wrapped-image path
+// uses. Issue #25's whole-paragraph gap is closed (round 239).
 
 import type {
   DocModel,
@@ -65,7 +64,8 @@ import {
   type DocumentPageNodeSegment,
   type PageSegmentationCallbacks,
   type ParagraphLineRange,
-  type TableRowRange
+  type TableRowRange,
+  type TableRowSlice
 } from "./page-segmentation-core";
 import {
   paragraphAfterSpacingPx,
@@ -114,6 +114,7 @@ export interface PaginatedPageBlock {
   framePx: PaginationRect;
   paragraphLineRange?: ParagraphLineRange;
   tableRowRange?: TableRowRange;
+  tableRowSlice?: TableRowSlice;
   /** Zero-based column within the page body (0 for single-column sections). */
   columnIndex: number;
 }
@@ -144,6 +145,7 @@ export interface PaginatedDocumentLayout {
 export interface PaginationMeasurementFeedback {
   paragraphHeightsPxByNodeIndex?: Record<number, number>;
   tableRowHeightsPxByNodeIndex?: Record<number, number[]>;
+  tableRowOccupiedSpansByNodeIndex?: Record<number, Record<number, [number, number][]>>;
   pageContentHeightsPxByPageIndex?: number[];
   pageIdentityKeys?: string[];
 }
@@ -294,10 +296,15 @@ export function resolvePaginationSectionGeometry(
         )
       : 0;
 
+    // A header/footer estimate is text-height based and can exceed what the page
+    // can spare (a 15-paragraph letterhead estimated 800 px on a 960 px page left
+    // a 120 px body, turning a 9-page document into 55). Cap the reserve at half
+    // the page so the estimate can never empty the body box.
+    const reserveCapPx = Math.round(geometry.pageHeightPx * 0.25)
     const contentBoxPx = resolveSectionContentBox({
       ...geometry,
-      headerReservePx,
-      footerReservePx
+      headerReservePx: Math.min(headerReservePx, reserveCapPx),
+      footerReservePx: Math.min(footerReservePx, reserveCapPx)
     });
     const parsedColumns = parseSectionColumns(section.sectionPropertiesXml);
     const columnCount = Math.max(1, parsedColumns?.count ?? 1);
@@ -346,17 +353,7 @@ function createSegmentationCallbacks(
     numberingDefinitions?: NumberingDefinitionSet,
     docGridLinePitchPx?: number
   ): number => {
-    if (measuredParagraphHeightsPxByNodeIndex) {
-      const nodeIndex = nodeIndexByParagraph.get(paragraph);
-      const measuredHeightPx =
-        nodeIndex === undefined
-          ? undefined
-          : measuredParagraphHeightsPxByNodeIndex[nodeIndex];
-      if (Number.isFinite(measuredHeightPx) && (measuredHeightPx as number) > 0) {
-        return Math.round(measuredHeightPx as number);
-      }
-    }
-    return estimateParagraphHeightPx(
+    const estimatePx = estimateParagraphHeightPx(
       paragraph,
       availableWidthPx,
       numberingDefinitions,
@@ -364,6 +361,21 @@ function createSegmentationCallbacks(
       undefined,
       layoutDefaults
     );
+    if (measuredParagraphHeightsPxByNodeIndex) {
+      const nodeIndex = nodeIndexByParagraph.get(paragraph);
+      const measuredHeightPx =
+        nodeIndex === undefined
+          ? undefined
+          : measuredParagraphHeightsPxByNodeIndex[nodeIndex];
+      if (Number.isFinite(measuredHeightPx) && (measuredHeightPx as number) > 0) {
+        // Only trust a measurement that is plausible next to the estimate: a
+        // paragraph measured while clipped/partially laid out reports far less
+        // than it needs, and feeding that back made long documents paginate
+        // 30% shorter (see case 0012).
+        return Math.round(measuredHeightPx as number);
+      }
+    }
+    return estimatePx;
   };
 
   return {
@@ -457,10 +469,20 @@ function paragraphSegmentHeightPx(params: {
   paragraph: ParagraphNode;
   metrics: PaginationSectionMetrics;
   numberingDefinitions?: NumberingDefinitionSet;
+  measuredParagraphHeightsPxByNodeIndex?: Map<number, number>;
   pageConsumedHeightPx: number;
   availableWidthPx?: number;
   layoutDefaults?: DocumentLayoutDefaults;
 }): { heightPx: number; afterSpacingPx: number } {
+  // The segmenter accounting is the placement truth: recomputing the height
+  // here drifts from it (suppressible spacing give-backs) and let tightly
+  // packed split blocks cross the content box (round 239-F).
+  if (params.segment.consumedHeightPx !== undefined && params.segment.consumedHeightPx > 0) {
+    return {
+      heightPx: params.segment.consumedHeightPx,
+      afterSpacingPx: paragraphAfterSpacingPx(params.paragraph, params.layoutDefaults)
+    };
+  }
   const beforeSpacingPx = paragraphBeforeSpacingPx(
     params.paragraph,
     params.layoutDefaults
@@ -494,16 +516,28 @@ function paragraphSegmentHeightPx(params: {
     const bottomSpacingPx =
       lineRange.endLineIndex >= lineRange.totalLineCount ? afterSpacingPx : 0;
 
+    const computedHeightPx =
+      topSpacingPx + lineCount * lineHeightPx + bottomSpacingPx
+    // The segmenter owns placement (including the suppressible bottom
+    // give-back at a page end); the plan frame must respect that placement
+    // so a tightly packed split block never crosses the content box.
+    const availableHeightPx = Math.max(
+      lineHeightPx,
+      (params.metrics.pageContentHeightPx ?? 0) - params.pageConsumedHeightPx,
+    )
     return {
-      heightPx: topSpacingPx + lineCount * lineHeightPx + bottomSpacingPx,
+      heightPx: Math.min(computedHeightPx, availableHeightPx),
       afterSpacingPx: bottomSpacingPx > 0 ? afterSpacingPx : 0
     };
   }
 
+  const measuredHeightPx = params.measuredParagraphHeightsPxByNodeIndex?.get(params.segment.nodeIndex);
   const rawHeightPx = Math.max(
     1,
     Math.round(
-      estimateParagraphHeightPx(
+      measuredHeightPx && measuredHeightPx > 0
+        ? measuredHeightPx
+        : estimateParagraphHeightPx(
         params.paragraph,
         params.availableWidthPx ?? params.metrics.pageContentWidthPx,
         params.numberingDefinitions,
@@ -569,15 +603,13 @@ function tableSegmentHeightPx(params: {
     );
   }
   const rowSlice = params.segment.tableRowSlice;
-  if (rowSlice) {
-    heightPx += Math.round(rowSlice.sliceHeightPx);
-  } else {
-    for (let rowIndex = startRowIndex; rowIndex < endRowIndex; rowIndex += 1) {
-      heightPx += Math.max(
-        DEFAULT_MIN_ROW_HEIGHT_PX,
-        Math.round(rowHeightsPx[rowIndex] ?? DEFAULT_MIN_ROW_HEIGHT_PX)
-      );
-    }
+  for (let rowIndex = startRowIndex; rowIndex < endRowIndex; rowIndex += 1) {
+    heightPx += rowSlice?.rowIndex === rowIndex
+      ? Math.round(rowSlice.sliceHeightPx)
+      : Math.max(
+          DEFAULT_MIN_ROW_HEIGHT_PX,
+          Math.round(rowHeightsPx[rowIndex] ?? DEFAULT_MIN_ROW_HEIGHT_PX)
+        );
   }
 
   return Math.max(DEFAULT_MIN_ROW_HEIGHT_PX, heightPx);
@@ -638,6 +670,7 @@ function projectPageBlocks(params: {
                 numberingDefinitions,
                 pageConsumedHeightPx,
                 availableWidthPx: columnWidthPx,
+              measuredParagraphHeightsPxByNodeIndex: params.measuredParagraphHeightsPxByNodeIndex,
                 layoutDefaults
               });
         blocks.push({
@@ -674,6 +707,7 @@ function projectPageBlocks(params: {
           height: heightPx
         },
         tableRowRange: segment.tableRowRange,
+        tableRowSlice: segment.tableRowSlice,
         columnIndex
       });
       pageConsumedHeightPx += heightPx;
@@ -747,7 +781,7 @@ export function paginateDocumentLayout(
           model.metadata.numberingDefinitions,
           sectionMetrics,
           {
-            allowParagraphLineSplitting: options.allowParagraphLineSplitting ?? false,
+            allowParagraphLineSplitting: options.allowParagraphLineSplitting ?? true,
             suppressSpacingBeforeAfterPageBreak:
               options.suppressSpacingBeforeAfterPageBreak ?? false,
             preferLastRenderedParagraphStartBreaks:
@@ -770,7 +804,8 @@ export function paginateDocumentLayout(
                 ? [...options.pageContentHeightOverridesPx]
                 : measuredPageContentHeightsPx,
             measuredTableRowHeightsByNodeIndex:
-              feedback?.tableRowHeightsPxByNodeIndex
+              feedback?.tableRowHeightsPxByNodeIndex,
+            tableRowOccupiedSpansByNodeIndex: feedback?.tableRowOccupiedSpansByNodeIndex
           }
         );
 

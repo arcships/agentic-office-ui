@@ -107,9 +107,15 @@ function estimateWrappedFloatingImageFootprintPx(
   const distBPx = Math.max(0, Math.round(floating?.distBPx ?? 0));
   const verticalOffsetPx = Math.max(0, Math.round(floating?.yPx ?? 0));
 
+  // `verticalOffsetPx` is the anchor's page-absolute position, not flow space.
+  // Counting it made the height of an image-only anchor paragraph grow with how
+  // far down the page the image sits (a 115 px footer logo anchored near the
+  // bottom measured 1159 px and swallowed the page body). Only paragraphs that
+  // also carry text need the offset for clearance.
+  const flowOffsetPx = isImageOnlyAnchorParagraph ? 0 : verticalOffsetPx
   return Math.max(
     MIN_PARAGRAPH_LINE_HEIGHT_PX,
-    imageHeightPx + distTPx + distBPx + verticalOffsetPx
+    imageHeightPx + distTPx + distBPx + flowOffsetPx
   );
 }
 
@@ -576,9 +582,12 @@ export function estimateTableRowHeightsPx(
       explicitHeightPx,
       pageContentHeightPx
     );
+    // Very long tables used to add 32% on top of the estimate, which pushed whole
+    // rows onto later pages. Measured 39-row tables land within ~1% at 1.08, but
+    // a little extra headroom keeps sliced rows from overflowing the page box.
     const paginationPaddingRatio =
       table.rows.length >= 35
-        ? 1.32
+        ? 1.07
         : table.rows.length >=
           TABLE_ROW_HEIGHT_PAGINATION_ESTIMATE_PADDING_MIN_ROWS
         ? TABLE_ROW_HEIGHT_PAGINATION_ESTIMATE_PADDING_RATIO

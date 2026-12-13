@@ -93,6 +93,8 @@ export interface ParagraphRunRenderOptions {
   resolveBookmarkFieldValue?: (target: string) => string | undefined
   resolveBookmarkPageNumber?: (target: string) => number | undefined
   floatingAnchorOriginCorrectionXPx?: number
+  wrappedImageParagraphPaddingLeftPx?: number
+  wrappedImageBodyWidthPx?: number
   sectionImageInteraction?: ImageRunRenderExtra["sectionImageInteraction"]
   paragraphOriginLeftPx?: number
   paragraphOriginTopPx?: number
@@ -469,6 +471,10 @@ export function renderParagraphRuns(
       ...baseStyle,
       ...(scriptStyle.fontFamily ? { fontFamily: scriptStyle.fontFamily } : {}),
       ...(scriptStyle.fontSize ? { fontSize: scriptStyle.fontSize } : {}),
+      // Round 233-B: a Word-calibrated letter-spacing (0.014 em on YaHei
+      // runs) overshot rendered line counts by ~10% on the wrap ladder —
+      // Chromium's YaHei advance + spacing exceeds Word's calibrated
+      // advance. Reverted pending a per-glyph advance model.
       fontKerning: scriptStyle.fontKerning,
       fontFeatureSettings: scriptStyle.fontFeatureSettings,
     }
@@ -779,6 +785,8 @@ export function renderParagraphRuns(
       resolveStyleRefFieldValue: options?.resolveStyleRefFieldValue,
       floatingPageOriginPx,
       floatingAnchorOriginCorrectionXPx,
+      wrappedImageParagraphPaddingLeftPx: options?.wrappedImageParagraphPaddingLeftPx,
+      wrappedImageBodyWidthPx: options?.wrappedImageBodyWidthPx,
       withinHeaderFooter: options?.withinHeaderFooter,
       headerFooterRegion: options?.headerFooterRegion,
       tableCellLayout: options?.tableCellLayout,

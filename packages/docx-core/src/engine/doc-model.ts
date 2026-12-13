@@ -62,6 +62,31 @@ function attachDocumentNoteProperties(
  * before normalization (both the main-thread and Worker import paths call
  * buildDocModel).
  */
+function attachSectionMarginsFromRawDocument(
+  model: DocModel,
+  pkg: OoxmlPackage,
+): DocModel {
+  const documentXml = pkg.parts.get(DOCUMENT_PART)?.content;
+  if (!documentXml) return model;
+  const sectPrs = [...documentXml.matchAll(/<w:sectPr[\s\S]*?<\/w:sectPr>/g)].map((m) => m[0]);
+  if (sectPrs.length === 0) return model;
+  const pgMarBySect = sectPrs.map((sectPr) => sectPr.match(/<w:pgMar[^>]*>/)?.[0]);
+  console.log("MARGINS-CORRECT", sectPrs.length, (model.metadata.sections ?? []).length, JSON.stringify(pgMarBySect[0]));
+  const metadata = { ...model.metadata };
+  const sections = (metadata.sections ?? []).map((section, index) => {
+    const pg = pgMarBySect[index] ?? pgMarBySect[pgMarBySect.length - 1];
+    if (!pg || !section.sectionPropertiesXml?.includes("<w:pgMar")) return section;
+    if (section.sectionPropertiesXml.includes(pg)) return section;
+    return { ...section, sectionPropertiesXml: section.sectionPropertiesXml.replace(/<w:pgMar[^>]*>/, pg) };
+  });
+  metadata.sections = sections;
+  const lastPg = pgMarBySect[pgMarBySect.length - 1];
+  if (lastPg && metadata.sectionPropertiesXml?.includes("<w:pgMar") && !metadata.sectionPropertiesXml.includes(lastPg)) {
+    metadata.sectionPropertiesXml = metadata.sectionPropertiesXml.replace(/<w:pgMar[^>]*>/, lastPg);
+  }
+  return { ...model, metadata };
+}
+
 function attachDocumentBackground(
   model: DocModel,
   pkg: OoxmlPackage,
@@ -91,8 +116,11 @@ export async function buildDocModel(pkg: OoxmlPackage): Promise<DocModel> {
   return normalizeDocModel(
     attachDocumentDefaults(
       attachDocumentBackground(
-        attachDocumentNoteProperties(
-          enrichDocModelDrawingObjects(model, pkg),
+        attachSectionMarginsFromRawDocument(
+          attachDocumentNoteProperties(
+            enrichDocModelDrawingObjects(model, pkg),
+            pkg,
+          ),
           pkg,
         ),
         pkg,

@@ -45,6 +45,7 @@ import {
 } from "./constants";
 import { twipsToSignedPixels } from "./ooxml-helpers";
 import { cssFontFamily } from "./style-to-css";
+import { gdiAdvanceWidthPx } from "../../viewer/gdi-advances";
 import { fontAdvanceWidthPx } from "../../viewer/font-advances";
 import { fontVerticalMetrics } from "../../viewer/line-metrics";
 import { resolveDocxFontFeatureSettings } from "../../viewer/font-features";
@@ -435,6 +436,14 @@ export function measureTextWidthPx(
 ): number {
   if (!text) {
     return 0;
+  }
+
+  // GDI fast path: use font-file advances for known families (round 245).
+  const gdiFamily = resolveDocxScriptFontFamily(style, "ascii");
+  const gdiSize = style?.fontSizePt;
+  if (gdiFamily && gdiSize) {
+    const gdiWidth = gdiAdvanceWidthPx(gdiFamily, gdiSize, text);
+    if (gdiWidth !== undefined) return gdiWidth;
   }
 
   const segments = segmentTextByDocxScriptFont(text, style);
@@ -860,6 +869,48 @@ export function paragraphNaturalLineHeightPx(
   return Math.max(1, natural);
 }
 
+/**
+ * Single-line height factors measured from the recording Word environment
+ * (16.0.20625, en-US locale on a zh-CN host; see
+ * `output/acceptance/ea-line-calibration/`, round 228). Word derives the line
+ * height from every font slot a paragraph exposes — including the East Asian
+ * slot — and applies the auto multiple linearly. Chromium's canvas metrics
+ * report much smaller boxes for the same CJK faces, so the calibrated factors
+ * must win.
+ */
+const WORD_SINGLE_LINE_EM_BY_FAMILY: Record<string, number> = {
+  calibri: 1.2273,
+  cambria: 1.1591,
+  simsun: 1.2955,
+  dengxian: 1.3636,
+  "microsoft yahei": 1.7143,
+  "microsoft jhenghei": 1.7366,
+  "dfkai-sb": 1.1875,
+  "times new roman": 1.1544,
+  pmingliu: 1.2955,
+  // KaiTi_GB2312 is not installed on the recording host; Word falls back to
+  // Calibri-class metrics for it (measured identical, round 234).
+  "kaiti_gb2312": 1.2273,
+  kaiti: 1.3,
+};
+
+export function wordSingleLineEmForParagraph(
+  paragraph: ParagraphNode
+): number | undefined {
+  const dominant = normalizeFontFamilyToken(
+    paragraphDominantFontFamily(paragraph)
+  );
+  const latinEm = dominant
+    ? WORD_SINGLE_LINE_EM_BY_FAMILY[dominant]
+    : undefined;
+  // The line height follows the face the paragraph's characters actually
+  // render in (the dominant family, which for CJK text is the East Asian
+  // font). A SimSun slot assigned alongside Latin runs does not inflate
+  // pure-Latin lines: CCU_article pins its Word pitch at the Latin factor,
+  // and slot-based rules over-paginated it by 3 pages (round 230).
+  return latinEm ?? undefined;
+}
+
 export function estimateParagraphLineHeightPx(
   paragraph: ParagraphNode,
   docGridLinePitchPx?: number,
@@ -881,8 +932,13 @@ export function estimateParagraphLineHeightPx(
   const defaultLineMultiple = isTableOfContentsParagraph(paragraph)
     ? 1.05
     : DEFAULT_PARAGRAPH_LINE_MULTIPLE;
+  // Word's single spacing is one font line (ascent + descent), not one em: a
+  // 12 pt run needs ~18.4 px, while `baseFontPx * 1` only gives 16 px and makes
+  // every single-spaced paragraph paginate short.
+  const naturalLineHeightPx = paragraphNaturalLineHeightPx(paragraph);
   const normalLineHeightPx = Math.max(
     1,
+    naturalLineHeightPx,
     Math.round(
       baseFontPx *
         calibrateAutoLineSpacingMultiple(
@@ -893,6 +949,12 @@ export function estimateParagraphLineHeightPx(
     )
   );
 
+  const wordSingleLineEm = wordSingleLineEmForParagraph(paragraph);
+  const wordSingleLineHeightPx =
+    wordSingleLineEm === undefined
+      ? 0
+      : Math.max(1, baseFontPx * wordSingleLineEm);
+
   if (lineRule !== "auto" && Number.isFinite(lineTwips)) {
     const explicitLineHeightPx = Math.max(1, twipsToPixels(lineTwips) ?? 1);
     if (lineRule === "exact") {
@@ -901,6 +963,7 @@ export function estimateParagraphLineHeightPx(
 
     return Math.max(
       explicitLineHeightPx,
+      wordSingleLineHeightPx,
       normalLineHeightPx,
       docGridMinimumLineHeightPx ?? 0
     );
@@ -924,7 +987,33 @@ export function estimateParagraphLineHeightPx(
         baseFontFamily,
         singleLineScale
       );
-  const autoLineHeightPx = Math.max(1, Math.round(baseFontPx * multiple));
+  // East Asian "lines" document grids take precedence over the auto multiple:
+  // Word snaps every line up to whole grid rows (nthu_article pitches
+  // quantize to 24 px multiples) instead of multiplying first.
+  if (docGridMinimumLineHeightPx) {
+    const gridSingleLineHeightPx = Math.max(
+      1,
+      naturalLineHeightPx,
+      wordSingleLineHeightPx,
+      Math.round(baseFontPx),
+    );
+    const gridRows = Math.ceil(gridSingleLineHeightPx / docGridMinimumLineHeightPx);
+    const gridLineHeightPx = gridRows * docGridMinimumLineHeightPx;
+    const minimumReadableAutoLineHeightPx = paragraph.style?.numbering
+      ? Math.ceil(baseFontPx)
+      : 0;
+    return Math.max(gridLineHeightPx, minimumReadableAutoLineHeightPx);
+  }
+  const autoLineHeightPx = Math.max(
+    1,
+    naturalLineHeightPx,
+    Math.round(baseFontPx * multiple),
+    // Word applies the auto multiple linearly on top of the calibrated single
+    // line (round 228), which the canvas metrics of the rendered host under-
+    // report for CJK faces. The calibrated factor replaces the blend
+    // calibration — it must pair with the RAW multiple, not the blended one.
+    Math.round(wordSingleLineHeightPx * resolvedAutoMultiple)
+  );
   const minimumReadableAutoLineHeightPx = paragraph.style?.numbering
     ? Math.ceil(baseFontPx)
     : 0;

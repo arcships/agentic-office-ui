@@ -29,9 +29,18 @@ export interface DocumentPageBorders {
   left?: DocumentPageBorderEdge;
 }
 
-export const DEFAULT_DOC_PAGE_WIDTH = 900;
-export const DEFAULT_DOC_PAGE_HEIGHT = 1200;
-export const DEFAULT_DOC_PAGE_MARGIN = 56;
+/**
+ * Word's default page: US Letter at 96 dpi (12240 × 15840 twips). A document
+ * whose section properties omit `w:pgSz` is paginated at this size, matching
+ * the Word environment the fidelity oracle was captured in.
+ */
+export const DEFAULT_DOC_PAGE_WIDTH = 816;
+export const DEFAULT_DOC_PAGE_HEIGHT = 1056;
+/** Word's default margins: 1 in top/bottom, 1.25 in left/right. */
+export const DEFAULT_DOC_PAGE_MARGIN = 96;
+export const DEFAULT_DOC_PAGE_SIDE_MARGIN = 120;
+/** Word's default header/footer distance: 0.5 in. */
+export const DEFAULT_DOC_PAGE_FURNITURE_DISTANCE = 48;
 export const TWIPS_PER_PIXEL = 15;
 
 export const DEFAULT_DOCUMENT_LAYOUT: DocumentLayoutMetrics = {
@@ -39,12 +48,12 @@ export const DEFAULT_DOCUMENT_LAYOUT: DocumentLayoutMetrics = {
   pageHeightPx: DEFAULT_DOC_PAGE_HEIGHT,
   marginsPx: {
     top: DEFAULT_DOC_PAGE_MARGIN,
-    right: DEFAULT_DOC_PAGE_MARGIN,
+    right: DEFAULT_DOC_PAGE_SIDE_MARGIN,
     bottom: DEFAULT_DOC_PAGE_MARGIN,
-    left: DEFAULT_DOC_PAGE_MARGIN
+    left: DEFAULT_DOC_PAGE_SIDE_MARGIN
   },
-  headerDistancePx: DEFAULT_DOC_PAGE_MARGIN,
-  footerDistancePx: DEFAULT_DOC_PAGE_MARGIN,
+  headerDistancePx: DEFAULT_DOC_PAGE_FURNITURE_DISTANCE,
+  footerDistancePx: DEFAULT_DOC_PAGE_FURNITURE_DISTANCE,
   docGridLinePitchPx: undefined
 };
 

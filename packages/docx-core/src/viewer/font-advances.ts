@@ -152,7 +152,14 @@ export function measureCanvasGlyphAdvance(
   const scale = canvasFontAdvanceScale(context, font);
   const originalLetterSpacing = context.letterSpacing;
   const originalWordSpacing = context.wordSpacing;
+  const originalTransform =
+    typeof (context as unknown as CanvasRenderingContext2D).getTransform === "function" ? (context as unknown as CanvasRenderingContext2D).getTransform() : null;
   try {
+    // A leaked zoom/page transform on the shared canvas inflates every
+    // advance (round 240-I2): measure in identity space.
+    if (typeof (context as unknown as CanvasRenderingContext2D).setTransform === "function") {
+      (context as unknown as CanvasRenderingContext2D).setTransform(1, 0, 0, 1, 0, 0);
+    }
     if (typeof originalLetterSpacing === "string") context.letterSpacing = "0px";
     if (typeof originalWordSpacing === "string") context.wordSpacing = "0px";
     return context.measureText(text).width * scale;
@@ -162,6 +169,16 @@ export function measureCanvasGlyphAdvance(
     }
     if (typeof originalWordSpacing === "string") {
       context.wordSpacing = originalWordSpacing;
+    }
+    if (originalTransform && typeof (context as unknown as CanvasRenderingContext2D).setTransform === "function") {
+      (context as unknown as CanvasRenderingContext2D).setTransform(
+        originalTransform.a,
+        originalTransform.b,
+        originalTransform.c,
+        originalTransform.d,
+        originalTransform.e,
+        originalTransform.f,
+      );
     }
   }
 }

@@ -11,6 +11,7 @@ import type {
   DocModel,
   DocNode,
   DocxThemeFonts,
+  NoteReference,
   NumberingDefinitionSet,
   NumberingLevelDefinition,
   ParagraphAlignment,
@@ -31,6 +32,8 @@ import {
   xmlAttribute
 } from "./text-typography";
 import { parseParagraphAutoSpacing } from "./document-defaults";
+
+import { parseXmlElements, xmlElementAttribute } from "./xml-elements";
 
 function packagePartContent(
   pkg: OoxmlPackage,
@@ -117,6 +120,65 @@ function applyMissingRunStyle(
   if (Object.keys(next).length > 0) {
     run.style = next;
   }
+}
+
+// Recover omitted characters only where the source run owns an unambiguous
+// model run. Leave mixed content and paragraph-relative comment offsets alone.
+function restoreNonbreakingHyphens(paragraph: ParagraphNode, sourceXml: string): void {
+  if (!sourceXml.includes("<w:noBreakHyphen") || paragraph.commentRanges?.length || paragraph.paragraphMarkDeleted) return;
+  const [source, ...extra] = parseXmlElements(sourceXml);
+  if (extra.length || source?.name !== "w:p") return;
+  const projected: { plain: string; restored: string; note?: NoteReference }[] = [];
+  for (const child of source.children) {
+    if (child.name === "w:pPr") continue;
+    if (child.name !== "w:r") return;
+    const content = child.children.filter((token) => token.name !== "w:rPr");
+    const [first] = content;
+    if (content.length === 1 && first.selfClosing &&
+        (first.name === "w:footnoteReference" || first.name === "w:endnoteReference")) {
+      const sourceId = xmlElementAttribute(first, "w:id");
+      if (!sourceId || !/^-?[0-9]+$/.test(sourceId)) return;
+      const id = Number(sourceId);
+      if (!Number.isSafeInteger(id)) return;
+      const kind = first.name === "w:footnoteReference" ? "footnote" : "endnote";
+      projected.push({ plain: "", restored: "", note: { kind, id } });
+      continue;
+    }
+    let plain = "";
+    let restored = "";
+    for (const token of content) {
+      if (token.name === "w:noBreakHyphen" && token.selfClosing) {
+        restored += "\u2011";
+        continue;
+      }
+      if (token.selfClosing && (token.name === "w:tab" || token.name === "w:br" || token.name === "w:cr")) {
+        // WASM emits these controls as standalone runs, even inside a text run.
+        if (plain !== restored) return;
+        if (plain) projected.push({ plain, restored });
+        const control = token.name === "w:tab" ? String.fromCharCode(9) : String.fromCharCode(10);
+        projected.push({ plain: control, restored: control });
+        plain = restored = "";
+        continue;
+      }
+      if (token.name !== "w:t" || token.children.length) return;
+      const text = decodeXmlText(token.text);
+      plain += text;
+      restored += text;
+    }
+    if (!plain && restored) return;
+    if (plain) projected.push({ plain, restored });
+  }
+
+  const runs: TextRunNode[] = [];
+  for (const child of paragraph.children) {
+    if (child.type !== "text" || child.link) return;
+    if (child.text || child.noteReference) runs.push(child);
+  }
+  if (runs.length !== projected.length || runs.some((run, i) => {
+    const { plain, note } = projected[i];
+    return run.text !== plain || run.noteReference?.kind !== note?.kind || run.noteReference?.id !== note?.id;
+  })) return;
+  for (let i = 0; i < runs.length; i += 1) runs[i].text = projected[i].restored;
 }
 
 function runTextFromXml(runXml: string): string {
@@ -215,6 +277,7 @@ function enrichParagraph(
     applyParagraphAutoSpacing(paragraph, pPrXml);
   }
 
+  restoreNonbreakingHyphens(paragraph, sourceXml);
   enrichParagraphRuns(paragraph, themeFonts);
 }
 

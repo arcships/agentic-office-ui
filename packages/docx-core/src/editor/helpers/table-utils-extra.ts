@@ -548,10 +548,9 @@ export function resolveCollapsedTableHorizontalOuterBleedPx(
     });
   });
 
-  return Math.max(
-    0,
-    Math.ceil((maxLeftBorderWidthPx + maxRightBorderWidthPx) / 2)
-  );
+  // Reserve each outer half separately: two opposing 1px strokes can
+  // extend the browser's collapsed table by 2px, not just 1px.
+  return Math.ceil(maxLeftBorderWidthPx / 2) + Math.ceil(maxRightBorderWidthPx / 2);
 }
 
 export function resolveTableCellDiagonalOverlayCss(

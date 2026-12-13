@@ -112,7 +112,7 @@ export const DEFAULT_WORD_HEADING_RUN_STYLES: Record<
 
 export const DOC_PAGE_BREAK_GAP = 28;
 export const PAGE_OVERFLOW_TOLERANCE_PX = 2;
-export const DEFAULT_PARAGRAPH_FONT_SIZE_PT = 11;
+export const DEFAULT_PARAGRAPH_FONT_SIZE_PT = 10;
 export const SCRIPT_FONT_SCALE = 0.65;
 // Word defaults to single line spacing unless the document/style overrides it.
 export const DEFAULT_PARAGRAPH_LINE_MULTIPLE = 1;

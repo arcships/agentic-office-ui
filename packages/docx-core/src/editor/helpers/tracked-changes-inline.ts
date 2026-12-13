@@ -161,6 +161,21 @@ export function mapVisibleUnitsToParagraphChildren(
     | undefined;
 
   for (const unit of units) {
+    // A `w:tab` the model did not keep as its own child (numbering/indented
+    // paragraphs often drop the leading tab) must not consume a child slot:
+    // one skipped tab would shift every later unit by one and leave *every*
+    // tracked range unanchored. See case 4607.
+    if (
+      !pendingMergedChild &&
+      unit.kind === "tab" &&
+      childIndex < children.length
+    ) {
+      const currentChild = children[childIndex];
+      if (!unitMatchesChild(unit, currentChild)) {
+        continue;
+      }
+    }
+
     if (pendingMergedChild) {
       if (
         isTextLikeUnit(unit) &&

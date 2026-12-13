@@ -16,6 +16,7 @@ import {
   defaultColumnWidthsPx,
   fitColumnWidthsToWidth,
   normalizeColumnWidthsPx,
+  resolveTableSeparateBorderSpacingPx,
   tableColumnCount,
 } from "./table-utils";
 import { resolveCollapsedTableHorizontalOuterBleedPx } from "./table-utils-extra";
@@ -26,7 +27,7 @@ export interface TableRenderMetricsPx {
   columnCount: number;
   /** Table width from tblW or, without one, the sum of the column widths. */
   rawTableWidthPx: number;
-  /** Table width after clamping to the available content width. */
+  /** Grid width after clamping, excluding outer border bleed and inter-cell gaps. */
   tableWidthPx: number;
   /** Column widths derived from tblGrid/tcW before fitting to the table width. */
   rawColumnWidthsPx: number[];
@@ -53,11 +54,15 @@ export function resolveTableRenderMetricsPx(
 
   const collapsedHorizontalBorderBleedPx =
     resolveCollapsedTableHorizontalOuterBleedPx(table, columnCount);
+  // CSS separate borders add a gap between columns and at both outer edges.
+  const horizontalSpacingPx =
+    resolveTableSeparateBorderSpacingPx(table) * (columnCount + 1);
   const availableWidthPx =
     Number.isFinite(maxAvailableWidthPx) && (maxAvailableWidthPx as number) > 0
       ? Math.max(
           MIN_TABLE_RENDER_WIDTH_PX,
-          (maxAvailableWidthPx as number) - collapsedHorizontalBorderBleedPx
+          (maxAvailableWidthPx as number) -
+            collapsedHorizontalBorderBleedPx - horizontalSpacingPx
         )
       : undefined;
 

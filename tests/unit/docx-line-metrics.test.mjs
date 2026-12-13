@@ -29,6 +29,7 @@ const originalOffscreenCanvas = globalThis.OffscreenCanvas;
 // "widthOnly" models a host that can measure advances but not font boxes, which
 // is the branch a canvas-less host takes as well.
 let canvasMetricsMode = "fontBoundingBox";
+let nbspAdvanceEm = 0.5;
 
 globalThis.OffscreenCanvas = class {
   constructor(width, height) {
@@ -42,7 +43,7 @@ globalThis.OffscreenCanvas = class {
         const fontSizePx = Number.parseFloat(
           /(\d+(?:\.\d+)?)px/.exec(this.font)?.[1] ?? "12"
         );
-        const result = { width: text.length * fontSizePx * 0.5 };
+        const result = { width: text.length * fontSizePx * (/^ +$/.test(text) ? nbspAdvanceEm : 0.5) };
         if (canvasMetricsMode === "fontBoundingBox") {
           result.fontBoundingBoxAscent = fontSizePx * CALIBRI_ASCENT_EM;
           result.fontBoundingBoxDescent = fontSizePx * CALIBRI_DESCENT_EM;
@@ -405,8 +406,8 @@ test("line fragments record the baseline of their own font", () => {
   assert.equal(layout.hasCustomVerticalMetrics, false);
   assert.equal(
     line.metrics.heightPx,
-    lineHeightPx,
-    "plain text keeps the paragraph line height (no line growth)"
+    Math.ceil(lineHeightPx),
+    "plain text keeps the paragraph line height (no line growth, rounded to whole px)"
   );
   assert.equal(
     line.baselineYPx,
@@ -542,8 +543,8 @@ test("a larger run grows its line; a uniform paragraph keeps the paragraph line 
   const uniformLineHeightPx = core.estimateParagraphLineHeightPx(uniform);
   assert.equal(
     core.estimateParagraphHeightPx(uniform, 480),
-    uniformLineHeightPx,
-    "plain text keeps lineHeight * lineCount"
+    Math.ceil(uniformLineHeightPx),
+    "plain text keeps lineHeight * lineCount (rounded to whole px)"
   );
   assert.equal(
     core.resolveParagraphLineMetrics(uniform, {
@@ -566,7 +567,7 @@ test("a superscribed run records its baseline shift without growing the line", (
   const line = layout.lines[0];
 
   assert.equal(layout.hasCustomVerticalMetrics, false, "Word keeps the line box");
-  assert.equal(line.metrics.heightPx, lineHeightPx);
+  assert.equal(line.metrics.heightPx, Math.ceil(lineHeightPx));
   const scriptFragment = line.fragments[1];
   assert.ok(scriptFragment, "the superscript fragment is laid out");
   assert.equal(
@@ -717,4 +718,27 @@ test("selection geometry follows the per-line box instead of one fixed line heig
   const sliced = core.sliceLayoutToLineRange(layout, 0, 1);
   assert.equal(sliced.height, line.metrics.heightPx);
   assert.equal(sliced.lineMetrics[0].heightPx, line.metrics.heightPx);
+});
+
+
+test("font invalidation rebuilds inline image Pretext source with new advances", () => {
+  const target = acceptImageParagraph();
+  core.invalidateTextMeasurements();
+  try {
+    const before = core.buildParagraphPretextLayoutSource(target);
+    const image = (source) => source.runs.find((run) => run.kind === "image");
+    assert.ok(image(before).text.length > 1);
+    assert.equal(core.buildParagraphPretextLayoutSource(target), before);
+
+    nbspAdvanceEm = 1;
+    core.invalidateTextMeasurements();
+    const after = core.buildParagraphPretextLayoutSource(target);
+    const fresh = core.buildParagraphPretextLayoutSource({ ...target });
+    assert.notEqual(after, before);
+    assert.ok(image(after).text.length < image(before).text.length);
+    assert.equal(after.text, fresh.text);
+  } finally {
+    nbspAdvanceEm = 0.5;
+    core.invalidateTextMeasurements();
+  }
 });

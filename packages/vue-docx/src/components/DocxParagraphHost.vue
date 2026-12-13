@@ -29,7 +29,7 @@
     @compositionstart="onCompositionStart"
     @compositionend="onCompositionEnd"
     @paste="onPaste"
-    v-html="displayHtml"
+    v-html="visibleHtml"
   />
   <div
     v-else
@@ -70,7 +70,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onBeforeUnmount, onMounted, onUnmounted } from "vue"
+import { ref, computed, inject, watch, nextTick, onBeforeUnmount, onMounted, onUnmounted } from "vue"
 import type {
   DocxFloatingPageOriginPx,
   DocxEditorController,
@@ -87,6 +87,7 @@ import {
   paragraphText,
   paragraphIsList,
   paragraphTypographyStyle,
+  estimateParagraphLineHeightPx,
   findDocumentSectionNodes,
   reviewDisplayParagraph,
 } from "@arcships/docx-core"
@@ -94,6 +95,8 @@ import { renderParagraphRuns, type ParagraphRunRenderOptions } from "../render/p
 import { useDocxMessages } from "../i18n"
 import { paragraphStyleToCss } from "../render/paragraph-style"
 import { renderStaticHtml } from "../render/static-html"
+import { renderParagraphRepairWindow } from "../render/paragraph-repair-window"
+import { paragraphRepairWindowKey } from "../composables/paragraph-repair-window-context"
 import {
   restoreDomSelectionFromTextRange,
   syncDomSelectionToEditor,
@@ -146,6 +149,7 @@ const props = withDefaults(
     autoSpacingAfterPx?: number
     /** Document `w:defaultTabStop` in CSS pixels; 48px (Word) when omitted. */
     defaultTabStopPx?: number
+    docGridLinePitchPx?: number
     showTrackedChanges?: boolean
     /** `inline`, `balloons` or `none`; omitted keeps historical inline markup. */
     revisionDisplay?: DocxRevisionDisplay
@@ -178,6 +182,7 @@ const props = withDefaults(
      * The host clips overflow and offsets the content so the slice starts at
      * its own top edge. Ignored while editing.
      */
+    wrappedImageBodyWidthPx?: number
     lineRange?: {
       startLineIndex: number
       endLineIndex: number
@@ -188,6 +193,8 @@ const props = withDefaults(
     onInternalLinkClick?: (bookmarkName: string) => void
     /** Transient highlight after the viewer revealed this bookmark target. */
     bookmarkTarget?: boolean
+    /** Computed TOC entries for a result-less TOC field in this paragraph. */
+    tocEntries?: { text: string; level: number; page: number }[]
   }>(),
   {
     editable: false,
@@ -196,6 +203,25 @@ const props = withDefaults(
     revisionDisplay: "inline" as DocxRevisionDisplay,
   }
 )
+
+const tocEntriesForFieldRaw = inject("docx-toc-entries", undefined) as unknown as { value?: { text: string; level: number; page: number }[] } | undefined
+const tocEntriesForField = computed(() => tocEntriesForFieldRaw?.value ?? [])
+
+function renderTocEntriesHtml(entries: { text: string; level: number; page: number }[]): string {
+  const escapeToc = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  return entries.map((entry) => {
+    const indent = (entry.level - 1) * 24
+    const style = `display:flex;align-items:baseline;margin:0;padding-left:${indent}px`
+    const leader = `<span style="flex:1 1 auto;min-width:24px;border-bottom:1px dotted currentColor;transform:translateY(-4px)"></span>`
+    return `<div style="${style}"><span>${escapeToc(entry.text)}</span>${leader}<span>${entry.page}</span></div>`
+  }).join("")
+}
+
+function isResultlessTocFieldParagraph(paragraph: ParagraphNode): boolean {
+  const xml = paragraph.sourceXml ?? "";
+  if (!xml.includes("<w:instrText") || !/TOC /.test(xml)) return false;
+  return paragraph.children.every((child) => child.type !== "text" || (child.text ?? "").trim() === "");
+}
 
 const emit = defineEmits<{
   textInput: [nodeIndex: number, text: string]
@@ -324,6 +350,16 @@ const isActiveParagraph = computed(() => {
 
 
 const m = useDocxMessages()
+const readRepairWindow = inject(paragraphRepairWindowKey, undefined)
+const repairWindow = computed(() => {
+  if (!readRepairWindow || props.editable || props.withinHeaderFooter || !props.lineRange) return undefined
+  const start = props.lineRange.startLineIndex
+  const window = readRepairWindow(props.paragraphIndex, start)
+  if (!window) return undefined
+  const style = renderParagraphRepairWindow("", window, start, window.phase)
+  return style && { window, start, style }
+})
+
 const paragraphStyle = computed<Record<string, any>>(() => {
   const resolved: Record<string, any> = {
     "--docx-editor-placeholder": m.value.docx.editor.placeholder,
@@ -337,6 +373,14 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     // Keep the shared paragraph typography (alignment/direction) too.
     ...paragraphTypographyStyle(props.paragraph.style),
   }
+  // Word sizes every line from its calibrated font metrics and applies the
+  // auto multiple linearly (round 228 calibration). The browser's `normal`
+  // under-reports CJK faces, so an explicit value is required in all rules.
+  const paragraphLineHeightPx = estimateParagraphLineHeightPx(
+    props.paragraph,
+    props.docGridLinePitchPx
+  )
+  resolved.lineHeight = `${Math.max(1, paragraphLineHeightPx).toFixed(2)}px`
   // A floating image that outlives this paragraph is cleared by pushing the next
   // paragraph below it; the paragraph's own spacing-before still applies.
   const wrapClearanceTopPx = Math.max(0, Math.round(props.wrapClearanceTopPx ?? 0))
@@ -376,6 +420,11 @@ const paragraphStyle = computed<Record<string, any>>(() => {
       sliceLineCount * lineHeightPx + topSpacingPx + bottomSpacingPx
     )}px`
     resolved.overflow = props.editable ? "clip" : "hidden"
+    const repair = repairWindow.value
+    if (repair) {
+      resolved.height = repair.style.height
+      if (repair.style.marginTop !== undefined) resolved.marginTop = repair.style.marginTop
+    }
   }
 
   return resolved
@@ -421,8 +470,28 @@ function sectionStoryParagraphText(): string | undefined {
     : undefined
 }
 
+const visibleHtml = computed(() => {
+  const html = displayHtml.value
+  const repair = repairWindow.value
+  return repair ? renderParagraphRepairWindow(html, repair.window, repair.start, repair.window.phase)?.html ?? html : html
+})
+
 const displayHtml = computed(() => {
+  if (tocEntriesForField.value.length && isResultlessTocFieldParagraph(props.paragraph)) {
+    return renderTocEntriesHtml(tocEntriesForField.value);
+  }
+  // A result-less TOC field renders the computed entries (heading text +
+  // dotted leader + page number) instead of the empty field runs.
+  if (props.tocEntries?.length && isResultlessTocFieldParagraph(props.paragraph)) {
+    const escapeTocText = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    return props.tocEntries.map((entry) => {
+      const indentPx = (entry.level - 1) * 24;
+      return `<div style="display:flex;align-items:baseline;margin:0 0 ${indentPx}px;padding-left:${indentPx}px"><span>${escapeTocText(entry.text)}</span><span style="flex:1 1 auto;min-width:24px;border-bottom:1px dotted currentColor;transform:translateY(-3px)"></span><span>${entry.page}</span></div>`;
+    }).join("");
+  }
   const theme = props.documentTheme
+  const paddingLeft = String(paragraphStyle.value.paddingLeft ?? "0")
+  const paddingLeftPx = (Number.parseFloat(paddingLeft) || 0) * (paddingLeft.endsWith("pt") ? 4 / 3 : 1)
   const runOptions: ParagraphRunRenderOptions = {
     showTrackedChanges: props.showTrackedChanges,
     revisionDisplay: effectiveRevisionDisplay.value,
@@ -444,6 +513,8 @@ const displayHtml = computed(() => {
     resolveBookmarkPageNumber: props.resolveBookmarkPageNumber,
     skipFloatingImages: props.editable,
     renderWrappedFloatingImages: props.editable,
+    wrappedImageParagraphPaddingLeftPx: paddingLeftPx,
+    wrappedImageBodyWidthPx: props.lineRange ? undefined : props.wrappedImageBodyWidthPx,
     noteMarkerLabels: props.noteMarkerLabels,
     skipImageChildIndexes: props.skipImageChildIndexes,
     imageAltText: m.value.docx.image.alt,
@@ -1106,7 +1177,7 @@ function emitMeasuredHeight(): void {
 }
 
 watch(
-  () => displayHtml.value,
+  [displayHtml, () => paragraphStyle.value.marginTop, () => paragraphStyle.value.marginBottom],
   () => { void nextTick(emitMeasuredHeight) },
   { flush: "post" }
 )

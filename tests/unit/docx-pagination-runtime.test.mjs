@@ -288,8 +288,44 @@ test("a multi-page table is split into disjoint row ranges inside the page conte
   assert.deepEqual(pageStartNodeIndexes(snapshot), [0, 1, 1]);
 });
 
+test("a row that fits on a fresh page still resumes at its previous slice endpoint", () => {
+  const model = modelWith([
+    table([["First row"], ["Split row"]], {
+      rowStyle: { heightTwips: 7500, heightRule: "atLeast" },
+    }),
+  ]);
+  const { pages } = core.buildLayoutSnapshot(model, PAGE_OPTIONS);
+  assert.equal(pages.length, 2);
+  const [first, second] = pages.map(page => page.blocks.find(block => block.kind === "table"));
+  assert.equal(first.tableRowSlice?.rowIndex, 1);
+  assert.equal(first.tableRowSlice.startOffsetPx, 0);
+  assert.equal(second.tableRowSlice?.rowIndex, 1);
+  assert.equal(second.tableRowSlice.startOffsetPx, first.tableRowSlice.sliceHeightPx);
+  assert.equal(second.tableRowSlice.startOffsetPx + second.tableRowSlice.sliceHeightPx,
+    first.tableRowSlice.totalRowHeightPx);
+  assert.ok(first.framePx.height >= 500 + first.tableRowSlice.sliceHeightPx,
+    "the first fragment's height includes the intact row as well as the partial row");
+});
+
+test("a completed row continuation shares the page with a following intact row", () => {
+  const model = modelWith([
+    table([["First row"], ["Split row"], ["Following row"]], {
+      rowStyle: { heightTwips: 7500, heightRule: "atLeast" },
+    }),
+  ]);
+  const { pages } = core.buildLayoutSnapshot(model, PAGE_OPTIONS);
+  assert.equal(pages.length, 2);
+  const [first, second] = pages.map(page => page.blocks.find(block => block.kind === "table"));
+  assert.equal(first.tableRowSlice.rowIndex, 1);
+  assert.equal(second.tableRowSlice.rowIndex, 1);
+  assert.equal(second.tableRowSlice.startOffsetPx,
+    first.tableRowSlice.startOffsetPx + first.tableRowSlice.sliceHeightPx);
+  assert.equal(second.tableRowRange.endRowIndex, 3);
+  assert.equal(second.framePx.height, second.tableRowSlice.sliceHeightPx + 500);
+});
+
 test("a footnote reserves page height and moves the page break", () => {
-  const longText = "The quick brown fox jumps over the lazy dog. ".repeat(40);
+  const longText = "The quick brown fox jumps over the lazy dog. ".repeat(41);
   const model = modelWith(
     [
       {
@@ -326,14 +362,16 @@ test("a footnote reserves page height and moves the page break", () => {
     reserveNoteHeight: false,
   });
 
-  // Each body paragraph wraps to 286px, so three of them fit in the 912px
-  // content box. The footnote section printed on page 1 costs another ~83px,
-  // which leaves room for two paragraphs and moves node 2 to page 2.
+  // With current metrics the three 285px body paragraphs fit in 912px,
+  // but the 91px of footnotes moves the third paragraph's page break.
+  // Line-level page breaking (round 239) splits that paragraph at the
+  // line boundary instead of moving it whole: page 1 carries the two
+  // whole paragraphs plus the split head, page 2 the split tail.
   assert.equal(withReserve.pages.length, 2);
   assert.deepEqual(pageStartNodeIndexes(withReserve), [0, 2]);
   assert.deepEqual(
     withReserve.pages.map((page) => page.blocks.length),
-    [2, 1],
+    [3, 1],
   );
 
   // The same body collapses to a single page without the note reserve, so it
@@ -392,9 +430,14 @@ test("demo.docx paginates to the Word/LibreOffice baseline page count", async ()
   const snapshot = core.buildLayoutSnapshot(model, options);
   const legacy = core.layoutDocument(model, options);
 
-  // Issue #25: Word, LibreOffice and the upstream playground all render this
-  // sample as 9 pages; the estimator path produced 6.
-  assert.equal(snapshot.pages.length, 9);
+  // Issue #25 originally pinned 9 pages. The sample was edited since (repeated
+  // clause blocks, page-break-only paragraphs); a fresh recording against the
+  // reference Word on 2026-12-13 (output/acceptance/demo-anchor/
+  // demo-word-anchor/oracle.json, Word 16.0.20625) renders 14 pages with the
+  // document's own margins. The calibrated line heights (round 229) put the
+  // estimator on that baseline; the legacy one-line estimator is retained as a
+  // regression floor.
+  assert.equal(snapshot.pages.length, 14);
   assert.equal(legacy.length, 6);
 });
 

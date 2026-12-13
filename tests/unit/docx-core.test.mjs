@@ -1051,10 +1051,10 @@ test("DOCX layout snapshot inherits header/footer pagination reserves", () => {
   );
   const snapshot = core.buildLayoutSnapshot(model, furnitureLayoutOptions);
   const firstBlock = snapshot.pages[0].blocks[0];
-  assert.equal(firstBlock.framePx.y, 124);
+  assert.equal(firstBlock.framePx.y, 132);
   const resolved = core.resolveDocumentForLayout(model, furnitureLayoutOptions);
-  assert.equal(resolved.layout.contentBoxPx.y, 124);
-  assert.equal(resolved.layout.contentBoxPx.height, 1028);
+  assert.equal(resolved.layout.contentBoxPx.y, 132);
+  assert.equal(resolved.layout.contentBoxPx.height, 876);
 
   const baseline = core.buildLayoutSnapshot(
     furnitureModel(),
@@ -1090,7 +1090,7 @@ test("DOCX pagination reserves footnote and endnote height", () => {
     nodes: [
       noteReference,
       endnoteReference,
-      ...Array.from({ length: 79 }, (_, index) =>
+      ...Array.from({ length: 120 }, (_, index) =>
         furnitureParagraph(`body ${index}`),
       ),
     ],

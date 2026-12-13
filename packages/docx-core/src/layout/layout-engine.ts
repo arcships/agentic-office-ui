@@ -395,6 +395,13 @@ function estimatePageFurnitureSectionHeightPx(
             options.minLineHeight
           )
         : tableToLayout(node, "page-furniture", 0, 0, availableWidthPx, options);
+    if ((globalThis as any).__PAG_DEBUG__) {
+      console.log(
+        "[fur] " + node.type +
+        " h=" + Math.round(block.height) +
+        " runs=" + (node.type === "paragraph" ? (node.children ?? []).length : "-")
+      )
+    }
     return sum + block.height;
   }, 0);
 

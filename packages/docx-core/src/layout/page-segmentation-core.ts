@@ -13,6 +13,8 @@ import {
   paragraphLastRenderedPageBreakPosition,
   paragraphLastRenderedPageBreakTextOffset,
   paragraphStartsWithLastRenderedPageBreak,
+  paragraphExplicitPageBreakStartsNextNode,
+  paragraphHasNoVisibleContent,
   paragraphHasPageBreakBefore,
   resolveDocumentSectionsFromMetadata,
   resolvePaginationSectionMetricsIndexForNodeIndex,
@@ -74,6 +76,7 @@ export interface ParagraphLineRange {
 
 export interface DocumentPageNodeSegment {
   nodeIndex: number;
+  consumedHeightPx?: number;
   tableRowRange?: TableRowRange;
   tableRowSlice?: TableRowSlice;
   paragraphLineRange?: ParagraphLineRange;
@@ -122,6 +125,7 @@ export interface PageSegmentationCallbacks extends PageSegmentationTableCallback
 export interface DocumentPageSegmentationOptions extends OverflowBreakCollectionOptions {
   allowParagraphLineSplitting?: boolean;
   measuredTableRowHeightsByNodeIndex?: Record<number, number[]>;
+  tableRowOccupiedSpansByNodeIndex?: Record<number, Record<number, [number, number][]>>;
   measuredPageContentHeightsPxByPageIndex?: number[];
   minParagraphLineHeightPx?: number;
   preferLastRenderedParagraphStartBreaks?: boolean;
@@ -280,8 +284,11 @@ function resolveParagraphForcedPageBreakLineIndexes(params: {
     }
   };
 
+  const pageStartsAtNextNode = paragraphExplicitPageBreakStartsNextNode(paragraph);
   collectParagraphExplicitPageBreakOffsets(paragraph).forEach((textOffset) => {
-    if (textOffset <= 0 || textOffset >= textLength) {
+    // A break-only paragraph is handled by the node-level page start; a line
+    // split on top of it would put the following node a page too far.
+    if (pageStartsAtNextNode || textOffset <= 0 || textOffset >= textLength) {
       return;
     }
     addBreakLineIndex(
@@ -330,6 +337,15 @@ function tableHeaderRowCount(table: TableNode): number {
   }
   return headerRowCount;
 }
+
+/** A sliced row renders ~2px taller than its clipped content (table borders). */
+const ROW_SLICE_BORDER_RESERVE_PX = 2;
+/**
+ * A table's bottom border/margin bleeds ~10px past the page body box, so a body
+ * packed to the exact geometry always reports that much scroll overflow. Reserve
+ * it when laying rows out.
+ */
+const TABLE_BOTTOM_BLEED_PX = 10;
 
 function tableRowCanSplitAcrossPages(row: TableNode["rows"][number]): boolean {
   return row.style?.cantSplit !== true && row.style?.heightRule !== "exact";
@@ -492,7 +508,7 @@ export function buildDocumentPageNodeSegments(
   let currentPageIndex = 0;
   const startNextPage = (): void => {
     if (currentPageSegments.length > 0) {
-      pages.push(currentPageSegments);
+      pages.push(currentPageSegments)
     }
     currentPageSegments = [];
     currentPageIndex = pages.length;
@@ -532,7 +548,23 @@ export function buildDocumentPageNodeSegments(
     );
     const nodeMetrics = metricsBySection[currentMetricsIndex] ?? fallbackMetrics;
 
-    if (hardBreakStartNodeIndexes.has(nodeIndex) && currentPageSegments.length > 0) {
+    // Word ignores a page break at the top of a page. A break-only paragraph
+    // that overflowed onto a fresh page must not push the next node onto yet
+    // another page (demo.docx: two such paragraphs otherwise add a blank page).
+    const breakAtTopOfPage =
+      currentPageSegments.length === 1 &&
+      currentPageSegments[0].nodeIndex === nodeIndex - 1 &&
+      model.nodes[nodeIndex - 1]?.type === "paragraph" &&
+      paragraphExplicitPageBreakStartsNextNode(
+        model.nodes[nodeIndex - 1] as ParagraphNode
+      ) &&
+      paragraphHasNoVisibleContent(model.nodes[nodeIndex - 1] as ParagraphNode);
+
+    if (
+      hardBreakStartNodeIndexes.has(nodeIndex) &&
+      currentPageSegments.length > 0 &&
+      !breakAtTopOfPage
+    ) {
       startNextPageForSection(sectionStartPageParityByNodeIndex.get(nodeIndex));
       pageConsumedHeightPx = 0;
       currentPageContentHeightPx = resolvePageContentHeightPx(
@@ -597,6 +629,13 @@ export function buildDocumentPageNodeSegments(
           1
         )
       );
+      if ((globalThis as any).__PAG_DEBUG__ && nodeIndex < 8) {
+        console.log(
+          "[pe] idx=" + nodeIndex +
+          " est=" + Math.round(rawNodeHeightPx) +
+          " len=" + String((node as any).children?.map((c: any) => c.text ?? "").join("") ?? "").length
+        )
+      }
       const paragraphTooTallForSinglePage =
         rawNodeHeightPx > nodeMetrics.pageContentHeightPx + pageOverflowTolerancePx;
       const keepLinesOverflowSplit =
@@ -665,7 +704,8 @@ export function buildDocumentPageNodeSegments(
         lineCount: paragraphLineCount,
         availableWidthPx: nodeMetrics.pageContentWidthPx,
         numberingDefinitions,
-        preferLastRenderedPageBreakHints: preferLastRenderedParagraphStartBreaks,
+        preferLastRenderedPageBreakHints:
+          preferLastRenderedParagraphStartBreaks && allowParagraphLineSplitting,
         resolveLastRenderedPageBreakLineIndex:
           options?.paragraphLastRenderedPageBreakLineIndex
       });
@@ -760,8 +800,11 @@ export function buildDocumentPageNodeSegments(
             nextForcedBreakLineIndex === undefined &&
             allRemainingHeightPx + allRemainingSegmentReservePx <= remainingHeightPx
           ) {
+            if (nodeIndex === undefined) console.log(803, pageConsumedHeightPx, lineCursor);
+
             currentPageSegments.push({
               nodeIndex,
+              consumedHeightPx: allRemainingHeightPx,
               paragraphLineRange: {
                 startLineIndex: lineCursor,
                 endLineIndex: paragraphLineCount,
@@ -885,8 +928,11 @@ export function buildDocumentPageNodeSegments(
               nextForcedBreakLineIndex ?? paragraphLineCount
             );
           }
+          if (nodeIndex === undefined) console.log(929, pageConsumedHeightPx, lineCursor);
+
           currentPageSegments.push({
             nodeIndex,
+            consumedHeightPx: topSpacingPx + segmentConsumedHeightPx(lineCursor, segmentEndLineIndex),
             paragraphLineRange: {
               startLineIndex: lineCursor,
               endLineIndex: segmentEndLineIndex,
@@ -997,7 +1043,7 @@ export function buildDocumentPageNodeSegments(
       if (pageConsumedHeightPx === 0 && keepNextChainEndNodeIndex > nodeIndex) {
         committedKeepNextChainEndNodeIndex = keepNextChainEndNodeIndex;
       }
-      currentPageSegments.push({ nodeIndex });
+      currentPageSegments.push({ nodeIndex, consumedHeightPx: consumedNodeHeightPx });
       pageConsumedHeightPx += resolveParagraphConsumedHeightPx(
         rawNodeHeightPx,
         paragraphBeforeSpacingPx(node, layoutDefaults),
@@ -1006,13 +1052,7 @@ export function buildDocumentPageNodeSegments(
       continue;
     }
 
-    const measuredRowHeightsPx = normalizedMeasuredTableRowHeights(
-      options?.measuredTableRowHeightsByNodeIndex?.[nodeIndex],
-      node.rows.length,
-      minParagraphLineHeightPx
-    );
-    const estimatedRowHeightsPx =
-      measuredRowHeightsPx ??
+    const estimatedBaseRowHeightsPx =
       estimatedRowHeightsByTableNodeIndex.get(nodeIndex) ??
       callbacks.estimateTableRowHeightsPx(
         node,
@@ -1020,9 +1060,31 @@ export function buildDocumentPageNodeSegments(
         numberingDefinitions,
         nodeMetrics.docGridLinePitchPx
       );
-    if (!measuredRowHeightsPx && !estimatedRowHeightsByTableNodeIndex.has(nodeIndex)) {
-      estimatedRowHeightsByTableNodeIndex.set(nodeIndex, estimatedRowHeightsPx);
+    if (!estimatedRowHeightsByTableNodeIndex.has(nodeIndex)) {
+      estimatedRowHeightsByTableNodeIndex.set(nodeIndex, estimatedBaseRowHeightsPx);
     }
+
+    const measuredRowHeightsPx = normalizedMeasuredTableRowHeights(
+      options?.measuredTableRowHeightsByNodeIndex?.[nodeIndex],
+      node.rows.length,
+      minParagraphLineHeightPx
+    );
+    // Measurements arrive per row: a table whose rows were sliced across pages
+    // reports only the rows that are already fully covered. Trust those and keep
+    // the estimate for the rest, instead of discarding the whole table until
+    // every row has been seen (which, with slicing, never happens).
+    const measuredRowsRaw =
+      options?.measuredTableRowHeightsByNodeIndex?.[nodeIndex];
+    const estimatedRowHeightsPx =
+      measuredRowHeightsPx ??
+      (Array.isArray(measuredRowsRaw)
+        ? estimatedBaseRowHeightsPx.map((heightPx, rowIndex) => {
+            const measured = measuredRowsRaw[rowIndex];
+            return Number.isFinite(measured) && (measured as number) > 0
+              ? Math.round(measured as number)
+              : heightPx;
+          })
+        : estimatedBaseRowHeightsPx);
 
     if (estimatedRowHeightsPx.length === 0) {
       currentPageSegments.push({ nodeIndex });
@@ -1051,6 +1113,19 @@ export function buildDocumentPageNodeSegments(
           )
         : 0;
     const rowSliceStartOffsetPxByRowIndex = new Map<number, number>();
+    const occupiedSpansByRow = options?.tableRowOccupiedSpansByNodeIndex?.[nodeIndex];
+    // Keep both sides of a cut at the same row offset. Shrinking only the
+    // renderer's clip would leave a gap or push the next page past its budget.
+    const sliceHeightAtGap = (rowIndex: number, start: number, height: number): number => {
+      const spans = occupiedSpansByRow?.[rowIndex];
+      if (!spans?.length) return height;
+      let end = Math.floor(start + height);
+      for (let i = spans.length - 1; i >= 0 && end > start; i -= 1) {
+        const [top, bottom] = spans[i];
+        if (top < end && end < bottom) end = Math.floor(top);
+      }
+      return Math.max(0, end - start);
+    };
 
     let rowStartIndex = 0;
     let tableBreakStartRowCursor = 0;
@@ -1069,22 +1144,29 @@ export function buildDocumentPageNodeSegments(
         : 0;
       const availableHeightPx = Math.max(
         0,
-        currentPageContentHeightPx - pageConsumedHeightPx - headerReservePx
+        currentPageContentHeightPx -
+          pageConsumedHeightPx -
+          headerReservePx -
+          TABLE_BOTTOM_BLEED_PX
       );
       const currentRow = node.rows[rowStartIndex];
       const currentRowHeightPx = Math.max(
         minParagraphLineHeightPx,
         estimatedRowHeightsPx[rowStartIndex] ?? minParagraphLineHeightPx
       );
+      const continuationOffsetPx = rowSliceStartOffsetPxByRowIndex.get(rowStartIndex) ?? 0;
+      const continuationCreditPx = continuationOffsetPx > 0
+        ? continuationOffsetPx - ROW_SLICE_BORDER_RESERVE_PX
+        : 0;
       const currentRowNeedsSlicing =
         currentRow !== undefined &&
         tableRowCanSplitAcrossPages(currentRow) &&
-        currentRowHeightPx > availableHeightPx + pageOverflowTolerancePx;
+        currentRowHeightPx > availableHeightPx + continuationCreditPx + pageOverflowTolerancePx;
       const fittedRowEndIndex = fitTableRowsWithinHeightPx(
         estimatedRowHeightsPx,
         rowStartIndex,
-        availableHeightPx,
-        pageConsumedHeightPx <= 0 && !currentRowNeedsSlicing,
+        availableHeightPx + continuationCreditPx,
+        pageConsumedHeightPx <= 0 && continuationOffsetPx === 0 && !currentRowNeedsSlicing,
         minParagraphLineHeightPx,
         pageOverflowTolerancePx
       );
@@ -1120,6 +1202,57 @@ export function buildDocumentPageNodeSegments(
       });
 
       if (rowEndIndex <= rowStartIndex) {
+        // The row does not fit in what is left of this page. Word keeps the page
+        // full by splitting the row (unless `cantSplit`) instead of moving it
+        // whole to the next page, which is what leaves table-heavy documents
+        // with half-empty pages and too many of them. Emit a slice that fills
+        // the remaining space, then continue the row on the next page.
+        const splittableRow = node.rows[rowStartIndex]
+        const splittableRowHeightPx = Math.max(
+          minParagraphLineHeightPx,
+          estimatedRowHeightsPx[rowStartIndex] ?? minParagraphLineHeightPx
+        )
+        const splittableOffsetPx = Math.min(
+          rowSliceStartOffsetPxByRowIndex.get(rowStartIndex) ?? 0,
+          Math.max(0, splittableRowHeightPx - 1)
+        )
+        const availableForSlicePx = Math.max(
+          0,
+          currentPageContentHeightPx - pageConsumedHeightPx - headerReservePx -
+            TABLE_BOTTOM_BLEED_PX - ROW_SLICE_BORDER_RESERVE_PX
+        )
+        const fittingSlicePx = sliceHeightAtGap(rowStartIndex, splittableOffsetPx, availableForSlicePx);
+        if (
+          currentPageSegments.length > 0 &&
+          splittableRow !== undefined &&
+          tableRowCanSplitAcrossPages(splittableRow) &&
+          fittingSlicePx >= minParagraphLineHeightPx &&
+          splittableRowHeightPx - splittableOffsetPx > availableForSlicePx
+        ) {
+          currentPageSegments.push({
+            nodeIndex,
+            tableRowRange: segmentRowRange(rowStartIndex, rowStartIndex + 1),
+            tableRowSlice: {
+              rowIndex: rowStartIndex,
+              startOffsetPx: splittableOffsetPx,
+              sliceHeightPx: fittingSlicePx,
+              totalRowHeightPx: splittableRowHeightPx
+            }
+          })
+          pageConsumedHeightPx += headerReservePx + fittingSlicePx
+          rowSliceStartOffsetPxByRowIndex.set(
+            rowStartIndex,
+            splittableOffsetPx + fittingSlicePx
+          )
+          startNextPage()
+          pageConsumedHeightPx = 0
+          currentPageContentHeightPx = resolvePageContentHeightPx(
+            currentPageIndex,
+            nodeMetrics.pageContentHeightPx
+          )
+          continue
+        }
+
         if (currentPageSegments.length > 0) {
           startNextPage();
           pageConsumedHeightPx = 0;
@@ -1141,12 +1274,23 @@ export function buildDocumentPageNodeSegments(
         );
         const availableSliceHeightPx = Math.max(
           minParagraphLineHeightPx,
-          currentPageContentHeightPx - pageConsumedHeightPx - headerReservePx
+          currentPageContentHeightPx -
+            pageConsumedHeightPx -
+            headerReservePx -
+            TABLE_BOTTOM_BLEED_PX
         );
-        const sliceHeightPx = Math.min(
-          availableSliceHeightPx,
+        let sliceHeightPx = Math.min(
+          Math.max(
+            minParagraphLineHeightPx,
+            availableSliceHeightPx - ROW_SLICE_BORDER_RESERVE_PX
+          ),
           rowHeightPx - rowStartOffsetPx
         );
+        if (sliceHeightPx < rowHeightPx - rowStartOffsetPx) {
+          // A single object taller than a full page has no valid horizontal cut.
+          // Preserve progress in that case rather than emitting empty pages.
+          sliceHeightPx = sliceHeightAtGap(rowStartIndex, rowStartOffsetPx, sliceHeightPx) || sliceHeightPx;
+        }
 
         if (
           row &&
@@ -1203,8 +1347,10 @@ export function buildDocumentPageNodeSegments(
                 : undefined
           });
           pageConsumedHeightPx +=
-            headerReservePx +
-            (rowStartOffsetPx > 0 ? remainingRowHeightPx : forcedHeightPx);
+            headerReservePx + TABLE_BOTTOM_BLEED_PX +
+            (rowStartOffsetPx > 0
+              ? remainingRowHeightPx + ROW_SLICE_BORDER_RESERVE_PX
+              : forcedHeightPx);
           rowSliceStartOffsetPxByRowIndex.delete(rowStartIndex);
           rowStartIndex = forcedEndIndex;
         }
@@ -1220,21 +1366,84 @@ export function buildDocumentPageNodeSegments(
         continue;
       }
 
+      const leadingSlice = continuationOffsetPx > 0 ? {
+        rowIndex: rowStartIndex,
+        startOffsetPx: continuationOffsetPx,
+        sliceHeightPx: currentRowHeightPx - continuationOffsetPx,
+        totalRowHeightPx: currentRowHeightPx
+      } : undefined;
       const segmentHeightPx = sumEstimatedTableRowHeightsPx(
         estimatedRowHeightsPx,
         rowStartIndex,
         rowEndIndex,
         minParagraphLineHeightPx
-      );
+      ) - continuationCreditPx;
       const coversWholeTable =
         rowStartIndex === 0 && rowEndIndex >= estimatedRowHeightsPx.length;
+      // Fill the rest of the page with the beginning of the next row: Word splits a
+      // row instead of leaving the page short. The slice rides on this segment and
+      // the renderer clips the sliced row's cells.
+      let tailSlice:
+        | {
+            rowIndex: number
+            startOffsetPx: number
+            sliceHeightPx: number
+            totalRowHeightPx: number
+          }
+        | undefined
+      if (!leadingSlice && rowEndIndex !== forcedBreakRowIndex && rowEndIndex < estimatedRowHeightsPx.length) {
+        const nextRow = node.rows[rowEndIndex]
+        const nextRowHeightPx = Math.max(
+          minParagraphLineHeightPx,
+          estimatedRowHeightsPx[rowEndIndex] ?? minParagraphLineHeightPx
+        )
+        const nextRowOffsetPx =
+          rowSliceStartOffsetPxByRowIndex.get(rowEndIndex) ?? 0
+        const remainingPx = Math.max(
+          0,
+          currentPageContentHeightPx -
+            pageConsumedHeightPx -
+            segmentHeightPx -
+            headerReservePx -
+            TABLE_BOTTOM_BLEED_PX
+        )
+        const fittingSlicePx = sliceHeightAtGap(
+          rowEndIndex, nextRowOffsetPx,
+          Math.max(minParagraphLineHeightPx, remainingPx - ROW_SLICE_BORDER_RESERVE_PX)
+        );
+        if (
+          nextRow !== undefined &&
+          tableRowCanSplitAcrossPages(nextRow) &&
+          remainingPx >= minParagraphLineHeightPx &&
+          fittingSlicePx >= minParagraphLineHeightPx &&
+          nextRowHeightPx - nextRowOffsetPx > remainingPx
+        ) {
+          tailSlice = {
+            rowIndex: rowEndIndex,
+            startOffsetPx: nextRowOffsetPx,
+            // Leave room for the row's borders: the rendered <tr> is ~2px taller
+            // than the clipped content, and that gap accumulates page to page.
+            sliceHeightPx: fittingSlicePx,
+            totalRowHeightPx: nextRowHeightPx
+          }
+        }
+      }
       currentPageSegments.push({
         nodeIndex,
         tableRowRange: coversWholeTable
           ? undefined
-          : segmentRowRange(rowStartIndex, rowEndIndex)
-      });
-      pageConsumedHeightPx += headerReservePx + segmentHeightPx;
+          : segmentRowRange(rowStartIndex, rowEndIndex + (tailSlice ? 1 : 0)),
+        tableRowSlice: leadingSlice ?? tailSlice
+      })
+      if (leadingSlice) rowSliceStartOffsetPxByRowIndex.delete(rowStartIndex);
+      pageConsumedHeightPx +=
+        headerReservePx + TABLE_BOTTOM_BLEED_PX + segmentHeightPx + (tailSlice?.sliceHeightPx ?? 0)
+      if (tailSlice) {
+        rowSliceStartOffsetPxByRowIndex.set(
+          tailSlice.rowIndex,
+          tailSlice.startOffsetPx + tailSlice.sliceHeightPx
+        )
+      }
       rowStartIndex = rowEndIndex;
 
       if (rowStartIndex < estimatedRowHeightsPx.length) {

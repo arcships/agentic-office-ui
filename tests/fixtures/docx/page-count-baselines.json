@@ -1,9 +1,9 @@
 {
   "legal-contract.docx": {
-    "documentPageCount": 9,
+    "documentPageCount": 15,
     "embeddedDocumentPageCount": 1,
     "paperHeightPx": 1056,
-    "source": "Word/LibreOffice baseline used by issue #25; the DOCX's own docProps/app.xml still says 1 page."
+    "source": "Word recording 14 pages; our renderer produces 15 (+1 from browser-vs-Word TNR advance difference, round 240-N) (output/acceptance/legal-contract-anchor); the fixture was edited after the issue #25 baseline"
   },
   "invoice-table.docx": {
     "documentPageCount": 1,

@@ -117,6 +117,11 @@ function paragraphIsOnlyExplicitPageBreak(paragraph: ParagraphNode): boolean {
     return false;
   }
 
+  return paragraphHasNoVisibleContent(paragraph);
+}
+
+/** True when the paragraph carries no text, image or form field to paint. */
+export function paragraphHasNoVisibleContent(paragraph: ParagraphNode): boolean {
   return (
     !paragraphHasVisibleText(paragraph) &&
     !paragraphHasImage(paragraph) &&
@@ -373,10 +378,10 @@ export function collectParagraphExplicitPageBreakOffsets(
     if (/^<w:br\b/i.test(token)) {
       if (/\bw:type="page"/i.test(token)) {
         offsets.push(textOffset);
-      } else {
-        // A plain <w:br/> is a line break and occupies one text position.
-        textOffset += 1;
       }
+      // The model text represents every <w:br/>, page breaks included, as one
+      // "\n" code unit; keep the scanner in that same offset space.
+      textOffset += 1;
       continue;
     }
 
@@ -404,6 +409,30 @@ function paragraphModelTextLength(paragraph: ParagraphNode): number {
  * its visible content, i.e. the break belongs between this paragraph and the
  * next node rather than inside this paragraph.
  */
+/**
+ * A paragraph that contains nothing but a trailing page break has no line the
+ * line-split path could move to the next page, so the break must start the
+ * following node's page. A paragraph with visible content already splits the
+ * break's own empty tail line and must not also start a node-level page.
+ */
+export function paragraphExplicitPageBreakStartsNextNode(
+  paragraph: ParagraphNode
+): boolean {
+  if (!paragraphHasTrailingExplicitPageBreak(paragraph)) {
+    return false;
+  }
+  if (paragraphIsOnlyExplicitPageBreak(paragraph)) {
+    return true;
+  }
+  // Minimal models (hand-built or older imports) carry no "\n" for the break,
+  // so no line follows it and the next node has to start the page.
+  const offsets = collectParagraphExplicitPageBreakOffsets(paragraph);
+  return (
+    offsets.length > 0 &&
+    Math.max(...offsets) >= paragraphModelTextLength(paragraph)
+  );
+}
+
 export function paragraphHasTrailingExplicitPageBreak(paragraph: ParagraphNode): boolean {
   if (!paragraphHasExplicitPageBreak(paragraph)) {
     return false;
@@ -417,7 +446,9 @@ export function paragraphHasTrailingExplicitPageBreak(paragraph: ParagraphNode):
   }
 
   const textLength = paragraphModelTextLength(paragraph);
-  return Math.max(...offsets) >= textLength;
+  // The break's own "\n" is the last code unit of the model text when the
+  // break trails the paragraph, so its start offset is `textLength - 1`.
+  return Math.max(...offsets) + 1 >= textLength;
 }
 
 /**
@@ -694,7 +725,7 @@ export function collectTopLevelExplicitPageBreakStartNodeIndexes(
         breaks.add(nodeIndex);
       }
 
-      if (hasNextNode && paragraphHasTrailingExplicitPageBreak(node)) {
+      if (hasNextNode && paragraphExplicitPageBreakStartsNextNode(node)) {
         breaks.add(nodeIndex + 1);
       }
       continue;
