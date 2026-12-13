@@ -3029,3 +3029,24 @@ c) 混排 CJK-Latin——segmentTextByDocxScriptFont 已分脚本，只需按脚
 
 **余项**：Template 仍 +1（advance 修正后行数 6→5 但行高差仍存在——1.5 倍距 vs Word 单倍）
 下一步：①扩展 advance 表到更多字体（DengXian/Calibri/Cambria）；②YaHei TTC 支持；③行高倍距消融
+## 第 248 轮：倍距消融实验——Template 指南段异常完全解决
+
+### 消融实验结果（6 变体 Word 录制）
+全部节距一致 96.53px = 3 × 32.18 = 1.5 倍距正确施加：
+- g1 ListParagraph+ctxSpacing: 96.53 ✓
+- g2 缩进: 96.53 ✓
+- g3 两端对齐: 96.53 ✓
+- g4 无docDefaults行距: 96.53 ✓
+- g5 全属性组合: 96.53 ✓
+- g6 纯净基线: 96.53 ✓
+**结论：Word 在所有测试条件下均正确施加 line=360 的 1.5 倍距**
+
+### Template 指南段最终定论
+129px = 4 行 × 32.25px（1.5 倍距 ✓）+ fontkit advance 7.34px/字 → 371 字符 / (676.8/7.34=92.2 字/行) = 4.02 行 ✓
+**完全一致，无异常**。之前的误判源于估算测量膨胀（+32%）导致行数虚高至 7，GDI advance 表已修正。
+
+### Template 剩余 +1 页的原因
+指南段行数已修正（4-5 行），但 Template 仍 18 vs Word 17——+1 页来自**其他段落**的 advance 差异累积效应（非单个段落）。需全量 GDI advance 覆盖更多字符（当前仅 ASCII 95 + CJK 100，实际文本含更多变体）。
+
+### 下一步
+①扩展 advance 表至全 Unicode BMP（~65535 字符）；②正式复采确认 GDI 修正的完整效果；③分析 Template 各页的 advance 差异累积。
