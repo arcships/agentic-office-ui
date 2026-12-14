@@ -66,6 +66,62 @@ function imageNode(vnodes) {
   return node;
 }
 
+test("an oversized standalone inline crop paints within the paper without widening the line box", () => {
+  const image = imageRun({ widthPx: 652, crop: { leftFraction: 0.02 } });
+  const paragraph = paragraphWith([image]);
+  const runOptions = { wrappedImageBodyWidthPx: 648 };
+  const [placeholder] = renderRuns(paragraph, { origin: PAGE_ORIGIN, runOptions });
+  assert.equal(placeholder.props.style.width, "648px");
+  assert.equal(placeholder.props.style.height, "80px");
+  assert.equal(placeholder.props.style.verticalAlign, "baseline");
+  const [frame] = placeholder.children;
+  assert.equal(frame.props.style.position, "absolute");
+  assert.equal(frame.props.style.width, "652px");
+  assert.equal(frame.props.style.overflow, "clip");
+
+  for (const [node, options] of [
+    [paragraph, { origin: PAGE_ORIGIN }],
+    [paragraph, { origin: { ...PAGE_ORIGIN, pageWidth: 740 }, runOptions }],
+    [{ ...paragraph, style: { align: "center" } }, { origin: PAGE_ORIGIN, runOptions }],
+  ]) {
+    const [normalFrame] = renderRuns(node, options);
+    assert.notEqual(normalFrame.props.style.position, "absolute");
+    assert.equal(normalFrame.props.style.width, "652px");
+    assert.equal(normalFrame.props.style.overflow, "clip");
+  }
+});
+
+test("wrapped explicit offsets start at the page or column, not at the indented paragraph", () => {
+  for (const [horizontalRelativeTo, marginLeft] of [["page", -59], ["column", 37]]) {
+    const nodes = renderRuns(paragraphWith([imageRun({
+      floating: { horizontalRelativeTo, xPx: 60, wrapType: "topAndBottom" },
+    })]), {
+      origin: PAGE_ORIGIN,
+      runOptions: { wrappedImageParagraphPaddingLeftPx: 23 },
+    });
+    const image = imageNode(nodes);
+    assert.equal(image.props.style.marginLeft, marginLeft);
+  }
+});
+
+test("paper-relative top and bottom wrapping preserves the flow box across a body edge", () => {
+  const runOptions = { wrappedImageBodyWidthPx: 648 };
+  for (const [xPx, expectedPosition] of [[60, "absolute"], [160, undefined], [710, undefined]]) {
+    const nodes = renderRuns(paragraphWith([imageRun({
+      floating: { horizontalRelativeTo: "page", xPx, yPx: 20, wrapType: "topAndBottom" },
+    })]), { origin: PAGE_ORIGIN, runOptions });
+    const image = imageNode(nodes);
+    assert.equal(image.props.style.position, expectedPosition);
+    if (expectedPosition) {
+      const placeholder = flatten(nodes).find((node) => node.children?.includes?.(image));
+      assert.equal(placeholder.props.style.height, "80px");
+      assert.equal(placeholder.props.style.marginLeft, -36);
+      assert.equal(placeholder.props.style.marginTop, 20);
+      assert.equal(placeholder.props.style.clear, "both");
+    }
+  }
+});
+
 // --- Page origin ---------------------------------------------------------
 
 function pageModel(nodes) {

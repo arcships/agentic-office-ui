@@ -108,7 +108,7 @@ test("real wrap-line provider maps a mid-paragraph lastRenderedPageBreak to the 
     estimateTableRowHeightsPx: () => [],
   };
 
-  const withProvider = core.buildDocumentPageNodeSegments(
+  const disabled = core.buildDocumentPageNodeSegments(
     model,
     400,
     10000,
@@ -117,6 +117,24 @@ test("real wrap-line provider maps a mid-paragraph lastRenderedPageBreak to the 
     [],
     {
       allowParagraphLineSplitting: false,
+      preferLastRenderedParagraphStartBreaks: true,
+      paragraphLastRenderedPageBreakLineIndex:
+        core.paragraphLastRenderedPageBreakLineIndex,
+    },
+  );
+  assert.equal(disabled.length, 1);
+  assert.equal(disabled[0].length, 1);
+  assert.equal(disabled[0][0].paragraphLineRange, undefined);
+
+  const withProvider = core.buildDocumentPageNodeSegments(
+    model,
+    400,
+    10000,
+    callbacks,
+    undefined,
+    [],
+    {
+      allowParagraphLineSplitting: true,
       preferLastRenderedParagraphStartBreaks: true,
       paragraphLastRenderedPageBreakLineIndex:
         core.paragraphLastRenderedPageBreakLineIndex,
@@ -141,7 +159,7 @@ test("real wrap-line provider maps a mid-paragraph lastRenderedPageBreak to the 
     undefined,
     [],
     {
-      allowParagraphLineSplitting: false,
+      allowParagraphLineSplitting: true,
       preferLastRenderedParagraphStartBreaks: true,
     },
   );

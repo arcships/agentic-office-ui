@@ -299,7 +299,10 @@ export class PaginationMeasurementLoop<TFeedback> {
       });
     }
 
-    if (this.seenSignatures.has(signature)) {
+    // The first feedback pass legitimately changes the layout (that is the
+    // whole point of the measure loop). Only flag oscillation when the SAME
+    // signature reappears after at least two distinct passes.
+    if (this._iteration > 1 && this.seenSignatures.has(signature)) {
       return this.finish({
         action: "oscillating",
         iteration: this._iteration,

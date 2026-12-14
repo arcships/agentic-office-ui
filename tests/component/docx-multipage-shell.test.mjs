@@ -151,6 +151,37 @@ function findComponentVNodes(vnode, name, result = []) {
   return result;
 }
 
+test("page lead reports paragraph height before the paginator trims its before-spacing", async () => {
+  const measured = [];
+  const paragraph = {
+    type: "paragraph",
+    style: { spacing: { beforeTwips: 375 } },
+    children: [{ type: "text", text: "Text" }],
+  };
+  const mounted = await mount(DocxPageSurface, {
+    pageIndex: 0,
+    pageLayout: { pageWidthPx: 816, pageHeightPx: 1056 },
+    pageNodeSegments: [{ nodeIndex: 0 }, { nodeIndex: 1 }],
+    model: { metadata: {}, nodes: [paragraph, { ...paragraph }] },
+    pageWidthPx: 816,
+    pageContentWidthPx: 624,
+    pageNumber: 1,
+    totalPages: 1,
+    editable: false,
+    onParagraphMeasure: (index, height) => measured.push([index, height]),
+  });
+  try {
+    const hosts = findComponentVNodes(mounted.app._instance.subTree, "DocxParagraphHost");
+    assert.equal(hosts.length, 2);
+    assert.equal(hosts[0].props.suppressSpacingBefore, true);
+    hosts[0].component.emit("measure", 0, 27);
+    hosts[1].component.emit("measure", 1, 52);
+    assert.deepEqual(measured, [[0, 52], [1, 52]]);
+  } finally {
+    mounted.app.unmount();
+  }
+});
+
 test("thumbnail rail uses per-page page sizes and keeps the current page window", async (t) => {
   installCanvasEnvironment(t);
   const model = modelWithParagraphs(10);

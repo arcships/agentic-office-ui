@@ -1,6 +1,6 @@
 {
   "name": "@arcships/docx-core",
-  "version": "0.9.1",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "description": "DOCX document model, layout engine, editing commands, and instance runtime with Worker/WASM support",
   "keywords": [
@@ -76,6 +76,8 @@
     "@xmldom/xmldom": "0.9.10",
     "fast-png": "^8.0.0",
     "fflate": "^0.8.2",
+    "fontkit": "^3.0.0",
+    "harfbuzzjs": "^1.6.4",
     "utif": "^3.1.0"
   }
 }

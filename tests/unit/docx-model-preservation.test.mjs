@@ -18,7 +18,7 @@ import { pathToFileURL } from "node:url";
 const requireFromDocxCore = createRequire(
   new URL("../../packages/docx-core/package.json", import.meta.url),
 );
-const { strFromU8, unzipSync } = await import(
+const { strFromU8, strToU8, unzipSync, zipSync } = await import(
   pathToFileURL(requireFromDocxCore.resolve("fflate")).href
 );
 const core = await import(
@@ -1138,4 +1138,36 @@ test("editing a paragraph with a footnote does not drop its reference", async ()
     reimported.model.metadata.footnotes?.length > 0,
     "the note body survives export + re-import",
   );
+});
+
+test("import restores a nonbreaking hyphen in its matched text run", async () => {
+  const archive = unzipSync(new Uint8Array(arrayBufferFromFile("report-with-image.docx")));
+  const original = strFromU8(archive["word/document.xml"]);
+  const paragraph = '<w:p><w:r><w:t>left</w:t><w:tab/><w:t>next</w:t><w:br/></w:r><w:r><w:rPr><w:b/></w:rPr><w:noBreakHyphen/><w:t>right &amp; tail</w:t></w:r></w:p>';
+  const unsafe = '<w:p><w:bookmarkStart w:id="81" w:name="hyphen"/><w:r><w:t>keep</w:t><w:noBreakHyphen/><w:t>original</w:t></w:r><w:bookmarkEnd w:id="81"/></w:p>';
+  archive["word/document.xml"] = strToU8(original.replace(/<w:body(?=[ >])[^>]*>/, (tag) => tag + paragraph + unsafe));
+  const { model } = await core.buildDocModelFromBytes(zipSync(archive));
+  assert.equal(model.nodes[0].children.map((run) => run.text).join(""), "left" + String.fromCharCode(9) + "next" + String.fromCharCode(10) + String.fromCodePoint(0x2011) + "right & tail");
+  const styled = model.nodes[0].children.find((run) => run.text?.startsWith(String.fromCodePoint(0x2011)));
+  assert.equal(styled?.style?.bold, true);
+  assert.equal(model.nodes[1].children.map((run) => run.text).join(""), "keeporiginal");
+  assert.match(model.nodes[0].sourceXml, /<w:noBreakHyphen\/>/);
+});
+test("nonbreaking hyphen recovery keeps standalone note references in place", async () => {
+  const archive = unzipSync(new Uint8Array(arrayBufferFromFile("review-comments.docx")));
+  const original = strFromU8(archive["word/document.xml"]);
+  const paragraph = '<w:p><w:r><w:noBreakHyphen/><w:t>one</w:t></w:r><w:r><w:footnoteReference w:id="1"/></w:r><w:r><w:noBreakHyphen/><w:t>three</w:t></w:r><w:r><w:endnoteReference w:id="1"/></w:r></w:p>';
+  archive["word/document.xml"] = strToU8(original.replace(/<w:body(?=[ >])[^>]*>/, (tag) => tag + paragraph));
+  const { model, package: pkg } = await core.buildDocModelFromBytes(zipSync(archive));
+  const getRuns = (doc) => doc.nodes[0].children.map((run) => [run.text, run.noteReference]);
+  const hyphen = String.fromCodePoint(0x2011);
+  assert.deepEqual(getRuns(model), [
+    [hyphen + "one", undefined],
+    ["", { kind: "footnote", id: 1 }],
+    [hyphen + "three", undefined],
+    ["", { kind: "endnote", id: 1 }],
+  ]);
+  const bytes = await core.serializeDocx(model, pkg);
+  assert.ok(documentXmlFromExport(bytes).includes(paragraph));
+  assert.deepEqual(getRuns((await core.buildDocModelFromBytes(bytes)).model), getRuns(model));
 });

@@ -103,6 +103,21 @@ test("DOCX wide table clamps to the page content width and columns follow", asyn
   rendered.mounted.app.unmount();
 });
 
+test("DOCX separate cell gaps fit inside the page width", async () => {
+  const table = tableNode({
+    style: { widthTwips: 9000, columnWidthsTwips: [3000, 6000], cellSpacingTwips: 15 },
+    rows: [
+      { cells: [{ nodes: [paragraph("left")] }, { nodes: [paragraph("right")] }] },
+    ],
+  });
+  const rendered = await renderTable(table);
+  assert.equal(rendered.table.props.style.borderCollapse, "separate");
+  assert.equal(rendered.table.props.style.borderSpacing, "1px");
+  const gridWidth = rendered.cols.reduce((sum, col) => sum + parseFloat(col.props.style.width), 0);
+  assert.ok(Math.abs(gridWidth + 3 - PAGE_CONTENT_WIDTH_PX) < 0.001);
+  rendered.mounted.app.unmount();
+});
+
 test("DOCX table without tblW or a grid keeps Word's auto-fit width", async () => {
   const table = tableNode({
     rows: [

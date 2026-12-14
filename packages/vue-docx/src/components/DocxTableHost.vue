@@ -116,12 +116,20 @@
             }"
             :data-docx-tracked-change="cellTrackedKind(cell.rowIndex, cell.cellIndex)"
             :data-docx-tracked-change-id="cellTrackedId(cell.rowIndex, cell.cellIndex)"
-            :style="{ ...cellStyle(cell), ...tableCellSliceStyle(cell.rowIndex) }"
+            :style="{ ...cellStyle(cell) }"
             @mousedown="onCellMouseDown(cell.rowIndex, cell.cellIndex, $event)"
             @mouseenter="onCellMouseEnter(cell.rowIndex, cell.cellIndex, $event)"
             @click.stop="onCellClick(cell.rowIndex, cell.cellIndex, $event)"
           >
-            <template v-if="!cell.continuationFallback">
+            <div
+              class="docx-table-cell-content"
+              :style="tableCellSliceContentStyle(cell.rowIndex)"
+            >
+            <div
+              v-if="!cell.continuationFallback"
+              class="docx-table-cell-flow"
+              :style="tableCellSliceOffsetStyle(cell.rowIndex)"
+            >
             <template
               v-for="(node, pi) of cell.cell.nodes"
               :key="`cell-node-${cell.rowIndex}-${cell.cellIndex}-${pi}`"
@@ -140,7 +148,7 @@
                 :data-docx-paragraph-index="cellParagraphIndex(cell.cell.nodes, pi)"
                 :suppresscontenteditablewarning="editable && controller ? 'true' : undefined"
                 :dir="node.style?.direction"
-                :style="{ ...cellParagraphStyle(node), ...cellParagraphSliceStyle(cell.rowIndex) }"
+                :style="cellParagraphStyle(node)"
                 @input="onCellInput(tableIndex, cell.rowIndex, cell.cellIndex, cellParagraphIndex(cell.cell.nodes, pi), $event)"
                 @focus="onCellFocus(tableIndex, cell.rowIndex, cell.cellIndex, cellParagraphIndex(cell.cell.nodes, pi))"
                 @blur="onCellBlur(tableIndex, cell.rowIndex, cell.cellIndex, cellParagraphIndex(cell.cell.nodes, pi), $event)"
@@ -176,7 +184,8 @@
                 :on-internal-link-click="onInternalLinkClick"
               />
             </template>
-            </template>
+            </div>
+            </div>
           </td>
           </template>
         </tr>
@@ -232,6 +241,7 @@ import {
   docxTableRowSourceId,
   docxCellParagraphSourceId,
   docxNestedTableSourceId,
+  estimateParagraphLineHeightPx,
 } from "@arcships/docx-core"
 import { renderParagraphRuns, type ParagraphRunRenderOptions } from "../render/paragraph-runs"
 import { renderStaticHtml } from "../render/static-html"
@@ -307,6 +317,7 @@ const props = withDefaults(
     withinHeaderFooter?: boolean
     headerFooterRegion?: "header" | "footer"
     maxAvailableWidthPx?: number
+    docGridLinePitchPx?: number
     noteMarkerLabels?: { footnote?: Map<number, string>; endnote?: Map<number, string> }
     /** Page-relative origin used to place margin/page/column anchored images. */
     floatingPageOriginPx?: DocxFloatingPageOriginPx
@@ -333,7 +344,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   cellInput: [tableIndex: number, rowIndex: number, cellIndex: number, paragraphIndex: number, text: string]
   cellFocus: [tableIndex: number, rowIndex: number, cellIndex: number, paragraphIndex: number]
-  measure: [tableIndex: number, rowHeightsPx: number[]]
+  measure: [tableIndex: number, rowHeightsPx: number[], completeRowIndexes?: number[], occupiedSpans?: Record<number, [number, number][]>]
 }>()
 
 const m = useDocxMessages()
@@ -586,7 +597,8 @@ const resolvedColumnWidths = computed(() => {
   if (localColumnWidths.value && localColumnWidths.value.length === columnCount.value) {
     return localColumnWidths.value
   }
-  return tableMetrics.value.columnWidthsPx.map((width) => Math.max(1, Math.round(width)))
+  // Keep the shared width budget: rounding each column can widen the whole table.
+  return tableMetrics.value.columnWidthsPx
 })
 
 const columnBoundaries = computed(() => {
@@ -763,22 +775,21 @@ function rowSlicedFrame(rowIndex: number) {
   return props.rowSlice?.rowIndex === rowIndex ? props.rowSlice : undefined
 }
 
-function tableCellSliceStyle(rowIndex: number): Record<string, string | number | undefined> {
+function tableCellSliceContentStyle(
+  rowIndex: number
+): Record<string, string | number | undefined> {
   const slice = rowSlicedFrame(rowIndex)
   if (!slice) return {}
   return {
     height: `${Math.max(1, Math.round(slice.sliceHeightPx))}px`,
-    maxHeight: `${Math.max(1, Math.round(slice.sliceHeightPx))}px`,
     overflow: "hidden",
-    paddingTop: "0px",
-    paddingBottom: "0px",
   }
 }
 
-function cellParagraphSliceStyle(rowIndex: number): Record<string, string | number | undefined> {
+function tableCellSliceOffsetStyle(rowIndex: number): Record<string, string | number | undefined> {
   const slice = rowSlicedFrame(rowIndex)
   if (!slice) return {}
-  return { marginTop: `${-Math.max(0, Math.round(slice.startOffsetPx))}px` }
+  return { display: "flow-root", marginTop: `${-Math.max(0, Math.round(slice.startOffsetPx))}px` }
 }
 
 function rowStyle(
@@ -876,6 +887,10 @@ function cellParagraphStyle(para: ParagraphNode): Record<string, any> {
   return {
     margin: "0",
     ...paragraphTypographyStyle(para.style),
+    // Word sizes cell lines from its calibrated font metrics too; without an
+    // explicit value the browser's normal renders YaHei-class faces ~5 px
+    // shorter per line than Word, and every row drifts (round 232).
+    lineHeight: `${Math.max(1, estimateParagraphLineHeightPx(para, props.docGridLinePitchPx)).toFixed(2)}px`,
     fontWeight: para.style?.headingLevel ? "700" : undefined,
     minHeight: "1em",
     outline: "none",
@@ -1459,25 +1474,77 @@ watch([() => props.editable, isReadOnly], ([editable, readOnly]) => {
   }
 })
 
+function collectOccupiedSpans(flow: HTMLElement, spans: [number, number][]): void {
+  const bounds = flow.getBoundingClientRect()
+  const scale = bounds.height / flow.offsetHeight
+  if (!Number.isFinite(scale) || scale <= 0) return
+  const add = (rect: DOMRect) => {
+    if (rect.width <= 0 || rect.height <= 0) return
+    spans.push([(rect.top - bounds.top) / scale, (rect.bottom - bounds.top) / scale])
+  }
+  const walker = flow.ownerDocument.createTreeWalker(flow, NodeFilter.SHOW_TEXT)
+  const range = flow.ownerDocument.createRange()
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.textContent?.trim() || node.parentElement?.closest("svg")) continue
+    range.selectNodeContents(node)
+    for (const rect of range.getClientRects()) add(rect)
+  }
+  for (const object of flow.querySelectorAll("img, svg, canvas")) add(object.getBoundingClientRect())
+}
+
 function emitMeasuredRowHeights(): void {
   const root = tableEl.value
   if (!root || typeof root.querySelectorAll !== "function") return
   const rowHeightsPx: number[] = []
-  root
-    .querySelectorAll<HTMLElement>("tbody tr[data-docx-table-row-index]")
+  // The clipping frame is shorter than the row, but it still contains the
+  // complete cell flow. Measure that flow, not the estimated slice endpoint.
+  const completeRowIndexes: number[] = []
+  const occupiedSpans: Record<number, [number, number][]> = {}
+  const slice = props.rowSlice
+  const tableElement = root.querySelector<HTMLTableElement>("table")
+  if (!tableElement) return
+  tableElement
+    .querySelectorAll<HTMLTableRowElement>("tbody tr[data-docx-table-row-index]")
     .forEach((rowElement) => {
       const rowIndex = Number(rowElement.getAttribute("data-docx-table-row-index"))
       const heightPx = rowElement.offsetHeight
-      if (Number.isSafeInteger(rowIndex) && heightPx > 0) {
+      if (!Number.isSafeInteger(rowIndex) || heightPx <= 0) return
+      if (rowElement.closest("table") !== tableElement) return
+      if (slice && rowIndex === slice.rowIndex) {
+        let fullHeightPx = 0
+        const spans: [number, number][] = []
+        for (const cell of rowElement.cells) {
+          if (cell.rowSpan !== 1) return
+          const flow = cell.querySelector<HTMLElement>(
+            ":scope > .docx-table-cell-content > .docx-table-cell-flow"
+          )
+          if (!flow) continue
+          collectOccupiedSpans(flow, spans)
+          const css = getComputedStyle(cell)
+          const chromePx = [css.paddingTop, css.paddingBottom, css.borderTopWidth, css.borderBottomWidth]
+            .reduce((sum, value) => sum + (Number.parseFloat(value) || 0), 0)
+          fullHeightPx = Math.max(fullHeightPx, flow.offsetHeight + chromePx)
+        }
+        const explicitHeightPx = twipsToPixels(props.table.rows[rowIndex]?.style?.heightTwips) ?? 0
+        if (fullHeightPx <= 0) return
+        rowHeightsPx[rowIndex] = Math.ceil(Math.max(fullHeightPx, explicitHeightPx))
+        const merged: [number, number][] = []
+        for (const span of spans.sort(([a], [b]) => a - b)) {
+          const previous = merged[merged.length - 1]
+          if (previous && span[0] < previous[1]) previous[1] = Math.max(previous[1], span[1])
+          else merged.push(span)
+        }
+        occupiedSpans[rowIndex] = merged
+      } else {
         rowHeightsPx[rowIndex] = Math.round(heightPx)
       }
+      completeRowIndexes.push(rowIndex)
     })
-  const tableElement = root.querySelector?.("table") as HTMLElement | null | undefined
-  const offsetTop = tableElement?.offsetTop
+  const offsetTop = tableElement.offsetTop
   if (Number.isFinite(offsetTop)) tableOffsetTopPx.value = Math.max(0, Math.round(offsetTop as number))
   if (rowHeightsPx.some((heightPx) => Number.isFinite(heightPx) && heightPx > 0)) {
     measuredRowHeights.value = rowHeightsPx
-    emit("measure", props.tableIndex, rowHeightsPx)
+    emit("measure", props.tableIndex, rowHeightsPx, completeRowIndexes, occupiedSpans)
   }
 }
 

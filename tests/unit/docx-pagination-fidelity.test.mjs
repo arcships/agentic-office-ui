@@ -332,7 +332,7 @@ test("tblHeader rows repeat on continuation pages", () => {
   };
   const pages = core.buildDocumentPageNodeSegments(
     docModel([table]),
-    100,
+    130,
     500,
     segmentationCallbacks({ rowHeights: Array(8).fill(30) }),
     undefined,
@@ -355,8 +355,30 @@ test("tblHeader rows repeat on continuation pages", () => {
   );
 
   // Continuation pages reserve the two 30 px header rows, so only two body
-  // rows fit in the 120 px content box (60 header + 2 × 30 body).
+  // rows fit after the 10 px table reserve (60 header + 2 × 30 body).
   assert.equal(pages.length, 3);
+});
+
+test("a measured table slice ends before a text line and resumes without a gap", () => {
+  const table = { type: "table", rows: [tableRow(0, { cantSplit: false })] };
+  const pages = core.buildDocumentPageNodeSegments(
+    docModel([table]),
+    120,
+    500,
+    segmentationCallbacks({ rowHeights: [250] }),
+    undefined,
+    [],
+    { tableRowOccupiedSpansByNodeIndex: { 0: { 0: [[99.5, 115]] } } },
+  );
+  const slices = pages.map((page) => page[0].tableRowSlice);
+  assert.equal(slices[0].sliceHeightPx, 99);
+  let end = 0;
+  for (const slice of slices) {
+    assert.equal(slice.startOffsetPx, end);
+    assert.ok(slice.sliceHeightPx > 0 && slice.sliceHeightPx <= 108);
+    end += slice.sliceHeightPx;
+  }
+  assert.equal(end, 250);
 });
 
 test("non-cantSplit table rows are sliced across pages", () => {
@@ -386,9 +408,9 @@ test("non-cantSplit table rows are sliced across pages", () => {
       ];
     }),
     [
-      [0, 0, 120, 250],
-      [0, 120, 120, 250],
-      [0, 240, 10, 250],
+      [0, 0, 108, 250],
+      [0, 108, 108, 250],
+      [0, 216, 34, 250],
     ],
   );
 

@@ -221,6 +221,24 @@ def run_docx(browser, attempt_dir: Path) -> dict[str, object]:
             has_text="OCR document page processing",
         )
         table_paragraph.wait_for(timeout=30_000)
+        table_chrome = table_paragraph.evaluate(
+            """host => {
+              const table = host.closest('.docx-table-host-table');
+              const style = getComputedStyle(table);
+              return {
+                leftBorder: style.borderLeftWidth,
+                rightBorder: style.borderRightWidth,
+                paintedModel: style.borderCollapse,
+                documentModel: table.style.borderCollapse,
+              };
+            }"""
+        )
+        expect(
+            table_chrome["leftBorder"] == "0px"
+            and table_chrome["rightBorder"] == "0px"
+            and table_chrome["paintedModel"] == table_chrome["documentModel"],
+            f"Demo table styling overrides document table borders: {table_chrome}",
+        )
         # Loading another document closes the find popover; reopen it through
         # the actions menu before searching the new document.
         page.locator('[data-testid="docx-toolbar-actions"]').click()
