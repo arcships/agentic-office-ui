@@ -467,14 +467,20 @@ export function renderParagraphRuns(
       docxScriptSegmentStyle(runStyle, segment),
       documentTheme
     )
+    // Round 249: per-font GDI advance compensation via letter-spacing.
+    // The browser canvas advance differs from Word\u0027s GDI advance per font
+    // family (fontkit hmtx vs canvas measureText, round 240-N). A small
+    // negative spacing narrows TNR text to match Word\u0027s wrap points.
+    const GDI_LETTER_SPACING_EM: Record<string, number> = {
+      "times new roman": -0.006,
+    }
+    const segmentFamily = (segment.fontFamily ?? "").toLowerCase().trim().replace(/[\u0022\u0027]/g, "")
+    const gdiLs = GDI_LETTER_SPACING_EM[segmentFamily]
     return {
       ...baseStyle,
       ...(scriptStyle.fontFamily ? { fontFamily: scriptStyle.fontFamily } : {}),
       ...(scriptStyle.fontSize ? { fontSize: scriptStyle.fontSize } : {}),
-      // Round 233-B: a Word-calibrated letter-spacing (0.014 em on YaHei
-      // runs) overshot rendered line counts by ~10% on the wrap ladder —
-      // Chromium's YaHei advance + spacing exceeds Word's calibrated
-      // advance. Reverted pending a per-glyph advance model.
+      ...(gdiLs !== undefined ? { letterSpacing: gdiLs + "em" } : {}),
       fontKerning: scriptStyle.fontKerning,
       fontFeatureSettings: scriptStyle.fontFeatureSettings,
     }
