@@ -670,7 +670,7 @@ function projectPageBlocks(params: {
 
   params.columns.forEach((columnSegments, columnIndex) => {
     const columnWidthPx = Math.max(
-      24,
+      1,
       Math.round(columnWidthsPx[columnIndex] ?? columnWidthsPx[0] ?? contentBox.width)
     );
     let pageConsumedHeightPx = 0;
@@ -690,7 +690,7 @@ function projectPageBlocks(params: {
         ? sectionGeometryForNodeIndex(params.sectionGeometries, segment.nodeIndex) ?? params.geometry
         : params.geometry;
       const segmentColumnWidthPx = Math.max(
-        24,
+        1,
         Math.round(
           segmentGeometry.columnWidthsPx[columnIndex] ??
             segmentGeometry.columnWidthsPx[0] ??

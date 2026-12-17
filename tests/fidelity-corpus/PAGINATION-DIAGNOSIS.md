@@ -3363,3 +3363,10 @@ Phase 4 可与 Phase 2 并行。
 - CCU 仍 22 页；单测 115/116
 - 关键对账：Word 的 7 列 x (pt×4/3 px) = 104, 271.5, 314.5, 363, 376.5, 477, ~687 — 列宽 [166,40,47,11,100,11,218]+gaps[2,3,1,3,1,3] 吻合；我们的 col4/5/6 x=389/491/517 因 min clamp 24 移位（Word col4=377, col5=478）
 - band 高仍 199px（col6 堆了 371-375: 70+38+20+13+58）；Word 的 band ≈53px（各列 1-2 项）→ 下一步：按 Word 的列 x（小列宽 11px 不被 clamp）与列分配（列分隔符归属）对齐
+### 第 262 轮（loop 第 1 轮）：列宽 clamp 24→1（列 x 与 Word 对齐）
+
+- projectPageBlocks 的 columnWidthPx/segmentColumnWidthPx 的 min clamp 从 24 改为 1 → sec26 列 x 不再偏移：104/272/314/363/376/478/491 = Word 的 104/271.5/314.5/363/376.5/477 ✓
+- CCU 仍 22 页；单测 115/116 无回归；已提交
+- 下轮线索：列分配与 Word 不同（Word col2 有 ∝𝑟/𝑗≠𝑘/ 3 项；我们 col2 只 365("\n")+366 后就溢出（365 h43=2 行）→ 367 进 col3）
+- sec26 列分隔符节点: MARGINS-CORRECT 29 29 "<w:pgMar w:top=\"1320\" w:right=\"1275\" w:bottom=\"280\" w:left=\"1559\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/>"
+column-break nodes in sec26: 363,365,368,371,372,375
