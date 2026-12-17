@@ -3594,3 +3594,25 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 修复：paragraph-runs-image.ts 占位符 span 改为 data-docx-placeholder-label 属性 + class，不再有文本节点；DocxViewerRoot scoped style 加 `:deep(.docx-image-placeholder-label)::before { content: attr(...) }`（innerText 不含伪元素）
 - 验证：compare-oracle → **PASS against declared thresholds**（1/1 paired、pages 1=1、pageHit 100%、text 100%）
 - 单测 115/116 无回归；已提交
+### 第 292 轮（loop A 第 27 轮）：OSCAR WARD — placeholder 修复后 paragraph 差化解，剩 dy FAIL
+
+- 旧 viewer：最后一段是 "emf"（EMF 占位符文本，同 svg 问题）→ round 291 ::before 修复后重新 capture：
+  → `12/12 paragraphs paired (text-permutation, coverage 100%)`、one-sided 0
+- 但 compare 仍 FAIL: dyP95Px=178.72>20, dyMaxPx=181.47>40, dxP95Px=72.63>20
+- Word vs ours y：OSCAR WARD 135/163、Lamna Healthcare 295/432、Chanchal 373/546… 偏移随段落增大（+28→+173）→ 空段/段高差累积
+- 下一步：查 OSCAR WARD 的逐段高度差（空段 6 个 96..275 的间距）
+### 第 293 轮（loop A 第 28 轮）：OSCAR WARD — NoSpacing 段落错继承 Normal 的 spacing
+
+- 块高: 空段 h35 vs Word 20（差 15/段，6 段 → +118 累积 → dy 178）
+- node 0..5 都是 pStyle NoSpacing，无 pPr spacing；style.spacing 却是 {before 40, after 200, line 288 auto} = Normal 的值
+- styles.xml：Normal 有 spacing 40/200/288；**NoSpacing 样式无 basedOn、无 pPr spacing**（Word 内置 No Spacing 语义 → 无间距）
+- Word 实际 pitch 20（≈ 自然单行 19 + 1）→ 没应用 Normal 的 before/after
+- 尝试克隆 node3 去掉 spacing：lineH 19→16 但 h 仍 35（还没找到剩下 19px 来源）→ 下一轮继续
+### 第 294 轮（loop A 第 29 轮）：OSCAR WARD — NoSpacing/basedOn 链 spacing 修正（dy 178→38.8）
+
+- 上一轮的「h 35」是 sourceXml 缓存造成；真实去掉 spacing 后 h=16
+- styles.xml：NoSpacing 无 basedOn 无 pPr spacing；**ContactInfo 是 basedOn NoSpacing**（也应无 before/after）
+- 实现（model-enrichment 的 correctNoSpacingParagraphSpacing 扩展）：NoSpacing base 样式 + basedOn 链到它的样式（无自身 spacing）→ 段落 spacing.beforeTwips/afterTwips 清零（保 lineTwips）
+- 效果：空段 h 35→19；dy p95 178.72→53.72→**38.79**；median 151→26.5→**7.77**；max 44
+- 剩余 dy：正文段（Normal 5 行）我们比 Word 短 ~11px/段（dy 从 +12 → −44 累积）→ 下一轮查（行数差？line 288 auto 的 lineH 我们 16 vs Word 19?）
+- 单测 115/116 无回归；已提交
