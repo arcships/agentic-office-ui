@@ -3291,3 +3291,29 @@ Phase 4 可与 Phase 2 并行。
 - 效果：TOC 条目 lineCount 2→1，page 5 = 22 块 = Word 22 ✓，CCU 24→23 页（Word 21，+2）
 - 单测 115/116 无回归
 - 下一步：累计漂移仍 -1 块/页的缓慢累积（页 12 加速）；继续核对空段/间距差异
+### 第 252 轮（loop 第 1 轮）：自评与发现
+
+- 试验：paragraphBaseFontSizePx 去掉 Math.round（16pt 21.33 不取 21）→ lineHeight 24.15→25；但 CCU 仍 23 页且单测 115→113（2 新失败）→ **已回退**（无改善+回归）
+- 漂移定位（页 12 加速）：CCU page 12 含连续节 (sec12-15: 2/1/2/3 栏, equalWidth=0)，但我们的 page 12: columnCount=1、widths=[605]、所有块 columnIndex=0 x=104 → **同页内的连续节多栏切换没有按栏宽/栏位置排**（page 级 columnCount 取了该页首节的 1 栏）
+- Word：nodes 219-222（3 栏节）按 3 窄栏排并结束于 713.65pt；我们 node 219 h=72 按 605 宽估计、node 221 溢出到页 13 → 多出 1 页
+- 下一步：调查连续节的多栏切换：a) 每节 metrics 的 columnWidthsPx 是否应用到该节节点的换行/布局；b) 页面内多栏块的 x 偏移/columnIndex 分配；c) page.columnCount 是否应为每节不同（或渲染层按块 columnIndex 定位）
+- 单测 115/116；CCU 23（未变）
+### 第 253 轮（loop 第 2 轮）：页 12/尾部漂移 = 同页连续节多栏未应用到布局
+
+- 我们的 page 12：所有块 w=605（page 级 geometry = 页首节 sec11 的 1 栏），sec12/15 的栏宽定义完全没用于 projectPageBlocks 的宽度/栏位
+- Word 行为：这些节 w:cols num=2/3/7 且 equalWidth=0，但 XML 只有一个 <w:col> 子元素（如 sec12: <w:col w:w="4633" w:space="40"/>）→ Word 按 ~309px 窄栏换行（例：83 字符段 y 279→388.5 间距 146px ≈ 5 行@309px）
+- 同页多节：（sec12 2栏 206-209 → sec13 1栏 210-215 → sec14 2栏 216-218 → sec15 3栏 219-222 → sec16 nextPage 223）
+- 尾部（p21-23 vs Word p19-20）同样：sec24(2栏@349)/sec26(7栏@360)/sec27(@377)/sec28 nextPage@399
+- 修复方向：page 内按节点所属节拆段，每段用该节 geometry 的 columnWidthsPx/contentBox 做 layout；或在 metric 层用节栏宽
+- 单测 115/116；CCU 23（未变）——本轮无代码进展（试验已回退）
+### 第 254 轮（loop 第 3 轮）：评估与暂停
+
+- 连续 2 轮无代码进展（均已回退/仅调查）。评估：不是浏览器可达上限，而是明确的代码缺口：**page 内跨节 geometry**
+- 已定位的事实（供新会话直接落地）：
+  - pagination-layout.ts 的 pagesBySegment.map：page 的 geometry/metrics 只取页首节（pageSections[pageIndex] 的首节点所属节）
+  - projectPageBlocks 用整页 geometry.columnWidthsPx（=页首节）给所有块 frame 宽度 → page12 全 605px 宽
+  - CCU sec12(2栏)/15(3栏)/26(7栏) 的 w:cols 有 <w:col> 单子元素 (4633tw=309px etc)，Word 对这些节按 ~309px 换行（不是并排多栏）
+  - 修复方向：page 内按节点所属节分段 → 每段用该节的 columnWidthsPx/contentBox 做 layout/宽度；或最小改动：projectPageBlocks 中对每个 segment 解析其节并取该节 columnWidthPx[0] 作为块宽（高度已由 segmenter 的 per-node metrics 处理）
+  - 尾部同理：sec24(2栏@349)/sec26(7栏@360)/sec27(@377)/sec28 nextPage@399
+- 状态：单测 115/116；CCU 23（Word 21，+2）；全部改动已提交（3 commits 于本轮之前）
+- 结论：loop 在此暂停（会话上下文耗尽），此文档已含完整可执行线索
