@@ -479,10 +479,14 @@ export function parseRunTypographyFromRunXml(
     complexScriptSizeHalfPoints > 0
       ? Number((complexScriptSizeHalfPoints / 2).toFixed(2))
       : undefined;
+  // `w:szCs` is the complex-script size only; Word never uses it as the
+  // Latin/East-Asian run size. Without `w:sz` the size inherits from the
+  // paragraph style / Normal (Invoice.docx Heading1 carries only szCs=64
+  // while Word renders its 9pt placeholder text).
   const fontSizePt =
     Number.isFinite(sizeHalfPoints) && sizeHalfPoints > 0
       ? Number((sizeHalfPoints / 2).toFixed(2))
-      : fontSizeCsPt;
+      : undefined;
 
   const bold =
     xmlBooleanFlag(firstTagXml(rPrXml, "w:b")) ||

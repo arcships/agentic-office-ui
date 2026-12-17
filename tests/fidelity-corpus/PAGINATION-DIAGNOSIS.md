@@ -3396,3 +3396,81 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 另：band 内 balanceColumns=false（bandHeight×1.5）→ 列分配变成 371→col4(376)、372-374→col5(478)、375→col6(491)；band 高度 146→72
 - 结果：**CCU = 21 页 = Word 21 ✓**；单测 115/116（仅已知 measure-loop:381）
 - 注：待跑正式验收（run-fidelity）确认其余 40 例无回归
+### 第 266 轮（loop A 第 1 轮）：nthu_article 页疑链定位（page1 差一段）
+
+- nthu: 21 vs Word 20；page4 只有 3 块 vs Word 18（错位）
+- page1：我们 32 块 vs Word 33；少装 node 32「封面（與書名頁）…」：我们 p1 bottom 997 + node32 h30 = 1027 > 1025 只差 2px
+- page1 逐段 pitch（我们的块 h vs Word 段间距 px）：
+  ours: 48,24,24,24,36,36,26,26,26,28,28,25,26,26,26,26,26,26,26,26,26,26,26,24,24,48,24,36,24,24,36,24
+  word: 44,24.5,23.5,36,38.5,25.5,25.5,25.5,21.5,27.5,30.5,25.5,25.5,25.5,26,27.5,25,24,25.5,25.5,25.5,26,22,23.5,36,36,36,24,24,36,24,36
+  → i=24 起对不上（ours 24,48,24,36 vs word 36,36,36,24）→ 可能对齐偏移（Word 列表多/少一项）或 before/after spacing 归属差异
+- 下一轮：核对 i=24..31 与 Word 的对应（按文本），查 before/after spacing 归属（如 node 25 h48 vs word 36）
+### 第 267 轮（loop A 第 2 轮）：nthu page1 差异定位到 node 22（exact line 296tw）
+
+- 按文本对齐 i=22..31：22→23 我们 26 vs Word 22（+4）；23→24 24 vs 23.5（+0.5）；其余成对一致（48/36 对 36/36 前后换位但两端合计相同）
+- node 22 「封底 Back Cover…」style: {beforeTwips:89, lineTwips:296, lineRule:'exact'} sz 11 → 我们 h=26.0（5.93 before + 19.73 exact）
+- Word: 22→23 gap = 22px（我们 26）→ 差 4px；加上 23 的 +0.5 → 累计 +5（page1 只差 2px 溢出 1025）
+- 同族节点 20/21（before 88 + exact 296）我们 26、Word gap 26/25/26 ✓ 一致 → 唯独 22→23=22 短 4
+- 下一轮：查 Word 对 exact 296tw 行高在 page1 尾部（22）为何是 22px 而非 25.7；怀疑与 docGrid 24px 交互/Word 对 exact 行的取整，或 22 的 after spacing
+### 第 268 轮（loop A 第 3 轮）：nthu node 22 的 4px 仍未解
+
+- node 22 XML：pStyle ListParagraph, autoSpaceDE/DN=0, **snapToGrid=0**, spacing before=89 line=296 exact, ind left 720, rFonts Microsoft JhengHei, sz 22
+- node 21 同构（before 88）→ Word 21→22=26 ✓ 我们 26 ✓；唯 22→23 Word=22（我们 26）
+- Word 22px = 330tw 无显然来源（296tw=19.73px + before 5.93px = 25.66）
+- 下一轮：若仍无解，考虑换 case（如 issue202605 / issues66 / SA8000 / Class News 页数 ±1 的更快路径）；nthu 本页只差 2px 才装下 node 32
+### 第 269 轮（loop A 第 4 轮）：切换 issues66 —— 纯估算 3 页正确，DOM 测量反馈把它压成 2 页
+
+- `issues66.docx`: 10 nodes (9 段 + 1 表格 11 行)；Word 3 页 (80/3/1 段)
+- **纯估算 snapshot：3 页 = Word ✓**（p1 0-7, p2 8, p3 9）
+- 但 run-fidelity 的 DOM viewer：2 页（viewer.json pageCount=2，page1 70 段 + page2 1 段）→ pageCountDelta −1
+- → 根因在 **measure-loop 反馈**（measuredParagraphHeightsPxByNodeIndex / tableRowHeightsPxByNodeIndex 等）令内容比估算更矮 → 2 页
+- 注：pageContentHeightsPx 仅诊断用；feedback 里用 paragraphHeights / tableRowHeights
+- 下一轮：查 issues66 的 DOM measured 段落/表行高度（哪些比估算矮很多，可能是表格行/备注长段），对比 viewer.json 的 yPx
+### 第 270 轮（loop A 第 5 轮）：issues66 表格比 Word 矮 ~81px
+
+- Word p1: 备注(第1个) 382 → 备注(第2个) 623；我们 viewer p1: 312 → 535（差 −70 / −88）
+- 顶部：Word 首行 94 vs 我们 87（−7）→ 逐行累积：表前段 −63、后段 −18，合计 ~−81
+- 11 行 trHeight: [454×3, 159, 368, 367, 454×8] twips（=30.3px×8, 10.6, 24.5, 24.5 → 302px）；Word 实际表区 ~529px、我们 ~448px → 行高由内容撑高，双方撑高幅度不同
+- 结论：issues66 页数差 −1 的直接原因：表格行高估计/测量偏小 81px → p1 装下 3)4)5) 注释 → 2 页 vs Word 3 页
+- 下一轮：逐行对齐 11 行（Word oracle cell 段 y vs viewer 的 y）找出哪几行偏矮及原因（换行数？cell 边距？行高最小 trHeight？）
+### 第 271 轮（loop A 第 6 轮）：issues66 逐行对齐 — 行高每行少 1-9px + 表前少 34px
+
+- 行对齐（首个唯一文本的 y）: row0 193/159(−34), row1 240/202(−38), row2 271/224(−47), row3 324/246(−78), row4 322/268, row5 347/290, row6 372/312, row7 456/334, row8 523/440, row9 560/462, row10 596/505
+- Word 行距 ~23-31px；我们 22px 固定 → 每行少 1-9px；累计 193→596 (403) vs 159→505 (346) = −57
+- 表前（标题到表首）Word 94→193=99；我们 87→159=72 → −27；两者合计 −84 ≈ 之前的 −88
+- 下一轮：查 (a) 表格行距 22 是否被我们固定（行最小高/单元格边距/字行高）；(b) 表前 −27 的组成（标题段/表前间距）
+### 第 272 轮（loop A 第 7 轮）：issues66 行高 377 vs Word ~452（−75）
+
+- 文档是横版：w=1123,h=794, margins 87/68；content 高 620
+- 我们 rowheights@987: [56,30,30,24,25,24,30,58,30,40,30] sum 377 = block h ✓
+- Word 表格区 ~452（171→623）→ −75
+- cell 无 marginTwips、table 无 cellMarginTwips → padding 用 WORD_TABLE_CELL_FALLBACK_PADDING_PX 默认
+- 行高 = 单元格段落高 + verticalPadding；rows 3/5 = 24（≈1 行），其余 30/40/56/58（多行或 trHeight 454tw=30）
+- 下一轮：dump WORD_TABLE_CELL_FALLBACK_PADDING_PX 与各 cell 行的行数（估计 vs Word），定位 −75 分布
+### 第 273 轮（loop A 第 8 轮）：issues66 顶部偏移链 + oracle 无表格几何
+
+- 顶部对齐：Word 94/134/172 vs 我们 87/125/159 → −7/−9/−13；到备注2 时 −88 → 表内累积 −75
+- Word 172 处文本含 "020-88888888<br /> 13888888888"（x342）——文档里的字面 HTML 文本
+- **oracle 没有 tables 几何**（keys: paragraphs, sections, notes...；没有 tables）→ 无法直接比较 Word 行高；只能通过 cell 文本 y 推（vAlign center 使 y 不等行顶）
+- 行高数据: 我们 @987: [56,30,30,24,25,24,30,58,30,40,30]，行 chars: 60,33,21,15,13,2,22,116,9,78,24
+- 下一轮：换另一个 case（issues66 缺 oracle 行几何难对账）；候选 Class News(−2)、issue202605(−1)、SA8000(−1)
+### 第 274 轮（loop A 第 9 轮）：Invoice = sdt 占位符 + Heading1 szCs 字号陷阱
+
+- Invoice: Word 1 页；snapshot 2 页。10 nodes: 7 段 + 3 表（t2 4行, t4 2行, t6 16行）
+- t6 行高 @672: [212,28×12,159,159,106] sum 972 vs Word 表区 ~352（Word SUBTOTAL 790 / SALES TAX 820 / TOTAL 849 → 行距 30）
+- 大行来自表头 cells：`<w:p><w:pStyle w:val="Heading1"/><w:sdt>…showingPlcHdr…<w:r><w:t>Description</w:t>`
+  - Heading1 的 rPr：`<w:b/><w:caps/><w:color 5E5B95/><w:kern 44/><w:szCs w:val="64"/>` —— **只有 szCs（complex script 32pt），没有 sz**
+  - Word oracle: DESCRIPTION/SUBTOTAL 等字号 = **9pt**（Word 不把 szCs 当主字号，继承 Normal）
+- 我们 text-typography.ts 的 fontSizePt 在无 w:sz 时 fallback 到 fontSizeCsPt → 32pt（行 212）
+- 已改：去掉该 fallback（fontSizePt undefined）；build OK；单测 115/116 无回归
+- **但 Invoice 的 run.style.fontSizePt 仍 32** → 该合并样式来自别处（疑似 wasm 的 style 继承解析：run.style 有 bold/color/fontFamily/fontSizePt 全套 = Heading1 的样式）
+- 下一轮：找 run.style 从 Heading1 合并来的地方（wasm?）并修 szCs 误用；这是 Word 与我们的 9pt vs 32pt 差异
+### 第 275 轮（loop A 第 10 轮）：Invoice 修复成功（2→1 页 = Word；pageHit 100%）
+
+- 根因链：Heading1 样式 rPr 只有 `szCs=64`(32pt) 无 `sz`；Word 继承 basedOn Normal 的 `sz=18`(9pt)
+- wasm 的样式解析却是 szCs fallback → run.style.fontSizePt=32 → 表头行 212px
+- 修复 1（text-typography.ts）：fontSizePt 不再 fallback 到 szCs
+- 修复 2（model-enrichment.ts 新 correctStyleSzCsFontSizes）：解析 styles.xml → 对「style 有 szCs 无 sz」的段落，把 run.fontSizePt===szCsPt 的 run 改回 basedOn 链解析出的 szPt (9)
+- 效果：row heights 212→28×16 (sum 972→448)；snapshot 2→1 页；capture-viewer/compare-oracle: pages 1=1, pageHit 100%, coverage 100%
+- 单测 115/116 无回归；已提交
+- 遗留：text 40.5% identical（Word caps 样式把 Invoice→INVOICE 的 text 比对差；不影响硬门槛）

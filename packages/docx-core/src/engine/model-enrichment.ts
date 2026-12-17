@@ -514,6 +514,86 @@ export function enrichNumberingDefinitionsFromXml(
   }
 }
 
+// The wasm style resolver falls back to `w:szCs` when a style carries only
+// the complex-script size (Invoice.docx Heading1: szCs=64 → 32pt) while Word
+// keeps the Latin size from the basedOn chain (Normal sz=18 → 9pt). Correct
+// runs whose size exactly equals that szCs fallback back to the chain size.
+function correctStyleSzCsFontSizes(model: DocModel, pkg: OoxmlPackage): void {
+  const stylesXml = packagePartContent(pkg, "word/styles.xml");
+  if (!stylesXml) {
+    return;
+  }
+  const styleDefs = new Map<
+    string,
+    { basedOn?: string; szPt?: number; szCsPt?: number }
+  >();
+  for (const match of stylesXml.matchAll(
+    /<w:style\b[^>]*w:styleId="([^"]+)"[^>]*>([\s\S]*?)<\/w:style>/g
+  )) {
+    const styleId = match[1];
+    const body = match[2];
+    const rPrXml = firstTag(body, "w:rPr") ?? body;
+    const szRaw = tagValue(firstTag(rPrXml, "w:sz"));
+    const szCsRaw = tagValue(firstTag(rPrXml, "w:szCs"));
+    const sz = szRaw !== undefined ? Number(szRaw) : Number.NaN;
+    const szCs = szCsRaw !== undefined ? Number(szCsRaw) : Number.NaN;
+    styleDefs.set(styleId, {
+      basedOn: tagValue(firstTag(body, "w:basedOn")),
+      szPt: Number.isFinite(sz) && sz > 0 ? sz / 2 : undefined,
+      szCsPt: Number.isFinite(szCs) && szCs > 0 ? szCs / 2 : undefined,
+    });
+  }
+  const resolveInheritedSzPt = (styleId?: string): number | undefined => {
+    const seen = new Set<string>();
+    let cursor = styleId;
+    while (cursor && !seen.has(cursor)) {
+      seen.add(cursor);
+      const def = styleDefs.get(cursor);
+      if (!def) {
+        return undefined;
+      }
+      if (def.szPt !== undefined) {
+        return def.szPt;
+      }
+      cursor = def.basedOn;
+    }
+    return undefined;
+  };
+  const fixNodes = (nodes: DocModel["nodes"]): void => {
+    for (const node of nodes) {
+      if (node.type === "table") {
+        for (const row of node.rows) {
+          for (const cell of row.cells) {
+            fixNodes(cell.nodes);
+          }
+        }
+        continue;
+      }
+      if (node.type !== "paragraph") {
+        continue;
+      }
+      const styleId = node.style?.styleId;
+      if (!styleId) {
+        continue;
+      }
+      const def = styleDefs.get(styleId);
+      if (!def || def.szPt !== undefined || def.szCsPt === undefined) {
+        continue;
+      }
+      const inheritedSzPt = resolveInheritedSzPt(def.basedOn);
+      if (inheritedSzPt === undefined || inheritedSzPt === def.szCsPt) {
+        continue;
+      }
+      for (const child of node.children) {
+        if (child.type === "text" && child.style?.fontSizePt === def.szCsPt) {
+          child.style.fontSizePt = inheritedSzPt;
+        }
+      }
+    }
+  };
+  fixNodes(model.nodes);
+}
+
 export function enrichDocModelTypography(
   model: DocModel,
   pkg: OoxmlPackage
@@ -531,6 +611,7 @@ export function enrichDocModelTypography(
   );
 
   walkNodes(model.nodes, themeFonts);
+  correctStyleSzCsFontSizes(model, pkg);
 
   for (const section of model.metadata.headerSections) {
     walkParagraphAutoSpacing(section.nodes);
