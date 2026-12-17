@@ -3344,3 +3344,10 @@ Phase 4 可与 Phase 2 并行。
 - 验证：page 20 band 生效 —— node 351 x=522 (第2列), node 363 x=318 (第2列), ...；page20 bottom 1034→**743**（省 290px）
 - 但 CCU 仍 22 页：**分段器在 node 379 处切页（预算模型未跟随 band 压缩）** → 下一步：让 segmenter 的页预算考虑 band 布局（同页多节列的压缩高度）
 - 单测 115/116 无回归；CCU 22
+### 第 259 轮（loop 第 5 轮）：评估——剩余 +1 需要分段器预算模型配合 band 布局
+
+- 现状：band 布局把 page 20 内容压到 743px（省 290px），但分段器仍按全线顺排高度累加 pageConsumedHeightPx，在 node 379 处达到预算 966 → 切页 → page 21 (380-397) 仍在
+- 修复需要：段器预算模型认识 band（多栏节消耗按列数折算，或在页内多节时用band压缩后的高度），涉及 page-segmentation-core 8 处 pageConsumedHeightPx 累加点 + page-measurement 的 pageContentHeightMultiplier 耦合，风险高（已通过的 sections-columns/docx-two-columns 等也走这条路径）
+- 本轮无代码改动。CCU 22 页（Word 21，+1）、单测 115/116
+- 优化已完成：CCU 25→22（firstLine/tab-stops/TOC numbering/按节栏宽/首列宽/band 布局）
+- 下一步（新会话）：分段器 band 预算重构；或先与 Word 的 21 页逐页确认剩余 1 页是否真由附錄造成
