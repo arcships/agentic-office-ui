@@ -1,13 +1,12 @@
 # DOCX 保真基线（自动生成）
 
-生成时间：2026-12-14T00:13:27.896Z　语料：fidelity-corpus/word-oracle.json（2026-12-09）　视口：1440×900，DSF=1，zh-CN
+生成时间：2026-12-17T10:04:14.326Z　语料：fidelity-corpus/word-oracle.json（2026-12-09）　视口：1440×900，DSF=1，zh-CN
 
 判定口径：硬门槛 = 页数差、非空段数差、页命中率、配对覆盖率；`dy/dx` 分位数目前只报告，不阻断（M1）。
 
 | case | 页数（Word/我们） | 页命中 | 配对覆盖 | 未锚定/缺失 | dy P50 | dy P95 | 上游 dy P95 | 像素 mismatch | 硬门槛 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| `CCU_article` | 4 | 15.1% | 70.5% | 57/4 | 32.5 | 461.38 | — | — | pages 4; paragraphs 2; pageHit 15.1%; coverage 70.5% |
-| `nthu_article` | 1 | 24.4% | 75.0% | 51/5 | 50.24 | 643.23 | — | — | pages 1; paragraphs 5; pageHit 24.4%; coverage 75.0% |
+| `nthu_article` | 1 | 24.4% | 75.0% | 51/5 | 48 | 643.23 | — | — | pages 1; paragraphs 5; pageHit 24.4%; coverage 75.0% |
 | `Template for MSc Thesis` | 1 | 35.9% | 100.0% | 0/0 | 9.53 | 95.23 | — | — | pages 1; pageHit 35.9% |
 | `issue26050501` | -1 | 53.8% | 100.0% | 0/0 | 93.47 | 442.21 | — | — | pages -1; paragraphs 4; pageHit 53.8% |
 | `issue202605` | -1 | 58.5% | 100.0% | 0/0 | 151 | 746.45 | — | — | pages -1; pageHit 58.5% |
@@ -24,6 +23,7 @@
 | `sections-columns` | 同 | 100.0% | 100.0% | 0/0 | 6.9 | 571.68 | — | — | PASS |
 | `Issue159_PageLayoutOptions` | 同 | 100.0% | 100.0% | 0/0 | 224 | 425.82 | — | — | PASS |
 | `MODERN LIVING` | 同 | 100.0% | 100.0% | 0/0 | 165.5 | 338.78 | — | — | PASS |
+| `CCU_article` | 同 | 100.0% | 70.5% | 57/4 | 29.53 | 264.07 | — | — | paragraphs 1; coverage 70.5% |
 | `Class News` | -2 | 100.0% | 100.0% | 0/0 | 82.41 | 255.68 | — | — | pages -2 |
 | `TestIssue78` | 同 | 100.0% | 100.0% | 0/0 | 135.5 | 244.58 | — | — | PASS |
 | `TestIssue93` | 同 | 100.0% | 100.0% | 0/0 | 191.47 | 241.47 | — | — | PASS |
@@ -49,20 +49,21 @@
 
 ## 偏差排行榜（最差在前）
 
-1. `CCU_article`：页命中 15.1%，dyP95 461.38px，段缺口 2
-2. `nthu_article`：页命中 24.4%，dyP95 643.23px，段缺口 5
-3. `Template for MSc Thesis`：页命中 35.9%，dyP95 95.23px，段缺口 0
-4. `issue26050501`：页命中 53.8%，dyP95 442.21px，段缺口 4
-5. `issue202605`：页命中 58.5%，dyP95 746.45px，段缺口 0
-6. `Confirmatory_Affidavit`：页命中 76.5%，dyP95 689px，段缺口 0
-7. `Invoice`：页命中 78.6%，dyP95 593.33px，段缺口 0
-8. `SA8000 ch sample`：页命中 81.6%，dyP95 480.43px，段缺口 0
-9. `TestIssue91`：页命中 82.7%，dyP95 673.44px，段缺口 1
-10. `Cooperation Agreement Template`：页命中 84.2%，dyP95 713.6px，段缺口 0
+1. `nthu_article`：页命中 24.4%，dyP95 643.23px，段缺口 5
+2. `Template for MSc Thesis`：页命中 35.9%，dyP95 95.23px，段缺口 0
+3. `issue26050501`：页命中 53.8%，dyP95 442.21px，段缺口 4
+4. `issue202605`：页命中 58.5%，dyP95 746.45px，段缺口 0
+5. `Confirmatory_Affidavit`：页命中 76.5%，dyP95 689px，段缺口 0
+6. `Invoice`：页命中 78.6%，dyP95 593.33px，段缺口 0
+7. `SA8000 ch sample`：页命中 81.6%，dyP95 480.43px，段缺口 0
+8. `TestIssue91`：页命中 82.7%，dyP95 673.44px，段缺口 1
+9. `Cooperation Agreement Template`：页命中 84.2%，dyP95 713.6px，段缺口 0
+10. `13_IEEE_Style_Paper`：页命中 87.9%，dyP95 776.72px，段缺口 0
 
 ---
 
 手工补充的结论与已知误差请写在本节之后，重新生成时会保留本节。
+
 
 
 
