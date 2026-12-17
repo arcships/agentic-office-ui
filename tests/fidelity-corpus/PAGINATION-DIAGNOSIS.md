@@ -3571,3 +3571,12 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 但 Word 确实使用 trHeight：ML Word p1 y 228→606 间隔 378 ≈ 5904tw(394px)；issue202605 Word 行距 49 vs trHeight 56.7px
 - 结论：trHeight 需要更精确的建模（Word 值 ~ 0.86-0.96×trHeight？）；目前回退 tr-height 保 MODERN LIVING，issue202605 回到 −1
 - 下一步：重新跑全量基线（回退后）确认最终净状态；再研究 trHeight 精确模型
+### 第 289 轮（loop A 第 24 轮）：回退 tr-height 后全量基线 → 19 PASS / 21 FAIL（+1）
+
+- 全量 40/40：hard failures 21（此前 22）→ pass 19
+- 新增 PASS：Invoice（0 页 100%）
+- 保持：Template for MSc Thesis 页数 0、pageHit 100%（但 paragraphs 1 / coverage 78.6% → 仍 FAIL）
+- SA8000：pages −1→0，pageHit 82.8%；Confirmatory_Affidavit 94.1%（曾 76.5）；Cooperation Agreement 97.4%（曾 84.2）
+- 回退掉的：issue202605 −1（58.5%）、issues66 −1（95.1%）；Class News 回 −2 100%
+- 说明：tr-height 修复对 issue202605/issues66 有利，但伤 MODERN LIVING(100→10.3%)/Class News(100→44.2%) → 需更精确的 Word trHeight 模型（Word 有效值 ~0.86-0.96×trHeight）
+- 已提交 BASELINE.md（回退后状态）
