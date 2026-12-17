@@ -3370,3 +3370,11 @@ Phase 4 可与 Phase 2 并行。
 - 下轮线索：列分配与 Word 不同（Word col2 有 ∝𝑟/𝑗≠𝑘/ 3 项；我们 col2 只 365("\n")+366 后就溢出（365 h43=2 行）→ 367 进 col3）
 - sec26 列分隔符节点: MARGINS-CORRECT 29 29 "<w:pgMar w:top=\"1320\" w:right=\"1275\" w:bottom=\"280\" w:left=\"1559\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/>"
 column-break nodes in sec26: 363,365,368,371,372,375
+
+### 第 263 轮（loop 第 2 轮）：列分隔符段（text="\n"）行数 2→1
+
+- 发现：CCU sec26 的 363/365/368/372 等是纯 `<w:br w:type="column"/>` 段（模型文本 "\n"）→ paragraphLineCountWithinWidth 算 2 行=47px
+- 修复：paragraphHasExplicitColumnBreak && /^[\n\r]+$/ → return 1（line-height-wrap.ts）
+- 效果：p20 blocks 35→39（341→383）、bottom 743→817；p21 缩到 384-397（14 块 sumH 360）
+- 剩余：CCU 仍 22 页。p20 空 237px，需要吸收 360px；对账 Word：341-383 段我们 729 vs Word 638（+91），384-397 段 360 vs Word 288（+72）→ 仍是逐块 0.5-1px 系统差累积
+- 单测 115/116 无回归；已提交

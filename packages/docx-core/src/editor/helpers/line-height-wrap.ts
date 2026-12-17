@@ -39,6 +39,7 @@ import {
 } from "./field-helpers";
 import { formFieldDisplayValue } from "./paragraph-inspect";
 import { isTableOfContentsParagraph } from "./paragraph-toc";
+import { paragraphHasExplicitColumnBreak } from "./paragraph-tracked";
 import {
   shouldRenderAbsoluteFloatingImage,
   shouldRenderWrappedFloatingImage,
@@ -416,6 +417,15 @@ export function paragraphLineCountWithinWidth(
     })
     .join("");
   if (!textContent) {
+    return 1;
+  }
+  if (
+    paragraphHasExplicitColumnBreak(paragraph) &&
+    /^[\n\r]+$/.test(textContent)
+  ) {
+    // A paragraph that holds only a column break renders as the break line in
+    // the current column; Word does not add a second blank line for it
+    // (CCU sec26 column-break paragraphs: 2 lines -> 1).
     return 1;
   }
 
