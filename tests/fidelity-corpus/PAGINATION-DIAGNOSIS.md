@@ -3317,3 +3317,9 @@ Phase 4 可与 Phase 2 并行。
   - 尾部同理：sec24(2栏@349)/sec26(7栏@360)/sec27(@377)/sec28 nextPage@399
 - 状态：单测 115/116；CCU 23（Word 21，+2）；全部改动已提交（3 commits 于本轮之前）
 - 结论：loop 在此暂停（会话上下文耗尽），此文档已含完整可执行线索
+### 第 255 轮（loop 第 1 轮）：按节栏宽修复落地 —— CCU 23→22 页
+
+- 改动 1（pagination-layout.ts projectPageBlocks）：块宽改用 segment 所属节的 columnWidthsPx 的 min（新增 sectionGeometryForNodeIndex 辅助）→ page12 块宽从 605 变成 294（sec12）/ 168（sec15）等
+- 改动 2（sectionMetricsFromGeometry）：节 metrics 的 columnWidthPx 从 Math.min(...columnWidthsPx) 改为 columnWidthsPx[0]（Word 按首个 <w:col> 宽 e.g. 309 换行；sec26 的 min 是 11px 明显荒谬）
+- 效果：CCU 23→22 页（Word 21）；单测 115/116 无回归
+- 剩余 +1：尾部区域（ours p20-22 = 341-379/380-397/399-415 vs Word 21 页）仍需查（sec24 2栏@349 / sec26 7栏@360 / sec27 @377 / sec28 nextPage@399）

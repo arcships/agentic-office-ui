@@ -440,13 +440,13 @@ function sectionMetricsFromGeometry(
 ): PaginationSectionMetrics[] {
   return geometries.map((geometry) => {
     const columnCount = Math.max(1, geometry.columnCount);
+    // Word wraps a column section at its first defined column width (for
+    // sections whose <w:cols> only carries one <w:col>, e.g. CCU 2/3/7-col
+    // continuous sections, the first width is the one Word uses).
     const columnWidthPx = Math.max(
       MIN_SECTION_CONTENT_PX,
       Math.round(
-        Math.min(
-          ...geometry.columnWidthsPx,
-          geometry.contentBoxPx.width
-        )
+        geometry.columnWidthsPx[0] ?? geometry.contentBoxPx.width
       )
     );
     return {
@@ -615,11 +615,27 @@ function tableSegmentHeightPx(params: {
   return Math.max(DEFAULT_MIN_ROW_HEIGHT_PX, heightPx);
 }
 
+function sectionGeometryForNodeIndex(
+  geometries: PaginationSectionGeometry[],
+  nodeIndex: number
+): PaginationSectionGeometry | undefined {
+  let found: PaginationSectionGeometry | undefined = geometries[0];
+  for (const geometry of geometries) {
+    if (geometry.startNodeIndex <= nodeIndex) {
+      found = geometry;
+    } else {
+      break;
+    }
+  }
+  return found;
+}
+
 function projectPageBlocks(params: {
   columns: DocumentPageNodeSegment[][];
   model: DocModel;
   geometry: PaginationSectionGeometry;
   metrics: PaginationSectionMetrics;
+  sectionGeometries?: PaginationSectionGeometry[];
   measuredParagraphHeightsPxByNodeIndex?: Map<number, number>;
 }): PaginatedPageBlock[] {
   const blocks: PaginatedPageBlock[] = [];
@@ -645,6 +661,21 @@ function projectPageBlocks(params: {
         continue;
       }
 
+      // Continuous sections can switch column layouts mid-page (CCU page 12:
+      // sec 12 = 2 columns, sec 15 = 3 columns, sec 26 = 7 columns). The
+      // page-level geometry reflects only the page's first section, so use
+      // the segment's own section geometry for the block width — Word wraps
+      // these sections at their own column width.
+      const segmentGeometry = params.sectionGeometries
+        ? sectionGeometryForNodeIndex(params.sectionGeometries, segment.nodeIndex) ?? params.geometry
+        : params.geometry;
+      const segmentColumnWidthPx = Math.max(
+        24,
+        Math.round(
+          Math.min(...segmentGeometry.columnWidthsPx, segmentGeometry.contentBoxPx.width)
+        )
+      );
+
       if (node.type === "paragraph") {
         const measuredHeightPx = params.measuredParagraphHeightsPxByNodeIndex?.get(
           segment.nodeIndex
@@ -669,7 +700,7 @@ function projectPageBlocks(params: {
                 metrics: params.metrics,
                 numberingDefinitions,
                 pageConsumedHeightPx,
-                availableWidthPx: columnWidthPx,
+                availableWidthPx: segmentColumnWidthPx,
               measuredParagraphHeightsPxByNodeIndex: params.measuredParagraphHeightsPxByNodeIndex,
                 layoutDefaults
               });
@@ -679,7 +710,7 @@ function projectPageBlocks(params: {
           framePx: {
             x: columnX,
             y: contentBox.y + pageConsumedHeightPx,
-            width: columnWidthPx,
+            width: segmentColumnWidthPx,
             height: height.heightPx
           },
           paragraphLineRange: segment.paragraphLineRange,
@@ -694,7 +725,7 @@ function projectPageBlocks(params: {
         segment,
         metrics: params.metrics,
         numberingDefinitions,
-        availableWidthPx: columnWidthPx,
+        availableWidthPx: segmentColumnWidthPx,
         layoutDefaults
       });
       blocks.push({
@@ -703,7 +734,7 @@ function projectPageBlocks(params: {
         framePx: {
           x: columnX,
           y: contentBox.y + pageConsumedHeightPx,
-          width: columnWidthPx,
+          width: segmentColumnWidthPx,
           height: heightPx
         },
         tableRowRange: segment.tableRowRange,
@@ -895,6 +926,7 @@ export function paginateDocumentLayout(
         model,
         geometry,
         metrics,
+        sectionGeometries,
         measuredParagraphHeightsPxByNodeIndex
       })
     };
