@@ -3667,3 +3667,14 @@ column-break nodes in sec26: 363,365,368,371,372,375
   b) 字形换行/table 高度等：TestIssue91, SA8000, 13_IEEE_Style_Paper, 20260318_issue, table-structures, Confirmatory_Affidavit, Cooperation, CCU_article, TestIssue90, Template
   c) oracle 文本/空段 artifact：review-comments, docx-fields-controls, review-threads, TestIssue61
 - 评估：剩余多为 Word 私有度量/断行细节或 oracle artifact，本轮 loop 的边际收益已趋零（近 4 轮无净进展）→ 停止 loop
+### 第 301 轮（line-level oracle 落地）：SA8000 — KaiTi_GB2312 回退因子 1.2273→1.7143（pageHit 82.8→98.85%）
+
+- 新工具：`tools/word-oracle/word-export-pdf.ps1`（Word COM 导 PDF）+ `parse-pdf-lines.mjs`（pdfjs 行级 yPt/xPt/sizePt/text）
+- SA8000 p2 行级：每题 1 行文本，但行距 31.2pt=2×15.6pt（docGrid linePitch=312tw）
+- 裁剪真实 docx 实验（保留 styles/settings）：
+  - 带网格 31.2；去 docGrid → 20.5pt；去 useFELayout → 仍 31.2（无关）
+  - 20.5pt = 12pt(max run √) × 1.708 ≈ Microsoft YaHei 1.7143 → **KaiTi_GB2312 未安装时 Word 用 CJK 回退（YaHei 度量）**，不是 Calibri 1.2273
+- 修复：WORD_SINGLE_LINE_EM_BY_FAMILY.kaiti_gb2312 1.2273 → 1.7143
+- 效果：SA8000 pageHit 82.8→**98.85%**、dy p2 220→22.74；仍 FAIL（dyP95 60.17、dyMax 1034、dx 38）
+  - dyMax 1034 = p2 末尾「常规和非常规活动…」行：我们 p2 整体 +37px → 该行被挤到 p3
+- 单测 115/116；提交

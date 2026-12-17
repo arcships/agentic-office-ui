@@ -888,9 +888,10 @@ const WORD_SINGLE_LINE_EM_BY_FAMILY: Record<string, number> = {
   "dfkai-sb": 1.1875,
   "times new roman": 1.1544,
   pmingliu: 1.2955,
-  // KaiTi_GB2312 is not installed on the recording host; Word falls back to
-  // Calibri-class metrics for it (measured identical, round 234).
-  "kaiti_gb2312": 1.2273,
+  // KaiTi_GB2312 is not installed on the recording host; Word substitutes a
+  // CJK fallback with Microsoft YaHei metrics (SA8000 line-level probe: 12pt →
+  // 20.5pt line, 12 × 1.7143; round 300).
+  "kaiti_gb2312": 1.7143,
   kaiti: 1.3,
 };
 
