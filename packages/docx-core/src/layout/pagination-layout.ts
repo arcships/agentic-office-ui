@@ -672,7 +672,7 @@ function projectPageBlocks(params: {
       const segmentColumnWidthPx = Math.max(
         24,
         Math.round(
-          Math.min(...segmentGeometry.columnWidthsPx, segmentGeometry.contentBoxPx.width)
+          segmentGeometry.columnWidthsPx[0] ?? segmentGeometry.contentBoxPx.width
         )
       );
 

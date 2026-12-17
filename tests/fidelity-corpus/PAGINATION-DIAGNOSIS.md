@@ -3323,3 +3323,18 @@ Phase 4 可与 Phase 2 并行。
 - 改动 2（sectionMetricsFromGeometry）：节 metrics 的 columnWidthPx 从 Math.min(...columnWidthsPx) 改为 columnWidthsPx[0]（Word 按首个 <w:col> 宽 e.g. 309 换行；sec26 的 min 是 11px 明显荒谬）
 - 效果：CCU 23→22 页（Word 21）；单测 115/116 无回归
 - 剩余 +1：尾部区域（ours p20-22 = 341-379/380-397/399-415 vs Word 21 页）仍需查（sec24 2栏@349 / sec26 7栏@360 / sec27 @377 / sec28 nextPage@399）
+### 第 256 轮（loop 第 2 轮）：剩余 +1 页 = 附錄 2 栏未并排
+
+- CCU 22 vs Word 21：ours p20 (341-379, bottom 1034) + p21 (380-397, bottom 559) vs Word p20 一页 (58 段, y 到 1014px=760.5pt)
+- Word p20 x 值: 78,87,88,204,236,272,282,313,357,358,515,518 → 真正的多栏并排（e.g. x 204/236 是第 2 栏）
+- 我们 page20: sec24 (2栏 349-353) 块宽 232 但 y 顺序堆叠 (286→384)，没并排占列 → 内容拉长溢出
+- 结论：需实现同页多节的多栏并排流：对页内每段连续同节 segments，若该节 columnCount>1 则用 buildRenderColumnSegmentsForPageSection（该节 widths/height）→ 列内填充、列间 x 偏移；节间垂直堆叠（节带）
+- 本轮无代码改动；单测 115/116；CCU 22
+### 第 257 轮（loop 第 3 轮）：segmentColumnWidthPx 修正 + 附錄版式=手工列分隔公式
+
+- 修复：projectPageBlocks 的 segmentColumnWidthPx 从 min(...columnWidthsPx)（sec26 min=11→钳 24）改为 columnWidthsPx[0]（166）→ 与 metrics 口径一致（块宽 24→166）
+- CCU 仍 22 页（高度由分段器 metrics 决定，未变）；单测 115/116
+- 剩余 +1 定位：附錄 section（341-397）我们 1417px vs Word 926px
+  - 主因在 sec26（360-376，7栏 + `<w:br w:type="column"/>` 列分隔符 + tabs 手工拼的公式版式）：我们高度 450px vs Word ~140px
+  - Word 用 7 栏并列 + 列分隔符把公式碎片排成行；我们按单列顺排（列分隔符/多栏流未生效）→ 高度膨胀
+- 方向：处理 paragraphHasExplicitColumnBreak（forceColumnBreakNodeIndexes 已有）与多栏列流（同页内按节分栏并排）
