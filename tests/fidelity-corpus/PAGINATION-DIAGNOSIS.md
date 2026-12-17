@@ -3616,3 +3616,12 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 效果：空段 h 35→19；dy p95 178.72→53.72→**38.79**；median 151→26.5→**7.77**；max 44
 - 剩余 dy：正文段（Normal 5 行）我们比 Word 短 ~11px/段（dy 从 +12 → −44 累积）→ 下一轮查（行数差？line 288 auto 的 lineH 我们 16 vs Word 19?）
 - 单测 115/116 无回归；已提交
+### 第 295 轮（loop A 第 30 轮）：OSCAR WARD — 未收录字体 natural×multiple fallback（dy→13.16，仅剩 dx artifact）
+
+- 发现：node16 (Normal) lineH 16 vs node0 (NoSpacing) lineH 19；同字体 Font Size 10pt Source Sans Pro
+- 原因：wordSingleLineEm 未收录「Source Sans Pro」→ wordSingleLineHeightPx=0；multiple=calibrate→ 16 (natural 胜)
+- Word 的正文行 = natural × 1.2 = ~19.2
+- 修复（estimateParagraphLineHeightPx）：wordSingleLineEm undefined 时加 `Math.round(naturalLineHeightPx * resolvedAutoMultiple)` 项
+- 效果：node16 lineH 16→18；OSCAR WARD dyP95 38.79→**13.16**、max 44→14 ✓（阈值内）
+- 剩余 FAIL：dxP95Px=72.63>20 ← 单行 "SALES REPRESENTATIVE"(Subtitle jc=right) dx 152.8：oracle x=373(盒左) vs 我们 anchor 取文字起点 525.8 → 度规定义 artifact（Word 也右对齐）
+- 单测 115/116 无回归；已提交

@@ -1012,7 +1012,13 @@ export function estimateParagraphLineHeightPx(
     // line (round 228), which the canvas metrics of the rendered host under-
     // report for CJK faces. The calibrated factor replaces the blend
     // calibration — it must pair with the RAW multiple, not the blended one.
-    Math.round(wordSingleLineHeightPx * resolvedAutoMultiple)
+    Math.round(wordSingleLineHeightPx * resolvedAutoMultiple),
+    // Families outside the calibration table (e.g. Source Sans Pro in OSCAR
+    // WARD) have no em factor; Word still multiplies their natural single line
+    // by the auto multiple (10pt × 1.2 line → 19.2px, not 16px).
+    wordSingleLineEm === undefined
+      ? Math.round(naturalLineHeightPx * resolvedAutoMultiple)
+      : 0
   );
   const minimumReadableAutoLineHeightPx = paragraph.style?.numbering
     ? Math.ceil(baseFontPx)
