@@ -675,10 +675,7 @@ export function resolveTableRowHeightCss(
   if (row.style?.heightRule === "exact") {
     return { height: `${resolvedHeightPx}px`, overflow: "hidden" };
   }
-  // CSS `min-height` does not apply to table rows (`display: table-row`); the
-  // `height` property on a row is treated as a minimum by the table layout
-  // (issue202605: trHeight 851tw = 57px rows rendered 26px with minHeight).
-  return { height: `${resolvedHeightPx}px`, minHeight: `${resolvedHeightPx}px` };
+  return { minHeight: `${resolvedHeightPx}px` };
 }
 
 // -- Table cell slice boundary layout --

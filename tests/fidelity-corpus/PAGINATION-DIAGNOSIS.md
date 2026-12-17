@@ -3548,3 +3548,26 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - capture-viewer: **pages word=3 ours=3 (delta 0)** ✓（原 −1）；pageHit 58.54%（仍低）
 - 剩余：node15 ('\n') measured 24 vs est 46；table13 [26,38,26,38,26,38] vs est [48,56,...]；pageHit 58.5% 仍低
 - 单测 115/116 无回归；已提交
+### 第 286 轮（loop A 第 21 轮）：issue202605 — pageMatch 48/82，表内段 dy −45~−133
+
+- compare summary: pageCountDelta 0 ✓, paragraphCountDelta 0, pageHitRatio 0.5854, alignment index coverage 1
+- rows: 82 pairs: pageMatch 48, textEqual 58；dy by page: p1 median 104.77, p2 799, p3 9.97
+- 失败行多为表格 cell 段落（i15,16,18,20,21,24-29,32-36…）dy −45 ~ −133 → 我们的表仍比 Word 矮
+- measured table 4: [26,49,53,35,51] vs est [26,49,56,40,49]；table 13: [26,38,26,38,26,38] vs est [48,56,48,56,48,38]
+- 下一步：对比 Word oracle 的 cell y 推 Word 的 row 高，找差在哪几行
+### 第 287 轮（loop A 第 22 轮）：issue202605 Word 行高反推
+
+- Word 學業表現表 rows y: 597 / 624-625 / 649-650 / 674-675 / 699-700 → 行距 27/25/25/25
+- 我们 table7 measured [35,27,27,27,27] est [40,26,26,26,26] → row0 +8（Word 27）
+- Word 也有 merged cell 内容（學業成績 589 ⇒ 屬於上一行？）→ 对比需注意
+- 结论：差距已缩到个位数 px/行（table7），但累计仍致 pageHit 偏低（58.5%）
+- 本轮无代码改动
+### 第 288 轮（loop A 第 23 轮）：全量 run-fidelity（round 287）→ 改善与回归并存；tr-height 取舍
+
+- 全量 40/40：hard failures 22（与上次同数，但内部大改）；20 例变化
+- **改善**：Template for MSc Thesis 1→0 页 & pageHit 35.9→100% ✓；Invoice 1→0 & 78.6→100% ✓；issues66 −1→0 & 95.1→96.7% ✓；issue202605 −1→0（pageHit 58.5% 不变）；SA8000 −1→0；Confirmatory_Affidavit 76.5→94.1%；Cooperation Agreement 84.2→97.4%；Issue79* 63.9→20.5 等
+- **回归**：MODERN LIVING PASS(100%) → pages 1 / pageHit 10.3% ✗；Class News pageHit 100→44.2；20260318_issue 92.7→89.1；CCU dy 264→292；OSCAR WARD 100→154；Fabrikam 103→?…
+- 追踪：回退 tr-height 改动（resolveTableRowHeightCss 恢复 minHeight）→ MODERN LIVING 恢复 2=2、100% ✓；issue202605 回到 −1（2 页）
+- 但 Word 确实使用 trHeight：ML Word p1 y 228→606 间隔 378 ≈ 5904tw(394px)；issue202605 Word 行距 49 vs trHeight 56.7px
+- 结论：trHeight 需要更精确的建模（Word 值 ~ 0.86-0.96×trHeight？）；目前回退 tr-height 保 MODERN LIVING，issue202605 回到 −1
+- 下一步：重新跑全量基线（回退后）确认最终净状态；再研究 trHeight 精确模型
