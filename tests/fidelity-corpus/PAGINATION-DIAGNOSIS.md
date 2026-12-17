@@ -3625,3 +3625,11 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 效果：node16 lineH 16→18；OSCAR WARD dyP95 38.79→**13.16**、max 44→14 ✓（阈值内）
 - 剩余 FAIL：dxP95Px=72.63>20 ← 单行 "SALES REPRESENTATIVE"(Subtitle jc=right) dx 152.8：oracle x=373(盒左) vs 我们 anchor 取文字起点 525.8 → 度规定义 artifact（Word 也右对齐）
 - 单测 115/116 无回归；已提交
+### 第 296 轮（loop A 第 31 轮）：capture anchor x → 盒左缘；全量 21 PASS / 19 FAIL
+
+- 改 capture-viewer anchorOf：xPx = host.getBoundingClientRect().left − surface.left（Word oracle xPt = 段落盒左缘；原取文字起点对右对齐/缩进段偏差）
+- OSCAR WARD → **PASS**（dx p95 72.63→7）；CCU dx p95 357→150、median 41→0
+- 全量 40/40：hard failures 19（22→21→19）→ **PASS 21 / FAIL 19**
+- 新 PASS：OSCAR WARD、docx-svg-pictures
+- 剩余 FAIL 列表（19）：nthu_article, issue26050501, issue202605, TestIssue91, SA8000, 13_IEEE_Style_Paper, 20260318_issue, table-structures, Confirmatory_Affidavit, issues66, Cooperation Agreement Template, CCU_article, Class News, TestIssue61, Template for MSc Thesis, TestIssue90, review-comments, docx-fields-controls, review-threads
+- 已提交（BASELINE.md）
