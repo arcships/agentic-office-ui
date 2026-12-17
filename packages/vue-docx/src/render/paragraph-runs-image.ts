@@ -396,6 +396,8 @@ export function renderImageRun(ctx: ImageRunRenderContext): ImageRunRenderResult
           ...imageLayoutAttributes,
           role: "img",
           "aria-label": child.alt ?? imageAltText,
+          "data-docx-placeholder-label": fallbackText,
+          class: "docx-image-placeholder-label",
           style: buildPlaceholderStyle(
             frameWidthPx,
             frameHeightPx,
@@ -409,8 +411,7 @@ export function renderImageRun(ctx: ImageRunRenderContext): ImageRunRenderResult
           ),
           onPointerdown: onSectionImagePointerDown,
           onClick: onSectionImageClick,
-        },
-        fallbackText
+        }
       ),
       isWrappedFloating: isWrappedFloatingImage,
       isAbsoluteFloating: isAbsoluteFloatingImage,

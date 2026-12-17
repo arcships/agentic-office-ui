@@ -3580,3 +3580,17 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 回退掉的：issue202605 −1（58.5%）、issues66 −1（95.1%）；Class News 回 −2 100%
 - 说明：tr-height 修复对 issue202605/issues66 有利，但伤 MODERN LIVING(100→10.3%)/Class News(100→44.2%) → 需更精确的 Word trHeight 模型（Word 有效值 ~0.86-0.96×trHeight）
 - 已提交 BASELINE.md（回退后状态）
+### 第 290 轮（loop A 第 25 轮）：trHeight 精确模型无一致公式
+
+- issue202605 table17: '1.' 段落无显式 spacing（style a/Normal），字号 12pt；trHeight 851tw=56.7px，Word 行距 49
+- MODERN LIVING: trHeight 5904tw=394px，Word gap 378（0.959x）；issue202605 0.864x → 无统一比例
+- 若实现 trHeight 的 height CSS：issue202605/issues66 ✓ 但 ML 变 3 页(10.3%)/Class News 44.2% ✗
+- 结论：Word 的 trHeight 语义/渲染与我们的 CSS height 不完全同 → 暂不施行；留待后续专研
+- 本轮无代码改动
+### 第 291 轮（loop A 第 26 轮）：docx-svg-pictures → PASS（占位符文本移入 ::before）
+
+- docx-svg-pictures: paragraphCountDelta 2 → 108/116 pass... 实际：viewerParagraphs 3 vs oracle 1 → extraInViewer 2
+- 原因：SVG 图片占位符 span 内有文本 "SVG"（text-transform: lowercase → innerText "svg"）→ capture innerText 多出 2 个段落
+- 修复：paragraph-runs-image.ts 占位符 span 改为 data-docx-placeholder-label 属性 + class，不再有文本节点；DocxViewerRoot scoped style 加 `:deep(.docx-image-placeholder-label)::before { content: attr(...) }`（innerText 不含伪元素）
+- 验证：compare-oracle → **PASS against declared thresholds**（1/1 paired、pages 1=1、pageHit 100%、text 100%）
+- 单测 115/116 无回归；已提交

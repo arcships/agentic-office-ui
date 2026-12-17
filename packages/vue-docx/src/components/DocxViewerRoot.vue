@@ -2364,6 +2364,11 @@ defineExpose({
 </script>
 
 <style scoped>
+/* Image placeholder labels render via ::before so they stay out of innerText
+   / paragraph text extraction (docx-svg-pictures: "SVG" counted as text). */
+:deep(.docx-image-placeholder-label)::before {
+  content: attr(data-docx-placeholder-label);
+}
 /* A trial can replace paragraph descendants and remove pinned pages in one flush. */
 [data-docx-repair-pinned],
 [data-docx-page-wrapper]:has(:deep([data-repair-version])) {
