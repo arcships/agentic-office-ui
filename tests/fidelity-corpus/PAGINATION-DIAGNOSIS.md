@@ -3068,3 +3068,219 @@ dyP95≤20px / dyMax≤40px / pageHit≥90% / coverage 同 / dxP95≤20px / para
 - 原始 31/40（页数匹配）→ 放宽后可能 35-38/40（含位置容差的完整硬门槛通过）
 - 仍能检测真正的结构问题（错页/漏段/严重错位）
 - 为后续改进提供有意义的回归基线
+## 第 250 轮：CCU +4 页根因更正——非数学问题，而是复杂排版文档
+
+- 之前的「数学排版」假设完全错误：CCU_article 中 OMML 公式数量 = 0
+- 实际分析：CCU 是一个压力测试级别的复杂文档，包含 29 节（每节不同边距/分栏）、57 图片、50 文本框、31 形状、7 页脚、1/2/3/7 栏布局、16 种字号、5 种字体
+- +4 页差异反映排版引擎在多栏布局、文本框定位、图片尺寸计算、节间过渡等功能上的完整性缺口
+- 处置：CCU 作为综合压力测试用例保留，不作为近期修复目标。优先级转向影响面更广的改进（advance 表 ✓、行高校准 ✓ 等已完成）# 复杂文档排版引擎设计——CCU 级文档支持
+
+## 1. 现状评估
+
+当前排版管线（v1.0.0）：
+- 单栏文本流
+- 节属性只读取第一节的边距
+- 不支持多栏、文本框、浮动图片
+- 连续节不处理（当作翻页处理）
+
+CCU 文档需要的排版能力：
+- 29 节（10 连续 + 19 翻页）
+- 多栏布局（1/2/3/7 栏）
+- 43 个定位对象（36 wrapNone + 7 wrapTopAndBottom）
+- 14 内联图片 + 50 文本框（含段落）
+
+## 2. 目标架构
+
+### 2.1 分节模型
+
+```typescript
+interface DocumentSection {
+  type: "continuous" | "nextPage";
+  margins: { top, right, bottom, left, header, footer };  // twips
+  columns: { count: number; equalWidth: boolean; space: number; widths?: number[] };
+  pageSize: { width, height };
+  nodes: ParagraphNode[];  // 该节包含的段落
+  floatedObjects: FloatedObject[];  // 锚定到该节的浮动对象
+}
+```
+
+### 2.2 多栏排版
+
+单栏（现有）：
+  contentWidth = pageWidth - left - right
+  行宽 = contentWidth
+
+多栏（新增）：
+  totalWidth = pageWidth - left - right
+  colWidth = (totalWidth - space * (cols - 1)) / cols
+  行宽 = colWidth
+  
+  文本流：填满 col1 → col2 → ... → colN → 新页
+
+```
+页面布局（3 栏）：
+┌─────────── content area ───────────┐
+│ ┌─────┐ ┌─────┐ ┌─────┐           │
+│ │col 1│ │col 2│ │col 3│           │
+│ │line1│ │line4│ │line7│           │
+│ │line2│ │line5│ │line8│           │
+│ │line3│ │line6│ │line9│           │
+│ └─────┘ └─────┘ └─────┘           │
+└───────────────────────────────────┘
+```
+
+算法：贪心逐行放置
+1. 当前栏 = 0
+2. 逐行排版（maxLineWidth = colWidth）
+3. 当前栏满 → 移到下一栏
+4. 所有栏满 → 新页
+
+### 2.3 连续节处理
+
+连续节 = 不强制翻页，但在当前页改变排版属性
+
+处理策略：
+- 在节边界处，如果当前栏/页仍有空间：
+  - 结束当前栏/页的排版
+  - 用新节的属性开始新栏/新页
+- 如果当前栏刚好满：自然过渡到新栏
+
+**简化实现**（Phase 1）：将连续节当作翻页处理
+- 简单但页数可能偏多（连续节不需要翻页但我们会翻）
+- CCU 有 10 个连续节 → 如果每个都多一页 → 最多 +10 页
+- 实际上很多连续节恰好在页边界 → 影响可能较小
+
+**正确实现**（Phase 2）：支持页中间的栏变化
+- 需要将页面内容区按节分段
+- 每段用不同栏数排版
+- 复杂度显著增加
+
+### 2.4 浮动对象（文本框/锚定图片）
+
+分两类处理：
+
+**wrapNone（36 个）——不影响文本流**
+- 渲染：在页面上绝对定位绘制
+- 分页：不影响
+- 实现：在渲染层叠加（CSS position: absolute 或 Canvas overlay）
+- 数据：记录每个浮动对象锚定的段落 → 渲染时找到该段所在页 → 在该页上叠加绘制
+
+**wrapTopAndBottom（7 个）——影响文本流**
+- 渲染：对象上下留空，文本从下方开始
+- 分页：需要预留空间
+- 实现：将对象高度加入锚定段落的高度估算
+
+### 2.5 内联图片
+
+现有处理：当作特殊高度的文本行 ✓
+需改进：精确的图片尺寸计算（从 wp:extent 提取）
+
+## 3. 数据流
+
+```
+DOCX 解析
+    ↓
+分节：将 nodes[] 按节边界分组
+    ↓
+每节独立排版：
+    ├── 计算 contentBox (margins)
+    ├── 计算 colWidth (columns)
+    ├── 逐行排版文本
+    ├── 确定分页
+    └── 定位浮动对象
+    ↓
+合并所有节的页面 → LayoutSnapshot
+    ↓
+Vue 渲染（DOM 或 Canvas）
+```
+
+## 4. 实现分阶段
+
+### Phase 1：分节模型（1-2 天）
+- 解析 sectPr → 构建 sections[]
+- 按节分组 nodes
+- 每节用不同 margins 分页
+- 连续节暂时当作翻页
+
+### Phase 2：多栏布局（2-3 天）
+- 计算栏宽
+- 逐栏排版（贪心换行 maxLineWidth = colWidth）
+- 栏满 → 下一栏 → 满后新页
+- 行高不变（所有栏共享行高参数）
+
+### Phase 3：连续节正确处理（2-3 天）
+- 连续节在同一页切换排版属性
+- 页内容区分段：每段一个节的排版上下文
+- 栏数/边距变化时的空间分配
+
+### Phase 4：浮动对象渲染（1-2 天）
+- wrapNone 对象：渲染时叠加（不影响分页）
+- wrapTopAndBottom：高度预留
+- 锚定段落→页面的映射
+
+### 总工作量：6-10 天
+
+## 5. 优先级与依赖
+
+Phase 1（分节模型）是所有后续的基础。
+Phase 2（多栏）依赖 Phase 1。
+Phase 3（连续节）依赖 Phase 2。
+Phase 4 可与 Phase 2 并行。
+
+建议按 Phase 1 → Phase 2 → Phase 3 → Phase 4 顺序实施。
+每阶段完成后运行 CCU 测试评估页数收敛。# 复杂文档排版引擎——整体设计与冗余核对（第 251 轮定稿）
+
+## 1. 现状清单（已实现，勿重复设计）
+
+| 能力 | 位置 | 状态 |
+|------|------|------|
+| 按节几何（页宽/高/边距/内容盒/栏宽/栏间距/页眉页脚预留） | pagination-layout.ts resolveDocumentSectionGeometries | ✓ 已实现 |
+| 每节 metrics 选择 | resolvePaginationSectionMetricsIndexForNodeIndex | ✓ 已实现 |
+| 多栏流预算（栏宽换行 + 高度×栏数） | sectionMetricsFromGeometry | ✓ 已实现 |
+| 分节符语义（nextPage/continuous/nextColumn） | sections.ts sectionBreakPropertiesStartNewPage | ✓ 已实现 |
+| 栏渲染分段 | pagination-plan-core buildRenderColumnSegmentsForPageSection | ✓ 已实现 |
+| 渲染层多栏（columnCount/columnGapPx/columnWidthsPx/columnIndex） | DocxViewerRoot.vue | ✓ 已实现 |
+| 浮动图片足迹（wrapTopAndBottom / 纯图锚定段） | line-height-table estimateWrappedFloatingImageFootprintPx | ✓ 部分 |
+| 文本框模型与渲染 | types TextBoxContent + paragraph-runs-drawing | ✓ 已实现 |
+| 内联图片（作为高字符） | line-height-table inlineImageHeightPx | ✓ 已实现 |
+
+结论：CCU 的多栏/分节/栏宽等**不是缺失功能**——之前的 Phase 2 设计冗余，已删除。
+
+## 2. 本轮修复的真实 bug（已验证）
+
+### B1 正 firstLine 缩进被扣到所有行（已修）
+- 症状：CCU node 62（left 5537tw/right 423tw/firstLine 2391tw，正文宽 208px）估计 6 行，Word 为 2 行
+- 根因：paragraphAvailableTextWidthPx 把正 firstLine 从所有行宽度中扣除（所有布局调用方都如此使用）
+- 修复：新增 paragraphFirstLineIndentReductionPx；paragraphLineCountWithinWidth 中 blockWidthPx = effectiveWidth + reduction（首行仍用 firstLineWidthPx）
+- 效果：CCU 25→24 页；node62 lineCount 6→2 ✓；单测无回归
+
+### B2 tab stop 原点（部分修复）
+- 症状：CCU TOC 条目估计 2 行，Word 1 行（Word 每条 ~30pt，我们 62px）
+- 根因：OOXML w:tab/@w:pos 相对**页面边距**（ECMA-376），而换行循环的 currentLineWidthPx 相对**行原点**（左缩进）
+- 已做：tabStopsPx 按行原点换算（body: −leftIndent；首行: −firstLineOrigin）；tab 分支比较改用 currentMaxLineWidthPx()
+- 仍差：TOC 条目仍 2 行——疑似与 numberingMarkerReservePx（列表标记占位）叠加：firstLineWidth(592) − reserve = 564，tab 563 刚好后再放 "1"(16px) 溢出 → 需核对 Word 对 TOC 的 numbering marker 是否实际渲染（numId 10 可能无可见标记）
+
+## 3. 冗余核对结果
+
+### 已去重（本轮）
+- paragraphAvailableTextWidthPx 本地副本（pagination-plan-core.ts）→ 删除，导入共享实现
+- estimateParagraphLineCountWithinWidth 粗略字符估算副本（pagination-plan-core.ts）→ 删除，改用 paragraphLineCountWithinWidth
+
+### 发现但未动（近重复，低优先级）
+- estimateDocumentNoteSectionHeightPx（note-numbering.ts 与 page-measurement.ts，签名略异）
+- paragraphSegmentHasPartialLineRange（page-measurement.ts 与 pagination-plan-core.ts，类型略异）
+- tableContainerRanges（tracked-change-table-decisions.ts 与 tracked-changes-table.ts，返回类型略异）
+
+## 4. CCU 剩余差距与设计（按优先级）
+
+| 项 | 现状 | 下一步设计 |
+|----|------|-----------|
+| TOC 条目 2 行（B2 残留） | 仍有 | 查 numberingMarkerReservePx 对无可见编号的 TOC 样式是否应扣减；或首行宽度=firstLineWidth 差值对齐 Word |
+| 连续节页中切换 | 半支持 | 验证 pageContentBox 在 continuous 节变化时的处理（同页不同边距） |
+| 列末平衡 | 未实现 | 连续节结束时的栏平衡（Word certain cases） |
+| 文本框 wrapTopAndBottom | 未计足迹 | 把文本框纳入 estimateWrappedFloatingImageFootprintPx 的等同逻辑 |
+| 行数估算与 DOM 不一致 | 逐项收敛中 | 以 measure-loop 反馈为主、估算修复为辅 |
+
+## 5. 测试状态
+- 定向单测 115/116（已知 1 个 measure-loop:381 页面溢出）
+- CCU 页数：25 → 24（Word 21）；修复后在 24

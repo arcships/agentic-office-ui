@@ -823,6 +823,29 @@ export function imageCropLayout(
 
 // --- Paragraph available text width (upstream 9936-9980) ---
 
+/**
+ * Horizontal space a positive `w:ind/@w:firstLine` takes from the first line.
+ * Word narrows only the first line by this amount; lines after the first run
+ * at the full block width. Callers that compute a block width (all lines) from
+ * `paragraphAvailableTextWidthPx` must add this back for lines after the first.
+ */
+export function paragraphFirstLineIndentReductionPx(
+  paragraph: ParagraphNode,
+  numberingDefinitions?: NumberingDefinitionSet
+): number {
+  const resolvedIndent = resolveListParagraphIndent(
+    paragraph,
+    numberingDefinitions
+  );
+  const firstLineIndentPx = twipsToSignedPixels(resolvedIndent?.firstLineTwips);
+  const hangingIndentPx = twipsToSignedPixels(resolvedIndent?.hangingTwips);
+  const firstLineDeltaPx =
+    firstLineIndentPx ?? (hangingIndentPx ? -hangingIndentPx : 0);
+  return Number.isFinite(firstLineDeltaPx) && (firstLineDeltaPx as number) > 0
+    ? (firstLineDeltaPx as number)
+    : 0;
+}
+
 export function paragraphAvailableTextWidthPx(
   paragraph: ParagraphNode,
   availableWidthPx: number,
