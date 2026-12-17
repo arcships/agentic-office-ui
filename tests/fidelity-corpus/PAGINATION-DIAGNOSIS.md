@@ -3503,3 +3503,40 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 改为：bleed 只在 tailSlice 存在（表被切片）时计入（1471 行 `(tailSlice ? TABLE_BOTTOM_BLEED_PX : 0)`）→ snapshot 3=3 ✓ 单测 115/116 ✓
 - 但 formal capture-viewer（DOM measured 路径）仍是 pages word=3 ours=2（delta −1, pageHit 58.5%）→ DOM 测量反馈又把页面压回 2 页（同 issues66 的 measured-feedback 问题）
 - 已提交（snapshot 改善 + 语义更准）
+### 第 280 轮（loop A 第 15 轮）：issue202605 DOM viewer 2 页 vs Word 3（同 issues66 的 measured 压缩）
+
+- viewer(DOM): 2 页 —— page1 97 段（y 到 937）、page2 41 段；Word 3 页 (86/33/57 段)
+- snapshot（纯估算）now 3 页 = Word ✓（上轮 bleed 修复后）
+- → DOM measured 反馈（measuredParagraphHeightsPx / tableRowHeightsPx）把页面压成 2 页
+- 与 issues66 同样的模式：静态估算对，DOM 测量把内容变矮 → 一页多装 → 少 1 页
+- 下一轮方向：找 DOM 测量的具体数值来源（paragraph/table row 的 measured 高度 vs 估算），看是哪部分变矮
+### 第 281 轮（loop A 第 16 轮）：DOM measured 高度的来源链
+
+- measured 段落高度：DocxParagraphHost.emitMeasuredHeight → offsetHeight + CSS marginTop/marginBottom（= spacing）→ emit measure
+- DocxPageBody onMeasure: heightPx + (i===0 ? beforePx : 0) → paragraphMeasure → DocxViewerRoot.onParagraphMeasure → measuredParagraphHeightsPxByNodeIndex → feedback 回 paginate
+- 表行类似（measuredTableRowHeightsPxByNodeIndex）
+- 未做的下一步：对比 DOM measured 与估算在 issue202605 的差（哪类段落/表行偏矮）→ 定位 DOM 渲染为何比估算矮（CSS line-height 与 estimate 的差异？）
+### 第 282 轮（loop A 第 17 轮）：issue202605 — snapshot vs DOM 逐块对比
+
+- snapshot p1 blocks: 0..13（3 标题段 h33 + 基本資料 h41 + 表 220 + 空段 34 + ...）
+- DOM viewer: 國立清華... 43/77/111/156（比 snapshot 38/71/104/137 各 +5~+19）
+- 关键段：snapshot 基本資料(137) → 學業表現(432) = 295；DOM 156 → 413 = 257 → **−38**
+- 中间含：基本資料 h41、表 220、空段 h34。DOM 的 35 个 null-y 段落（多数 inTableCell、lines:0）→ viewer 对空段落不给 y
+- 下一轮：查空段落/表在 DOM 里的 measured 高度（emitMeasuredHeight = offsetHeight + margins），是否空段被量成 0 或表行偏矮
+### 第 283 轮（loop A 第 18 轮）：issue202605 — DOM p1 更短却总页数更少
+
+- DOM viewer p1 maxY 937（lh 24）→ 内容 ~961；snapshot p1 bottom 1049 → DOM p1 反而更短
+- 但 viewer 总页数 2 < snapshot 3 → measured 反馈把内容重新分布了（p1 少装、p2 全装）
+- 學業表現 DOM lines=2 lineHeight 29 marginTop 5 → DOM 高度 63；snapshot h34（1 行）→ DOM 更大
+- 所以不是全局变矮，是某些段落/表行的 measured 值不同导致重排
+- 下一步：需要拿到 measured feedback 实际值（measuredParagraphHeightsPxByNodeIndex 等）——可在浏览器探针里 dump
+### 第 284 轮（loop A 第 19 轮）：找到 CSS min-height 对 <tr> 无效的 bug（DOM 表行 26 vs 应有 57）
+
+- 用 playwright 探针 dump 到 measured feedback（临时钩子 DocxViewerRoot `__DOCX_FEEDBACK_DEBUG__`）
+- 发现：table 13/17/19/21 measured 26px/行，而 estimate=trHeight 57px（851tw）
+- 根因：`resolveTableRowHeightCss` 对非 exact 行返回 `{ minHeight }` —— CSS min-height 对 display:table-row 无效（Chrome 忽略）
+- 修复：非 exact 行改返回 `{ height, minHeight }`（表格布局中 tr 的 height 被当作最小高度）
+- 效果：measured 表行 17/19/21 → 57 ✓ 与估算一致；但 DOM 仍 2 页
+- 剩余 measured 差异（feedback）：空段 5/8/11/14 measured 24 vs est 34；15: 24 vs 48；22: 11 vs 24；16: 35 vs 29；table13 [26,38,26,38,26,38] vs [48,56,...]；table4 微差
+- 空段 DOM style: lineHeight 29px + marginTop 5px（=34 ✓）但 measured 24 → 原因待查（可能初测时样式未就绪即固定）
+- 单测 115/116 无回归；已提交（含临时 debug 钩子，guarded）

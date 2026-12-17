@@ -2070,6 +2070,9 @@ function flushPaginationMeasurementFeedback(): void {
     tableRowOccupiedSpansByNodeIndex: { ...tableRowOccupiedSpansByNodeIndex },
     pageIdentityKeys: keys,
   }
+  if ((globalThis as any).__DOCX_FEEDBACK_DEBUG__) {
+    (globalThis as any).__DOCX_LAST_FEEDBACK__ = feedback
+  }
   const decision = paginationMeasurementLoop.observe({
     pageIdentityKeys: keys,
     pageContentHeightsPx,
