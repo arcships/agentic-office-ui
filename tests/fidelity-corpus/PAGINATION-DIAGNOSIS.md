@@ -3474,3 +3474,10 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 效果：row heights 212→28×16 (sum 972→448)；snapshot 2→1 页；capture-viewer/compare-oracle: pages 1=1, pageHit 100%, coverage 100%
 - 单测 115/116 无回归；已提交
 - 遗留：text 40.5% identical（Word caps 样式把 Invoice→INVOICE 的 text 比对差；不影响硬门槛）
+### 第 276 轮（loop A 第 11 轮）：Template for MSc Thesis — contextualSpacing 修复（p1 对齐 19=19）
+
+- Template: word 17 vs ours 18；p1 ours 18 blocks vs word 19 → 少一段（node 18 [B]）
+- 根因：ListParagraph 样式有 `<w:contextualSpacing/>`（同样式段落间不加上下距），Word 不加；我们的 segmenter 用 raw before/after → 每段多 13.3px → p1 溢出 → 级联错位
+- 修复（page-segmentation-core.ts）：rawNodeHeightPx 减去 contextualSpacing 抑制的 before/after（paragraphsSuppressInterParagraphSpacing）
+- 效果：p1 19=19 ✓（node 18 上页）；但 CCU 仍 18 页 → p2 首个差异：node 19 我们 5 行 vs Word 4 行（165 vs 129）→ 换行差
+- 单测 115/116 无回归；已提交

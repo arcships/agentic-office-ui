@@ -36,6 +36,7 @@ import {
   type PageSegmentationTableCallbacks,
   type OverflowBreakCollectionOptions
 } from "./page-segmentation-table";
+import { paragraphsSuppressInterParagraphSpacing } from "../editor/helpers/paragraph-tracked";
 import {
   constrainParagraphLineSplit,
   sumLineHeightsPx,
@@ -617,7 +618,7 @@ export function buildDocumentPageNodeSegments(
         );
       }
 
-      const rawNodeHeightPx = Math.max(
+      let rawNodeHeightPx = Math.max(
         1,
         normalizedPositivePixelValue(
           callbacks.estimateParagraphHeightPx(
@@ -629,6 +630,30 @@ export function buildDocumentPageNodeSegments(
           1
         )
       );
+      // Word contextual spacing: consecutive same-style paragraphs with
+      // `w:contextualSpacing` drop the inter-paragraph space. The estimate
+      // above carries raw before+after, so subtract the suppressed parts
+      // (Template for MSc Thesis ListParagraph items).
+      const previousSpacingNode = model.nodes[nodeIndex - 1];
+      const nextSpacingNode = model.nodes[nodeIndex + 1];
+      const contextualSuppressBefore =
+        previousSpacingNode?.type === "paragraph" &&
+        paragraphsSuppressInterParagraphSpacing(previousSpacingNode, node);
+      const contextualSuppressAfter =
+        nextSpacingNode?.type === "paragraph" &&
+        paragraphsSuppressInterParagraphSpacing(node, nextSpacingNode);
+      if (contextualSuppressBefore) {
+        rawNodeHeightPx = Math.max(
+          1,
+          rawNodeHeightPx - paragraphBeforeSpacingPx(node, layoutDefaults)
+        );
+      }
+      if (contextualSuppressAfter) {
+        rawNodeHeightPx = Math.max(
+          1,
+          rawNodeHeightPx - paragraphAfterSpacingPx(node, layoutDefaults)
+        );
+      }
       if ((globalThis as any).__PAG_DEBUG__ && nodeIndex < 8) {
         console.log(
           "[pe] idx=" + nodeIndex +
