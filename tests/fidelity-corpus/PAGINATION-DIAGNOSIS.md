@@ -3356,3 +3356,10 @@ Phase 4 可与 Phase 2 并行。
 - parseSectionColumns：equalWidth=0 且齐全 <w:col> 时，用 per-col space 平均（sec26: 183tw/6=30.5tw≈2px）替代 cols tag space 720tw(48px)
 - 效果：sec26 列 x 从 793（溢出 >709）修正到 ≤683 ✓；CCU 仍 22 页
 - 剩余：band 实际高 199px vs Word ≈53px（列内高度用 columnWidthsPx[0]=166 估算，未按各自列宽 40/47/11/100/11/218；且 371-375 全在 col6 高 199）→ 下一步：按列宽分别估算高度
+### 第 261 轮（loop 第 1 轮）：band 块宽按列索引 + clamp 试验回退
+
+- 修复：projectPageBlocks 的 segmentColumnWidthPx 优先用 `columnWidthsPx[columnIndex]`（band 内每列真实宽：363 w40, 365 w47, 368 w100, 371 w218 ✓）
+- 试验：buildRenderColumnSegmentsForPageSection 的 clamp 120→12 无效果（列分布不变）→ 已回退
+- CCU 仍 22 页；单测 115/116
+- 关键对账：Word 的 7 列 x (pt×4/3 px) = 104, 271.5, 314.5, 363, 376.5, 477, ~687 — 列宽 [166,40,47,11,100,11,218]+gaps[2,3,1,3,1,3] 吻合；我们的 col4/5/6 x=389/491/517 因 min clamp 24 移位（Word col4=377, col5=478）
+- band 高仍 199px（col6 堆了 371-375: 70+38+20+13+58）；Word 的 band ≈53px（各列 1-2 项）→ 下一步：按 Word 的列 x（小列宽 11px 不被 clamp）与列分配（列分隔符归属）对齐
