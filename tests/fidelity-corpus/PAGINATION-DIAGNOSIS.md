@@ -3338,3 +3338,9 @@ Phase 4 可与 Phase 2 并行。
   - 主因在 sec26（360-376，7栏 + `<w:br w:type="column"/>` 列分隔符 + tabs 手工拼的公式版式）：我们高度 450px vs Word ~140px
   - Word 用 7 栏并列 + 列分隔符把公式碎片排成行；我们按单列顺排（列分隔符/多栏流未生效）→ 高度膨胀
 - 方向：处理 paragraphHasExplicitColumnBreak（forceColumnBreakNodeIndexes 已有）与多栏列流（同页内按节分栏并排）
+### 第 258 轮（loop 第 4 轮）：页内分节 band 布局落地（page 20 列并排生效）
+
+- 实现（pagination-layout.ts）：splitPageSegmentsBySection 按节切 runs；当页内多节且某节 columnCount>1 → 每 run 一个 band：多栏 run 用 buildRenderColumnSegmentsForPageSection（bandHeight=total/columnCount）拆列 → projectPageBlocks 放列并排（geometry.contentBox.y=bandTop），bandTop 推进到下缘
+- 验证：page 20 band 生效 —— node 351 x=522 (第2列), node 363 x=318 (第2列), ...；page20 bottom 1034→**743**（省 290px）
+- 但 CCU 仍 22 页：**分段器在 node 379 处切页（预算模型未跟随 band 压缩）** → 下一步：让 segmenter 的页预算考虑 band 布局（同页多节列的压缩高度）
+- 单测 115/116 无回归；CCU 22

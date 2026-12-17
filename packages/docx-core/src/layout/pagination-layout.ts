@@ -630,6 +630,26 @@ function sectionGeometryForNodeIndex(
   return found;
 }
 
+function splitPageSegmentsBySection(
+  pageSegments: DocumentPageNodeSegment[],
+  sectionGeometries: PaginationSectionGeometry[]
+): { geometry: PaginationSectionGeometry; segments: DocumentPageNodeSegment[] }[] {
+  const runs: { geometry: PaginationSectionGeometry; segments: DocumentPageNodeSegment[] }[] = [];
+  for (const segment of pageSegments) {
+    const geometry = sectionGeometryForNodeIndex(sectionGeometries, segment.nodeIndex);
+    if (!geometry) {
+      continue;
+    }
+    const last = runs[runs.length - 1];
+    if (last && last.geometry === geometry) {
+      last.segments.push(segment);
+    } else {
+      runs.push({ geometry, segments: [segment] });
+    }
+  }
+  return runs;
+}
+
 function projectPageBlocks(params: {
   columns: DocumentPageNodeSegment[][];
   model: DocModel;
@@ -898,6 +918,74 @@ export function paginateDocumentLayout(
     const nextSection = pageSections[pageIndex + 1];
     const isLastPageOfSection =
       nextSection === undefined || nextSection !== section;
+
+    // A page can span several continuous sections with different column
+    // layouts (CCU page 20 appendix: 1-col, 2-col, 7-col and 1-col runs all
+    // on one page). Lay each section run out as its own band: multi-column
+    // runs split into columns beside each other, runs stack vertically.
+    const sectionRuns = splitPageSegmentsBySection(pageSegments, sectionGeometries);
+    if (
+      sectionRuns.length > 1 &&
+      sectionRuns.some((run) => Math.max(1, run.geometry.columnCount) > 1)
+    ) {
+      const bandColumns: DocumentPageNodeSegment[][] = [];
+      const bandBlocks: PaginatedPageBlock[] = [];
+      let bandTop = geometry.contentBoxPx.y;
+      for (const run of sectionRuns) {
+        const runGeometry = run.geometry;
+        const columnCount = Math.max(1, runGeometry.columnCount);
+        let runColumns: DocumentPageNodeSegment[][];
+        if (columnCount > 1 && run.segments.length > 0) {
+          let totalHeightPx = 0;
+          for (const segment of run.segments) {
+            totalHeightPx += segment.consumedHeightPx ?? 0;
+          }
+          const bandHeightPx = Math.max(1, Math.round(totalHeightPx / columnCount));
+          runColumns = buildRenderColumnSegmentsForPageSection(
+            model,
+            run.segments,
+            runGeometry.columnWidthsPx,
+            bandHeightPx,
+            model.metadata.numberingDefinitions,
+            undefined,
+            measuredParagraphHeightsPxByNodeIndex,
+            true,
+            forceColumnBreakNodeIndexes,
+            keepTogetherNodeRangeByStartNodeIndex
+          );
+        } else {
+          runColumns = [run.segments];
+        }
+        const shiftedGeometry = {
+          ...runGeometry,
+          contentBoxPx: { ...runGeometry.contentBoxPx, y: bandTop }
+        };
+        const runBlocks = projectPageBlocks({
+          columns: runColumns,
+          model,
+          geometry: shiftedGeometry,
+          metrics,
+          sectionGeometries,
+          measuredParagraphHeightsPxByNodeIndex
+        });
+        bandColumns.push(...runColumns);
+        bandBlocks.push(...runBlocks);
+        let bottom = bandTop;
+        for (const block of runBlocks) {
+          bottom = Math.max(bottom, block.framePx.y + block.framePx.height);
+        }
+        bandTop = bottom;
+      }
+      return {
+        index: pageIndex,
+        sectionIndex: section,
+        geometry,
+        segments: bandColumns.flat(),
+        columns: bandColumns,
+        blocks: bandBlocks
+      };
+    }
+
     const columns =
       geometry.columnCount > 1 && pageSegments.length > 0
         ? buildRenderColumnSegmentsForPageSection(
