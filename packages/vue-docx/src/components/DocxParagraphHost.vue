@@ -381,6 +381,10 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     props.docGridLinePitchPx
   )
   resolved.lineHeight = `${Math.max(1, paragraphLineHeightPx).toFixed(2)}px`
+  // An empty paragraph has no inline content, so the browser gives its block
+  // no line box (height collapses to ~font-size). Word still gives every
+  // paragraph a first line of full line height (issue202605 empty rows).
+  resolved.minHeight = resolved.lineHeight
   // A floating image that outlives this paragraph is cleared by pushing the next
   // paragraph below it; the paragraph's own spacing-before still applies.
   const wrapClearanceTopPx = Math.max(0, Math.round(props.wrapClearanceTopPx ?? 0))

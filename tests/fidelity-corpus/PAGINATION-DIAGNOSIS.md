@@ -3540,3 +3540,11 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 剩余 measured 差异（feedback）：空段 5/8/11/14 measured 24 vs est 34；15: 24 vs 48；22: 11 vs 24；16: 35 vs 29；table13 [26,38,26,38,26,38] vs [48,56,...]；table4 微差
 - 空段 DOM style: lineHeight 29px + marginTop 5px（=34 ✓）但 measured 24 → 原因待查（可能初测时样式未就绪即固定）
 - 单测 115/116 无回归；已提交（含临时 debug 钩子，guarded）
+### 第 285 轮（loop A 第 20 轮）：空段 DOM 无行盒 → minHeight=lineHeight 修复 → issue202605 3=3 页
+
+- DOM 探针：node5 div display:block, computed line-height 29px，但 offsetHeight 19（空 span 无行盒，block 高度塌缩到 ~fontSize）
+- 修复：DocxParagraphHost paragraphStyle 里 `resolved.minHeight = resolved.lineHeight`
+- 效果：空段 measured 24→34 ✓（5/8/11/14）；22: 11→24 ✓
+- capture-viewer: **pages word=3 ours=3 (delta 0)** ✓（原 −1）；pageHit 58.54%（仍低）
+- 剩余：node15 ('\n') measured 24 vs est 46；table13 [26,38,26,38,26,38] vs est [48,56,...]；pageHit 58.5% 仍低
+- 单测 115/116 无回归；已提交
