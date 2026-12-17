@@ -3633,3 +3633,37 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 新 PASS：OSCAR WARD、docx-svg-pictures
 - 剩余 FAIL 列表（19）：nthu_article, issue26050501, issue202605, TestIssue91, SA8000, 13_IEEE_Style_Paper, 20260318_issue, table-structures, Confirmatory_Affidavit, issues66, Cooperation Agreement Template, CCU_article, Class News, TestIssue61, Template for MSc Thesis, TestIssue90, review-comments, docx-fields-controls, review-threads
 - 已提交（BASELINE.md）
+### 第 297 轮（loop A 第 32 轮）：review-threads/docx-fields-controls 是 oracle 文本 artifact；转向 SA8000
+
+- review-threads：paragraphCountDelta 4 来自 oracle 的表格空段（11/15/19/23）+ note marker 文本 "1i" → oracle artifact 难产品侧修
+- docx-fields-controls：oracle 文本乱码字段（"Page field:ivofDpages."）→ 配对困难 artifact
+- SA8000 ch sample（pageHit 82.8%）：p2 起 dy 每段 −19.5 累积
+- Word 题号段 pitch 41.5–42（如 3、@203 → 4、@245）；我们 lineH 17、h 21（cnt@718=1）
+- 文本 33 chars，测宽 391.5 ≪ 718 → 我们 1 行；Word 可能 2 行×21（1.5 行距）或 21+21 段距
+- Normal style 无 spacing，docDefaults sz=21(10.5pt)；pgSz 11906×16838 A4；pgMar 566/142 → 内容 718
+- 下一轮：查 Word 为何 42/段（字号/行距/2 行）
+### 第 298 轮（loop A 第 33 轮）：SA8000 — docGrid(20.8) 下 Word 每行占 2 格（KaiTi 行高因子差）
+
+- SA8000 sectPr: docGrid type=lines linePitch=312tw=20.8px；p1 段（sz12）pitch 20 来自 `<w:spacing w:line="300" w:lineRule="exact"/>`（62 处，15pt=20px）
+- p2 题号段（sz 10.5 KaiTi，runs [10.5,12,10.5]）无 spacing → 由 docGrid 定；Word pitch 41.6 = 2×20.8 → 每行 2 格
+- 推断：Word 的 KaiTi 单行 >20.8（如 12pt 16px × 1.31 = 20.96 → ceil 2 格）；我们 KaiTi em=1.2273 → 16×1.2273=19.6 → 1 格
+- 试验：baseFontSize 用 max run 字号 → lineH 17→20.0（仍 <20.8）→ 无改善 → 已回退
+- 下一轮：核对 KaiTi_GB2312 的 em 因子（1.2273 vs ~1.31）来源；或 docGrid 下 Word 用 max run 字号
+### 第 299 轮（loop A 第 34 轮）：SA8000 KaiTi em 因子实验（无定论，已回退）
+
+- 发现：WORD_SINGLE_LINE_EM_BY_FAMILY 的 kaiti_gb2312=1.2273 来源注释：录制机没装 KaiTi_GB2312 → Word 回退 Calibri metrics；kaiti:1.3 是真 KaiTi
+- 试验 1：kaiti_gb2312→1.3 → node54 lineH 17→18（仍 <20.8）
+- 试验 2（前轮）：max run 字号 → lineH→20.0；与 1.3 结合 16×1.3=20.8 恰好边界 → 仍 1 行
+- Word 41.6=2 行需 因子 >1.3（如 1.4→22.4）——无确定数据 → 回退两项试验
+- 结论：SA8000 仍需知道 Word 该字体的真实行高；本轮无代码改动
+### 第 300 轮（loop A 第 35 轮）：最终评估（loop af303951 收尾）
+
+- Template for MSc Thesis 剩余 FAIL：pageHit 100%/pages 0 ✓ 但 coverage 78.6%（text-lcs 对 22 个重复 "JOURNAL ARTICLE" 类标题配对失败）+ p2 dy −157（node19 换行 5 行 vs Word 4 行，未解）
+- loop A（35 轮）净成果：PASS 18 → 21（+3：Invoice、OSCAR WARD、docx-svg-pictures）
+  - 另有 pageHit 改善：Template 35.9→100%、issues66 95→96.7（后回退）、SA8000 −1→0 页、Confirmatory 76.5→94.1、Cooperation 84.2→97.4 等
+  - 关键修复：szCs 字号、trHeight minHeight→CSS 无效→回退、空段 minHeight、contextualSpacing、NoSpacing/basedOn spacing、未收录字体 natural×multiple、::before placeholder label、capture anchor x
+- 剩余 19 FAIL 分类：
+  a) 页数/行级 深度校准：nthu_article, issue26050501, issue202605, issues66, Class News（+ SA8000/Template dy）
+  b) 字形换行/table 高度等：TestIssue91, SA8000, 13_IEEE_Style_Paper, 20260318_issue, table-structures, Confirmatory_Affidavit, Cooperation, CCU_article, TestIssue90, Template
+  c) oracle 文本/空段 artifact：review-comments, docx-fields-controls, review-threads, TestIssue61
+- 评估：剩余多为 Word 私有度量/断行细节或 oracle artifact，本轮 loop 的边际收益已趋零（近 4 轮无净进展）→ 停止 loop
