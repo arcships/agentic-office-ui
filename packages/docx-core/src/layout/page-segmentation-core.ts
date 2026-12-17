@@ -1467,7 +1467,10 @@ export function buildDocumentPageNodeSegments(
       })
       if (leadingSlice) rowSliceStartOffsetPxByRowIndex.delete(rowStartIndex);
       pageConsumedHeightPx +=
-        headerReservePx + TABLE_BOTTOM_BLEED_PX + segmentHeightPx + (tailSlice?.sliceHeightPx ?? 0)
+        headerReservePx +
+        (tailSlice ? TABLE_BOTTOM_BLEED_PX : 0) +
+        segmentHeightPx +
+        (tailSlice?.sliceHeightPx ?? 0)
       if (tailSlice) {
         rowSliceStartOffsetPxByRowIndex.set(
           tailSlice.rowIndex,

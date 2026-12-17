@@ -3481,3 +3481,25 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 修复（page-segmentation-core.ts）：rawNodeHeightPx 减去 contextualSpacing 抑制的 before/after（paragraphsSuppressInterParagraphSpacing）
 - 效果：p1 19=19 ✓（node 18 上页）；但 CCU 仍 18 页 → p2 首个差异：node 19 我们 5 行 vs Word 4 行（165 vs 129）→ 换行差
 - 单测 115/116 无回归；已提交
+### 第 277 轮（loop A 第 12 轮）：Template node19 换行临界（3.00 行 → 4 行）
+
+- node19 文本含 `\n` 软换行：part1 280 字符 + part2 90 字符；14pt TNR；ind left 360tw=18px → 可用宽 683
+- part1 总宽 2047.9 ≈ 3×683=2049 → **3.00 行临界**；greedy 模拟给出 4 行（671.6 / 678.3 / 595.3 / 88.6）——第 3 行 595.3 + ' publication.'(~93) = 689 > 683 差 6px
+- Word 4 行总（part1 3 行 + part2 1 行）→ pitch 129；我们 5 行 → 165
+- 下一步：查这 6px — Word justify 的空间压缩？我们的 space 宽（TNR GDI 表）或某 token 宽略大？
+### 第 278 轮（loop A 第 13 轮）：Template node19 — 阈值与字距查证
+
+- 可用宽 = 701 − 24 (ind left 360tw=24px) = 677；要 4 行需 avail≥~696（测试: a=700→5, 710→5, 720→4）
+- line3+publication=688.6（space 4.67=0.25em 正常）；超 11.6px；13 个 space 即使压 0.9px/space 也不够
+- 无 kerning 设置（styles/settings 无 w:kern）→ Word 无字距调整
+- Word 行高 32.25 vs 我们 33 → 129 = 4×32.25 vs 5×33=165
+- 结论：本轮没找到 Word 能 3 行而我们必须 4 行的机制（Word 的分行可能有我们未模拟的规则）
+- 下一轮：换 case（issue202605 / SA8000 / Class News）
+### 第 279 轮（loop A 第 14 轮）：issue202605 — TABLE_BOTTOM_BLEED_PX 只对切片表生效
+
+- issue202605: word 3 vs snapshot 4；p3 bottom 1016 (box 1064, 余 48) 但 node22 (h24) 落到 p4
+- 段器日志: SEG22 consumed 1008 − budget 1026 = 18 < 24 → break。consumed 含 TABLE_BOTTOM_BLEED_PX=10（表 285+10=295）
+- 试 TABLE_BOTTOM_BLEED_PX=0 → snapshot 3=3 ✓ 但 2 个表格切片单测失败（fidelity.test 362/384 依赖 bleed）
+- 改为：bleed 只在 tailSlice 存在（表被切片）时计入（1471 行 `(tailSlice ? TABLE_BOTTOM_BLEED_PX : 0)`）→ snapshot 3=3 ✓ 单测 115/116 ✓
+- 但 formal capture-viewer（DOM measured 路径）仍是 pages word=3 ours=2（delta −1, pageHit 58.5%）→ DOM 测量反馈又把页面压回 2 页（同 issues66 的 measured-feedback 问题）
+- 已提交（snapshot 改善 + 语义更准）
