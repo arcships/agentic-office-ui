@@ -942,7 +942,7 @@ export function paginateDocumentLayout(
           for (const segment of run.segments) {
             totalHeightPx += segment.consumedHeightPx ?? 0;
           }
-          const bandHeightPx = Math.max(1, Math.round(totalHeightPx / columnCount));
+          const bandHeightPx = Math.max(1, Math.round((totalHeightPx * 1.5) / columnCount));
           runColumns = buildRenderColumnSegmentsForPageSection(
             model,
             run.segments,
@@ -951,7 +951,7 @@ export function paginateDocumentLayout(
             model.metadata.numberingDefinitions,
             undefined,
             measuredParagraphHeightsPxByNodeIndex,
-            true,
+            false,
             forceColumnBreakNodeIndexes,
             keepTogetherNodeRangeByStartNodeIndex
           );

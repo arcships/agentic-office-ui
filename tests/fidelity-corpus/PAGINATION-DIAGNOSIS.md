@@ -3386,3 +3386,13 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - CCU 仍 22 页。剩余：p20 空 290px，需装 384-397 的 360px → 还差 70px
 - 下一步：列分配（buildRenderColumnSegments）发生在宽度感知重算之前：当时 371 的 70 高度让它跳过 col4(11px)/col5(100px) 直接进 col6（146px 堆叠）→ 需要在 buildRenderColumnSegments 内也按列宽+无 consumed 重算（或传列宽感知的高度）
 - 单测 115/116 无回归；已提交
+### 第 265 轮（loop 第 4 轮）：分段器 consumed 按列数折算 → CCU 22→21 页 = Word ✓
+
+- 根因：分段器对 multi-column 节（pageContentHeightMultiplier>1）的 consumed 不加折算（sec26 记 374px，实际 band 72px）→ 384 处提前切页
+- 修复（page-segmentation-core.ts）：3 处 consumed 累加按 `Math.max(1, Math.round(nodeMetrics.pageContentHeightMultiplier ?? 1))` 折算：
+  1) 主路径 pageConsumedHeightPx += resolveParagraphConsumedHeightPx(...)/multiplier
+  2) 行级分割分支 allRemainingHeightPx/multiplier (816)
+  3) 行级分割分支 (topSpacing + segmentConsumedHeightPx)/multiplier (945)
+- 另：band 内 balanceColumns=false（bandHeight×1.5）→ 列分配变成 371→col4(376)、372-374→col5(478)、375→col6(491)；band 高度 146→72
+- 结果：**CCU = 21 页 = Word 21 ✓**；单测 115/116（仅已知 measure-loop:381）
+- 注：待跑正式验收（run-fidelity）确认其余 40 例无回归

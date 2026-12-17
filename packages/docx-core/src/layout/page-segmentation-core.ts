@@ -812,7 +812,9 @@ export function buildDocumentPageNodeSegments(
                 lineHeightPx: paragraphLineHeightPx
               }
             });
-            pageConsumedHeightPx += allRemainingHeightPx;
+            pageConsumedHeightPx +=
+              allRemainingHeightPx /
+              Math.max(1, Math.round(nodeMetrics.pageContentHeightMultiplier ?? 1));
             lineCursor = paragraphLineCount;
             break;
           }
@@ -942,8 +944,9 @@ export function buildDocumentPageNodeSegments(
           });
 
           pageConsumedHeightPx +=
-            topSpacingPx +
-            segmentConsumedHeightPx(lineCursor, segmentEndLineIndex);
+            (topSpacingPx +
+              segmentConsumedHeightPx(lineCursor, segmentEndLineIndex)) /
+            Math.max(1, Math.round(nodeMetrics.pageContentHeightMultiplier ?? 1));
           lineCursor = segmentEndLineIndex;
           isFirstSegment = false;
 
@@ -1044,11 +1047,13 @@ export function buildDocumentPageNodeSegments(
         committedKeepNextChainEndNodeIndex = keepNextChainEndNodeIndex;
       }
       currentPageSegments.push({ nodeIndex, consumedHeightPx: consumedNodeHeightPx });
-      pageConsumedHeightPx += resolveParagraphConsumedHeightPx(
-        rawNodeHeightPx,
-        paragraphBeforeSpacingPx(node, layoutDefaults),
-        pageConsumedHeightPx <= 0
-      );
+      pageConsumedHeightPx +=
+        resolveParagraphConsumedHeightPx(
+          rawNodeHeightPx,
+          paragraphBeforeSpacingPx(node, layoutDefaults),
+          pageConsumedHeightPx <= 0
+        ) /
+        Math.max(1, Math.round(nodeMetrics.pageContentHeightMultiplier ?? 1));
       continue;
     }
 
