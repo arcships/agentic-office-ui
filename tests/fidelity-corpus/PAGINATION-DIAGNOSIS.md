@@ -3284,3 +3284,10 @@ Phase 4 可与 Phase 2 并行。
 ## 5. 测试状态
 - 定向单测 115/116（已知 1 个 measure-loop:381 页面溢出）
 - CCU 页数：25 → 24（Word 21）；修复后在 24
+
+### 第 251-B：TOC 编号占位修复（CCU 24→23）
+- CCU TOC 条目带 TOC 样式 numbering(numId 10) 但 Word 不渲染编号；numberingMarkerReservePx 扣了 36px 使首行宽度 564 不足 → 2 行
+- 修复：isTableOfContentsParagraph 段落跳过 numberingMarkerReservePx（line-height-wrap.ts）
+- 效果：TOC 条目 lineCount 2→1，page 5 = 22 块 = Word 22 ✓，CCU 24→23 页（Word 21，+2）
+- 单测 115/116 无回归
+- 下一步：累计漂移仍 -1 块/页的缓慢累积（页 12 加速）；继续核对空段/间距差异

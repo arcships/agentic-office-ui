@@ -38,6 +38,7 @@ import {
   paragraphUsesTabLeaders,
 } from "./field-helpers";
 import { formFieldDisplayValue } from "./paragraph-inspect";
+import { isTableOfContentsParagraph } from "./paragraph-toc";
 import {
   shouldRenderAbsoluteFloatingImage,
   shouldRenderWrappedFloatingImage,
@@ -449,8 +450,12 @@ export function paragraphLineCountWithinWidth(
     Number.isFinite(hangingIndentPx) && (hangingIndentPx as number) > 0
       ? (hangingIndentPx as number)
       : 0;
+  // TOC field entries carry a TOC style numbering reference (numId) that Word
+  // does not render; reserving a marker box would narrow the first line
+  // (CCU TOC2: 36px reserve pushed "研究背景\t1" to 2 lines vs Word 1).
   const numberingMarkerReservePx =
-    (paragraph.style?.numbering?.numId ?? 0) > 0
+    (paragraph.style?.numbering?.numId ?? 0) > 0 &&
+    !isTableOfContentsParagraph(paragraph)
       ? resolveNumberingMarkerBoxWidthPx(
           paragraph,
           numberingDefinitions
