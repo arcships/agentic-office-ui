@@ -3351,3 +3351,8 @@ Phase 4 可与 Phase 2 并行。
 - 本轮无代码改动。CCU 22 页（Word 21，+1）、单测 115/116
 - 优化已完成：CCU 25→22（firstLine/tab-stops/TOC numbering/按节栏宽/首列宽/band 布局）
 - 下一步（新会话）：分段器 band 预算重构；或先与 Word 的 21 页逐页确认剩余 1 页是否真由附錄造成
+### 第 260 轮：per-col gap 修复（列不再溢出页面，CCU 仍 22）
+
+- parseSectionColumns：equalWidth=0 且齐全 <w:col> 时，用 per-col space 平均（sec26: 183tw/6=30.5tw≈2px）替代 cols tag space 720tw(48px)
+- 效果：sec26 列 x 从 793（溢出 >709）修正到 ≤683 ✓；CCU 仍 22 页
+- 剩余：band 实际高 199px vs Word ≈53px（列内高度用 columnWidthsPx[0]=166 估算，未按各自列宽 40/47/11/100/11/218；且 371-375 全在 col6 高 199）→ 下一步：按列宽分别估算高度

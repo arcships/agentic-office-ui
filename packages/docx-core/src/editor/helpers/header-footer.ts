@@ -79,12 +79,24 @@ export function parseSectionColumns(
   const firstColSpaceRaw = columnTags
     .map((match) => match[0].match(/w:space="([\d.]+)"/i)?.[1])
     .find((value) => value !== undefined);
-  let columnGapTwips =
-    colsTagSpaceRaw !== undefined
-      ? Number(colsTagSpaceRaw)
-      : firstColSpaceRaw !== undefined
-      ? Number(firstColSpaceRaw)
-      : undefined;
+  const perColSpacesTwips = columnTags
+    .map((match) => Number(match[0].match(/w:space="([\d.]+)"/i)?.[1]))
+    .filter((value) => Number.isFinite(value) && value >= 0);
+  // Unequal-width columns (`w:equalWidth="0"`) carry their own gap per
+  // <w:col>; Word lays them out with those gaps rather than the cols-tag
+  // default (CCU sec26: 7 columns 2486/604/706/164/1494/164/3275 twips with
+  // 31/40/16/40/16/40 twips gaps — the tag default 720 twips overflows).
+  const usesPerColumnGaps =
+    widthsTwips.length === columnCount &&
+    perColSpacesTwips.length >= columnCount - 1;
+  let columnGapTwips = usesPerColumnGaps
+    ? perColSpacesTwips.reduce((sum, value) => sum + value, 0) /
+      Math.max(1, perColSpacesTwips.length)
+    : colsTagSpaceRaw !== undefined
+    ? Number(colsTagSpaceRaw)
+    : firstColSpaceRaw !== undefined
+    ? Number(firstColSpaceRaw)
+    : undefined;
   if (columnGapTwips === undefined && widthsTwips.length === columnCount) {
     const pageWidthTwips = Number(
       sectionPropertiesXml.match(/<w:pgSz\b[^>]*w:w="([\d.]+)"/i)?.[1]
