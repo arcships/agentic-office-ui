@@ -818,7 +818,7 @@ export function resolveParagraphDocGridLinePitchPx(
     return undefined;
   }
 
-  return Math.max(1, Math.round(docGridLinePitchPx as number));
+  return Math.max(1, docGridLinePitchPx as number);
 }
 
 /**

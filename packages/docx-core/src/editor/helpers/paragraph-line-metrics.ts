@@ -204,7 +204,7 @@ export function paragraphTextFlowHeightPx(
   const safeLineCount = Math.max(1, Math.round(lineCount));
   const safeLineHeightPx = Math.max(
     1,
-    Math.round(Number.isFinite(lineHeightPx) ? lineHeightPx : 1)
+    Number.isFinite(lineHeightPx) ? lineHeightPx : 1
   );
   const lineMetrics = resolveParagraphLineMetrics(paragraph, {
     ...options,

@@ -3678,3 +3678,19 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 效果：SA8000 pageHit 82.8→**98.85%**、dy p2 220→22.74；仍 FAIL（dyP95 60.17、dyMax 1034、dx 38）
   - dyMax 1034 = p2 末尾「常规和非常规活动…」行：我们 p2 整体 +37px → 该行被挤到 p3
 - 单测 115/116；提交
+### 第 302 轮（line-level）：SA8000 剩余 +37px = DOM 混合字号行盒 44 vs lineHeight 42
+
+- 行级对比：Word 节距 41.6px（2×20.8 网格）；我们 DOM 节距 43.3px（+1.3/段，累积到 p2 末 +37 → 最后一行挤到 p3 → dyMax 1034）
+- snapshot 块高 42 ✓（docGrid pitch 取整 21×2），但 DOM：node54 offsetHeight **44** 而 computed lineHeight 42px
+- 原因：段落内混合字号（14px 文本 + 16px √ 标记）baseline 对齐 → inline box 高度虽都 42px，但字体 asc/desc 差 → 行盒 44
+- 待办：找办法让 DOM 行盒恰好 42（如 run span vertical-align / 固定行盒）；或 DOM 测量时用模型估计的 42
+- 本轮无代码改动
+### 第 303 轮：SA8000 — DOM 行盒 vertical-align + docGrid pitch 20.8 精度（dy p2 22.7→4.32, p1 0.65）
+
+- DOM 行盒膨胀根因：段落混合字号（14px 文本 + 16px √）baseline 对齐 → 42px 行盒被撑到 44
+- 修复 1（DocxViewerRoot scoped CSS）：`:deep(.docx-paragraph-host span) { vertical-align: top; }`（inline super/sub 仍优先）→ offsetHeight 44→42 ✓
+- 修复 2：docGrid linePitch 精度：section-layout 用 twips/15 不取整（20.8）；resolveParagraphDocGridLinePitchPx 不 round；缓存键 ×10 防 20.8↔21 碰撞
+- 修复 3：paragraphTextFlowHeightPx 不再 Math.round(lineHeightPx)（41.6→42）
+- 效果：SA8000 p1 dy 0.65、p2 4.32（原本 p1 4.47 p2 22.7）；pageHit 98.85%
+- 剩余：p2 最后一行（常规和非常规活动…）被挤到 p3 → dyMax 1035、dyP95 45.99；预算边界 ~1.4px（segmenter 的 normalizedPositivePixelValue 对 41.6 round→42 也在内）
+- 单测 115/116；待跑全量确认 vertical-align CSS 对其他 case 无回归

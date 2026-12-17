@@ -2369,6 +2369,13 @@ defineExpose({
 :deep(.docx-image-placeholder-label)::before {
   content: attr(data-docx-placeholder-label);
 }
+/* Mixed font sizes on one line: baseline alignment lets a larger inline box
+   (e.g. a 16px √ next to 14px text) push the line box past line-height
+   (SA8000: 44px vs 42px). Top-aligning the run boxes keeps them inside the
+   paragraph line-height; explicit vertical-align (super/sub) still wins inline. */
+:deep(.docx-paragraph-host span) {
+  vertical-align: top;
+}
 /* A trial can replace paragraph descendants and remove pinned pages in one flush. */
 [data-docx-repair-pinned],
 [data-docx-page-wrapper]:has(:deep([data-repair-version])) {

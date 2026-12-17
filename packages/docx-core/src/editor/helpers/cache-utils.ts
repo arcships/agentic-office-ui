@@ -100,9 +100,11 @@ export function heightEstimateCacheKeyPx(
   layoutDefaults?: DocumentLayoutDefaults
 ): number | string {
   const widthKey = widthCacheKeyPx(widthPx);
+  // Tenths of a pixel: grid pitches like 20.8 (312 twips) must not collide
+  // with the rounded 21 (SA8000).
   const docGridKey =
     Number.isFinite(docGridLinePitchPx) && (docGridLinePitchPx as number) > 0
-      ? Math.max(0, Math.round(docGridLinePitchPx as number))
+      ? Math.max(0, Math.round((docGridLinePitchPx as number) * 10))
       : 0;
   // The generation prefix retires entries measured before a web font loaded,
   // so a stale (typically narrower) estimate can never be reused.
