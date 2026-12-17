@@ -3378,3 +3378,11 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 效果：p20 blocks 35→39（341→383）、bottom 743→817；p21 缩到 384-397（14 块 sumH 360）
 - 剩余：CCU 仍 22 页。p20 空 237px，需要吸收 360px；对账 Word：341-383 段我们 729 vs Word 638（+91），384-397 段 360 vs Word 288（+72）→ 仍是逐块 0.5-1px 系统差累积
 - 单测 115/116 无回归；已提交
+### 第 264 轮（loop 第 3 轮）：band 内按列宽重算高度
+
+- 发现：band 分支的 block 高度来自段器 consumedHeightPx（按 metrics 宽 166 算）→ 371 在 218 列仍是 70（应为 52）
+- 修复（pagination-layout band 分支）：列分配后用 `columnSegments.map(seg => ({...seg, consumedHeightPx: undefined}))` 让 projectPageBlocks 按 segmentColumnWidthPx 重算 → 371 h70→36，363 28→19；band 结束 610→572；p20 bottom 817→764（383 末）
+- 试验：列分隔符段 0 行 → 被 Math.max(1) 钳制无效果 → 已改回 1
+- CCU 仍 22 页。剩余：p20 空 290px，需装 384-397 的 360px → 还差 70px
+- 下一步：列分配（buildRenderColumnSegments）发生在宽度感知重算之前：当时 371 的 70 高度让它跳过 col4(11px)/col5(100px) 直接进 col6（146px 堆叠）→ 需要在 buildRenderColumnSegments 内也按列宽+无 consumed 重算（或传列宽感知的高度）
+- 单测 115/116 无回归；已提交

@@ -958,12 +958,18 @@ export function paginateDocumentLayout(
         } else {
           runColumns = [run.segments];
         }
+        // The segmenter computed consumedHeightPx at the section's first column
+        // width; inside a band each column has its own width, so let
+        // projectPageBlocks re-estimate heights against the column width.
+        const columnWidthResolvedColumns = runColumns.map((columnSegments) =>
+          columnSegments.map((segment) => ({ ...segment, consumedHeightPx: undefined }))
+        );
         const shiftedGeometry = {
           ...runGeometry,
           contentBoxPx: { ...runGeometry.contentBoxPx, y: bandTop }
         };
         const runBlocks = projectPageBlocks({
-          columns: runColumns,
+          columns: columnWidthResolvedColumns,
           model,
           geometry: shiftedGeometry,
           metrics,
