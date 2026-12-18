@@ -3694,3 +3694,10 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 效果：SA8000 p1 dy 0.65、p2 4.32（原本 p1 4.47 p2 22.7）；pageHit 98.85%
 - 剩余：p2 最后一行（常规和非常规活动…）被挤到 p3 → dyMax 1035、dyP95 45.99；预算边界 ~1.4px（segmenter 的 normalizedPositivePixelValue 对 41.6 round→42 也在内）
 - 单测 115/116；待跑全量确认 vertical-align CSS 对其他 case 无回归
+### 第 304 轮：SA8000 → PASS；全量 22 PASS / 18 FAIL
+
+- 全量 40/40：hard failures 18（原 19）；SA8000 ch sample 转 PASS（pageHit 98.85→100% 阈值内）
+- 注意：第一次跑（round303）时我在 run 期间 rebuild → issue26050501 capture 被 HMR 干扰（13 页垃圾）→ 重跑干净后恢复 −1 / 53.8%
+- 经验：run-fidelity 期间不要做 build/edit（dev server HMR 会破坏 capture）
+- 剩余 18 FAIL：nthu_article, issue26050501, issue202605, TestIssue91, 20260318_issue, 13_IEEE_Style_Paper, table-structures, Confirmatory_Affidavit, issues66, Cooperation Agreement Template, CCU_article, Class News, TestIssue61, Template for MSc Thesis, TestIssue90, review-comments, docx-fields-controls, review-threads
+- 下一步线索（SA8000 剩余边界 1.4px 未解）：resolveParagraphSegmentNonFlowReservePx 对部分行段保留 ceil(0.9×lineHeight)+bleed≈44px 安全余量 → 47−44=3 → 1 行 split 被拒（Word 会拆）
