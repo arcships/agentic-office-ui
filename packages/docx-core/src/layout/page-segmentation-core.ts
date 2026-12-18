@@ -161,23 +161,13 @@ function resolveParagraphSegmentNonFlowReservePx(
   if (!paragraphSegmentHasPartialLineRange(paragraphLineRange)) {
     return 0;
   }
-
-  const topPx =
-    paragraphLineRange && paragraphLineRange.startLineIndex > 0
-      ? Math.max(0, PARAGRAPH_SEGMENT_TOP_BLEED_PX)
-      : 0;
-  const bottomPx = Math.max(0, PARAGRAPH_SEGMENT_DESCENDER_BLEED_PX);
-  const lineHeightSafetyPx = Math.max(
-    0,
-    Math.ceil((paragraphLineRange?.lineHeightPx ?? 0) * 0.9)
-  );
-  return (
-    topPx +
-    bottomPx +
-    Math.max(0, PARAGRAPH_SEGMENT_VISUAL_SAFETY_PX, lineHeightSafetyPx)
-  );
+  // Word splits a paragraph as soon as the next line box fits inside the
+  // content box (SA8000: line at 1074px fits on page 2, next line moves to the
+  // next page). Reserving ~0.9 line of safety here made single lines refuse to
+  // split, pushing whole paragraphs to the next page (+1 page / misplaced
+  // lines). Keep no reserve: the layout estimate is the placement truth.
+  return 0;
 }
-
 function shouldHonorParagraphStartLastRenderedPageBreak(params: {
   pageConsumedHeightPx: number;
   pageContentHeightPx: number;

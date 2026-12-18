@@ -104,8 +104,23 @@ async function scanPages({ settle, timeout }) {
       // included); the text run start differs for indented or right-aligned
       // paragraphs. y stays the first text line top.
       const hostRect = host.getBoundingClientRect();
+      let xPx = hostRect.left - surfaceRect.left;
+      // Word oracle x for a numbered paragraph is the first text character
+      // after the numbering label (SA8000: 66 vs box left 38).
+      const labelEl = host.querySelector("[data-docx-numbering-label]");
+      if (labelEl) {
+        const inner = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+        for (let node2 = inner.nextNode(); node2; node2 = inner.nextNode()) {
+          if (labelEl.contains(node2)) continue;
+          if (!(node2.nodeValue ?? "").trim()) continue;
+          const range2 = document.createRange();
+          range2.selectNodeContents(node2);
+          const rects2 = [...range2.getClientRects()].filter((c) => c.width > 0 && c.height > 0);
+          if (rects2.length > 0) { xPx = rects2[0].left - surfaceRect.left; break; }
+        }
+      }
       return {
-        xPx: hostRect.left - surfaceRect.left,
+        xPx,
         yPx: rects[0].top - surfaceRect.top,
       };
     }
@@ -198,6 +213,7 @@ async function scanPages({ settle, timeout }) {
         const computed = getComputedStyle(host);
         const lineRects = lineRectsOf(host, rect);
         paragraphs.push({
+          sourceId: host.getAttribute("data-docx-source-id") || null,
           text: (host.innerText || "").replace(/\s+/g, " ").trim(),
           inTableCell: Boolean(host.closest("[data-docx-table-cell]")),
           lines: lineRects.length,
@@ -350,9 +366,17 @@ async function scanPages({ settle, timeout }) {
   const paragraphs = [];
   const furniture = { header: [], footer: [] };
   const semantics = { insertions: 0, deletions: 0, commentAnchors: 0, numberingLabels: 0, noteMarkers: 0, revisionIds: [], commentIds: [] };
+  // A paragraph split across pages renders as one host per slice, each
+  // repeating the same full text. Compare against Word paragraph-by-paragraph,
+  // so keep only the first slice of each node.
+  const seenParagraphNodeIndexes = new Set();
   for (const page of pages) {
     page.paragraphs.sort(byPosition);
     for (const row of page.paragraphs) {
+      if (!row.inTableCell && row.sourceId) {
+        if (seenParagraphNodeIndexes.has(row.sourceId)) continue;
+        seenParagraphNodeIndexes.add(row.sourceId);
+      }
       paragraphs.push({
         index: paragraphs.length + 1,
         pageIndex: page.pageIndex,

@@ -3701,3 +3701,13 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 经验：run-fidelity 期间不要做 build/edit（dev server HMR 会破坏 capture）
 - 剩余 18 FAIL：nthu_article, issue26050501, issue202605, TestIssue91, 20260318_issue, 13_IEEE_Style_Paper, table-structures, Confirmatory_Affidavit, issues66, Cooperation Agreement Template, CCU_article, Class News, TestIssue61, Template for MSc Thesis, TestIssue90, review-comments, docx-fields-controls, review-threads
 - 下一步线索（SA8000 剩余边界 1.4px 未解）：resolveParagraphSegmentNonFlowReservePx 对部分行段保留 ceil(0.9×lineHeight)+bleed≈44px 安全余量 → 47−44=3 → 1 行 split 被拒（Word 会拆）
+### 第 305 轮：去掉段落拆行的安全余量 → 24 PASS / 16 FAIL（+2：Template、Cooperation）
+
+- SA8000 边界原因：resolveParagraphSegmentNonFlowReservePx 对部分行段保留 ceil(0.9×lineHeight)+descender(6)≈44px 余量 → 47−44=3 → 单行 fit 不进 → 不拆行
+- 改为不保留（return 0）→ SA8000 快照如 Word 拆行（1 行在 p2 尾 + 1 行在 p3 头）
+- capture-viewer 配套：拆段切片重复同段文本 → 用 data-docx-source-id 对非表内段落去重（只留第一片）；**不能用 data-docx-paragraph-node-index**（表内是 cell 内序号会大量重复 → 一次全量误杀成 11 PASS，已修）
+- capture-viewer：编号段（有 [data-docx-numbering-label]）anchor x 用「排除 label 文字起点」（Word oracle x 语义），dx 38→33/0
+- 全量（304b）：**hard failures 16 → PASS 24 / FAIL 16**
+  - 新 PASS：Template for MSc Thesis（pageHit 99.0%）、Cooperation Agreement Template（98.7%）、SA8000（100%）
+- 剩余 16：nthu_article(29.0%), issue26050501, issue202605, TestIssue91, 20260318_issue, 13_IEEE_Style_Paper, table-structures, Confirmatory_Affidavit, issues66, CCU_article, Class News, TestIssue61, TestIssue90, review-comments, docx-fields-controls, review-threads
+- 单测 115/116；已提交
