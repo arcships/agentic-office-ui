@@ -3711,3 +3711,16 @@ column-break nodes in sec26: 363,365,368,371,372,375
   - 新 PASS：Template for MSc Thesis（pageHit 99.0%）、Cooperation Agreement Template（98.7%）、SA8000（100%）
 - 剩余 16：nthu_article(29.0%), issue26050501, issue202605, TestIssue91, 20260318_issue, 13_IEEE_Style_Paper, table-structures, Confirmatory_Affidavit, issues66, CCU_article, Class News, TestIssue61, TestIssue90, review-comments, docx-fields-controls, review-threads
 - 单测 115/116；已提交
+### 第 306 轮：line-level 工具链完成（compare-lines.mjs + batch）
+
+- 新脚本：tools/word-oracle/compare-lines.mjs（Word PDF lines ↔ viewer lineRects）
+  - 同行多个 rect 按 y(≤2.5px) 合并；我们的 rect top → baseline ≈ top + 0.9×height（标定：12pt 93.2+15.3=108.5 vs Word 108.6）
+- 批处理 _batch-lines.mjs：对 case 顺序执行 Word 导 PDF → parse-pdf-lines → capture-viewer → compare-lines
+- 首批 5 个近线 case 数据在 output/acceptance/lines/：issues66, Confirmatory_Affidavit, table-structures, 13_IEEE_Style_Paper, 20260318_issue
+- 初步观察（line-level）：
+  - SA8000：dy median 0.2 ✓（证明行级工具精度）
+  - table-structures：dy median 15.8；p1 第一行 (Table Structures Fixture) dy 150（表格位置差异）
+  - 13_IEEE：dy median 58
+  - Confirmatory_Affidavit：被匹配到的行 dy −54（可能 text 匹配噪声，需再核）
+  - issues66：多数行未配对（mojibake/格式噪声）→ 对齐器还需调
+- 待办：把 compare-lines 的文本对齐略调（处理 Word 的跨 span 拆分 / 空格差异）→ 逐 case 用行级证据定因
