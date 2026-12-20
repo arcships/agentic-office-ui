@@ -3724,3 +3724,18 @@ column-break nodes in sec26: 363,365,368,371,372,375
   - Confirmatory_Affidavit：被匹配到的行 dy −54（可能 text 匹配噪声，需再核）
   - issues66：多数行未配对（mojibake/格式噪声）→ 对齐器还需调
 - 待办：把 compare-lines 的文本对齐略调（处理 Word 的跨 span 拆分 / 空格差异）→ 逐 case 用行级证据定因
+### 第 307 轮：line-level 应用于 Confirmatory_Affidavit — 断行更满（每行多塞词）
+
+- Word 行 1: "…on 21 December 1999. I have" / 行 2: "been issued with a Russian passport…"
+- 我们 行 1: "…1999. I have been issued" / 行 2: "with a Russian passport…" → 每行多塞 ~1 词
+- 我们 line0 width 606.3px（style fontSize 15px, lineHeight 34px）；行宽略宽于 Word → 断行点偏移 → dy 累积 → pageHit 94.1%
+- 类同 Template node19 的断行临界问题（word 断行比我们保守）
+- 另外发现 viewer lineRects 的 text 对长行会被截断（"gni praesenti." / "ked as Annexure"）→ compare-lines 的文本匹配受影响（tool 还需改进）
+- 无代码改动
+### 第 308 轮：capture lineRectsOf 文本切分修复（Range 二分替代等分 chunk）
+
+- 旧实现：chunk = ceil(len/rects.length) 等分字符 → 长行/短行字符数不等 → 文本错位（如 "ked as Annexure" 丢 "hereto mar"）
+- 新实现：按字符 Range 的 rect.top 二分找行边界，逐行取 Range text + bounding rect
+- 验证：Confirmatory_Affidavit 段落 line2 尾 "hereto mar" + line3 "ked as" 连续 ✓
+- 余：该 case 的断行差仍在（Word 行1 止于 "I have"，我们 DOM 到 "been issued"；canvas 测 Arial 15px w2=616 > 602 应断——DOM 却塞下 → 待查 DOM 可用宽/字体）；另 DOM 存在词中断行（hereto mar|ked）
+- 单测不受影响（工具改动）；已提交

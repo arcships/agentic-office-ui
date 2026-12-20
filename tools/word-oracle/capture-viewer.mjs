@@ -133,39 +133,63 @@ async function scanPages({ settle, timeout }) {
    * this is the dimension neither we nor upstream had.
    */
   const lineRectsOf = (host, surfaceRect) => {
-    const range = document.createRange();
-    range.selectNodeContents(host);
-    // Walk text nodes so each visual line carries its own text: without it the
-    // two sides cannot be aligned line by line (DOM rects vs PDF text lines).
     const byLine = new Map();
+    // Walk text nodes so each visual line carries its own text. A text node's
+    // lines have unequal character counts, so split by range geometry (binary
+    // search on per-character rect tops) instead of equal chunks — equal
+    // chunks mislabel line text ('ked as Annexure' in Confirmatory_Affidavit).
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const value = node.nodeValue ?? "";
       if (!value.trim()) continue;
-      const nodeRange = document.createRange();
-      nodeRange.selectNodeContents(node);
-      const rects = [...nodeRange.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0);
-      if (rects.length === 0) continue;
-      const chunk = Math.ceil(value.length / rects.length);
-      rects.forEach((rect, index) => {
-        const key = Math.round((rect.top - surfaceRect.top) * 2) / 2;
-        const text = value.slice(index * chunk, (index + 1) * chunk);
-        const current = byLine.get(key);
-        if (!current) {
-          byLine.set(key, {
-            left: rect.left - surfaceRect.left,
-            top: rect.top - surfaceRect.top,
-            right: rect.right - surfaceRect.left,
-            height: rect.height,
-            text,
-          });
-          return;
+      const rectAt = (idx) => {
+        const r = document.createRange();
+        r.setStart(node, idx);
+        r.setEnd(node, Math.min(value.length, idx + 1));
+        return r.getBoundingClientRect();
+      };
+      let pos = 0;
+      while (pos < value.length) {
+        const first = rectAt(pos);
+        const lineTop = first.height > 0 ? first.top : null;
+        const sameLine = (idx) => {
+          const r = rectAt(idx);
+          if (r.height <= 0) return true;
+          if (lineTop === null) return r.top <= first.top + 1.5;
+          return r.top <= lineTop + 1.5;
+        };
+        let lo = pos;
+        let hi = value.length;
+        while (lo + 1 < hi) {
+          const mid = (lo + hi) >> 1;
+          if (sameLine(mid)) lo = mid; else hi = mid;
         }
-        current.left = Math.min(current.left, rect.left - surfaceRect.left);
-        current.right = Math.max(current.right, rect.right - surfaceRect.left);
-        current.height = Math.max(current.height, rect.height);
-        current.text = `${current.text ?? ""}${text}`;
-      });
+        const end = lo + 1;
+        const chunkText = value.slice(pos, end);
+        const cr = document.createRange();
+        cr.setStart(node, pos);
+        cr.setEnd(node, end);
+        const rect = cr.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const key = Math.round((rect.top - surfaceRect.top) * 2) / 2;
+          const current = byLine.get(key);
+          if (!current) {
+            byLine.set(key, {
+              left: rect.left - surfaceRect.left,
+              top: rect.top - surfaceRect.top,
+              right: rect.right - surfaceRect.left,
+              height: rect.height,
+              text: chunkText,
+            });
+          } else {
+            current.left = Math.min(current.left, rect.left - surfaceRect.left);
+            current.right = Math.max(current.right, rect.right - surfaceRect.left);
+            current.height = Math.max(current.height, rect.height);
+            current.text = (current.text ?? "") + chunkText;
+          }
+        }
+        pos = end;
+      }
     }
     return [...byLine.entries()]
       .sort((left, right) => left[0] - right[0])
@@ -177,8 +201,7 @@ async function scanPages({ settle, timeout }) {
         text: String(rect.text ?? "").replace(/\s+/g, " ").trim().slice(0, 400),
       }));
   };
-
-  const collect = () => {
+const collect = () => {
     for (const element of document.querySelectorAll("[data-docx-page-surface]")) {
       const holder = element.closest("[data-docx-page-index]") ?? element;
       const rawIndex = Number(holder.getAttribute("data-docx-page-index"));
