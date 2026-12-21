@@ -3835,3 +3835,12 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - dy：title 0.5 → 第2行 −2.1 → 第3行 −19.4（跳 −17）→ … → −80 → 页 1 内容逐行变短
 - model：node2 是 11 行表，heightTwips [454×3,159,368,367,454×5]，rules 全空（同 issue202605 的 trHeight 无 hRule 类问题）
 - 下一步：此类 trHeight 值（454tw=30.3px 等）是否被 Word 采纳（对比 Word PDF 行间距）、以及之前 issue202605 的 trHeight 实验
+### 第 321 轮（用户选 A 后的实测）：启用 max-spacing → 全量 24 PASS / 16 FAIL（净 −1）→ 回退
+
+- 重新应用 max（segmenter effective before + DocxPageBody/DocxParagraphHost collapse）
+- 全量：24 PASS / 16 FAIL
+  - 13_IEEE_Style_Paper：pageHit 87.9→93.9% 但 **pages −1**（变差）
+  - 新增 14_Thesis_Chapter pages −1
+- demo.docx：14→13 页；调查发现 Word 的 14 = 12 内容页 + **2 空页**（2 个 `<w:p><w:r><w:br w:type="page"/></w:r></w:p>` 纯分页符段在 Word 里会产生空页；我们的引擎不产生空页）
+- 结论：max 语义本身对（多处实证），但我们其它估计整体偏小 → 直接启用会「太紧」→ 需先校准行高等估计后才可启用（一次性大改，非本轮可完成）
+- 已回退 3 文件 + 恢复 BASELINE（25 PASS / 15 FAIL，单测 115/116）
