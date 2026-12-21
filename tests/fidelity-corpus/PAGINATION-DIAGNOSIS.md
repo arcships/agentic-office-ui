@@ -3764,3 +3764,9 @@ column-break nodes in sec26: 363,365,368,371,372,375
   - DocxParagraphHost.vue：此类锚点段落 minHeight = textbox 高 + lineHeight（避免 measured feedback 把 57 压回 15）
 - 结果：Confirmatory_Affidavit pageHit 100%、dy p1 5.33 / p2 7.77 → **PASS**
 - 单测 115/116；提交
+### 第 312 轮：全量 25 PASS / 15 FAIL（Confirmatory_Affidavit PASS）
+
+- round311 全量 40/40：hard failures 15（原 16）
+- 新 PASS：Confirmatory_Affidavit（pageHit 100）
+- 剩余 15：nthu_article(29.0%), issue26050501, issue202605, TestIssue91, 20260318_issue, 13_IEEE_Style_Paper, table-structures, issues66, CCU_article, Class News, TestIssue61, TestIssue90, review-comments, docx-fields-controls, review-threads
+- 已提交 BASELINE.md

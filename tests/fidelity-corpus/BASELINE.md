@@ -1,6 +1,6 @@
 # DOCX 保真基线（自动生成）
 
-生成时间：2026-12-18T15:10:56.691Z　语料：fidelity-corpus/word-oracle.json（2026-12-09）　视口：1440×900，DSF=1，zh-CN
+生成时间：2026-12-21T15:08:27.652Z　语料：fidelity-corpus/word-oracle.json（2026-12-09）　视口：1440×900，DSF=1，zh-CN
 
 判定口径：硬门槛 = 页数差、非空段数差、页命中率、配对覆盖率；`dy/dx` 分位数目前只报告，不阻断（M1）。
 
@@ -13,7 +13,6 @@
 | `20260318_issue` | 同 | 87.3% | 82.1% | 12/0 | 25.81 | 676.48 | — | — | paragraphs 1; pageHit 87.3%; coverage 82.1% |
 | `13_IEEE_Style_Paper` | 同 | 87.9% | 100.0% | 0/0 | 58.47 | 776.72 | — | — | pageHit 87.9% |
 | `table-structures` | 同 | 93.8% | 99.2% | 3/0 | 16 | 707 | 577.01 | — | paragraphs 16; pageHit 93.8% |
-| `Confirmatory_Affidavit` | 同 | 94.1% | 100.0% | 0/0 | 61 | 234.42 | — | — | pageHit 94.1% |
 | `issues66` | -1 | 95.1% | 100.0% | 0/0 | 51.23 | 122.44 | — | — | pages -1; pageHit 95.1% |
 | `page-sizes` | 同 | 98.4% | 100.0% | 0/0 | 10.53 | 73.95 | 727.69 | — | PASS |
 | `Cooperation Agreement Template` | 同 | 98.7% | 100.0% | 0/0 | 26.27 | 105.65 | — | — | PASS |
@@ -37,6 +36,7 @@
 | `20260317_sample_CN` | 同 | 100.0% | 100.0% | 0/0 | 14.41 | 30.98 | — | — | PASS |
 | `Issue79_FilledContract` | 同 | 100.0% | 100.0% | 0/0 | 8.55 | 21.14 | — | — | PASS |
 | `Issue79_TemplateContract` | 同 | 100.0% | 100.0% | 0/0 | 8.55 | 21.14 | — | — | PASS |
+| `Confirmatory_Affidavit` | 同 | 100.0% | 100.0% | 0/0 | 7 | 19.21 | — | — | PASS |
 | `Support_Letter` | 同 | 100.0% | 100.0% | 0/0 | 11 | 18.67 | — | — | PASS |
 | `OSCAR WARD` | 同 | 100.0% | 100.0% | 0/0 | 5.5 | 13.16 | — | — | PASS |
 | `chinese-mixed` | 同 | 100.0% | 100.0% | 0/0 | 10.94 | 13.02 | 75.81 | — | PASS |
@@ -56,13 +56,14 @@
 5. `20260318_issue`：页命中 87.3%，dyP95 676.48px，段缺口 1
 6. `13_IEEE_Style_Paper`：页命中 87.9%，dyP95 776.72px，段缺口 0
 7. `table-structures`：页命中 93.8%，dyP95 707px，段缺口 16
-8. `Confirmatory_Affidavit`：页命中 94.1%，dyP95 234.42px，段缺口 0
-9. `issues66`：页命中 95.1%，dyP95 122.44px，段缺口 0
-10. `page-sizes`：页命中 98.4%，dyP95 73.95px，段缺口 0
+8. `issues66`：页命中 95.1%，dyP95 122.44px，段缺口 0
+9. `page-sizes`：页命中 98.4%，dyP95 73.95px，段缺口 0
+10. `Cooperation Agreement Template`：页命中 98.7%，dyP95 105.65px，段缺口 0
 
 ---
 
 手工补充的结论与已知误差请写在本节之后，重新生成时会保留本节。
+
 
 
 
