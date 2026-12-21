@@ -23,6 +23,41 @@ import type { DocxDocumentTheme } from "@arcships/docx-core"
 import type { DocxScriptFontSegment } from "@arcships/docx-core"
 import type { ParagraphTrackedInlineChange } from "@arcships/docx-core"
 
+function stripInlineBorderStyle(
+  baseStyle: Record<string, string | number | undefined>
+): Record<string, string | number | undefined> {
+  if (!baseStyle.borderStyle) return baseStyle
+  const {
+    borderStyle: _borderStyle,
+    borderWidth: _borderWidth,
+    borderColor: _borderColor,
+    borderLeftStyle: _borderLeftStyle,
+    borderRightStyle: _borderRightStyle,
+    paddingTop: _paddingTop,
+    paddingRight: _paddingRight,
+    paddingBottom: _paddingBottom,
+    paddingLeft: _paddingLeft,
+    boxDecorationBreak: _boxDecorationBreak,
+    ...rest
+  } = baseStyle
+  return rest
+}
+
+function applyMergedInlineBorder(
+  baseStyle: Record<string, string | number | undefined>,
+  mergeLeft: boolean,
+  mergeRight: boolean
+): Record<string, string | number | undefined> {
+  if (!baseStyle.borderStyle || (!mergeLeft && !mergeRight)) {
+    return baseStyle
+  }
+  return {
+    ...baseStyle,
+    ...(mergeLeft ? { borderLeftStyle: "none", paddingLeft: 0 } : {}),
+    ...(mergeRight ? { borderRightStyle: "none", paddingRight: 0 } : {}),
+  }
+}
+
 /** Replace only the font properties of a span with the script slot's font. */
 function scriptSegmentStyle(
   baseStyle: Record<string, string | number | undefined>,
@@ -207,6 +242,7 @@ function buildTabStyle(
     textDecoration: hasUnderline ? "none" : textStyle.textDecoration,
     borderBottom: hasUnderline ? "1px solid currentColor" : undefined,
     lineHeight: "1em",
+    textIndent: 0,
   }
 }
 
@@ -246,6 +282,7 @@ function renderHyperlinkRun(
         ...commentHighlightStyle(ctx.documentTheme, undefined),
       }
 
+  const innerLinkStyle = stripInlineBorderStyle(linkStyle)
   const scriptSegments = segmentTextByDocxScriptFont(textOverride, child.style)
   const content =
     scriptSegments.length <= 1
@@ -256,7 +293,7 @@ function renderHyperlinkRun(
             {
               key: `${key}-script-${segment.startOffset}`,
               style: scriptSegmentStyle(
-                linkStyle,
+                innerLinkStyle,
                 child.style,
                 segment,
                 ctx.documentTheme
@@ -332,17 +369,21 @@ function renderPlainTextRun(
               textOverride
             ),
           ]
-        : scriptSegments.map((segment) =>
+        : scriptSegments.map((segment, index) =>
             h(
               "span",
               {
                 key: `${key}-script-${segment.startOffset}`,
                 ...annotationAttributes,
-                style: scriptSegmentStyle(
-                  textStyle,
-                  child.style,
-                  segment,
-                  ctx.documentTheme
+                style: applyMergedInlineBorder(
+                  scriptSegmentStyle(
+                    textStyle,
+                    child.style,
+                    segment,
+                    ctx.documentTheme
+                  ),
+                  index > 0,
+                  index < scriptSegments.length - 1
                 ),
               },
               segment.text
@@ -378,6 +419,7 @@ function renderPlainTextRun(
             maxWidth: "100%",
             whiteSpace: "pre-wrap",
             verticalAlign: "baseline",
+            textIndent: 0,
           }
         : textStyle
       const scriptSegments = segmentTextByDocxScriptFont(
@@ -397,24 +439,28 @@ function renderPlainTextRun(
           )
         )
       } else {
-        for (const scriptSegment of scriptSegments) {
+        scriptSegments.forEach((scriptSegment, scriptIndex) => {
           vnodes.push(
             h(
               "span",
               {
                 key: `${key}-segment-${segmentIndex}-script-${scriptSegment.startOffset}`,
                 ...annotationAttributes,
-                style: scriptSegmentStyle(
-                  lineStyle,
-                  child.style,
-                  scriptSegment,
-                  ctx.documentTheme
+                style: applyMergedInlineBorder(
+                  scriptSegmentStyle(
+                    lineStyle,
+                    child.style,
+                    scriptSegment,
+                    ctx.documentTheme
+                  ),
+                  scriptIndex > 0,
+                  scriptIndex < scriptSegments.length - 1
                 ),
               },
               scriptSegment.text
             )
           )
-        }
+        })
       }
     }
 

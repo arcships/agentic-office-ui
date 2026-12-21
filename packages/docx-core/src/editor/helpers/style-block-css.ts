@@ -2,13 +2,21 @@
 // Upstream editor.tsx: lines 15036-15079.
 
 import type {
+  NumberingDefinitionSet,
   ParagraphAlignment,
+  ParagraphBorderSet,
   ParagraphBorderStyle,
+  ParagraphNode,
   ParagraphStyle,
   TableBorderStyle
 } from "../../engine/types";
 import { pointsToPixels } from "./ooxml-helpers";
-import { normalizeBorderType, tableBorderToCss } from "./table-utils";
+import {
+  normalizeBorderType,
+  paragraphBorderVisible,
+  tableBorderToCss
+} from "./table-utils";
+import { resolveListParagraphIndent } from "./xml-parsing-extra";
 
 const JUSTIFIED_ALIGNMENTS = new Set<ParagraphAlignment>([
   "justify",
@@ -103,5 +111,73 @@ export function paragraphBorderInsetPx(
   return (
     paragraphBorderStrokeWidthPx(border) +
     (paragraphBorderPaddingPx(border) ?? 0)
+  );
+}
+
+function paragraphBorderEdgeSignature(
+  border: ParagraphBorderStyle | undefined
+): string {
+  if (!paragraphBorderVisible(border)) {
+    return "none";
+  }
+  const type = normalizeBorderType(border?.type) ?? "single";
+  const width = paragraphBorderStrokeWidthPx(border);
+  const color = (border?.color ?? "").trim().toLowerCase();
+  const space =
+    Number.isFinite(border?.spacePt) && (border?.spacePt as number) >= 0
+      ? Math.round((border?.spacePt as number) * 100) / 100
+      : 0;
+  return `${type}|${width}|${color}|${space}`;
+}
+
+function paragraphBorderSetSignature(
+  borders: ParagraphBorderSet | undefined
+): string | undefined {
+  if (!borders) {
+    return undefined;
+  }
+  const hasBoxBorder =
+    paragraphBorderVisible(borders.top) ||
+    paragraphBorderVisible(borders.right) ||
+    paragraphBorderVisible(borders.bottom) ||
+    paragraphBorderVisible(borders.left);
+  if (!hasBoxBorder) {
+    return undefined;
+  }
+  return [
+    paragraphBorderEdgeSignature(borders.top),
+    paragraphBorderEdgeSignature(borders.right),
+    paragraphBorderEdgeSignature(borders.bottom),
+    paragraphBorderEdgeSignature(borders.left),
+    paragraphBorderEdgeSignature(borders.between)
+  ].join(";");
+}
+
+/**
+ * Return true when two consecutive paragraphs share identical paragraph border
+ * settings and horizontal indents so Word merges their outer border box
+ * (ECMA-376 Part 1 §17.3.1.24).
+ */
+export function paragraphsMergeBorders(
+  first: ParagraphNode | undefined,
+  second: ParagraphNode | undefined,
+  numberingDefinitions?: NumberingDefinitionSet
+): boolean {
+  if (!first || !second) {
+    return false;
+  }
+  const firstSig = paragraphBorderSetSignature(first.style?.borders);
+  if (!firstSig) {
+    return false;
+  }
+  const secondSig = paragraphBorderSetSignature(second.style?.borders);
+  if (firstSig !== secondSig) {
+    return false;
+  }
+  const firstIndent = resolveListParagraphIndent(first, numberingDefinitions);
+  const secondIndent = resolveListParagraphIndent(second, numberingDefinitions);
+  return (
+    (firstIndent?.leftTwips ?? 0) === (secondIndent?.leftTwips ?? 0) &&
+    (firstIndent?.rightTwips ?? 0) === (secondIndent?.rightTwips ?? 0)
   );
 }

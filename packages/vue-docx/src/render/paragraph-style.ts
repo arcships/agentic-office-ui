@@ -22,6 +22,7 @@ import {
   paragraphBaseFontSizePx,
   paragraphBorderPaddingPx,
   paragraphBorderToCss,
+  paragraphBorderVisible,
   paragraphDominantFontFamily,
   paragraphNaturalLineHeightPx,
   resolveAutoLineSpacingMultiple,
@@ -54,6 +55,12 @@ export interface ParagraphStyleCssOptions {
    */
   suppressSpacingBefore?: boolean
   suppressSpacingAfter?: boolean
+  /**
+   * Consecutive paragraphs with identical `w:pBdr` merge their shared top and
+   * bottom edges into a single outer box (ECMA-376 Part 1 §17.3.1.24).
+   */
+  mergeBorderTop?: boolean
+  mergeBorderBottom?: boolean
 }
 
 const HEADING_FONT_WEIGHT = 700
@@ -187,9 +194,15 @@ export function paragraphStyleToCss(
   // Border "space" is the gap between the border stroke and the text. The
   // stroke itself comes from the border-* property, so together they equal the
   // border inset the pagination helpers budget for.
-  const topBorderSpacePx = paragraphBorderPaddingPx(borders?.top)
+  const effectiveTopBorder = options.mergeBorderTop ? undefined : borders?.top
+  const effectiveBottomBorder = options.mergeBorderBottom
+    ? paragraphBorderVisible(borders?.between)
+      ? borders?.between
+      : undefined
+    : borders?.bottom
+  const topBorderSpacePx = paragraphBorderPaddingPx(effectiveTopBorder)
   const rightBorderSpacePx = paragraphBorderPaddingPx(borders?.right)
-  const bottomBorderSpacePx = paragraphBorderPaddingPx(borders?.bottom)
+  const bottomBorderSpacePx = paragraphBorderPaddingPx(effectiveBottomBorder)
   const leftBorderSpacePx = paragraphBorderPaddingPx(borders?.left)
 
   // `bar` renders as a vertical rule beside quoted paragraphs; use it as the
@@ -240,9 +253,9 @@ export function paragraphStyleToCss(
     paddingBottom: nonZeroPixelValue(bottomBorderSpacePx),
     textIndent: pixelValue(textIndentPx),
     backgroundColor: style?.backgroundColor,
-    borderTop: borderValue(borders?.top),
+    borderTop: borderValue(effectiveTopBorder),
     borderRight: borderValue(borders?.right),
-    borderBottom: borderValue(borders?.bottom),
+    borderBottom: borderValue(effectiveBottomBorder),
     borderLeft: borderValue(leftBorder),
   }
 }

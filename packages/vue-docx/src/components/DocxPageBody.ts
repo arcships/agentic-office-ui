@@ -35,6 +35,7 @@ import {
   DEFAULT_DOC_PAGE_MARGIN,
   DEFAULT_DOC_PAGE_SIDE_MARGIN,
   buildParagraphNumberingLabels,
+  paragraphsMergeBorders,
   paragraphsSuppressInterParagraphSpacing,
   resolveFloatingPageOriginPx,
   resolveWrappedImageFlowClearancePx,
@@ -544,6 +545,23 @@ export default defineComponent({
             before: suppressSpacingBefore,
             after: contextualSuppression.after,
           }
+          const prevSegmentNode = i > 0 ? segmentNode(segments[i - 1]) : undefined
+          const nextSegmentNode =
+            i + 1 < segments.length ? segmentNode(segments[i + 1]) : undefined
+          const mergeBorderTop =
+            prevSegmentNode?.type === "paragraph" &&
+            paragraphsMergeBorders(
+              prevSegmentNode,
+              node as ParagraphNode,
+              props.model.metadata.numberingDefinitions
+            )
+          const mergeBorderBottom =
+            nextSegmentNode?.type === "paragraph" &&
+            paragraphsMergeBorders(
+              node as ParagraphNode,
+              nextSegmentNode,
+              props.model.metadata.numberingDefinitions
+            )
           const bookmarkTarget = props.bookmarkTarget?.nodeIndex === segment.nodeIndex &&
             props.bookmarkTarget?.tableRowIndex === undefined
           children.push(
@@ -582,6 +600,8 @@ export default defineComponent({
               numberingLabel: paragraphNumberingLabel(segment.nodeIndex),
               suppressSpacingBefore: spacingSuppression.before,
               suppressSpacingAfter: spacingSuppression.after,
+              mergeBorderTop,
+              mergeBorderBottom,
               autoSpacingBeforePx: autoSpacing.beforePx,
               autoSpacingAfterPx: autoSpacing.afterPx,
               defaultTabStopPx,

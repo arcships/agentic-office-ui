@@ -7,6 +7,7 @@ import type {
   FormFieldRunNode,
   NumberingDefinitionSet,
   ParagraphNode,
+  TextRunBorderStyle,
   TextRunNode
 } from "../../engine/types";
 import {
@@ -133,6 +134,32 @@ export function cssFontFamily(
   return [...tokens, genericFamily].join(", ");
 }
 
+/**
+ * Stable comparison key for a visible OOXML run border (`w:bdr`).
+ *
+ * Consecutive runs with identical signatures merge into one border box
+ * (ECMA-376 Part 1 §17.3.2.4).
+ */
+export function runBorderStyleSignature(
+  border: TextRunBorderStyle | undefined
+): string | undefined {
+  if (!border) {
+    return undefined;
+  }
+  const borderType = normalizeBorderType(border.type);
+  const borderMapping = ooxmlBorderTypeToCss(borderType);
+  if (!borderMapping || borderMapping.style === "none") {
+    return undefined;
+  }
+  const widthPx = ooxmlBorderWidthPx(border);
+  const color = (border.color ?? "").trim().toLowerCase();
+  const spacePt =
+    Number.isFinite(border.spacePt) && (border.spacePt as number) >= 0
+      ? Math.max(0, Math.round(border.spacePt as number))
+      : 0;
+  return `${borderMapping.style}|${widthPx}|${color}|${spacePt}`;
+}
+
 export function runStyleToCss(
   style?: TextRunNode["style"],
   documentTheme: DocxDocumentTheme = "light",
@@ -203,13 +230,16 @@ export function runStyleToCss(
       : undefined;
   const borderWidthPx =
     borderStyle && style?.runBorder
-      ? Math.max(1, ooxmlBorderWidthPx(style.runBorder))
+      ? ooxmlBorderWidthPx(style.runBorder)
       : undefined;
   const borderPaddingPt =
     Number.isFinite(style?.runBorder?.spacePt) &&
     (style?.runBorder?.spacePt as number) >= 0
       ? Math.max(0, Math.round(style?.runBorder?.spacePt as number))
       : undefined;
+  const hasCharacterScale =
+    Number.isFinite(style?.characterScalePercent) &&
+    (style?.characterScalePercent as number) !== 100;
 
   return {
     fontWeight: style?.bold ? 700 : undefined,
@@ -270,24 +300,18 @@ export function runStyleToCss(
         }`
       : undefined,
     verticalAlign,
-    display:
-      borderStyle ||
-      (Number.isFinite(style?.characterScalePercent) &&
-        (style?.characterScalePercent as number) !== 100)
-        ? "inline-block"
-        : undefined,
-    transform:
-      Number.isFinite(style?.characterScalePercent) &&
-      (style?.characterScalePercent as number) !== 100
-        ? `scaleX(${Number(
-            ((style?.characterScalePercent as number) / 100).toFixed(3)
-          )})`
-        : undefined,
-    transformOrigin:
-      Number.isFinite(style?.characterScalePercent) &&
-      (style?.characterScalePercent as number) !== 100
-        ? "left center"
-        : undefined,
+    // Keep bordered runs inline so multi-word runs wrap naturally with
+    // `box-decoration-break: clone` and never inherit a paragraph's hanging
+    // `text-indent`. Only scaled runs need `inline-block` for `scaleX()`, and
+    // they reset `textIndent: 0` so negative list indents are not re-applied.
+    display: hasCharacterScale ? "inline-block" : undefined,
+    textIndent: hasCharacterScale ? 0 : undefined,
+    transform: hasCharacterScale
+      ? `scaleX(${Number(
+          ((style?.characterScalePercent as number) / 100).toFixed(3)
+        )})`
+      : undefined,
+    transformOrigin: hasCharacterScale ? "left center" : undefined,
     borderStyle,
     borderWidth: borderWidthPx ? `${borderWidthPx}px` : undefined,
     borderColor: borderStyle

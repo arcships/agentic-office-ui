@@ -341,3 +341,76 @@ test("demo.docx paragraph hosts match the reference text layout", async () => {
   const betweenGroups = await styleOf(6);
   assert.equal(betweenGroups.style.marginBottom, "13px");
 });
+
+test("bordered runs stay inline, merge across adjacent runs/scripts, and merge consecutive paragraph borders", async () => {
+  const runBorder = { type: "single", sizeEighthPt: 2, color: "#e2e8f0", spacePt: 0 };
+  const pBorder = { type: "single", sizeEighthPt: 2, color: "#e2e8f0", spacePt: 0 };
+  const paragraph = {
+    type: "paragraph",
+    style: {
+      indent: { leftTwips: 720, hangingTwips: 360 },
+      borders: {
+        top: pBorder,
+        right: pBorder,
+        bottom: pBorder,
+        left: pBorder,
+        between: { type: "dashed", sizeEighthPt: 4, color: "#cbd5e1", spacePt: 1 },
+      },
+    },
+    children: [
+      {
+        type: "text",
+        text: "姓名",
+        style: { bold: true, fontFamily: "Arial", fontFamilyEastAsia: "SimSun", runBorder },
+      },
+      {
+        type: "text",
+        text: "：Agentic AI 后训练",
+        style: { fontFamily: "Arial", fontFamilyEastAsia: "SimSun", runBorder },
+      },
+      {
+        type: "text",
+        text: "\t",
+        style: { fontFamily: "Arial" },
+      },
+      {
+        type: "text",
+        text: "中文 Link",
+        link: "https://example.com",
+        style: { fontFamily: "Arial", fontFamilyEastAsia: "SimSun", runBorder },
+      },
+    ],
+  };
+
+  const mounted = await mount(DocxParagraphHost, {
+    paragraph,
+    paragraphIndex: 0,
+    numberingLabel: { text: "•", alignment: "left", style: { bold: true } },
+    mergeBorderTop: true,
+    mergeBorderBottom: true,
+  });
+  try {
+    const host = walk(mounted.root).find(
+      (candidate) => candidate.props?.["data-testid"] === "editor-paragraph",
+    );
+    assert.ok(host, "paragraph host should render");
+    // Top border is suppressed when merged with the preceding paragraph; bottom
+    // falls back to `between` when merged with the following paragraph.
+    assert.equal(host.props.style.borderTop, undefined);
+    assert.match(String(host.props.style.borderBottom), /dashed/);
+
+    const html = String(host.props.innerHTML ?? "");
+    // Bordered text spans stay inline (never `display:inline-block`), while the
+    // tab spacer resets `text-indent:0` so it never inherits `-24px`.
+    assert.doesNotMatch(html, /display:inline-block;[^"]*border-style:solid/);
+    assert.match(html, /border-right-style:none/);
+    assert.match(html, /border-left-style:none/);
+    assert.match(html, /display:inline-block;[^"]*text-indent:0/);
+    // Hyperlink script spans inside `<a ...>` do not duplicate the link border.
+    const linkInnerMatch = html.match(/<a\b[^>]*>([\s\S]*?)<\/a>/);
+    assert.ok(linkInnerMatch, "hyperlink should render");
+    assert.doesNotMatch(linkInnerMatch[1], /border-style:/);
+  } finally {
+    mounted.app.unmount();
+  }
+});
