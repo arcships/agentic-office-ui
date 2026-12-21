@@ -3770,3 +3770,19 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 新 PASS：Confirmatory_Affidavit（pageHit 100）
 - 剩余 15：nthu_article(29.0%), issue26050501, issue202605, TestIssue91, 20260318_issue, 13_IEEE_Style_Paper, table-structures, issues66, CCU_article, Class News, TestIssue61, TestIssue90, review-comments, docx-fields-controls, review-threads
 - 已提交 BASELINE.md
+### 第 313 轮：13_IEEE_Style_Paper 行级定位 — 标题前 spacing 偏差
+
+- 33/33 行全配对（line-level 对齐完美）
+- Word：所有标题 gap（baseline→baseline）= 55.0 一致（Abstract/1. Intro/2. Related/3. Exp）
+- 我们：70.2 / 83.2 / 70.2 / 70.2 → 系统 +15，Intro 额外 +13
+- 样式：Heading1 spacing before=480tw(32px) after=0 line=276 auto；正文 Normal 段 after=200tw(13.3px) line=276
+- DOM 显示：Abstract marginTop 32、前段(作者) marginBottom 13；gap 70.2 包含 17(行高)+13+32 等成分
+- 每行另有 −0.6px 小漂移（行高差），累积到 References 被挤到 p2（Word 在 p1）→ pageHit 87.9%
+- 下一步：搞清 Word 为何 gap 55（不含前段 after 13？+ 其它）及 Intro 多 13 的来源
+### 第 314 轮：13_IEEE 行级修复（slice 高度双计 + 行高不取整）→ 全量仍 25/15
+
+- 修 1：DocxParagraphHost 的 lineRange 分支在 coversWholeParagraph（整段）时不再套 slice 高度/裁剪样式（原 height=行数×行高+marginBottom 双计 13）→ Intro 前 dy −13 ✓
+- 修 2：line-height.ts 中 wordSingleLineHeightPx × resolvedAutoMultiple 不再 Math.round → 10pt TNR 1.15 行 17→17.26（Word 17.6；仍差 −0.34/行）
+  - 试过把 paragraphBaseFontSizePx 的 13.333→13 取整也去掉（→17.70），但破坏 2 个单测（docx-core 132→133、line-metrics customVerticalMetrics）→ 已回退该部分
+- Word 实验（13_IEEE）：Heading1 before 480→0/240/960 的 gap： 36.5/39.0/55.0/87.1 → 拟合 gap=23+before；我们 base 38.2 vs Word 23 → 仍有 +15.2 的 base 差未解（含 after 13.3 后仍差 ~1.9?）
+- 全量仍 25 PASS / 15 FAIL（13_IEEE 87.9% 未翻）；单测 115/116
