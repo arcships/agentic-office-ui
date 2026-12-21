@@ -3739,3 +3739,12 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 验证：Confirmatory_Affidavit 段落 line2 尾 "hereto mar" + line3 "ked as" 连续 ✓
 - 余：该 case 的断行差仍在（Word 行1 止于 "I have"，我们 DOM 到 "been issued"；canvas 测 Arial 15px w2=616 > 602 应断——DOM 却塞下 → 待查 DOM 可用宽/字体）；另 DOM 存在词中断行（hereto mar|ked）
 - 单测不受影响（工具改动）；已提交
+### 第 309 轮：lineRectsOf sameLine 零高空格修复（行文本与 Word 完全一致）；Confirmatory 剩余=浮动 textbox 标题
+
+- dev server 需重启：vite --port 5173 --host 127.0.0.1（默认只绑 IPv6 localhost → 127.0.0.1 不通）
+- 发现 DOM 行切分其实是对的（line1 止于 "I have" 与 Word 一致）→ 之前「断行更满」是新 lineRectsOf 的 bug：sameLine 把零高度空格当同线 → 二分跨行合并
+- 修复：sameLine 遇 height<=0 回退 rectAt(idx-1)；重 capture 后 3 行文本与 Word 完全一致 ✓；compare-lines paired 19→25/30
+- Confirmatory_Affidavit 剩余差异：
+  - Word-only "CONFIRMATORYAFFIDAVIT" (y144)：node0 是浮动 textbox（behindDoc, alt "Text Box 4", textBox yes, svg data uri）→ Word PDF 有文字，我们 viewer innerText 无 → capture artifact
+  - 整页 dy −54~−76：Word 前 3 块占 ~120px（96→216）vs 我们 44（快照 blk0 15, blk1 16, blk2 13）→ 疑似 Word 的浮动 textbox 锚点段保留了高度（textbox 高 57.3）
+- 已提交（capture-viewer sameLine fix）

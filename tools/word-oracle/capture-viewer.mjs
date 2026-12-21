@@ -153,8 +153,12 @@ async function scanPages({ settle, timeout }) {
         const first = rectAt(pos);
         const lineTop = first.height > 0 ? first.top : null;
         const sameLine = (idx) => {
-          const r = rectAt(idx);
-          if (r.height <= 0) return true;
+          // A collapsed/space char can report a zero-height rect; fall back to
+          // the previous char rather than treating it as part of this line
+          // (treating it as same-line jumped over line breaks mid-span).
+          let r = rectAt(idx);
+          if (r.height <= 0) r = rectAt(Math.max(0, idx - 1));
+          if (r.height <= 0) return false;
           if (lineTop === null) return r.top <= first.top + 1.5;
           return r.top <= lineTop + 1.5;
         };
