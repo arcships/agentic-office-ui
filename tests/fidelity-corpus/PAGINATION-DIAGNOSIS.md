@@ -3786,3 +3786,52 @@ column-break nodes in sec26: 363,365,368,371,372,375
   - 试过把 paragraphBaseFontSizePx 的 13.333→13 取整也去掉（→17.70），但破坏 2 个单测（docx-core 132→133、line-metrics customVerticalMetrics）→ 已回退该部分
 - Word 实验（13_IEEE）：Heading1 before 480→0/240/960 的 gap： 36.5/39.0/55.0/87.1 → 拟合 gap=23+before；我们 base 38.2 vs Word 23 → 仍有 +15.2 的 base 差未解（含 after 13.3 后仍差 ~1.9?）
 - 全量仍 25 PASS / 15 FAIL（13_IEEE 87.9% 未翻）；单测 115/116
+### 第 315 轮：13_IEEE — Word 实测（before/after 实验）
+
+- before 实验：0→36.5 / 240→39.0 / 480→55.0 / 960→87.1 → 拟合 gap = 23 + before(px)
+- after 实验：docDefaults 的 spacing after=200→0 后 gap 仍 55.0（未变）
+- 但 Word 正文段 pitch 17.6 = 10pt TNR ×1.15（276 line 生效）→ 同一 docDefaults 的 after 200 似未生效
+- 我们 base 38.2（含 after 13.3）vs Word 23 → 若不计 after 则 24.9 vs 23（+1.9）
+  → 推测：Word 对 docDefaults 的 after 200 实际不施加（至少该文档/该 compat 配置），我们施加了 → 每段 +13.3 累积
+- 待验证：是否 Word 的 docDefaults after 只在某些情况（compat/compatSetting）才生效；或 docDefaults 的 spacing 被 Normal 覆盖语义不同
+### 第 316 轮：13_IEEE heading 行高核对
+
+- Abstract heading：14pt Calibri（theme major 是 Calibri 而非 Cambria）；estimate lineH 26.82（19×1.2273×1.15）
+- 我们 heading→body：baseline≈18.8 vs Word 20.8（−2）
+- 我们 body→body pitch 17 vs Word 17.6（−0.6）
+- 我们 heading-before gap 70.2 vs Word 55（+15.2）→ 是唯一大偏差项；组成里 after 13.3 + before 32 都含
+- Word 拟合 gap=23+before（before 480→32）→ Word base 23 vs 我们 38.2
+- 尚未解：base 差 15.2 具体从哪来（下一步可试：Word 对 heading after=0 时是否仍加 prev 的 after 13.3 —— 我们加了）
+### 第 317 轮：13_IEEE — **Word 相邻段间距 = max(前段 after, 后段 before)** 不是相加
+
+- 证据（Heading1 before 变量实验 gap，after=200tw=13.3px 固定）：
+  before 0→36.5, 160→36.5, 240(16px)→39.0, 480(32)→55.0, 960(64)→87.1
+  → 全部 = 23 + max(13.3, before) ✓✓
+- after0 实验：body→body 31.1→17.6（after 生效）但 heading gap 55 不变 → 印证 max 语义
+- 我们当前模型：after + before 相加（38.2 + 32 = 70.2 vs Word 55）→ 多 15.2 = after 13.3 + 1.9
+- 待办（下一步）：实现段间 spacing = max(prev after, next before)（注意可能影响很多现有 case，需要全量验证）；实现点：paragraph 高度估计的 before/after 与 segmenter 的 consumed
+### 第 318 轮：证实 Word 段间距 = max(prev after, next before)（通用，非 heading 特例）
+
+- 对照实验：给正文段 "Traditional approaches…" 加 <w:spacing w:before="300"/>（20px）
+  → Word gap 37.8 = 17.6 + 20.2 = 17.6 + max(13.3, 20) ✓（add 应为 50.9）
+- 结合 heading 实验（before 0/160/240/480/960 → 36.5/36.5/39/55/87.1）→ 全部吻合 max 规则
+- **实现思路**：effective before = max(0, before − prevAfter)（等效于 max 合并）
+  - 需要改：segmenter 的 rawNodeHeightPx 扣掉 min(before, prevAfter)；resolveParagraphConsumedHeightPx 的 before 也要用 effective before
+  - DOM 侧：CSS margin 未 collapse（目前 45=13+32 说明 add）→ 需要 equally 调整（e.g. paragraphStyle marginTop 用 effective before）
+- 全量验证必需（影响所有段间距）
+### 第 319 轮：实现 max-spacing 后发现与既有 golden 冲突 → 回退
+
+- 再次确认 Word=max：demo.docx 的 heading gap 59.8 = 27.7 + 32（body pitch 27.7 + before 480tw=32）✓ 同 13_IEEE
+- 实现（segmenter effective before + DocxPageBody/DocxParagraphHost marginTop collapse）后单测 112/116：
+  - docx-pagination-fidelity.test.mjs:81 「OOXML paragraph spacing is additive」断言失败（初版写的假设）
+  - docx-pagination-runtime.test.mjs:417 demo.docx 14→13 页（录制 14）
+  - docx-pagination-measure-loop.test.mjs:239 legal-contract 15→14
+- 说明我们的其它估计（行高等）本来偏低，靠 add 的过量 padding 巧合补齐 → 直接上 max 会欠账
+- 已 git checkout 回退 3 文件；单测恢复 115/116
+- 下一步：若要启 max，需要同时校准行高等其它项（或先查 demo 少页的原因）
+### 第 320 轮：issues66 行级调查
+
+- 刷新 viewer + compare-lines：20/33 paired（onlyWord 13 / onlyOurs 9）——中文表格单元格文本被 Word 合并为一行，匹配噪声大
+- dy：title 0.5 → 第2行 −2.1 → 第3行 −19.4（跳 −17）→ … → −80 → 页 1 内容逐行变短
+- model：node2 是 11 行表，heightTwips [454×3,159,368,367,454×5]，rules 全空（同 issue202605 的 trHeight 无 hRule 类问题）
+- 下一步：此类 trHeight 值（454tw=30.3px 等）是否被 Word 采纳（对比 Word PDF 行间距）、以及之前 issue202605 的 trHeight 实验
