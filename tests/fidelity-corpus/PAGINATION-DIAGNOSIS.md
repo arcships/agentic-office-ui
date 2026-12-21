@@ -3748,3 +3748,19 @@ column-break nodes in sec26: 363,365,368,371,372,375
   - Word-only "CONFIRMATORYAFFIDAVIT" (y144)：node0 是浮动 textbox（behindDoc, alt "Text Box 4", textBox yes, svg data uri）→ Word PDF 有文字，我们 viewer innerText 无 → capture artifact
   - 整页 dy −54~−76：Word 前 3 块占 ~120px（96→216）vs 我们 44（快照 blk0 15, blk1 16, blk2 13）→ 疑似 Word 的浮动 textbox 锚点段保留了高度（textbox 高 57.3）
 - 已提交（capture-viewer sameLine fix）
+### 第 310 轮：Confirmatory_Affidavit — Word 对 topAndBottom textbox 的锚点段保留高度（+60）
+
+- 实验：完整 docx 删除 textbox 的 mc:AlternateContent → Word PDF "I,theundersigned," 从 216 → 156（差 60）→ 证明 Word 锚点段为 topAndBottom 浮动 textbox 留了高度（textbox h 57.3）
+- node0 的 floating: wrapType topAndBottom, behindDocument true, syntheticTextBox true, h 57.3
+- 我们 estimateWrappedFloatingImageFootprintPx：shouldRenderWrappedFloatingImage 对 syntheticTextBox 直接 false → footprint 0
+- 试验（已改）：estimate 允许 topAndBottom syntheticTextBox → snapshot blk0 15→57 ✓
+- 但 DOM capture 的 "I,theundersigned" y 仍 146（没动）→ measured feedback 把段高又压回 15（DOM 里 textbox 绝对定位不占 offsetHeight）→ 还需让 anchor 段的 DOM 高度/测量也含 textbox 高度
+- 待办：给 anchor 段落 host 设 min-height（或 measured 用估计值）→ 再验证 pageHit
+### 第 311 轮：Confirmatory_Affidavit — topAndBottom textbox 锚点段高度（line+box）→ PASS
+
+- 确认：Word 锚点段高 = lineHeight(15) + textbox(57.3) ≈ 72（实测 baseline 216 吻合）
+- 实现：
+  - line-height-table.ts estimateWrappedFloatingImageFootprintPx：允许 syntheticTextBox + wrapType topAndBottom 的 footprint（图像高 + lineHeightPx + dist）
+  - DocxParagraphHost.vue：此类锚点段落 minHeight = textbox 高 + lineHeight（避免 measured feedback 把 57 压回 15）
+- 结果：Confirmatory_Affidavit pageHit 100%、dy p1 5.33 / p2 7.77 → **PASS**
+- 单测 115/116；提交

@@ -385,6 +385,35 @@ const paragraphStyle = computed<Record<string, any>>(() => {
   // no line box (height collapses to ~font-size). Word still gives every
   // paragraph a first line of full line height (issue202605 empty rows).
   resolved.minHeight = resolved.lineHeight
+  // Word grows a top-and-bottom wrapped text box's anchor paragraph to the box
+  // height (Confirmatory_Affidavit: +57px). We draw synthetic text boxes as an
+  // absolute overlay, so the DOM box would stay one line tall and the measured
+  // feedback would undo the estimate — pin the anchor paragraph min-height.
+  let floatingAnchorHeightPx = 0
+  for (const child of props.paragraph.children ?? []) {
+    if (child.type !== "image") continue
+    const image = child as {
+      syntheticTextBox?: boolean
+      heightPx?: number
+      floating?: { wrapType?: string }
+    }
+    if (
+      image.syntheticTextBox &&
+      image.floating?.wrapType === "topAndBottom" &&
+      Number.isFinite(image.heightPx) &&
+      (image.heightPx as number) > floatingAnchorHeightPx
+    ) {
+      floatingAnchorHeightPx = image.heightPx as number
+    }
+  }
+  if (floatingAnchorHeightPx > 0) {
+    // Word keeps the paragraph's own line under the box: anchor = line + box.
+    const anchorHeightPx = floatingAnchorHeightPx + paragraphLineHeightPx
+    const currentMinHeightPx = Number.parseFloat(String(resolved.minHeight ?? "0"))
+    if (!(currentMinHeightPx >= anchorHeightPx)) {
+      resolved.minHeight = `${anchorHeightPx.toFixed(2)}px`
+    }
+  }
   // A floating image that outlives this paragraph is cleared by pushing the next
   // paragraph below it; the paragraph's own spacing-before still applies.
   const wrapClearanceTopPx = Math.max(0, Math.round(props.wrapClearanceTopPx ?? 0))

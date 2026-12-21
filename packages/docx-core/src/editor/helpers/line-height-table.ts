@@ -79,9 +79,15 @@ import { estimateTableHeightPx } from "./line-height-table-extra";
 
 function estimateWrappedFloatingImageFootprintPx(
   paragraph: ParagraphNode,
-  image: import("../../engine/types").ImageRunNode
+  image: import("../../engine/types").ImageRunNode,
+  lineHeightPx?: number
 ): number {
-  if (!shouldRenderWrappedFloatingImage(image)) {
+  // A "top and bottom" wrapped text box still takes vertical flow space in
+  // Word even though our renderer draws synthetic text boxes as an overlay
+  // (Confirmatory_Affidavit: anchor paragraph grows to the box height, +60px).
+  const isTopBottomSyntheticTextBox =
+    image.syntheticTextBox === true && image.floating?.wrapType === "topAndBottom";
+  if (!isTopBottomSyntheticTextBox && !shouldRenderWrappedFloatingImage(image)) {
     return 0;
   }
 
@@ -115,7 +121,8 @@ function estimateWrappedFloatingImageFootprintPx(
   const flowOffsetPx = isImageOnlyAnchorParagraph ? 0 : verticalOffsetPx
   return Math.max(
     MIN_PARAGRAPH_LINE_HEIGHT_PX,
-    imageHeightPx + distTPx + distBPx + flowOffsetPx
+    imageHeightPx + distTPx + distBPx + flowOffsetPx +
+      (isTopBottomSyntheticTextBox ? Math.max(0, lineHeightPx ?? 0) : 0)
   );
 }
 
@@ -195,7 +202,7 @@ export function estimateParagraphHeightPx(
       }
       return Math.max(
         largest,
-        estimateWrappedFloatingImageFootprintPx(paragraph, child)
+        estimateWrappedFloatingImageFootprintPx(paragraph, child, lineHeightPx)
       );
     },
     0
