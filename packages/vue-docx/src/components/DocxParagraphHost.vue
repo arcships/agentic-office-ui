@@ -436,6 +436,7 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     const marginBottomPx = Number.parseFloat(String(resolved.marginBottom ?? ""))
     const keepsTopSpacing = startLineIndex === 0
     const keepsBottomSpacing = endLineIndex >= lineRange.totalLineCount
+    const coversWholeParagraph = keepsTopSpacing && keepsBottomSpacing
     const topSpacingPx = keepsTopSpacing && Number.isFinite(marginTopPx)
       ? marginTopPx
       : 0
@@ -446,13 +447,19 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     // the slot, then clip everything after the slice. Editable slices use
     // `clip` rather than `hidden`: a scroll container would let focus scroll
     // the full paragraph inside the fragment and reveal the wrong lines.
-    resolved.marginTop = `${topSpacingPx - startLineIndex * lineHeightPx}px`
-    resolved.marginBottom = `${bottomSpacingPx}px`
-    resolved.height = `${Math.max(
-      lineHeightPx,
-      sliceLineCount * lineHeightPx + topSpacingPx + bottomSpacingPx
-    )}px`
-    resolved.overflow = props.editable ? "clip" : "hidden"
+    if (!coversWholeParagraph) {
+      // Slice only. A full-range lineRange is just the split path's way of
+      // emitting an ordinary paragraph: applying the slice height formula there
+      // double-counts the bottom spacing (13.1_IEEE: height 68+13 while
+      // margin-bottom 13 also stayed).
+      resolved.marginTop = `${topSpacingPx - startLineIndex * lineHeightPx}px`
+      resolved.marginBottom = `${bottomSpacingPx}px`
+      resolved.height = `${Math.max(
+        lineHeightPx,
+        sliceLineCount * lineHeightPx + topSpacingPx + bottomSpacingPx
+      )}px`
+      resolved.overflow = props.editable ? "clip" : "hidden"
+    }
     const repair = repairWindow.value
     if (repair) {
       resolved.height = repair.style.height
