@@ -3844,3 +3844,10 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - demo.docx：14→13 页；调查发现 Word 的 14 = 12 内容页 + **2 空页**（2 个 `<w:p><w:r><w:br w:type="page"/></w:r></w:p>` 纯分页符段在 Word 里会产生空页；我们的引擎不产生空页）
 - 结论：max 语义本身对（多处实证），但我们其它估计整体偏小 → 直接启用会「太紧」→ 需先校准行高等估计后才可启用（一次性大改，非本轮可完成）
 - 已回退 3 文件 + 恢复 BASELINE（25 PASS / 15 FAIL，单测 115/116）
+### 第 322 轮：A 方案的进一步尝试（max + TNR 1.15 + baseFont 不取整）→ 仍 24/16 → 回退
+
+- 再试：max + TNR em 1.1544→1.15 + paragraphBaseFontSizePx 不取整（10pt=13.333px）
+- 13_IEEE lineH 17.26 → 17.63（Word 17.6 ✓）
+- 但单测 6 失败（含 docx-core:1046、line-metrics:524 等），且全量仍 24 PASS / 16 FAIL（13_IEEE pages −1 93.9%、14_Thesis_Chapter −1 不变）
+- 进一步看 13_IEEE 快照：pages 1（Word 2）；Abstract block h=45.5（=26.82 + effectiveBefore 18.7）vs Word gap 55 → 我们仍差 ~9.5 → max 的分解模型还不完整
+- 已回退全部 4 文件 + BASELINE（25 PASS / 15 FAIL，单测 115/116）
