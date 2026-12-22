@@ -3863,3 +3863,11 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - golden 单测按 A 更新：fidelity:81 additive→max（[[0,1,2]]）；measure-loop:239 legal-contract 15→14（= Word 记录）
 - 单测 114/116：剩 demo 417（13 vs 14 —— Word 的 14 含 2 个 break-only 段空页，待实现空页语义）+ 已知 381
 - Word 实测：heading lineH 26.24（我们 26.82 略高，不影响）
+### 第 324 轮：14_Thesis_Chapter pages −1（max+bold 后回归）
+
+- Word 3 页 / 我们 2 页；pageHit 94.74%，仅 2 段错页（3.4 Experimental Setup + 其后段：Word p2，我们 p1）
+- p1 dy 在 heading 处两次跳 +11.5（3.1 Research Methodology、3.1.1 Data Collection）→ 我们的 heading gap 比 Word 大 ~11.5
+  - Word 3.1 gap 41.5（175.5−134）vs 我们 ~52.9
+  - 该 heading before 200tw=13.3 与 prev after 13.3 相同（max=13.3）→ 差应在 heading 行/基线部分
+- 我们 snapshot p1 底 867（余 93）却塞了 3.4 块（19 h24 + before13.3 + 20 h77 = 114?）… 实际 snapshot p1 止于 blk18；DOM viewer 把 3.4 放到 p1 944/970（measured 反馈再分页）
+- 待跟进：heading lineH（23.99）与 Word heading 行高的实测（需两行 heading 探针，像 13_IEEE 那样）
