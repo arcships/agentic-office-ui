@@ -3871,3 +3871,17 @@ column-break nodes in sec26: 363,365,368,371,372,375
   - 该 heading before 200tw=13.3 与 prev after 13.3 相同（max=13.3）→ 差应在 heading 行/基线部分
 - 我们 snapshot p1 底 867（余 93）却塞了 3.4 块（19 h24 + before13.3 + 20 h77 = 114?）… 实际 snapshot p1 止于 blk18；DOM viewer 把 3.4 放到 p1 944/970（measured 反馈再分页）
 - 待跟进：heading lineH（23.99）与 Word heading 行高的实测（需两行 heading 探针，像 13_IEEE 那样）
+### 第 325 轮：14_Thesis_Chapter heading 行高实测 = 24.32（我们 23.99）
+
+- 两行 heading 探针（3.1 Research Methodology + <w:br/> More Heading）→ Word pitch 24.32
+- 我们 estimate 23.99（差 −0.33）→ 不是 +11.5 gap 的来源
+- 按 block 模型：prev after 13.3 + heading line 23.99 ≈ 37.3（Word 的 41.5 也基本吻合）→ +11.5 的 goto 需另找（measured/DOM 路径 or 其它段）
+- 状态：25 PASS / 15 FAIL；单测 114/116
+### 第 326 轮：补回 DOM collapse（round 323 漏打）→ 24/16 反而变差 → 再回退
+
+- 发现 round 323 只 re-apply 了 segmenter 的 max 改动，DocxPageBody / DocxParagraphHost 的 DOM collapse 漏了（viewer 里 marginTop 仍 13px → 14_Thesis p1 dy +30.9）
+- 补上后：14_Thesis p1 dy 30.9→4.94 ✓；但 DOM measured 反馈把它重排成 1 页（snapshot 2 页 = Word）
+- 全量（snapshot collapse + DOM collapse + bold）：24 PASS / 16 FAIL → 13_IEEE 又回 pages −1 (93.9%)、TestIssue91 回 80.8%
+- 所以目前最佳是 round 323 的「半状态」（snapshot 有 collapse、DOM 无 + bold）：25 PASS / 15 FAIL
+- 已回退 DOM collapse 两文件 + BASELINE；单测 114/116
+- 注意：capture-viewer 默认 baseUrl=localhost:5173，而 vite 现绑 127.0.0.1 → 跑 capture 需加 --base-url http://127.0.0.1:5173
