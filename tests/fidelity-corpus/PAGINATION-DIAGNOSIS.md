@@ -3851,3 +3851,15 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 但单测 6 失败（含 docx-core:1046、line-metrics:524 等），且全量仍 24 PASS / 16 FAIL（13_IEEE pages −1 93.9%、14_Thesis_Chapter −1 不变）
 - 进一步看 13_IEEE 快照：pages 1（Word 2）；Abstract block h=45.5（=26.82 + effectiveBefore 18.7）vs Word gap 55 → 我们仍差 ~9.5 → max 的分解模型还不完整
 - 已回退全部 4 文件 + BASELINE（25 PASS / 15 FAIL，单测 115/116）
+### 第 323 轮：启用 max-spacing + bold advances → 25 PASS / 15 FAIL（13_IEEE PASS）
+
+- 用户选 A 后继续。关键新发现：13_IEEE 的 title 是 **24pt TNR bold**；GDI advance 表只有 regular → 宽 573.2 < 576 → 我们算 1 行，Word 折 2 行（3 行总）
+- 修复：生成 TNR bold（timesbd.ttf 1466 条）+ Calibri bold（calibrib.ttf 1468 条）advance 表 → gdiAdvanceWidthPx 加 bold 参数 → measureTextWidthPx 传 style.bold
+  → title 宽 601.8 → lineCount 3 ✓ → 13_IEEE max 快照 2 页 = Word ✓
+- 全量（max + bold）：**25 PASS / 15 FAIL**
+  - 13_IEEE_Style_Paper → **PASS** ✓
+  - TestIssue91 pageHit 从 82.7→(pass) 只余 paragraphs 1
+  - 新回归：14_Thesis_Chapter pages −1（94.7% pageHit）
+- golden 单测按 A 更新：fidelity:81 additive→max（[[0,1,2]]）；measure-loop:239 legal-contract 15→14（= Word 记录）
+- 单测 114/116：剩 demo 417（13 vs 14 —— Word 的 14 含 2 个 break-only 段空页，待实现空页语义）+ 已知 381
+- Word 实测：heading lineH 26.24（我们 26.82 略高，不影响）

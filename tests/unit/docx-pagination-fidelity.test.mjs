@@ -78,7 +78,7 @@ function tableRow(index, style) {
   };
 }
 
-test("OOXML paragraph spacing is additive instead of being collapsed", () => {
+test("OOXML paragraph spacing merges as max(prev after, before), not additive", () => {
   const model = docModel([
     paragraph("one", {
       style: { spacing: { beforeTwips: 150, afterTwips: 300 } },
@@ -101,11 +101,12 @@ test("OOXML paragraph spacing is additive instead of being collapsed", () => {
     { allowParagraphLineSplitting: false },
   );
 
-  // Old max()-style collapsing made each paragraph 40 px, so all three fit on
-  // one 120 px page. Word keeps both spacing values: only two fit.
+  // Word merges adjacent spacing as max(after, before) (13_IEEE/demo probes):
+  // the gap is 20 px, so each paragraph is 10 + 20 + (20-20)= 40 px effective and
+  // all three fit on one 120 px page.
   assert.deepEqual(
     pages.map((page) => page.map((segment) => segment.nodeIndex)),
-    [[0, 1], [2]],
+    [[0, 1, 2]],
   );
   assert.equal(core.resolveParagraphConsumedHeightPx(50, 10, false), 50);
   assert.equal(core.resolveParagraphConsumedHeightPx(50, 10, true), 40);

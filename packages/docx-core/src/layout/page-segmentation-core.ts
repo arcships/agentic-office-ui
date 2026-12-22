@@ -644,6 +644,21 @@ export function buildDocumentPageNodeSegments(
           rawNodeHeightPx - paragraphAfterSpacingPx(node, layoutDefaults)
         );
       }
+      // Word merges adjacent paragraph spacing as max(prev after, this before).
+      const rawBeforeSpacingPx = paragraphBeforeSpacingPx(node, layoutDefaults);
+      const previousAfterSpacingPx =
+        previousSpacingNode?.type === "paragraph"
+          ? paragraphAfterSpacingPx(previousSpacingNode, layoutDefaults)
+          : 0;
+      const effectiveBeforeSpacingPx = contextualSuppressBefore
+        ? 0
+        : Math.max(0, rawBeforeSpacingPx - Math.max(0, previousAfterSpacingPx));
+      if (!contextualSuppressBefore && effectiveBeforeSpacingPx < rawBeforeSpacingPx) {
+        rawNodeHeightPx = Math.max(
+          1,
+          rawNodeHeightPx - (rawBeforeSpacingPx - effectiveBeforeSpacingPx)
+        );
+      }
       if ((globalThis as any).__PAG_DEBUG__ && nodeIndex < 8) {
         console.log(
           "[pe] idx=" + nodeIndex +
@@ -685,7 +700,7 @@ export function buildDocumentPageNodeSegments(
       const atPageTop = pageConsumedHeightPx <= 0;
       const consumedNodeHeightPx = resolveParagraphConsumedHeightPx(
         rawNodeHeightPx,
-        paragraphBeforeSpacingPx(node, layoutDefaults),
+        effectiveBeforeSpacingPx,
         atPageTop
       );
       const paragraphLineHeightPx = Math.max(
@@ -1065,7 +1080,7 @@ export function buildDocumentPageNodeSegments(
       pageConsumedHeightPx +=
         resolveParagraphConsumedHeightPx(
           rawNodeHeightPx,
-          paragraphBeforeSpacingPx(node, layoutDefaults),
+          effectiveBeforeSpacingPx,
           pageConsumedHeightPx <= 0
         ) /
         Math.max(1, Math.round(nodeMetrics.pageContentHeightMultiplier ?? 1));

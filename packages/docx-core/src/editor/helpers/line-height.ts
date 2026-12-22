@@ -442,7 +442,7 @@ export function measureTextWidthPx(
   const gdiFamily = resolveDocxScriptFontFamily(style, "ascii");
   const gdiSize = style?.fontSizePt;
   if (gdiFamily && gdiSize) {
-    const gdiWidth = gdiAdvanceWidthPx(gdiFamily, gdiSize, text);
+    const gdiWidth = gdiAdvanceWidthPx(gdiFamily, gdiSize, text, style?.bold === true);
     if (gdiWidth !== undefined) return gdiWidth;
   }
 

@@ -270,7 +270,7 @@ test("documentPageCount is a soft target: legal-contract stays at its Word-recor
   );
 
   const result = runFixtureLoop(model, options, model.metadata.documentPageCount);
-  assert.equal(result.pageCount, 15, "the rendered page count (+1 from browser-vs-Word TNR advance, round 240-N)");
+  assert.equal(result.pageCount, 14, "the rendered page count now matches Word\u0027s recorded 14 (max spacing + TNR advances)");
   assert.equal(result.targetPageCount, 1);
   assert.equal(result.targetReached, false);
   assert.equal(result.converged, true);
