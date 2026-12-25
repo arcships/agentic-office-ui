@@ -72,6 +72,7 @@ const coreBehaviorFiles = [
   "tests/unit/demo-host-layout.test.mjs",
   "tests/unit/office-interaction.test.mjs",
   "tests/unit/office-interaction-objects.test.mjs",
+  "tests/unit/office-editable-session.test.mjs",
   "tests/unit/docx-object-index.test.mjs",
   "tests/unit/xlsx-object-index.test.mjs",
   "tests/unit/pdf-object-index.test.mjs",
