@@ -7,8 +7,24 @@ export interface DeterministicLineBoxOptions {
   lineHeightPx: number;
   /** Optional micro horizontal scaleX clamp when a fallback font overflows. */
   scaleX?: number;
+  /** Emit `white-space:nowrap` when each part represents one laid-out line. */
+  whiteSpaceNowrap?: boolean;
   /** True when the paragraph contains features that require browser wrapping. */
   skipLineBoxWrap?: boolean;
+}
+
+export interface DeterministicLaidOutLine {
+  /** HTML content for this single laid-out line. */
+  html: string;
+  /** Exact height of this line box in CSS pixels. */
+  heightPx: number;
+  /** Optional baseline / ascent offset in CSS pixels. */
+  ascentPx?: number;
+  /** Optional justification word-spacing adjustment in CSS pixels. */
+  wordSpacingPx?: number;
+  /** Optional measured width vs available line budget for fallback scaleX clamp. */
+  measuredWidthPx?: number;
+  budgetWidthPx?: number;
 }
 
 /**
@@ -98,17 +114,62 @@ export function wrapHtmlInDeterministicLineBoxes(
     options.scaleX >= 0.9
       ? `;transform:scaleX(${options.scaleX.toFixed(4)});transform-origin:left top`
       : "";
+  const nowrapCss = options.whiteSpaceNowrap ? ";white-space:nowrap" : "";
 
   const splitParts = splitTopLevelLineBreaks(html);
   if (!splitParts) {
-    return `<div class="docx-line" data-docx-line-index="0" style="min-height:${lineHeightPx}px;line-height:${lineHeightPx}px${scaleClamp}">${html}</div>`;
+    return `<div class="docx-line" data-docx-line-index="0" style="min-height:${lineHeightPx}px;line-height:${lineHeightPx}px${nowrapCss}${scaleClamp}">${html}</div>`;
   }
 
   return splitParts
     .map(
       (part, index) =>
-        `<div class="docx-line" data-docx-line-index="${index}" style="min-height:${lineHeightPx}px;line-height:${lineHeightPx}px${scaleClamp}">${part}</div>`
+        `<div class="docx-line" data-docx-line-index="${index}" style="min-height:${lineHeightPx}px;line-height:${lineHeightPx}px${nowrapCss}${scaleClamp}">${part}</div>`
     )
+    .join("");
+}
+
+/**
+ * Render an explicit sequence of single-source laid-out lines into fixed-height
+ * `<div class="docx-line">` boxes with `white-space:nowrap`, optional
+ * justification `word-spacing`, and micro `scaleX` clamping only when a
+ * fallback font exceeds its line width budget.
+ */
+export function renderDeterministicLineBoxesFromLines(
+  lines: readonly DeterministicLaidOutLine[],
+  options?: { minScale?: number }
+): string {
+  if (!lines.length) {
+    return "";
+  }
+  const minScale = options?.minScale ?? 0.94;
+  return lines
+    .map((line, index) => {
+      const heightPx = Number(
+        Math.max(1, Number.isFinite(line.heightPx) ? line.heightPx : 16).toFixed(2)
+      );
+      const scale =
+        line.measuredWidthPx !== undefined && line.budgetWidthPx !== undefined
+          ? computeFallbackScaleXClamp(line.measuredWidthPx, line.budgetWidthPx, minScale)
+          : 1;
+      const parts = [
+        `height:${heightPx}px`,
+        `line-height:${heightPx}px`,
+        "white-space:nowrap",
+      ];
+      if (
+        line.wordSpacingPx !== undefined &&
+        Number.isFinite(line.wordSpacingPx) &&
+        Math.abs(line.wordSpacingPx) > 0.01
+      ) {
+        parts.push(`word-spacing:${line.wordSpacingPx.toFixed(2)}px`);
+      }
+      if (scale < 0.999) {
+        parts.push(`transform:scaleX(${scale.toFixed(4)})`);
+        parts.push("transform-origin:left top");
+      }
+      return `<div class="docx-line" data-docx-line-index="${index}" style="${parts.join(";")}">${line.html}</div>`;
+    })
     .join("");
 }
 

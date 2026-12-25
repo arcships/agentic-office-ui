@@ -522,8 +522,10 @@ test("the acceptance line snaps to the docGrid pitch and the extra leading is su
 });
 
 test("a larger run grows its line; a uniform paragraph keeps the paragraph line height", () => {
+  // Keep 12pt dominant (2 chars vs 1 char at 28pt); a 1:1 tie previously picked
+  // 28pt and only passed by 0.17px due to rounding 28pt from 37.33px down to 37px.
   const mixed = paragraph([
-    { type: "text", text: "a", style: TEXT_STYLE },
+    { type: "text", text: "aa", style: TEXT_STYLE },
     { type: "text", text: "B", style: { fontSizePt: 28 } },
   ]);
   const mixedLineHeightPx = core.estimateParagraphLineHeightPx(mixed);

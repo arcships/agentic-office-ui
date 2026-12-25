@@ -26,6 +26,7 @@ import {
 } from "../../packages/docx-core/dist/index.js";
 import {
   wrapHtmlInDeterministicLineBoxes,
+  renderDeterministicLineBoxesFromLines,
   htmlHasAutonomousLayout,
   computeFallbackScaleXClamp,
 } from "../../packages/vue-docx/src/render/paragraph-lines.ts";
@@ -349,4 +350,22 @@ test("cross-run right tab leaders stay on one line instead of wrapping trailing 
     ],
   };
   assert.equal(paragraphLineCountWithinWidth(tocRow, 698), 1);
+});
+
+test("renderDeterministicLineBoxesFromLines emits nowrap, word-spacing, and scaleX clamp", () => {
+  const html = renderDeterministicLineBoxesFromLines([
+    {
+      html: `<span data-docx-text-start="0" data-docx-text-end="5">Hello</span>`,
+      heightPx: 18,
+      wordSpacingPx: 1.5,
+      measuredWidthPx: 105,
+      budgetWidthPx: 100,
+    },
+  ]);
+  assert.match(html, /class="docx-line"/);
+  assert.match(html, /height:18px/);
+  assert.match(html, /white-space:nowrap/);
+  assert.match(html, /word-spacing:1\.50px/);
+  assert.match(html, /transform:scaleX\(0\.9524\)/);
+  assert.match(html, /data-docx-text-start="0"/);
 });

@@ -1051,12 +1051,12 @@ test("DOCX layout snapshot inherits header/footer pagination reserves", () => {
   );
   const snapshot = core.buildLayoutSnapshot(model, furnitureLayoutOptions);
   const firstBlock = snapshot.pages[0].blocks[0];
-  // Four 16px Calibri lines (Windows GDI OS/2 usWinAscent+usWinDescent = 16.28px,
-  // matching Word's 1.2273em Calibri line; previously 15px under the 1.15em fallback).
-  assert.equal(firstBlock.framePx.y, 136);
+  // Four unrounded 10pt Calibri lines (13.3333 * 1.2273 = 16.36px -> 4 lines = 65px;
+  // 48 + 24 + 65 = 137, leaving 871px body height).
+  assert.equal(firstBlock.framePx.y, 137);
   const resolved = core.resolveDocumentForLayout(model, furnitureLayoutOptions);
-  assert.equal(resolved.layout.contentBoxPx.y, 136);
-  assert.equal(resolved.layout.contentBoxPx.height, 872);
+  assert.equal(resolved.layout.contentBoxPx.y, 137);
+  assert.equal(resolved.layout.contentBoxPx.height, 871);
 
   const baseline = core.buildLayoutSnapshot(
     furnitureModel(),

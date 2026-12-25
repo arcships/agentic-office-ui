@@ -7,9 +7,11 @@ export { renderParagraphRuns, type ParagraphRunRenderOptions, type NoteMarkerLab
 export { renderStaticHtml } from "./static-html"
 export {
   wrapHtmlInDeterministicLineBoxes,
+  renderDeterministicLineBoxesFromLines,
   htmlHasAutonomousLayout,
   computeFallbackScaleXClamp,
   type DeterministicLineBoxOptions,
+  type DeterministicLaidOutLine,
 } from "./paragraph-lines"
 
 // Sub-module exports for advanced consumers

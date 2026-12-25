@@ -147,9 +147,14 @@ export function paragraphLineHeightCss(
   // the natural line in; combining both keeps the rendered pitch equal to the
   // paginated one for every multiple, not just single spacing.
   const baseFontPx = paragraphBaseFontSizePx(paragraph)
+  const firstStyle = firstRunStyle(paragraph)
+  const exactBaseFontPx =
+    Number.isFinite(firstStyle?.fontSizePt) && (firstStyle?.fontSizePt as number) > 0
+      ? ((firstStyle?.fontSizePt as number) * 96) / 72
+      : baseFontPx
   const estimatedPx = estimateParagraphLineHeightPx(paragraph)
   const naturalPx = paragraphNaturalLineHeightPx(paragraph) * autoMultiple
-  return Number((Math.max(estimatedPx, naturalPx) / baseFontPx).toFixed(3))
+  return Number((Math.max(estimatedPx, naturalPx) / exactBaseFontPx).toFixed(3))
 }
 
 /**

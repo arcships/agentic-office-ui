@@ -602,13 +602,18 @@ const displayHtml = computed(() => {
 
   const result = Array.isArray(vnodes) ? vnodes : [vnodes]
   const rawHtml = result.map((v) => renderStaticHtml(v)).join("")
-  if (props.editable || !props.deterministicLineBoxes || props.withinHeaderFooter) {
+  if (
+    props.editable ||
+    !props.deterministicLineBoxes ||
+    props.withinHeaderFooter ||
+    props.paragraphIndex < 0
+  ) {
     return rawHtml
   }
-  const lineHeightPx = estimateParagraphLineHeightPx(
-    props.paragraph,
-    props.docGridLinePitchPx
-  )
+  // Keep view-mode line-box height aligned with `paragraphStyle`'s CSS
+  // line-height (never apply docGrid snapping unless the host already does,
+  // and skip negative-index header/footer/footnote paragraphs).
+  const lineHeightPx = estimateParagraphLineHeightPx(props.paragraph)
   return wrapHtmlInDeterministicLineBoxes(rawHtml, {
     lineHeightPx,
   })
