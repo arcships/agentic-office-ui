@@ -167,6 +167,7 @@ const coreBehaviorFiles = [
   "tests/unit/pdf-page-layout.test.mjs",
   "tests/unit/pdf-reference-adapter.test.mjs",
   "tests/unit/pptx-core.test.mjs",
+  "tests/unit/pptx-editor-engine.test.mjs",
   "tests/unit/pptx-video-playback.test.mjs",
   "tests/unit/pptx-smartart-model.test.mjs",
   "tests/unit/pptx-smartart-render.test.mjs",
