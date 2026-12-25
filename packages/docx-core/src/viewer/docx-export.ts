@@ -8,7 +8,26 @@ import {
 } from "../resource-limits";
 import { isUiEnvironment } from "./runtime-environment";
 import { isOpenDocumentModel, OPEN_DOCUMENT_VIEW_ONLY_REASON } from "./open-document";
+import {
+  exportDocxBytePreserving,
+  exportDocxBytePreservingDetailed,
+} from "../agent/byte-preserving-export";
+import type {
+  DocxBytePreservingExportOptions,
+  DocxBytePreservingExportResult,
+  DocxExportStrategy,
+} from "../agent/types";
 import type { WorkerWasmSource } from "./wasm-source";
+
+export {
+  exportDocxBytePreserving,
+  exportDocxBytePreservingDetailed,
+};
+export type {
+  DocxBytePreservingExportOptions,
+  DocxBytePreservingExportResult,
+  DocxExportStrategy,
+};
 
 export type DocxExportErrorCode =
   | "ABORTED"
@@ -66,6 +85,8 @@ export interface DocxExportOptions {
   /** A worker-transferable WASM source shared by the caller and Worker. */
   wasmSource?: WorkerWasmSource;
   limits?: DocxRuntimeLimits;
+  /** Optional byte-preserving splice configuration when original `.docx` bytes are available. */
+  bytePreserving?: Omit<DocxBytePreservingExportOptions, "basePackage">;
   onProgress?: (progress: DocxExportProgress) => void;
 }
 
@@ -247,6 +268,23 @@ export async function exportDocxBuffer(
   const limits = resolveDocxRuntimeLimits(options.limits);
   if (options.signal?.aborted) {
     throw createAbortError();
+  }
+
+  if (options.bytePreserving?.baseBytes && !options.bytePreserving.forceFullSerialize) {
+    reportProgress(options, "starting", 0);
+    const result = await exportDocxBytePreservingDetailed(model, {
+      ...options.bytePreserving,
+      basePackage,
+    });
+    if (options.signal?.aborted) {
+      throw createAbortError();
+    }
+    reportProgress(options, "finalizing", 90);
+    reportProgress(options, "completed", 100);
+    return result.bytes.buffer.slice(
+      result.bytes.byteOffset,
+      result.bytes.byteOffset + result.bytes.byteLength,
+    ) as ArrayBuffer;
   }
 
   if (typeof Worker === "undefined" && options.workerFactory === undefined) {
