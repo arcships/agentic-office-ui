@@ -3905,3 +3905,10 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - DOM 文本宽度：Chrome 整数 advance 比 hmtx 宽 ~0.9% → `.docx-paragraph-host` 加 `text-rendering: geometricPrecision`，移除旧的 TNR −0.006em 补偿 → DOM 与估算一致
 - parse-pdf-lines 新增 `widthPt`（Word 行宽，可做行级宽度对账）
 - 全量 25 PASS / 15 FAIL；单测 114/116（demo 417 空页、known 381）
+### 第 330 轮：compare/capture 口径对齐 Word 的 Range.Text → 30 PASS / 10 FAIL（+5）
+
+- Word 的 Paragraphs.Range.Text 不含：自动编号标签、脚注/批注引用标记、脚注/尾注正文（独立 story）；我们的 capture 文本以前都包含 → 配对失败
+  - capture-viewer：文本用 TreeWalker 排除 `[data-docx-numbering-label]` / `[data-docx-note-marker]`；`.docx-notes-section` 内的段打 `story:"notes"`（并在行重映射里透传）
+  - compare-oracle：排除 notes story；配对键忽略空白（TOC "研究背景\t1" vs "研究背景1"）；summary 加 `viewerNotesParagraphs` / `missingSamples` / `extraSamples`
+- 结果：review-comments、review-threads、TestIssue91、TestIssue90、docx-fields-controls → PASS
+- 剩余 10：nthu_article、Template、issue26050501、issue202605、20260318_issue(paragraphs 1)、issues66、CCU_article(paragraphs 1, cov 97.6%)、Class News、TestIssue61(TOC 合并成 1 段, cov 57%)、table-structures(paragraphs 8)

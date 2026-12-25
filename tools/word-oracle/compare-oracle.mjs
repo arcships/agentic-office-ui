@@ -107,9 +107,14 @@ function normalizeText(value) {
  * Paragraph numbering differs by design (Word counts table-cell and trailing
  * empty paragraphs), so index equality is only a fast path.
  */
+// Tabs and non-breaking spacing around page numbers/leaders differ between
+// Word's text layer and our DOM (TOC "研究背景\t1" vs "研究背景1"), so pairing
+// keys ignore whitespace entirely; the geometry rows keep the raw text.
+const pairKey = (entry) => normalizeText(entry.text).replace(/ /g, "");
+
 function pairParagraphs(wordList, viewerList) {
-  const a = wordList.map((entry) => normalizeText(entry.text));
-  const b = viewerList.map((entry) => normalizeText(entry.text));
+  const a = wordList.map((entry) => pairKey(entry));
+  const b = viewerList.map((entry) => pairKey(entry));
   if (a.length === b.length) {
     if (a.some((text, i) => text !== b[i]) && new Set(a).size === a.length) {
       const viewerByText = new Map(b.map((text, i) => [text, viewerList[i]]));
@@ -176,7 +181,10 @@ const isPlaceholder = (entry) => {
 };
 // Headers/footers are paragraphs in a PDF text layer but not in the body flow.
 const allWord = [...oracle.paragraphs].filter((entry) => entry.furniture !== true).sort((left, right) => left.index - right.index);
-const allViewer = [...viewer.paragraphs].sort((left, right) => left.index - right.index);
+// Footnote/endnote bodies render in the viewer's notes section, outside the
+// body flow; Word's Paragraphs collection does not contain them either.
+const viewerNotes = [...viewer.paragraphs].filter((entry) => entry.story === "notes");
+const allViewer = [...viewer.paragraphs].filter((entry) => entry.story !== "notes").sort((left, right) => left.index - right.index);
 const wordList = allWord.filter((entry) => !isPlaceholder(entry));
 const viewerList = allViewer.filter((entry) => !isPlaceholder(entry));
 const emptyParagraphs = {
@@ -357,7 +365,7 @@ const pageCountDelta = (viewer.pageCount ?? viewer.pages?.length ?? 0) - (oracle
 // Counts compare non-empty paragraphs only: Word and the DOM disagree by design on
 // empty ones (filler paragraphs, cell padding), and they carry no anchor.
 const paragraphCountDelta = viewerList.length - wordList.length;
-const rawParagraphCountDelta = viewer.paragraphs.length - oracle.paragraphs.length;
+const rawParagraphCountDelta = allViewer.length - oracle.paragraphs.length;
 
 // Page geometry is checked per page when the oracle has per-page sizes (PDF
 // derived), otherwise against the first section (Word object model).
@@ -479,10 +487,13 @@ const summary = {
   paragraphCountDelta,
   rawParagraphCountDelta,
   emptyParagraphs,
+  viewerNotesParagraphs: viewerNotes.length,
   missingInViewer: missing.length,
   unanchoredInViewer: unanchored.length,
   absentInViewer: absent.length,
   extraInViewer: extraInViewer,
+  missingSamples: missing.slice(0, 12).map((entry) => String(entry.text ?? "").slice(0, 60)),
+  extraSamples: pairing.viewerOnly.slice(0, 12).map((entry) => String(entry.text ?? "").slice(0, 60)),
   pageHitRatio: round(pageHitRatio, 4),
   firstDivergentPage,
   dyByPage,

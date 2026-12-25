@@ -239,9 +239,21 @@ const collect = () => {
         // a gap that differs from Word is either a line-height or a spacing bug.
         const computed = getComputedStyle(host);
         const lineRects = lineRectsOf(host, rect);
+        // Word's Paragraphs.Range.Text carries neither auto-numbering labels
+        // nor note/comment reference marks (CCU TOC "1.1研究背景", review-comments
+        // "report\u0002"): skip those renderer-only spans when pairing text.
+        const textParts = [];
+        const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+        let textNode;
+        while ((textNode = walker.nextNode())) {
+          if (textNode.parentElement?.closest("[data-docx-numbering-label],[data-docx-note-marker]")) continue;
+          textParts.push(textNode.nodeValue ?? "");
+        }
+        const notesSection = host.closest(".docx-notes-section");
         paragraphs.push({
           sourceId: host.getAttribute("data-docx-source-id") || null,
-          text: (host.innerText || "").replace(/\s+/g, " ").trim(),
+          ...(notesSection ? { story: "notes" } : {}),
+          text: textParts.join("").replace(/\s+/g, " ").trim(),
           inTableCell: Boolean(host.closest("[data-docx-table-cell]")),
           lines: lineRects.length,
           lineRects,
@@ -408,6 +420,7 @@ const collect = () => {
         index: paragraphs.length + 1,
         pageIndex: page.pageIndex,
         text: row.text,
+        ...(row.story ? { story: row.story } : {}),
         inTableCell: Boolean(row.inTableCell),
         lines: row.lines ?? 0,
         lineRects: row.lineRects ?? [],
