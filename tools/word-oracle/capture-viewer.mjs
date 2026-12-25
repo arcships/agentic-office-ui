@@ -246,7 +246,7 @@ const collect = () => {
         const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
         let textNode;
         while ((textNode = walker.nextNode())) {
-          if (textNode.parentElement?.closest("[data-docx-numbering-label],[data-docx-note-marker]")) continue;
+          if (textNode.parentElement?.closest("[data-docx-numbering-label],[data-docx-note-marker],[data-docx-drawing-placeholder]")) continue;
           textParts.push(textNode.nodeValue ?? "");
         }
         const notesSection = host.closest(".docx-notes-section");

@@ -3912,3 +3912,10 @@ column-break nodes in sec26: 363,365,368,371,372,375
   - compare-oracle：排除 notes story；配对键忽略空白（TOC "研究背景\t1" vs "研究背景1"）；summary 加 `viewerNotesParagraphs` / `missingSamples` / `extraSamples`
 - 结果：review-comments、review-threads、TestIssue91、TestIssue90、docx-fields-controls → PASS
 - 剩余 10：nthu_article、Template、issue26050501、issue202605、20260318_issue(paragraphs 1)、issues66、CCU_article(paragraphs 1, cov 97.6%)、Class News、TestIssue61(TOC 合并成 1 段, cov 57%)、table-structures(paragraphs 8)
+### 第 331 轮：drawing 占位标签不进配对文本 → CCU_article PASS → 31 PASS / 9 FAIL
+
+- CCU 剩余差异是 `data-docx-drawing-placeholder` 的名称（"Group 35"）被当作文本；capture 排除该 span 后 paraΔ 0、cov 1、pageHit 99.5% → PASS
+- compare-oracle `missingSamples` 改为按索引取 oracle 文本（之前打印为空）
+- 20260318_issue："Title dddd…" 是绑定 coreProperties 的 sdt（Word 显示为空）；另有浮动表格落页顺序差（p3/p4）→ 深层
+- TestIssue61：TOC 由我们动态生成并渲染成 1 个 host（Word 为 6 段）→ 结构级（B 档）
+- 全量 31 PASS / 9 FAIL：nthu_article、Template、issue26050501、issue202605、20260318_issue、issues66、Class News、TestIssue61、table-structures

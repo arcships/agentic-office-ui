@@ -492,7 +492,7 @@ const summary = {
   unanchoredInViewer: unanchored.length,
   absentInViewer: absent.length,
   extraInViewer: extraInViewer,
-  missingSamples: missing.slice(0, 12).map((entry) => String(entry.text ?? "").slice(0, 60)),
+  missingSamples: missing.slice(0, 12).map((index) => String(wordList.find((entry) => entry.index === index)?.text ?? "").slice(0, 60)),
   extraSamples: pairing.viewerOnly.slice(0, 12).map((entry) => String(entry.text ?? "").slice(0, 60)),
   pageHitRatio: round(pageHitRatio, 4),
   firstDivergentPage,
