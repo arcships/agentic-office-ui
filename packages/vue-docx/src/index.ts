@@ -106,6 +106,12 @@ export type {
   DocxBlockHighlightsProps,
   DocxWordHighlightsProps,
 } from "./components/block-highlight-types"
+/** Custom blinking caret overlay positioned at `(x, y, height)` using `--office-*` tokens. */
+export { default as DocxCaretLayer } from "./components/DocxCaretLayer.vue"
+/** Multi-line selection highlight overlay mapped from character offsets or Pretext rects. */
+export { default as DocxSelectionLayer } from "./components/DocxSelectionLayer.vue"
+/** Hidden 1×1px IME textarea input surface paired with custom caret and selection overlays. */
+export { default as DocxCursorAgent } from "./components/DocxCursorAgent.vue"
 
 // ---- Render ----
 
@@ -166,6 +172,20 @@ export {
   isSupportedDocumentFileName,
   isWordFileName,
 } from "./composables/docx-file-types"
+export {
+  useDocxCursorAgent,
+  resolveDocxCaretRectFromDom,
+  resolveDocxCaretRectFromPretext,
+  resolveDocxDomPointForOffset,
+  resolveDocxSelectionRectsFromDom,
+  resolveDocxSelectionRectsFromPretext,
+  type DocxCaretRect,
+  type DocxCursorAgentApi,
+  type DocxCursorAgentOptions,
+  type DocxCursorCompositionState,
+  type DocxSelectionRect,
+} from "./composables/useDocxCursorAgent"
+export type { DocxInputSurface } from "./composables/docx-input-surface"
 export { useDocxEditor } from "./composables/useDocxEditor"
 export {
   useDocxAgentSession,

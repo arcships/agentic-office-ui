@@ -4,7 +4,7 @@
        never warns; the visible text moves into a child and the overlay
        textarea is teleported to `<body>`. -->
   <div
-    v-if="!mirrorInput"
+    v-if="!staticInput"
     ref="paragraphEl"
     class="docx-paragraph-host docx-viewer-paragraph"
     :class="paragraphClasses"
@@ -34,8 +34,8 @@
   <div
     v-else
     ref="paragraphEl"
-    class="docx-paragraph-host docx-viewer-paragraph docx-paragraph-host--mirror"
-    :class="paragraphClasses"
+    class="docx-paragraph-host docx-viewer-paragraph"
+    :class="[paragraphClasses, mirrorInput ? 'docx-paragraph-host--mirror' : 'docx-paragraph-host--cursor-agent']"
     :data-docx-paragraph-host="true"
     :data-docx-paragraph-node-index="paragraphIndex"
     :data-docx-source-id="sourceId"
@@ -121,6 +121,10 @@ import {
   beginDocxPointerSelection,
   domPointAtTextOffset,
 } from "../composables/docx-pointer-selection"
+import {
+  DOCX_INPUT_SURFACE_KEY,
+  type DocxInputSurface,
+} from "../composables/docx-input-surface"
 
 // ── Props ──────────────────────────────────────────────────────────
 const props = withDefaults(
@@ -135,7 +139,7 @@ const props = withDefaults(
      * overlay textarea (reference architecture); the default keeps the host
      * contenteditable.
      */
-    inputSurface?: "contenteditable" | "mirror"
+    inputSurface?: DocxInputSurface
     /** Page zoom factor; the teleported overlay re-measures when it changes. */
     zoomFactor?: number
     /**
@@ -261,11 +265,19 @@ const paragraphClasses = computed(() => ({
   "docx-paragraph-host--active": isActiveParagraph.value,
   "docx-paragraph-host--bookmark-target": props.bookmarkTarget,
 }))
+const injectedInputSurface = inject(DOCX_INPUT_SURFACE_KEY, undefined)
+const effectiveInputSurface = computed<DocxInputSurface>(() => {
+  if (props.inputSurface === "cursor-agent") return "cursor-agent"
+  if (injectedInputSurface === "cursor-agent" && !props.withinHeaderFooter) return "cursor-agent"
+  return props.inputSurface
+})
 const mirrorEl = ref<HTMLTextAreaElement | undefined>()
 const mirrorActive = computed(
   () => mirrorInput.value && props.mirrorOpen === true
 )
-const mirrorInput = computed(() => props.editable && props.inputSurface === "mirror")
+const mirrorInput = computed(() => props.editable && effectiveInputSurface.value === "mirror")
+const cursorAgentInput = computed(() => props.editable && effectiveInputSurface.value === "cursor-agent")
+const staticInput = computed(() => mirrorInput.value || cursorAgentInput.value)
 const mirrorValue = computed(() => paragraphText(displayParagraph.value))
 const mirrorDraftValue = computed(() => draftText.value ?? mirrorValue.value)
 // Absolute inside the paragraph (the reference textarea sits inside the
@@ -612,7 +624,7 @@ const displayHtml = computed(() => {
   const result = Array.isArray(vnodes) ? vnodes : [vnodes]
   const rawHtml = result.map((v) => renderStaticHtml(v)).join("")
   if (
-    props.editable ||
+    (props.editable && !cursorAgentInput.value) ||
     !props.deterministicLineBoxes ||
     props.withinHeaderFooter ||
     props.paragraphIndex < 0
@@ -1022,7 +1034,7 @@ function syncMirrorSelection(): void {
 }
 
 function onInput(_event: Event): void {
-  if (!props.editable || isComposing.value) return
+  if (!props.editable || isComposing.value || cursorAgentInput.value) return
   syncDraftFromDom()
   // Typing expands the range before the draft is committed; keep the caret's
   // pending run style until blur/export applies it to the inserted text.
@@ -1167,7 +1179,7 @@ function onKeydown(event: KeyboardEvent): void {
 }
 
 function onKeyup(_event: KeyboardEvent): void {
-  if (!props.editable) return
+  if (!props.editable || cursorAgentInput.value) return
   if (mirrorInput.value && mirrorActive.value) {
     // Only a diverged model (undo/redo/command) needs a re-seed; re-focusing
     // on every key release keeps the measurement loop repaginating.
@@ -1197,14 +1209,14 @@ function onClick(event: MouseEvent): void {
 }
 
 function onFocus(): void {
-  if (!props.editable) return
+  if (!props.editable || cursorAgentInput.value) return
   clearDraft()
   syncCurrentSelection()
   emit("focus", props.paragraphIndex)
 }
 
 function onBlur(): void {
-  if (!props.editable) return
+  if (!props.editable || cursorAgentInput.value) return
   syncDraftFromDom()
   commitDraft(true)
   // Blur closes the typing burst: the next edit is a new undo step.
