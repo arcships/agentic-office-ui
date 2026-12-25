@@ -1,0 +1,46 @@
+export {
+  XLSX_AGENT_TOOLS,
+  getXlsxAgentToolDefinition,
+  isXlsxAgentToolName,
+  validateXlsxAgentToolCall,
+} from "./tools";
+
+export {
+  boundingRangeForCells,
+  buildXlsxCellStyleInputFromArgs,
+  computeXlsxCellDiffs,
+  countRangeCells,
+  createXlsxAgentId,
+  expandRangeCells,
+  formatXlsxDiffPreview,
+  normalizeXlsxAgentCell,
+  normalizeXlsxAgentRange,
+  normalizeXlsxColorInput,
+  normalizeXlsxHexColor,
+} from "./helpers";
+
+export type {
+  OfficeAgentToolCall,
+  OfficeAgentToolCallResult,
+  OfficeAgentToolDefinition,
+  OfficeAgentToolParameterSchema,
+  OfficeAgentTransactionInput,
+  OfficeAgentTransactionResult,
+  OfficeEditApplyMode,
+  OfficeEditableSession,
+  OfficeEditableSessionState,
+  OfficeEditProposal,
+  OfficeExportBytesOptions,
+  OfficeProposalStatus,
+  OfficeSaveLocalOptions,
+  OfficeSaveLocalResult,
+  OfficeSaveMode,
+  XlsxAgentCellDiff,
+  XlsxAgentCellSnapshot,
+  XlsxAgentNormalizedCell,
+  XlsxAgentNormalizedRange,
+  XlsxAgentProposalMetadata,
+  XlsxAgentToolAdapter,
+  XlsxAgentToolName,
+  XlsxAgentToolValidationResult,
+} from "./types";

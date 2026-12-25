@@ -202,6 +202,17 @@
           :viewport-width="gridViewport.width"
           :viewport-height="gridViewport.height"
         />
+        <XlsxProposalOverlay
+          v-if="activeProposals.length > 0"
+          :controller="controller"
+          :proposals="activeProposals"
+          :scroll-left="gridViewport.scrollLeft"
+          :scroll-top="gridViewport.scrollTop"
+          :viewport-width="gridViewport.width"
+          :viewport-height="gridViewport.height"
+          @accept="onProposalAccept"
+          @reject="onProposalReject"
+        />
         <XlsxChartOverlay
           :controller="controller"
           @chart-context-menu="onChartContextMenu"
@@ -315,6 +326,9 @@ import { provideXlsxMessages } from "../i18n";
 import { localizeXlsxLoadError } from "../errors";
 import { nextXlsxDomId } from "./dom-ids";
 import type { XlsxGridRenderMode } from "./grid-dom";
+import XlsxProposalOverlay from "./XlsxProposalOverlay.vue";
+import type { OfficeEditProposal } from "@arcships/xlsx-core";
+import type { XlsxAgentSession } from "../composables/useXlsxAgentSession";
 
 const props = withDefaults(
   defineProps<{
@@ -411,6 +425,10 @@ const props = withDefaults(
      */
     documentLocale?: string;
     messages?: OfficeMessagesOverride;
+    /** Optional L1 Agent session for rendering pending proposal diff overlays. */
+    agentSession?: XlsxAgentSession | null;
+    /** Optional raw pending proposals list when not using `agentSession`. */
+    proposals?: readonly OfficeEditProposal[];
   }>(),
   {
     getCellStyle: null,
@@ -438,6 +456,8 @@ const props = withDefaults(
     locale: "en",
     documentLocale: undefined,
     messages: undefined,
+    agentSession: null,
+    proposals: undefined,
   }
 );
 
@@ -462,11 +482,28 @@ const emit = defineEmits<{
   "load-deferred": [payload: XlsxDeferredLoadPayload];
   "deferred-resumed": [payload: XlsxDeferredLoadPayload];
   "deferred-cancel": [payload: XlsxDeferredLoadPayload];
+  proposalAccept: [proposalId: string];
+  proposalReject: [proposalId: string];
 }>();
 
 type XlsxDeferredLoadPayload = { fileName: string; bytes: number };
 
 const effectiveReadOnly = computed(() => props.readOnly || props.controller.isEditingLocked === true || props.controller.readOnly);
+const activeProposals = computed<readonly OfficeEditProposal[]>(() =>
+  props.agentSession ? props.agentSession.pendingProposals.value : (props.proposals ?? []),
+);
+function onProposalAccept(proposalId: string) {
+  if (props.agentSession) {
+    props.agentSession.acceptProposal(proposalId);
+  }
+  emit("proposalAccept", proposalId);
+}
+function onProposalReject(proposalId: string) {
+  if (props.agentSession) {
+    props.agentSession.rejectProposal(proposalId);
+  }
+  emit("proposalReject", proposalId);
+}
 const m = provideXlsxMessages(() => props.locale, () => props.messages);
 
 // ── Drag-and-drop file import ──────────────────────────────────────

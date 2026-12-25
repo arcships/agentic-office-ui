@@ -4,13 +4,14 @@ import { fileURLToPath } from "node:url"
 
 export default defineConfig([
   {
-    entry: [
-      "src/index.ts",
-      "src/core.ts",
-      "src/runtime.ts",
-      "src/wasm-url.ts",
-      "src/xlsx-worker.ts",
-    ],
+    entry: {
+      index: "src/index.ts",
+      core: "src/core.ts",
+      agent: "src/agent/index.ts",
+      runtime: "src/runtime.ts",
+      "wasm-url": "src/wasm-url.ts",
+      "xlsx-worker": "src/xlsx-worker.ts",
+    },
     format: ["esm"],
     dts: { resolve: ["@arcships/duke-sheets-wasm"] },
     clean: true,

@@ -15,6 +15,40 @@ export type {
 } from "@arcships/office-interaction"
 
 export { useXlsxViewerController } from "./composables"
+export {
+  saveXlsxBytesToLocal,
+  useXlsxAgentSession,
+} from "./composables/useXlsxAgentSession"
+export type {
+  UseXlsxAgentSessionOptions,
+  XlsxAgentSession,
+} from "./composables/useXlsxAgentSession"
+export {
+  XLSX_AGENT_TOOLS,
+  validateXlsxAgentToolCall,
+} from "@arcships/xlsx-core"
+export type {
+  OfficeAgentToolCall,
+  OfficeAgentToolCallResult,
+  OfficeAgentToolDefinition,
+  OfficeAgentToolParameterSchema,
+  OfficeAgentTransactionInput,
+  OfficeAgentTransactionResult,
+  OfficeEditApplyMode,
+  OfficeEditableSession,
+  OfficeEditableSessionState,
+  OfficeEditProposal,
+  OfficeExportBytesOptions,
+  OfficeProposalStatus,
+  OfficeSaveLocalOptions,
+  OfficeSaveLocalResult,
+  OfficeSaveMode,
+  XlsxAgentCellDiff,
+  XlsxAgentCellSnapshot,
+  XlsxAgentProposalMetadata,
+  XlsxAgentToolName,
+} from "@arcships/xlsx-core"
+export { default as XlsxProposalOverlay } from "./components/XlsxProposalOverlay.vue"
 export type { XlsxGridRenderMode } from "./components/grid-dom"
 export { resolveChartAriaLabel } from "./render/chart-shared"
 export { localizeXlsxLoadError } from "./errors"
