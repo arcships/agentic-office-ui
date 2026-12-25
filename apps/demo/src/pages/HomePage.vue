@@ -49,6 +49,7 @@ const navItems = [
   { path: "/csv-viewer", title: "CSV Viewer", desc: "Parse CSV/TSV with BOM and UTF-16 support, search cells, zoom, upload and download", status: "Ready", statusClass: "ready" },
   { path: "/pptx-surface", title: "PPTX Surface", desc: "纵向或单页舞台：选择幻灯片文字、可见对象、组合或区域。", status: "Ready", statusClass: "ready" },
   { path: "/pptx-viewer", title: "PPTX Viewer", desc: "View PPTX with browse/present modes, playback and search", status: "Ready", statusClass: "ready" },
+  { path: "/pptx-editor", title: "PPTX Editor", desc: "Edit slides, shapes, tables, layout scripts and switch seamlessly to Present mode", status: "Ready", statusClass: "ready" },
   { path: "/pptx-headless", title: "PPTX 最小组合", desc: "组合文档、播放和舞台三个公开接口", status: "Ready", statusClass: "ready" },
   { path: "/pdf-surface", title: "PDF Surface", desc: "连续 PDF 页面：用字符几何选择文字，或引用页面与区域。", status: "Ready", statusClass: "ready" },
   { path: "/pdf-viewer", title: "PDF Viewer", desc: "View PDF with zoom, search, and thumbnails", status: "Ready", statusClass: "ready" },

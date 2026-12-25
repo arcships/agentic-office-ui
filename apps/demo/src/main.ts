@@ -28,6 +28,7 @@ const router = createRouter({
     { path: "/csv-viewer", component: () => import("./pages/CsvViewerPage.vue") },
     { path: "/pptx-surface", component: () => import("./pages/PptxSurfacePage.vue") },
     { path: "/pptx-viewer", component: () => import("./pages/PptxViewerPage.vue") },
+    { path: "/pptx-editor", component: () => import("./pages/PptxEditorPage.vue") },
     { path: "/pptx-headless", component: () => import("./pages/PptxHeadlessPage.vue") },
     { path: "/pdf-surface", component: () => import("./pages/PdfSurfacePage.vue") },
     { path: "/pdf-viewer", component: () => import("./pages/PdfViewerPage.vue") },
