@@ -126,6 +126,8 @@ import {
   resolveDataValidationListOptions
 } from "./validation";
 import { toXlsxLoadError } from "@arcships/xlsx-core";
+import { registerXlsxControllerAgentHooks } from "./agent-internal";
+import { rebuildWorkbookFromBytes } from "./workbook-rebuild";
 
 type DeferredWorkbookLoad = {
   buffer: ArrayBuffer;
@@ -1738,7 +1740,7 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
   // ═══════════════════════════════════════════════════════════════════
   // Return composed controller
   // ═══════════════════════════════════════════════════════════════════
-  return {
+  const controller: XlsxViewerController = {
     get activeCell() { return activeCell.value; },
     get activeCellAddress() { return activeCellAddress.value; },
     get activeSheet() { return activeSheet.value; },
@@ -2008,4 +2010,78 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
     zoomOut: navigationDomain.zoomOut,
     get zoomScale() { return zoomScale.value; }
   };
+
+  registerXlsxControllerAgentHooks(controller, {
+    createSavedWorkbookBytes(reportSanitizationWarning = false) {
+      if (!workbook.value) {
+        throw new Error("No workbook is currently loaded.");
+      }
+      return createSavedWorkbookBytes(workbook.value, reportSanitizationWarning);
+    },
+    getWorkbook() {
+      return workbook.value;
+    },
+    getImageAssets() {
+      return imageAssetsRef.value;
+    },
+    getChartAssets() {
+      return chartAssetsRef.value;
+    },
+    recalculateInPlace() {
+      if (!workbook.value) {
+        return { calculated: false, safeToRefresh: false, skipReason: "no-workbook" };
+      }
+      const outcome = recalculateWorkbookSafely(workbook.value);
+      if (outcome.calculated) {
+        resumeAutoCalculate();
+      }
+      return {
+        calculated: outcome.calculated,
+        safeToRefresh: outcome.safeToRefresh,
+        skipReason: calculationStatus.value?.reason ?? null,
+      };
+    },
+    refreshWorkbookState() {
+      if (workbook.value) {
+        refreshWorkbookState(workbook.value);
+      }
+    },
+    restoreWorkbookFromBytes(bytes, restoreOptions) {
+      const rebuild = rebuildWorkbookFromBytes(ctx, bytes);
+      if (!rebuild) {
+        return false;
+      }
+      noteCalculationResult({
+        calculated: rebuild.calculation.calculated,
+        skipReason: rebuild.calculation.skipReason,
+      });
+      if (rebuild.calculation.calculated) {
+        resumeAutoCalculate();
+      }
+      setImageAssets(rebuild.imageAssets);
+      replaceWorkbook(rebuild.workbook);
+      sheets.value = rebuild.sheets;
+      setChartAssets(rebuild.chartAssets);
+      if (
+        typeof restoreOptions?.activeSheetIndex === "number"
+        && restoreOptions.activeSheetIndex >= 0
+        && restoreOptions.activeSheetIndex < rebuild.sheets.length
+      ) {
+        switchToSheet(restoreOptions.activeSheetIndex);
+      }
+      revision.value = revision.value + 1;
+      return true;
+    },
+    getSheetByIndex(sheetIndex) {
+      return sheets.value[sheetIndex] ?? null;
+    },
+    bumpRevision() {
+      revision.value = revision.value + 1;
+    },
+    getDocumentId() {
+      return displayFileName.value || "xlsx-workbook";
+    },
+  });
+
+  return controller;
 }
