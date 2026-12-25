@@ -3885,3 +3885,12 @@ column-break nodes in sec26: 363,365,368,371,372,375
 - 所以目前最佳是 round 323 的「半状态」（snapshot 有 collapse、DOM 无 + bold）：25 PASS / 15 FAIL
 - 已回退 DOM collapse 两文件 + BASELINE；单测 114/116
 - 注意：capture-viewer 默认 baseUrl=localhost:5173，而 vite 现绑 127.0.0.1 → 跑 capture 需加 --base-url http://127.0.0.1:5173
+### 第 327 轮：max() 间距「只 collapse 一次」的一致实现 → 25 PASS / 15 FAIL（13_IEEE 对齐 dy≈1.5）
+
+- 根因：DOM 已把 margin-top 收窄（32→19），measured 高度（46）已含合并；segmenter 又减 13.3 → 32.7 → 预算少算 → 13_IEEE 的 [4][5] 误留 p1
+- 实现：
+  - DocxPageBody：margin-top 减 `min(prev after, before)`；page-lead 回加 effective before（而非完整 before）
+  - DocxParagraphHost：prop `spacingBeforeCollapsePx` → margin-top 收窄
+  - pagination-layout `mergedInterParagraphSpacingPx`：measured 高度回加 DOM 已合并的部分 → segmenter 再 collapse → 恰好一次
+- 结果：13_IEEE 2 页 = Word、pageHit 100%、dy p1 1.56 / p2 0.87（行级 ±2）；全量 25 PASS / 15 FAIL；单测 114/116
+- 14_Thesis_Chapter 仍 pages −1：行级显示表格内每行比 Word 高 ~1.3px、表后 +11；DOM 表 131 / measured 行和 120 / 估算 108 / Word ~112 → 表格 cell 行高（padding/line-height）偏大；且快照块框用估算行高（108）而预算用 measured（120）→ 框与预算不一致（待修）

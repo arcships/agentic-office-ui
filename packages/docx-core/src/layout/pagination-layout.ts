@@ -56,6 +56,7 @@ import { paragraphLastRenderedPageBreakLineIndex } from "../editor/helpers/pagin
 import { paragraphHasVisibleText } from "../editor/helpers/paragraph-geometry";
 import { paragraphIsStructuralSectionBreakSpacer } from "../editor/helpers/paragraph-tracked";
 import { paragraphHasExplicitColumnBreak } from "../editor/helpers/paragraph-tracked";
+import { paragraphsSuppressInterParagraphSpacing } from "../editor/helpers/paragraph-tracked";
 import { buildRenderColumnSegmentsForPageSection } from "../editor/helpers/pagination-plan-core";
 import { documentPageNodeSegmentsIdentityKey } from "../editor/helpers/pagination-plan-stabilize";
 import { parseSectionLayout } from "../viewer/section-layout";
@@ -333,6 +334,34 @@ export function resolvePaginationSectionGeometry(
   });
 }
 
+/**
+ * The part of a paragraph's space-before that the renderer merges into the
+ * previous paragraph's space-after (Word: gap = max(prev after, this
+ * before)). Mirrors DocxPageBody's `spacingBeforeCollapsePx` so a measured
+ * height can be reported back in the segmenter's uncollapsed convention.
+ */
+function mergedInterParagraphSpacingPx(
+  model: DocModel,
+  nodeIndex: number,
+  layoutDefaults?: DocumentLayoutDefaults
+): number {
+  const node = model.nodes[nodeIndex];
+  const previous = model.nodes[nodeIndex - 1];
+  if (!node || node.type !== "paragraph" || !previous || previous.type !== "paragraph") {
+    return 0;
+  }
+  if (paragraphsSuppressInterParagraphSpacing(previous, node)) {
+    return 0;
+  }
+  return Math.max(
+    0,
+    Math.min(
+      paragraphBeforeSpacingPx(node, layoutDefaults),
+      paragraphAfterSpacingPx(previous, layoutDefaults)
+    )
+  );
+}
+
 function createSegmentationCallbacks(
   model: DocModel,
   measuredParagraphHeightsPxByNodeIndex?: Record<number, number>
@@ -372,7 +401,17 @@ function createSegmentationCallbacks(
         // paragraph measured while clipped/partially laid out reports far less
         // than it needs, and feeding that back made long documents paginate
         // 30% shorter (see case 0012).
-        return Math.round(measuredHeightPx as number);
+        //
+        // The DOM already merged this paragraph's space-before with the previous
+        // paragraph's space-after (Word's max() rule, see DocxPageBody), so the
+        // measured height carries the merged gap. Re-add the merged part: the
+        // segmenter collapses raw heights itself, and must do so exactly once.
+        const nodeIndex = nodeIndexByParagraph.get(paragraph);
+        const mergedPx =
+          nodeIndex === undefined
+            ? 0
+            : mergedInterParagraphSpacingPx(model, nodeIndex, layoutDefaults);
+        return Math.round((measuredHeightPx as number) + mergedPx);
       }
     }
     return estimatePx;

@@ -143,6 +143,8 @@ const props = withDefaults(
     suppressSpacingAfter?: boolean
     /** Zero the space before this paragraph (same-list neighbours collapse it). */
     suppressSpacingBefore?: boolean
+    /** Amount to subtract from margin-top: Word gaps merge as max(prev after, before). */
+    spacingBeforeCollapsePx?: number
     /** Resolved `w:beforeAutospacing` gap in CSS pixels (0 when unused). */
     autoSpacingBeforePx?: number
     /** Resolved `w:afterAutospacing` gap in CSS pixels (0 when unused). */
@@ -372,6 +374,13 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     }),
     // Keep the shared paragraph typography (alignment/direction) too.
     ...paragraphTypographyStyle(props.paragraph.style),
+  }
+  const collapseBeforePx = props.spacingBeforeCollapsePx ?? 0
+  if (collapseBeforePx > 0) {
+    const resolvedMarginTopPx = Number.parseFloat(String(resolved.marginTop ?? ""))
+    if (Number.isFinite(resolvedMarginTopPx)) {
+      resolved.marginTop = `${Math.max(0, resolvedMarginTopPx - collapseBeforePx)}px`
+    }
   }
   // Word sizes every line from its calibrated font metrics and applies the
   // auto multiple linearly (round 228 calibration). The browser's `normal`
