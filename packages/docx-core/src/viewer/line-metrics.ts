@@ -19,6 +19,7 @@ import {
   FALLBACK_FONT_ASCENT_EM,
   FALLBACK_FONT_DESCENT_EM,
 } from "../engine/font-line-height";
+import { gdiFontVerticalMetricsPx } from "./gdi-advances";
 
 /**
  * Vertical metrics of one laid-out line box.
@@ -123,10 +124,23 @@ export function fontSizePxFromFont(font: string): number {
 
 function measureFontVerticalMetrics(font: string): FontVerticalMetrics {
   const fontSizePx = fontSizePxFromFont(font);
-  const fallback: FontVerticalMetrics = {
-    ascentPx: roundMetric(fontSizePx * FALLBACK_FONT_ASCENT_EM),
-    descentPx: roundMetric(fontSizePx * FALLBACK_FONT_DESCENT_EM),
-  };
+  const sizeMatch = /(\d+(?:\.\d+)?)px/.exec(font ?? "");
+  const familyStart = sizeMatch ? sizeMatch.index + sizeMatch[0].length : 0;
+  const family = (font ?? "").slice(familyStart).trim();
+  const isBold = /(?:^|\s)(?:700|800|900|bold)(?=\s|$)/i.test(font ?? "");
+  const isItalic = /(?:^|\s)italic(?=\s|$)/i.test(font ?? "");
+  const gdiMetrics = family
+    ? gdiFontVerticalMetricsPx(family, (fontSizePx * 72) / 96, isBold, isItalic)
+    : undefined;
+  const fallback: FontVerticalMetrics = gdiMetrics
+    ? {
+        ascentPx: roundMetric(gdiMetrics.ascentPx),
+        descentPx: roundMetric(gdiMetrics.descentPx + gdiMetrics.lineGapPx),
+      }
+    : {
+        ascentPx: roundMetric(fontSizePx * FALLBACK_FONT_ASCENT_EM),
+        descentPx: roundMetric(fontSizePx * FALLBACK_FONT_DESCENT_EM),
+      };
 
   const context = getMetricsContext();
   if (!context) {

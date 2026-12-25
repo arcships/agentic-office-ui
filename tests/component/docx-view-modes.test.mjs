@@ -105,8 +105,10 @@ test("DOCX spread mode renders two pages side by side with their own page number
 
   const root = viewerRoot(mounted.root);
   assert.equal(root.props["data-docx-view-mode"], "spread");
-  // 18 paragraphs per page at the Word-calibrated 15px line: 108 fill 6 pages.
-  assert.equal(root.props["data-docx-page-count"], 6, "108 paragraphs paginate onto 6 pages");
+  // 17 paragraphs per page at the calibrated 16px Calibri line (OS/2
+  // usWinAscent+usWinDescent = 16.28px, matching Word's 1.2273em; previously
+  // 18 per page at 15px under the 1.15em fallback): 108 fill 7 pages.
+  assert.equal(root.props["data-docx-page-count"], 7, "108 paragraphs paginate onto 7 pages");
 
   const wrappers = pageWrappers(root);
   assert.ok(wrappers.length >= 2, "the first spread mounts both of its pages");
@@ -139,7 +141,7 @@ test("DOCX spread mode renders two pages side by side with their own page number
   const spacer = spacerOf(root);
   assert.equal(
     parseFloat(spacer.props.style.height),
-    24 + 3 * (VIEWER_LAYOUT.pageHeight + 28),
+    24 + 4 * (VIEWER_LAYOUT.pageHeight + 28),
     "the scroll length counts spread rows, not pages",
   );
   assert.equal(

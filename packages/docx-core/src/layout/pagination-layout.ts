@@ -1105,6 +1105,12 @@ function samePageSegments(
           segment.tableRowRange?.startRowIndex &&
         candidate?.tableRowRange?.endRowIndex ===
           segment.tableRowRange?.endRowIndex &&
+        candidate?.tableRowSlice?.rowIndex ===
+          segment.tableRowSlice?.rowIndex &&
+        candidate?.tableRowSlice?.startOffsetPx ===
+          segment.tableRowSlice?.startOffsetPx &&
+        candidate?.tableRowSlice?.sliceHeightPx ===
+          segment.tableRowSlice?.sliceHeightPx &&
         candidate?.paragraphLineRange?.startLineIndex ===
           segment.paragraphLineRange?.startLineIndex &&
         candidate?.paragraphLineRange?.endLineIndex ===

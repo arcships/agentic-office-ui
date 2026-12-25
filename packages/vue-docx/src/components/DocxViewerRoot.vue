@@ -470,7 +470,7 @@ const measuredPageHeights = ref<Record<number, { heightPx: number; layoutKey: st
 // paragraph hosts; table rows come from table hosts; page content heights come
 // from the page body. A bounded convergence gate decides whether another pass
 // is allowed, and resets whenever the document/layout changes.
-const PAGINATION_MEASUREMENT_MAX_ITERATIONS = 3
+const PAGINATION_MEASUREMENT_MAX_ITERATIONS = 4
 const TABLE_SLICE_REPAIR_MAX_PASSES = 3
 let tableSliceRepairPasses = 0
 const PAGINATION_MEASUREMENT_TOLERANCE_PX = 1

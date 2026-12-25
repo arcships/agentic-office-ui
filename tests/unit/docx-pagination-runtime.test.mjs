@@ -325,7 +325,10 @@ test("a completed row continuation shares the page with a following intact row",
 });
 
 test("a footnote reserves page height and moves the page break", () => {
-  const longText = "The quick brown fox jumps over the lazy dog. ".repeat(41);
+  // Repeat 48x so three paragraphs fit inside 912px without the note reserve
+  // under calibrated Calibri GDI hmtx advances and spill onto page 2 with it
+  // (previously 41x under the wider 0.55em fallback advance heuristic).
+  const longText = "The quick brown fox jumps over the lazy dog. ".repeat(48);
   const model = modelWith(
     [
       {

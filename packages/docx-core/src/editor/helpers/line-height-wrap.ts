@@ -24,6 +24,17 @@ import {
 import {
   measurePretextPlainTextLineCount,
 } from "../../viewer/pretext-layout";
+import {
+  autoSpaceGapPx,
+  canBreakBetweenChars,
+  needsAutoSpaceBetween,
+  parseParagraphAutoSpaceFlags,
+  resolveTabStopAtX,
+  totalAutoSpaceGapPx,
+  type DocxTabAlignment,
+  type DocxTabLeader,
+  type ResolvedTabStopSpec,
+} from "../../viewer/cjk-line-rules";
 import { textMeasurementGeneration } from "../../viewer/text-measurement-generation";
 import {
   estimateParagraphLineHeightPx,
@@ -231,6 +242,42 @@ function estimateWrappedLineCountForParagraph(
   let lineCount = 1;
   let currentLineWidthPx = 0;
   let hasVisibleContent = false;
+  let previousChar = "";
+  const autoSpaceFlags = parseParagraphAutoSpaceFlags(paragraph.sourceXml);
+  // Only add inter-script spacing in the wrap estimator when the renderer also
+  // paints the same gap; otherwise estimator & DOM diverge on mixed CJK+Latin.
+  const applyAutoSpaceInEstimate = false;
+  const toTabStopSpecs = (originPx: number): ResolvedTabStopSpec[] => {
+    const specs: ResolvedTabStopSpec[] = [];
+    for (const stop of paragraph.style?.tabStops ?? []) {
+      const rawPosPx = twipsToSignedPixels(stop.positionTwips);
+      if (!Number.isFinite(rawPosPx)) continue;
+      const positionPx = (rawPosPx as number) - originPx;
+      const rawAlign: string | undefined = stop.alignment;
+      if (positionPx <= 0 && rawAlign !== "clear") continue;
+      const alignment: DocxTabAlignment =
+        rawAlign === "center" ||
+        rawAlign === "right" ||
+        rawAlign === "decimal" ||
+        rawAlign === "bar" ||
+        rawAlign === "clear"
+          ? rawAlign
+          : "left";
+      const rawLeader: string | undefined = stop.leader;
+      const leader: DocxTabLeader =
+        rawLeader === "dot" ||
+        rawLeader === "hyphen" ||
+        rawLeader === "underscore" ||
+        rawLeader === "middleDot" ||
+        rawLeader === "heavy"
+          ? rawLeader
+          : "none";
+      specs.push({ positionPx, alignment, leader });
+    }
+    return specs;
+  };
+  const tabStopSpecsBody = toTabStopSpecs(tabLeftPx);
+  const tabStopSpecsFirstLine = toTabStopSpecs(tabFirstOriginPx);
 
   // The first line keeps a hanging indent's extra room (minus any list marker
   // box); subsequent lines wrap within the regular indented width.
@@ -241,14 +288,27 @@ function estimateWrappedLineCountForParagraph(
     token: string,
     style: TextRunNode["style"] | FormFieldRunNode["style"] | undefined
   ): void => {
-    const tokenWidthPx = measureTextWidthPx(token, style, paragraphBaseFontPx);
+    const tokenFontPx =
+      Number.isFinite(style?.fontSizePt) && (style?.fontSizePt as number) > 0
+        ? ((style?.fontSizePt as number) * 96) / 72
+        : paragraphBaseFontPx;
+    const tokenWidthPx =
+      measureTextWidthPx(token, style, paragraphBaseFontPx) +
+      (applyAutoSpaceInEstimate
+        ? totalAutoSpaceGapPx(token, tokenFontPx, autoSpaceFlags, previousChar)
+        : 0);
     if (
       token.trim().length > 0 &&
       currentLineWidthPx > 0 &&
       currentLineWidthPx + tokenWidthPx > currentMaxLineWidthPx()
     ) {
-      lineCount += 1;
-      currentLineWidthPx = 0;
+      // Kinsoku: avoid starting the next line with forbidden closing punctuation.
+      const firstChar = Array.from(token)[0] ?? "";
+      if (canBreakBetweenChars(previousChar, firstChar)) {
+        lineCount += 1;
+        currentLineWidthPx = 0;
+        previousChar = "";
+      }
     }
 
     if (tokenWidthPx <= currentMaxLineWidthPx()) {
@@ -256,32 +316,42 @@ function estimateWrappedLineCountForParagraph(
         currentMaxLineWidthPx(),
         currentLineWidthPx + tokenWidthPx
       );
+      const chars = Array.from(token);
+      if (chars.length > 0) previousChar = chars[chars.length - 1] ?? previousChar;
       return;
     }
 
     for (const character of token) {
-      const characterWidthPx = measureTextWidthPx(
-        character,
-        style,
-        paragraphBaseFontPx
-      );
+      const gapPx =
+        applyAutoSpaceInEstimate &&
+        currentLineWidthPx > 0 &&
+        needsAutoSpaceBetween(previousChar, character, autoSpaceFlags)
+          ? autoSpaceGapPx(tokenFontPx)
+          : 0;
+      const characterWidthPx =
+        measureTextWidthPx(character, style, paragraphBaseFontPx) + gapPx;
       if (
         currentLineWidthPx > 0 &&
-        currentLineWidthPx + characterWidthPx > currentMaxLineWidthPx()
+        currentLineWidthPx + characterWidthPx > currentMaxLineWidthPx() &&
+        canBreakBetweenChars(previousChar, character)
       ) {
         lineCount += 1;
         currentLineWidthPx = 0;
+        previousChar = "";
       }
       currentLineWidthPx = Math.min(
         currentMaxLineWidthPx(),
         currentLineWidthPx + characterWidthPx
       );
+      previousChar = character;
     }
   };
 
   const commitToken = (
     token: string,
-    style: TextRunNode["style"] | FormFieldRunNode["style"] | undefined
+    style: TextRunNode["style"] | FormFieldRunNode["style"] | undefined,
+    followingTextWidthPx = 0,
+    decimalPrefixWidthPx?: number
   ): void => {
     if (token.length === 0 || token === "\r") {
       return;
@@ -291,62 +361,66 @@ function estimateWrappedLineCountForParagraph(
     if (token === "\n" || token === "\r\n") {
       lineCount += 1;
       currentLineWidthPx = 0;
+      previousChar = "";
       return;
     }
 
     if (token === "\t") {
-      if (useTabLeaderLayout) {
-        // Tab-leader layout renders right-side zones independently;
-        // fall through to treat as regular tab for now.
-        const nextTabStopPx = resolveNextTabStopPx(
-          currentLineWidthPx,
-          lineCount === 1 ? tabStopsFirstLinePx : tabStopsPx,
-          defaultTabStopPx
-        );
-        if (
-          nextTabStopPx > currentMaxLineWidthPx() + PAGE_OVERFLOW_TOLERANCE_PX &&
-          currentLineWidthPx > 0
-        ) {
-          lineCount += 1;
-          currentLineWidthPx = 0;
-        } else {
-          currentLineWidthPx = Math.min(currentMaxLineWidthPx(), nextTabStopPx);
-        }
-        return;
-      }
-
+      const activeSpecs =
+        lineCount === 1 ? tabStopSpecsFirstLine : tabStopSpecsBody;
       if (useAnchoredTabLayout) {
         currentLineWidthPx = Math.min(
           maxLineWidthPx,
           Math.max(currentLineWidthPx, maxLineWidthPx - 1)
         );
+        previousChar = "";
         return;
       }
 
-      const nextTabStopPx = resolveNextTabStopPx(
-        currentLineWidthPx,
-        lineCount === 1 ? tabStopsFirstLinePx : tabStopsPx,
-        defaultTabStopPx
-      );
-      if (
-        nextTabStopPx > currentMaxLineWidthPx() + PAGE_OVERFLOW_TOLERANCE_PX &&
-        currentLineWidthPx > 0
-      ) {
-        lineCount += 1;
-        // A wrapped left tab re-aligns to the first default stop of the new
-        // line instead of collapsing (Word's wrapped-tab behaviour). The
-        // renderer lets the spacer wrap inline, so the estimate stays on the
-        // conservative side: it never claims less width than the DOM uses.
-        currentLineWidthPx = wrappedLeftTabRefitPx;
+      const resolvedTab = resolveTabStopAtX({
+        currentXPx: currentLineWidthPx,
+        stops: activeSpecs,
+        defaultTabStopPx,
+        followingTextWidthPx,
+        decimalPrefixWidthPx,
+        maxLineWidthPx: currentMaxLineWidthPx(),
+      });
+      if (resolvedTab.exceedsLineWidth && currentLineWidthPx > 0) {
+        if (useTabLeaderLayout) {
+          // Right-aligned leader tabs at the margin clamp onto the same line
+          // instead of pushing the trailing page number onto a second line.
+          const clampedTarget = Math.max(
+            currentLineWidthPx,
+            currentMaxLineWidthPx() - followingTextWidthPx
+          );
+          currentLineWidthPx = Math.min(currentMaxLineWidthPx(), clampedTarget);
+        } else {
+          lineCount += 1;
+          // A wrapped left tab re-aligns to the first default stop of the new
+          // line instead of collapsing (Word's wrapped-tab behaviour).
+          currentLineWidthPx = wrappedLeftTabRefitPx;
+        }
       } else {
-        currentLineWidthPx = Math.min(currentMaxLineWidthPx(), nextTabStopPx);
+        currentLineWidthPx = Math.min(
+          currentMaxLineWidthPx(),
+          resolvedTab.targetXPx
+        );
       }
+      previousChar = "";
       return;
     }
 
     advanceByTextToken(token, style);
   };
 
+  type WrapEntry =
+    | { kind: "image"; widthPx: number }
+    | {
+        kind: "token";
+        token: string;
+        style: TextRunNode["style"] | FormFieldRunNode["style"] | undefined;
+      };
+  const wrapEntries: WrapEntry[] = [];
   for (const child of paragraph.children) {
     if (child.type === "image") {
       if (
@@ -355,10 +429,32 @@ function estimateWrappedLineCountForParagraph(
       ) {
         continue;
       }
-      const inlineImageWidthPx = Math.max(
-        1,
-        Math.round(child.widthPx ?? child.heightPx ?? 24)
-      );
+      wrapEntries.push({
+        kind: "image",
+        widthPx: Math.max(1, Math.round(child.widthPx ?? child.heightPx ?? 24)),
+      });
+      continue;
+    }
+    if (child.type !== "text" && child.type !== "form-field") {
+      continue;
+    }
+    const text =
+      child.type === "text" ? child.text : formFieldDisplayValue(child);
+    if (!text) {
+      continue;
+    }
+    const style: TextRunNode["style"] | FormFieldRunNode["style"] | undefined =
+      child.style;
+    const tokens = text.match(/(\r\n|\n|\t|[^\S\r\n\t]+|[^\s\r\n\t]+)/g) ?? [];
+    for (const token of tokens) {
+      wrapEntries.push({ kind: "token", token, style });
+    }
+  }
+
+  for (let entryIndex = 0; entryIndex < wrapEntries.length; entryIndex += 1) {
+    const entry = wrapEntries[entryIndex]!;
+    if (entry.kind === "image") {
+      const inlineImageWidthPx = entry.widthPx;
       hasVisibleContent = true;
       if (
         currentLineWidthPx > 0 &&
@@ -374,25 +470,53 @@ function estimateWrappedLineCountForParagraph(
       continue;
     }
 
-    // Drawing objects and equations are measured by the DOM; this estimate only
-    // accumulates text runs and form fields.
-    if (child.type !== "text" && child.type !== "form-field") {
-      continue;
-    }
-
-    const text =
-      child.type === "text" ? child.text : formFieldDisplayValue(child);
-    if (!text) {
-      continue;
-    }
-
-    const tokens = text.match(/(\r\n|\n|\t|[^\S\r\n\t]+|[^\s\r\n\t]+)/g) ?? [];
-    for (const token of tokens) {
-      // Use the child's style for text runs; form-field style comes from
-      // its own style field (same TextStyle shape).
-      const style: TextRunNode["style"] | FormFieldRunNode["style"] | undefined =
-        child.type === "text" ? child.style : child.style;
-      commitToken(token, style);
+    if (entry.token === "\t") {
+      // Look ahead across subsequent runs/form-fields until the next tab or
+      // hard line break so right/center/decimal stops subtract the true width.
+      let followingWidthPx = 0;
+      let decimalPrefixWidthPx: number | undefined;
+      let seenDecimal = false;
+      for (let look = entryIndex + 1; look < wrapEntries.length; look += 1) {
+        const next = wrapEntries[look]!;
+        if (next.kind === "image") {
+          followingWidthPx += next.widthPx;
+          if (!seenDecimal) {
+            decimalPrefixWidthPx = (decimalPrefixWidthPx ?? 0) + next.widthPx;
+          }
+          continue;
+        }
+        if (next.token === "\t" || next.token === "\n" || next.token === "\r\n") {
+          break;
+        }
+        if (next.token === "\r") continue;
+        const w = measureTextWidthPx(next.token, next.style, paragraphBaseFontPx);
+        followingWidthPx += w;
+        if (!seenDecimal) {
+          const dotIdx = next.token.indexOf(".");
+          if (dotIdx >= 0) {
+            seenDecimal = true;
+            decimalPrefixWidthPx =
+              (decimalPrefixWidthPx ?? 0) +
+              (dotIdx > 0
+                ? measureTextWidthPx(
+                    next.token.slice(0, dotIdx),
+                    next.style,
+                    paragraphBaseFontPx
+                  )
+                : 0);
+          } else {
+            decimalPrefixWidthPx = (decimalPrefixWidthPx ?? 0) + w;
+          }
+        }
+      }
+      commitToken(
+        entry.token,
+        entry.style,
+        followingWidthPx,
+        seenDecimal ? decimalPrefixWidthPx : undefined
+      );
+    } else {
+      commitToken(entry.token, entry.style);
     }
   }
 

@@ -1051,10 +1051,12 @@ test("DOCX layout snapshot inherits header/footer pagination reserves", () => {
   );
   const snapshot = core.buildLayoutSnapshot(model, furnitureLayoutOptions);
   const firstBlock = snapshot.pages[0].blocks[0];
-  assert.equal(firstBlock.framePx.y, 132);
+  // Four unrounded 10pt Calibri lines (13.3333 * 1.2273 = 16.36px -> 4 lines = 65px;
+  // 48 + 24 + 65 = 137, leaving 871px body height).
+  assert.equal(firstBlock.framePx.y, 137);
   const resolved = core.resolveDocumentForLayout(model, furnitureLayoutOptions);
-  assert.equal(resolved.layout.contentBoxPx.y, 132);
-  assert.equal(resolved.layout.contentBoxPx.height, 876);
+  assert.equal(resolved.layout.contentBoxPx.y, 137);
+  assert.equal(resolved.layout.contentBoxPx.height, 871);
 
   const baseline = core.buildLayoutSnapshot(
     furnitureModel(),
@@ -1085,12 +1087,14 @@ test("DOCX pagination reserves footnote and endnote height", () => {
     ],
     sourceXml: '<w:p><w:r><w:endnoteReference w:id="2"/></w:r></w:p>',
   };
+  // At calibrated 16px Calibri lines, 100 body paragraphs fill 2 pages without
+  // the footnote/endnote reserve and spill to 3 pages with it (was 120 at 15px).
   const noteModel = {
     ...base,
     nodes: [
       noteReference,
       endnoteReference,
-      ...Array.from({ length: 120 }, (_, index) =>
+      ...Array.from({ length: 100 }, (_, index) =>
         furnitureParagraph(`body ${index}`),
       ),
     ],

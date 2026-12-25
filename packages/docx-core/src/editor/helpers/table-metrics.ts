@@ -90,7 +90,21 @@ export function resolveTableRenderMetricsPx(
         rawTableWidthPx > 0 ? rawTableWidthPx : undefined
       );
 
-  const tableWidthPx = clampTableWidthPx(rawTableWidthPx, availableWidthPx);
+  // A declared-width table with negative w:tblInd extends into the left
+  // margin in Word instead of shrinking every column inside the body width
+  // (e.g. 0006-docx: widthTwips=9527, indentTwips=-601).
+  const negativeIndentBleedPx =
+    !autoFitWidth &&
+    Number.isFinite(table.style?.indentTwips) &&
+    (table.style!.indentTwips as number) < 0
+      ? Math.max(0, Math.round((Math.abs(table.style!.indentTwips as number) * 96) / 1440))
+      : 0;
+  const tableWidthPx = clampTableWidthPx(
+    rawTableWidthPx,
+    availableWidthPx === undefined
+      ? undefined
+      : availableWidthPx + negativeIndentBleedPx
+  );
 
   return {
     columnCount,

@@ -1,6 +1,10 @@
 import type { DocModel } from "../engine/types";
 import type { OoxmlPackage } from "../engine/ooxml-core";
-import { initWasm } from "../engine/wasm";
+import {
+  initWasm,
+  isUsAsciiEncodingError,
+  normalizeUsAsciiXmlDeclarations,
+} from "../engine/wasm";
 import {
   buildDocumentSourceGraph,
   type DocumentSourceGraph,
@@ -460,7 +464,19 @@ async function importDocxOnMainThread(
       });
       return openDocumentResult;
     }
-    validateOfficeArchive(buffer, limits, { format: "docx", signal: deadline.signal });
+    let archiveBuffer = buffer;
+    try {
+      validateOfficeArchive(archiveBuffer, limits, { format: "docx", signal: deadline.signal });
+    } catch (error) {
+      if (!isUsAsciiEncodingError(error)) throw error;
+      const normalized = normalizeUsAsciiXmlDeclarations(new Uint8Array(archiveBuffer));
+      if (!normalized) throw error;
+      archiveBuffer = normalized.buffer.slice(
+        normalized.byteOffset,
+        normalized.byteOffset + normalized.byteLength,
+      ) as ArrayBuffer;
+      validateOfficeArchive(archiveBuffer, limits, { format: "docx", signal: deadline.signal });
+    }
     assertWithinBudget();
     const [{ parseDocx }, { buildDocModel }] = await Promise.all([
       import("../engine/ooxml-core"),
@@ -471,7 +487,7 @@ async function importDocxOnMainThread(
       await initWasm(wasmSource);
     }
     assertWithinBudget();
-    const pkg = await parseDocx(buffer);
+    const pkg = await parseDocx(archiveBuffer);
     assertWithinBudget();
     validateDocxImageAssets(pkg, limits);
     assertWithinBudget();

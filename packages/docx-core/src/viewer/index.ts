@@ -63,5 +63,7 @@ export * from "./font-advances";
 export * from "./font-kerning";
 export * from "./font-features";
 export * from "./font-table";
+export * from "./gdi-advances";
+export * from "./cjk-line-rules";
 export * from "./script-fonts";
 export * from "./document-fonts";

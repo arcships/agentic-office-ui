@@ -16,6 +16,7 @@ import type { FontKerningMode } from "./font-kerning";
 import { setCanvasFontFeatureSettings } from "./font-features";
 import { createDocxTextMeasurementContext } from "./font-features";
 import { textMeasurementGeneration } from "./text-measurement-generation";
+import { gdiAdvanceWidthPx } from "./gdi-advances";
 
 type CanvasAdvanceContext = Pick<
   CanvasRenderingContext2D,
@@ -211,6 +212,17 @@ function fontSizePxFromFont(font: string): number {
  * as the selection/thumbnail fallback paths.
  */
 function fallbackAdvancePx(font: string, text: string): number {
+  const spec = parseCanvasFontSpec(font);
+  const gdiWidth = gdiAdvanceWidthPx(
+    spec.family,
+    (spec.sizePx * 72) / 96,
+    text,
+    spec.weight >= 600,
+    spec.style === "italic"
+  );
+  if (gdiWidth !== undefined) {
+    return gdiWidth;
+  }
   const fontSizePx = fontSizePxFromFont(font);
   let widthPx = 0;
   for (const character of text) {
