@@ -6,7 +6,7 @@
 // contenteditable paragraphs.
 import type { InjectionKey } from "vue"
 
-export type DocxInputSurface = "contenteditable" | "mirror"
+export type DocxInputSurface = "contenteditable" | "mirror" | "cursor-agent"
 
 export const DOCX_INPUT_SURFACE_KEY: InjectionKey<DocxInputSurface> = Symbol(
   "docx-input-surface"
