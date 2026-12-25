@@ -1,0 +1,142 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "report-with-image",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:08:00Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "report-with-image.docx",
+                   "sha256":  "736d71d2aed7802e51ddea4aa7b8b2980ad4ebccce5ce4c9b69105e469f15c6d",
+                   "bytes":  56892
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  9,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "微软雅黑",
+                          "sizePt":  10.5,
+                          "paragraphs":  7
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  14,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  26,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Quarterly Operations Report",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  26
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Executive summary: Document automation throughput improved 18.4% quarter over quarter while maintaining review accuracy above 99.2%.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  105.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Risk indicator: manual exception volume increased in the APAC queue.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  157.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  187.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Figure 1. Synthetic invoice image used to verify embedded image rendering.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  698.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Operational Highlights",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Average extraction latency fell from 4.2 seconds to 2.9 seconds.",
+                           "page":  2,
+                           "xPt":  75.75,
+                           "yPt":  73.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Reviewer acceptance rate stayed within the control band for three consecutive months.",
+                           "page":  2,
+                           "xPt":  75.75,
+                           "yPt":  94.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "The top exception categories were missing purchase order, tax mismatch, and low-confidence vendor name.",
+                           "page":  2,
+                           "xPt":  75.75,
+                           "yPt":  115.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

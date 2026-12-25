@@ -1,0 +1,891 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0451-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:28:10Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0451-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0451-docx.docx",
+                   "sha256":  "f901d4f7f1bfbb4272dacc99cc11c1654c959bb83e9063399201e0b036a97b8f",
+                   "bytes":  64543
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  123,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  4,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  5,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  14.2,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  6,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  7,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  8,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  14.2,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  9,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  10,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  11,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  12,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  13,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  14.2,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Recruitment: Job description\u000band Competency Profile:",
+                           "page":  1,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\u0007/",
+                           "page":  1,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  100.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "\tPart A: details of post ",
+                           "page":  1,
+                           "yPt":  118.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Division",
+                           "page":  1,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Analytics",
+                           "page":  1,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "\u0007      Business area / Branch",
+                           "page":  1,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Social Science",
+                           "page":  1,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  154.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Job title",
+                           "page":  1,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007Principal Social Science Research Officer –Part-time or Job share",
+                           "page":  1,
+                           "yPt":  170.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007Grade",
+                           "page":  1,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007G7",
+                           "page":  1,
+                           "yPt":  170.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Reports to: Job title",
+                           "page":  1,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Head of Analytics",
+                           "page":  1,
+                           "yPt":  211.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007Grade",
+                           "page":  1,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007G6",
+                           "page":  1,
+                           "yPt":  211.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  207.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Location / Region",
+                           "page":  1,
+                           "yPt":  249.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Aviation House, London",
+                           "page":  1,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007Conditions (e.g. full time, secondment)",
+                           "page":  1,
+                           "yPt":  249.75
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007Job share, Part-time, permanent, secondment, loan",
+                           "page":  1,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\tPart B: job description",
+                           "page":  1,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Context of the role:\fThe Food Standards Agency is an independent Government department set up by an Act of Parliament in 2000 to protect the public’s health and consumer interests in relation to food safety and standards.  The Agency is led by a Board that has been appointed to act in the public interest.  ",
+                           "page":  1,
+                           "yPt":  318
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Social sciences have an important role to play in helping the Agency consider challenging and complex issues. The Agency has a strong tradition of conducting research in the natural and physical sciences alongside in the use of social science disciplines. In particular, understanding and effecting positive behaviour change is critical in achieving the FSA’s strategic aims.  Further information about the Agency’s Strategic Plan 2015-20 can be found at http://www.food.gov.uk/news-updates/news/2015/14025/fsa-publishes-strategic-plan-for-food-we-can-trust",
+                           "page":  1,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "The Social Science team is one of four analytical disciplines that make up the Analytics Unit at the FSA (social science, economics, statistics and operational research).  The Unit provides analytical support across the Agency’s business including the devolved nations (FSA Wales and Northern Ireland).  The team provides research advice, management and support to policy divisions across the Agency and responds flexibly to ad hoc requests for assistance The team also provides a Government Social Research (GSR) service to the Agency’s policy Divisions, delivering work within a robust governance framework, engaging with the external social science research community and providing the Secretariat to the SSRC http://ssrc.food.gov.uk/, which is currently been reviewed as a result of the Triennial Review (add link).",
+                           "page":  1,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "The Social Science team currently comprises of two branches, each led by the G7 social scientist, one of each is part-time. A matrix management system is used in order to maximise resources as well as opportunities and expose of team members to the Agency’s business and on the job learning and development opportunities.",
+                           "page":  1,
+                           "yPt":  557.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Further information can be found at www.food.gov.uk/science/socsci/",
+                           "page":  1,
+                           "yPt":  609
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  620.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  636
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007\fJob Purpose :\fThe post holder will be contributing to the oversight and strategic development of the Agency’s social science work regarding businesses and consumers, leading its contribution to the Agency’s policy development and evidence base in order to maximise the contribution of social science evidence to meeting the Agency’s strategic objectives.",
+                           "page":  1,
+                           "yPt":  330
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  650.05
+                       },
+                       {
+                           "index":  44,
+                           "text":  "The post holder will co-lead and co-manage a small team of social scientists and will be expected to work closely with the other Principal Social Researchers, as well as identify opportunities to work collaboratively with the other analytical professions in order to provide holistic evidence with which to best inform policy.",
+                           "page":  1,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  45.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "The post holder will build effective relationships with policy and science colleagues to provide social science research based support and advice to develop research programmes and projects and help staff become intelligent customers of social research evidence.",
+                           "page":  2,
+                           "yPt":  94.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "The post holder will also work closely with the FSA Departmental Advisory Committees https://www.food.gov.uk/science/sci-gov/commswork, leading experts in natural and social science social science topics, and so building links with the external research community and academic institutions.",
+                           "page":  2,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "This post, offered on job share or part-time basis (up to 0.6 FTE), is available to academics and experts also as loan/secondment opportunities, as well to current GSR and/or civil service members.",
+                           "page":  2,
+                           "yPt":  143.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  158.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u0007\fKey Responsibilities\fProvide cross-Agency analytical advice and support by ",
+                           "page":  2,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  52,
+                           "text":  "developing and building effective relationships with Heads of Division, Heads of Branch and other Agency staff",
+                           "page":  2,
+                           "yPt":  260.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "working collaboratively with policy and analytical colleagues to identify where social science advice, research and analysis can add most value to the work of the Agency",
+                           "page":  2,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "providing decision science and/or behavioural science insights to inform risk communications with consumers and businesses",
+                           "page":  2,
+                           "yPt":  274.55
+                       },
+                       {
+                           "index":  55,
+                           "text":  "providing social science research based support to FSA surveillance and risk assessment \u0026 management",
+                           "page":  2,
+                           "yPt":  276.4
+                       },
+                       {
+                           "index":  56,
+                           "text":  "ensuring the effective exploitation and interpretation of FSA evidence to inform policy development",
+                           "page":  2,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  57,
+                           "text":  "helping staff become intelligent customers of social research evidence",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  58,
+                           "text":  "respond flexibly to requests for advice",
+                           "page":  2,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Co-line manage a small team of social scientists",
+                           "page":  2,
+                           "yPt":  371.25
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  394.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Design and Specifically develop and lead a programme of social science research to:",
+                           "page":  2,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "inform the Agency’s emerging programme on surveillance",
+                           "page":  2,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "identify scope and opportunities for applying behavioural science in each of the following areas: risk assessment, risk management and risk communication",
+                           "page":  2,
+                           "yPt":  429
+                       },
+                       {
+                           "index":  65,
+                           "text":  "evaluate regulatory compliance, regulatory impact and effectiveness",
+                           "page":  2,
+                           "yPt":  440.25
+                       },
+                       {
+                           "index":  66,
+                           "text":  "provide information consumers can trust and enable consumer choices",
+                           "page":  2,
+                           "yPt":  452.65
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  478.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  515.65
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007\f",
+                           "page":  2,
+                           "yPt":  538.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Mandatory Qualifications / licences, and Membership of professional bodies:",
+                           "page":  2,
+                           "yPt":  550.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Minimum: An upper second class (2:1) honours degree in a research related discipline, preferable in decision science or behavioural science.",
+                           "page":  2,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Preferable: a Master’s Degree or PHD in the above disciplines",
+                           "page":  2,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  647.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  633.75
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  647.25
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  662.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\tPart C: Competency Profile",
+                           "page":  2,
+                           "yPt":  687.4
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Civil Service Competencies Framework and Professional Framework (Essential)",
+                           "page":  2,
+                           "yPt":  700.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Please refer to the Civil Service Competencies Framework and any Professional Frameworks as applicable – Including the Levels for each grade. ",
+                           "page":  2,
+                           "yPt":  714.4
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Highlight the six key Competencies Civil service and Professional Frameworks and any aspects of these competency frameworks that are particularly important to the post. ",
+                           "page":  2,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  742.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Setting Direction – Seeing the big picture ",
+                           "page":  2,
+                           "yPt":  756.4
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  769.9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Setting Direction – Making effective decisions ",
+                           "page":  2,
+                           "yPt":  783.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  42
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Engaging People – Collaborating \u0026 partnering ",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Delivering Results – Managing a quality service ",
+                           "page":  3,
+                           "yPt":  112.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Application of methods of social scientific enquiry",
+                           "page":  3,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  156
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  170.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u0007\fAdditional Competencies (Desirable)\f",
+                           "page":  3,
+                           "yPt":  199.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Application of decision science and/or behavioural science in a regulatory environment",
+                           "page":  3,
+                           "yPt":  214.15
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  228.4
+                       },
+                       {
+                           "index":  99,
+                           "text":  "     ",
+                           "page":  3,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  370.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "     ",
+                           "page":  3,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  671.95
+                       },
+                       {
+                           "index":  103,
+                           "text":  "     ",
+                           "page":  3,
+                           "yPt":  677.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  45.75
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  60.4
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007\f",
+                           "page":  4,
+                           "yPt":  74.65
+                       },
+                       {
+                           "index":  107,
+                           "text":  "For further information on the role and the work of the branch, please contact:",
+                           "page":  4,
+                           "yPt":  89.25
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Line Manager:",
+                           "page":  4,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u0007Vanna Aldin, Head of Analytics \u0026 Chief Economist, 02072768007",
+                           "page":  4,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u0007\f\f\f",
+                           "page":  4,
+                           "yPt":  147.4
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  162.75
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  183.05
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  218.25
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  212.25
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  251.05
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  230.65
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  265.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,327 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0168-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:42Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0168-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0168-docx.docx",
+                   "sha256":  "306223110f5d3c5c0d6f1f275d32a466b7106100c6c483a232db316e118c8600",
+                   "bytes":  29389
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  47,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2015/18",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to Emergency Planning within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Under the Freedom of Information Act 2000, please provide responses to the following questions:",
+                           "page":  1,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "1. Have gas / oil operators consulted with Humberside Fire \u0026 Rescue  Service at the planning application stages (or pre-planning stage) on the following emergency response rescue methods; casualty handling; decontamination zones; any special equipment required; emergency procedures discussed and agreed between all parties; water requirements for fire fighting?",
+                           "page":  1,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  10,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  267
+                       },
+                       {
+                           "index":  11,
+                           "text":  "2. Have any joint incident-response training exercises been discussed or taken place between operators, local council (Resilience and Emergencies Teams or equivalent), Humberside Fire and Rescue Service and other emergency responders? If so, who pays / has paid for this?",
+                           "page":  1,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "3. At the planning application stage or pre-planning stage, are the following points presented to Humberside Fire \u0026 Rescue Service for consultation; alarm systems for fire warning and fire detection; alarm systems for blow-outs; hydrogen sulphide (or other toxic gas) alarm systems; alarm systems which are directly linked to emergency response centres; emergency lighting systems and generators?",
+                           "page":  1,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "4. Are any of the points in item 3 regularly checked by Humberside Fire and Rescue Service at operational sites? If so, how regularly?",
+                           "page":  1,
+                           "yPt":  418.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  444.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "5. Is Humberside Fire \u0026 Rescue Service provided with a list of Material Safety Data Sheets (MSDS) and / or the chemical CAS numbers of ALL chemicals proposed for use at the planning application stage?",
+                           "page":  1,
+                           "yPt":  456.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  494.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "6. Is Humberside Fire \u0026 Rescue Service provided with a list of Material Safety Data Sheets (MSDS) and / or chemical CAS numbers of ALL chemicals used at the operational stage? If so, is this in advance of the chemicals being stored on site?",
+                           "page":  1,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  "7. With reference to chemicals listed as \u0027proprietary\u0027 in documents supplied by operators to the Environment Agency (eg oxygen scavenger, Correadd, Drill-Slip, Defoamer, Well-stab), are the MSDS and chemical CAS numbers released to Humberside Fire and Rescue Service through the Premises Risk Management Process?",
+                           "page":  1,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  22,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  608.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "8. I note that Europa Gas and Oil, the operator at Mauxhall Farm hydrocarbon exploration site, has supplied the EA with the \u0027drilling products\u0027 to be used at the site through the waste permit application. Within these documents, the MSDS for COREADD states: \u0027Chemical safety assessment: A chemical safety assessment has not  been carried out for the substance or the mixture by the supplier.\u0027 Please confirm if Humberside Fire and Rescue Service requires CSA data on chemical substances and mixtures.",
+                           "page":  1,
+                           "yPt":  621.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  697.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "The response is:",
+                           "page":  1,
+                           "yPt":  709.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  722.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Yes, where the Fire Authority is a statutory consultee to the planning application.",
+                           "page":  1,
+                           "yPt":  735
+                       },
+                       {
+                           "index":  28,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  747.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Yes \u0026 in these circumstances any relevant costs are covered by the operator concerned.",
+                           "page":  1,
+                           "yPt":  760.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  785.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\t\t\t\t\t\t\t\t\tContinued overleaf/….",
+                           "page":  1,
+                           "yPt":  799.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  811.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Yes for those matters relating to the warning \u0026 means of escape in case of fire. Others matters would typically be the responsibility of the lead organisation for these type of sites e.g. HSE/EA",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  34,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Inspection of premises are conducted on a risk based principle with those presenting the highest risk to life being subject to a higher frequency of visit. The risk rating of premises is determined by a range of factors.",
+                           "page":  2,
+                           "yPt":  122.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "No",
+                           "page":  2,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  186
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Yes as part of the requirements of section 7.2.d of the Fire \u0026 Rescue Services Act 2004",
+                           "page":  2,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Yes refer to answer given in Q6",
+                           "page":  2,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  249
+                       },
+                       {
+                           "index":  43,
+                           "text":  "NO not typically, but may request this information during an incident involving or likely to involve the material concerned.",
+                           "page":  2,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  387.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

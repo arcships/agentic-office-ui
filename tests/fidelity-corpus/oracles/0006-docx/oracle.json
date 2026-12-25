@@ -1,0 +1,2097 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0006-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:52Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0006-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0006-docx.docx",
+                   "sha256":  "7d509d0aac8f32039a0624b38f80a779766726e005097dc4e45066f182f3d13e",
+                   "bytes":  89125
+               },
+    "oraclePdf":  null,
+    "pageCount":  9,
+    "paragraphCount":  342,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  53.95,
+                         "bottomMarginPt":  80.9,
+                         "leftMarginPt":  89.85,
+                         "rightMarginPt":  89.85
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  65.65
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  77.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  77.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  93.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "JOB DESCRIPTION",
+                           "page":  1,
+                           "yPt":  107.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  125.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007Form",
+                           "page":  1,
+                           "yPt":  77.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "JD1",
+                           "page":  1,
+                           "yPt":  95.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  77.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007JOB TITLE:  Project Manager (Skills) FIXED TERM TO END MARCH 2022",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007POST NUMBER:",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u0007REPORTS TO (Job Title):  ",
+                           "page":  1,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007Skills Team Manager ",
+                           "page":  1,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007DEPARTMENT:    Education and Skills ",
+                           "page":  1,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007GRADE: 9",
+                           "page":  1,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "\u0007JE REF:",
+                           "page":  1,
+                           "yPt":  238.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u000729",
+                           "page":  1,
+                           "yPt":  238.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007PANEL DATE:",
+                           "page":  1,
+                           "yPt":  238.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u000708/12/2020",
+                           "page":  1,
+                           "yPt":  238.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  238.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u00071.",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007MAIN PURPOSE OF JOB ",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Manage delivery of the ESF ‘FutureGoals Employment Hub’ project to ensure that output targets are delivered on time and within budget. This includes managing the project budget(s) and reporting mechanisms in line with ESF requirements, and ensuring there is the right level of coordination and collaboration between all the activity themes of the project(s).",
+                           "page":  1,
+                           "yPt":  295.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  365.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "To provide specialist capacity for the Local Authority to deliver its statutory duty to implement and maximise the efficient use of the apprenticeship levy with Maintained schools. The facilitation includes the input to and delivery of a high-quality Apprenticeship Hub service to schools including: advice and guidance, negotiation and contractual arrangements with training providers, performance information, marketing and communication. The post holder will be expected to use their specialist knowledge to provide an efficient and customer-focussed service.",
+                           "page":  1,
+                           "yPt":  379.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Support delivery of York Skills Plan including provision of the York Apprenticeship Hub and associated activity to raise awareness and take-up of apprenticeships, other skills, training \u0026 employment opportunities amongst employers and residents.",
+                           "page":  1,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Employer engagement and brokering activity to support the employment and progression opportunities of more vulnerable and disadvantaged young people (with a particular emphasis on care leavers and young people with special education needs and/or disabilities) in relation to traineeships and apprenticeships. ",
+                           "page":  1,
+                           "yPt":  574.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  643.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u00072.",
+                           "page":  1,
+                           "yPt":  658.15
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007CORE RESPONSIBILITIES, TASKS \u0026 DUTIES",
+                           "page":  1,
+                           "yPt":  658.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  672
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  658.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u00072.1",
+                           "page":  1,
+                           "yPt":  686.25
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007ESF ‘FutureGoals Employment Hub’ project",
+                           "page":  1,
+                           "yPt":  686.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  686.25
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u00071",
+                           "page":  1,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007Lead the development and implementation of the ESF Future Goals Employment Hub project on behalf of City of York Council, working closely with the delivery managers of each activity theme.",
+                           "page":  1,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u00072",
+                           "page":  2,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007Reporting to the Skills Manager and working closely with all the activity theme managers, the post holder will lead and coordinate the management of the project’s activity to drive outputs and outcomes.",
+                           "page":  2,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007Manage and coordinate the governance arrangements of the project, including the Planning and Steering Groups and ensure compliance with CYC, West Yorkshire Combined Authority (WYCA), Leeds City Region (LCR) LEP and European Social Fund (ESF) communication and reporting arrangements. ",
+                           "page":  2,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007Develop and implement effective monitoring and reporting systems to ensure that the reporting, marketing and audit requirements of ESF are met.",
+                           "page":  2,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u00075",
+                           "page":  2,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Work with the Skills Team Manager to ensure the strategic and operational co-ordination of all elements of the project in order to deliver an integrated, holistic service for participants.",
+                           "page":  2,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u00076",
+                           "page":  2,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Act as a key point of contact for the project for both internal and external stakeholders, promoting clear and effective communication while demonstrating an awareness of political sensitivities and an understanding of conflicting partner and stakeholder priorities.",
+                           "page":  2,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u00077",
+                           "page":  2,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007Represent the City of York Council as a key delivery partner in the LCR Employment Hub Steering Group.",
+                           "page":  2,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u00078",
+                           "page":  2,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007Prepare and present performance reports as required for the City of York Council and WYCA.",
+                           "page":  2,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u00079",
+                           "page":  2,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007Profile, manage and review the ESF ‘FutureGoals Employment Hub’ granular budget. Produce financial reports as appropriate, ensuring that procurement and other financial regulations are adhered to and that the project budget is utilised effectively and efficiently.",
+                           "page":  2,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u000710",
+                           "page":  2,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u0007Develop and implement marketing campaign(s) including, social media adverts and drafting press releases to drive take up of provision among target audiences.",
+                           "page":  2,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u000711",
+                           "page":  2,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007Ensure that the appropriate, processes, documentation are in place to drive a process of continuous quality improvement",
+                           "page":  2,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u000712",
+                           "page":  2,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u0007Represent the Skills Team Manager as appropriate. ",
+                           "page":  2,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u00072.2",
+                           "page":  2,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007Apprenticeships",
+                           "page":  2,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007Raise awareness in the school community regarding the benefits and opportunities of using apprenticeship training to take on new recruits and develop existing staff.",
+                           "page":  2,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u00072",
+                           "page":  2,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u0007Provide technical support to schools to access the apprenticeship levy through the Council’s processes and the York Schools Apprenticeship Panel. ",
+                           "page":  2,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u0007Facilitate and co-ordinate the specialist secretariat support for the York Schools Apprenticeship Panel.",
+                           "page":  2,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  113,
+                           "text":  "\u0007Liaise with school personnel and training providers to investigate and offer advice and guidance on alternative training options to support the training and recruitment needs of schools approved by the York Schools Apprenticeship Panel, providing on-going support as required.",
+                           "page":  2,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u00075",
+                           "page":  2,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007Ensure that contractual arrangements are in place with training providers for training approved for schools, which are consistent with the Council’s Governance arrangements for the apprenticeship levy.",
+                           "page":  2,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u00076",
+                           "page":  2,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u0007Maintain, update and monitor records using the Council’s on-line Apprenticeship Service account, producing management information as requested to report on levy spend and progress towards public sector targets.",
+                           "page":  2,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u00077",
+                           "page":  3,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u0007Design, plan, organise, deliver and evaluate high profile city-wide apprenticeship recruitment events, marketing materials and employer focused challenges and campaigns to raise awareness and take-up of apprenticeships.",
+                           "page":  3,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  128,
+                           "text":  "\u00078",
+                           "page":  3,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007Manage and develop the effective use of social media platforms and relevant web pages on the Council website to promote apprenticeship opportunities in York to a range of stakeholders, responding as appropriate to enquiries.",
+                           "page":  3,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u00079",
+                           "page":  3,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "\u0007Design, develop and issue a weekly e-bulletin on apprenticeship / job opportunities to registered  e-bulletin? members and advise on future developments.",
+                           "page":  3,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u000710",
+                           "page":  3,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007Work with the LAWA and Pathways teams to support their vulnerable young people into apprenticeship opportunities. ",
+                           "page":  3,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u000711",
+                           "page":  3,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Cover for the Business Engagement Officer (Employment Hub),  by providing information and support to specialist colleagues in other service teams regarding access to traineeships and apprenticeships for vulnerable and disadvantaged young people, brokering relationships with employers as appropriate to achieve job outcomes.",
+                           "page":  3,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\u000712",
+                           "page":  3,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  145,
+                           "text":  "\u0007Cover for the Business Engagement Officer (Employment Hub),  by responding to, support and / or signpost apprenticeship enquiries from levy and non-levy employers and other stakeholders. ",
+                           "page":  3,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u000713",
+                           "page":  3,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u0007Cover for the Business Engagement Officer (Employment Hub),  by attending careers events, jobs fairs and any other business networking events to promote apprenticeships and the services available through the York Apprenticeship Hub, some of which may take place outside of normal working hours.",
+                           "page":  3,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u000714",
+                           "page":  3,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u0007Respond flexibly to support the wider remit and needs of the Skills Team and other priorities identified within the York Skills Plan.",
+                           "page":  3,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u00073.",
+                           "page":  3,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u0007SUPERVISION / MANAGEMENT OF PEOPLE",
+                           "page":  3,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  157,
+                           "text":  "Number of staff reporting to job holder and details of nature of supervision eg full line management responsibility or day to day supervision of work: ",
+                           "page":  3,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  159,
+                           "text":  "Direct:  directs and manages the day-to-day work of one Marketing Communications apprentice (not full line management). Also provides coaching support to the above.       ",
+                           "page":  3,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  527.65
+                       },
+                       {
+                           "index":  161,
+                           "text":  "Indirect: influences and monitors ESF partners’ delivery against project targets",
+                           "page":  3,
+                           "yPt":  541.15
+                       },
+                       {
+                           "index":  162,
+                           "text":  "York Learning (x2.5 Learning, Skills and Work Advisers) ",
+                           "page":  3,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  163,
+                           "text":  "Learning and Work Adviser Team",
+                           "page":  3,
+                           "yPt":  568.9
+                       },
+                       {
+                           "index":  164,
+                           "text":  "Jobcentre Plus CYC Business Engagement Officer                                                              ",
+                           "page":  3,
+                           "yPt":  582.75
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  596.65
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u00074.",
+                           "page":  3,
+                           "yPt":  610.9
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\u0007CREATIVITY \u0026 INNOVATION",
+                           "page":  3,
+                           "yPt":  610.9
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  624.75
+                       },
+                       {
+                           "index":  170,
+                           "text":  "This may require designing new solutions and processes from beginning to end. ",
+                           "page":  3,
+                           "yPt":  638.65
+                       },
+                       {
+                           "index":  171,
+                           "text":  "It may also mean reviewing and evaluating work of other employment hubs to see how these could be adapted and applied to the York hub model.",
+                           "page":  3,
+                           "yPt":  666.75
+                       },
+                       {
+                           "index":  172,
+                           "text":  "The scope and outcomes required are clearly defined but beyond that the post holder is required to demonstrate creativity in delivery of those outcomes (whilst maintaining project compliance). ",
+                           "page":  3,
+                           "yPt":  695.25
+                       },
+                       {
+                           "index":  173,
+                           "text":  "It will require working with key internal and external stakeholders to understand national and local developments so that emerging needs of the service and partnership can be met. ",
+                           "page":  4,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "Subject to occasional supervision and procedural guidelines, the jobholder is able to use initiative in responding to queries, analysing the detail of problems considering a range of alternatives and advising on the most appropriate course of action.",
+                           "page":  4,
+                           "yPt":  96.75
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Able to design and develop modifications / variations to systems and processes and suggest more effective working practice where appropriate.",
+                           "page":  4,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  176,
+                           "text":  "A key element of the role will be to promote apprenticeship opportunities to young people, parents, employers (including schools), ensuring that communications and imagery are clear and appeal to the target audience.",
+                           "page":  4,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  177,
+                           "text":  "Uses initiative in researching, checking and uploading content to social media platforms and uses design skills for creating promotional leaflets and flyers.",
+                           "page":  4,
+                           "yPt":  223.15
+                       },
+                       {
+                           "index":  178,
+                           "text":  "The postholder will develop new approaches and ideas to attract people / employers to events and engage with programmes, as well as generating ‘peer to peer’ support and sharing of best practice between schools and employers.",
+                           "page":  4,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  179,
+                           "text":  "They must work to share practice and innovation to assist their service to build a flexible and individual response yet ensure the service maintains a coherent city-wide offer. To do this they will need to demonstrate flexible and imaginative ways of communicating new ideas.",
+                           "page":  4,
+                           "yPt":  293.65
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u00075.",
+                           "page":  4,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  182,
+                           "text":  "\u0007CONTACTS \u0026 RELATIONSHIPS",
+                           "page":  4,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  184,
+                           "text":  "Regular face to face and electronic communications with a wide variety of internal and external stakeholders and customers:",
+                           "page":  4,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  185,
+                           "text":  "Internal",
+                           "page":  4,
+                           "yPt":  405.4
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Early Help Service Manager",
+                           "page":  4,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  187,
+                           "text":  "Local Area Teams",
+                           "page":  4,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  188,
+                           "text":  "York Learning",
+                           "page":  4,
+                           "yPt":  448.5
+                       },
+                       {
+                           "index":  189,
+                           "text":  "Pathways Team",
+                           "page":  4,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  190,
+                           "text":  "Community Hub Teams",
+                           "page":  4,
+                           "yPt":  477.75
+                       },
+                       {
+                           "index":  191,
+                           "text":  "Locally maintained schools, including Danesgate",
+                           "page":  4,
+                           "yPt":  492.4
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Principal Accountant",
+                           "page":  4,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  193,
+                           "text":  "HR Team",
+                           "page":  4,
+                           "yPt":  521.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "Specialist Careers Advisers",
+                           "page":  4,
+                           "yPt":  536.25
+                       },
+                       {
+                           "index":  195,
+                           "text":  "Communications Team",
+                           "page":  4,
+                           "yPt":  550.9
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Finance Team ",
+                           "page":  4,
+                           "yPt":  565.5
+                       },
+                       {
+                           "index":  197,
+                           "text":  "External",
+                           "page":  4,
+                           "yPt":  579.75
+                       },
+                       {
+                           "index":  198,
+                           "text":  "WYCA / Leeds City Region LEP – (Managing Authority)",
+                           "page":  4,
+                           "yPt":  593.65
+                       },
+                       {
+                           "index":  199,
+                           "text":  "Blueberry Academy ",
+                           "page":  4,
+                           "yPt":  608.25
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Jobcentre Plus",
+                           "page":  4,
+                           "yPt":  622.9
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Various employers – levy and non-levy",
+                           "page":  4,
+                           "yPt":  637.5
+                       },
+                       {
+                           "index":  202,
+                           "text":  "Young people aged 15-24, parents and carers",
+                           "page":  4,
+                           "yPt":  652.15
+                       },
+                       {
+                           "index":  203,
+                           "text":  "FE and HE training providers",
+                           "page":  4,
+                           "yPt":  666.75
+                       },
+                       {
+                           "index":  204,
+                           "text":  "Aspire i-gen",
+                           "page":  4,
+                           "yPt":  681.4
+                       },
+                       {
+                           "index":  205,
+                           "text":  "School Apprenticeship Panel",
+                           "page":  4,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  206,
+                           "text":  "Training providers",
+                           "page":  4,
+                           "yPt":  710.65
+                       },
+                       {
+                           "index":  207,
+                           "text":  "York businesses",
+                           "page":  4,
+                           "yPt":  725.25
+                       },
+                       {
+                           "index":  208,
+                           "text":  "Independent schools and Multi-Academy Trusts (MAT) ",
+                           "page":  4,
+                           "yPt":  739.9
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\u0007 6.",
+                           "page":  5,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  68.25
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  82.15
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  95.65
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\u0007DECISIONS – discretion \u0026 consequences",
+                           "page":  5,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  68.25
+                       },
+                       {
+                           "index":  217,
+                           "text":  "Discretion",
+                           "page":  5,
+                           "yPt":  82.15
+                       },
+                       {
+                           "index":  218,
+                           "text":  "The post holder will have the specialist knowledge to respond and answer both ad hoc and non-standard queries on a day to day basis, without the need to refer upwards. Likely decisions include advising on project compliance with National, Regional or Local guidance.",
+                           "page":  5,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  219,
+                           "text":  "Apply sound judgement to situations which might need swift resolution and maintain stakeholder buy-in.",
+                           "page":  5,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  220,
+                           "text":  "The post-holder will be responsible for interpreting and summarising information to produce project reports and will determine the information seen by the Steering Group. Failure to identify or communicate issues could have significant financial, legal, service-delivery or reputational implications.",
+                           "page":  5,
+                           "yPt":  192.75
+                       },
+                       {
+                           "index":  221,
+                           "text":  "The nature of the work carried out by the post holder around the apprenticeship agenda and supporting better employment outcomes is subject to considerable political interest and scrutiny.  As such the post holder must be able to shape, influence and manage different stakeholders and their expectations to achieve a positive outcome and uphold the council’s reputation for providing an efficient and customer-focused service. ",
+                           "page":  5,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  222,
+                           "text":  "Discretion in the management of workload and priorities in accordance with the timescales and deadlines that have been set at each level of governance. ",
+                           "page":  5,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  223,
+                           "text":  "The post-holder will be responsible for the ensuring that all relevant parties are aware of the standards, policies and strategic objectives of programmes and as such will be the focal point for implementing the agreed solutions to any issues or changes in policy or procedure within the work programme.",
+                           "page":  5,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  224,
+                           "text":  "Representing the interests of CYC as a member of the Leeds City Region Employment Hub Steering Group – influencing regional perception of CYC and regional project delivery",
+                           "page":  5,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  225,
+                           "text":  "Forecasting and making recommendations in the interests of CYC in the form of project change requests to WYCA",
+                           "page":  5,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  226,
+                           "text":  "The post holder must seek escalating support if issues arise outside of usual information sharing practices. Failure to do so could place the individual and the council in breach of data protection laws resulting in potential financial and organisational consequences",
+                           "page":  5,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  227,
+                           "text":  "The post holder will work with key stakeholders to make recommendations for additional provision, ensuring it meets local need as well as project aims and objectives – the outcomes of which will help to inform future skills provision  ",
+                           "page":  5,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  228,
+                           "text":  "Any decisions made by the post-holder which potentially affect agreed standards of performance, policy, process or procedure, will need to be referred upwards (to Skills Manager or Steering Group, as appropriate, for approval) Decisions will be required to be made based on standard operating procedures, good practice and established processes. Where these do not exist, the jobholder will be expected to make informed and justifiable recommendations.",
+                           "page":  5,
+                           "yPt":  579
+                       },
+                       {
+                           "index":  229,
+                           "text":  "Uses discretion when responding to telephone, email or social media enquiries so as not to commit any breaches of confidentiality, including data protection.",
+                           "page":  5,
+                           "yPt":  675.4
+                       },
+                       {
+                           "index":  230,
+                           "text":  "Uses tact and discretion when dealing face to face with young people, parents, employers, training providers, schools and other agencies.",
+                           "page":  5,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  231,
+                           "text":  "Discretion to carry out own work subject to agreed deadlines.",
+                           "page":  5,
+                           "yPt":  730.9
+                       },
+                       {
+                           "index":  232,
+                           "text":  "Consequences",
+                           "page":  6,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  68.25
+                       },
+                       {
+                           "index":  234,
+                           "text":  "Effective project delivery of the ESF Employment Hub programme could result in circa £300,000 ‘investment’ by March 2022 but poor management and failure to meet targets could lead to financial ‘clawback’ – financial and reputational risks.",
+                           "page":  6,
+                           "yPt":  82.15
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  236,
+                           "text":  "The post holder must work to defined safeguarding policies and thresholds. Deciding whether to seek safeguarding advice is crucial and failure to seek appropriate advice can result in harm to a child or vulnerable adult.",
+                           "page":  6,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  238,
+                           "text":  "A main purpose of this role contributes directly to new statutory duties for Local Authorities in relation to the apprenticeship levy and public sector targets for LA Maintained Schools. The development and implementation of robust policies, procedures, processes and governance arrangements is essential to ensure that the council fulfils its statutory duties.",
+                           "page":  6,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  240,
+                           "text":  "The nature of the work carried out by the post holder around the apprenticeship agenda and supporting better employment outcomes for vulnerable young people is subject to considerable political interest and scrutiny.  As such the post holder must be able to shape, influence and manage different stakeholders and their expectations to achieve a positive outcome and uphold the council’s reputation for providing an efficient and customer-focused service. At the same time, the post holder will be required to act quickly and apply sound judgement to situations which might need swift resolution and mitigate complaints or bad press.   ",
+                           "page":  6,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  242,
+                           "text":  "The post is central to efficient service delivery for stakeholders (marketing campaigns, social media activities, events and/or materials) and to the delivery of priorities within the York Skills Plan.",
+                           "page":  6,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007\f",
+                           "page":  6,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  246,
+                           "text":  "7.",
+                           "page":  7,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  247,
+                           "text":  "\u0007RESOURCES – financial \u0026 equipment",
+                           "page":  7,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  248,
+                           "text":  "(Not budget, and not including desktop equipment.)\t",
+                           "page":  7,
+                           "yPt":  68.25
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  79.5
+                       },
+                       {
+                           "index":  250,
+                           "text":  "Description\tValue\t\t\t",
+                           "page":  7,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  251,
+                           "text":  "Normal office equipment.",
+                           "page":  7,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  252,
+                           "text":  "Access to and use of specialist design software for production of marketing materials",
+                           "page":  7,
+                           "yPt":  119.65
+                       },
+                       {
+                           "index":  253,
+                           "text":  "Marketing materials, including pop-up banners to support recruitment activity, ensuring that materials are updated and available for use by different internal and external stakeholders and mail outs. Variable stock value £500-£1000.                                                   ",
+                           "page":  7,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  254,
+                           "text":  "Access to the Evolutive Database for submitting project records and match funding claims (circa £30,000 quarterly) to WYCA",
+                           "page":  7,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  255,
+                           "text":  "Project - budget management, circa £300,000 to 2022",
+                           "page":  7,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  258,
+                           "text":  "\u00078.",
+                           "page":  7,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  259,
+                           "text":  "\u0007WORK ENVIRONMENT – work demands, physical demands, working conditions \u0026 work context",
+                           "page":  7,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  261,
+                           "text":  "Work demands",
+                           "page":  7,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  262,
+                           "text":  "Subject to occasional supervision, the jobholder has a range of tasks; some routine with set deadlines, others non-routine and more complex. ",
+                           "page":  7,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  263,
+                           "text":  "The jobholder must be able to work flexibly, independently and responsively as part of a team, and be in control of their own workload to ensure that stakeholder enquiries are dealt with promptly, effectively and professionally",
+                           "page":  7,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  264,
+                           "text":  "The post holder will have to work to tight deadlines.",
+                           "page":  7,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  265,
+                           "text":  "The post holder must be adaptable to meet the changing needs of work programmes, sometimes at short notice.",
+                           "page":  7,
+                           "yPt":  387.75
+                       },
+                       {
+                           "index":  266,
+                           "text":  "There will sometimes be conflicting demands from other people and substantive workload, which the post holder will be expected to prioritise.",
+                           "page":  7,
+                           "yPt":  416.25
+                       },
+                       {
+                           "index":  267,
+                           "text":  "The need to cater for unplanned work from time-to-time.",
+                           "page":  7,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  268,
+                           "text":  "The jobholder must be able to shape, influence and manage different stakeholders and their expectations to achieve a job outcome for a vulnerable young person or training start for a school, the timeline for which can vary considerably",
+                           "page":  7,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  515.25
+                       },
+                       {
+                           "index":  270,
+                           "text":  "Physical demands – During Covid-19 Pandemic",
+                           "page":  7,
+                           "yPt":  529.15
+                       },
+                       {
+                           "index":  271,
+                           "text":  "Substantial periods of working from home, with the ability to access a CYC office environment and specialist software as needed (approx. 0.5- 1 day each week)",
+                           "page":  7,
+                           "yPt":  543
+                       },
+                       {
+                           "index":  272,
+                           "text":  "Working on a computer for long periods including, online meetings and events",
+                           "page":  7,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  274,
+                           "text":  "Physical demands – Post Covid-19 Pandemic",
+                           "page":  7,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  275,
+                           "text":  "Mixture of CYC office environment and working from home",
+                           "page":  7,
+                           "yPt":  627.4
+                       },
+                       {
+                           "index":  276,
+                           "text":  "Potential attendance to help at events and meetings outside of West Offices, with some outside of normal working hours.",
+                           "page":  7,
+                           "yPt":  642
+                       },
+                       {
+                           "index":  277,
+                           "text":  "Potential offsite meetings and visits to schools, training providers and other employers interested in taking on apprentices",
+                           "page":  7,
+                           "yPt":  670.5
+                       },
+                       {
+                           "index":  278,
+                           "text":  "Potential monthly travel to Leeds (Post Covid-19 lockdown)",
+                           "page":  7,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  279,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  280,
+                           "text":  "Working conditions",
+                           "page":  8,
+                           "yPt":  68.25
+                       },
+                       {
+                           "index":  281,
+                           "text":  "The post holder may be asked to work outside normal office hours occasionally",
+                           "page":  8,
+                           "yPt":  82.15
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  283,
+                           "text":  "Work context",
+                           "page":  8,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  284,
+                           "text":  "Must use high levels of discretion and exhibit political awareness and sensitivity at all times",
+                           "page":  8,
+                           "yPt":  138
+                       },
+                       {
+                           "index":  285,
+                           "text":  "Will deal with commercially sensitive, personal and special category data ",
+                           "page":  8,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  286,
+                           "text":  "Maintaining a high profile for Employment Hub and apprenticeship engagement with schools, training providers and other employers across the city.",
+                           "page":  8,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  288,
+                           "text":  "\u00079.",
+                           "page":  8,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  290,
+                           "text":  "\u0007KNOWLEDGE , SKILLS and QUALIFICATIONS",
+                           "page":  8,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  291,
+                           "text":  "Qualifications and Knowledge",
+                           "page":  8,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  292,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  293,
+                           "text":  "Experience of delivering ESF funded skills project(s), including audit and quality assurance or relevant project management qualification (e.g. Level 4 Associate Project Manager Apprenticeship).",
+                           "page":  8,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  294,
+                           "text":  "Experience using Evolutive reporting software",
+                           "page":  8,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  295,
+                           "text":  "Thorough understanding of ESF funding and reporting procedures",
+                           "page":  8,
+                           "yPt":  332.25
+                       },
+                       {
+                           "index":  296,
+                           "text":  "Excellent communication skills, written and verbal – English Level 3 or above",
+                           "page":  8,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  297,
+                           "text":  "ECDL in Word and Excel (or equivalent experience)",
+                           "page":  8,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  298,
+                           "text":  "Effective budget management and reporting in line with ESF projects requirements including, Matched Funding and Business Rates Pool. ",
+                           "page":  8,
+                           "yPt":  375.75
+                       },
+                       {
+                           "index":  299,
+                           "text":  "NVQ level 3 in marketing or equivalent",
+                           "page":  8,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  300,
+                           "text":  "Experience of managing external communications, including relevant social media platforms – Facebook, LinkedIn and Mailchimp",
+                           "page":  8,
+                           "yPt":  418.9
+                       },
+                       {
+                           "index":  301,
+                           "text":  "Proficient in use of Photoshop and/or other design packages",
+                           "page":  8,
+                           "yPt":  447.4
+                       },
+                       {
+                           "index":  302,
+                           "text":  "Extensive knowledge and understanding of apprenticeship policy and reforms and the business and individual benefits/obligations of apprenticeship training",
+                           "page":  8,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  303,
+                           "text":  "Detailed knowledge and understanding of the apprenticeship levy and ESFA guidelines",
+                           "page":  8,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  304,
+                           "text":  "Experience in managing training providers and supporting learner cohorts",
+                           "page":  8,
+                           "yPt":  518.65
+                       },
+                       {
+                           "index":  305,
+                           "text":  "Thorough understanding of apprenticeships and other employment opportunities for those aged 16-24 in York",
+                           "page":  8,
+                           "yPt":  533.25
+                       },
+                       {
+                           "index":  306,
+                           "text":  "Strong knowledge of the York labour market and other skills provision (not just ESF funded provision) for 15-24 year olds.",
+                           "page":  8,
+                           "yPt":  561.75
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  590.25
+                       },
+                       {
+                           "index":  308,
+                           "text":  "Skills ",
+                           "page":  8,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  309,
+                           "text":  "Experience of working in a busy and complex working environment, dealing with stakeholders at all levels ",
+                           "page":  8,
+                           "yPt":  617.65
+                       },
+                       {
+                           "index":  310,
+                           "text":  "Significant discretion and initiative and the ability to act with tact \u0026 diplomacy when dealing with sensitive issues.",
+                           "page":  8,
+                           "yPt":  646.15
+                       },
+                       {
+                           "index":  311,
+                           "text":  "Demonstrable experience of delivering innovative solutions to complex problems",
+                           "page":  8,
+                           "yPt":  674.65
+                       },
+                       {
+                           "index":  312,
+                           "text":  "Strong influencing, negotiation and communication skills to manage effective relationships ",
+                           "page":  8,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  313,
+                           "text":  "A flexible approach, with the ability to absorb new information and procedures quickly and adapt to changes",
+                           "page":  8,
+                           "yPt":  731.25
+                       },
+                       {
+                           "index":  314,
+                           "text":  "Ability to determine, set and roll out standards and procedures to meet the requirements of the project (ESF,DWP, WYCA, LCR LEP and CYC) ",
+                           "page":  9,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  315,
+                           "text":  "Advanced planning \u0026 organising capabilities with proven experience in innovating and improving process and services – resulting in an ability to be self-managing in terms of workload and priority management",
+                           "page":  9,
+                           "yPt":  82.9
+                       },
+                       {
+                           "index":  316,
+                           "text":  "Innovative and proactive with ability to recognise and develop opportunities for improvement",
+                           "page":  9,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  317,
+                           "text":  "Ability to relate to people of all backgrounds, including vulnerable young people and parents / carers",
+                           "page":  9,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  318,
+                           "text":  "Approachable, courteous, able to present a positive image of the Apprenticeship Hub Service to schools, other employers, young people, training providers, other agencies and the general public.",
+                           "page":  9,
+                           "yPt":  181.9
+                       },
+                       {
+                           "index":  319,
+                           "text":  "Creativity, with the ability to identify key messages, analyse information  and relate or present them to different audiences",
+                           "page":  9,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  320,
+                           "text":  "The ability and confidence to identify potential issues, escalate them quickly, whilst maintaining sensitivity and bring problems to a satisfactory conclusion.",
+                           "page":  9,
+                           "yPt":  252.4
+                       },
+                       {
+                           "index":  321,
+                           "text":  "Commitment to customer orientated service delivery at a high level.",
+                           "page":  9,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  322,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  295.5
+                       },
+                       {
+                           "index":  323,
+                           "text":  "This post requires the post holder to undertake an enhanced – child workforce (with barred list check) criminal record check via the Disclosure and Barring Service.",
+                           "page":  9,
+                           "yPt":  309.4
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  325,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  364.5
+                       },
+                       {
+                           "index":  326,
+                           "text":  "Ability to converse and provide advice and guidance to members of the public, in spoken English, to Common European Framework of Reference for Languages (CEFR) - level C2 - Mastery or proficiency - Can express him/herself spontaneously at length with a natural conversational flow, avoiding or backtracking around any difficulty so smoothly that the person with whom they are conversing is hardly aware of it. Can understand with ease virtually everything heard or read.",
+                           "page":  9,
+                           "yPt":  381.4
+                       },
+                       {
+                           "index":  327,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  328,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  329,
+                           "text":  "\u000710.",
+                           "page":  9,
+                           "yPt":  495
+                       },
+                       {
+                           "index":  330,
+                           "text":  "\u0007Position of Job in Organisation Structure",
+                           "page":  9,
+                           "yPt":  495
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  508.9
+                       },
+                       {
+                           "index":  332,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  333,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  536.25
+                       },
+                       {
+                           "index":  334,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  550.15
+                       },
+                       {
+                           "index":  335,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  564
+                       },
+                       {
+                           "index":  336,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  591.75
+                       },
+                       {
+                           "index":  338,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  619.15
+                       },
+                       {
+                           "index":  340,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  633
+                       },
+                       {
+                           "index":  341,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  495
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  715.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

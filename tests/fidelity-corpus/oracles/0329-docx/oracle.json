@@ -1,0 +1,2271 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0329-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:13:36Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0329-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0329-docx.docx",
+                   "sha256":  "4b113815b40484d1756c6ea4868aab2ef816a9aa02579e872db006b55df2fd37",
+                   "bytes":  108236
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  371,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  64.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "\t",
+                           "page":  1,
+                           "yPt":  79.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  108.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Skills Audit \t",
+                           "page":  1,
+                           "yPt":  149.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "For governors, trustees of single academy trusts and academy committee members ",
+                           "page":  1,
+                           "yPt":  169.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "A skills audit for trustees of multi academy trusts can be found on the NGA website",
+                           "page":  1,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "The purpose of the skills audit",
+                           "page":  1,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Effective governance requires a board with a range of skills. These skills enable governors and trustees to ask the right questions, analyse data and have discussions which create robust accountability for school leaders. This skills audit is a way of assessing the board’s breadth and depth of skills, knowledge and behaviour.",
+                           "page":  1,
+                           "yPt":  223.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "The skills audit should be completed together with the accompanying skills matrix as part of an evaluation process. See our guidance on how to use the NGA skills audit and matrix.  ",
+                           "page":  1,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Format and structure of the skills audit",
+                           "page":  1,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "This skills audit is based on the six features of effective governance that are referred to in the DfE’s competency framework. The audit is designed to cover a broad range of skills, knowledge and behaviour but does not attempt to replicate the 200 plus competencies listed in the framework.",
+                           "page":  1,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "No individual will have all the skills listed in the audit. The governing board is a team, and the purpose of the audit is to ensure that each skill below is covered by at least one of the governors/trustees around the table.  ",
+                           "page":  1,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  18,
+                           "text":  "How to complete the skills audit",
+                           "page":  1,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "The skills audit consists of a series of statements. Rate your level of agreement with each statement on a scale of 1-5, with 1 indicating strong disagreement, and 5 indicating strong agreement.  ",
+                           "page":  1,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "National Governance Association",
+                           "page":  1,
+                           "yPt":  551.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "The National Governance Association (NGA) is the membership organisation for governors, trustees and clerks of state schools in England.",
+                           "page":  1,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  591.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "We are an independent, not-for-profit charity that aims to improve the educational standards and wellbeing of young people by increasing the effectiveness of governing boards and promoting high standards. We are expert leaders in school and trust governance, providing information, advice and guidance, professional development and e-learning.",
+                           "page":  1,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  658.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "We represent the views of governors, trustees and clerks at a national level and work closely with, and lobby, UK government and educational bodies.",
+                           "page":  1,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  699.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "www.nga.org.uk ",
+                           "page":  1,
+                           "yPt":  712.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  726
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Audit responses should be collated in a skills matrix which is available from www.nga.org.uk.",
+                           "page":  1,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  484.15
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\f",
+                           "page":  1,
+                           "yPt":  739.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007Knowledge, experience, skills and behaviours\f",
+                           "page":  2,
+                           "yPt":  135.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u00072",
+                           "page":  2,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u00075",
+                           "page":  2,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007Strategic leadership",
+                           "page":  2,
+                           "yPt":  169.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007I am/have been a governor or trustee in another school or board member in another sector",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u00072",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007I am/have been chair of a board or committee",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007I have an awareness of national education policy (e.g. school funding, curriculum, teaching and learning)",
+                           "page":  2,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007I have experience of the school’s local community ",
+                           "page":  2,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u00075",
+                           "page":  2,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u0007I understand the difference between strategic and operational decisions",
+                           "page":  2,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u00076",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007I have experience and expertise in strategy development",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u00077",
+                           "page":  2,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u0007I understand the principle of stakeholder engagement, e.g. seeking views and evaluating feedback from parents and staff to support the decision-making process",
+                           "page":  2,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u00078",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007I understand the principles of risk management: how to prioritise, assess and mitigate against risks",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u00072. Accountability",
+                           "page":  2,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  133,
+                           "text":  "\u0007I have worked with leaders to establish expectations for improvement",
+                           "page":  2,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u00072",
+                           "page":  2,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007I understand the elements that make up a broad and balanced school curriculum ",
+                           "page":  2,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u0007I can interpret data and statistics relating to pupil progress and outcomes and use it to identify areas for development",
+                           "page":  2,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  157,
+                           "text":  "\u0007I am confident I know enough to ask questions and challenge leaders on matters relating to educational outcomes",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  164,
+                           "text":  "\u00075",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  165,
+                           "text":  "\u0007I have experience of financial planning: budgeting, monitoring and compliance ",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u00076",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  173,
+                           "text":  "\u0007I understand how the financial efficiency of schools is measured and compared to similar schools",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  180,
+                           "text":  "\u00077",
+                           "page":  2,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u0007I know how staff are recruited to schools",
+                           "page":  2,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u00078",
+                           "page":  2,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u0007I understand how staff pay decisions impact the school’s budget ",
+                           "page":  2,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  196,
+                           "text":  "\u00079",
+                           "page":  2,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  197,
+                           "text":  "\u0007I have experience of preparing for and responding to inspection and oversight",
+                           "page":  2,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  203,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  204,
+                           "text":  "\u000710",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  205,
+                           "text":  "\u0007I understand the national performance measures that are used to monitor school performance",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  208,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  213,
+                           "text":  "\u00073.  People",
+                           "page":  2,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u0007I regularly refer to professional advice to inform my own judgements",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  228,
+                           "text":  "\u00072",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  229,
+                           "text":  "\u0007I know how to build the knowledge I need to be effective in my governance role",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  236,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u0007I seek to resolve misunderstanding at the earliest opportunity in order to avoid conflict",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007I can build consensus through clearly presenting my views",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  252,
+                           "text":  "\u00075",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  253,
+                           "text":  "\u0007I have built strong collaborative relationships with members of the board",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  260,
+                           "text":  "\u0007strongly disagree   strongly agree\f",
+                           "page":  2,
+                           "yPt":  117
+                       },
+                       {
+                           "index":  261,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  262,
+                           "text":  "\u0007Knowledge, experience, skills and behaviours\f",
+                           "page":  3,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  271,
+                           "text":  "\u00071",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  272,
+                           "text":  "\u00072",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  273,
+                           "text":  "\u00073",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  274,
+                           "text":  "\u00074",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  275,
+                           "text":  "\u00075",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  278,
+                           "text":  "\u00074. Structures",
+                           "page":  3,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  279,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  285,
+                           "text":  "\u00071",
+                           "page":  3,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  286,
+                           "text":  "\u0007I understand how the strategic role of a governing board differs from the management responsibilities carried out by senior leaders in schools",
+                           "page":  3,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  288,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  291,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  292,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  293,
+                           "text":  "\u00072",
+                           "page":  3,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  294,
+                           "text":  "\u0007I understand the distinct responsibilities of the board’s committees ",
+                           "page":  3,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  295,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  296,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  297,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  299,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  301,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  302,
+                           "text":  "\u00075. Compliance",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  309,
+                           "text":  "\u00071",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  310,
+                           "text":  "\u0007I am aware of the legal duties and responsibilities of a governor/trustee, e.g. the safeguarding of children and in respect of pupils with special educational needs and disabilities",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  312,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  313,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  314,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  315,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  316,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  317,
+                           "text":  "\u00072",
+                           "page":  3,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  318,
+                           "text":  "\u0007I feel able to speak up if I am concerned about non-compliance",
+                           "page":  3,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  319,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  320,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  321,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  322,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  325,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  326,
+                           "text":  "\u00076. Evaluation",
+                           "page":  3,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  327,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  328,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  329,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  330,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  332,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  333,
+                           "text":  "\u00071",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  334,
+                           "text":  "\u0007I have identified the areas where I need to develop my knowledge and skills as a governor/trustee",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  335,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  336,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  338,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  340,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  341,
+                           "text":  "\u00072",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  342,
+                           "text":  "\u0007I seek out opportunities to improve my practice (attending training, learning from others)",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  343,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  344,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  345,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  346,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  347,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  348,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  349,
+                           "text":  "\u0007     strongly disagree   strongly agree",
+                           "page":  3,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  350,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  351,
+                           "text":  "Existing governors/trustees only:",
+                           "page":  3,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  352,
+                           "text":  "What contribution do you feel you have made to the governing board over the past year?",
+                           "page":  3,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  353,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  422.65
+                       },
+                       {
+                           "index":  354,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  355,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  458.65
+                       },
+                       {
+                           "index":  356,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  471.75
+                       },
+                       {
+                           "index":  357,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  485.25
+                       },
+                       {
+                           "index":  358,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  498.75
+                       },
+                       {
+                           "index":  359,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  360,
+                           "text":  "Please give brief details of courses you have undertaken in the past year - include governor training, work-based training/development and any other relevant development activities.",
+                           "page":  3,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  361,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  362,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  363,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  588.4
+                       },
+                       {
+                           "index":  364,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  601.9
+                       },
+                       {
+                           "index":  365,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  615.4
+                       },
+                       {
+                           "index":  366,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  367,
+                           "text":  "Are there any additional areas of the governing board’s responsibilities which you would like to contribute to in the future?",
+                           "page":  3,
+                           "yPt":  642
+                       },
+                       {
+                           "index":  368,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  369,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  691.5
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  714
+                       },
+                       {
+                           "index":  371,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  736.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

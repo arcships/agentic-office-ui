@@ -1,0 +1,1125 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0568-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:29:04Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0568-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0568-docx.docx",
+                   "sha256":  "577d4d4b4cc45fc255e1ec8101010029ad5420a1ba69e16cb9c2c2c9368e4ce5",
+                   "bytes":  23862
+               },
+    "oraclePdf":  null,
+    "pageCount":  8,
+    "paragraphCount":  180,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595,
+                         "heightPt":  842,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Job Title: Commercial Project Lead, UK Holocaust Memorial Foundation (UKHMF) (MHCLG)",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Role Summary: This role will see you assigned to the Ministry of Housing, Communities and Local Government (MHCLG). MHCLG operates a highly diverse and commercial agenda with responsibility for delivery of the Holocaust Memorial Foundation and Learning Centre (UKHMF) - a significantly large commercial, construction programme. We are seeking a candidate to fill a new and exciting opportunity as part of the UKHMF senior leadership project team.",
+                           "page":  1,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The post holder will be responsible for ensuring that all strands of commercial activity within the programme are planned, resourced, and delivered to established timescales.  They will be responsible for leading all end-to-end commercial aspects of the programme, developing and implementing the commercial strategy, undertaking contractual negotiations and providing post-mobilisation commercial oversight and management.  The post holder will also be responsible for ensuring robust contract management and change control protocols are adopted and followed in accordance with the particular terms of the contracts. They will work closely with the UKHMF SRO, Programme Manager, Project Director, the Head of Procurement and the Commercial Director.",
+                           "page":  1,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  6,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Location: London",
+                           "page":  1,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  379.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Security Clearance: CTC",
+                           "page":  1,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Salary: This role is at Associate Commercial Specialist level with a pay scale of £65,000 to £96,909+ up to 15% performance-related-pay, GCO pension and GCO terms. Successful candidates that are existing Civil Servants will be:",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "●       Offered a salary in line with the standard Civil Service rules on level transfer or promotion;",
+                           "page":  1,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "●       Offered the choice between GCO terms, or Cabinet Office Civil Service terms if they prefer. In such instances, the salary will be adjusted downwards to sit on the GCO Civil Service equivalent pay scale for ACS level which is £58,562 - £75,000.",
+                           "page":  1,
+                           "yPt":  496.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "●       Existing Civil Servants will move to modernised terms and conditions on appointment.  ",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "●        A loan agreement will apply to existing civil servants outside of the GCO who score a B at ADC and are successful at interview. For further information please get in touch with your recruitment contact.",
+                           "page":  1,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  16,
+                           "text":  " Benefits:  As a valued employee of the Government Commercial Organisation (GCO), you will have access to all the benefits the centre has to offer; including flexible working, generous benefits, Career Coaches, Mentors, L\u0026D, a Commercial College, active talent management and, most importantly, access to commercial projects that will far exceed the scale and complexity on offer elsewhere in the UK.",
+                           "page":  1,
+                           "yPt":  608.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  682.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Please note that any move across the Civil Service on or after 4 October 2018 may have implications on an employee’s ability to carry on claiming childcare vouchers.",
+                           "page":  1,
+                           "yPt":  696.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  726
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Vacancy reference: Civil Service Jobs Ref:13284",
+                           "page":  1,
+                           "yPt":  740.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Reports to: Alex Powell, Chief Executive Officer, Holocaust Memorial, (MHCLG)",
+                           "page":  2,
+                           "yPt":  87.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Closing Date: Tuesday 1st October 2019",
+                           "page":  2,
+                           "yPt":  102
+                       },
+                       {
+                           "index":  24,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  117
+                       },
+                       {
+                           "index":  25,
+                           "text":  "The Role",
+                           "page":  2,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "The Department is seeking an experienced and effective commercial quantity surveyor or construction professional to provide excellent commercial advice and support to this key Departmental programme. This role requires senior-level leadership experience with the ability to drive the commercial aspects of the programme forward and establish a strategy and contract management framework that will ensure commercial best practice is applied at all stages to guarantee successful delivery.",
+                           "page":  2,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  28,
+                           "text":  "The role requires a high degree of construction commercial acumen and the ability to demonstrate a strategic and political perspective at all times. It will require a results-focused individual who will have responsibility for fostering collaborative relationships and influencing challenging stakeholders, both within and external to the Department, to build credibility and secure buy-in to key commercial decisions.",
+                           "page":  2,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The post holder will be responsible for:",
+                           "page":  2,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  31,
+                           "text":  "●       Overseeing all commercial aspects of the programme, including post-award activities.",
+                           "page":  2,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "●       Effectively and proactively managing commercial risks and issues and identifying and managing commercial opportunities.",
+                           "page":  2,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "●       Attendance at Programme Boards and influencing key decisions made at these forums.",
+                           "page":  2,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "●       Developing and maintaining constructive relationships with a variety of key stakeholders.",
+                           "page":  2,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "●       Obtaining support and agreement for strategies from key stakeholders so that implementation and compliance are optimised.",
+                           "page":  2,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "●       Ensuring compliance with procurement Regulations and managing team delivery of procurements in line with best practise construction processes and standards:",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "-       preparation of procurement strategy and tender documents",
+                           "page":  2,
+                           "yPt":  526.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "-       managing the tender process and reporting on progress",
+                           "page":  2,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "-       assembly of contract documentation.",
+                           "page":  2,
+                           "yPt":  556.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "●       Embedding robust contract management relationship and protocols within the project team and with the supply chain.",
+                           "page":  2,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "●       Evaluation of change proposals including assessment of budget and programme impact.",
+                           "page":  2,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "●       Effective Dispute resolution.",
+                           "page":  2,
+                           "yPt":  629.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  644.25
+                       },
+                       {
+                           "index":  44,
+                           "text":  "In addition, the post holder will be expected to:",
+                           "page":  2,
+                           "yPt":  658.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "●       Attend supply chain meetings.",
+                           "page":  2,
+                           "yPt":  673.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "●       Provide commercial advice on cost forecasting and cost planning[JF1] reports produced by external consultants.",
+                           "page":  2,
+                           "yPt":  688.15
+                       },
+                       {
+                           "index":  47,
+                           "text":  "●       Actively participate in regular review of project risks and opportunities to minimise outturn cost through Value Engineering.",
+                           "page":  2,
+                           "yPt":  717.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "●       Be a visible and effective leader in the project team, the Government Commercial Organisation and the wider Department, contributing to team knowledge and sharing experience and skills with others, particularly on knowledge transfer of key construction commercial principles and practices.",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  49,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Experience will be required in several of the following areas:",
+                           "page":  3,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  51,
+                           "text":  "●       Experience of commercial management of large construction projects in a similarly complex, challenging and political arena.",
+                           "page":  3,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "●       Experience of developing and implementing commercial strategies and leading tendering activities for large public sector construction projects.",
+                           "page":  3,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "●       Sound knowledge and expertise of the main industry forms including NEC3",
+                           "page":  3,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "●       Experience of supplier and relationship management for significant contracts.",
+                           "page":  3,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  55,
+                           "text":  "●       Experience of engaging successfully with a wide variety of stakeholders from a wide range of disciplines.",
+                           "page":  3,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  56,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Essential Criteria:",
+                           "page":  3,
+                           "yPt":  291.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "●       Have recent and relevant Quantity Surveying (or similar) experience gained from delivering a major construction programme.",
+                           "page":  3,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  59,
+                           "text":  "●       A clear track record leading on projects and overseeing key relationships with contractors to deliver the work.",
+                           "page":  3,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "●       Proven capability of working in a collaborative environment with a strong cross-functional teamwork ethos.",
+                           "page":  3,
+                           "yPt":  376.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "●       Ability to lead complex procurements and secure contractual agreements that maximise operational and cost benefits in accordance with Public Procurement Regulations.",
+                           "page":  3,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  62,
+                           "text":  "●       Ability to lead negotiation activities (including dispute resolution) to deliver savings and other optimal outcomes.",
+                           "page":  3,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  63,
+                           "text":  "●       Excellent analytical skills (to assess value for money and commercial risk).",
+                           "page":  3,
+                           "yPt":  479.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "●       The ability to support the development of others by sharing technical knowledge, coaching and mentoring.",
+                           "page":  3,
+                           "yPt":  494.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "●        Applicants must have achieved an A or a B* at a GCF Assessment and Development Centre (ADC) or be willing** to attend an ADC.",
+                           "page":  3,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  66,
+                           "text":  "* Those candidates with a B grade would only be eligible for appointment on a fixed-term basis (for external candidates) or temporary promotion basis (for existing Civil Servants) until such time when they secure an A at the ADC, at which point they can be offered a permanent contract without further competition. ‘A’ grade candidates will be eligible for a permanent appointment.",
+                           "page":  3,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  67,
+                           "text":  "** For those who have already attended an ADC and not achieved an A or B, they must be eligible to re-sit (in line with re-assessment policy).",
+                           "page":  3,
+                           "yPt":  625.9
+                       },
+                       {
+                           "index":  68,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  655.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Government Commercial Function People Standards for the Profession: To be successful, candidates will need to demonstrate capability against the People Standards for the Profession.",
+                           "page":  3,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  70,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  712.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Indicative Timeline",
+                           "page":  3,
+                           "yPt":  739.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  754.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Please note that these dates are only indicative at this stage and could be subject to change. If you are unable to meet these time frames, please let us know in your application.",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  74,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  75,
+                           "text":  "The anticipated timetable is as follows:",
+                           "page":  4,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Advert Open \u0026 Close: 9th September 2019 to 1st October 2019",
+                           "page":  4,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Sift Meeting: W/C 7th October 2019",
+                           "page":  4,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Assessment Centre: 17th October 2019 (to be held in central London – please keep the date free)",
+                           "page":  4,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Final Panel Interviews: W/C 21st and 28th of October (to be held in London – please keep the date free)",
+                           "page":  4,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Anticipated Outcomes: Late October",
+                           "page":  4,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Overview of the Process",
+                           "page":  4,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  262.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "The Government Commercial Function has its own professional standards framework and the recruitment process is based on this as well as the essential and desirable criteria for the role.",
+                           "page":  4,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  85,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Your CV and statement of suitability will be assessed by the panel against the criteria for the role.  If the panel deems you have passed the sift on that basis, you will be invited to attend the commercial assessment centre.  After the assessment centre, the panel will consider all applicants who obtain either an A or B and decide who to put forward to a final panel interview.",
+                           "page":  4,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  88,
+                           "text":  "The assessment centre and final panel will be held in Central London. You will be advised of the format in advance.",
+                           "page":  4,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  89,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  453
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Candidates may have the opportunity to meet with the recruiting Line Manager to learn more about the role and the organisation, further detail of this will be confirmed with the applicant.",
+                           "page":  4,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  91,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  511.5
+                       },
+                       {
+                           "index":  92,
+                           "text":  "We regret that due to the volume of applicants, we are unable to provide feedback to candidates who do not get through the sift stage.",
+                           "page":  4,
+                           "yPt":  526.15
+                       },
+                       {
+                           "index":  93,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  94,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Welcome Message from Gareth Rhys Williams, Government Chief Commercial Officer",
+                           "page":  4,
+                           "yPt":  584.65
+                       },
+                       {
+                           "index":  96,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  599.25
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Thank you for your interest in joining HM Government’s Commercial Function. Building a strong Commercial Function in Government, and with it, the right commercial capability is at the heart of a far-reaching programme of Civil Service Reform.",
+                           "page":  4,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  98,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  658.15
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Creating the Commercial Function is the response to the challenges that Government has faced in recent times, and is an essential element of the Government’s efforts to address the value for money agenda while delivering higher-quality public services.",
+                           "page":  4,
+                           "yPt":  672.75
+                       },
+                       {
+                           "index":  100,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  716.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "My vision is to make the Government’s Commercial Function the best in the UK: staffed with top commercial specialists, creating and managing innovative, efficient and effective commercial arrangements. This is an exciting and diverse environment - our procurements can range from £100k to multi-billion pound contracts; with annual spend on individual contracts often exceeding £500m. Our supply base includes SME\u0027s and the largest multinationals; and our business models have the Government acting as shareholder or sponsor, as well as being an ‘intelligent client’.",
+                           "page":  4,
+                           "yPt":  731.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "We need to continue to improve our knowledge of the marketplace. We need to maximise value from our commercial dealings. We need senior commercial specialists across all Government Departments working collectively to address common ‘Crown’ objectives and acting as a single customer.",
+                           "page":  5,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  104,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Government has recognised the crucial importance of building the senior leadership group within the Commercial Function; recognised as senior professionals, supported through ongoing specialised training and development, and encouraged to make personal progress. We need to build a cadre of commercial talent in all government departments; people who can manage our commercial portfolios, who can lead our most complex and novel programmes and projects, people who have the gravitas and depth of experience to work alongside our policy and operational leaders to develop innovative commercial arrangements, whether through joint ventures, outsourcing or best-in-class contracts.",
+                           "page":  5,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Since Inception, the Commercial Recruitment Hub has successfully recruited over 400 commercial experts into a variety of government departments across our four senior grades.",
+                           "page":  5,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  108,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  109,
+                           "text":  "I hope you will be inspired to join us and help lead the ongoing commercial reform agenda of the Civil Service. You won’t find a more exciting or diverse challenge elsewhere.",
+                           "page":  5,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  110,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  453
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Background to the Commercial Function",
+                           "page":  5,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  112,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  113,
+                           "text":  "The Civil Service is one of the biggest and most complex employers in the UK employing over 400,000 Civil Servants serving both Ministers and the public to deliver the priorities of the Government of the day. These include major projects with a lifecycle cost of around £500bn, as well as programmes and services that affect everyone in the United Kingdom. The annual spend is c. £45bn per annum with a range of suppliers including Small and Medium Enterprises.",
+                           "page":  5,
+                           "yPt":  496.9
+                       },
+                       {
+                           "index":  114,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  584.65
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Following issues with some major contracts and key suppliers, the Civil Service has committed itself to dramatically improving its commercial performance. This has included establishing a Commercial Function that will operate with, and in support of, departments. A senior Government Chief Commercial Officer was appointed from the private sector to head up the Commercial Function. This coincided with the first set of Commercial Standards published for Government in February 2016 and updated on November 2016, which we benchmark against.",
+                           "page":  5,
+                           "yPt":  599.25
+                       },
+                       {
+                           "index":  116,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  702
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Commercial resources are overseen by the function number some 4000 staff across Whitehall, and consists of:",
+                           "page":  5,
+                           "yPt":  716.65
+                       },
+                       {
+                           "index":  118,
+                           "text":  "●       A number of core interlocking central teams working together on Policy, Standards and Continuous Improvement, Complex Transactions, Markets and Suppliers (that will build pan-government relationships with key suppliers) and Commercial Capability",
+                           "page":  6,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  119,
+                           "text":  "●       Colleagues in the Commercial Directorates within Departments and Agencies, and",
+                           "page":  6,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  120,
+                           "text":  "●       The Crown Commercial Service, a trading fund sourcing common goods and services for the Civil Service and the Wider Public Sector",
+                           "page":  6,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  122,
+                           "text":  "The Commercial Function is led by Gareth Rhys Williams, the Government Chief Commercial Officer (GCCO). He reports directly to the Chief Executive of the Civil Service, John Manzoni.",
+                           "page":  6,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  123,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  124,
+                           "text":  "Additional Information",
+                           "page":  6,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  125,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  126,
+                           "text":  "The information offered is supplied in good faith but does not in itself form any part of the contract of employment.",
+                           "page":  6,
+                           "yPt":  262.5
+                       },
+                       {
+                           "index":  127,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  291.75
+                       },
+                       {
+                           "index":  128,
+                           "text":  "Eligibility: The post is advertised to suitably qualified people in the external market and on level transfer or promotion to existing Civil Servants and those in accredited Non-Departmental Public Bodies.",
+                           "page":  6,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  129,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "Appointment Term: Applicants must have achieved an A or a B* at a GCF Assessment and Development Centre (ADC) or be willing** to attend an ADC.",
+                           "page":  6,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  131,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  132,
+                           "text":  "* Those candidates with a B grade would only be eligible for appointment on a fixed term basis (for external candidates) or temporary promotion basis (for existing Civil Servants) until such time when they secure an A at the ADC, at which point they can be offered a permanent contract without further competition. ‘A’ grade candidates will be eligible for permanent appointments.",
+                           "page":  6,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  133,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  134,
+                           "text":  "** For those who have already attended an ADC and not achieved an A or B, they must be eligible to re-sit (in line with re-assessment policy).",
+                           "page":  6,
+                           "yPt":  496.9
+                       },
+                       {
+                           "index":  135,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  526.15
+                       },
+                       {
+                           "index":  136,
+                           "text":  "Arrangements for interview: Expenses incurred by candidates during the recruitment process will not be reimbursed by the Department except in exceptional circumstances and only when agreed in advance.",
+                           "page":  6,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  137,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  584.65
+                       },
+                       {
+                           "index":  138,
+                           "text":  "Working Arrangements: This role is available for full-time, part-time or flexible working arrangements (including job share arrangements).",
+                           "page":  6,
+                           "yPt":  599.25
+                       },
+                       {
+                           "index":  139,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Security Clearance:  This role requires Baseline Personnel Security Standard (BPSS) and either Counter Terrorism Check (CTC) or Security Check (SC) clearance. Information for candidates about security clearance can be found at:",
+                           "page":  6,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  141,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  687.4
+                       },
+                       {
+                           "index":  142,
+                           "text":  "https://www.gov.uk/government/publications/national-security-vetting-advice-for-people-who-are-being-vetted",
+                           "page":  6,
+                           "yPt":  702
+                       },
+                       {
+                           "index":  143,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  731.25
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Please note that CTC clearance would normally require 3 years’ UK residency in the past 3 years and SC clearance would normally require 5 years’ UK residency in the past 5 years.  This is not an absolute requirement but supplementary checks may be required where individuals have not lived in the UK for the required period. This may mean that your security clearance (and therefore your appointment) will take longer or, in some cases, not be possible.",
+                           "page":  7,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  145,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Reserved for UK Nationals: Certain posts, notably those concerned with security and intelligence, might be reserved for British Citizens, but this will not normally prevent access to a wide range of developmental opportunities within the Civil Service.",
+                           "page":  7,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  147,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  148,
+                           "text":  "This is not a reserved post.",
+                           "page":  7,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  149,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Conflicts of Interest: Candidates must note the requirement to declare any interests they may have that might cause questions to be raised about their approach to the business of the Department. They are required to declare any relevant business interests, shareholdings, positions of authority, retainers, consultancy arrangements or other connections with commercial, public or voluntary bodies, both for themselves and for their spouses/partners.",
+                           "page":  7,
+                           "yPt":  262.5
+                       },
+                       {
+                           "index":  151,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  152,
+                           "text":  "The successful candidate will be required to give up any conflicting interests and his/her other business and financial interests may be published.",
+                           "page":  7,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  153,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  154,
+                           "text":  "Equality and Diversity: The Government Commercial Function is committed to being an equal opportunities employer. We value and welcome diversity. We aim to develop all our staff to enable them to make a full contribution to meeting our objectives and to fulfil their own potential on merit. We will not tolerate harassment or other unfair discrimination on grounds of sex, marital status, race, colour, nationality, ethnic origin, disability, age, religion or sexual orientation. We will promote and support the use of a range of flexible working patterns to enable staff to balance home and work responsibilities; we will treat people fairly irrespective of their working arrangements.",
+                           "page":  7,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  155,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  526.15
+                       },
+                       {
+                           "index":  156,
+                           "text":  "Under the terms of the Equality Act 2010, we are legally required to consider making reasonable adjustments to ensure that disabled people are not disadvantaged in the recruitment and selection process. We are therefore committed to meeting, wherever possible, any needs you specify in your application. We will also consider any reasonable adjustments under the terms of the Act to enable any applicant with a disability (as defined under the Act) to meet the requirements of the post.",
+                           "page":  7,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  157,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  158,
+                           "text":  "The Government Commercial Function offers a Guaranteed Interview Scheme (GIS) for all disabled applicants. We are committed to interviewing all applicants with a disability who provide evidence of meeting the minimum requirements necessary for the post, as set out in this applicant pack.",
+                           "page":  7,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  159,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  702
+                       },
+                       {
+                           "index":  160,
+                           "text":  "To be eligible, your disability must be within the definition laid down in the Equality Act 2010. A disabled person is defined by the Equality Act 2010 as someone who has a physical or mental impairment, which has a substantial and long-term adverse effect on their ability to perform normal day-to-day activities. For the purposes of this policy, these words have the following meanings:",
+                           "page":  7,
+                           "yPt":  716.65
+                       },
+                       {
+                           "index":  161,
+                           "text":  "●       ‘Substantial’ means more than minor or trivial",
+                           "page":  8,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "●       ‘Long-term’ means that the effect of the impairment has lasted, or is likely to last, 12 months (there are special rules covering recurring or fluctuating conditions)",
+                           "page":  8,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  163,
+                           "text":  "●       ‘Normal day-to-day activities’ include everyday things like eating, washing, walking and going shopping.",
+                           "page":  8,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  164,
+                           "text":  " ",
+                           "page":  8,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  165,
+                           "text":  "Should you consider yourself eligible to apply for this post under the Guaranteed Interview Scheme, please complete the relevant section during the application process.",
+                           "page":  8,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  166,
+                           "text":  " ",
+                           "page":  8,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  167,
+                           "text":  "Civil Service Code: All Civil Servants are subject to the provisions of the Civil Service Code that details the Civil Service values, standards of behaviour and rights and responsibilities. For further information visit Gov.UK.",
+                           "page":  8,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  168,
+                           "text":  " ",
+                           "page":  8,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  169,
+                           "text":  "Civil Service Recruitment Principles:  The Government Commercial Function’s recruitment processes are underpinned by the principle of selection for appointment on merit on the basis of fair and open competition, as described in the Civil Service Commission Recruitment Principles.",
+                           "page":  8,
+                           "yPt":  291.75
+                       },
+                       {
+                           "index":  170,
+                           "text":  " ",
+                           "page":  8,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "More detailed information can be found on the Civil Service Commission website: http://civilservicecommission.independent.gov.uk.   ",
+                           "page":  8,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  172,
+                           "text":  " ",
+                           "page":  8,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  173,
+                           "text":  "Complaints: If you feel your application has not been treated in accordance with the Recruitment Principles, and you wish to make a complaint, you should contact Helen Mallison (helen.mallison@cabinetoffice.gov.uk) in the first instance. If you are not satisfied with the response you receive, you can contact the Civil Service Commission via the following web page: http://civilservicecommission.independent.gov.uk/civil-service-recruitment/complaints/.",
+                           "page":  8,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  174,
+                           "text":  " ",
+                           "page":  8,
+                           "yPt":  496.9
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Reserve Lists: If we receive applications from more suitable candidates than we have vacancies for at this time, we may hold suitable applicants on a reserve list for 12 months, and future vacancies in the Civil Service requiring the same skills and experience could be offered to candidates on the reserve list without a new competition.",
+                           "page":  8,
+                           "yPt":  511.5
+                       },
+                       {
+                           "index":  176,
+                           "text":  " ",
+                           "page":  8,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  177,
+                           "text":  "Line Manager Notification: For internal candidates, we strongly recommend that you advise your Line Manager of your application, particularly if you get to assessment centre stage.  Previous candidates have found it helpful to discuss the ADC outcome report with their Line Manager and seek their support on areas for development. ",
+                           "page":  8,
+                           "yPt":  584.65
+                       },
+                       {
+                           "index":  178,
+                           "text":  " ",
+                           "page":  8,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  179,
+                           "text":  "Alternative Formats: If you wish to receive a hard copy of the information, or in an alternative format e.g. Audio, Braille or large font then please contact: commercialresourcinghub@cabinetoffice.gov.uk.",
+                           "page":  8,
+                           "yPt":  658.15
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  702
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

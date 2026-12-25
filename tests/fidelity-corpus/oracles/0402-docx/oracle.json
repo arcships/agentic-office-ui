@@ -1,0 +1,231 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0402-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:18Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0402-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0402-docx.docx",
+                   "sha256":  "f0db6df408a234a5541a2548b77f0f8ce5e5363c77d6c9b86176d76300846381",
+                   "bytes":  18026
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  31,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Model exclusion letter 5 (permanent exclusion)",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "From a head teacher notifying the parent of a permanent exclusion",
+                           "page":  1,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "\u000bDear [parent/carer\u0027s name]",
+                           "page":  1,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "I regret to inform you of my decision to exclude [child\u0027s name] permanently with effect from [date].  This means that [child\u0027s name] will not be allowed in this school unless [he/she] is reinstated by the governing body.  Alternative arrangements for [child’s name]’s education will be made.    ",
+                           "page":  1,
+                           "yPt":  196.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "I realise that this exclusion may well be upsetting for you and your family, but the decision to exclude [child\u0027s name] has not been taken lightly.  [Child\u0027s name] has been excluded permanently because [reason for exclusion — also include any other relevant previous history here].",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "As this is a permanent exclusion the governing board must meet to consider reinstating your child.  At the hearing you may make representations to the governing board if you wish, and ask them to reinstate your child in school. In the light of its consideration, the governing board can either: decline to reinstate your child; or direct reinstatement of your child immediately or on a particular date. If the governing board decides against reinstatement of your child, you can request their decision to be reviewed by an independent review panel. ",
+                           "page":  1,
+                           "yPt":  334.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "The latest date on which the governing board can meet is [date — no later than 15 school days from the date the governing board is notified].  If you wish to make representations to the governing board and wish to be accompanied by a friend or representative please contact [name of contact] on/at [contact details — address, telephone number, email], as soon as possible. [Pupil’s name] is also able to attend and participate in the meeting if you feel it is appropriate for them to do so.   ",
+                           "page":  1,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "You will, whether you choose to make representations or not, be notified by the clerk to the governing board of the time, date and location of the meeting.  Please advise if you have a disability or special needs which would affect your ability to attend the meeting.  Also, please inform [contact] if it would be helpful for you to have an interpreter present at the meeting.",
+                           "page":  1,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "If you think this exclusion has occurred as a result of discrimination as defined by the Equality Act 2010, then you may raise this with the governing board.",
+                           "page":  1,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "We will set work for [name of child] to be completed during the first five school days of this exclusion.  Please ensure that work set by the school is completed and returned to us promptly for marking [detail the arrangements for this]. ",
+                           "page":  1,
+                           "yPt":  667.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "You have a duty to ensure that your child is not found in a public place during the first five school days of this exclusion, i.e. on [specify the precise dates] unless there is reasonable justification for this.  I must warn you that you may be prosecuted or receive a penalty notice from the local authority, if your child is found in a public place during normal school hours, on the specified dates, without reasonable justification. ",
+                           "page":  1,
+                           "yPt":  722.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "[Paragraph for pupils resident in your LA] ",
+                           "page":  2,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "From the sixth school day of [pupil name]’s exclusion onwards i.e. [specify date] the Local Authority will provide suitable full-time education.  I have today informed the TBAP Multi-Academy Trust of [pupil name]’s exclusion and they will contact you directly about the arrangements for [pupil name]’s education from the sixth day of exclusion.",
+                           "page":  2,
+                           "yPt":  155.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  " [Paragraph for use if pupil is a Looked After Child]",
+                           "page":  2,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "As [pupil name] is a Looked After Child, the TBAP Multi-Academy Trust will endeavour to arrange alternative provision from the first day following this exclusion.",
+                           "page":  2,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  " [Paragraph for pupils resident outside of your LA]",
+                           "page":  2,
+                           "yPt":  307.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "From the sixth school day of the exclusion onwards i.e. [specify date], [name of LA where pupil lives] Council will provide suitable full-time education. I have today informed [name of officer] at [name of local authority] of your child’s exclusion and they will contact you about the education arrangements from the sixth school day of the exclusion.  You can contact them at [give contact details].",
+                           "page":  2,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "You may find the following sources of free and impartial advice and information useful:",
+                           "page":  2,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Coram Children’s Legal Centre: www.childlawadvice.org.uk (0300 330 5485).",
+                           "page":  2,
+                           "yPt":  460.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "ACE Education: http://www.ace-ed.org.uk/ (advice line service 0300 0115 142 on Monday to Wednesday from 10am to 1pm during term time).",
+                           "page":  2,
+                           "yPt":  487.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "A copy of the Government’s guidance, ‘Exclusion from maintained schools, Academies and Pupil Referral Units in England’, can be downloaded from the Department for Education’s website at: https://www.gov.uk/government/publications/school-exclusion",
+                           "page":  2,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "You may also wish to contact Kyria Parsons, Lead Adviser, who can provide advice on the process of exclusion.  She can be contacted by telephoning 0208 753 6797 or by emailing: kyria.parsons@lbhf.gov.uk",
+                           "page":  2,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  24,
+                           "text":  "[And where considered relevant by the headteacher, links to services such as:] ",
+                           "page":  2,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Information Advice \u0026 Support Services Network (formerly known as the local parent partnership) https://councilfordisabledchildren.org.uk/information-advice-and-support-services-network/about",
+                           "page":  2,
+                           "yPt":  709.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "National Autistic Society (NAS School Exclusion Service (England) (0808 800 4002 or schoolexclusions@nas.org.uk) ",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Independent Parental Special Education Advice (http://www.ipsea.org.uk/ .",
+                           "page":  3,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Yours sincerely",
+                           "page":  3,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "[Name]",
+                           "page":  3,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Head teacher ",
+                           "page":  3,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  224.65
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

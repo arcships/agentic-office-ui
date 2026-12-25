@@ -1,0 +1,1989 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0837-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:30Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0837-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0837-docx.docx",
+                   "sha256":  "e6ef49d710273463e71fe48e554cb1bd7caa097237a63119b310932041f59e9a",
+                   "bytes":  42733
+               },
+    "oraclePdf":  null,
+    "pageCount":  6,
+    "paragraphCount":  324,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595,
+                         "heightPt":  842,
+                         "topMarginPt":  14.2,
+                         "bottomMarginPt":  35.45,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "APPENDIX 6. TENDER QUESTIONNAIRE",
+                           "page":  1,
+                           "yPt":  104.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  120.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "INVITATION TO TENDER (ITT) DOVE HEADWATERS PROJECT",
+                           "page":  1,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Standard Selection Questionnaire",
+                           "page":  1,
+                           "yPt":  158.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "The authority confirms that it will keep confidential and will not disclose to any third parties any information obtained from a named customer contact, other than to the Cabinet Office and/or contracting authorities defined by the regulations, or pursuant to an order of the court or demand made by any competent authority or body where the authority is under a legal or regulatory obligation to make such a disclosure.",
+                           "page":  1,
+                           "yPt":  175.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Part 1: Potential supplier Information",
+                           "page":  1,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Please answer the following questions in full. Note that every organisation that is being relied on to meet the selection must complete and submit the Part 1 and Part 2 self-declaration. ",
+                           "page":  1,
+                           "yPt":  243
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Section 1 is not scored but is required information",
+                           "page":  1,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Section 1",
+                           "page":  1,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007Potential supplier information",
+                           "page":  1,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007Question number",
+                           "page":  1,
+                           "yPt":  322.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007Question",
+                           "page":  1,
+                           "yPt":  322.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Response",
+                           "page":  1,
+                           "yPt":  322.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u00071.1(a)",
+                           "page":  1,
+                           "yPt":  353.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007Full name of the potential supplier submitting the information",
+                           "page":  1,
+                           "yPt":  353.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  353.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u00071.1(b) – (i)",
+                           "page":  1,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007Registered office address (if applicable)",
+                           "page":  1,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u00071.1(b) – (ii)",
+                           "page":  1,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007Registered website address (if applicable)",
+                           "page":  1,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u00071.1(c)",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007Trading status",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "public limited company",
+                           "page":  1,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "limited company ",
+                           "page":  1,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  "limited liability partnership ",
+                           "page":  1,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  34,
+                           "text":  "other partnership ",
+                           "page":  1,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "sole trader ",
+                           "page":  1,
+                           "yPt":  487.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "third sector",
+                           "page":  1,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "other (please specify your trading status)",
+                           "page":  1,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  418.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u00071.1(d)",
+                           "page":  1,
+                           "yPt":  530.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007Relevant classifications (state whether you fall within one of these)",
+                           "page":  1,
+                           "yPt":  530.65
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Voluntary Community Social Enterprise (VCSE)",
+                           "page":  1,
+                           "yPt":  556.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Small, Medium or Micro Enterprise (SME)",
+                           "page":  1,
+                           "yPt":  581.25
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  530.65
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  594.75
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Please note: A criminal record check for relevant convictions may be undertaken for the preferred suppliers and the persons of significant in control of them.",
+                           "page":  1,
+                           "yPt":  606.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  634.15
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Contact details and declaration",
+                           "page":  1,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  50,
+                           "text":  "I declare that to the best of my knowledge the answers submitted and information contained in this document are correct and accurate. ",
+                           "page":  1,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "I declare that, upon request and without delay I will provide the certificates or documentary evidence referred to in this document. ",
+                           "page":  1,
+                           "yPt":  699.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "I understand that the information will be used in the selection process to assess my organisation’s suitability to be invited to participate further in this procurement. ",
+                           "page":  1,
+                           "yPt":  730.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "I understand that the authority may reject this submission in its entirety if there is a failure to answer all the relevant questions fully, or if false/misleading information or content is provided in any section.",
+                           "page":  2,
+                           "yPt":  104.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "I am aware of the consequences of serious misrepresentation.",
+                           "page":  2,
+                           "yPt":  147.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Section 1",
+                           "page":  2,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007Contact details and declaration",
+                           "page":  2,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007Question number",
+                           "page":  2,
+                           "yPt":  212.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Question",
+                           "page":  2,
+                           "yPt":  212.65
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007Response",
+                           "page":  2,
+                           "yPt":  212.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  207.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u00071.2(a)",
+                           "page":  2,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007Contact name",
+                           "page":  2,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  238.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u00071.2(b)",
+                           "page":  2,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u0007Name of organisation",
+                           "page":  2,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  258.4
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u00071.2(c)",
+                           "page":  2,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007Role in organisation",
+                           "page":  2,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  277.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u00071.2(d)",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007Phone number",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  297.4
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u00071.2(e)",
+                           "page":  2,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007E-mail address ",
+                           "page":  2,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  316.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "\u00071.2(f)",
+                           "page":  2,
+                           "yPt":  341.25
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u0007Postal address",
+                           "page":  2,
+                           "yPt":  341.25
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  341.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u00071.2(g)",
+                           "page":  2,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\u0007Signature (electronic is acceptable)",
+                           "page":  2,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  355.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u00071.2(h)",
+                           "page":  2,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007Date",
+                           "page":  2,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  387
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Part 2: Exclusion Grounds",
+                           "page":  2,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Please answer the following questions in full. Note that every organisation that is being relied on to meet the selection must complete and submit the Part 1 and Part 2 self-declaration.",
+                           "page":  2,
+                           "yPt":  452.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Section 2",
+                           "page":  2,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\u0007Grounds for mandatory exclusion",
+                           "page":  2,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007Question number",
+                           "page":  2,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\u0007Question",
+                           "page":  2,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Response",
+                           "page":  2,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  518.65
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u00072.1(a)",
+                           "page":  2,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007Regulations 57(1) and (2) ",
+                           "page":  2,
+                           "yPt":  547.5
+                       },
+                       {
+                           "index":  107,
+                           "text":  "The detailed grounds for mandatory exclusion of an organisation are available on request, which should be referred to before completing these questions. ",
+                           "page":  2,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Please indicate if, within the past five years you, your organisation has been convicted anywhere in the world of any of the offences within the summary below and are available on request.",
+                           "page":  2,
+                           "yPt":  590.25
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  547.5
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.15
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u0007Participation in a criminal organisation.  ",
+                           "page":  2,
+                           "yPt":  634.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u0007Yes ☐",
+                           "page":  2,
+                           "yPt":  629.25
+                       },
+                       {
+                           "index":  113,
+                           "text":  "No   ☐",
+                           "page":  2,
+                           "yPt":  643.5
+                       },
+                       {
+                           "index":  114,
+                           "text":  "If Yes please provide details at 2.1(b)",
+                           "page":  2,
+                           "yPt":  657.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  629.25
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  674.65
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007Corruption.  ",
+                           "page":  2,
+                           "yPt":  674.65
+                       },
+                       {
+                           "index":  118,
+                           "text":  "\u0007Yes ☐",
+                           "page":  2,
+                           "yPt":  669.75
+                       },
+                       {
+                           "index":  119,
+                           "text":  "No   ☐",
+                           "page":  2,
+                           "yPt":  684
+                       },
+                       {
+                           "index":  120,
+                           "text":  "If Yes please provide details at 2.1(b)",
+                           "page":  2,
+                           "yPt":  698.25
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  669.75
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007Fraud. ",
+                           "page":  2,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u0007Yes ☐",
+                           "page":  2,
+                           "yPt":  710.65
+                       },
+                       {
+                           "index":  125,
+                           "text":  "No   ☐",
+                           "page":  2,
+                           "yPt":  724.9
+                       },
+                       {
+                           "index":  126,
+                           "text":  "If Yes please provide details at 2.1(b)",
+                           "page":  2,
+                           "yPt":  739.15
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  710.65
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  756.4
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007Terrorist offences or offences linked to terrorist activities",
+                           "page":  2,
+                           "yPt":  756.4
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\u0007Yes ☐",
+                           "page":  2,
+                           "yPt":  751.5
+                       },
+                       {
+                           "index":  131,
+                           "text":  "No   ☐",
+                           "page":  2,
+                           "yPt":  765.75
+                       },
+                       {
+                           "index":  132,
+                           "text":  "If Yes please provide details at 2.1(b)",
+                           "page":  2,
+                           "yPt":  780
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  751.5
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\u0007Money laundering or terrorist financing",
+                           "page":  3,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u0007Yes ☐",
+                           "page":  3,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  137,
+                           "text":  "No   ☐",
+                           "page":  3,
+                           "yPt":  119.65
+                       },
+                       {
+                           "index":  138,
+                           "text":  "If Yes please provide details at 2.1(b)",
+                           "page":  3,
+                           "yPt":  133.9
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Child labour and other forms of trafficking in human beings",
+                           "page":  3,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  142,
+                           "text":  "\u0007Yes ☐",
+                           "page":  3,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  143,
+                           "text":  "No   ☐",
+                           "page":  3,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  144,
+                           "text":  "If Yes please provide details at 2.1(b)  ",
+                           "page":  3,
+                           "yPt":  174.75
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "\u00072.1(b)",
+                           "page":  3,
+                           "yPt":  191.65
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007If you have answered yes to question 2.1(a), please provide further details.",
+                           "page":  3,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  148,
+                           "text":  "Date of conviction, specify which of the grounds listed the conviction was for, and the reasons for conviction,",
+                           "page":  3,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Identity of who has been convicted.",
+                           "page":  3,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u00072.2(a)",
+                           "page":  3,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u0007Regulation 57(3)",
+                           "page":  3,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  154,
+                           "text":  "Has it been established that the organisation is in breach of obligations related to the payment of tax or social security contributions?",
+                           "page":  3,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u0007Yes ☐",
+                           "page":  3,
+                           "yPt":  273.75
+                       },
+                       {
+                           "index":  156,
+                           "text":  "No   ☐",
+                           "page":  3,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  273.75
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u0007Please Note: The authority reserves the right to use its discretion to exclude a potential supplier where it can demonstrate by any appropriate means that the potential supplier is in breach of its obligations relating to the non-payment of taxes or social security contributions.",
+                           "page":  3,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  160,
+                           "text":  "Section 3",
+                           "page":  3,
+                           "yPt":  415.5
+                       },
+                       {
+                           "index":  161,
+                           "text":  "\u0007Grounds for discretionary exclusion ",
+                           "page":  3,
+                           "yPt":  415.5
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  410.65
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  164,
+                           "text":  "\u0007Question",
+                           "page":  3,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  165,
+                           "text":  "\u0007Response",
+                           "page":  3,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u00073.1",
+                           "page":  3,
+                           "yPt":  456.75
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\u0007Regulation 57 (8)",
+                           "page":  3,
+                           "yPt":  456.75
+                       },
+                       {
+                           "index":  169,
+                           "text":  "The detailed grounds for discretionary exclusion of an organisation are available on request, which should be referred to before completing these questions. ",
+                           "page":  3,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  170,
+                           "text":  "Please indicate if, within the past three years, anywhere in the world any of the following situations have applied to you, your organisation or any other person who has powers of representation, decision or control in the organisation.",
+                           "page":  3,
+                           "yPt":  504.75
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  451.9
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u00073.1(a)",
+                           "page":  3,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  556.5
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  570.4
+                       },
+                       {
+                           "index":  175,
+                           "text":  "\u0007Breach of environmental obligations? ",
+                           "page":  3,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u0007Yes ☐",
+                           "page":  3,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  177,
+                           "text":  "No   ☐",
+                           "page":  3,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  180,
+                           "text":  "\u00073.1(b)",
+                           "page":  3,
+                           "yPt":  589.5
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u0007Bankrupt or is the subject of insolvency or winding-up proceedings, where the organisation’s assets are being administered by a liquidator or by the court, where it is in an arrangement with creditors, where its business activities are suspended or it is in any analogous situation arising from a similar procedure under the laws and regulations of any State?",
+                           "page":  3,
+                           "yPt":  589.5
+                       },
+                       {
+                           "index":  182,
+                           "text":  "\u0007Yes ☐",
+                           "page":  3,
+                           "yPt":  584.65
+                       },
+                       {
+                           "index":  183,
+                           "text":  "No   ☐",
+                           "page":  3,
+                           "yPt":  598.9
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  636.75
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  584.65
+                       },
+                       {
+                           "index":  187,
+                           "text":  "\u00073.1(c)",
+                           "page":  3,
+                           "yPt":  709.15
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u0007Shown significant or persistent deficiencies in the performance of a substantive requirement under a prior public contract, a prior contract with a contracting entity, or a prior concession contract, which led to early termination of that prior contract, damages or other comparable sanctions?",
+                           "page":  3,
+                           "yPt":  709.15
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u0007Yes ☐",
+                           "page":  3,
+                           "yPt":  704.25
+                       },
+                       {
+                           "index":  190,
+                           "text":  "No   ☐",
+                           "page":  3,
+                           "yPt":  718.5
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  737.65
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  193,
+                           "text":  "\u00073.1(d)",
+                           "page":  4,
+                           "yPt":  123.75
+                       },
+                       {
+                           "index":  194,
+                           "text":  "\u0007Subject to debt proceedings instituted by the Authority?",
+                           "page":  4,
+                           "yPt":  123.75
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u0007Yes ☐",
+                           "page":  4,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  196,
+                           "text":  "No   ☐",
+                           "page":  4,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  147.4
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Part 3: Suitability Questions ",
+                           "page":  4,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Section 4",
+                           "page":  4,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  202,
+                           "text":  "\u0007Economic and Financial Standing – Answer question 4.1(a) only",
+                           "page":  4,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  203,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  205,
+                           "text":  "\u0007Question",
+                           "page":  4,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\u0007Response",
+                           "page":  4,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  229.5
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u00074.1",
+                           "page":  4,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u0007(a) Are you able to provide a copy of your audited accounts for the last two years, if requested?",
+                           "page":  4,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\u0007Yes ☐",
+                           "page":  4,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  211,
+                           "text":  "No   ☐",
+                           "page":  4,
+                           "yPt":  264.4
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  301.9
+                       },
+                       {
+                           "index":  214,
+                           "text":  "Section 5",
+                           "page":  4,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\u0007Technical and Professional Ability ",
+                           "page":  4,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  217,
+                           "text":  "\u00075.1",
+                           "page":  4,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007Relevant experience and contract examples",
+                           "page":  4,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u0007\u000bPlease provide details of up to two contracts, in any combination from either the public or private sector; voluntary, charity or social enterprise (VCSE) that are relevant to our requirement. VCSEs may include samples of grant-funded work. Contracts for supplies or services should have been performed during the past three years. Works contracts may be from the past five years.\u000b\u000bThe named contact provided should be able to provide written evidence to confirm the accuracy of the information provided below. If you cannot provide at least one example, in no more than 500 words please provide an explanation for this e.g. your organisation is a new start-up or you have provided services in the past but not under a contract.",
+                           "page":  4,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  221,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  222,
+                           "text":  "Contract 1",
+                           "page":  4,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\u0007Contract 2",
+                           "page":  4,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  574.5
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  602.65
+                       },
+                       {
+                           "index":  232,
+                           "text":  "6. Additional Questions",
+                           "page":  4,
+                           "yPt":  618.75
+                       },
+                       {
+                           "index":  233,
+                           "text":  "Suppliers who self-certify that they meet the requirements to these additional questions will be required to provide evidence of this if they are successful at contract award stage.",
+                           "page":  4,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  234,
+                           "text":  "Section 6",
+                           "page":  4,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  235,
+                           "text":  "\u0007Additional Questions ",
+                           "page":  4,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  664.5
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u00076.1",
+                           "page":  4,
+                           "yPt":  690.4
+                       },
+                       {
+                           "index":  238,
+                           "text":  "\u0007Insurance",
+                           "page":  4,
+                           "yPt":  690.4
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  685.5
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  711.4
+                       },
+                       {
+                           "index":  241,
+                           "text":  "\u0007Question",
+                           "page":  4,
+                           "yPt":  711.4
+                       },
+                       {
+                           "index":  242,
+                           "text":  "\u0007Response",
+                           "page":  4,
+                           "yPt":  711.4
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  706.5
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u0007(a)",
+                           "page":  4,
+                           "yPt":  727.15
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007Please self-certify whether you already have, or can commit to obtain, prior to the commencement of the contract, the levels of insurance cover indicated below for any one event ",
+                           "page":  4,
+                           "yPt":  727.15
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u000bEmployer’s (Compulsory) Liability Insurance = £5 million",
+                           "page":  4,
+                           "yPt":  777.75
+                       },
+                       {
+                           "index":  247,
+                           "text":  "Public Liability Insurance = £10 million\u000bProfessional Indemnity Insurance = £1 million",
+                           "page":  5,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  248,
+                           "text":  "*It is a legal requirement that all companies hold Employer’s (Compulsory) Liability Insurance of £5 million as a minimum. Please note this requirement is not applicable to Sole Traders.",
+                           "page":  5,
+                           "yPt":  156
+                       },
+                       {
+                           "index":  249,
+                           "text":  "\u0007Yes ☐",
+                           "page":  4,
+                           "yPt":  727.15
+                       },
+                       {
+                           "index":  250,
+                           "text":  "No   ☐",
+                           "page":  4,
+                           "yPt":  741.4
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  252,
+                           "text":  "\u00076.2",
+                           "page":  5,
+                           "yPt":  207.4
+                       },
+                       {
+                           "index":  253,
+                           "text":  "\u0007Technical Capabilities",
+                           "page":  5,
+                           "yPt":  207.4
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  207.4
+                       },
+                       {
+                           "index":  255,
+                           "text":  "\u0007(a)",
+                           "page":  5,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  256,
+                           "text":  "\u0007Has the Bidder suffered from any of the following: ",
+                           "page":  5,
+                           "yPt":  229.9
+                       },
+                       {
+                           "index":  257,
+                           "text":  "failed to complete a contract on time, there has been a successful claim for damages, damages have been deducted or recovered or where the contract has been terminated? ",
+                           "page":  5,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  258,
+                           "text":  "(If yes, please provide details including name, address, description, reason for the claim and remedies taken).",
+                           "page":  5,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  259,
+                           "text":  "\u0007\u0015 Yes",
+                           "page":  5,
+                           "yPt":  229.9
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  261,
+                           "text":  "\u0015 No",
+                           "page":  5,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  229.9
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  267,
+                           "text":  "\u0007(b)",
+                           "page":  5,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  268,
+                           "text":  "\u0007Has the Bidder received any Court Action against it (or outstanding) in the last three years? ",
+                           "page":  5,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  269,
+                           "text":  "(If yes, please provide details including name, address, description, reason for the action and remedies taken)",
+                           "page":  5,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  270,
+                           "text":  "\u0007\u0015 Yes",
+                           "page":  5,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  272,
+                           "text":  "\u0015 No",
+                           "page":  5,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  397.1
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  278,
+                           "text":  "\u00076.3",
+                           "page":  5,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\u0007Compliance with Equalities Legislation ",
+                           "page":  5,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  281,
+                           "text":  "\u0007For organisations working outside of the UK please refer to equivalent legislation in the country that you are located.",
+                           "page":  5,
+                           "yPt":  442.15
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  442.15
+                       },
+                       {
+                           "index":  283,
+                           "text":  "\u0007(a)",
+                           "page":  5,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  284,
+                           "text":  "\u0007In the last three years, has any finding of unlawful discrimination been made against your organisation by an;",
+                           "page":  5,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  285,
+                           "text":  "Employment Tribunal or an Employment Appeal Tribunal",
+                           "page":  5,
+                           "yPt":  516.75
+                       },
+                       {
+                           "index":  286,
+                           "text":  "\u0007\u0015 Yes",
+                           "page":  5,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  487.9
+                       },
+                       {
+                           "index":  288,
+                           "text":  "\u0015 No",
+                           "page":  5,
+                           "yPt":  502.5
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  516.75
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  291,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  292,
+                           "text":  "\u0007(b)",
+                           "page":  5,
+                           "yPt":  549
+                       },
+                       {
+                           "index":  293,
+                           "text":  "\u0007If you use sub-contractors, do you have processes in place to check whether any of the above circumstances apply to these other organisations?",
+                           "page":  5,
+                           "yPt":  549
+                       },
+                       {
+                           "index":  294,
+                           "text":  "\u0007\u0015 Yes",
+                           "page":  5,
+                           "yPt":  549
+                       },
+                       {
+                           "index":  295,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  563.65
+                       },
+                       {
+                           "index":  296,
+                           "text":  "\u0015 No",
+                           "page":  5,
+                           "yPt":  578.25
+                       },
+                       {
+                           "index":  297,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  549
+                       },
+                       {
+                           "index":  298,
+                           "text":  "\u00076.4",
+                           "page":  5,
+                           "yPt":  595.15
+                       },
+                       {
+                           "index":  299,
+                           "text":  "\u0007  Health and Safety",
+                           "page":  5,
+                           "yPt":  595.15
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  595.15
+                       },
+                       {
+                           "index":  301,
+                           "text":  "\u0007(a)",
+                           "page":  5,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  626.65
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  304,
+                           "text":  "\u0007Please self-certify that your organisation has a Health and Safety Policy that complies with current legislative requirements. ",
+                           "page":  5,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  305,
+                           "text":  "\u0007\u0015 Yes",
+                           "page":  5,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  626.65
+                       },
+                       {
+                           "index":  307,
+                           "text":  "\u0015 No",
+                           "page":  5,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  655.5
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  310,
+                           "text":  "\u00076.5",
+                           "page":  5,
+                           "yPt":  678.4
+                       },
+                       {
+                           "index":  311,
+                           "text":  "\u0007General Data Protection Regulations",
+                           "page":  5,
+                           "yPt":  678.4
+                       },
+                       {
+                           "index":  312,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  313,
+                           "text":  "\u0007Question no.",
+                           "page":  5,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  314,
+                           "text":  "\u0007Question",
+                           "page":  5,
+                           "yPt":  708.75
+                       },
+                       {
+                           "index":  315,
+                           "text":  "\u0007Response",
+                           "page":  5,
+                           "yPt":  708.75
+                       },
+                       {
+                           "index":  316,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  697.15
+                       },
+                       {
+                           "index":  317,
+                           "text":  "\u0007(a)",
+                           "page":  5,
+                           "yPt":  734.65
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  751.15
+                       },
+                       {
+                           "index":  319,
+                           "text":  "\u0007The General Data Protection Regulations which intend to strengthen and unify data protection for individuals are expected to come into force on 25 May 2018.",
+                           "page":  5,
+                           "yPt":  734.65
+                       },
+                       {
+                           "index":  320,
+                           "text":  "Please confirm if you are aware of the obligations that will apply to your organisation.",
+                           "page":  5,
+                           "yPt":  772.15
+                       },
+                       {
+                           "index":  321,
+                           "text":  "\u0007\u0015   Yes",
+                           "page":  5,
+                           "yPt":  734.65
+                       },
+                       {
+                           "index":  322,
+                           "text":  "\u0015   No",
+                           "page":  5,
+                           "yPt":  750.4
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  120
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,159 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0189-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:09Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0189-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0189-docx.docx",
+                   "sha256":  "8ff7a7e74372ae1bafc31bfbc4f620a40b5553e7388b5d1ffe75071c4135615f",
+                   "bytes":  27530
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  19,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2016/75",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to incidents with the use of emollient/skin cream within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  " I request disclosure of information under the terms of the freedom of information act. ",
+                           "page":  1,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Between January 1 2010 and November 1 2016 how many fire deaths has your fire service recorded where emollient cream (or other skin cream) was listed as a factor? \u000bPlease could you provide details of each incident, including the date it happened, the age of the victim and a brief description of the circumstances. \u000bFor example if the victim was in a bed and lit a cigarette which caused emollient skin cream to catch fire, please state that. ",
+                           "page":  1,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Between January 1 2010 and November 1 2016 how many fire incidents were you called to in which a person was injured but did not die, where emollient cream (or other skin cream) was listed as a factor. \u000bAgain could you please provide details of each incident, including the date it happened, the age of the victim and a brief description of the circumstances. ",
+                           "page":  1,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  13,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  354.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "We have no such recorded incidents within Humberside Fire and Rescue Service between 2010 – 2016.",
+                           "page":  1,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  494.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  507.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,741 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0350-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:30:59Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0350-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0350-docx.docx",
+                   "sha256":  "41d7d2977d2c08831c0ee2b48934e6cf92cfc033ca5e9321ee730ddc34b529aa",
+                   "bytes":  158642
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  110,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  597.6,
+                         "heightPt":  835.2,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  597.6,
+                         "heightPt":  835.2,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  597.6,
+                         "heightPt":  835.2,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  4,
+                         "widthPt":  597.6,
+                         "heightPt":  835.2,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  5,
+                         "widthPt":  597.6,
+                         "heightPt":  835.2,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "\u0001   ",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  132.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Photograph Department",
+                           "page":  1,
+                           "yPt":  144
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Information Sheet 2 - Aerial Photographs",
+                           "page":  1,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "This leaflet describes the many sources available for researchers wishing to find",
+                           "page":  1,
+                           "yPt":  184.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "aerial photographs of locations in the United Kingdom or ",
+                           "page":  1,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "aerial photographs of locations overseas ",
+                           "page":  1,
+                           "yPt":  207.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "taken by the Royal Air Force and other organisations.",
+                           "page":  1,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  232.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "RAF MUSEUM AERIAL PHOTOGRAPHS",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "The Royal Air Force Museum has a few small collections of aerial photographs.  Most are held by the Photograph Department but some are in collections within the Archive and Library Department.  The catalogue, available to the public in the reading room in London, provides access to many of these collections. ",
+                           "page":  1,
+                           "yPt":  267
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  312.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Coverage starts in 1890 with the Royal Engineers. There are some photographs of the trenches in World War One, bombing photographs from World War Two and aerial photographs used for surveying from the 1920s onwards.  Most areas in which the RAF operated are represented.  It should be remembered, however, that this is not a comprehensive collection and some locations at some times will not be included. ",
+                           "page":  1,
+                           "yPt":  324.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "OTHER SOURCES",
+                           "page":  1,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  405
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Photographs of the UK",
+                           "page":  1,
+                           "yPt":  416.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Aerial photographs of the United Kingdom taken by the Royal Air Force were originally held by the Joint Air Reconnaissance Intelligence Centre (JARIC) at Brampton.  They transferred those selected for preservation to repositories managed by Historic England, the Royal Commission on the Ancient \u0026 Historical Monuments of Scotland, the Royal Commission on the Ancient \u0026 Historical Monuments of Wales and the Public Record Office of Northern Ireland.  JARIC no longer holds any historical aerial photographs.  Some material has also been transferred to the repositories from the Ordnance Survey.  ",
+                           "page":  1,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Aerofilms Ltd had an extensive archive of oblique and vertical photographs of the United Kingdom. The collection has been acquired jointly by English Heritage, the Royal Commission on the Ancient \u0026 Historical Monuments of Scotland and the Royal Commission on the Ancient \u0026 Historical Monuments of Wales.  More information can be found at http://www.britainfromabove.org.uk. ",
+                           "page":  1,
+                           "yPt":  519.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  565.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "The Luftwaffe flew many reconnaissance missions over the United Kingdom.  These aerial photographs were recovered after the war and taken to the United States.  They are now preserved in the US National Archives at College Park, Maryland.",
+                           "page":  1,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Photographs Worldwide",
+                           "page":  1,
+                           "yPt":  623.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "The Royal Air Force flew many reconnaissance flights during both World Wars.  There is no single source of photographs from World War One but many are available from World War Two onwards.  In 2008 the National Collection of Aerial Photography moved from the University of Keele to the Royal Commission on the Ancient \u0026 Historical Monuments of Scotland, with more material transferred from JARIC; details can be found at http://ncap.org.uk.",
+                           "page":  1,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  692.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Smaller Collections",
+                           "page":  1,
+                           "yPt":  703.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Additional collections can be found at The National Archives at Kew and in various museums, including the Imperial War Museum which has a large collection including aerial photography from both World Wars.  Some county record offices hold photographs for public inspection.  Many universities also have collections of aerial photographs, both of the United Kingdom and overseas, notably the University of Cambridge (http://www.geog.cam.ac.uk/cucap/about).",
+                           "page":  1,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  83.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "ADDRESSES",
+                           "page":  2,
+                           "yPt":  94.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\fRAF Museum",
+                           "page":  2,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Grahame Park Way",
+                           "page":  2,
+                           "yPt":  118.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Hendon",
+                           "page":  2,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "London NW9 5LL",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "www.rafmuseum.org.uk",
+                           "page":  2,
+                           "yPt":  154.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "020 8205 2266",
+                           "page":  2,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Photograph Department",
+                           "page":  2,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "e-mail photographic@rafmuseum.org",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Archive and Library Department",
+                           "page":  2,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "e-mail research@rafmuseum.org  ",
+                           "page":  2,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  249.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Archive Services",
+                           "page":  2,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Historic England",
+                           "page":  2,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "The Engine House\u000bFire Fly Avenue \u000bSwindon SN2 2EH",
+                           "page":  2,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "http://archive.historicengland.org.uk ",
+                           "page":  2,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  52,
+                           "text":  "01793 414600",
+                           "page":  2,
+                           "yPt":  175.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Public Record Office of Northern Ireland",
+                           "page":  2,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "66 Balmoral Avenue",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Belfast BT9 6NY",
+                           "page":  2,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  57,
+                           "text":  "www.proni.gov.uk",
+                           "page":  2,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "028 9025 5905",
+                           "page":  2,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\f",
+                           "page":  2,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Royal Commission on the Ancient \u0026 Historical Monuments of Scotland",
+                           "page":  2,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  61,
+                           "text":  "John Sinclair House",
+                           "page":  2,
+                           "yPt":  273
+                       },
+                       {
+                           "index":  62,
+                           "text":  "16 Bernard Terrace",
+                           "page":  2,
+                           "yPt":  284.65
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Edinburgh EH8 9NX",
+                           "page":  2,
+                           "yPt":  295.9
+                       },
+                       {
+                           "index":  64,
+                           "text":  "www.rcahms.gov.uk",
+                           "page":  2,
+                           "yPt":  307.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "0131 662 1456",
+                           "page":  2,
+                           "yPt":  319.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Reader Services",
+                           "page":  2,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Royal Commission on the Ancient \u0026 Historical Monuments of Wales",
+                           "page":  2,
+                           "yPt":  353.65
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Plas Crug",
+                           "page":  2,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Aberystwyth",
+                           "page":  2,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Ceredigion SY23 1NJ",
+                           "page":  2,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "www.rcahmw.org.uk",
+                           "page":  2,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "01970 621200",
+                           "page":  2,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  422.65
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\fImperial War Museum",
+                           "page":  2,
+                           "yPt":  434.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Lambeth Road",
+                           "page":  2,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "London SE1 6HZ",
+                           "page":  2,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  78,
+                           "text":  "www.iwm.org.uk",
+                           "page":  2,
+                           "yPt":  457.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "020 7416 5320",
+                           "page":  2,
+                           "yPt":  469.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  480.4
+                       },
+                       {
+                           "index":  81,
+                           "text":  "The National Archives",
+                           "page":  2,
+                           "yPt":  492
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Kew",
+                           "page":  2,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Richmond",
+                           "page":  2,
+                           "yPt":  514.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Surrey TW9 4DU",
+                           "page":  2,
+                           "yPt":  526.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "www.nationalarchives.gov.uk",
+                           "page":  2,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  86,
+                           "text":  "020 8876 3444",
+                           "page":  2,
+                           "yPt":  549.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  561
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  572.65
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Customer Service Centre",
+                           "page":  2,
+                           "yPt":  583.9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Ordnance Survey",
+                           "page":  2,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Romsey Road",
+                           "page":  2,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Southampton SO16 4GU",
+                           "page":  2,
+                           "yPt":  457.5
+                       },
+                       {
+                           "index":  93,
+                           "text":  "www.ordnancesurvey.co.uk",
+                           "page":  2,
+                           "yPt":  469.15
+                       },
+                       {
+                           "index":  94,
+                           "text":  "08456 05 05 05",
+                           "page":  2,
+                           "yPt":  480.4
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  492
+                       },
+                       {
+                           "index":  96,
+                           "text":  "National Archives \u0026 Records Administration",
+                           "page":  2,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  97,
+                           "text":  "8601 Adelphi Road",
+                           "page":  2,
+                           "yPt":  514.9
+                       },
+                       {
+                           "index":  98,
+                           "text":  "College Park",
+                           "page":  2,
+                           "yPt":  526.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "MD 20740-6001",
+                           "page":  2,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "USA",
+                           "page":  2,
+                           "yPt":  549.4
+                       },
+                       {
+                           "index":  101,
+                           "text":  "www.archives.gov",
+                           "page":  2,
+                           "yPt":  561
+                       },
+                       {
+                           "index":  102,
+                           "text":  "301 837 3200",
+                           "page":  2,
+                           "yPt":  572.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\f",
+                           "page":  2,
+                           "yPt":  583.9
+                       },
+                       {
+                           "index":  104,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  618.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  630.4
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  654
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

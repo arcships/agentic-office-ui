@@ -1,0 +1,115 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "docx-svg-pictures",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:56:59Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "docx-svg-pictures.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/test-data/corpus/docx-svg-pictures.docx",
+                   "sha256":  "6ed32d8a08ada836152a65dd9b1749130b84a9f2bcea28057ade5963a731d15d",
+                   "bytes":  5070
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  7,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "等线",
+                          "sizePt":  11,
+                          "paragraphs":  7
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "SVG picture fixture",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  2,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  97.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  3,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  179.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  340.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  5,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  365.25,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  6,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  447.75,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  7,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  529.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

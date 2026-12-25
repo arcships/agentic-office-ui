@@ -1,0 +1,972 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "SA8000 ch sample",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:55:23Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "SA8000 ch sample.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/SA8000 ch sample.docx",
+                   "sha256":  "60b601c4237c85e7354b1152290270729535c50dcf4cc8e3519943f605d028c9",
+                   "bytes":  24718
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  100,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  7.1,
+                         "bottomMarginPt":  14.2,
+                         "leftMarginPt":  28.35,
+                         "rightMarginPt":  28.3
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "楷体_GB2312",
+                          "sizePt":  12,
+                          "paragraphs":  61
+                      },
+                      {
+                          "family":  "楷体_GB2312",
+                          "sizePt":  10.5,
+                          "paragraphs":  35
+                      },
+                      {
+                          "family":  "楷体_GB2312",
+                          "sizePt":  18,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "楷体_GB2312",
+                          "sizePt":  14,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "楷体_GB2312",
+                          "sizePt":  10,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "SA8000基础知识培训考试题",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  7.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  2,
+                           "text":  "部门：                工号：           姓名：            得分：",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  42,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  3,
+                           "text":  "一、判断题（共20分，每题2分）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  69.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  4,
+                           "text":  "公司应在新员工入厂后一个月内与之签定劳动合同。（  √  ）",
+                           "page":  1,
+                           "xPt":  49.5,
+                           "yPt":  84.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  5,
+                           "text":  "劳动合同签订后如果员工需要则发给其一份，否公司可代为保管。（  × ）",
+                           "page":  1,
+                           "xPt":  49.5,
+                           "yPt":  99.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  6,
+                           "text":  "一般地说，公司的招聘广告不可有性别限制，法规允许的情形除外。（  √   ）",
+                           "page":  1,
+                           "xPt":  49.5,
+                           "yPt":  114.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  7,
+                           "text":  "公司员工每周至少要有一天休息。（  √   ）",
+                           "page":  1,
+                           "xPt":  49.5,
+                           "yPt":  129.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  8,
+                           "text":  "童工是指年龄在16周岁以下的人（按照我国法律规定）。（  √   ）",
+                           "page":  1,
+                           "xPt":  57,
+                           "yPt":  144.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  9,
+                           "text":  "公司在员工辞职或解雇时应一次性把工资结算并支付。（  √   ）",
+                           "page":  1,
+                           "xPt":  57,
+                           "yPt":  159.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  10,
+                           "text":  "公司法定节假日安排上班的话，可以在其他时间安排调休。（  ×   ）",
+                           "page":  1,
+                           "xPt":  57,
+                           "yPt":  174.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  11,
+                           "text":  "当不同的法规、规章与SA8000标准同一议题时，公司应遵守最严格的要求。（  √    ）",
+                           "page":  1,
+                           "xPt":  57,
+                           "yPt":  189.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  12,
+                           "text":  "根据劳动法规定，员工每月加班时间最多不超过36小时。（  √    ）",
+                           "page":  1,
+                           "xPt":  57,
+                           "yPt":  204.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  13,
+                           "text":  "某公司将职工食堂的饭票作为工资支付给职工。（  ×   ）",
+                           "page":  1,
+                           "xPt":  57,
+                           "yPt":  219.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  14,
+                           "text":  "二、不定项选择题（共20分，每题2分）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  234.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  15,
+                           "text":  "1、以下哪些形式属于强迫劳工（ ABD  ） ",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  249.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  16,
+                           "text":  "A、工厂对新员工要求扣押身份证一星期       B、工厂使用监狱劳工",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  264.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  17,
+                           "text":  "C、工厂只给1.2倍的加班费                 D、工厂要求员工晚上都加班，如果不加班就要罚款",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  279.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  18,
+                           "text":  "2、以下哪些属于特种作业，需要操作人员具有特种设备作业证（ ABCD  ）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  294.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  19,
+                           "text":  "A、电工作业      B、叉车    C、锅炉      D、电梯     E、冲床操作",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  309.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  20,
+                           "text":  "3、公司推行社会责任的好处（  ABC  ）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  324.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  21,
+                           "text":  "A、保护公司品牌形象              B、改善公司守法表现  ",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  339.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  22,
+                           "text":  "C、提高生产效率                  D、避免股价上涨",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  354.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  23,
+                           "text":  "4、劳工标准包括（ ABCDE  ）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  369.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  24,
+                           "text":  "A、结社自由与集体谈判权           B、就业的自由选择权、禁止强迫劳动",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  384.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  25,
+                           "text":  "C、男女同工同酬的权利      D、禁止童工      E、合理的工作条件的权利",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  399.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  26,
+                           "text":  "5、以下属于SA8000标准要素的是（ ABCD ）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  414.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  27,
+                           "text":  "A、童工     B、强迫性劳动        C、歧视          D、工作时间    ",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  429.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  28,
+                           "text":  "6、中国规定，未成年工是指任何年满     周岁但不满    周岁的工人（ B ）。",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  444.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  29,
+                           "text":  "A、14 , 16       B、16 , 18        C、16 ， 17      D、17 ， 18",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  459.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  30,
+                           "text":  "7、SA8000标准中，强迫劳动说法正确的是（  B  ）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  474.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  31,
+                           "text":  "A、监狱劳动                 B、标准禁止一切形式的强迫劳动  ",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  489.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  32,
+                           "text":  "C、契约劳动合法             D、抵债劳动",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  504.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  33,
+                           "text":  "8、社会责任管理体系审核的准则包括（  ABCD  ）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  519.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  34,
+                           "text":  "A、SA8000社会责任国际标准；    B、客户提供的供应商社会责任守则；",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  534.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  35,
+                           "text":  "C、适用的劳动保护及职业安全卫生法律法规和其他要求；",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  549.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  36,
+                           "text":  "D、公司社会责任管理手册，程序文件及其他社会责任管理体系文件。",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  564.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  37,
+                           "text":  "9、SA8000现场审核包括（  ABCDE  ）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  579.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  38,
+                           "text":  "A、首次会议；    B、收集审核证据； C、确定不符合项并编写不符合项报告；",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  594.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  39,
+                           "text":  "D、召开末次会议；  E、宣布审核结果。",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  609.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  40,
+                           "text":  "10、公司应在新员工入厂后 (  A  )个月内与之签定合同",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  624.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  41,
+                           "text":  "A、1个月   B、二个月  C、3个月   D、6个月",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  639.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  42,
+                           "text":  "三、案例分析题（共10分，每题5分）",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  654.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  43,
+                           "text":  "针对以下事实描述分析是否违反社会责任要求，如果违反的话，请写出SA8000的哪一条款。",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  669.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  44,
+                           "text":  "公司在运行SA8000社会责任管理体系过程中，内审发现使用了2名童工，公司的纠正措施是将2名童工立即开除。",
+                           "page":  1,
+                           "xPt":  49.5,
+                           "yPt":  684.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  714.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  729.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  47,
+                           "text":  "STP小组的含义是什么？",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  744.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  759.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  774.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  28.5,
+                           "yPt":  789.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  51,
+                           "text":  "ISO45001基础知识培训考试题",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  7.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  52,
+                           "text":  "判断题（共20分，每题2分）",
+                           "page":  2,
+                           "xPt":  54,
+                           "yPt":  38.25,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  53,
+                           "text":  "1、一个管理十分严谨、设备精良并经消防主管部门审批合格的油库，在加强日常管理的情况下，可以不列入危险源。（ × ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  60,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "2、对危险源进行风险评价时，应考虑事故发生的可能性和事故可能的后果。（ √   ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  121.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "3、组织制定的职业健康管理方案应严格执行，不得更改。（ √   ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  152.25,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "4、最高管理者对组织的职业健康安全工作负最终责任。（  √  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  183.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "5、用于职业健康安全绩效的监视和测量设备可由组织自行决定是否校准。（ ×  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  214.5,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "6、职业健康安全应一视同仁，不管是谁都应经过相同的安全培训。（ √  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  245.65,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "7、组织建立职业健康安全管理体系可确保组织的产品安全。（ ×  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  277.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  60,
+                           "text":  "8、只有取得特种作业资格，才能进行特种作业。（ √  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  308.25,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "9、安全管理是管理者的事，员工关系不大。（  ×  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  339.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "10、我国《劳动法》规定，任何组织不得招收未成年工进行生产和服务作业。（ ×  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  370.5,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "二、单项选择题（共20分，每题2分）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  396.4,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  64,
+                           "text":  "1.建立和实施职业健康安全管理体系的根本目的是（ A  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  418.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "使组织能够控制职业健康安全风险，并持续改进其绩效。B、使组织的所有风险彻底消灭，作到绝对安全。",
+                           "page":  2,
+                           "xPt":  46.5,
+                           "yPt":  449.65,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  66,
+                           "text":  "C、制定健康安全方针和目标，并依照执行。D、将所有与职业健康安全有关的过程形成文件",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  480.75,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "2.制定职业健康安全管理方案的目的是（ B  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  511.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "辨识和评价组织的危险源。     B、实现组织的职业健康安全目标。",
+                           "page":  2,
+                           "xPt":  46.5,
+                           "yPt":  543,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "C、便于组织实施纠正措施。        D、满足相关方的要求",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  574.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "3.组织的职业健康安全管理体系文件应包含（ D  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  605.65,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "提供查询相关文件的途径。       B、对管理体系核心要素及相互作用的描述。",
+                           "page":  2,
+                           "xPt":  46.5,
+                           "yPt":  636.75,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "C、至少对11个要素的描述。         D、A+B。",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  667.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "4.特种作业种类应包括（ D  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  699,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "电工。B、金属焊接切割。C、矿山通风。D、A+B+C。",
+                           "page":  2,
+                           "xPt":  46.5,
+                           "yPt":  730.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "5.危险源辨识没有包括的内容有（ D  ）",
+                           "page":  2,
+                           "xPt":  28.5,
+                           "yPt":  761.65,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "常规和非常规活动。B、所有进入工作场所的人员的活动。C、工作场所的设施。D、供应商在其自身工作场所的活动。",
+                           "page":  2,
+                           "xPt":  46.5,
+                           "yPt":  792.75,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "6.中国职业健康安全基本方针是（ C  ）",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  45,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  78,
+                           "text":  "百年大计，质量第一。  B、水火无情，安全第一。  C、安全第一，预防为主。  D、安全重于泰山。",
+                           "page":  3,
+                           "xPt":  46.5,
+                           "yPt":  76.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "7.职业健康安全“三同时”是指新建、改建、扩建工程的健康安全设施必须与主体工程（ B  ）",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  107.65,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "同时规划、同时建设、同时安装。        B、同时设计、同时施工、同时投入使用。",
+                           "page":  3,
+                           "xPt":  46.5,
+                           "yPt":  138.75,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "C、同时计划、同时购买、同时使用。         D、同时设计、同时制造、同时安装。",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  169.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "8．职业健康安全管理体系关注的主要对象是（ D  ）",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  201,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "相关方。      B、员工。     C、顾客。     D、以上全部。",
+                           "page":  3,
+                           "xPt":  46.5,
+                           "yPt":  232.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "9. “三级安全教育”是指（ B  ）",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  263.65,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "厂部对车间进行安全教育、车间对班组进行安全教育、班组对员工进行安全教育。",
+                           "page":  3,
+                           "xPt":  46.5,
+                           "yPt":  294.75,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "新员工进行厂级、车间级、班组级安全教育。        C、A+B。        D、以上均不是",
+                           "page":  3,
+                           "xPt":  46.5,
+                           "yPt":  325.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  87,
+                           "text":  "10.“将收集到的审核证据与审核准则进行比较所得到的评价结果”是（ C  ）",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  357,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  88,
+                           "text":  "审核证据。    B、审核发现。    C、审核结论。    D、观察结果。",
+                           "page":  3,
+                           "xPt":  46.5,
+                           "yPt":  388.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  89,
+                           "text":  "二、问答题（共10分，每题5分）",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  412.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  90,
+                           "text":  "1、请列举公司特种设备有哪些？",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  427.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  442.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  457.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  472.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  487.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  95,
+                           "text":  "2、请识别本部门在作业活动中的危险源，识别方式:作业活动+危险源+可能导致的事故（至少五项）。",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  502.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  517.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  532.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  547.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  562.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  100,
+                           "text":  "备注：本试题60分及格，不及格需重新培训后补考！",
+                           "page":  3,
+                           "xPt":  28.5,
+                           "yPt":  577.9,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  10
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

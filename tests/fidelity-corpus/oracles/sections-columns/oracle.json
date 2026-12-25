@@ -1,0 +1,443 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "sections-columns",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:07:56Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "sections-columns.docx",
+                   "sha256":  "c4c1b8ad5f7ab70f4b2d8c7e572a1492b2d614149f80ddcff7041b514a9b994a",
+                   "bytes":  59524
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  41,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  792,
+                         "heightPt":  612,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "微软雅黑",
+                          "sizePt":  10.5,
+                          "paragraphs":  40
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  26,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Sections and Columns",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  26
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Section one portrait body paragraph 01. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  105.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Section one portrait body paragraph 02. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  157.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Section one portrait body paragraph 03. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  208.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Section one portrait body paragraph 04. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  259.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Section one portrait body paragraph 05. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  311.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Section one portrait body paragraph 06. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  363,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Section one portrait body paragraph 07. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  414.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Section one portrait body paragraph 08. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  465.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Section one portrait body paragraph 09. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  517.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Section one portrait body paragraph 10. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  568.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Section one portrait body paragraph 11. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  619.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Section one portrait body paragraph 12. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  671.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Section one portrait body paragraph 13. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Section one portrait body paragraph 14. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  105.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Section one portrait body paragraph 15. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  156.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Section one portrait body paragraph 16. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  208.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Section one portrait body paragraph 17. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  259.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Section one portrait body paragraph 18. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  311.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Section one portrait body paragraph 19. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  362.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Section one portrait body paragraph 20. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  414,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Section one portrait body paragraph 21. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  465.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Section one portrait body paragraph 22. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  516.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Section one portrait body paragraph 23. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  568.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Section one portrait body paragraph 24. This paragraph exists so the section spans more than one page and the header and watermark have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  619.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\f",
+                           "page":  2,
+                           "xPt":  426.4,
+                           "yPt":  640.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Landscape body paragraph. Wide content such as a schedule table reads better on a landscape page.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  84.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\f",
+                           "page":  3,
+                           "xPt":  575.25,
+                           "yPt":  84.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Two column body paragraph 01. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Two column body paragraph 02. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  126,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Two column body paragraph 03. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  198.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Two column body paragraph 04. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  270.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Two column body paragraph 05. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  342.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Two column body paragraph 06. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  414.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Two column body paragraph 07. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  486.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Two column body paragraph 08. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  559.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Two column body paragraph 09. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  631.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Two column body paragraph 10. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  324,
+                           "yPt":  54,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Two column body paragraph 11. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  324,
+                           "yPt":  126,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Two column body paragraph 12. Text in this section flows through two balanced columns before the next page break.",
+                           "page":  4,
+                           "xPt":  324,
+                           "yPt":  198.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

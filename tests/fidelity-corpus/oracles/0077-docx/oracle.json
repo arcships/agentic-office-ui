@@ -1,0 +1,507 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0077-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:54Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0077-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0077-docx.docx",
+                   "sha256":  "5b9347da4ccf23b8f0123833f95f318f58f30f9eba1b50518a7df1a864888cfe",
+                   "bytes":  35246
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  77,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "13173/13",
+                           "page":  1,
+                           "yPt":  75
+                       },
+                       {
+                           "index":  2,
+                           "text":  "COM(2013) 580 final",
+                           "page":  1,
+                           "yPt":  88.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "2013/0281 (APP)",
+                           "page":  1,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "EXPLANATORY MEMORANDUM (EM) ON EUROPEAN UNION DOCUMENT",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  144
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Proposal for a COUNCIL DECISION on the repeal of Council Decision 2007/124/EC, Euratom",
+                           "page":  1,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Submitted by the Home Office on          September 2013",
+                           "page":  1,
+                           "yPt":  199.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  213
+                       },
+                       {
+                           "index":  11,
+                           "text":  "SUBJECT MATTER",
+                           "page":  1,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "The European Commission has put forward a proposal to repeal Council Decision 2007/124/EC, Euratom.",
+                           "page":  1,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Council Decision 2007/124/EC, Euratom, established the Specific Programme for Prevention, Preparedness and Consequence Management of Terrorism and other Security related risks (known as CIPS), for the period 1 January 2007 to 31 December 2013, as part of the General Programme on Security and Safeguarding Liberties. ",
+                           "page":  1,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  351
+                       },
+                       {
+                           "index":  16,
+                           "text":  "CIPS was a funding programme established to contribute to supporting Member States’ efforts to prevent, prepare for, and to protect people and critical infrastructure against risks linked with terrorist attacks and other security related risks. Now that period is ending it is to be repealed. The repeal will not affect the current projects that are running under the CIPS programme.",
+                           "page":  1,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "The Internal Security Fund (Police) includes objectives in line with CIPS and is proposed to be available from 1 January 2014 to 31 December 2020. ",
+                           "page":  1,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  475.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "SCRUTINY HISTORY",
+                           "page":  1,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  21,
+                           "text":  "No previous scrutiny history for this Council Decision to repeal Euratom.",
+                           "page":  1,
+                           "yPt":  502.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  516.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "MINISTERIAL RESPONSIBILITY ",
+                           "page":  1,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "The Home Secretary has overall responsibility for the UK’s Counter-terrorism Strategy (CONTEST).",
+                           "page":  1,
+                           "yPt":  544.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "INTEREST OF THE DEVOLVED ADMINISTRATIONS",
+                           "page":  1,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  27,
+                           "text":  "National Security is a reserved matter under the UK’s devolution settlements and so no devolved administration interests arise.  The Devolved Administrations have been consulted in the preparation of this EM as they may have an interest from a crime and policing perspective. ",
+                           "page":  1,
+                           "yPt":  599.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  654.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "LEGAL AND PROCEDURAL ISSUES",
+                           "page":  1,
+                           "yPt":  668.25
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  682.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Legal basis",
+                           "page":  1,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  32,
+                           "text":  "The proposal is made pursuant to the 2007 Council Decision, which was adopted under Article 352 of the Treaty on the Functioning of the European Union (TFEU) and Article 203 of the European Atomic Energy Community.",
+                           "page":  1,
+                           "yPt":  709.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "European Parliament Procedure",
+                           "page":  1,
+                           "yPt":  751.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Special Legislative Procedure applies.",
+                           "page":  2,
+                           "yPt":  75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  88.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Voting procedure",
+                           "page":  2,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  " Unanimity",
+                           "page":  2,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Impact on United Kingdom Law",
+                           "page":  2,
+                           "yPt":  144
+                       },
+                       {
+                           "index":  40,
+                           "text":  "There will be no impact on UK law.",
+                           "page":  2,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  171.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Application to Gibraltar",
+                           "page":  2,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "There is no specific exclusion applying to Gibraltar under the terms of the measure.",
+                           "page":  2,
+                           "yPt":  199.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  213
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Fundamental rights analysis",
+                           "page":  2,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "There are no consequences for fundamental rights on this decision.",
+                           "page":  2,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "APPLICATION TO THE EUROPEAN ECONOMIC AREA",
+                           "page":  2,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  49,
+                           "text":  "The proposal relates to the European Union Member States and would not apply to the EEA states.",
+                           "page":  2,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  51,
+                           "text":  "SUBSIDIARITY",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Subsidiarity would have been considered when the Council Decision was first adopted and is not relevant to its repeal.",
+                           "page":  2,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "POLICY IMPLICATIONS",
+                           "page":  2,
+                           "yPt":  378.75
+                       },
+                       {
+                           "index":  55,
+                           "text":  "There will be no policy implications for the repeal of this measure. The measure is due to end on 31 December 2013. The ISF (Police) Programme provides an alternative funding programme.",
+                           "page":  2,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "CONSULTATION",
+                           "page":  2,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "None required.",
+                           "page":  2,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  475.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "IMPACT ASSESSMENT",
+                           "page":  2,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  61,
+                           "text":  "None is required.",
+                           "page":  2,
+                           "yPt":  502.9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  516.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "FINANCIAL IMPLICATIONS",
+                           "page":  2,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "None. ",
+                           "page":  2,
+                           "yPt":  544.15
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  66,
+                           "text":  "TIMETABLE",
+                           "page":  2,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "The instrument will end on 31 December 2013 and will be repealed with effect from 1 January 2014.",
+                           "page":  2,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  613.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  627
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  640.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  654.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  668.25
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  682.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  75,
+                           "text":  "JAMES BROKENSHIRE",
+                           "page":  2,
+                           "yPt":  709.9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  723.75
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Home Office",
+                           "page":  2,
+                           "yPt":  737.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

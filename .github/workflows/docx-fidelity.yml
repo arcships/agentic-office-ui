@@ -1,0 +1,71 @@
+name: DOCX fidelity
+
+# Word-oracle regression: every corpus case is captured from the built demo and
+# compared against a committed Word oracle (tests/fidelity-corpus/oracles).
+#
+# The oracle needs Microsoft Word to *record*, but comparing does not: the
+# recorded artifacts are committed as JSON, so a Linux runner can run the gate.
+#
+# Stage: report-only. Flip to blocking by adding --gate to the run step once the
+# baseline in tests/fidelity-corpus/BASELINE.md has been triaged.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "packages/docx-core/**"
+      - "packages/vue-docx/**"
+      - "apps/demo/**"
+      - "tools/word-oracle/**"
+      - "tests/fidelity-corpus/**"
+
+permissions:
+  contents: read
+
+jobs:
+  fidelity:
+    name: DOCX fidelity (report-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.0.6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Build demo
+        run: pnpm --filter=demo build
+
+      - name: Serve demo
+        run: |
+          pnpm --filter=demo preview --port 4173 --host 127.0.0.1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          echo "preview did not start" >&2
+          exit 1
+
+      - name: Run fidelity corpus
+        run: node tools/word-oracle/run-fidelity.mjs --base-url http://127.0.0.1:4173
+
+      - name: Upload fidelity artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docx-fidelity
+          path: |
+            output/fidelity/**
+            tests/fidelity-corpus/BASELINE.md
+          retention-days: 14

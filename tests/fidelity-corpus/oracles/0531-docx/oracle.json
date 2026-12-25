@@ -1,0 +1,993 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0531-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:53Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0531-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0531-docx.docx",
+                   "sha256":  "18533ede0d91b6eadbcdca2aab09bd14dffb9b0be2d887ca782c8cb97138a0ed",
+                   "bytes":  62744
+               },
+    "oraclePdf":  null,
+    "pageCount":  6,
+    "paragraphCount":  158,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  841.95,
+                         "topMarginPt":  70.9,
+                         "bottomMarginPt":  70.9,
+                         "leftMarginPt":  57,
+                         "rightMarginPt":  57
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Dstl Job Profile",
+                           "page":  1,
+                           "yPt":  78.75
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Section One – Summary Details",
+                           "page":  1,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  133.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "\u0007Job Title",
+                           "page":  1,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Wargame \u0026 Computer Simulation Analyst\u0007\u0007Level",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "4 \u0026 5",
+                           "page":  1,
+                           "yPt":  170.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Salary range level 4: £24,195 - £31,510",
+                           "page":  1,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Salary range level 5: £31,510 - £39,129\u0007\u0007Location",
+                           "page":  1,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Portsdown West, Fareham, Hampshire\u0007\u0007Security Clearance Required",
+                           "page":  1,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "SC Clearance. Dual nationals are not permitted and all applicants must have resided in the UK for the previous 5 years.  \u0007\u0007Section Two – About the role \u0007\u0007Introduction / Purpose",
+                           "page":  1,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Do you want to make a difference to the way Defence and Security operates and protects the UK, and our armed forces, from real world threats, both at home and abroad?",
+                           "page":  1,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Dstl’s Defence \u0026 Security Analysis (DSA) Division supports the Ministry of Defence and wider Government to ensure intelligent decision-making is at the heart of the UK Defence and Security. We draw on expertise and innovation from industry, academia and international partners to develop and provide a broad range of impartial evidence-based analysis and human science advice. We work at the forefront of defence and security research and innovation, which is a dynamic and rapidly evolving environment. Quite simply, this is work that you cannot do anywhere else. ",
+                           "page":  1,
+                           "yPt":  355.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "We have expertise conducting human-in-the-loop computer assisted and manual wargames from strategic level down to highly detailed tactical level to explore:",
+                           "page":  1,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  14,
+                           "text":  "– Scheme of Manoeuvre (Military Plan) options.",
+                           "page":  1,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "– Changes to Tactics, Techniques and Procedures (TTPs) and doctrine.",
+                           "page":  1,
+                           "yPt":  412.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "– Capability requirements.",
+                           "page":  1,
+                           "yPt":  432.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "– Equipment procurement and Force structures.",
+                           "page":  1,
+                           "yPt":  400.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "We develop and trial new technology for wargaming as well as maintaining existing capabilities, such as combat models, computer simulations and an array of manual wargames.",
+                           "page":  1,
+                           "yPt":  488.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "We are conducting research and development activities into improving our wargaming capabilities with a focus on applying commercial-off-the-shelf (COTS) wargames for Defence specific programmes.",
+                           "page":  1,
+                           "yPt":  476.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "We routinely conduct test and evaluation, proof of principle and verification and validation activities to ensure our wargames are fit for purpose.",
+                           "page":  1,
+                           "yPt":  525.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007We are looking for someone who has:",
+                           "page":  1,
+                           "yPt":  592.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Knowledge of wargaming, conflict analysis or computer simulation.",
+                           "page":  1,
+                           "yPt":  694.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "The motivation to learn new skills, techniques and to continue their own professional development. ",
+                           "page":  2,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "A passion to work with the best and brightest minds whether they are in government, industry or academia. ",
+                           "page":  2,
+                           "yPt":  100.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "A keen and enquiring mind with a logical and scientific approach to problem solving. ",
+                           "page":  2,
+                           "yPt":  128.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "A desire to have a positive impact on the defence and security of the UK.",
+                           "page":  2,
+                           "yPt":  156.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  184.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007In this role at Level 4 you will:",
+                           "page":  2,
+                           "yPt":  223.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Lead on the delivery of small work packages, being responsible for your own research and analysis.",
+                           "page":  2,
+                           "yPt":  275.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Ensure data is representative and correctly loaded into the wargame model in the correct format/order to enable wargaming and simulations",
+                           "page":  2,
+                           "yPt":  315
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Conduct and support testing of the models and wargames prior to analysis activities. ",
+                           "page":  2,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Conduct analysis of wargame output to provide insights and recommendations to the stakeholder.",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Work with industry and academia to deliver innovative and effective wargaming solutions to our customer’s problems",
+                           "page":  2,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Be willing and eager to learn new skills to keep yourself up-to-date in your field.",
+                           "page":  2,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Explore and visualise data to present its story in a meaningful way to technical and non-technical audiences.",
+                           "page":  2,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "At Level 5, you will also:",
+                           "page":  2,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Lead strands of work including maintaining a focus on output and technical quality.",
+                           "page":  2,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Provide technical partnering to work done by industry and academia to ensure that the tasks remain on track, are of high quality and maximise the benefit of external expertise.",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Work with customers and the military to understand their needs \u0026 challenges and shape their requirements for advice.",
+                           "page":  2,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Prepare and deliver technical reports and presentations to a range of technical and non-technical audiences.",
+                           "page":  2,
+                           "yPt":  494.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Explore and visualise data to present its story in a meaningful way to technical and non-technical audiences.",
+                           "page":  2,
+                           "yPt":  520.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u0007Job Dimensions",
+                           "page":  2,
+                           "yPt":  561.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "You will assist in the design, development, delivery and analysis of wargames, focusing on tactical and operational issues.  This will include the use of some of our highly detailed combat models, both for human-in-the-loop wargaming and simulation, as well as manual wargames.",
+                           "page":  2,
+                           "yPt":  601.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Design \u0026 Development will include:",
+                           "page":  2,
+                           "yPt":  627.4
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Translating requirements and constraints into credible wargames and vignettes, which test the key aspects of the force.",
+                           "page":  2,
+                           "yPt":  640.9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Using multiple data sources, ranging from discussions with military personnel to detailed technical specifications e.g. the sensors, lethality, and protection of a given unit/platform.",
+                           "page":  2,
+                           "yPt":  678.75
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Developing and testing the assumptions and numerical data required to create wargames",
+                           "page":  2,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Delivery will include:",
+                           "page":  2,
+                           "yPt":  711
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Running, adjudicating and participating in wargames, representing credible forces by using your knowledge of weapons, platforms and tactics.",
+                           "page":  2,
+                           "yPt":  736.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Supporting military planning staff in the development of schemes of manoeuvre to meet the requirements of the wargame.",
+                           "page":  3,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Implementing technical methods and approaches that will provide impartial evidence-based solutions that will inform decision making",
+                           "page":  3,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Analysis will include:",
+                           "page":  3,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Developing and executing plans to record what happens during the wargames e.g. observations, narrative, decisions taken and outcomes.",
+                           "page":  3,
+                           "yPt":  164.25
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Analysis of the output to develop insights, conclusions and recommendations to the customer.",
+                           "page":  3,
+                           "yPt":  192
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u000bYou will be working as part of a friendly team of experienced wargamers who enjoy the hobby and regularly organise social gaming events outside the office.",
+                           "page":  3,
+                           "yPt":  244.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  260.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  292.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Section Three – Success Profiles",
+                           "page":  3,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  351
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007Technical Skills ",
+                           "page":  3,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Qualifications",
+                           "page":  3,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Essential",
+                           "page":  3,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Degree in a mathematical, scientific or analytical discipline",
+                           "page":  3,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Or Demonstrable, relevant experience in place of a degree qualification.",
+                           "page":  3,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Desirable",
+                           "page":  3,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Further qualifications in Operational Research / Operational Analysis",
+                           "page":  3,
+                           "yPt":  528.4
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  599.25
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007Skills ",
+                           "page":  3,
+                           "yPt":  624.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Essential",
+                           "page":  3,
+                           "yPt":  612.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Quantitative Analysis methods",
+                           "page":  3,
+                           "yPt":  661.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Desirable",
+                           "page":  3,
+                           "yPt":  687.4
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Qualitative Analysis methods",
+                           "page":  3,
+                           "yPt":  713.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Understanding of wargaming methods",
+                           "page":  3,
+                           "yPt":  725.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Facilitation skills Knowledge and interest in Defence issues and the Armed Forces. ",
+                           "page":  3,
+                           "yPt":  739.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Knowledge of NATO and other nations’ military platforms and capabilities.",
+                           "page":  4,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  111
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007Experience",
+                           "page":  4,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Essential",
+                           "page":  4,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Experience of using structured approaches to analyse problems ",
+                           "page":  4,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Experience of using a variety of wargaming methods to analyse problems",
+                           "page":  4,
+                           "yPt":  211.9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Experience of computer simulations, variables and data requirements",
+                           "page":  4,
+                           "yPt":  230.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Experience of presenting findings in an engaging way. ",
+                           "page":  4,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Desirable",
+                           "page":  4,
+                           "yPt":  280.5
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Understanding of the military",
+                           "page":  4,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Experience of using wargaming or similar methods ",
+                           "page":  4,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007Memberships",
+                           "page":  4,
+                           "yPt":  124.5
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Desirable ",
+                           "page":  4,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Any relevant memberships of societies, associations and professional bodies.  e.g. Operational Research Society",
+                           "page":  4,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u0007Behaviours:",
+                           "page":  4,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Essential",
+                           "page":  4,
+                           "yPt":  438
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Delivering At Pace",
+                           "page":  4,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Developing Self and Others",
+                           "page":  4,
+                           "yPt":  493.9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Working Together",
+                           "page":  4,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Desirable ",
+                           "page":  4,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Changing and Improving",
+                           "page":  4,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  562.5
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u0007Section Four – Additional Information ",
+                           "page":  4,
+                           "yPt":  588.4
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007Main Contacts and Relationships",
+                           "page":  4,
+                           "yPt":  550.5
+                       },
+                       {
+                           "index":  107,
+                           "text":  "You will work with a range of people both internal and external to Dstl. Internally you will work with your peer software developers and report to project managers and technical leaders. Externally you will interact with Customers, civilian and military; with Suppliers from Industry and Academia; and potentially International Research Partners.",
+                           "page":  4,
+                           "yPt":  663.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u0007Key Performance Indicators",
+                           "page":  4,
+                           "yPt":  708
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Performance in this role will be assessed within the Dstl My Personal Development approach. You will be expected to:",
+                           "page":  4,
+                           "yPt":  727.5
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Delivering wargames and capturing data to support analysis",
+                           "page":  5,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "Analysing wargames using a variety of techniques to provide evidence to support customer decisions.",
+                           "page":  5,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Identify opportunities for improving methods and tools.",
+                           "page":  5,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  114,
+                           "text":  "Work effectively as part of a team, including with our suppliers.",
+                           "page":  5,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Undertake personal development activity as a professional in your field",
+                           "page":  5,
+                           "yPt":  161.65
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  149.65
+                       },
+                       {
+                           "index":  117,
+                           "text":  "For the level 5 role:",
+                           "page":  5,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Technically lead strands of work and potentially other staff.",
+                           "page":  5,
+                           "yPt":  218.25
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Provide effective technical partnering of Industry and Academia.",
+                           "page":  5,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u0007Reports to ",
+                           "page":  5,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Team Leader (Wargaming)",
+                           "page":  5,
+                           "yPt":  346.15
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u0007Working conditions",
+                           "page":  5,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  125,
+                           "text":  "This role is mainly office based but may involve travel to other Dstl sites, customers, stakeholders and suppliers. There is also the potential for international travel. You may be required to support trials and data collection activities.",
+                           "page":  5,
+                           "yPt":  399
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  412.5
+                       },
+                       {
+                           "index":  127,
+                           "text":  "\u0007Job Hazards ",
+                           "page":  5,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  128,
+                           "text":  "Please indicate special health hazards which the candidate’s job is likely to involve. ",
+                           "page":  5,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  469.5
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\u0007  ☐ Work in excessive noise                ",
+                           "page":  5,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  131,
+                           "text":  "  ☐ Work involving strenuous effort",
+                           "page":  5,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  132,
+                           "text":  "  ☒ Work using display screens",
+                           "page":  5,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  133,
+                           "text":  "  ☐ Shift work/Night work",
+                           "page":  5,
+                           "yPt":  542.65
+                       },
+                       {
+                           "index":  134,
+                           "text":  "  ☐ Work in isolation",
+                           "page":  5,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  135,
+                           "text":  "  ☐ Work at heights",
+                           "page":  5,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  136,
+                           "text":  "  ☐ Work using vibratory tools ",
+                           "page":  5,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  137,
+                           "text":  "  ☐ Work involving food handling        \u0007  ☐ Working with Skin irritants / Sensitisers",
+                           "page":  5,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  138,
+                           "text":  "  ☒ Work involving driving",
+                           "page":  5,
+                           "yPt":  675.4
+                       },
+                       {
+                           "index":  139,
+                           "text":  "  ☐ Regular overseas travel",
+                           "page":  5,
+                           "yPt":  695.25
+                       },
+                       {
+                           "index":  140,
+                           "text":  "  ☐ Work involving dusty processes",
+                           "page":  5,
+                           "yPt":  663.4
+                       },
+                       {
+                           "index":  141,
+                           "text":  "  ☐ Confined Space/Escape BA sets",
+                           "page":  6,
+                           "yPt":  79.15
+                       },
+                       {
+                           "index":  142,
+                           "text":  "  ☒ Work can be stressful at times",
+                           "page":  6,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  143,
+                           "text":  "  ☐  Other (please specify below)",
+                           "page":  6,
+                           "yPt":  133.9
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  79.15
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  133.9
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  304.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

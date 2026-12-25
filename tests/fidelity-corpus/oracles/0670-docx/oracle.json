@@ -1,0 +1,369 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0670-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:13Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0670-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0670-docx.docx",
+                   "sha256":  "668af44e118ed44fcc312487fe558e3e6cec93b5b5dcbcfeafd97fa6b8f11d89",
+                   "bytes":  24713
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  54,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  28.3
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Job Profile",
+                           "page":  1,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  100.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Accommodation \u0026 Lettings Officer ",
+                           "page":  1,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  125.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Grade: 5 ",
+                           "page":  1,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "37 hours per week, working Monday to Friday, in accordance with Councils scheme of flexible working hours. The post holder may be required to work outside normal office hours from time to time. ",
+                           "page":  1,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  207.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "What is the role? ",
+                           "page":  1,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "The role will support the Accommodation \u0026 Lettings Team, in the housing needs \u0026 advice section, in the provision and management of temporary accommodation for the homeless and the allocation of social housing.",
+                           "page":  1,
+                           "yPt":  249.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  290.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "You will be responsible for allocating social housing in accordance with the allocation policy, verifying housing applications and understanding the demand for future housing developments.",
+                           "page":  1,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  332.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "You will also be responsible for the administrative functions for the allocations scheme.",
+                           "page":  1,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  "You will ensure that the nomination agreements with all our housing partners are up to date, relevant \u0026 adhered to.",
+                           "page":  1,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "You will arrange emergency housing for homeless households within a variety of temporary accommodation provision.  You will assist in ensuring the best use of available resources and ensure the relevant paperwork is in place, including housing benefit applications, to maximise rental income.",
+                           "page":  1,
+                           "yPt":  414.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  "You will be responsible for managing the waiting list for temporary accommodation and the move on requirements within the accommodation provision.",
+                           "page":  1,
+                           "yPt":  483.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  511.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "You will be responsible for monitoring refusals of accommodation and making recommendations for removal from the housing list.",
+                           "page":  1,
+                           "yPt":  525.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "This role will assist the Accommodation \u0026 Lettings Officer (private sector) role with the administrative functions for the private sector renting scheme.",
+                           "page":  1,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  594.4
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Day to day you will provide a vital role in administrative support in maintaining customer’s records, processing and payment of invoices, updating systems and spreadsheets.",
+                           "page":  1,
+                           "yPt":  608.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  635.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "This is a full time role based in the housing needs \u0026 advice section at the Town Hall.\u000b",
+                           "page":  1,
+                           "yPt":  649.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Who is the person?",
+                           "page":  1,
+                           "yPt":  677.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  690.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "We are looking for somebody who:",
+                           "page":  1,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  718.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Has knowledge \u0026 relevant experience of allocating social housing via a housing scheme",
+                           "page":  1,
+                           "yPt":  732.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  759.75
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Is confident and is a strong verbal and written communicator and has an attention to detail.  ",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Is able to negotiate and to clearly interpret policy and communicate the impact of the policy to customers, staff and landlords.",
+                           "page":  2,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Has general office experience and an understanding of working within a busy front line service.",
+                           "page":  2,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Is customer focused and able to demonstrate consistently high standards of customer service.",
+                           "page":  2,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Has a good level of IT skills including the use of Microsoft Office applications ",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Has a good standard of numeracy and literacy skills.",
+                           "page":  2,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Is proactive \u0026 highly motivated with the ability to work quickly, accurately and consistently when under pressure.",
+                           "page":  2,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Has good interpersonal and team working skills and has experience of working in a front line service.",
+                           "page":  2,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Is a creative thinker, able to suggest innovate solutions to problems.  ",
+                           "page":  2,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Is committed to equal opportunities ",
+                           "page":  2,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Is happy to question current procedures and suggest improvements",
+                           "page":  2,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Special Conditions: ",
+                           "page":  2,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  51,
+                           "text":  "You may be required to attend evening meetings as appropriate.",
+                           "page":  2,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "There may also be an occasional need to work outside normal working hours.",
+                           "page":  2,
+                           "yPt":  375.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  389.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

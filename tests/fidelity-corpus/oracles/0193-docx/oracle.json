@@ -1,0 +1,1797 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0193-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:58Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0193-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0193-docx.docx",
+                   "sha256":  "b0aef14df4c168f1cc72738f22022dbbd7bf5da33fcc286a8977bb54117ac0ce",
+                   "bytes":  98419
+               },
+    "oraclePdf":  null,
+    "pageCount":  6,
+    "paragraphCount":  289,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.05,
+                         "heightPt":  842,
+                         "topMarginPt":  62.35,
+                         "bottomMarginPt":  85.05,
+                         "leftMarginPt":  106.3,
+                         "rightMarginPt":  62.35
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.05,
+                         "heightPt":  842,
+                         "topMarginPt":  62.35,
+                         "bottomMarginPt":  85.05,
+                         "leftMarginPt":  106.3,
+                         "rightMarginPt":  62.35
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  595.05,
+                         "heightPt":  842,
+                         "topMarginPt":  62.35,
+                         "bottomMarginPt":  85.05,
+                         "leftMarginPt":  106.3,
+                         "rightMarginPt":  62.35
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  62.25
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  100.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  112.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Notice of variation with introductory note",
+                           "page":  1,
+                           "yPt":  143.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "The Environmental Permitting (England \u0026 Wales) Regulations 2010",
+                           "page":  1,
+                           "yPt":  207.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Chirk Particle Board Factory ",
+                           "page":  1,
+                           "yPt":  258.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  272.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Kronospan Limited,",
+                           "page":  1,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Holyhead Road,",
+                           "page":  1,
+                           "yPt":  300.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Chirk,",
+                           "page":  1,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Wrexham",
+                           "page":  1,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "LL14 5NT",
+                           "page":  1,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  356.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Variation application number",
+                           "page":  1,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "EPR/BW9999IG/V006",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Permit number",
+                           "page":  1,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\t\t    EPR/BW9999IG",
+                           "page":  1,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  519.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  539.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  594.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\t",
+                           "page":  1,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\fChirk Particle Board Factory",
+                           "page":  1,
+                           "yPt":  627.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Permit number EPR/BW9999IG",
+                           "page":  2,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Introductory note",
+                           "page":  2,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "This introductory note does not form a part of the notice.",
+                           "page":  2,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "The following notice gives notice of the variation of an environmental permit.",
+                           "page":  2,
+                           "yPt":  161.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  175.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "This permit variation allows the installation of 12 floating aerators per lagoon and floating reed bed rafts placed in the water towards the outside edge of each lagoon. These improvements will help to improve the water quality within the 3 surface water lagoons and discharged waters with the aim of protecting the local water course and River Dee.",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "The schedules to this variation specify the changes made to the original permit.",
+                           "page":  2,
+                           "yPt":  269.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  42,
+                           "text":  "The status log of a permit sets out the permitting history, including any changes to the permit reference number.  ",
+                           "page":  2,
+                           "yPt":  296.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Status log of the permit",
+                           "page":  3,
+                           "yPt":  63.4
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007Description",
+                           "page":  3,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u0007Date",
+                           "page":  3,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u0007Comments",
+                           "page":  3,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  76.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u0007Application BW9999IG (EPR/BW9999IG/A001)",
+                           "page":  3,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007Received",
+                           "page":  3,
+                           "yPt":  91.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "28/11/03",
+                           "page":  3,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007Duly made, Supersedes withdrawn application BR7194",
+                           "page":  3,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  90.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007Additional information via Schedule 4",
+                           "page":  3,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007Request dated",
+                           "page":  3,
+                           "yPt":  118.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "23/02/04",
+                           "page":  3,
+                           "yPt":  130.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007Response in part dated 19/04/04",
+                           "page":  3,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007Additional information via Schedule 4",
+                           "page":  3,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007Noise survey 21/05/04",
+                           "page":  3,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  144.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u0007Re-submission of Schedule ",
+                           "page":  3,
+                           "yPt":  171
+                       },
+                       {
+                           "index":  66,
+                           "text":  "4 response",
+                           "page":  3,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007Request dated",
+                           "page":  3,
+                           "yPt":  171
+                       },
+                       {
+                           "index":  68,
+                           "text":  "26/05/04",
+                           "page":  3,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007Information received on 30/06/04",
+                           "page":  3,
+                           "yPt":  170.65
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  169.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007Permit determined BW9999IG (EPR/BW9999IG/A001)",
+                           "page":  3,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u000717/09/04",
+                           "page":  3,
+                           "yPt":  198
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  198
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u0007Variation notice KP3735SC. Issued (EPR/BW9999IG/V002)",
+                           "page":  3,
+                           "yPt":  234.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u000705/04/06",
+                           "page":  3,
+                           "yPt":  235.15
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007Re-issue of conditions to account for administrative errors and to change emission limits values from the original permit",
+                           "page":  3,
+                           "yPt":  234.75
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007Variation application EPR/BW9999IG/V003",
+                           "page":  3,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007Duly Made",
+                           "page":  3,
+                           "yPt":  295.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "02/12/08",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  295.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  294.4
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u0007Variation application EPR/BW9999IG/V003 issued",
+                           "page":  3,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u000728/04/09",
+                           "page":  3,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\u0007Variation application EPR/BW9999IG/V004",
+                           "page":  3,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u0007Duly Made",
+                           "page":  3,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  90,
+                           "text":  "18/05/10",
+                           "page":  3,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u0007Variation application EPR/BW9999IG/V004 issued",
+                           "page":  3,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u000722/08/10",
+                           "page":  3,
+                           "yPt":  374.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  374.65
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007Variation application EPR/BW9999IG/V005",
+                           "page":  3,
+                           "yPt":  400.15
+                       },
+                       {
+                           "index":  98,
+                           "text":  "\u0007Duly Made",
+                           "page":  3,
+                           "yPt":  400.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "28/10/10",
+                           "page":  3,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  400.5
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\u0007Variation application EPR/BW9999IG/V005 issued",
+                           "page":  3,
+                           "yPt":  426.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u000708/12/10",
+                           "page":  3,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007Variation application EPR/BW9999IG/V006",
+                           "page":  3,
+                           "yPt":  452.65
+                       },
+                       {
+                           "index":  107,
+                           "text":  "\u0007Duly Made",
+                           "page":  3,
+                           "yPt":  453
+                       },
+                       {
+                           "index":  108,
+                           "text":  "05/01/16",
+                           "page":  3,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  453
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  451.9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u0007Variation application EPR/BW9999IG/V006 issued",
+                           "page":  3,
+                           "yPt":  479.25
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u000701/02/16",
+                           "page":  3,
+                           "yPt":  479.65
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  479.65
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  517.9
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Other Part A installation permits relating to this installation",
+                           "page":  3,
+                           "yPt":  532.5
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  119,
+                           "text":  "\u0007Operator",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007Permit Number",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u0007Date of Issue",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007Kronospan Limited",
+                           "page":  3,
+                           "yPt":  561
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u0007WCBC/PPC/KR/1",
+                           "page":  3,
+                           "yPt":  561
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u000717/09/04",
+                           "page":  3,
+                           "yPt":  561
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  574.15
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  588.4
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  601.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "End of introductory note",
+                           "page":  3,
+                           "yPt":  615.4
+                       },
+                       {
+                           "index":  134,
+                           "text":  "\f\fNotice of Variation ",
+                           "page":  3,
+                           "yPt":  615.4
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  64.5
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  137,
+                           "text":  "The Environmental Permitting (England and Wales) Regulations 2010",
+                           "page":  4,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  139,
+                           "text":  "The Natural Resources Body for Wales (“Natural Resources Wales”) in exercise of its powers under regulation 20 of the Environmental Permitting (England and Wales) Regulations 2010 varies ",
+                           "page":  4,
+                           "yPt":  122.25
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  135.75
+                       },
+                       {
+                           "index":  141,
+                           "text":  "Permit number",
+                           "page":  4,
+                           "yPt":  176.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "EPR/BW9999IG",
+                           "page":  4,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Kronospan Limited (“the operator”),",
+                           "page":  4,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "whose registered office is",
+                           "page":  4,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  148,
+                           "text":  "Kronospan Limited",
+                           "page":  4,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Maesgwyn Farm",
+                           "page":  4,
+                           "yPt":  284.25
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Chirk",
+                           "page":  4,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Wrexham",
+                           "page":  4,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  152,
+                           "text":  "LL14 5NT",
+                           "page":  4,
+                           "yPt":  324.75
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  338.25
+                       },
+                       {
+                           "index":  154,
+                           "text":  "company registration number 981905",
+                           "page":  4,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  155,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "to operate a regulated facility at",
+                           "page":  4,
+                           "yPt":  378.75
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  392.25
+                       },
+                       {
+                           "index":  158,
+                           "text":  "Kronospan Limited",
+                           "page":  4,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  159,
+                           "text":  "Holyhead Road",
+                           "page":  4,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  160,
+                           "text":  "Chirk",
+                           "page":  4,
+                           "yPt":  432.75
+                       },
+                       {
+                           "index":  161,
+                           "text":  "Wrexham",
+                           "page":  4,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "LL14 5NT",
+                           "page":  4,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  164,
+                           "text":  "To the extent set out in the schedules.  ",
+                           "page":  4,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  506.25
+                       },
+                       {
+                           "index":  166,
+                           "text":  "The notice shall take effect from 01/02/2016",
+                           "page":  4,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  168,
+                           "text":  "Name",
+                           "page":  4,
+                           "yPt":  564.75
+                       },
+                       {
+                           "index":  169,
+                           "text":  "\u0007Date",
+                           "page":  4,
+                           "yPt":  578.25
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  578.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  578.65
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u000701 February 2016",
+                           "page":  4,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  621.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  598.15
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Eirian Macdonald",
+                           "page":  4,
+                           "yPt":  658.9
+                       },
+                       {
+                           "index":  176,
+                           "text":  "Authorised on behalf of Natural Resources Wales",
+                           "page":  4,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  177,
+                           "text":  "\fSchedule 1 – None",
+                           "page":  4,
+                           "yPt":  685.9
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  699.4
+                       },
+                       {
+                           "index":  179,
+                           "text":  "Schedule 2 – amended",
+                           "page":  5,
+                           "yPt":  81.75
+                       },
+                       {
+                           "index":  180,
+                           "text":  "Table S1.1 activities has been amended to include the use of floating aerators and reed beds under the Directly Associated activities of Surface water lagoons.",
+                           "page":  5,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  181,
+                           "text":  "Table S1.2 has been amended to include new operating techniques included in this variation application",
+                           "page":  5,
+                           "yPt":  120.75
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  183,
+                           "text":  "Table S1.1 activities",
+                           "page":  5,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  201.4
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\u0007Activity listed in Schedule 1 of the EP Regulations ",
+                           "page":  5,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  186,
+                           "text":  "\u0007Description of specified activity and WFD Annex I and II operations ",
+                           "page":  5,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  187,
+                           "text":  "\u0007Limits of specified activity and waste types ",
+                           "page":  5,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u00074.1 A(1) (ii) producing organic chemicals containing oxygen",
+                           "page":  5,
+                           "yPt":  214.15
+                       },
+                       {
+                           "index":  190,
+                           "text":  "\u0007Manufacture of formaldehyde by catalytic oxidation of methanol",
+                           "page":  5,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\u0007From receipt of raw materials to intermediate storage of formaldehyde production",
+                           "page":  5,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  193,
+                           "text":  "\u00074.1A(1) (viii) producing organic chemicals such as polymers",
+                           "page":  5,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  194,
+                           "text":  "\u0007Manufacture of Urea-formaldehyde and melamine-urea-formaldehyde resin ",
+                           "page":  5,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u0007From intermediate storage of formaldehyde and receipt of other materials to intermediate storage of resin products",
+                           "page":  5,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  197,
+                           "text":  "\u0007Directly Associated Activity",
+                           "page":  5,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  337.9
+                       },
+                       {
+                           "index":  199,
+                           "text":  "\u0007Unlisted Directly Associated Activity",
+                           "page":  5,
+                           "yPt":  336.75
+                       },
+                       {
+                           "index":  200,
+                           "text":  "\u0007VITS Paper Impregnation process",
+                           "page":  5,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  201,
+                           "text":  "\u0007From resin intermediate storage and receipt of other raw materials to intermediate storage of impregnated paper products",
+                           "page":  5,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007Unlisted Directly Associated Activity",
+                           "page":  5,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  204,
+                           "text":  "\u0007Surface Water Lagoons 1 \u0026 2",
+                           "page":  5,
+                           "yPt":  399.75
+                       },
+                       {
+                           "index":  205,
+                           "text":  "\u0007Receipt of site drainage from whole installation and effluent from formaldehyde plant, then discharged into the Afon Bradley via valve Penstock A. The effluent from the formaldehyde plant includes inputs from the process bunds, tank farm bunds and tanker loading bays. The lagoons also have 12 Kasco floating aerators per lagoon and floating reed beds on the outside of both lagoons. ",
+                           "page":  5,
+                           "yPt":  400.15
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  399.75
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007Unlisted Directly Associated Activity",
+                           "page":  5,
+                           "yPt":  399
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007Surface Water lagoon 3",
+                           "page":  5,
+                           "yPt":  528.75
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u0007Receipt of site drainage from rail sidings until transferred to the canal water treatment plant or during abnormal conditions (heavy rainfall, flood conditions) discharge via other surface water lagoons into the Afon Bradley. The lagoon also has 12 Kasco floating aerators within the lagoon and floating reed beds on the outside of the lagoon.",
+                           "page":  5,
+                           "yPt":  529.15
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  528.75
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  528
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  671.25
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  690.75
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  710.25
+                       },
+                       {
+                           "index":  216,
+                           "text":  "Table S1.2 Operating techniques",
+                           "page":  5,
+                           "yPt":  729.75
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  63.4
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007Description",
+                           "page":  6,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\u0007Parts",
+                           "page":  6,
+                           "yPt":  77.25
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u0007Date Received",
+                           "page":  6,
+                           "yPt":  77.25
+                       },
+                       {
+                           "index":  221,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u0007Application for BW9999",
+                           "page":  6,
+                           "yPt":  76.15
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\u0007The response to question 2.1 given in pages 7 – 10 and supporting document No1 of the application",
+                           "page":  6,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  224,
+                           "text":  "\u000728/11/03",
+                           "page":  6,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  226,
+                           "text":  "\u0007Response to Schedule 4 notice dated 23/02/04",
+                           "page":  6,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  227,
+                           "text":  "\u0007Response to question 10, 16, 17, 18, 21, 22 and 26",
+                           "page":  6,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  228,
+                           "text":  "\u000730/06/04",
+                           "page":  6,
+                           "yPt":  128.25
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  128.25
+                       },
+                       {
+                           "index":  230,
+                           "text":  "\u0007Variation application",
+                           "page":  6,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  231,
+                           "text":  "\u0007Response to question 2a – e ",
+                           "page":  6,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  232,
+                           "text":  "\u0007Duly Made",
+                           "page":  6,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  233,
+                           "text":  "02/12/09",
+                           "page":  6,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  235,
+                           "text":  "\u0007Request for minor operational change dated 16/02/05. Replacement of VITS 2 with VITS 5",
+                           "page":  6,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  236,
+                           "text":  "\u0007All",
+                           "page":  6,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u0007Accepted",
+                           "page":  6,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  239,
+                           "text":  "\u0007Works instruction KC/WI/ENV006 relating to lagoon operation",
+                           "page":  6,
+                           "yPt":  179.25
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u0007All",
+                           "page":  6,
+                           "yPt":  240
+                       },
+                       {
+                           "index":  241,
+                           "text":  "\u000716/04/09",
+                           "page":  6,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  243,
+                           "text":  "\u0007Further response requested dated 12/03/09",
+                           "page":  6,
+                           "yPt":  239.25
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u0007All",
+                           "page":  6,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u000726/03/09",
+                           "page":  6,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  247,
+                           "text":  "\u0007Further information as request response dated 23/03/09",
+                           "page":  6,
+                           "yPt":  276
+                       },
+                       {
+                           "index":  248,
+                           "text":  "\u0007All",
+                           "page":  6,
+                           "yPt":  313.9
+                       },
+                       {
+                           "index":  249,
+                           "text":  "\u000726/03/09",
+                           "page":  6,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  251,
+                           "text":  "\u0007Technical/Water environmental management programme dated 21/10/04",
+                           "page":  6,
+                           "yPt":  313.15
+                       },
+                       {
+                           "index":  252,
+                           "text":  "\u00079",
+                           "page":  6,
+                           "yPt":  351
+                       },
+                       {
+                           "index":  253,
+                           "text":  "\u0007Agreed",
+                           "page":  6,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  254,
+                           "text":  "23/04/10",
+                           "page":  6,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  363.75
+                       },
+                       {
+                           "index":  256,
+                           "text":  "\u0007Letter of proposal for the replacement of Formalin plant 1 reactor dated 12/05/10 ref. KB/PSC/02",
+                           "page":  6,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  257,
+                           "text":  "\u0007All except sections headed ‘Kronospan Limited Drawings’ and ‘Project Timeline’",
+                           "page":  6,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  258,
+                           "text":  "\u000718/05/10",
+                           "page":  6,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  260,
+                           "text":  "\u0007Variation application",
+                           "page":  6,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  261,
+                           "text":  "\u0007Response given to question 2b, part C of the application form and supporting documents KB/PSC/04 and KB/PSC/05 including drawings as referenced",
+                           "page":  6,
+                           "yPt":  471.4
+                       },
+                       {
+                           "index":  262,
+                           "text":  "\u000713/10/10",
+                           "page":  6,
+                           "yPt":  471
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  471.4
+                       },
+                       {
+                           "index":  264,
+                           "text":  "\u0007Additional information ",
+                           "page":  6,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  265,
+                           "text":  "\u0007Response to letter entitled ‘additional information’",
+                           "page":  6,
+                           "yPt":  508.15
+                       },
+                       {
+                           "index":  266,
+                           "text":  "\u000724/11/2010",
+                           "page":  6,
+                           "yPt":  508.15
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  508.15
+                       },
+                       {
+                           "index":  268,
+                           "text":  "\u0007Additional information",
+                           "page":  6,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  269,
+                           "text":  "\u0007Response to letter entitled ‘additional information’ dated 7 December 2010",
+                           "page":  6,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  270,
+                           "text":  "\u000708/12/2010 – via email",
+                           "page":  6,
+                           "yPt":  522
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  522
+                       },
+                       {
+                           "index":  272,
+                           "text":  "\u0007Information from application EPR/BW9999IG/V006",
+                           "page":  6,
+                           "yPt":  521.25
+                       },
+                       {
+                           "index":  273,
+                           "text":  "\u0007Response to Part C, 2, 2b – Notification of permit change. Technical summary. Document ref: KB/10/06",
+                           "page":  6,
+                           "yPt":  547.5
+                       },
+                       {
+                           "index":  274,
+                           "text":  "\u000721/12/2015",
+                           "page":  6,
+                           "yPt":  547.5
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  276,
+                           "text":  "\u0007Information from application EPR/BW9999IG/V006",
+                           "page":  6,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  277,
+                           "text":  "\u0007Response to Part C, 2, 2b – Description of activities and description of aeration and lagoon dynamics. Document ref: Living Water (1)",
+                           "page":  6,
+                           "yPt":  584.25
+                       },
+                       {
+                           "index":  278,
+                           "text":  "\u000721/12/2015",
+                           "page":  6,
+                           "yPt":  584.25
+                       },
+                       {
+                           "index":  279,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  584.65
+                       },
+                       {
+                           "index":  280,
+                           "text":  "\u0007Information from application EPR/BW9999IG/V006",
+                           "page":  6,
+                           "yPt":  583.5
+                       },
+                       {
+                           "index":  281,
+                           "text":  "\u0007Response to Part C, 2, 2b – Lagoons an updated pipe connections and diagrams. Document ref: PH1/H/002 (A1)",
+                           "page":  6,
+                           "yPt":  621.4
+                       },
+                       {
+                           "index":  282,
+                           "text":  "\u000721/12/2015",
+                           "page":  6,
+                           "yPt":  621.4
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  620.65
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  663.75
+                       },
+                       {
+                           "index":  286,
+                           "text":  "Schedule 3 – None\f",
+                           "page":  6,
+                           "yPt":  683.25
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  702.75
+                       },
+                       {
+                           "index":  288,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  722.25
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  739.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -103,7 +103,8 @@
       height: 1rem;
       accent-color: var(--primary);
     }
-    .page table {
+    /* Document tables own their border model and page-width budget. */
+    .page table:not([data-docx-page-surface] *) {
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       border-collapse: separate !important;
@@ -112,8 +113,8 @@
       background: var(--card);
       box-shadow: var(--shadow-sm);
     }
-    .page :is(th, td) { border-color: var(--border) !important; }
-    .page th { background: var(--muted); color: var(--muted-foreground); font-weight: 600; }
+    .page :is(th, td):not([data-docx-page-surface] *) { border-color: var(--border) !important; }
+    .page th:not([data-docx-page-surface] *) { background: var(--muted); color: var(--muted-foreground); font-weight: 600; }
     a:focus-visible, a:focus,
     button:not(.office-ui):not(.product-surface *):focus-visible, button:not(.office-ui):not(.product-surface *):focus,
     select:not(.office-ui):not(.product-surface *):focus-visible, select:not(.office-ui):not(.product-surface *):focus,

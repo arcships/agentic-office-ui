@@ -1,0 +1,369 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0281-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:30:50Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0281-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0281-docx.docx",
+                   "sha256":  "7d48dd8ef007694a2a89bfa675438016958c6e0874bfe875bdcb8ec83c8c2b85",
+                   "bytes":  15772
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  54,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to Staffing levels within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  122.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "1.       The total number of current vacancies for retained (part-time) personnel for your stations. ",
+                           "page":  1,
+                           "yPt":  135.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "2.       Which position has been advertised for the longest period of time? (Please give in days.) ",
+                           "page":  1,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "3.       The current number of vacancies for full time (wholetime) personnel in your area for stations. Please detail which station. ",
+                           "page":  1,
+                           "yPt":  211.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "4.       Which position has been advertised for the longest period of time? ",
+                           "page":  1,
+                           "yPt":  249
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "5.       On how many occasions over the last financial year has a fire appliance been unavailable due to insufficient crewing levels? For each occasion, please provide the date, length of time the appliance was unavailable, type of appliance and the station it is based at.",
+                           "page":  1,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "6.  Has your station been unable to attend incidents due to insufficient crewing levels? If so - how many times over the last financial year? Please give details.",
+                           "page":  1,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "7. What\u0027s the furthest station (in distance) you\u0027ve had to call to provide assistance to an incident because of insufficient staffing levels over the last financial year? ",
+                           "page":  1,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  400.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  413.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "The response is:   ",
+                           "page":  1,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  22,
+                           "text":  "The total number of current vacancies for retained (part-time) personnel for your stations. ",
+                           "page":  1,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "There are currently 81 on-call vacancies.",
+                           "page":  1,
+                           "yPt":  476.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "2.       Which position has been advertised for the longest period of time? (Please give in days.) ",
+                           "page":  1,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  527.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "We usually have rolling recruitment, so it is not possible to provide the longest advertised vacancies.",
+                           "page":  1,
+                           "yPt":  540
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "3.       The current number of vacancies for full time (wholetime) personnel in your area for stations. Please detail which station. ",
+                           "page":  1,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "We do not have any vacancies for full time firefighters.",
+                           "page":  1,
+                           "yPt":  615.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  "4.       Which position has been advertised for the longest period of time? ",
+                           "page":  1,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  666.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "See response to item 3.",
+                           "page":  1,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "5.       On how many occasions over the last financial year has a fire appliance been unavailable due to insufficient crewing levels? For each occasion, please provide the date, length of time the appliance was unavailable, type of appliance and the station it is based at.",
+                           "page":  1,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  742.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "While we record non-availability of fire appliances, this is done in real-time and so it is not possible to extract this information without further complex processing, reflecting that non-availability of an appliance might be due to a number of factors (routine maintenance, break-down, etc.)  This would require us to create new information, placing the request beyond the provisions of the Act.  We do provide some overall appliance availability details in the Annual Performance Plan, which is on the website at https://humbersidefire.gov.uk/about-us/our-vision/our-performance .  The 2018/19 version is under construction at the moment. ",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "6.  Has your station been unable to attend incidents due to insufficient crewing levels? If so - how many times over the last financial year? Please give details.",
+                           "page":  2,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "No.  We have a statutory duty to have arrangements in place to respond to all incidents.",
+                           "page":  2,
+                           "yPt":  211.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "7. What\u0027s the furthest station (in distance) you\u0027ve had to call to provide assistance to an incident because of insufficient staffing levels over the last financial year? ",
+                           "page":  2,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Decisions on mobilising are taken at the time an emergency call is received and are based on a number of factors, including other incidents that are ongoing at the time, appliance availability (see item 5) and any stand-by arrangements.  For this reason, to provide the information you have requested would require us to create new information, placing it outside the provisions of the Act. ",
+                           "page":  2,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  2,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  451.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,993 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0376-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:01Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0376-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0376-docx.docx",
+                   "sha256":  "2bc533c0a093d016aab1ed1c9cc5bfa2b1e64feb8f80696f37f923430dd9339a",
+                   "bytes":  159209
+               },
+    "oraclePdf":  null,
+    "pageCount":  6,
+    "paragraphCount":  158,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  117
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  184.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  229.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  364.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  387
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  454.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  499.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  522
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  544.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\t",
+                           "page":  1,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "\u000b",
+                           "page":  1,
+                           "yPt":  589.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  626.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  716.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  738.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Non-Departmental Public Body",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Expressions of Interest for Defence Nuclear Safety Committee – Member – Nuclear Reactor Design / Pressure Vessel Technology",
+                           "page":  2,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Personal Details:",
+                           "page":  2,
+                           "yPt":  168
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Surname:",
+                           "page":  2,
+                           "yPt":  190.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Forenames:",
+                           "page":  2,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Title:",
+                           "page":  2,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  259.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Address:",
+                           "page":  2,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Email:",
+                           "page":  2,
+                           "yPt":  351
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Telephone:",
+                           "page":  2,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  396.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "References",
+                           "page":  2,
+                           "yPt":  419.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Name:",
+                           "page":  2,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Address",
+                           "page":  2,
+                           "yPt":  456.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  484.15
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Telephone:",
+                           "page":  2,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Email:",
+                           "page":  2,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Relationship:",
+                           "page":  2,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007Name:",
+                           "page":  2,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Address",
+                           "page":  2,
+                           "yPt":  456.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  484.15
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Telephone:",
+                           "page":  2,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Email:",
+                           "page":  2,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Relationship:",
+                           "page":  2,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "May we contact them before Interview:  Yes ☐\t \tNo ☐",
+                           "page":  2,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "  ",
+                           "page":  2,
+                           "yPt":  628.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  642
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\f",
+                           "page":  2,
+                           "yPt":  664.9
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Qualities and experience",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  69,
+                           "text":  "After reading the person specification for the post, please use the space below to demonstrate how you meet the essential criteria as outlined in the job advert.",
+                           "page":  3,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  135
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  249.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  272.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  295.5
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  341.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  387
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  432.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  501.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  524.25
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  547.15
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  592.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  615.75
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  638.65
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  661.5
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  684.4
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  707.65
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\f",
+                           "page":  3,
+                           "yPt":  730.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Conflicts of Interests",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Do you have any business or personal interests that might be relevant to the work of the body/bodies for which you have applied, and which could lead to a real or perceived conflict of interests (refer to the Annex in the candidate information pack) were you to be appointed? (Failure to disclose such information could result in an appointment being terminated.)",
+                           "page":  4,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Yes \t☐",
+                           "page":  4,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  100,
+                           "text":  "No \t☐",
+                           "page":  4,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  101,
+                           "text":  "If yes, please give details:",
+                           "page":  4,
+                           "yPt":  227.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  241.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  227.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Employment Background",
+                           "page":  4,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Please indicate where the majority of your experience has been gained by ticking the appropriate box below:",
+                           "page":  4,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Mostly Private:\t\t\t☐ ",
+                           "page":  4,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  109,
+                           "text":  "Mostly Civil Service:\t\t\t☐ ",
+                           "page":  4,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Mostly Wider Public Sector:\t☐",
+                           "page":  4,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Mostly Third Sector:\t\t\t☐ ",
+                           "page":  4,
+                           "yPt":  416.25
+                       },
+                       {
+                           "index":  112,
+                           "text":  "Mixed:\t\t\t\t\t☐ ",
+                           "page":  4,
+                           "yPt":  439.9
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Other:\t\t\t\t\t☐ ",
+                           "page":  4,
+                           "yPt":  463.5
+                       },
+                       {
+                           "index":  114,
+                           "text":  "Choose not to answer:\t\t☐ ",
+                           "page":  4,
+                           "yPt":  487.15
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  116,
+                           "text":  "Other Ministerial Appointments held",
+                           "page":  4,
+                           "yPt":  534
+                       },
+                       {
+                           "index":  117,
+                           "text":  "How many other public appointments do you currently hold?",
+                           "page":  4,
+                           "yPt":  556.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "This includes all non-departmental public bodies (NDPBs), NHS bodies, parole boards and research councils. It does not include sitting as a school governor, being a magistrate or any positions within charities. ",
+                           "page":  4,
+                           "yPt":  582.4
+                       },
+                       {
+                           "index":  119,
+                           "text":  "☐ 0      ☐ 1      ☐ 2      ☐ 3     ☐ 4      ☐ 5-9     ☐ 10 or more   ",
+                           "page":  4,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  120,
+                           "text":  "☐ I prefer not to say   ",
+                           "page":  4,
+                           "yPt":  658.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  "If yes, please provide the information below:",
+                           "page":  4,
+                           "yPt":  681.4
+                       },
+                       {
+                           "index":  122,
+                           "text":  "(Body, period of appointment, payments received, Government Department)",
+                           "page":  4,
+                           "yPt":  705
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  718.9
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  732.75
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u0007\u0007Significant Political Activity  ",
+                           "page":  4,
+                           "yPt":  746.25
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Significant political activity is defined as being employed by a political party, holding significant office in a party, standing as a candidate for a party in an election, having publicly spoken on behalf of a political party or having made significant donations or loans to a party. Significant loans and donations are those of a size which are reported to the Electoral Commission, in line with a central party’s reporting threshold.",
+                           "page":  5,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  127,
+                           "text":  "Have you undertaken any significant political activity for a political party in the past five years?",
+                           "page":  5,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  128,
+                           "text":  "Yes\t☐ ",
+                           "page":  5,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  129,
+                           "text":  "No\t☐ ",
+                           "page":  5,
+                           "yPt":  112.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "  If yes, please indicate for which party/parties: ",
+                           "page":  5,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  295.9
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  308.65
+                       },
+                       {
+                           "index":  137,
+                           "text":  "Where did you hear about this post?",
+                           "page":  5,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Please provide details of how you found out about the post (e.g. Public Appointments Website, twitter, word of mouth, etc.)",
+                           "page":  5,
+                           "yPt":  334.9
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  356.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  435.4
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  448.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  476.65
+                       },
+                       {
+                           "index":  147,
+                           "text":  "Declaration",
+                           "page":  5,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  148,
+                           "text":  "I confirm that to the best of my knowledge and belief, the information given in this form is complete and correct. I understand that if I am appointed and the information, I have provided is subsequently found to be untrue then my tenure of office may be terminated.",
+                           "page":  5,
+                           "yPt":  490.9
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  150,
+                           "text":  "I understand that my application will be considered for membership of the Non-Departmental Public Body, without commitment and agree to the Non-Departmental Public Body and Ministry of Defence holding information about my application electronically, within the terms of the General Data Protection Regulation and the Data Protection Acts.",
+                           "page":  5,
+                           "yPt":  536.65
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  565.5
+                       },
+                       {
+                           "index":  152,
+                           "text":  "I understand that if appointed, details of my membership of the Non-Departmental Public Body will be published.",
+                           "page":  5,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  662.65
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  745.5
+                       },
+                       {
+                           "index":  155,
+                           "text":  "Signature:                                                                                  Date:",
+                           "page":  6,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  159.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

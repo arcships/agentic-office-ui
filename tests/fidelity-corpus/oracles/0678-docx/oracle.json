@@ -1,0 +1,549 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0678-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:28:53Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0678-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0678-docx.docx",
+                   "sha256":  "80d74390fdb15f291acd57349d6224d228205c0f073f181dc15dfcaa07889d80",
+                   "bytes":  19126
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  84,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.45,
+                         "heightPt":  841.7,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  79.2,
+                         "rightMarginPt":  79.2
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Accounting Instruction No. 5",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "DISPOSAL OF ASSETS",
+                           "page":  1,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  122.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "1.\tIntroduction",
+                           "page":  1,
+                           "yPt":  134.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  147.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "1.1\tEach Director is responsible for obtaining value for money and attention should be paid to the disposal of assets to ensure that this is achieved.  An asset should only be disposed of when it has reached the end of its useful life for the County Council not just for a particular establishment/service.  Officers should consider whether the asset could be used by another service/establishment.",
+                           "page":  1,
+                           "yPt":  161.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "1.2\tThese instructions do not cover the sale of land which is subject to separate regulations.  Asset Management and Property Services should always be contacted in such circumstances.",
+                           "page":  1,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "2.\tDisposal of Items",
+                           "page":  1,
+                           "yPt":  301.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "2.1\tAn asset may be disposed of when it has become damaged beyond repair, obsolete or surplus to the requirements of the County Council.  Each  Director is responsible for setting up a system to approve the disposal of an asset; where this involves delegation of authority for disposal, delegation should not be below Head of Establishment/Service or equivalent service management level.",
+                           "page":  1,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "2.2\tA record should be kept in the inventory of how and why the asset was disposed.  This should include any backing documentation relating to the sale of an asset, the amount of income received, when the income was banked, the receipt number and the authorisation given.",
+                           "page":  1,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  469.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "2.3\tThe Head of Establishment/Service should ensure that the equipment has not been leased or rented and is the property of the County Council before disposing of any asset.  ",
+                           "page":  1,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  520.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "2.4\tIt is essential that the true market value is obtained from the sale of all items and, in the case of items where the sale value (or, in the case of e.g. furniture or computer equipment, the aggregate sale value) is likely to be in excess of £200, at least three offers should be sought.  Items which appear to have very little value may have a collector’s value which will considerably increase its market price.  ",
+                           "page":  1,
+                           "yPt":  534.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  611.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "2.5\tThe Director should be consulted before the disposal of any items of equipment with a current replacement value in excess of £500.",
+                           "page":  1,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  24,
+                           "text":  "2.6\tThe Strategic Finance Director must be consulted if the sale value is likely to exceed £10,000, as the income may be classified as a capital receipt.",
+                           "page":  1,
+                           "yPt":  661.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  687.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "2.7\tVAT, at the current rate, must be charged on the sale of all items apart from those sold to establishments within the Authority.",
+                           "page":  1,
+                           "yPt":  699.75
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\f3.\tAssets damaged beyond repair",
+                           "page":  1,
+                           "yPt":  725.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\tIf an asset has been damaged to the point where it is no longer economically viable for repair, then, after approval, the Head of the Establishment/Service should evaluate whether another County Council establishment/service could use the asset in its present condition e.g.  a minibus no longer road worthy could be given to a youth project who teach car maintenance as part of their activities.  If another County Council establishment/service is unable to use the item then, if possible, the assets should be sold as scrap, otherwise it should be thrown out.  The Head of Establishment/Service should ensure that only the amount of time appropriate to the value and condition is spent in disposing of the asset.  ",
+                           "page":  2,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  213.4
+                       },
+                       {
+                           "index":  31,
+                           "text":  "4.\tDisposal of obsolete items and those surplus to requirements",
+                           "page":  2,
+                           "yPt":  227.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  241.15
+                       },
+                       {
+                           "index":  33,
+                           "text":  "4.1\tAn asset which has reached the end of its useful life for a particular establishment or service may still be of use to another establishment/service, e.g.  a computer may become obsolete because it is unable to run a new piece of software, however, it would still be of use to an establishment/service without a computer.  Note:  it is not currently Council policy to sell or dispose of computers outside the Authority.",
+                           "page":  2,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "4.2\tEach Director should make arrangements so that surplus or obsolete equipment can be identified and publicised to other establishments within their service and, if applicable to other services (e.g. via staffnet). A judgement must be made as to the extent of advertising depending upon the value and condition of the asset in question. ",
+                           "page":  2,
+                           "yPt":  344.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "4.3\tIf there is no response to any of the publicity then the Head of Establishment/Service should consider selling the asset or offering it to a community organisation .",
+                           "page":  2,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "5.\tSale of Assets",
+                           "page":  2,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  41,
+                           "text":  "5.1\tAny sale must be authorised by the Head of Establishment/Service and he/she should ensure that the true market value of all items are obtained.  The Head of Establishment/Service should not sell the item if, in his or her judgement, the amount being offered does not equal the market value of the item.",
+                           "page":  2,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  562.9
+                       },
+                       {
+                           "index":  43,
+                           "text":  "5.2\tEquipment should be sold in an open and transparent manner designed to achieve the best value for money for the Authority.  The sale of the asset must be advertised to as wide a range of potential customers as possible.  Evidence of advertising should be retained.",
+                           "page":  2,
+                           "yPt":  575.65
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  626.25
+                       },
+                       {
+                           "index":  45,
+                           "text":  "5.3\tIf the sale, or aggregate sale, value is likely to exceed £200 then at least three separate offers should be sought; if it is not then, subject to 5.1, the highest of any offers made can be accepted.",
+                           "page":  2,
+                           "yPt":  639
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  676.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "5.4\tThe Director concerned should be consulted before the sale of any item of equipment with a current replacement value in excess of £500.",
+                           "page":  2,
+                           "yPt":  689.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  714.75
+                       },
+                       {
+                           "index":  49,
+                           "text":  "5.5\tAll vehicles should be sent to an auction house after seeking advice from other sources on the likely reserve price.  If a Director believes better value for money would be obtained by putting the vehicle out to tender then they should seek guidance from Internal Audit.  For example, specialised vehicles such as fire appliances may be advertised in an appropriate journal if it is felt that local auction houses would not attract customers who would be interested in such vehicles.",
+                           "page":  2,
+                           "yPt":  727.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  122.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "5.6\tEquipment with a sale value in excess of £500 which is not sold by public auction should be sold by sealed bidding.",
+                           "page":  3,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  161.65
+                       },
+                       {
+                           "index":  53,
+                           "text":  "5.6\tThe tenders should be opened and signed by two people and the tendered amounts recorded.  The tender documents should be retained (for 3 full years after the current year) and may be inspected by Internal Audit.  The highest tender should always be accepted unless another tender offers better value for money; if this is the case a report must be prepared and retained, for audit purposes, by the appropriate Director, in consultation with the Director – Strategic Procurement and members of the Tender Panel.",
+                           "page":  3,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  262.9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "6.\tIncome Received",
+                           "page":  3,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  290.65
+                       },
+                       {
+                           "index":  57,
+                           "text":  "6.1\tWhenever possible the money should be collected before the asset is transferred to the new owner.  An invoice should be raised only if the money cannot be collected prior to the asset being sold.  ",
+                           "page":  3,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "6.2\tAn official receipt should always be given for money received.  The receipt number, invoice number and date banked should be recorded on the inventory and on the documents relating to the sale.",
+                           "page":  3,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  396.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "6.3\tIf under £10,000, the income collected from the sale should be paid into the County Fund and coded to the former owner’s revenue account and VAT account as appropriate.  If over £10,000, then advice must be sought from Strategic Finance.",
+                           "page":  3,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  475.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  503.25
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  530.65
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  544.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  558.4
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  627.4
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  655.15
+                       },
+                       {
+                           "index":  77,
+                           "text":  "STRATEGIC FINANCE,",
+                           "page":  3,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "SHIRE HALL,",
+                           "page":  3,
+                           "yPt":  680.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "WESTGATE STREET,",
+                           "page":  3,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "GLOUCESTER",
+                           "page":  3,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  81,
+                           "text":  "GL1 2TG",
+                           "page":  3,
+                           "yPt":  714.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  726.4
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  736.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Feb 2013",
+                           "page":  3,
+                           "yPt":  747
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

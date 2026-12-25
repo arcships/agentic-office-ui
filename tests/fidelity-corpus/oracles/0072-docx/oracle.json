@@ -1,0 +1,3030 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0072-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:25Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0072-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0072-docx.docx",
+                   "sha256":  "cb14c32e0db5fbdcc3c7080c4b650c7b7e696e894f2ef173ec31deb887c2bc4d",
+                   "bytes":  40586
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  496,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  0,
+                         "heightPt":  0,
+                         "topMarginPt":  0,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  0,
+                         "rightMarginPt":  0
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  0,
+                         "heightPt":  0,
+                         "topMarginPt":  0,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  0,
+                         "rightMarginPt":  0
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  28.5
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  3,
+                           "text":  "\fHR Service – School Area Contact Points (September 2016)",
+                           "page":  1,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Ashfield",
+                           "page":  1,
+                           "yPt":  82.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Sarah Sayer\t\t0115 9773231\t      07824354973\tsarah.sayer@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Wanda Scott\t\t0115 9772874\t      07795452275\twanda.scott@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Jason Adams\t\t0115 9774184\t      07983641740\tjason.adams@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Jo Stacey\t\t\t0115 9773385\t      07500976229\tjo.stacey@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  134.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Rachel Wheat\t\t0115 9773596\t      07983642853\trachel.wheat@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  147
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Wendy Baker\t\t0115 9774657\t\t\t\twendy.baker@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Sophie Spencer\t\t0115 9773875\t\t\t\tsophie.spencer@nottscc.gov.uk ",
+                           "page":  1,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Bassetlaw",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Bill Iliffe \t\t\t0115 9772588\t      07793666128\twilliam.iliffe@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Heather Bennett\t\t0115 9774647\t      07983641810\theather.bennett@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Fran Waldrom\t\t0115 9773229\t      07506733512\tfrancesca.waldrom@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Sarah Hickling \t\t0115 9932762\t\t\t\tsarah.hickling@nottscc.gov.uk ",
+                           "page":  1,
+                           "yPt":  248.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Wendy Baker\t\t0115 9774657\t\t\t           wendy.baker@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Tracey Clare\t\t0115 9773940\t\t\t\ttracey.clare@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Broxtowe",
+                           "page":  1,
+                           "yPt":  298.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Sue Angood\t\t0115 9773217\t       07946216681\tsue.angood@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Michelle Richardson\t0115 9773365\t       07963642854\tmichelle.richardson@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  324
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Wendy Baker\t\t0115 9774657\t\t\t           wendy.baker@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  336.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Tracey Clare\t\t0115 9773940\t\t\t\ttracey.clare@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Gedling",
+                           "page":  1,
+                           "yPt":  374.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Rose Harris\t\t0115 9773326\t      07740845583\trose.harris@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  387.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Ellen Cottee                       0115 9772935        07971 977746      ellen.cottee@nottscc.gov.uk  ",
+                           "page":  1,
+                           "yPt":  400.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Joy Allen\t\t\t0115 9772953\t\t\t\tjoy.allen@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  412.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Charlotte Martin\t\t0115 9773321\t\t\t\tcharlotte.martin@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Susan Morris\t\t0115 9772551\t\t\t\tsusan.morris@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  438
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  450.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Mansfield",
+                           "page":  1,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Mary Swan\t\t\t0115 977 2552     07500976228\tmary.swan@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Emma McGeown\t\t0115 9773370\t     07980850639\temma.mcgeown@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  488.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Tracey Clare\t\t0115 9773940\t\t\t\ttracey.clare@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  501.4
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Sarah O’Shaughnessy\t0115 9774466\t\t\t\tsarah.oshaughnessy@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  " \t",
+                           "page":  1,
+                           "yPt":  526.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Newark",
+                           "page":  1,
+                           "yPt":  539.25
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Jo Misiuda\t\t\t0115 9774058\t      07500605764\tjoanne.misiuda@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  551.65
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Jason Adams\t\t0115 9774184\t      07983641740\tjason.adams@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  564.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Julie Dawkins\t\t0115 9772559       07824354976\tjulie.dawkins@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  577.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Joy Allen\t\t\t0115 9772953\t\t\t\tjoy.allen@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Charlotte Martin\t\t0115 9773321\t\t\t\tcharlotte.martin@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  602.25
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Sophie Spencer\t\t0115 9773875\t\t\t\tsophie.spencer@nottscc.gov.uk ",
+                           "page":  1,
+                           "yPt":  615
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  627.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Rushcliffe",
+                           "page":  1,
+                           "yPt":  640.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Tara Cook\t\t\t0115 9773892      07824354975\ttara.cook@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  652.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Avneet Nahal\t\t0115 9774429\t      07903879466\tavneet.nahal@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Sarah O’Shaughnessy\t0115 9774466\t\t\t\tsarah.oshaughnessy@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  678.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Sarah Hickling\t\t0115 9932762\t\t\t\tsarah.hickling@nottscc.gov.uk  ",
+                           "page":  1,
+                           "yPt":  691.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  703.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  716.25
+                       },
+                       {
+                           "index":  55,
+                           "text":  "HR Duty Team \t\t0115 9774433\t                               \thrdutydesk@nottscc.gov.uk",
+                           "page":  1,
+                           "yPt":  730.15
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  744
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  756.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  770.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "HR Contacts – Nottinghamshire Special Schools",
+                           "page":  1,
+                           "yPt":  784.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  28.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  42
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Area",
+                           "page":  2,
+                           "yPt":  55.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007School",
+                           "page":  2,
+                           "yPt":  67.9
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007Named Contact ",
+                           "page":  2,
+                           "yPt":  67.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u0007Contact Details",
+                           "page":  2,
+                           "yPt":  67.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Work Pattern",
+                           "page":  2,
+                           "yPt":  67.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  67.9
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  67.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  126
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Ashfield                                         ",
+                           "page":  2,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  126
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Bracken Hill Special                              ",
+                           "page":  2,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Jason Adams",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Avneet Nahal",
+                           "page":  2,
+                           "yPt":  126
+                       },
+                       {
+                           "index":  85,
+                           "text":  "                                     ",
+                           "page":  2,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u0007jason.adams@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "0115 9774184",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Mobile: 07983641740",
+                           "page":  2,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  115.5
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Full Time Monday- Friday",
+                           "page":  2,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  126
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007avneet.nahal@nottscc.gov.uk  ",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  98,
+                           "text":  "0115 977 4429",
+                           "page":  2,
+                           "yPt":  128.65
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Mobile: 07903879466",
+                           "page":  2,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  151.5
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  128.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u0007Joy Allen",
+                           "page":  2,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Charlotte Martin",
+                           "page":  2,
+                           "yPt":  175.15
+                       },
+                       {
+                           "index":  107,
+                           "text":  "\u0007joy.allen@nottscc.gov.uk  ",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "0115 977 2953",
+                           "page":  2,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  109,
+                           "text":  "charlotte.martin@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  175.15
+                       },
+                       {
+                           "index":  110,
+                           "text":  "0115 977 3321",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u0007Job Share Mon/Tues",
+                           "page":  2,
+                           "yPt":  198
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Job Share Wed/Thurs/Fri",
+                           "page":  2,
+                           "yPt":  175.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Ashfield ",
+                           "page":  2,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  124,
+                           "text":  "Fountaindale School ",
+                           "page":  2,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Tara Cook",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  130,
+                           "text":  "Avneet Nahal",
+                           "page":  2,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  131,
+                           "text":  "\u0007tara.cook@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  132,
+                           "text":  "0115 977 3892",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Mobile :07824354975",
+                           "page":  2,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  134,
+                           "text":  "\u0007Monday, Tuesday, Wednesday, Thursday AM",
+                           "page":  2,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  139,
+                           "text":  "\u0007avneet.nahal@nottscc.gov.uk  ",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  140,
+                           "text":  "0115 977 4429",
+                           "page":  2,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  141,
+                           "text":  "Mobile: 07903879466",
+                           "page":  2,
+                           "yPt":  260.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Full Time Monday - Friday ",
+                           "page":  2,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  260.25
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007Joy Allen",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Charlotte Martin",
+                           "page":  2,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u0007joy.allen@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  151,
+                           "text":  "0115 977 2953",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  152,
+                           "text":  "charlotte.martin@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  153,
+                           "text":  "0115 977 3321",
+                           "page":  2,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u0007Job Share Mon/Tues",
+                           "page":  2,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  156,
+                           "text":  "Job Share Wed/Thurs/Fri",
+                           "page":  2,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  368.65
+                       },
+                       {
+                           "index":  164,
+                           "text":  "Bassetlaw",
+                           "page":  2,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  414.75
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  437.65
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  174,
+                           "text":  "St Giles School",
+                           "page":  2,
+                           "yPt":  368.65
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  176,
+                           "text":  "Tara Cook",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  179,
+                           "text":  "Avneet Nahal",
+                           "page":  2,
+                           "yPt":  368.65
+                       },
+                       {
+                           "index":  180,
+                           "text":  "\u0007tara.cook@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  181,
+                           "text":  "0115 977 4058",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  182,
+                           "text":  "Mobile :07824354975",
+                           "page":  2,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  183,
+                           "text":  "\u0007Monday, Tuesday, Wednesday, Thursday AM",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u0007avneet.nahal@nottscc.gov.uk ",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  189,
+                           "text":  "0115 977 4429",
+                           "page":  2,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  190,
+                           "text":  "Mobile: 07903879466",
+                           "page":  2,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Full Time Monday – Friday",
+                           "page":  2,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  196,
+                           "text":  "\u0007Joy Allen",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  408.4
+                       },
+                       {
+                           "index":  198,
+                           "text":  "Charlotte Martin",
+                           "page":  2,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  199,
+                           "text":  "\u0007joy.allen@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  200,
+                           "text":  "0115 977 2953",
+                           "page":  2,
+                           "yPt":  408.4
+                       },
+                       {
+                           "index":  201,
+                           "text":  "charlotte.martin@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  202,
+                           "text":  "0115 977 3321",
+                           "page":  2,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007Job Share Mon/Tues",
+                           "page":  2,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  408.4
+                       },
+                       {
+                           "index":  205,
+                           "text":  "Job Share Wed/Thurs/Fri",
+                           "page":  2,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  408.4
+                       },
+                       {
+                           "index":  208,
+                           "text":  "Gedling",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  210,
+                           "text":  "Digby Special",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u0007Rose Harris",
+                           "page":  2,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  214,
+                           "text":  "Jo Stacey",
+                           "page":  2,
+                           "yPt":  483.75
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  495.4
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  217,
+                           "text":  "Rachel Wheat ",
+                           "page":  2,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007rose.harris@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  529.9
+                       },
+                       {
+                           "index":  219,
+                           "text":  "0115 977 3326",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  220,
+                           "text":  "Mobile:07740845583 ",
+                           "page":  2,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  221,
+                           "text":  "jo.stacey@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  483.75
+                       },
+                       {
+                           "index":  222,
+                           "text":  "0115 977 3385",
+                           "page":  2,
+                           "yPt":  495.4
+                       },
+                       {
+                           "index":  223,
+                           "text":  "Mob: 07500967229",
+                           "page":  2,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  224,
+                           "text":  "rachel.wheat@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  225,
+                           "text":  "0115 977 3596",
+                           "page":  2,
+                           "yPt":  529.9
+                       },
+                       {
+                           "index":  226,
+                           "text":  "Mob: 07983642853",
+                           "page":  2,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  227,
+                           "text":  "\u0007Full Time Monday – Friday",
+                           "page":  2,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  483.75
+                       },
+                       {
+                           "index":  230,
+                           "text":  "Wed pm/Thurs/Friday",
+                           "page":  2,
+                           "yPt":  495.4
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  233,
+                           "text":  "Mon/Tues/Wed",
+                           "page":  2,
+                           "yPt":  529.9
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u0007Joy Allen",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  239,
+                           "text":  "Charlotte Martin",
+                           "page":  2,
+                           "yPt":  576.75
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u0007joy.allen@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  241,
+                           "text":  "0115 977 2953",
+                           "page":  2,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  242,
+                           "text":  "charlotte.martin@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  576.75
+                       },
+                       {
+                           "index":  243,
+                           "text":  "0115 977 3321",
+                           "page":  2,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u0007Job Share Mon/Tues",
+                           "page":  2,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  245,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  246,
+                           "text":  "Job Share Wed/Thurs/Fri",
+                           "page":  2,
+                           "yPt":  576.75
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  250,
+                           "text":  "\u0007Tracey Clare",
+                           "page":  2,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  251,
+                           "text":  "\u0007tracey.clare@nottscc.gov.uk  ",
+                           "page":  2,
+                           "yPt":  611.65
+                       },
+                       {
+                           "index":  252,
+                           "text":  "0115 977 3940\t",
+                           "page":  2,
+                           "yPt":  611.65
+                       },
+                       {
+                           "index":  253,
+                           "text":  "\u0007Full Time Monday – Friday",
+                           "page":  2,
+                           "yPt":  623.25
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  611.65
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  611.65
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  258,
+                           "text":  "Gedling",
+                           "page":  2,
+                           "yPt":  657.75
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  261,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  262,
+                           "text":  "Derrymount Special",
+                           "page":  2,
+                           "yPt":  657.75
+                       },
+                       {
+                           "index":  263,
+                           "text":  "\u0007Jo Stacey",
+                           "page":  2,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  657.75
+                       },
+                       {
+                           "index":  267,
+                           "text":  "Rachel Wheat",
+                           "page":  2,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  681
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  692.25
+                       },
+                       {
+                           "index":  270,
+                           "text":  "Rose Harris ",
+                           "page":  2,
+                           "yPt":  703.9
+                       },
+                       {
+                           "index":  271,
+                           "text":  "\u0007jo.stacey@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  272,
+                           "text":  "0115 977 3385",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  273,
+                           "text":  "Mob: 07500967229",
+                           "page":  2,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  274,
+                           "text":  "rachel.wheat@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  657.75
+                       },
+                       {
+                           "index":  275,
+                           "text":  "0115 977 3596",
+                           "page":  2,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  276,
+                           "text":  "Mob: 07983642853",
+                           "page":  2,
+                           "yPt":  681
+                       },
+                       {
+                           "index":  277,
+                           "text":  "\u0007Wednesday PM, Thursday \u0026 Friday ",
+                           "page":  2,
+                           "yPt":  692.25
+                       },
+                       {
+                           "index":  278,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  279,
+                           "text":  "Monday/Tuesday\u0026 Wednesday",
+                           "page":  2,
+                           "yPt":  657.75
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  284,
+                           "text":  "\u0007rose.harris@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  285,
+                           "text":  "0115 977 3326",
+                           "page":  2,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  286,
+                           "text":  "Mob: 07740845583",
+                           "page":  2,
+                           "yPt":  716.25
+                       },
+                       {
+                           "index":  287,
+                           "text":  "\u0007Full Time Monday – Friday",
+                           "page":  2,
+                           "yPt":  727.5
+                       },
+                       {
+                           "index":  288,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  291,
+                           "text":  "\u0007Joy Allen",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  292,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  743.65
+                       },
+                       {
+                           "index":  293,
+                           "text":  "Charlotte Martin",
+                           "page":  2,
+                           "yPt":  755.25
+                       },
+                       {
+                           "index":  294,
+                           "text":  "\u0007joy.allen@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  766.5
+                       },
+                       {
+                           "index":  295,
+                           "text":  "0115 977 2953",
+                           "page":  2,
+                           "yPt":  743.65
+                       },
+                       {
+                           "index":  296,
+                           "text":  "charlotte.martin@nottscc.gov.uk",
+                           "page":  2,
+                           "yPt":  755.25
+                       },
+                       {
+                           "index":  297,
+                           "text":  "0115 977 3321",
+                           "page":  2,
+                           "yPt":  766.5
+                       },
+                       {
+                           "index":  298,
+                           "text":  "\u0007Job Share Mon/Tues",
+                           "page":  2,
+                           "yPt":  778.15
+                       },
+                       {
+                           "index":  299,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  743.65
+                       },
+                       {
+                           "index":  300,
+                           "text":  "Job Share Wed/Thurs/Fri",
+                           "page":  2,
+                           "yPt":  755.25
+                       },
+                       {
+                           "index":  301,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  766.5
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  743.65
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  304,
+                           "text":  "\u0007Tracey Clare",
+                           "page":  2,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  28.9
+                       },
+                       {
+                           "index":  306,
+                           "text":  "\u0007tracey.clare@nottscc.gov.uk  ",
+                           "page":  3,
+                           "yPt":  40.5
+                       },
+                       {
+                           "index":  307,
+                           "text":  "0115 977 3940\t",
+                           "page":  3,
+                           "yPt":  28.9
+                       },
+                       {
+                           "index":  308,
+                           "text":  "\u0007Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  40.5
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  28.9
+                       },
+                       {
+                           "index":  310,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  28.9
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  312,
+                           "text":  "Mansfield",
+                           "page":  3,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  313,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  80.25
+                       },
+                       {
+                           "index":  314,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  315,
+                           "text":  "Redgate Special",
+                           "page":  3,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  316,
+                           "text":  "\u0007Jason Adams",
+                           "page":  3,
+                           "yPt":  80.25
+                       },
+                       {
+                           "index":  317,
+                           "text":  "\u0007jason.adams@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  318,
+                           "text":  "0115 977 4184",
+                           "page":  3,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  319,
+                           "text":  "Mobile: 07983641740",
+                           "page":  3,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  320,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  80.25
+                       },
+                       {
+                           "index":  321,
+                           "text":  "Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  322,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  325,
+                           "text":  "\u0007Joy Allen",
+                           "page":  3,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  326,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  92.25
+                       },
+                       {
+                           "index":  327,
+                           "text":  "Charlotte Martin",
+                           "page":  3,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  328,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  115.15
+                       },
+                       {
+                           "index":  329,
+                           "text":  "\u0007joy.allen@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  330,
+                           "text":  "0115 977 2953",
+                           "page":  3,
+                           "yPt":  92.25
+                       },
+                       {
+                           "index":  331,
+                           "text":  "charlotte.martin@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  332,
+                           "text":  "0115 977 3321",
+                           "page":  3,
+                           "yPt":  115.15
+                       },
+                       {
+                           "index":  333,
+                           "text":  "\u0007Job Share Mon/Tues",
+                           "page":  3,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  334,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  92.25
+                       },
+                       {
+                           "index":  335,
+                           "text":  "Job Share Wed/Thurs/Fri",
+                           "page":  3,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  336,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  115.15
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  92.25
+                       },
+                       {
+                           "index":  338,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  340,
+                           "text":  "Mansfield",
+                           "page":  3,
+                           "yPt":  161.65
+                       },
+                       {
+                           "index":  341,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  342,
+                           "text":  "Yeoman Park Special",
+                           "page":  3,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  343,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  344,
+                           "text":  "Jason Adams",
+                           "page":  3,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  345,
+                           "text":  "\u0007jason.adams@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  346,
+                           "text":  "0115 977 4184",
+                           "page":  3,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  347,
+                           "text":  "Mobile: 07983641740",
+                           "page":  3,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  348,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  161.65
+                       },
+                       {
+                           "index":  349,
+                           "text":  "Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  350,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  351,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  352,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  353,
+                           "text":  "\u0007Joy Allen",
+                           "page":  3,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  354,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  355,
+                           "text":  "Charlotte Martin",
+                           "page":  3,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  356,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  357,
+                           "text":  "Sarah O’Shaughnessy",
+                           "page":  3,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  358,
+                           "text":  "\u0007joy.allen@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  359,
+                           "text":  "0115 977 2953",
+                           "page":  3,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  360,
+                           "text":  "charlotte.martin@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  361,
+                           "text":  "0115 977 3321",
+                           "page":  3,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  362,
+                           "text":  "sarah.oshaughnessy@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  363,
+                           "text":  "0115 9774466",
+                           "page":  3,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  364,
+                           "text":  "\u0007Job Share Mon/Tues",
+                           "page":  3,
+                           "yPt":  231.4
+                       },
+                       {
+                           "index":  365,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  366,
+                           "text":  "Job Share Wed/Thurs/Fri",
+                           "page":  3,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  367,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  368,
+                           "text":  "Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  369,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  371,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  372,
+                           "text":  "Newark",
+                           "page":  3,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  373,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  374,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  375,
+                           "text":  "Orchard",
+                           "page":  3,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  376,
+                           "text":  "\u0007Jo Stacey",
+                           "page":  3,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  377,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  378,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  379,
+                           "text":  "Rachel Wheat",
+                           "page":  3,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  380,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  381,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  382,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  383,
+                           "text":  "Ellen Cottee",
+                           "page":  3,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  384,
+                           "text":  "\u0007jo.stacey@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  385,
+                           "text":  "0115 977 3385",
+                           "page":  3,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  386,
+                           "text":  "Mob: 07500967229",
+                           "page":  3,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  387,
+                           "text":  "rachel.wheat@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  388,
+                           "text":  "0115 977 3596",
+                           "page":  3,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  389,
+                           "text":  "Mob: 07983642853",
+                           "page":  3,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  390,
+                           "text":  "ellen.cottee@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  391,
+                           "text":  "0115 9772935",
+                           "page":  3,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  392,
+                           "text":  "\u0007Wednesday PM, Thursday \u0026 Friday ",
+                           "page":  3,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  393,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  394,
+                           "text":  "Monday/Tuesday\u0026 Wednesday",
+                           "page":  3,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  395,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  396,
+                           "text":  "Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  397,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  398,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  399,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  400,
+                           "text":  "\u0007Joy Allen",
+                           "page":  3,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  401,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  402,
+                           "text":  "Charlotte Martin",
+                           "page":  3,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  403,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  404,
+                           "text":  "\u0007joy.allen@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  405,
+                           "text":  "0115 977 2953",
+                           "page":  3,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  406,
+                           "text":  "charlotte.martin@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  407,
+                           "text":  "0115 977 3321",
+                           "page":  3,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  408,
+                           "text":  "\u0007Job Share Mon/Tues",
+                           "page":  3,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  409,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  410,
+                           "text":  "Job Share Wed/Thurs/Fri",
+                           "page":  3,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  411,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  412,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  413,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  414,
+                           "text":  "Rushcliffe",
+                           "page":  3,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  415,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  397.9
+                       },
+                       {
+                           "index":  416,
+                           "text":  "Ash Lea",
+                           "page":  3,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  417,
+                           "text":  "\u0007Ellen Cottee",
+                           "page":  3,
+                           "yPt":  397.9
+                       },
+                       {
+                           "index":  418,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  419,
+                           "text":  "Rachel Wheat",
+                           "page":  3,
+                           "yPt":  397.9
+                       },
+                       {
+                           "index":  420,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  421,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  422,
+                           "text":  "Jo Stacey ",
+                           "page":  3,
+                           "yPt":  432.4
+                       },
+                       {
+                           "index":  423,
+                           "text":  "\u0007ellen.cottee@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  443.65
+                       },
+                       {
+                           "index":  424,
+                           "text":  "0115 9772935",
+                           "page":  3,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  425,
+                           "text":  "rachel.wheat@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  397.9
+                       },
+                       {
+                           "index":  426,
+                           "text":  "0115 977 3596",
+                           "page":  3,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  427,
+                           "text":  "Mob: 07983642853",
+                           "page":  3,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  428,
+                           "text":  "jo.stacey@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  432.4
+                       },
+                       {
+                           "index":  429,
+                           "text":  "0115 977 3385",
+                           "page":  3,
+                           "yPt":  443.65
+                       },
+                       {
+                           "index":  430,
+                           "text":  "Mob: 07500967229",
+                           "page":  3,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  431,
+                           "text":  "\u0007Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  466.9
+                       },
+                       {
+                           "index":  432,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  433,
+                           "text":  "Monday/Tuesday\u0026 Wednesday",
+                           "page":  3,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  434,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  435,
+                           "text":  "Wednesday PM, Thursday \u0026 Friday ",
+                           "page":  3,
+                           "yPt":  443.65
+                       },
+                       {
+                           "index":  436,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  437,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  438,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  439,
+                           "text":  "\u0007Charlotte Martin",
+                           "page":  3,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  440,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  441,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  442,
+                           "text":  "Joy Allen",
+                           "page":  3,
+                           "yPt":  508.9
+                       },
+                       {
+                           "index":  443,
+                           "text":  "\u0007charlotte.martin@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  520.5
+                       },
+                       {
+                           "index":  444,
+                           "text":  "0115 977 3321",
+                           "page":  3,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  445,
+                           "text":  "joy.allen@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  446,
+                           "text":  "0115 977 2953",
+                           "page":  3,
+                           "yPt":  508.9
+                       },
+                       {
+                           "index":  447,
+                           "text":  "\u0007Job share Wed/Thurs/Fri",
+                           "page":  3,
+                           "yPt":  520.5
+                       },
+                       {
+                           "index":  448,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  449,
+                           "text":  "Job Share Mon/Tues",
+                           "page":  3,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  450,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  508.9
+                       },
+                       {
+                           "index":  451,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  520.5
+                       },
+                       {
+                           "index":  452,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  453,
+                           "text":  "Other useful HR Service Contacts",
+                           "page":  3,
+                           "yPt":  535.5
+                       },
+                       {
+                           "index":  454,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  549.4
+                       },
+                       {
+                           "index":  455,
+                           "text":  "Name",
+                           "page":  3,
+                           "yPt":  562.9
+                       },
+                       {
+                           "index":  456,
+                           "text":  "\u0007Role",
+                           "page":  3,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  457,
+                           "text":  "\u0007Telephone",
+                           "page":  3,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  458,
+                           "text":  "\u0007Work Pattern",
+                           "page":  3,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  459,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  460,
+                           "text":  "\u0007Gill Elder",
+                           "page":  3,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  461,
+                           "text":  "\u0007Group Manager – HR Operations",
+                           "page":  3,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  462,
+                           "text":  "\u00070115 9773867",
+                           "page":  3,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  463,
+                           "text":  "Mob: 07983520651",
+                           "page":  3,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  464,
+                           "text":  "gill.elder@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  465,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  609.75
+                       },
+                       {
+                           "index":  466,
+                           "text":  "Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  467,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  468,
+                           "text":  "\u0007Andy Wilson ",
+                           "page":  3,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  469,
+                           "text":  "\u0007Senior HR Business Partner – Schools ",
+                           "page":  3,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  470,
+                           "text":  "\u00070115 977 3286",
+                           "page":  3,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  471,
+                           "text":  "Mob: 07976697178",
+                           "page":  3,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  472,
+                           "text":  "andy.wilson@nottscc.gov.uk  ",
+                           "page":  3,
+                           "yPt":  633.4
+                       },
+                       {
+                           "index":  473,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  644.65
+                       },
+                       {
+                           "index":  474,
+                           "text":  "Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  475,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  633.4
+                       },
+                       {
+                           "index":  476,
+                           "text":  "\u0007Eva Callaghan: messages with the Business Support Team",
+                           "page":  3,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  477,
+                           "text":  "\u0007LADO – Allegations Officer ",
+                           "page":  3,
+                           "yPt":  657
+                       },
+                       {
+                           "index":  478,
+                           "text":  "\u00070115 8041272",
+                           "page":  3,
+                           "yPt":  657
+                       },
+                       {
+                           "index":  479,
+                           "text":  "Eva.callaghan@nottscc.gov.uk ",
+                           "page":  3,
+                           "yPt":  657
+                       },
+                       {
+                           "index":  480,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  481,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  657
+                       },
+                       {
+                           "index":  482,
+                           "text":  "\u0007Mike Lyons ",
+                           "page":  3,
+                           "yPt":  657
+                       },
+                       {
+                           "index":  483,
+                           "text":  "\u0007HR Officer – Job Evaluation ",
+                           "page":  3,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  484,
+                           "text":  "\u00070115 977 3844",
+                           "page":  3,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  485,
+                           "text":  "mike.lyons@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  486,
+                           "text":  "\u0007Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  703.5
+                       },
+                       {
+                           "index":  487,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  488,
+                           "text":  "\u0007Nisar Karim",
+                           "page":  3,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  489,
+                           "text":  "\u0007HR Officer – Job Evaluation ",
+                           "page":  3,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  490,
+                           "text":  "\u00070115 977 3048",
+                           "page":  3,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  491,
+                           "text":  "nisar.karim@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  492,
+                           "text":  "\u0007Full Time Monday – Friday",
+                           "page":  3,
+                           "yPt":  727.15
+                       },
+                       {
+                           "index":  493,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  494,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  495,
+                           "text":  "HR Duty Team \t\t0115 9774433\t                                hrdutydesk@nottscc.gov.uk",
+                           "page":  3,
+                           "yPt":  739.15
+                       },
+                       {
+                           "index":  496,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  751.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

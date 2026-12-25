@@ -1,0 +1,3015 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0357-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:00:34Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0357-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0357-docx.docx",
+                   "sha256":  "3656537cf367e01dcc7eb244d2a7853845861cab315fefb98ddc1e0d90d0d851",
+                   "bytes":  76686
+               },
+    "oraclePdf":  null,
+    "pageCount":  21,
+    "paragraphCount":  423,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  842,
+                         "topMarginPt":  54,
+                         "bottomMarginPt":  54,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.35,
+                         "heightPt":  842,
+                         "topMarginPt":  54,
+                         "bottomMarginPt":  54,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  78.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Dated\t2019",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  217.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "------------",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Consultancy Agreement ",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "with an Individual",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  349.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  15,
+                           "text":  "between",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  426.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  451.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "University College London",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "and",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  527.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "[Party 2]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  " ",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  602.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\f",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  602.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "This agreement is dated\t\t\t\t\t",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Parties",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "UNIVERSITY COLLEGE LONDON whose registered office is at Gower Street, London WC1E 6BT (the \"Client\"); and",
+                           "page":  2,
+                           "xPt":  108,
+                           "yPt":  105.75
+                       },
+                       {
+                           "index":  27,
+                           "text":  "[NAME] of [ADDRESS] (the \"Consultant\").",
+                           "page":  2,
+                           "xPt":  108,
+                           "yPt":  142.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Agreed Terms",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  167.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Interpretation",
+                           "page":  2,
+                           "xPt":  108,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The following definitions and rules of interpretation apply in this agreement (unless the context requires otherwise).",
+                           "page":  2,
+                           "xPt":  108,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\"Capacity\"",
+                           "page":  2,
+                           "xPt":  70.15,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "means as agent, consultant, director, employee, owner, partner, shareholder or in any other capacity.",
+                           "page":  2,
+                           "xPt":  244.5,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  515.65,
+                           "yPt":  256.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\"Claim\"",
+                           "page":  2,
+                           "xPt":  70.15,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "means any allegation or claim, other than a Decision, that the IR35 Condition is met.",
+                           "page":  2,
+                           "xPt":  244.5,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  515.65,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\"Client Property\"",
+                           "page":  2,
+                           "xPt":  70.15,
+                           "yPt":  343.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "means all documents, books, manuals, materials, records, correspondence, papers and information (on whatever media and wherever located) relating to the business or affairs of the Client or its  customers and business contacts, and any equipment, keys, hardware or software provided for the Consultant or the Consultant\u0027s use by the Client during the Engagement, and any data or documents (including copies) produced, maintained or stored by the Consultant or the Consultant on the computer systems or other electronic equipment of the Client, the Consultant or the Consultant during the Engagement.",
+                           "page":  2,
+                           "xPt":  244.5,
+                           "yPt":  343.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  515.65,
+                           "yPt":  344.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\"Commencement Date\"",
+                           "page":  2,
+                           "xPt":  70.15,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "means the commencement date set out in Schedule 1.",
+                           "page":  2,
+                           "xPt":  244.5,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  515.65,
+                           "yPt":  546
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\"Confidential Information\"",
+                           "page":  2,
+                           "xPt":  70.15,
+                           "yPt":  582.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "means information in whatever form (including, without limitation, in written, oral, visual or electronic form or on any magnetic or optical disk or memory and wherever located) relating to the business, customers, products, affairs and finances of the Client for the time being confidential to the Client  and trade secrets including, without limitation, technical data and know-how relating to the business of the Client  or any of its suppliers, customers, agents, distributors, shareholders, management or business contacts, including in particular (by way of illustration only and without limitation) and including (but not limited to) information that the Consultant or the Consultant creates, develops, receives or obtains in connection with this Engagement, whether or not such information (if in anything other than oral form) is marked confidential.",
+                           "page":  2,
+                           "xPt":  244.5,
+                           "yPt":  582.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  515.65,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\"Engagement\"",
+                           "page":  3,
+                           "xPt":  70.15,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "means the engagement of the Consultant by the Client on the terms of this agreement.",
+                           "page":  3,
+                           "xPt":  244.5,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  515.65,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\"Engaging Manager\"",
+                           "page":  3,
+                           "xPt":  70.15,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "means the Client\u0027s employee whom is designated by the Client to liaise with the Consultant regarding the delivery of the Services, whose details are set out in Schedule 1.",
+                           "page":  3,
+                           "xPt":  244.5,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  515.65,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "“Expiry Date”",
+                           "page":  3,
+                           "xPt":  70.15,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "means the expiry date set out in Schedule 1 or any earlier date on which the Services are completed.",
+                           "page":  3,
+                           "xPt":  244.5,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  515.65,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\"HMRC\"",
+                           "page":  3,
+                           "xPt":  70.15,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  56,
+                           "text":  "means Her Majesty\u0027s Revenue \u0026 Customs or any other government department that succeeds it in carrying out the administration of taxes in the United Kingdom (other than local authority taxes)",
+                           "page":  3,
+                           "xPt":  244.5,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  515.65,
+                           "yPt":  266.65
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\"Insurance Policies\"",
+                           "page":  3,
+                           "xPt":  70.15,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "means commercial general liability insurance cover, employer\u0027s liability insurance cover, professional indemnity insurance cover and public liability insurance cover.",
+                           "page":  3,
+                           "xPt":  244.5,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  515.65,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\"Intellectual Property Rights\"",
+                           "page":  3,
+                           "xPt":  70.15,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "means any and all trademarks, rights in designs, get-up, trade, business or domain names, copyrights, future copyrights, patents, rights in databases (whether registered or not and any applications to register or rights to apply for registration of any of the foregoing) rights in inventions, know-how, trade secrets and other confidential information and all other intellectual property rights of a similar or corresponding nature which may exist now or in the future in any part of the world.",
+                           "page":  3,
+                           "xPt":  244.5,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  515.65,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\"Invention\"",
+                           "page":  3,
+                           "xPt":  70.15,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "means any invention, idea, discovery, development, improvement or innovation made by the Consultant in connection with the provision of the Services, whether or not patentable or capable of registration, and whether or not recorded in any medium.",
+                           "page":  3,
+                           "xPt":  244.5,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  515.65,
+                           "yPt":  555.75
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\"ITEPA 2003\"",
+                           "page":  3,
+                           "xPt":  70.15,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "means the Income Tax (Earnings and Pensions Act) 2003.",
+                           "page":  3,
+                           "xPt":  244.5,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  515.65,
+                           "yPt":  643.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\"Liabilities\"",
+                           "page":  3,
+                           "xPt":  70.15,
+                           "yPt":  680.65
+                       },
+                       {
+                           "index":  71,
+                           "text":  "means any unpaid employer NICs (which, for the avoidance of doubt, excludes unpaid employee NICs) due on or after 6 April 2017 and payable by the Client to HMRC in respect of the Engagement, together with all penalties, fines and interest payable by the Client to HMRC as the result of the non-payment of such employer NICs, income tax and employee NICs in respect of the Engagement.",
+                           "page":  3,
+                           "xPt":  244.5,
+                           "yPt":  680.65
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  515.65,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\"Milestones\"",
+                           "page":  4,
+                           "xPt":  70.15,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "means the specific delivery targets to be delivered by the Consultant in the provision of the Services, details of which are set out in Schedule 1.",
+                           "page":  4,
+                           "xPt":  244.5,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  515.65,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\"NICs\"",
+                           "page":  4,
+                           "xPt":  70.15,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  77,
+                           "text":  "means National Insurance contributions. ",
+                           "page":  4,
+                           "xPt":  244.5,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  515.65,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\"Services\"",
+                           "page":  4,
+                           "xPt":  70.15,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "means the services described in the Schedule 1.",
+                           "page":  4,
+                           "xPt":  244.5,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  515.65,
+                           "yPt":  178.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\"Substitute\"",
+                           "page":  4,
+                           "xPt":  70.15,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  83,
+                           "text":  "means a substitute for the Consultant appointed under the terms of Clause 3.6.",
+                           "page":  4,
+                           "xPt":  244.5,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  515.65,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\"Termination Date\"",
+                           "page":  4,
+                           "xPt":  70.15,
+                           "yPt":  253.15
+                       },
+                       {
+                           "index":  86,
+                           "text":  "means the date of termination of this agreement, howsoever arising.",
+                           "page":  4,
+                           "xPt":  244.5,
+                           "yPt":  253.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  515.65,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\"Works\"",
+                           "page":  4,
+                           "xPt":  70.15,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  89,
+                           "text":  "means all records, reports, documents, papers, drawings, designs, transparencies, photos, graphics, logos, typographical arrangements, software programs, inventions, ideas, discoveries, developments, improvements or innovations and all materials embodying them in whatever form, including but not limited to hard copy and electronic form, prepared by the Consultant or the Consultant in connection with the provision of the Services.",
+                           "page":  4,
+                           "xPt":  244.5,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  515.65,
+                           "yPt":  290.65
+                       },
+                       {
+                           "index":  91,
+                           "text":  "The headings in this agreement are inserted for convenience only and shall not affect its construction.",
+                           "page":  4,
+                           "xPt":  108,
+                           "yPt":  441.75
+                       },
+                       {
+                           "index":  92,
+                           "text":  "A reference to a particular law is a reference to it as it is in force for the time being taking account of any amendment, extension, or re-enactment and includes any subordinate legislation for the time being in force made under it.",
+                           "page":  4,
+                           "xPt":  108,
+                           "yPt":  478.9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Unless the context otherwise requires, a reference to one gender shall include a reference to the other genders.",
+                           "page":  4,
+                           "xPt":  108,
+                           "yPt":  528.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Unless the context otherwise requires, words in the singular shall include the plural and in the plural shall include the singular.",
+                           "page":  4,
+                           "xPt":  108,
+                           "yPt":  566.25
+                       },
+                       {
+                           "index":  95,
+                           "text":  "The Schedules form part of this agreement and shall have effect as if set out in full in the body of this agreement. Any reference to this agreement includes the Schedules.",
+                           "page":  4,
+                           "xPt":  108,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Term of engagement",
+                           "page":  4,
+                           "xPt":  108,
+                           "yPt":  640.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "The Client shall engage the Consultant and the Consultant shall provide the Services on the terms of this agreement.",
+                           "page":  4,
+                           "xPt":  108,
+                           "yPt":  666.4
+                       },
+                       {
+                           "index":  98,
+                           "text":  "The Engagement shall be deemed to have commenced on the Commencement Date and shall continue (subject to termination pursuant to the terms of this agreement) until the Services have been completed, which shall be the Expiry Date, or earlier by either party giving to the other not less than 7 days’ prior written notice.",
+                           "page":  4,
+                           "xPt":  108,
+                           "yPt":  703.9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Duties and Obligations",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  100,
+                           "text":  "During the Engagement the Consultant shall:",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "provide the Services with all due care, skill and ability;",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  104.65
+                       },
+                       {
+                           "index":  102,
+                           "text":  "provide the Services at such locations as are reasonable and necessary for the proper performance of the Services and, for the avoidance of doubt, shall not be required to attend the Client\u0027s premises but shall be permitted to do so at such times as the Consultant (in consultation with the Engaging Manager) considers is necessary for the delivery of the Services; ",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  129
+                       },
+                       {
+                           "index":  103,
+                           "text":  "liaise with, but have no line management responsibilities for nor be line managed by, the Engaging Manager and such other of the Client\u0027s employees as is necessary for the proper and timely delivery of the Services;",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  104,
+                           "text":  "unless Consultant or (if applicable) a Substitute is prevented by ill health or accident, devote such time as the Consultant reasonably considers is necessary for the proper and timely delivery of the Services; ",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  105,
+                           "text":  "promptly give to the Client all such information and reports as it may reasonably require in connection with matters relating to the provision of the Services or the business of the Client.",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  106,
+                           "text":  "be responsible for correcting any defects to the Services at its own cost and in its own time, provided that the Client notified the Consultant of such defects within 21 days of discovering such defects.  It is the Client’s responsibility to afford the Consultant reasonable opportunity to so rectify any defects to the Services",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  107,
+                           "text":  "The Consultant shall be responsible for providing the equipment needed to deliver the Services except where the nature of the Services means that specialist Client equipment needs to be used to deliver the Services or where the Client requires the use of Client equipment for security reasons. ",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "In the event that either Party wishes to vary the scope of the Services (which may include but is not limited to variation of the Milestones), it shall serve on the other Party a draft amended Schedule 1 to this agreement setting out the nature of the changes in scope requested by the Party serving the draft amended Schedule 1, together with any consequential change in the fee set out in paragraph 4.1 below. The Parties may negotiate and agree further changes to the scope of the Services and (if relevant) the fee. Any such proposed variation in scope and (where relevant) fee, shall only apply if accepted in writing by the Party on whom the amended draft schedule is served.  Once any such proposal is accepted by the Party on whom it is served, the new draft schedule shall replace the existing Schedule 1 to this agreement and (where relevant) the fee set out in Clause 4.1 below shall be amended accordingly.",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  492
+                       },
+                       {
+                           "index":  109,
+                           "text":  "The Consultant shall not be required to provide any services other than those set out in Schedule 1 (as may be amended by agreement from time to time in accordance with Clause 3.3).",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "If the Consultant is unable to provide the Services due to illness or injury, the Consultant shall advise the Client of that fact as soon as reasonably practicable and shall furnish such evidence of the illness or injury as the Client may reasonably require. ",
+                           "page":  5,
+                           "xPt":  108,
+                           "yPt":  705.75
+                       },
+                       {
+                           "index":  111,
+                           "text":  "The Consultant may, with the prior written approval of the Client and subject to the following proviso, appoint a suitably qualified and skilled Substitute to perform the Services instead of the Consultant, provided that the Substitute shall be required to enter into direct undertakings with the Client, including with regard to confidentiality. The Consultant shall provide 14 days\u0027 written notice of the same.  The Client has absolute discretion not to accept the Substitute.  If the Client accepts the Substitute, unless notified otherwise by the Client the Consultant shall continue to invoice the Client in accordance with Clause 4 and shall be responsible for the remuneration of the Substitute. The Consultant shall procure that any Substitute shall comply with all of the Consultant\u0027s obligations under this agreement.",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  112,
+                           "text":  "Unless it or he has been specifically authorised to do so by the Client in writing: ",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "the Consultant shall not have any authority to incur any expenditure in the name of or for the account of the Client; and",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  217.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "the Consultant shall not hold himself out as having authority to bind the Client.",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  115,
+                           "text":  "The Consultant shall comply with all reasonable standards of safety and comply with the Client\u0027s health and safety procedures from time to time in force at the premises where the Services are provided and report to the Client any unsafe working conditions or practices. ",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  116,
+                           "text":  "The Consultant shall and shall procure that any Substitute shall comply with the Client\u0027s policies and procedures on use of information and communication systems, data protection, anti-harassment and bullying, together with such other policies, procedures and compliance requirements of the Client as notified by the Client to the Consultant from time to time. The Consultant shall report to the Client any alleged or suspected violation of any such policy, procedure or compliance requirement on the part of the Consultant (or any Substitute) as soon as reasonably practicable and shall use all reasonable endeavours to assist the Client in rectifying any such non-compliance.",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  117,
+                           "text":  "The Consultant may use a third party to perform any administrative, clerical or secretarial functions which are reasonably incidental to the provision of the Services provided that: ",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  118,
+                           "text":  "the Client will not be liable to bear the cost of such functions; and",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  517.5
+                       },
+                       {
+                           "index":  119,
+                           "text":  "at the Client\u0027s request the third party shall be required to enter into direct undertakings with the Client, including with regard to confidentiality.",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  120,
+                           "text":  "The Consultant shall:",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  121,
+                           "text":  "comply with all applicable laws, regulations, codes and sanctions relating to anti-bribery and anti-corruption including but not limited to the Bribery Act 2010 (\"Relevant Requirements\");",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  122,
+                           "text":  "comply with the ethics, anti-bribery and anti-corruption policies of the Client from time to time in force;",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  123,
+                           "text":  "have and shall maintain in place throughout the term of this agreement his own policies and procedures, including but not limited to adequate procedures under the Bribery Act 2010, to ensure compliance with the Relevant Requirements, and will enforce them where appropriate;",
+                           "page":  6,
+                           "xPt":  108,
+                           "yPt":  691.15
+                       },
+                       {
+                           "index":  124,
+                           "text":  "promptly report to the Client any request or demand for any undue financial or other advantage of any kind received by the Consultant or the Consultant in connection with the performance of this agreement;",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  125,
+                           "text":  "immediately notify the Client if a foreign public official becomes an officer or employee of the Consultant or acquires a direct or indirect interest in the Consultant (and the Consultant warrants that it has no foreign public officials as officers, employees or direct or indirect owners at the date of this agreement);",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  126,
+                           "text":  "ensure that all persons associated with the Consultant or other persons who are performing services in connection with this agreement comply with this Clause 3.11. ",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  179.25
+                       },
+                       {
+                           "index":  127,
+                           "text":  "Breach of Clause 3.11 shall be deemed a serious breach of this agreement allowing the Client to terminate under Clause 12.1.2.",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  229.15
+                       },
+                       {
+                           "index":  128,
+                           "text":  "For the purpose of Clause 3.11, the meaning of adequate procedures and foreign public official and whether a person is associated with another person shall be determined in accordance with section 7(2) of the Bribery Act 2010 (and any guidance issued under section 9 of that Act), section 6(5) and 6(6) of that Act and section 8 of that Act respectively. For the purposes of Clause 3.11, a person associated with the Consultant includes but is not limited to any Substitute for the Consultant.",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "Fees",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "Subject to Clause 3.3 above and Clause 15.2 below, the Client shall pay the Consultant a total fee of [AMOUNT] inclusive of VAT in payment for the Services, payable in stage payments against the Milestones as set out in Schedule 1. On the last working day of each month during the Engagement the Consultant shall submit to the Client an invoice which gives details of the Services provided and Milestones (if any) reached during such month and the amount of the fee therefore payable (inclusive of VAT, if applicable) for the Services during that month. ",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  131,
+                           "text":  "Payment will be made subject to the work having been carried out to the satisfaction of the Client and subject to the process for correcting defective Services in accordance with Clause 3.1.6 above. ",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  493.5
+                       },
+                       {
+                           "index":  132,
+                           "text":  "Where the Consultant submits an invoice to the Client in accordance with the terms of this agreement, the Client will consider and verify that invoice in a timely fashion. ",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  543.4
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Unless the Client notifies the Consultant of defective Services in accordance with Clause 3.1.6 above within the timescale provided in that Clause, the Client shall pay valid and undisputed invoices submitted to the Client in accordance with the terms of this agreement within 30 days of receipt of the invoice. Payment shall be made to the bank account nominated in writing by the Consultant.",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Where the Client fails to comply with Clause 4.3, and there is an undue delay in considering and verifying the invoice, the invoice shall be regarded as valid and undisputed for the purposes of Clause 4.4 after a reasonable time has passed.",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  135,
+                           "text":  "Where the Consultant enters into a Sub-Contract, the Consultant shall include in that Sub-Contract:",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  705.75
+                       },
+                       {
+                           "index":  136,
+                           "text":  "provisions having the same effect as Clauses 4.3 to 4.5 of this agreement; and",
+                           "page":  7,
+                           "xPt":  108,
+                           "yPt":  742.9
+                       },
+                       {
+                           "index":  137,
+                           "text":  "a provision requiring the counterparty to that Sub-Contract to include in any Sub-Contract which it awards provisions having the same effect as Clauses 4.3 to 4.5 of this agreement.",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  138,
+                           "text":  "In Clause 4.6, “Sub-Contract” means a contract between two or more suppliers, at any stage of remoteness from the Client in a subcontracting chain, made wholly or substantially for the purpose of performing (or contributing to the performance of) the whole or any part of this agreement.",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  139,
+                           "text":  "The Client shall be entitled to deduct from the fees (and any other sums) due to the Consultant any sums that the Consultant may owe to the Client at any time.",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Payment in full or in part of the fees claimed under Clause 4 or any expenses claimed under Clause 5 shall be without prejudice to any claims or rights of the Client against the Consultant or the Consultant in respect of the provision of the Services.",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  141,
+                           "text":  "Expenses",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  142,
+                           "text":  "Except for expenses identified in Schedule 1 as being approved in advance, the Consultant shall normally bear its own expenses incurred in the course of the Engagement and the Client shall not be obliged to reimburse the Consultant for any such expenses. ",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Other Activities",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Nothing in this agreement shall prevent the Consultant from being engaged, concerned or having any financial interest in any Capacity in any other business, trade, profession or occupation during the Engagement provided that:",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "such activity does not cause a breach of any of the Consultant\u0027s obligations under this agreement; and",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  417.75
+                       },
+                       {
+                           "index":  146,
+                           "text":  "the Consultant shall give due priority to the provision of the Services to the Client over any other business activities undertaken by it during the course of the Engagement.",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  147,
+                           "text":  "Confidential Information and Client Property",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  505.15
+                       },
+                       {
+                           "index":  148,
+                           "text":  "The Consultant acknowledges that in the course of the Engagement it will have access to Confidential Information. The Consultant has therefore agreed to accept the restrictions in this Clause 7.",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  531
+                       },
+                       {
+                           "index":  149,
+                           "text":  "The Consultant shall not (except in the proper course of its or his duties), either during the Engagement or at any time after the Termination Date, use or disclose to any third party (and shall use its best endeavours to prevent the publication and disclosure of) any Confidential Information. This restriction does not apply to:",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  580.9
+                       },
+                       {
+                           "index":  150,
+                           "text":  "any use or disclosure authorised by the Client or required by law; or ",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  643.5
+                       },
+                       {
+                           "index":  151,
+                           "text":  "any information which is already in, or comes into, the public domain otherwise than through the Consultant\u0027s or the Consultant\u0027s unauthorised disclosure.",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  668.25
+                       },
+                       {
+                           "index":  152,
+                           "text":  "The Consultant shall not (except in the proper course of its or his duties) make (other than for the benefit of the Client) any record (whether on paper, computer memory, disc or otherwise) relating to any matter within the scope of the business of the Client other than for the benefit of the Client, it being agreed by the parties that all such records (and copies thereof) shall be the property of the Client and shall be handed over to the Client by the Consultant on the Termination Date or at the request of the Client at any time during the Engagement. ",
+                           "page":  8,
+                           "xPt":  108,
+                           "yPt":  718.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "The Consultant shall not (except in the proper course of its or his duties), during the Engagement either directly or indirectly publish any opinion, fact or material on any matter connected or relating to the business of the Client (whether confidential or not) without the prior written approval of the Client. ",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  154,
+                           "text":  "At any stage during the Engagement, the Consultant will promptly on request return to the Client all and any Client Property in his or the Consultant\u0027s possession.",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  155,
+                           "text":  "Freedom of Information",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "The Consultant acknowledges that the Client is subject to the requirements of the Freedom of Information Act 2000 and the Environmental Information Regulations 2004 and shall assist and cooperate with the Client (at the Consultant’s expense) to enable the Client to comply with these information disclosure requirements. ",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  217.15
+                       },
+                       {
+                           "index":  157,
+                           "text":  "Data Protection",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  158,
+                           "text":  "In this Clause 9 the following definitions shall apply:",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  159,
+                           "text":  "Controller means a person which, alone or jointly with others, determines the purposes and means of the Processing of Personal Data;",
+                           "page":  9,
+                           "xPt":  72,
+                           "yPt":  330
+                       },
+                       {
+                           "index":  160,
+                           "text":  "Data Protection Laws means all laws and regulations relating to the Processing of Personal Data as the same may be in force from time to time; ",
+                           "page":  9,
+                           "xPt":  72,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  161,
+                           "text":  "Data Subject means the individual to which the Personal Data relates; ",
+                           "page":  9,
+                           "xPt":  72,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  162,
+                           "text":  "Personal Data means any information relating to an identified or identifiable living individual;",
+                           "page":  9,
+                           "xPt":  72,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  163,
+                           "text":  "Personal Data Breach means the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, Personal Data; ",
+                           "page":  9,
+                           "xPt":  72,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  164,
+                           "text":  "Processing means any operation or set of operations which is performed on Personal Data or on sets of Personal Data, whether or not by automated means, and Process, Processes and Processed shall be construed accordingly; and ",
+                           "page":  9,
+                           "xPt":  72,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  165,
+                           "text":  "Processor means a person which Processes Personal Data on behalf of a Controller. ",
+                           "page":  9,
+                           "xPt":  72,
+                           "yPt":  553.9
+                       },
+                       {
+                           "index":  166,
+                           "text":  "The parties acknowledge and agree that:",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  591
+                       },
+                       {
+                           "index":  167,
+                           "text":  "this agreement may require the Processing of Personal Data by the Consultant (via the Consultant or a Substitute) on behalf of the Client;",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  615.75
+                       },
+                       {
+                           "index":  168,
+                           "text":  "the Client alone shall determine the purposes for which and the manner in which Personal Data will be processed by the Consultant on behalf of the Client under the agreement; and",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  653.25
+                       },
+                       {
+                           "index":  169,
+                           "text":  "the Client shall be the Controller and the Consultant shall be the Client\u0027s Processor in respect of all such Personal Data. ",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  170,
+                           "text":  "Confirmation of whether the Consultant Processes Personal Data on behalf of the Client as the Client\u0027s Processor under or in connection with this agreement and, where it does so, the Particulars of the Processing to be carried out by the Consultant on behalf of the Client under or in connection with this agreement are set out in Schedule 1, \u0027Data Protection Particulars\u0027.",
+                           "page":  9,
+                           "xPt":  108,
+                           "yPt":  740.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "Where, under or in connection with this agreement, the Consultant Processes Personal Data on behalf of the Client as the Client\u0027s Processor, the Consultant shall.",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  172,
+                           "text":  "Process the Personal Data only: ",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  128.65
+                       },
+                       {
+                           "index":  173,
+                           "text":  "on the written instructions of the Client and to the extent reasonably necessary for the performance by the Consultant of its obligations under this agreement. The Consultant shall immediately inform the Client if, in its opinion, Processing the Personal Data in accordance with a written instruction received from the Client or in the performance of its obligations under this agreement infringes Data Protection Laws to which either the Client or the Consultant (in its capacity as a Processor) is subject; or",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "as otherwise required by European Union law or individual European Union member state law to which the Consultant is subject, in which case the Consultant shall inform the Client of that legal requirement before Processing the Personal Data (unless that law, on important grounds of public interest, prohibits the Consultant from informing the Client); ",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  175,
+                           "text":  "not disclose the Personal Data to any person except as required or permitted by this agreement or with the Client\u0027s prior written consent;",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  354.4
+                       },
+                       {
+                           "index":  176,
+                           "text":  "without prejudice to Clause 7 (Confidential Information and Client property), ensure that all persons authorised by the Consultant to Process the Personal Data:",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "Process the Personal Data in accordance with provisions of this Clause 9; and",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  441.75
+                       },
+                       {
+                           "index":  178,
+                           "text":  "are under an appropriate contractual or other legal obligation to keep the Personal Data confidential;",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  478.9
+                       },
+                       {
+                           "index":  179,
+                           "text":  "notwithstanding any other provision of this agreement, and taking into account the state of the art, the nature, scope, context and purposes of the Processing and the risks to Data Subjects, implement appropriate technical and organisational measures to ensure the security of the Personal Data and prevent Personal Data Breaches; ",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  180,
+                           "text":  "not engage another Processor to Process the Personal Data on behalf of the Client (Sub-processor) except with the Client\u0027s prior written consent. The Consultant shall, prior to engaging a Sub-processor, enter into a written contract with the Sub-processor that imposes on the Sub-processor obligations that are the same as, or more onerous than, the obligations imposed on the Consultant under this Clause 9. The Consultant shall remain fully liable and responsible for all acts and omissions of its Sub-processors and the acts and omissions of those employed or engaged by its Sub-processors as if they were its own. An obligation on the Consultant to do, or to refrain from doing, any act or thing shall include an obligation upon the Consultant to procure that its employees, staff, agents and its Sub-processors\u0027 employees, staff and agents also do, or refrain from doing, such act or thing;   ",
+                           "page":  10,
+                           "xPt":  108,
+                           "yPt":  591.4
+                       },
+                       {
+                           "index":  181,
+                           "text":  "not transfer or Process the Personal Data outside the European Economic Area, nor disclose the Personal Data to any party located outside the European Economic Area, except with the Client\u0027s prior written consent. Where such consent is given by the Client, the Consultant shall take such actions and enter into such written agreements as the Client may require in order to help ensure that such transfer, disclosure or Processing complies with the Data Protection Laws to which the Client is subject; ",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  182,
+                           "text":  "provide such assistance and co-operation as the Client may require from time to time in relation to the Personal Data to help the Client comply with its obligations under the Data Protection Laws to which it is subject, including (without limitation) its obligations in relation to:",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  154.5
+                       },
+                       {
+                           "index":  183,
+                           "text":  "keeping Personal Data secure;",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  217.15
+                       },
+                       {
+                           "index":  184,
+                           "text":  "dealing with Personal Data Breaches;",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "carrying out data protection impact assessments; and",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  186,
+                           "text":  "dealing with requests from Data Subjects to exercise their legal rights in relation to their Personal Data",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  187,
+                           "text":  "This shall include the Consultant entering into such other written agreements as may be required by the Client from time to time to enable the Client to comply with the Data Protection Laws to which the Client is subject; ",
+                           "page":  11,
+                           "xPt":  72,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  188,
+                           "text":  "notify the Client without undue delay after, and in any event within 24 hours of, becoming aware of a Personal Data Breach in respect of the Personal Data;",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  378.4
+                       },
+                       {
+                           "index":  189,
+                           "text":  "at the Client\u0027s option, permanently and securely delete or return to the Client all the Personal Data promptly on termination of this agreement, and delete any existing copies of the Personal Data save to the extent that the Consultant is required to retain copies of the Personal Data by European Union law or individual European Union member state law to which the Consultant is subject; and ",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  190,
+                           "text":  "make available to the Client all information necessary to demonstrate its compliance with its obligations under this Clause 9.",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  191,
+                           "text":  "The Client reserves the right to audit the Consultant\u0027s compliance with its obligations under this Clause, or to appoint a third party to carry out such audits. ",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  553.5
+                       },
+                       {
+                           "index":  192,
+                           "text":  "The Consultant shall implement, maintain and follow at all times the technical and organisational measures set out in Schedule 1, \u0027Minimum Technical and Organisational Security Measures\u0027 to help ensure the security of the data, including the Personal Data, it processes on behalf of the Client under or in connection with this agreement.",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  193,
+                           "text":  "The Consultant shall keep the Client indemnified in full from and against all liabilities, costs, expenses, damages and losses (whether direct or indirect) suffered or incurred by the Client, including, but not limited to, any interest, penalties and legal and other professional costs and expenses awarded against or incurred or paid by the Client, arising out of or in connection with any failure by the Consultant to comply with its obligations under this Clause 9 or the Data Protection Laws to which it is subject.",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  666
+                       },
+                       {
+                           "index":  194,
+                           "text":  "The Consultant acknowledges and understands that Personal Data relating to the Consultant and any Substitute will be Processed by the Client in connection with this agreement. The Consultant shall inform each such Data Subject that its Personal Data may be processed by the Client in connection with this agreement in the manner and for the purposes described in: (a) the UCL General Privacy Notice, available at https://www.ucl.ac.uk/legal-services/privacy/general-privacy-notice; and (b) any other privacy notices applicable to the Consultant or Substitute which are provided or made available to the Consultant by the Client from time to time.   ",
+                           "page":  11,
+                           "xPt":  108,
+                           "yPt":  753.75
+                       },
+                       {
+                           "index":  195,
+                           "text":  "This Clause 9 shall survive termination or expiry of this agreement. ",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Intellectual Property",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  197,
+                           "text":  "In consideration of the sum of £1 (receipt of which the Consultant expressly acknowledges), the Consultant hereby assigns to the Client all existing and future Intellectual Property Rights in the Works and the Inventions and all materials embodying these rights to the fullest extent permitted by law. Insofar as they do not vest automatically by operation of law or under this agreement, the Consultant holds legal title in these rights and inventions on trust for the Client.",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  198,
+                           "text":  "The Consultant hereby waives any and all of the Consultant\u0027s moral rights in the Works to which the Consultant may now or at any future time be entitled under the Copyright, Designs and Patents Act 1988 and under all similar legislation from time to time in force anywhere in the world.",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  280.15
+                       },
+                       {
+                           "index":  199,
+                           "text":  " The Consultant undertakes to the Client:",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  342.75
+                       },
+                       {
+                           "index":  200,
+                           "text":  "to notify to the Client in writing full details of all Inventions promptly on their creation;",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  201,
+                           "text":  "to keep confidential the details of all Inventions;",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  202,
+                           "text":  "whenever requested to do so by the Client and in any event on the termination of the Engagement, promptly to deliver to the Client all correspondence, documents, papers and records on all media (and all copies or abstracts of them), recording or relating to any part of the Works and the process of their creation which are in its or the Consultant\u0027s possession, custody or power;",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  203,
+                           "text":  "not to register nor attempt to register any of the Intellectual Property Rights in the Works, nor any of the Inventions, unless requested to do so by the Client; and",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  517.5
+                       },
+                       {
+                           "index":  204,
+                           "text":  "to do all acts necessary to confirm that absolute title in all Intellectual Property Rights in the Works and the Inventions has passed, or will pass, to the Client.",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  567.4
+                       },
+                       {
+                           "index":  205,
+                           "text":  "The Consultant warrants that:",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  604.5
+                       },
+                       {
+                           "index":  206,
+                           "text":  "it has not given and will not give permission to any third party to use any of the Works or the Inventions, nor any of the Intellectual Property Rights in the Works;",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  629.25
+                       },
+                       {
+                           "index":  207,
+                           "text":  "it is unaware of any use by any third party of any of the Works or Intellectual Property Rights in the Works; and",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  208,
+                           "text":  "the use of the Works or the Intellectual Property Rights in the Works by the Client will not infringe the rights of any third party.",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  716.65
+                       },
+                       {
+                           "index":  209,
+                           "text":  "The Consultant agrees to indemnify the Client and keep it indemnified at all times against all or any costs, claims, damages or expenses incurred by the Client, or for which the Client may become liable, with respect to any intellectual property infringement claim or other claim relating to the Works or Inventions supplied by the Consultant to the Client during the course of providing the Services. The Consultant shall maintain adequate liability insurance coverage and ensure that the Client\u0027s interest is noted on the policy, and shall supply a copy of the policy to the Client on request. The Client may at its option satisfy such indemnity (in whole or in part) by way of deduction from any payments due to the Consultant.",
+                           "page":  12,
+                           "xPt":  108,
+                           "yPt":  753.75
+                       },
+                       {
+                           "index":  210,
+                           "text":  "The Consultant acknowledges that no further remuneration or compensation other than that provided for in this agreement is or may become due to the Consultant in respect of the performance of its obligations under this Clause 10.",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  154.5
+                       },
+                       {
+                           "index":  211,
+                           "text":  "The Consultant undertakes to execute all documents, make all applications, give all assistance and do all acts and things, at the expense of the Client and at any time either during or after the Engagement, as may, in the opinion of the Client, be necessary or desirable to vest the Intellectual Property Rights in, and register or obtain patents or registered designs in, the name of the Client and to defend the Client against claims that works embodying Intellectual Property Rights or Inventions infringe third party rights, and otherwise to protect and maintain the Intellectual Property Rights in the Works.",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  212,
+                           "text":  "Insurance and Liability",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  213,
+                           "text":  "The Consultant shall have liability for and shall indemnify the Client for any loss, liability, costs (including reasonable legal costs), damages or expenses arising from any breach by the Consultant or any Substitute engaged by it of the terms of this agreement including any negligent or reckless act, omission or default in the provision of the Services and shall accordingly maintain in force during the Engagement full and comprehensive Insurance Policies.",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  214,
+                           "text":  "The Consultant shall ensure that the Insurance Policies are taken out with reputable insurers acceptable to the Client and that the level of cover and other terms of insurance are acceptable to and agreed by the Client.",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  215,
+                           "text":  "The Consultant shall on request supply to the Client copies of the Insurance Policies and evidence that the relevant premiums have been paid.",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  216,
+                           "text":  "The Consultant shall use all insurance monies received by it to indemnify the Client in respect of any claim and shall make good any deficiency from its own resources.",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  518.65
+                       },
+                       {
+                           "index":  217,
+                           "text":  "The Consultant shall comply with all terms and conditions of the Insurance Policies at all times. If cover under the Insurance Policies shall lapse or not be renewed or be changed in any material way or if the Consultant is aware of any reason why the cover under the Insurance Policies may lapse or not be renewed or be changed in any material way, the Consultant shall notify the Client without delay.",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  555.75
+                       },
+                       {
+                           "index":  218,
+                           "text":  "Termination",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  631.15
+                       },
+                       {
+                           "index":  219,
+                           "text":  "Notwithstanding the provisions of Clause 2.2, the Client may terminate the Engagement with immediate effect without notice and without any liability to make any further payment to the Consultant (other than in respect of amounts accrued before the Termination Date) if at any time:",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  657
+                       },
+                       {
+                           "index":  220,
+                           "text":  "the Consultant commits any gross misconduct affecting the Client;",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  719.65
+                       },
+                       {
+                           "index":  221,
+                           "text":  "the Consultant commits any serious or repeated breach or non-observance of any of the provisions of this agreement or refuses or neglects to comply with any reasonable and lawful directions of the Client;",
+                           "page":  13,
+                           "xPt":  108,
+                           "yPt":  744.4
+                       },
+                       {
+                           "index":  222,
+                           "text":  "the Consultant is convicted of any criminal offence (other than an offence under any road traffic legislation in the United Kingdom or elsewhere for which a fine or non-custodial penalty is imposed); ",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  223,
+                           "text":  "the Consultant is, in the reasonable opinion of the Client, negligent or incompetent in the performance of the Services;",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  224,
+                           "text":  "the Consultant is declared bankrupt or makes any arrangement with or for the benefit of his creditors or has a county court administration order made against him under the County Court Act 1984;",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  225,
+                           "text":  "the Consultant is incapacitated (including by reason of illness or accident) from providing the Services for an aggregate period of 50 working days in any 6 month period;",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  226,
+                           "text":  "the Consultant or the Consultant commits any fraud or dishonesty or acts in any manner which in the opinion of the Client brings or is likely to bring the Consultant or the Client into disrepute or is materially adverse to the interests of the Client;",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  241.15
+                       },
+                       {
+                           "index":  227,
+                           "text":  "the Consultant commits any breach of the Client\u0027s policies and procedures; or",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  303.75
+                       },
+                       {
+                           "index":  228,
+                           "text":  "the Consultant commits any offence under the Bribery Act 2010.",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  229,
+                           "text":  "The rights of the Client under Clause 12.1 are without prejudice to any other rights that it might have at law to terminate the Engagement or to accept any breach of this agreement on the part of the Consultant as having brought the agreement to an end. Any delay by the Client in exercising its rights to terminate shall not constitute a waiver of these rights.",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  230,
+                           "text":  "Obligations on Termination",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  231,
+                           "text":  "On the Termination Date the Consultant shall:",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  232,
+                           "text":  "immediately deliver to the Client all Client Property which is in its or his possession or under its or his control;",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  478.9
+                       },
+                       {
+                           "index":  233,
+                           "text":  "irretrievably delete any information relating to the business or affairs of the Client stored on any magnetic or optical disk or memory and all matter derived from such sources which is in its or his possession or under its or his control outside the premises of the Client; and",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  234,
+                           "text":  "if requested by the Client, provide a signed statement that it or he has complied fully with its or his obligations under this Clause 13.",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  578.65
+                       },
+                       {
+                           "index":  235,
+                           "text":  "Status",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  615.75
+                       },
+                       {
+                           "index":  236,
+                           "text":  "The relationship of the Consultant to the Client will be that of independent contractor and nothing in this agreement shall render the Consultant an employee, worker, agent or partner of the Client and the Consultant shall not hold itself out as such and shall procure that the Consultant shall not hold himself out as such.",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  641.65
+                       },
+                       {
+                           "index":  237,
+                           "text":  "The Consultant shall be fully responsible for and shall indemnify the Client for and in respect of:",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  704.25
+                       },
+                       {
+                           "index":  238,
+                           "text":  "any income tax, National Insurance and social security contributions and any other liability, deduction, contribution, assessment or claim arising from or made in connection with either the performance of the Services or any payment or benefit received by the Consultant or any Substitute in respect of the Services, where such recovery is not prohibited by law; ",
+                           "page":  14,
+                           "xPt":  108,
+                           "yPt":  741.75
+                       },
+                       {
+                           "index":  239,
+                           "text":  "all reasonable costs, expenses and any penalty, fine or interest incurred or payable by the Client in connection with or in consequence of any such liability, deduction, contribution, assessment or claim other than where the latter arise out of the Client\u0027s wilful default; and",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  240,
+                           "text":  "any liability arising from any employment-related claim or any claim based on worker status (including reasonable costs and expenses) brought by the Consultant or any Substitute against the Client arising out of or in connection with the provision of the Services.",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  241,
+                           "text":  "The Client may at its option satisfy such indemnity (in whole or in part) by way of deduction from payments due to the Consultant.",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  242,
+                           "text":  "Notices",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  243,
+                           "text":  "Any notice given to a party under or in connection with this agreement shall be in writing and shall be delivered by hand or by pre-paid first-class post or other next working day delivery service at its registered office (if a company) or its principal place of business (in any other case).",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  244,
+                           "text":  "Any notice shall be deemed to have been received:",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  245,
+                           "text":  "if delivered by hand, on signature of a delivery receipt or at the time the notice is left at the proper address;",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  246,
+                           "text":  "if sent by pre-paid first-class post or other next working day delivery service, at 9.00 am on the second working day after posting.",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  247,
+                           "text":  "This Clause does not apply to the service of any proceedings or other documents in any legal action or, where applicable, any arbitration or other method of dispute resolution.",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  441.4
+                       },
+                       {
+                           "index":  248,
+                           "text":  "A notice given under this agreement is not valid if sent by e-mail.",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  491.25
+                       },
+                       {
+                           "index":  249,
+                           "text":  "Entire agreement",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  250,
+                           "text":  "This agreement constitutes the entire agreement between the parties and supersedes and extinguishes all previous agreements, promises, assurances, warranties, representations and understandings between them, whether written or oral, relating to its subject matter.",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  541.9
+                       },
+                       {
+                           "index":  251,
+                           "text":  "Each party acknowledges that in entering into this agreement it does not rely on, and shall have no remedies in respect of, any statement, representation, assurance or warranty (whether made innocently or negligently) that is not set out in this agreement.",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  604.5
+                       },
+                       {
+                           "index":  252,
+                           "text":  "Each party agrees that it shall have no claim for innocent or negligent misrepresentation or negligent misstatement based on any statement in this agreement.",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  667.15
+                       },
+                       {
+                           "index":  253,
+                           "text":  "Nothing in this Clause shall limit or exclude any liability for fraud.",
+                           "page":  15,
+                           "xPt":  108,
+                           "yPt":  717
+                       },
+                       {
+                           "index":  254,
+                           "text":  "Variation",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  255,
+                           "text":  "No variation of this agreement shall be effective unless it is in writing and signed by the parties (or their authorised representatives).",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  256,
+                           "text":  "Counterparts",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  117
+                       },
+                       {
+                           "index":  257,
+                           "text":  "This agreement may be executed in any number of counterparts, each of which, when executed and delivered, shall constitute a duplicate original, but all the counterparts shall together constitute the one agreement.",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  142.9
+                       },
+                       {
+                           "index":  258,
+                           "text":  "Third Party Rights",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  192.75
+                       },
+                       {
+                           "index":  259,
+                           "text":  "Except as expressly provided elsewhere in this agreement, a person who is not a party to this agreement shall not have any rights under the Contracts (Rights of Third Parties) Act 1999 to enforce any term of this agreement. This does not affect any right or remedy of a third party which exists, or is available, apart from that Act.",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  260,
+                           "text":  "The rights of the parties to terminate, rescind or agree any variation, waiver or settlement under this agreement are not subject to the consent of any other person.",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  261,
+                           "text":  "Assignment and Other Dealings",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  262,
+                           "text":  "Except as expressly provided in this agreement, the Consultant shall not assign, transfer, mortgage, charge, subcontract, declare a trust over or deal in any other manner with any of its rights and obligations under this agreement.",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  344.25
+                       },
+                       {
+                           "index":  263,
+                           "text":  "Governing Law and Jurisdiction",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  264,
+                           "text":  "This agreement and any dispute or claim arising out of or in connection with it or its subject matter or formation (including non-contractual disputes or claims) shall be governed by and construed in accordance with the law of England and Wales.",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  265,
+                           "text":  "Each party irrevocably agrees that the courts of England and Wales shall have exclusive jurisdiction to settle any dispute or claim arising out of or in connection with this agreement or its subject matter or formation (including non-contractual disputes or claims).",
+                           "page":  16,
+                           "xPt":  108,
+                           "yPt":  469.9
+                       },
+                       {
+                           "index":  266,
+                           "text":  "This agreement has been entered into on the date stated at the beginning of it.",
+                           "page":  16,
+                           "xPt":  72,
+                           "yPt":  532.5
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  72,
+                           "yPt":  557.25
+                       },
+                       {
+                           "index":  268,
+                           "text":  "Signed by",
+                           "page":  16,
+                           "xPt":  82.9,
+                           "yPt":  582
+                       },
+                       {
+                           "index":  269,
+                           "text":  "for and on behalf of University College London",
+                           "page":  16,
+                           "xPt":  82.9,
+                           "yPt":  606.75
+                       },
+                       {
+                           "index":  270,
+                           "text":  ".......................................",
+                           "page":  16,
+                           "xPt":  290.65,
+                           "yPt":  582
+                       },
+                       {
+                           "index":  271,
+                           "text":  "Authorised Signatory",
+                           "page":  16,
+                           "xPt":  290.65,
+                           "yPt":  606.75
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  290.65,
+                           "yPt":  631.15
+                       },
+                       {
+                           "index":  273,
+                           "text":  "……………………………",
+                           "page":  16,
+                           "xPt":  290.65,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  274,
+                           "text":  "Title",
+                           "page":  16,
+                           "xPt":  290.65,
+                           "yPt":  680.65
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  290.65,
+                           "yPt":  705.4
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  493.15,
+                           "yPt":  582.4
+                       },
+                       {
+                           "index":  277,
+                           "text":  "Signed by [NAME]",
+                           "page":  16,
+                           "xPt":  82.9,
+                           "yPt":  729.75
+                       },
+                       {
+                           "index":  278,
+                           "text":  "for and on behalf of [NAME OF CONSULTANT]",
+                           "page":  17,
+                           "xPt":  82.9,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  279,
+                           "text":  ".......................................",
+                           "page":  16,
+                           "xPt":  290.65,
+                           "yPt":  729.75
+                       },
+                       {
+                           "index":  280,
+                           "text":  "Director",
+                           "page":  16,
+                           "xPt":  290.65,
+                           "yPt":  754.5
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  493.15,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  72,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  72,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  72,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  72,
+                           "yPt":  165.4
+                       },
+                       {
+                           "index":  286,
+                           "text":  "Engagement Details [To be completed with engagement details based on the ITT specification, response document, agreed pricing and any clarifications]",
+                           "page":  18,
+                           "xPt":  144,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  287,
+                           "text":  "Commencement Date:",
+                           "page":  18,
+                           "xPt":  108,
+                           "yPt":  107.25
+                       },
+                       {
+                           "index":  288,
+                           "text":  "[INSERT COMMENCEMENT DATE]",
+                           "page":  18,
+                           "xPt":  72,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  289,
+                           "text":  "Expiry Date:",
+                           "page":  18,
+                           "xPt":  108,
+                           "yPt":  156.75
+                       },
+                       {
+                           "index":  290,
+                           "text":  "[INSERT EXPIRY DATE]",
+                           "page":  18,
+                           "xPt":  72,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  291,
+                           "text":  "The Consultant:",
+                           "page":  18,
+                           "xPt":  108,
+                           "yPt":  205.9
+                       },
+                       {
+                           "index":  292,
+                           "text":  "[INSERT NAME OF INDIVIDUAL]",
+                           "page":  18,
+                           "xPt":  72,
+                           "yPt":  230.65
+                       },
+                       {
+                           "index":  293,
+                           "text":  "Fees:",
+                           "page":  18,
+                           "xPt":  108,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  294,
+                           "text":  "[INSERT FEES]",
+                           "page":  18,
+                           "xPt":  72,
+                           "yPt":  280.15
+                       },
+                       {
+                           "index":  295,
+                           "text":  "Milestone",
+                           "page":  18,
+                           "xPt":  111.4,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  296,
+                           "text":  "Due Date",
+                           "page":  18,
+                           "xPt":  325.5,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  297,
+                           "text":  "Fixed Price",
+                           "page":  18,
+                           "xPt":  467.25,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  568.5,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  299,
+                           "text":  "xxx",
+                           "page":  18,
+                           "xPt":  111.4,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  325.5,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  301,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  467.25,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  568.5,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  303,
+                           "text":  "xxx",
+                           "page":  18,
+                           "xPt":  111.4,
+                           "yPt":  374.65
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  325.5,
+                           "yPt":  374.65
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  467.25,
+                           "yPt":  374.65
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  568.5,
+                           "yPt":  372
+                       },
+                       {
+                           "index":  307,
+                           "text":  "xxx",
+                           "page":  18,
+                           "xPt":  111.4,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  325.5,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  467.25,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  310,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  568.5,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  111.4,
+                           "yPt":  427.5
+                       },
+                       {
+                           "index":  312,
+                           "text":  "Sub-Total",
+                           "page":  18,
+                           "xPt":  325.5,
+                           "yPt":  427.5
+                       },
+                       {
+                           "index":  313,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  467.25,
+                           "yPt":  427.5
+                       },
+                       {
+                           "index":  314,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  568.5,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  315,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  111.4,
+                           "yPt":  453
+                       },
+                       {
+                           "index":  316,
+                           "text":  "VAT",
+                           "page":  18,
+                           "xPt":  325.5,
+                           "yPt":  453
+                       },
+                       {
+                           "index":  317,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  467.25,
+                           "yPt":  453
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  568.5,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  319,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  111.4,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  320,
+                           "text":  "Total Fixed Price",
+                           "page":  18,
+                           "xPt":  325.5,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  321,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  467.25,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  322,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  568.5,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  72,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  324,
+                           "text":  "Expenses:",
+                           "page":  18,
+                           "xPt":  108,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  325,
+                           "text":  "The Consultant shall bear all expenses incurred by him/her in providing the Services and the Client shall not be obliged to reimburse the Consultant for any such expenses, unless otherwise agreed with UCL in advance and in writing. ",
+                           "page":  18,
+                           "xPt":  72,
+                           "yPt":  547.15
+                       },
+                       {
+                           "index":  326,
+                           "text":  "Engaging Manager:",
+                           "page":  18,
+                           "xPt":  108,
+                           "yPt":  597
+                       },
+                       {
+                           "index":  327,
+                           "text":  "[INSERT]",
+                           "page":  18,
+                           "xPt":  72,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  328,
+                           "text":  "The Services and Milestones:",
+                           "page":  18,
+                           "xPt":  108,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  329,
+                           "text":  "[Insert]",
+                           "page":  18,
+                           "xPt":  72,
+                           "yPt":  671.25
+                       },
+                       {
+                           "index":  330,
+                           "text":  "Scope of Work",
+                           "page":  18,
+                           "xPt":  108,
+                           "yPt":  695.65
+                       },
+                       {
+                           "index":  331,
+                           "text":  "\u000b",
+                           "page":  18,
+                           "xPt":  72,
+                           "yPt":  714.75
+                       },
+                       {
+                           "index":  332,
+                           "text":  "Method of Delivery ",
+                           "page":  18,
+                           "xPt":  108,
+                           "yPt":  751.9
+                       },
+                       {
+                           "index":  333,
+                           "text":  "\u000b",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  334,
+                           "text":  "Implementation Plan ",
+                           "page":  19,
+                           "xPt":  108,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  335,
+                           "text":  "\u000b",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  336,
+                           "text":  "Milestones/Deliverables",
+                           "page":  19,
+                           "xPt":  108,
+                           "yPt":  150
+                       },
+                       {
+                           "index":  337,
+                           "text":  "\u000b",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  338,
+                           "text":  "Out of Scope",
+                           "page":  19,
+                           "xPt":  108,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  339,
+                           "text":  "\u000b",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  225
+                       },
+                       {
+                           "index":  340,
+                           "text":  "Acceptance criteria and process ",
+                           "page":  19,
+                           "xPt":  108,
+                           "yPt":  262.5
+                       },
+                       {
+                           "index":  341,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  342,
+                           "text":  "Milestone/Deliverable",
+                           "page":  19,
+                           "xPt":  77.65,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  343,
+                           "text":  "Method of Acceptance (e.g. review, UAT)",
+                           "page":  19,
+                           "xPt":  168,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  344,
+                           "text":  "Tested By Who",
+                           "page":  19,
+                           "xPt":  258.4,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  345,
+                           "text":  "Acceptance Criteria (Measure)",
+                           "page":  19,
+                           "xPt":  343.15,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  346,
+                           "text":  "Signed/",
+                           "page":  19,
+                           "xPt":  494.25,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  347,
+                           "text":  "Checked By (UCL)",
+                           "page":  19,
+                           "xPt":  494.25,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  348,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  553.15,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  349,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  77.65,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  350,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  168,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  351,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  258.4,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  352,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  343.15,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  353,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  494.25,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  354,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  553.15,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  355,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  77.65,
+                           "yPt":  394.5
+                       },
+                       {
+                           "index":  356,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  168,
+                           "yPt":  394.5
+                       },
+                       {
+                           "index":  357,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  258.4,
+                           "yPt":  394.5
+                       },
+                       {
+                           "index":  358,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  343.15,
+                           "yPt":  394.5
+                       },
+                       {
+                           "index":  359,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  494.25,
+                           "yPt":  394.5
+                       },
+                       {
+                           "index":  360,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  553.15,
+                           "yPt":  394.5
+                       },
+                       {
+                           "index":  361,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  77.65,
+                           "yPt":  419.65
+                       },
+                       {
+                           "index":  362,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  168,
+                           "yPt":  419.65
+                       },
+                       {
+                           "index":  363,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  258.4,
+                           "yPt":  419.65
+                       },
+                       {
+                           "index":  364,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  343.15,
+                           "yPt":  419.65
+                       },
+                       {
+                           "index":  365,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  494.25,
+                           "yPt":  419.65
+                       },
+                       {
+                           "index":  366,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  553.15,
+                           "yPt":  419.65
+                       },
+                       {
+                           "index":  367,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  77.65,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  368,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  168,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  369,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  258.4,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  343.15,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  371,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  494.25,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  372,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  553.15,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  373,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  77.65,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  374,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  168,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  375,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  258.4,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  376,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  343.15,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  377,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  494.25,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  378,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  553.15,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  379,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  495.4
+                       },
+                       {
+                           "index":  380,
+                           "text":  "UCL Responsibilities",
+                           "page":  19,
+                           "xPt":  108,
+                           "yPt":  520.15
+                       },
+                       {
+                           "index":  381,
+                           "text":  "\u000b",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  538.9
+                       },
+                       {
+                           "index":  382,
+                           "text":  "Supplier Responsibilities",
+                           "page":  19,
+                           "xPt":  108,
+                           "yPt":  576.4
+                       },
+                       {
+                           "index":  383,
+                           "text":  "\u000b",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  595.15
+                       },
+                       {
+                           "index":  384,
+                           "text":  "Assumptions",
+                           "page":  19,
+                           "xPt":  108,
+                           "yPt":  632.65
+                       },
+                       {
+                           "index":  385,
+                           "text":  "\u000b",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  386,
+                           "text":  "Reporting Procedure",
+                           "page":  19,
+                           "xPt":  108,
+                           "yPt":  691.15
+                       },
+                       {
+                           "index":  387,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  715.9
+                       },
+                       {
+                           "index":  388,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  740.65
+                       },
+                       {
+                           "index":  389,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  72,
+                           "yPt":  754.15
+                       },
+                       {
+                           "index":  390,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  72,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  391,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  72,
+                           "yPt":  78.75
+                       },
+                       {
+                           "index":  392,
+                           "text":  "Data Protection Particulars:",
+                           "page":  20,
+                           "xPt":  108,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  393,
+                           "text":  "[Note: the addition of further requirements may be required]",
+                           "page":  20,
+                           "xPt":  72,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  394,
+                           "text":  "Will the Consultant (via the Consultant) be processing personal data on behalf of UCL as UCL\u0027s processor? ",
+                           "page":  20,
+                           "xPt":  77.65,
+                           "yPt":  153
+                       },
+                       {
+                           "index":  395,
+                           "text":  "Yes",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  153
+                       },
+                       {
+                           "index":  396,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  397,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  574.15,
+                           "yPt":  153
+                       },
+                       {
+                           "index":  398,
+                           "text":  "Subject matter and duration of the processing",
+                           "page":  20,
+                           "xPt":  77.65,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  399,
+                           "text":  "The subject matter is the provision of the Services by the Consultant under this agreement. The duration of the Processing is the term of this agreement plus any additional period during which the provision of the Services is being transitioned to a new provider.",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  400,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  574.15,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  401,
+                           "text":  "Nature and purpose of the processing",
+                           "page":  20,
+                           "xPt":  77.65,
+                           "yPt":  291.75
+                       },
+                       {
+                           "index":  402,
+                           "text":  "The Personal Data is being Processed by the Consultant as part of its provision of the Services.",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  291.75
+                       },
+                       {
+                           "index":  403,
+                           "text":  "The data is limited personal data required to facilitate communication, application processes with prospective clients. This will be contained in e-mails and electronic documents such as PDFs or word documents. ",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  404,
+                           "text":  "The data is solely for the purpose of transacting business, prospective job applicants and for the day-to-day operations of the ESE. These day-to-day operations are likely to include e-mailing, meetings and phone-calls. ",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  405,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  574.15,
+                           "yPt":  291.75
+                       },
+                       {
+                           "index":  406,
+                           "text":  "Type of personal data being processed",
+                           "page":  20,
+                           "xPt":  77.65,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  407,
+                           "text":  "The main types of Personal Data being processed are: ",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  408,
+                           "text":  "Personal Data: names, addresses, telephone numbers, email addresses, job titles, date of birth and bank details of Data Subjects.",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  480.4
+                       },
+                       {
+                           "index":  409,
+                           "text":  "Special Categories of Personal Data: In the case of job applications, the Consultant may process special category data such as gender, health information and employment history information of Data Subjects.",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  410,
+                           "text":  "Criminal Convictions Data: In the case of job applications or partnership tenders, the Consultant may process criminal convictions data.",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  592.9
+                       },
+                       {
+                           "index":  411,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  574.15,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  412,
+                           "text":  "Categories of data subjects",
+                           "page":  20,
+                           "xPt":  77.65,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  413,
+                           "text":  "The main categories of individuals whose Personal Data are being processed under this agreement are:",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  414,
+                           "text":  "UCL staff",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  680.25
+                       },
+                       {
+                           "index":  415,
+                           "text":  "Prospective clients",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  705
+                       },
+                       {
+                           "index":  416,
+                           "text":  "Prospective employees",
+                           "page":  20,
+                           "xPt":  260.25,
+                           "yPt":  729.75
+                       },
+                       {
+                           "index":  417,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  574.15,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  418,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  72,
+                           "yPt":  755.25
+                       },
+                       {
+                           "index":  419,
+                           "text":  "Minimum Technical and Organisational Security Measures",
+                           "page":  21,
+                           "xPt":  72,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  420,
+                           "text":  "Where the Consultant Processes Personal Data under this agreement using non-Client software or systems, the Consultant shall implement at least the following standards: ",
+                           "page":  21,
+                           "xPt":  72,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  421,
+                           "text":  "FIPS 140-2 (cryptographic modules, software and hardware) and FIPS 197 (or any standard(s) that replace FIPS 140-2 and/or FIPS 197); or",
+                           "page":  21,
+                           "xPt":  90,
+                           "yPt":  117
+                       },
+                       {
+                           "index":  422,
+                           "text":  "Encryption products certified from time to time via the product and service tests from the National Cyber Security Centre (NCSC) – such as Foundation Grade assurance (under the Commercial Product Assurance scheme and/or International Common Criteria) or the CAPS Assisted Products scheme.",
+                           "page":  21,
+                           "xPt":  90,
+                           "yPt":  155.25
+                       },
+                       {
+                           "index":  423,
+                           "text":  "[Note: the addition of further requirements may be considered depending on the circumstances.]",
+                           "page":  21,
+                           "xPt":  72,
+                           "yPt":  218.65
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,4424 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "CCU_article",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:52:33Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "CCU_article.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/CCU_article.docx",
+                   "sha256":  "67ebd3b7627edab2f914a8b9327773dbce7d7b2bf614fc89a79c44c4f9d3c94f",
+                   "bytes":  390211
+               },
+    "oraclePdf":  null,
+    "pageCount":  21,
+    "paragraphCount":  440,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  14,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  63,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  4,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  5,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  96,
+                         "bottomMarginPt":  86.05,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  6,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  77.9,
+                         "bottomMarginPt":  86.05,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  7,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  96,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  8,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  96,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  9,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  96,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  10,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  82,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  11,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  96,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  12,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  96,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  13,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  14,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  14,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  14,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  15,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  14,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  16,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  14,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  17,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  69,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  18,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  82,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  19,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  96,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  20,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  67,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  21,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  82,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  22,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  96,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  23,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  67,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  24,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  25,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  14,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  26,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  14,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  27,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  14,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  28,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  66,
+                         "bottomMarginPt":  14,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     },
+                     {
+                         "index":  29,
+                         "widthPt":  595.5,
+                         "heightPt":  842,
+                         "topMarginPt":  68,
+                         "bottomMarginPt":  52,
+                         "leftMarginPt":  77.95,
+                         "rightMarginPt":  63.75
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "宋体",
+                          "sizePt":  12,
+                          "paragraphs":  139
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  17,
+                          "paragraphs":  64
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  12,
+                          "paragraphs":  49
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  10,
+                          "paragraphs":  34
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  11,
+                          "paragraphs":  27
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  10,
+                          "paragraphs":  20
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  16,
+                          "paragraphs":  13
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  8.5,
+                          "paragraphs":  11
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  18,
+                          "paragraphs":  10
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  16,
+                          "paragraphs":  8
+                      },
+                      {
+                          "family":  "Lucida Sans Unicode",
+                          "sizePt":  12,
+                          "paragraphs":  7
+                      },
+                      {
+                          "family":  "Georgia",
+                          "sizePt":  11,
+                          "paragraphs":  7
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  20.5,
+                          "paragraphs":  6
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  11,
+                          "paragraphs":  5
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  17,
+                          "paragraphs":  5
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  24,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  22,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  6.5,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  2,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  10,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  3,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  12,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  17,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  8.5,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  6.5,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  18,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  9.5,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  1,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Lucida Sans Unicode",
+                          "sizePt":  17,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  9,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  20.5,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Lucida Sans Unicode",
+                          "sizePt":  8.5,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  8.5,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "中正大學",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  66.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  98.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  130.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  4,
+                           "text":  "宇宙工程研究所碩士論文",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  161.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  190.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  219.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  7,
+                           "text":  "結合動態重加權與特徵正交化之長尾影像分類研究",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  248.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  271.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  310.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Long-Tail Image Classification via Dynamic Re-weighting and Feature Orthogonalization",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  333.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  382.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  401.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  419.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  438,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  456.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  474.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  493.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  511.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  529.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  548.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  566.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  588.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  23,
+                           "text":  "研究生：王小明",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  607.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  627.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  654.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  26,
+                           "text":  "指導教授：李天才教授",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  675,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  696,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  722.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  29,
+                           "text":  "中華民國 114 年 9 月",
+                           "page":  1,
+                           "xPt":  78,
+                           "yPt":  742.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\f",
+                           "page":  1,
+                           "xPt":  228.4,
+                           "yPt":  742.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  31,
+                           "text":  "摘要",
+                           "page":  2,
+                           "xPt":  78,
+                           "yPt":  68.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  78,
+                           "yPt":  105,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  33,
+                           "text":  "本研究探討以深度學習方法改善多分類影像辨識之效能。近年卷積神經網路在多種視覺任務上展現優異表現，然而在資料量受限與類別不平衡 (class imbalance)的情況下，傳統訓練流程容易造成某些少數類別辨識率偏低。為解決此問題，本研究提出一個結合動態類別重加權 (dynamic re-weighting) 與特徵正交化 (feature orthogonalization) 之訓練框架，於保持整體精確度的同時提升長尾 (long-tail) 類別之召回率。實驗以公開資料集與自建小型資料集進行驗證，結果顯示相較基準模型，所提方法在 Macro-F1 及少數類別 Top-1 準確率均有顯著提升。最後，本研究並分析特徵空間分佈，證實特徵正交化有助於降低類別間干擾。",
+                           "page":  2,
+                           "xPt":  78,
+                           "yPt":  128.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  34,
+                           "text":  "本論文之主要貢獻包含：(1) 提出一套可即插即用之動態類別權重調整策略；",
+                           "page":  2,
+                           "xPt":  78,
+                           "yPt":  374.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  35,
+                           "text":  "(2) 引入特徵正交化損失於長尾分類場景；(3) 於多組資料集與不同網路骨幹下驗證方法之穩健性；(4) 釋出實驗程式碼以利後續研究延伸。",
+                           "page":  2,
+                           "xPt":  78,
+                           "yPt":  403.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  36,
+                           "text":  "關鍵詞：深度學習、長尾學習、特徵表徵、卷積神經網路",
+                           "page":  2,
+                           "xPt":  78,
+                           "yPt":  473.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\f",
+                           "page":  2,
+                           "xPt":  380.65,
+                           "yPt":  473.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Abstract",
+                           "page":  3,
+                           "xPt":  78,
+                           "yPt":  66.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  78,
+                           "yPt":  105,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  40,
+                           "text":  "This thesis investigates a training framework to improve class-imbalanced multi-class im- age classification under limited data regimes. Although modern convolutional neural net- works achieve strong performance, minority classes in long-tail distributions often suffer from poor recall. We propose a plug-and-play framework that combines dynamic class re- weighting with feature orthogonalization to mitigate inter-class interference while preserv- ing global accuracy. Experiments on public and proprietary datasets demonstrate consis- tent gains in Macro-F1 and minority-class Top-1 accuracy over strong baselines. Feature space visualization further confirms that orthogonalization encourages better inter-class separation.",
+                           "page":  3,
+                           "xPt":  78,
+                           "yPt":  125.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  41,
+                           "text":  "The contributions are: (1) a dynamic weighting strategy adaptive to per-epoch class difficulty; (2) incorporation of a feature orthogonalization loss tailored for long-tail set- tings; (3) comprehensive evaluation across multiple backbones and datasets; (4) public release of reproducible code.",
+                           "page":  3,
+                           "xPt":  78,
+                           "yPt":  397.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Keywords: deep learning, long-tail learning, feature representation, convolutional neural networks",
+                           "page":  3,
+                           "xPt":  78,
+                           "yPt":  524.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\f",
+                           "page":  3,
+                           "xPt":  130.15,
+                           "yPt":  553.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  44,
+                           "text":  "誌謝",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  68.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  105,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  46,
+                           "text":  "本論文能順利完成，首先衷心感謝指導教授李天才教授，在整個研究期間給予我耐心指導、嚴謹學術訓練與方向上的啟發。老師在問題拆解、實驗設計與結果分析上的建議，使我得以逐步建🖂獨🖂研究與批判性思考能力。",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  128.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  47,
+                           "text":  "亦感謝口試委員在論文審查時所提出的寶貴意見，協助我釐清研究假設並提升論述完整性。感謝實驗室的學長姐與同儕，於資料標註、環境設定與程式除錯上給予協助與討論；特別是一起度過深夜實驗與多次模型重訓的時光，讓研究路途更加踏實。",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  229.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  48,
+                           "text":  "感謝家人長期無條件的支持與鼓勵，成為我面對研究瓶頸時最堅實的後盾。若無家人的體諒與支持，我難以專注於學術進程。",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  358.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  49,
+                           "text":  "此外，本研究部分實驗使用系上計算資源與開放資料集，特此誌謝。若本文仍有不足與疏漏，均由本人自行負責。",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  429,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  487.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  502.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  518.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  534,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  549.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  565.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  580.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  596.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  611.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  627.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  642.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  658.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  677.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  63,
+                           "text":  "王小明國🖂中正大學資訊工程研究所",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  693,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  64,
+                           "text":  "中華民國 114 年 9 月",
+                           "page":  4,
+                           "xPt":  78,
+                           "yPt":  753,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\f",
+                           "page":  4,
+                           "xPt":  192.75,
+                           "yPt":  753,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  78,
+                           "yPt":  115.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  20.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "目  錄",
+                           "page":  5,
+                           "xPt":  78,
+                           "yPt":  141.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  20.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  78,
+                           "yPt":  192.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  20.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\f",
+                           "page":  5,
+                           "xPt":  87,
+                           "yPt":  192.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  20.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "摘要\ti",
+                           "page":  5,
+                           "xPt":  78,
+                           "yPt":  219.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Abstract\tii",
+                           "page":  5,
+                           "xPt":  78,
+                           "yPt":  249.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  72,
+                           "text":  "誌謝\tiii",
+                           "page":  5,
+                           "xPt":  78,
+                           "yPt":  277.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  73,
+                           "text":  "第一章 緒論\t1",
+                           "page":  5,
+                           "xPt":  78,
+                           "yPt":  306.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  74,
+                           "text":  "研究背景\t1",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  335.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  75,
+                           "text":  "研究動機\t1",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  364.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  76,
+                           "text":  "問題定義\t1",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  393.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  77,
+                           "text":  "研究目的與貢獻\t2",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  423,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  78,
+                           "text":  "章節安排\t2",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  451.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  79,
+                           "text":  "第二章 文獻探討\t3",
+                           "page":  5,
+                           "xPt":  78,
+                           "yPt":  481.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  80,
+                           "text":  "長尾學習\t3",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  510,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  81,
+                           "text":  "表示學習強化\t3",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  539.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  82,
+                           "text":  "綜合分析\t3",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  568.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  83,
+                           "text":  "第三章 資料及研究方法\t4",
+                           "page":  5,
+                           "xPt":  78,
+                           "yPt":  597.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  84,
+                           "text":  "資料與前處理\t4",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  626.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  85,
+                           "text":  "模型架構\t4",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  655.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  86,
+                           "text":  "動態類別重加權\t4",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  684.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  87,
+                           "text":  "特徵正交化損失\t5",
+                           "page":  5,
+                           "xPt":  105,
+                           "yPt":  713.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  88,
+                           "text":  "訓練流程演算法\t5",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  78,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  89,
+                           "text":  "時間複雜度\t6",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  96,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  90,
+                           "text":  "程式碼片段示例\t6",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  124.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  91,
+                           "text":  "第四章 實驗結果\t7",
+                           "page":  6,
+                           "xPt":  78,
+                           "yPt":  154.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  92,
+                           "text":  "實驗設定\t7",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  183,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  93,
+                           "text":  "評估指標\t7",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  212.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  94,
+                           "text":  "比較方法\t7",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  241.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  95,
+                           "text":  "主要結果\t7",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  270.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  96,
+                           "text":  "消融研究\t8",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  299.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  97,
+                           "text":  "特徵可視化\t8",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  328.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  98,
+                           "text":  "討論\t9",
+                           "page":  6,
+                           "xPt":  105,
+                           "yPt":  357.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  99,
+                           "text":  "第五章 結論\t10",
+                           "page":  6,
+                           "xPt":  78,
+                           "yPt":  386.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  100,
+                           "text":  "參考文獻\t11",
+                           "page":  6,
+                           "xPt":  78,
+                           "yPt":  415.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  101,
+                           "text":  "附錄\t12",
+                           "page":  6,
+                           "xPt":  78,
+                           "yPt":  444.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\f",
+                           "page":  6,
+                           "xPt":  512.25,
+                           "yPt":  444.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  103,
+                           "text":  "圖  次",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  141.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  20.5
+                       },
+                       {
+                           "index":  104,
+                           "text":  "圖 4-1\t消融分析示意 (示意圖以浮水印代替)。\t8",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  204.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  220.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  231.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  243,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  254.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  265.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  277.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  289.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  300.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  312,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  323.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  334.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  346.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  78,
+                           "yPt":  358.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  118,
+                           "text":  "\f",
+                           "page":  7,
+                           "xPt":  87,
+                           "yPt":  358.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  117.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  20.5
+                       },
+                       {
+                           "index":  120,
+                           "text":  "表  次",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  141.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  20.5
+                       },
+                       {
+                           "index":  121,
+                           "text":  "表 4-1\t主要分類績效 (公開資料集)\t8",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  204.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  219.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  231.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  243,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  254.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  265.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  277.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  288.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  300.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  312,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  323.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  334.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  346.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  78,
+                           "yPt":  358.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\f",
+                           "page":  8,
+                           "xPt":  87,
+                           "yPt":  358.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  115.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  137,
+                           "text":  "第一章  緒論",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  134.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  159,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  139,
+                           "text":  "本章說明研究背景、動機、問題定義、研究目的與貢獻，最後介紹章節安",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  181.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  140,
+                           "text":  "排。",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  210.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  239.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  142,
+                           "text":  "研究背景",
+                           "page":  9,
+                           "xPt":  116.65,
+                           "yPt":  261.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  285.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  144,
+                           "text":  "近年來，深度學習模型於影像分類、語音辨識與自然語言處理皆展現突破性成果。然而在實務資料中，類別常呈現長尾 (long-tail) 分佈：少數常見類別擁有大量標註，罕見類別標註則極為有限，導致標準交叉熵訓練偏向多數類別。為改善此問題，過往方法包括重新取樣、損失重加權與表示學習強化等策略。文獻顯示適度的類別權重與特徵結構化能提高少數類別之召回率 [1, 2]。",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  307.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  460.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  146,
+                           "text":  "研究動機",
+                           "page":  9,
+                           "xPt":  116.65,
+                           "yPt":  476.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  500.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  148,
+                           "text":  "傳統固定權重策略忽略類別於訓練過程中的難易度變化；同時，類別間特徵投影重疊會削弱分類邊界。若能結合動態調整權重與約束特徵方向，可望同時提升整體精確度與少數類別表現。",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  522.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  616.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  150,
+                           "text":  "問題定義",
+                           "page":  9,
+                           "xPt":  116.65,
+                           "yPt":  632.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  661.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  152,
+                           "text":  "給定一組帶有標籤之影像資料集 D = {(𝑥𝑖, 𝑦𝑖)}𝑁 ，其中 𝑦𝑖 ∈ {1, . . . , 𝐾 }，類",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  677.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  153,
+                           "text":  "別出現頻率高度不均。目標為訓練一個分類模型 𝑓𝜃 以最大化長尾場景下之整體效能 (如 Macro-F1) 與少數類別 Top-1 準確率，同時避免多數類別顯著退化。",
+                           "page":  9,
+                           "xPt":  78,
+                           "yPt":  707.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\f",
+                           "page":  9,
+                           "xPt":  462,
+                           "yPt":  736.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  155,
+                           "text":  "研究目的與貢獻",
+                           "page":  10,
+                           "xPt":  116.65,
+                           "yPt":  84.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  109.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  157,
+                           "text":  "本研究之主要貢獻如下：",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  131.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  146.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  167.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  160,
+                           "text":  "提出動態類別重加權：依每個 epoch 之錯誤率與支持度調整有效權重。",
+                           "page":  10,
+                           "xPt":  97.9,
+                           "yPt":  182.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  206.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  162,
+                           "text":  "引入特徵正交化損失：降低不同類別特徵向量之內積相關性。",
+                           "page":  10,
+                           "xPt":  97.9,
+                           "yPt":  221.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  245.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  164,
+                           "text":  "系統性實驗：跨多組資料集與骨幹網路驗證泛用性。",
+                           "page":  10,
+                           "xPt":  97.9,
+                           "yPt":  261,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  284.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  166,
+                           "text":  "釋出程式碼與設定，提升可重現性。",
+                           "page":  10,
+                           "xPt":  97.9,
+                           "yPt":  300.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  315.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  346.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  169,
+                           "text":  "章節安排",
+                           "page":  10,
+                           "xPt":  116.65,
+                           "yPt":  361.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  385.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  171,
+                           "text":  "第 第二章 章回顧相關工作；第 第三章 章詳述方法；第 第四章 章呈現實驗設計與結果；第 第五章 章總結並提出未來方向；附錄補充理論推導與額外圖表。",
+                           "page":  10,
+                           "xPt":  78,
+                           "yPt":  408,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\f",
+                           "page":  10,
+                           "xPt":  504.4,
+                           "yPt":  437.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  112.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  174,
+                           "text":  "第二章  文獻探討",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  135,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  159.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  176,
+                           "text":  "本章整理長尾分類 (long-tail classification) 與特徵表示正規化之相關研究。",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  181.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  196.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  217.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  179,
+                           "text":  "長尾學習",
+                           "page":  11,
+                           "xPt":  116.65,
+                           "yPt":  232.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  257.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  181,
+                           "text":  "長尾資料造成標準訓練偏差。常見策略包含：過取樣少數類別、欠取樣多數類別、損失重加權與調整 logits 後處理。重加權方法中，靜態類別權重通常以反頻率或有效樣本數 (effective number) 計算，然而無法反映訓練進程中難度動態。",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  279,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  373.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  183,
+                           "text":  "表示學習強化",
+                           "page":  11,
+                           "xPt":  116.65,
+                           "yPt":  388.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  413.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  185,
+                           "text":  "為提升特徵可分性，文獻提出中心損失 (center loss)、角距離損失與正交化約束。透過限制類別中心間相關度，可使決策邊界更為清晰。本研究採用一個輕量正交化項，與分類損失聯合最佳化。",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  435.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  529.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  187,
+                           "text":  "綜合分析",
+                           "page":  11,
+                           "xPt":  116.65,
+                           "yPt":  545.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  569.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  189,
+                           "text":  "現有方法多聚焦於單一面向。本研究結合動態權重與正交化，形成互補：前者調整梯度貢獻，後者改善特徵幾何結構。相關背景也可參考 LATEX 相關排版工具說明 [3] 以撰寫論文。",
+                           "page":  11,
+                           "xPt":  78,
+                           "yPt":  591.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  190,
+                           "text":  "\f",
+                           "page":  11,
+                           "xPt":  216.75,
+                           "yPt":  649.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  112.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  192,
+                           "text":  "第三章  資料及研究方法",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  135,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  159.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  194,
+                           "text":  "本章介紹資料前處理、模型架構、動態重加權策略與特徵正交化損失。",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  181.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  196.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  217.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  197,
+                           "text":  "資料與前處理",
+                           "page":  12,
+                           "xPt":  116.65,
+                           "yPt":  232.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  257.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  199,
+                           "text":  "原始資料集含 𝐾 個類別，類別樣本數差異可達兩個數量級。前處理包括：影像縮放至 224 × 224、隨機水平翻轉、色彩抖動與正規化。另於驗證與測試階段僅採中心裁切。",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  279,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  372.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  201,
+                           "text":  "模型架構",
+                           "page":  12,
+                           "xPt":  116.65,
+                           "yPt":  388.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  411.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  203,
+                           "text":  "骨幹網路採 ResNet-50 作為主要實驗基礎，記特徵抽取函數為 𝑔𝜃 (𝑥) ∈ R𝑑，分類頭為線性層 𝑊 ∈ R𝐾×𝑑，預測機率：",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  433.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  491.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  205,
+                           "text":  "𝑝 (𝑦 = 𝑘 | 𝑥) = \texp(𝑊𝑘 𝑔𝜃 (𝑥))\t .\t(3.1)",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  507.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\f",
+                           "page":  12,
+                           "xPt":  384.75,
+                           "yPt":  507.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  207,
+                           "text":  "𝐾",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  525.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  208,
+                           "text":  "𝑗 =1",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  534.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u000eexp(𝑊𝑗 𝑔𝜃 (𝑥))",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  544.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\f",
+                           "page":  12,
+                           "xPt":  378.75,
+                           "yPt":  525.4,
+                           "fontName":  "Lucida Sans Unicode",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  568.15,
+                           "fontName":  "Lucida Sans Unicode",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  212,
+                           "text":  "動態類別重加權",
+                           "page":  12,
+                           "xPt":  116.65,
+                           "yPt":  594,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  617.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  214,
+                           "text":  "定義 epoch 𝑡 時類別 𝑘 的錯誤率為 𝑒(𝑡)，樣本數為 𝑛𝑘 。調整後權重：",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  639.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  663,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  216,
+                           "text":  "\f",
+                           "page":  12,
+                           "xPt":  87,
+                           "yPt":  663,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  217,
+                           "text":  "(𝑡)\t𝛼",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  680.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u000e𝐾\t(𝑡)\t𝛼",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  684.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\f",
+                           "page":  12,
+                           "xPt":  338.65,
+                           "yPt":  679.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  220,
+                           "text":  "𝑤(𝑡) = (𝑒𝑘 + 𝜖 )",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  684.4,
+                           "fontName":  "Lucida Sans Unicode",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u000e/𝑍 (𝑡) ,\t𝑍 (𝑡) = ∑ (𝑒 𝑗 + 𝜖 )",
+                           "page":  12,
+                           "xPt":  78,
+                           "yPt":  706.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u000e,\t(3.2)",
+                           "page":  12,
+                           "xPt":  261,
+                           "yPt":  713.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\f",
+                           "page":  12,
+                           "xPt":  513.4,
+                           "yPt":  694.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  224,
+                           "text":  "其中 𝛼, 𝛽 控制錯誤率與支持度影響力，𝜖  為平滑常數。分類損失：",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  70.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  97.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  226,
+                           "text":  "L𝑐𝑙𝑠 = − ∑ 𝑤(𝑡) log 𝑝 (𝑦𝑖 | 𝑥𝑖).\t(3.3)",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  113.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  227,
+                           "text":  "𝑖=1",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  141.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  152.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  180.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  230,
+                           "text":  "特徵正交化損失",
+                           "page":  13,
+                           "xPt":  116.65,
+                           "yPt":  201.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  231,
+                           "text":  "記類別中心 𝑐𝑘 =  1  ∑(𝑥 ,𝑦 =𝑘) 𝑔𝜃 (𝑥𝑖)，構造正交化項：",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  240.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  232,
+                           "text":  "|D𝑘 |\t𝑖  𝑖",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  256.9,
+                           "fontName":  "Lucida Sans Unicode",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  267.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  276.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  235,
+                           "text":  "\t1\t ∑ (\t𝑐⊤𝑐 𝑗\t)2",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  284.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  236,
+                           "text":  "/ / /",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  307.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  337.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  238,
+                           "text":  "總損失：",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  351.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  368.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  240,
+                           "text":  "L = L𝑐𝑙𝑠 + 𝜆L𝑜𝑟𝑡ℎ𝑜.\t(3.5)",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  379.9,
+                           "fontName":  "Lucida Sans Unicode",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  398.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  425.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  243,
+                           "text":  "訓練流程演算法",
+                           "page":  13,
+                           "xPt":  116.65,
+                           "yPt":  444.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  469.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  245,
+                           "text":  "演算法 3.1 描述整體訓練程序。",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  491.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  507.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  247,
+                           "text":  "Algorithm 3.1 動態重加權與特徵正交化訓練流程",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  520.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  248,
+                           "text":  "/",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  537,
+                           "fontName":  "宋体",
+                           "fontSizePt":  1
+                       },
+                       {
+                           "index":  249,
+                           "text":  "1:  初始化參數 𝜃, 𝑊；設定超參數 𝛼, 𝛽, 𝜆",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  540,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  250,
+                           "text":  "2: for epoch 𝑡 = 1 to 𝑇 do",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  555.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  251,
+                           "text":  "3:\t前向計算所有 mini-batch，蒐集類別錯誤率 𝑒(𝑡)",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  568.9,
+                           "fontName":  "Lucida Sans Unicode",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  252,
+                           "text":  "4:\t依公式更新 𝑤(𝑡)",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  586.9,
+                           "fontName":  "Lucida Sans Unicode",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  253,
+                           "text":  "5:\t重新計算損失 L𝑐𝑙𝑠 與類別中心 𝑐𝑘",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  603.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  254,
+                           "text":  "6:\t計算 L𝑜𝑟𝑡ℎ𝑜 並反向傳遞更新參數",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  618.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  255,
+                           "text":  "7: end for",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  634.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  256,
+                           "text":  "8: 輸出最終模型 𝑓𝜃",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  646.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  78,
+                           "yPt":  662.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  2
+                       },
+                       {
+                           "index":  258,
+                           "text":  "\f",
+                           "page":  13,
+                           "xPt":  79.9,
+                           "yPt":  662.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  2
+                       },
+                       {
+                           "index":  259,
+                           "text":  "時間複雜度",
+                           "page":  14,
+                           "xPt":  116.65,
+                           "yPt":  84.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  108,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  261,
+                           "text":  "正交化項計算複雜度為 O(𝐾2𝑑)，對於中等類別數可接受；若 𝐾 大，可採隨機抽樣配對近似。",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  130.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  195.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  263,
+                           "text":  "程式碼片段示例",
+                           "page":  14,
+                           "xPt":  116.65,
+                           "yPt":  211.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  235.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  265,
+                           "text":  "以下示例展示權重計算之Python 風格偽程式：",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  257.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  277.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  267,
+                           "text":  "def compute_weights(errors, counts, alpha , beta , eps=1e-4):",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  292.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  307.9,
+                           "fontName":  "Georgia",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  269,
+                           "text":  "# errors, counts: list of length K",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  320.25,
+                           "fontName":  "Georgia",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  334.5,
+                           "fontName":  "Georgia",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  271,
+                           "text":  "import math",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  346.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  361.5,
+                           "fontName":  "Georgia",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  273,
+                           "text":  "raw = [( (e + eps)** alpha  ) / (c** beta) for e, c",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  374.25,
+                           "fontName":  "Georgia",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  388.9,
+                           "fontName":  "Georgia",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  275,
+                           "text":  "in zip (errors, counts)] s = sum (raw)",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  401.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  276,
+                           "text":  "return [v / s  for v in  raw]",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  455.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  474,
+                           "fontName":  "Georgia",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  278,
+                           "text":  "Listing 第三章.1: 動態權重偽程式",
+                           "page":  14,
+                           "xPt":  78,
+                           "yPt":  486.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\f",
+                           "page":  14,
+                           "xPt":  243.75,
+                           "yPt":  486.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  112.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  281,
+                           "text":  "第四章  實驗結果",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  135,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  159.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  283,
+                           "text":  "本章說明實驗設定、評估指標、比較方法與結果分析。",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  181.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  196.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  217.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  286,
+                           "text":  "實驗設定",
+                           "page":  15,
+                           "xPt":  116.65,
+                           "yPt":  232.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  257.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  288,
+                           "text":  "資料集包含一組公開長尾影像集與一組自建小型資料。長尾程度以最大/最小類別樣本數比值(imbalance ratio) 表示，約為 100。模型以AdamW 優化器訓練 200 epochs，初始學習率 1 × 10−3 並採餘弦退火。批次大小 64。",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  279,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  372.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  290,
+                           "text":  "評估指標",
+                           "page":  15,
+                           "xPt":  116.65,
+                           "yPt":  388.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  291,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  412.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  292,
+                           "text":  "使用 Top-1 Accuracy、Macro-F1 與少數 20",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  435,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  293,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  450.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  294,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  472.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  295,
+                           "text":  "比較方法",
+                           "page":  15,
+                           "xPt":  116.65,
+                           "yPt":  485.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  296,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  510,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  297,
+                           "text":  "比較基準包含：標準交叉熵(CE)、反頻率權重(InvFreq)、有效樣本權重(EffNum)",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  532.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  298,
+                           "text":  "與本研究 (Ours)。",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  561.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  299,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  576.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  597,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  301,
+                           "text":  "主要結果",
+                           "page":  15,
+                           "xPt":  116.65,
+                           "yPt":  612.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  636.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  303,
+                           "text":  "表 4-1 彙整主要結果，可見本研究在 Macro-F1 與 Minority Recall 皆優於其他方法。",
+                           "page":  15,
+                           "xPt":  78,
+                           "yPt":  658.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  304,
+                           "text":  "\f",
+                           "page":  15,
+                           "xPt":  122.25,
+                           "yPt":  688.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  305,
+                           "text":  "表 4-1: 主要分類績效(公開資料集)",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  69.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  84.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  307,
+                           "text":  "方法",
+                           "page":  16,
+                           "xPt":  151.5,
+                           "yPt":  97.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  308,
+                           "text":  "Top-1(%)",
+                           "page":  16,
+                           "xPt":  202.5,
+                           "yPt":  98.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  309,
+                           "text":  "Macro-F1(%)",
+                           "page":  16,
+                           "xPt":  260.65,
+                           "yPt":  98.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  310,
+                           "text":  "Minority Recall(%)",
+                           "page":  16,
+                           "xPt":  338.65,
+                           "yPt":  98.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  444.75,
+                           "yPt":  96.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  312,
+                           "text":  "CE",
+                           "page":  16,
+                           "xPt":  151.5,
+                           "yPt":  118.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  313,
+                           "text":  "78.2",
+                           "page":  16,
+                           "xPt":  202.5,
+                           "yPt":  118.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  314,
+                           "text":  "65.4",
+                           "page":  16,
+                           "xPt":  260.65,
+                           "yPt":  118.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  315,
+                           "text":  "54.1",
+                           "page":  16,
+                           "xPt":  338.65,
+                           "yPt":  118.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  316,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  444.75,
+                           "yPt":  116.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  317,
+                           "text":  "InvFreq",
+                           "page":  16,
+                           "xPt":  151.5,
+                           "yPt":  133.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  318,
+                           "text":  "77.5",
+                           "page":  16,
+                           "xPt":  202.5,
+                           "yPt":  133.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  319,
+                           "text":  "67.1",
+                           "page":  16,
+                           "xPt":  260.65,
+                           "yPt":  133.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  320,
+                           "text":  "58.3",
+                           "page":  16,
+                           "xPt":  338.65,
+                           "yPt":  133.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  321,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  444.75,
+                           "yPt":  133.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  322,
+                           "text":  "EffNum",
+                           "page":  16,
+                           "xPt":  151.5,
+                           "yPt":  147.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  323,
+                           "text":  "78.0",
+                           "page":  16,
+                           "xPt":  202.5,
+                           "yPt":  147.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  324,
+                           "text":  "68.0",
+                           "page":  16,
+                           "xPt":  260.65,
+                           "yPt":  147.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  325,
+                           "text":  "59.5",
+                           "page":  16,
+                           "xPt":  338.65,
+                           "yPt":  147.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  326,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  444.75,
+                           "yPt":  148.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  327,
+                           "text":  "Ours",
+                           "page":  16,
+                           "xPt":  151.5,
+                           "yPt":  162,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  328,
+                           "text":  "79.1",
+                           "page":  16,
+                           "xPt":  202.5,
+                           "yPt":  162,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  329,
+                           "text":  "71.4",
+                           "page":  16,
+                           "xPt":  260.65,
+                           "yPt":  162,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  330,
+                           "text":  "63.7",
+                           "page":  16,
+                           "xPt":  338.65,
+                           "yPt":  162,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  444.75,
+                           "yPt":  162.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  332,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  180.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  333,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  213.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  334,
+                           "text":  "消融研究",
+                           "page":  16,
+                           "xPt":  116.65,
+                           "yPt":  232.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  335,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  257.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  336,
+                           "text":  "圖 4-1 顯示不同組件對 Macro-F1 之影響：僅動態權重 (DW) 或僅正交化 (Or- tho) 均有提升，結合後最佳。",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  279.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  337,
+                           "text":  "圖 4-1: 消融分析示意(示意圖以浮水印代替)。",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  598.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  338,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  612.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  626.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  340,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  652.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  341,
+                           "text":  "特徵可視化",
+                           "page":  16,
+                           "xPt":  116.65,
+                           "yPt":  666.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  690.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  343,
+                           "text":  "使用 t-SNE 將特徵嵌入投影至二維，結果顯示本研究方法之類別分群更為集中，異質類別重疊減少。",
+                           "page":  16,
+                           "xPt":  78,
+                           "yPt":  712.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  344,
+                           "text":  "\f",
+                           "page":  16,
+                           "xPt":  217.9,
+                           "yPt":  742.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  345,
+                           "text":  "討論",
+                           "page":  17,
+                           "xPt":  116.65,
+                           "yPt":  84.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  346,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  78,
+                           "yPt":  109.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  347,
+                           "text":  "本方法於少數類別提升較為顯著，但在極端噪聲標籤下需調降 𝜆 以避免過度正交化引入不穩定梯度。",
+                           "page":  17,
+                           "xPt":  78,
+                           "yPt":  131.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  348,
+                           "text":  "\f",
+                           "page":  17,
+                           "xPt":  217.9,
+                           "yPt":  160.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  349,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  78,
+                           "yPt":  112.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  350,
+                           "text":  "第五章  結論",
+                           "page":  18,
+                           "xPt":  78,
+                           "yPt":  135,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  351,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  78,
+                           "yPt":  159.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  352,
+                           "text":  "本研究提出結合動態類別重加權與特徵正交化之長尾影像分類框架。實驗顯示在維持整體 Top-1 準確率的同時，可顯著提升 Macro-F1 與少數類別召回率。分析證實正交化有助於降低類別間干擾，動態權重則自動聚焦較難類別。",
+                           "page":  18,
+                           "xPt":  78,
+                           "yPt":  181.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  353,
+                           "text":  "未來方向包含：(1) 延伸至多標籤與開放集合辨識；(2) 與自監督特徵學習結合，降低標註需求；(3) 加入不確定性估計以處理噪聲標籤；(4) 探索低秩表示以降低額外計算成本。",
+                           "page":  18,
+                           "xPt":  78,
+                           "yPt":  281.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  354,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  78,
+                           "yPt":  369,
+                           "fontName":  "宋体",
+                           "fontSizePt":  3
+                       },
+                       {
+                           "index":  355,
+                           "text":  "\f",
+                           "page":  18,
+                           "xPt":  84,
+                           "yPt":  369,
+                           "fontName":  "宋体",
+                           "fontSizePt":  3
+                       },
+                       {
+                           "index":  356,
+                           "text":  "參考文獻",
+                           "page":  19,
+                           "xPt":  78,
+                           "yPt":  68.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  357,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  78,
+                           "yPt":  106.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  358,
+                           "text":  "C. Li, K. Chang, H. Chang, and Y. Chen, “Perfect sequences of odd prime length,”",
+                           "page":  19,
+                           "xPt":  97.9,
+                           "yPt":  129.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  359,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  78,
+                           "yPt":  144.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  360,
+                           "text":  "IEEE Signal Processing Letters, vol. 25, no. 7, pp. 966–969, 2018.",
+                           "page":  19,
+                           "xPt":  78,
+                           "yPt":  158.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  361,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  78,
+                           "yPt":  183.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  362,
+                           "text":  "Y. Chen and J. Chen, “On the design of near-optimal sparse code multiple access codebooks,” IEEE Transactions on Communications, vol. 68, no. 5, pp. 2950–2962, 2020.",
+                           "page":  19,
+                           "xPt":  97.9,
+                           "yPt":  197.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  363,
+                           "text":  "M. Goossens, F. Mittelbach, and A. Samarin, The LATEX Companion. Reading, Mas- sachusetts: Addison-Wesley, 1993.",
+                           "page":  19,
+                           "xPt":  97.9,
+                           "yPt":  294,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  364,
+                           "text":  "D. Knuth, “Knuth: Computers and typesetting.”",
+                           "page":  19,
+                           "xPt":  97.9,
+                           "yPt":  361.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  365,
+                           "text":  "\f",
+                           "page":  19,
+                           "xPt":  333.75,
+                           "yPt":  361.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  366,
+                           "text":  "附錄",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  68.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  367,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  91.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  368,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  116.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  369,
+                           "text":  "附錄 A：正交化梯度推導",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  138.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  168.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  371,
+                           "text":  "𝑐⊤ 𝑐 𝑗 / 𝑐𝑘 / 𝑐 𝑗 /",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  179.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  372,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  210.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  373,
+                           "text":  "\f",
+                           "page":  20,
+                           "xPt":  87,
+                           "yPt":  210.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  374,
+                           "text":  "\t1\t\t2",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  229.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  375,
+                           "text":  "𝑜𝑟𝑡ℎ𝑜",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  243.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  376,
+                           "text":  "\u000e",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  252.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  377,
+                           "text":  ".\t(I)",
+                           "page":  20,
+                           "xPt":  357.4,
+                           "yPt":  237.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  378,
+                           "text":  "\f",
+                           "page":  20,
+                           "xPt":  515.25,
+                           "yPt":  237.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  379,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  252.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  2
+                       },
+                       {
+                           "index":  380,
+                           "text":  "/",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  255.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  381,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  276,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  382,
+                           "text":  "對特徵向量 𝑐𝑘 之梯度 (忽略常數) 為：",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  289.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  383,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  310.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  384,
+                           "text":  "\f",
+                           "page":  20,
+                           "xPt":  87,
+                           "yPt":  310.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  385,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  324,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  386,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  333.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  387,
+                           "text":  "∇𝑐𝑘",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  342,
+                           "fontName":  "Lucida Sans Unicode",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  388,
+                           "text":  "\u000e",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  360.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  389,
+                           "text":  "L𝑜𝑟𝑡ℎ𝑜",
+                           "page":  20,
+                           "xPt":  203.65,
+                           "yPt":  341.65,
+                           "fontName":  "Lucida Sans Unicode",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  390,
+                           "text":  "\u000e",
+                           "page":  20,
+                           "xPt":  203.65,
+                           "yPt":  360,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  391,
+                           "text":  "∝\t𝑟",
+                           "page":  20,
+                           "xPt":  235.9,
+                           "yPt":  341.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  392,
+                           "text":  "𝑗 ≠𝑘",
+                           "page":  20,
+                           "xPt":  235.9,
+                           "yPt":  360.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  393,
+                           "text":  "\u000e",
+                           "page":  20,
+                           "xPt":  235.9,
+                           "yPt":  370.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  394,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  272.25,
+                           "yPt":  339,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  395,
+                           "text":  "𝑘 𝑗",
+                           "page":  20,
+                           "xPt":  272.25,
+                           "yPt":  348.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  396,
+                           "text":  "\u000e\t\t𝑐𝑗\t − 𝑟 / 𝑐𝑘 / / 𝑐 𝑗 /",
+                           "page":  20,
+                           "xPt":  272.25,
+                           "yPt":  358.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  397,
+                           "text":  "\u000e",
+                           "page":  20,
+                           "xPt":  282.4,
+                           "yPt":  366.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  398,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  357.75,
+                           "yPt":  339,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  399,
+                           "text":  "𝑘 𝑗",
+                           "page":  20,
+                           "xPt":  357.75,
+                           "yPt":  348.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  400,
+                           "text":  "\u000e 𝑐𝑘   ) .\t(II)",
+                           "page":  20,
+                           "xPt":  357.75,
+                           "yPt":  358.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  401,
+                           "text":  "\f",
+                           "page":  20,
+                           "xPt":  517.9,
+                           "yPt":  326.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  402,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  382.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  403,
+                           "text":  "此可做為計算效率與穩定性之參考。",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  395.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  404,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  411.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  405,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  431.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  406,
+                           "text":  "附錄 B：額外結果",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  447,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  407,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  471.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  408,
+                           "text":  "表與圖可於最終版補充更多資料集實驗，本文省略。",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  493.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  409,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  509.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  410,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  529.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  411,
+                           "text":  "附錄 C：參考文獻引用示例",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  544.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  412,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  569.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  17
+                       },
+                       {
+                           "index":  413,
+                           "text":  "本模板採用natbib 套件並使用數字型引用。以下示例示範多種引用方式：",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  591.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  414,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  606.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  415,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  627.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  416,
+                           "text":  "單一引用：如長尾分類相關工作可參考 [1]。",
+                           "page":  20,
+                           "xPt":  88.15,
+                           "yPt":  642.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  417,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  666.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  418,
+                           "text":  "多篇合併：演算法與設計概念綜述可見 [1, 2]。",
+                           "page":  20,
+                           "xPt":  88.15,
+                           "yPt":  681.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  419,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  705.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  420,
+                           "text":  "書籍或工具文件：排版細節說明請參考 [3]。",
+                           "page":  20,
+                           "xPt":  88.15,
+                           "yPt":  721.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  421,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  78,
+                           "yPt":  744.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  422,
+                           "text":  "線上資源：[4] 提供更多 LATEX 排版背景。",
+                           "page":  20,
+                           "xPt":  88.15,
+                           "yPt":  760.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  423,
+                           "text":  "\f",
+                           "page":  20,
+                           "xPt":  312.75,
+                           "yPt":  760.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  424,
+                           "text":  "在正文中建議：首次提及理論時使用完整敘述+ 引用；再次出現僅保留必要引用。若需作者式引用（如“Chen 等人”），可改用 \\citet 指令，但現行數字樣式下仍會以數字標示。若欲改為作者年份樣式，可調整 packages.tex 內 natbib 選項。",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  70.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  425,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  158.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  426,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  171.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  427,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  184.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  428,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  197.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  429,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  210.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  430,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  223.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  431,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  236.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  432,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  249.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  433,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  262.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  434,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  275.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  435,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  288.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  436,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  301.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  437,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  314.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  438,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  327.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  439,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  340.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  440,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  78,
+                           "yPt":  360.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

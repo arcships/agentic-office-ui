@@ -1,0 +1,297 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0317-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:49Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0317-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0317-docx.docx",
+                   "sha256":  "ce571055cc7ce6c861af9cdcd4a432ad95894d0149749525f22abb04a0742349",
+                   "bytes":  17120
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  42,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Dealing With HMO\u0027s during Covid-19",
+                           "page":  1,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  2,
+                           "text":  "As we move into the recovery stages of COVID-19, the Government guidance has been updated and we want landlords and tenants to have the latest updates and answer a few questions that they may have.",
+                           "page":  1,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Guidance for Landlords",
+                           "page":  1,
+                           "yPt":  155.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Non-statutory guidance for landlords, tenants and local authorities in the private and social rented sectors in the context of coronavirus (COVID-19) has been updated and is available here COVID-19 and renting: guidance for landlords, tenants and local authorities (Updated 23 July 2020)",
+                           "page":  1,
+                           "yPt":  175.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Working Safely During COVID 19 in your House in Multiple Occupation (HMO)",
+                           "page":  1,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "It’s important that properties are kept in good repair and free from hazards and landlords should take appropriate action during COVID 19. Government guidance on working safely in people’s homes has been published and updated on 23 July 2020, which sets out in what circumstances it’s advised landlords or contractors can safely visit properties to carry out inspections and repairs. https://www.gov.uk/guidance/working-safely-during-coronavirus-covid-19/homes",
+                           "page":  1,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "What to do if in your House in Multiple Occupation (HMO) one of your tenants thinks they may have the virus.",
+                           "page":  1,
+                           "yPt":  313.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "If one of your tenants contacts you to advise you they may have the virus you should advise them to get tested and you could send them the below link or copy of the COVID-19: guidance for households with possible coronavirus infection - https://www.gov.uk/government/publications/covid-19-stay-at-home-guidance.",
+                           "page":  1,
+                           "yPt":  346.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "(This guidance is available in a range of languages)",
+                           "page":  1,
+                           "yPt":  405
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Testing Advice",
+                           "page":  1,
+                           "yPt":  433.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Guidance on coronavirus testing, including who is eligible for a test and how to get tested is available at https://www.gov.uk/guidance/coronavirus-covid-19-getting-tested",
+                           "page":  1,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Anyone who displays symptoms of COVID-19 (or lives with someone with symptoms) can and should get a test. Essential workers have priority access to testing.",
+                           "page":  1,
+                           "yPt":  501
+                       },
+                       {
+                           "index":  13,
+                           "text":  "There are different approaches to testing:",
+                           "page":  1,
+                           "yPt":  534.4
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Home testing - any individual with COVID-19 symptoms for 4 days or less is eligible for a home test.  More information is available at https://www.nhs.uk/conditions/coronavirus-covid-19/testing-and-tracing/get-an-antigen-test-to-check-if-you-have-coronavirus/ or by phoning 119.  ",
+                           "page":  1,
+                           "yPt":  561
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Drive-through/walk-through testing – these are the testing sites in Nottingham and Nottinghamshire:",
+                           "page":  1,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Motorpoint Arena in Nottingham City Centre",
+                           "page":  1,
+                           "yPt":  612.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Bulwell",
+                           "page":  1,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Mansfield",
+                           "page":  1,
+                           "yPt":  638.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Worksop and Retford (for those living in Broxtowe)",
+                           "page":  1,
+                           "yPt":  651
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Testing slots should be booked through the NHS Website at https://www.nhs.uk/ask-for-a-coronavirus-test",
+                           "page":  1,
+                           "yPt":  677.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "What to do if your House in Multiple Occupation (HMO) has one or more tenants who have the virus -",
+                           "page":  1,
+                           "yPt":  711
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Undertake a risk assessment before visiting and follow the Government guidance to keep yourself and your team or workers safe",
+                           "page":  1,
+                           "yPt":  737.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Remember nobody can be asked to leave the HMO because of COVID-19",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Landlords are not obliged to provide alternative accommodation for tenants if others in the property contract the virus",
+                           "page":  2,
+                           "yPt":  84.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "You could help by, for example, closing non-essential communal space where it would not be possible to maintain social distancing (e.g. small shared spaces for use by more than one household)",
+                           "page":  2,
+                           "yPt":  110.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "You could provide extra cleaning materials",
+                           "page":  2,
+                           "yPt":  136.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "The Government has issued specific guidance on what to do if someone in your household has contracted the virus, including self-isolating the whole household for 14 days. https://www.gov.uk/government/publications/wuhan-novel-coronavirus-self-isolation-for-patients-undergoing-testing/advice-sheet-for-people-who-live-in-the-same-accommodation-as-the-patient",
+                           "page":  2,
+                           "yPt":  149.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "This guidance sets out information for tenants living in shared accommodation. You may also wish to direct your tenants to Government guidance on cleanliness and hygiene for non-medical locations here: https://www.gov.uk/government/publications/covid-19-decontamination-in-non-healthcare-settings",
+                           "page":  2,
+                           "yPt":  213.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "What to do if your House in Multiple Occupation (HMO) is vacant or has a vacant room to let.",
+                           "page":  2,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The guidance on moving home during the coronavirus (COVID-19) period in England can be found here: https://www.gov.uk/guidance/government-advice-on-home-moving-during-the-coronavirus-covid-19-outbreak",
+                           "page":  2,
+                           "yPt":  298.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "What to do if your House in Multiple Occupation (HMO) needs to be cleaned and decontaminated.",
+                           "page":  2,
+                           "yPt":  345
+                       },
+                       {
+                           "index":  32,
+                           "text":  "You can also find Government guidance on cleaning your home to minimise the risk of infection here:",
+                           "page":  2,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  "https://www.gov.uk/government/publications/covid-19-decontamination-in-non-healthcare-settings",
+                           "page":  2,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "General COVID 19 Information",
+                           "page":  2,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Everyone’s actions help to reduce the transmission of coronavirus in our communities and you may want to share more information with your tenants or just have a read for your own information and safety.",
+                           "page":  2,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Coronavirus outbreak FAQs: what you can and can’t do",
+                           "page":  2,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "https://www.gov.uk/government/publications/coronavirus-outbreak-faqs-what-you-can-and-cant-do",
+                           "page":  2,
+                           "yPt":  492.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Staying Safe Outside Your Home",
+                           "page":  2,
+                           "yPt":  519.4
+                       },
+                       {
+                           "index":  39,
+                           "text":  "https://www.gov.uk/government/publications/staying-safe-outside-your-home/staying-safe-outside-your-home",
+                           "page":  2,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Staying Alert and Safe (Social Distancing) guidance for young people",
+                           "page":  2,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "https://www.gov.uk/government/publications/stay-alert-and-safe-social-distancing-guidance-for-young-people",
+                           "page":  2,
+                           "yPt":  612.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "You can see the full series of Government guidance on coronavirus here: https://www.gov.uk/coronavirus",
+                           "page":  2,
+                           "yPt":  646.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,659 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "page-sizes",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:03:57Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "page-sizes.docx",
+                   "sha256":  "28719a3e26d8e1328c04b2f73204ef82aef0ad0ecce664049ddcf3134ec77d6f",
+                   "bytes":  38003
+               },
+    "oraclePdf":  null,
+    "pageCount":  7,
+    "paragraphCount":  65,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "微软雅黑",
+                          "sizePt":  10.5,
+                          "paragraphs":  62
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  14,
+                          "paragraphs":  3
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "A4 Portrait Section",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  78,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  2,
+                           "text":  "A4 Portrait Section paragraph 01. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  97.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "A4 Portrait Section paragraph 02. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  169.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "A4 Portrait Section paragraph 03. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  241.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "A4 Portrait Section paragraph 04. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  314.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "A4 Portrait Section paragraph 05. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  386.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "A4 Portrait Section paragraph 06. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  458.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "A4 Portrait Section paragraph 07. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  530.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "A4 Portrait Section paragraph 08. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  602.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "A4 Portrait Section paragraph 09. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  674.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "A4 Portrait Section paragraph 10. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "A4 Portrait Section paragraph 11. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  126,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "A4 Portrait Section paragraph 12. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  198.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "A4 Portrait Section paragraph 13. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  270.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "A4 Portrait Section paragraph 14. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  342.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "A4 Portrait Section paragraph 15. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  414.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "A4 Portrait Section paragraph 16. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  486.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "A4 Portrait Section paragraph 17. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  559.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "A4 Portrait Section paragraph 18. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  631.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "A4 Portrait Section paragraph 19. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  703.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "A4 Portrait Section paragraph 20. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "A4 Portrait Section paragraph 21. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  126,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "A4 Portrait Section paragraph 22. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  198.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "A4 Portrait Section paragraph 23. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  270.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "A4 Portrait Section paragraph 24. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  342.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "A4 Portrait Section paragraph 25. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  414.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "A4 Portrait Section paragraph 26. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  486.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "A4 Portrait Section paragraph 27. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  559.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "A4 Portrait Section paragraph 28. Portrait pages use the ISO A4 (210 x 297 mm) paper size. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  3,
+                           "xPt":  57.75,
+                           "yPt":  631.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\f",
+                           "page":  3,
+                           "xPt":  163.9,
+                           "yPt":  672.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "A4 Landscape Section",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  67.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  32,
+                           "text":  "A4 Landscape Section paragraph 01. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  87.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "A4 Landscape Section paragraph 02. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  139.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "A4 Landscape Section paragraph 03. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  190.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "A4 Landscape Section paragraph 04. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  241.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "A4 Landscape Section paragraph 05. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  293.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "A4 Landscape Section paragraph 06. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  344.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "A4 Landscape Section paragraph 07. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  396.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "A4 Landscape Section paragraph 08. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  447.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "A4 Landscape Section paragraph 09. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  4,
+                           "xPt":  57.75,
+                           "yPt":  499.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "A4 Landscape Section paragraph 10. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  5,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "A4 Landscape Section paragraph 11. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  5,
+                           "xPt":  57.75,
+                           "yPt":  105.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "A4 Landscape Section paragraph 12. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  5,
+                           "xPt":  57.75,
+                           "yPt":  156.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "A4 Landscape Section paragraph 13. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  5,
+                           "xPt":  57.75,
+                           "yPt":  208.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "A4 Landscape Section paragraph 14. Landscape pages keep A4 paper but swap its width and height. This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  5,
+                           "xPt":  57.75,
+                           "yPt":  259.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\f",
+                           "page":  5,
+                           "xPt":  442.15,
+                           "yPt":  280.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "US Letter Section",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  67.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  48,
+                           "text":  "US Letter Section paragraph 01. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  87.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "US Letter Section paragraph 02. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  159.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "US Letter Section paragraph 03. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  232.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "US Letter Section paragraph 04. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  304.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "US Letter Section paragraph 05. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  376.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "US Letter Section paragraph 06. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  448.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "US Letter Section paragraph 07. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  520.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "US Letter Section paragraph 08. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  592.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "US Letter Section paragraph 09. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  6,
+                           "xPt":  57.75,
+                           "yPt":  664.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "US Letter Section paragraph 10. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  7,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "US Letter Section paragraph 11. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  7,
+                           "xPt":  57.75,
+                           "yPt":  126,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "US Letter Section paragraph 12. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  7,
+                           "xPt":  57.75,
+                           "yPt":  198.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  60,
+                           "text":  "US Letter Section paragraph 13. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  7,
+                           "xPt":  57.75,
+                           "yPt":  270.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "US Letter Section paragraph 14. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  7,
+                           "xPt":  57.75,
+                           "yPt":  342.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "US Letter Section paragraph 15. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  7,
+                           "xPt":  57.75,
+                           "yPt":  414.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "US Letter Section paragraph 16. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  7,
+                           "xPt":  57.75,
+                           "yPt":  486.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "US Letter Section paragraph 17. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  7,
+                           "xPt":  57.75,
+                           "yPt":  559.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "US Letter Section paragraph 18. The final section switches back to US Letter (8.5 x 11 in). This text repeats so the section has to span several pages and its header and footer have to repeat on every page of it.",
+                           "page":  7,
+                           "xPt":  57.75,
+                           "yPt":  631.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

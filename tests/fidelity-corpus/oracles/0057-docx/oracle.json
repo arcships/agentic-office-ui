@@ -1,0 +1,1827 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0057-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:10:46Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0057-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0057-docx.docx",
+                   "sha256":  "58d6aeba62e24f920677f10273b4935ade73114ca39f0923c7cde9cbe862f9a8",
+                   "bytes":  30575
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  297,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Appendix 1",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Based on the previously agreed forward plan and on the issues arising, the following forward plan is proposed:",
+                           "page":  1,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "\u0007IPB for decision",
+                           "page":  2,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "\u0007IPB for review",
+                           "page":  2,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007HIG ",
+                           "page":  2,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u000723 May 2013",
+                           "page":  2,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007Commercial Pier Wharf",
+                           "page":  2,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "CEME Update",
+                           "page":  2,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Green Deal Delivery/ PDU Business Case",
+                           "page":  2,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "White Hart Triangle Update",
+                           "page":  2,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Quarterly affordable housing update",
+                           "page":  2,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "London City Airport",
+                           "page":  2,
+                           "yPt":  157.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Commercial sector retrofit: large companies - working groups and awards",
+                           "page":  2,
+                           "yPt":  170.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "The Mayor’s Care and Support Specialised Housing Fund (tbc)",
+                           "page":  2,
+                           "yPt":  195
+                       },
+                       {
+                           "index":  20,
+                           "text":  "London Landlord accreditation scheme (tbc)",
+                           "page":  2,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007June 2013",
+                           "page":  2,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007GPF Transport Projects- Stage 2",
+                           "page":  2,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "London City Airport",
+                           "page":  2,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Carry Forward Decision 12-13",
+                           "page":  2,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Help to Buy Delegation",
+                           "page":  2,
+                           "yPt":  308.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Single Property Unit",
+                           "page":  2,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  28,
+                           "text":  "LEP Resourcing Plan",
+                           "page":  2,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "HIG Terms of Reference",
+                           "page":  2,
+                           "yPt":  346.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007Mayoral Commitments- Olympics Theme",
+                           "page":  2,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\u0007A12/Lochnagar Street Crossing",
+                           "page":  2,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Albert Basin and Albert Island",
+                           "page":  2,
+                           "yPt":  258.4
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Thames Barrier Park North",
+                           "page":  2,
+                           "yPt":  271.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "UEL",
+                           "page":  2,
+                           "yPt":  283.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  296.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  308.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u0007July 2013",
+                           "page":  2,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u0007Transport fares",
+                           "page":  2,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "LLDC",
+                           "page":  2,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Mayor’s Small Business Club",
+                           "page":  2,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u0007Youth and mentoring programmes update",
+                           "page":  2,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  45,
+                           "text":  "LWARB programme update",
+                           "page":  2,
+                           "yPt":  396.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Royal docks progress",
+                           "page":  2,
+                           "yPt":  421.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Super connected cities update",
+                           "page":  2,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u0007Quarterly affordable housing update",
+                           "page":  2,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "GLA Asset Strategy",
+                           "page":  2,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u0007August 2013",
+                           "page":  2,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007Business Engagement Campaign Stage 1 and 2",
+                           "page":  2,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Construction Skills",
+                           "page":  2,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007Measuring Jobs ",
+                           "page":  2,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "GLA Asset Strategy",
+                           "page":  2,
+                           "yPt":  484.9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Croydon Regeneration",
+                           "page":  2,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007September 2013",
+                           "page":  2,
+                           "yPt":  523.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Outcome of Scoping Work on Proposals for NYE 2014/17",
+                           "page":  2,
+                           "yPt":  523.15
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  523.15
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  523.15
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  523.15
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007October 2013",
+                           "page":  2,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u0007Culture 14-15",
+                           "page":  2,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Health and Communities 14-15",
+                           "page":  2,
+                           "yPt":  573.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007Sports Update",
+                           "page":  2,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Park and Trees Update",
+                           "page":  2,
+                           "yPt":  573.4
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Quarterly Update on OLF/ MRF",
+                           "page":  2,
+                           "yPt":  598.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Museum of London Update",
+                           "page":  2,
+                           "yPt":  623.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "ESF Update- 6 Monthly",
+                           "page":  2,
+                           "yPt":  648.4
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Project Oracle Update",
+                           "page":  2,
+                           "yPt":  673.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007Quarterly Affordable Housing Update",
+                           "page":  2,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Land Purchase",
+                           "page":  2,
+                           "yPt":  573.4
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007November 2013",
+                           "page":  2,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007Electricity Supply License Update",
+                           "page":  2,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Food Programme 14-15",
+                           "page":  2,
+                           "yPt":  723.75
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  749.25
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Appendix 2",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Update on Central Programme Budget 2013-14",
+                           "page":  3,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.5
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.5
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u0007A central programme budget has been introduced for the first time for 2013-14. Departments have been asked to bid for funds. The pot totals £2.4m.",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  93,
+                           "text":  "The latest position on the central programme budget for 2013-14 is shown in Table 1 immediately below. Table 2 lists each programme which has received approval in principle.",
+                           "page":  3,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  220.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Within the first 6 weeks of the year, three quarters of the Central programme budget have now been approved or are earmarked for approval therefore continued careful consideration needs to be taken to ensure that availability remains for needs which may only become apparent later in the year.",
+                           "page":  3,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  294
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Table 1: Central programme budget 2013-14 – summary",
+                           "page":  3,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  99,
+                           "text":  "In £k",
+                           "page":  3,
+                           "yPt":  338.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u0007Notional directorate limits for 2013-14",
+                           "page":  3,
+                           "yPt":  338.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007Approved as at 7th May",
+                           "page":  3,
+                           "yPt":  338.65
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\u0007In pipeline",
+                           "page":  3,
+                           "yPt":  338.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Remaining 2013-14 amount if approved",
+                           "page":  3,
+                           "yPt":  338.65
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  338.65
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u0007Development \u0026 Enterprise",
+                           "page":  3,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u00071,000",
+                           "page":  3,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  107,
+                           "text":  "\u0007831",
+                           "page":  3,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u0007169",
+                           "page":  3,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u0007Communities \u0026 Intelligence",
+                           "page":  3,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u00071,000",
+                           "page":  3,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "\u0007638",
+                           "page":  3,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  114,
+                           "text":  "\u000780",
+                           "page":  3,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  115,
+                           "text":  "\u0007282",
+                           "page":  3,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007Across all directorates",
+                           "page":  3,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "\u0007400",
+                           "page":  3,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  119,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007295",
+                           "page":  3,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u0007105",
+                           "page":  3,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007Total",
+                           "page":  3,
+                           "yPt":  448.15
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u00072,400",
+                           "page":  3,
+                           "yPt":  448.15
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u00071,469",
+                           "page":  3,
+                           "yPt":  448.15
+                       },
+                       {
+                           "index":  126,
+                           "text":  "\u0007375",
+                           "page":  3,
+                           "yPt":  448.15
+                       },
+                       {
+                           "index":  127,
+                           "text":  "\u0007556",
+                           "page":  3,
+                           "yPt":  448.15
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  448.15
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007\t\t\t\t\t",
+                           "page":  3,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  476.65
+                       },
+                       {
+                           "index":  131,
+                           "text":  "Table 2: Central programme budget 2013-14 – programme details",
+                           "page":  3,
+                           "yPt":  491.25
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  505.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\u00072013-14",
+                           "page":  3,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u00072014-15",
+                           "page":  3,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u00072015-16",
+                           "page":  3,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u0007Projects approved",
+                           "page":  3,
+                           "yPt":  548.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  548.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  548.25
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  548.25
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\u0007D+E",
+                           "page":  3,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  145,
+                           "text":  "\u0007Capital Clean Up",
+                           "page":  3,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  146,
+                           "text":  "\u000740,000",
+                           "page":  3,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u0007MD1123",
+                           "page":  3,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u0007D+E",
+                           "page":  3,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u0007Food Business Waste",
+                           "page":  3,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u000752,000",
+                           "page":  3,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u000747,000",
+                           "page":  3,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u0007MD1149",
+                           "page":  3,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u0007D+E",
+                           "page":  3,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u0007Environment Works programme",
+                           "page":  3,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  160,
+                           "text":  "\u0007404,000",
+                           "page":  3,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  161,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  162,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  163,
+                           "text":  "\u0007MD in drafting",
+                           "page":  3,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  165,
+                           "text":  "\u0007D+E",
+                           "page":  3,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u0007Clean Air Fund",
+                           "page":  3,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u000790,000",
+                           "page":  3,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  169,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u0007D+E",
+                           "page":  3,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  173,
+                           "text":  "\u0007Olympics Legacy Works",
+                           "page":  3,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  174,
+                           "text":  "\u000750,000",
+                           "page":  3,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  175,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  177,
+                           "text":  "\u0007ADD8",
+                           "page":  3,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  179,
+                           "text":  "\u0007D+E",
+                           "page":  3,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  180,
+                           "text":  "\u0007Visa and Immigration activity (staffing)",
+                           "page":  3,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u000765,000",
+                           "page":  3,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  183,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  184,
+                           "text":  "\u0007Through STAF",
+                           "page":  3,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  186,
+                           "text":  "\u0007C+I",
+                           "page":  3,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  187,
+                           "text":  "\u0007SMEWFL",
+                           "page":  3,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u000742,300",
+                           "page":  3,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u000714,100",
+                           "page":  3,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  190,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\u0007DD1056 in circulation",
+                           "page":  3,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  193,
+                           "text":  "\u0007C+I",
+                           "page":  3,
+                           "yPt":  686.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "\u0007Gigs",
+                           "page":  3,
+                           "yPt":  686.65
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u000746,000",
+                           "page":  3,
+                           "yPt":  686.65
+                       },
+                       {
+                           "index":  196,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  686.65
+                       },
+                       {
+                           "index":  197,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  686.65
+                       },
+                       {
+                           "index":  198,
+                           "text":  "\u0007MD1143",
+                           "page":  3,
+                           "yPt":  686.65
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  686.65
+                       },
+                       {
+                           "index":  200,
+                           "text":  "\u0007C+I",
+                           "page":  3,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  201,
+                           "text":  "\u0007Cultural strategy programme",
+                           "page":  3,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  202,
+                           "text":  "\u0007170,000",
+                           "page":  3,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  204,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  205,
+                           "text":  "\u0007ADD2 + MD awaited",
+                           "page":  3,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007C+I",
+                           "page":  3,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007Creative industries",
+                           "page":  3,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u000750,000",
+                           "page":  3,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\u0007MD awaited",
+                           "page":  3,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  214,
+                           "text":  "\u0007C+I",
+                           "page":  3,
+                           "yPt":  741.75
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\u0007Sustainable Development Activity",
+                           "page":  3,
+                           "yPt":  741.75
+                       },
+                       {
+                           "index":  216,
+                           "text":  "\u000748,000",
+                           "page":  3,
+                           "yPt":  741.75
+                       },
+                       {
+                           "index":  217,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  741.75
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  741.75
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\u0007ADD awaited",
+                           "page":  3,
+                           "yPt":  741.75
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  741.75
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u0007C+I",
+                           "page":  3,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u0007Youth Engagement  / Peer Outreach activity",
+                           "page":  3,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\u000740,000",
+                           "page":  3,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  224,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  225,
+                           "text":  "\u0007-",
+                           "page":  3,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  226,
+                           "text":  "\u0007ADD awaited",
+                           "page":  3,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  228,
+                           "text":  "\u0007D+E",
+                           "page":  4,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  229,
+                           "text":  "\u0007Tottenham. The contemporary suburb",
+                           "page":  4,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  230,
+                           "text":  "\u000725,000",
+                           "page":  4,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  231,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  232,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  233,
+                           "text":  "\u0007ADD1 in circulation",
+                           "page":  4,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  235,
+                           "text":  "\u0007D+E",
+                           "page":  4,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  236,
+                           "text":  "\u0007Old Street Engagement Work",
+                           "page":  4,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u000780,000",
+                           "page":  4,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  238,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  239,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u0007DD1055",
+                           "page":  4,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  242,
+                           "text":  "\u0007C+I",
+                           "page":  4,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  243,
+                           "text":  "\u0007Equalities and stakeholders engagement",
+                           "page":  4,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u000713,500",
+                           "page":  4,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  247,
+                           "text":  "\u0007ADD10",
+                           "page":  4,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  249,
+                           "text":  "\u0007D+E",
+                           "page":  4,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  250,
+                           "text":  "\u0007London Festival of Architecture and NLA",
+                           "page":  4,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  251,
+                           "text":  "\u000725,000",
+                           "page":  4,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  253,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  254,
+                           "text":  "\u0007ADD11 in drafting",
+                           "page":  4,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  256,
+                           "text":  "\u0007C+I",
+                           "page":  4,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  257,
+                           "text":  "\u0007Education and Youth programme",
+                           "page":  4,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  258,
+                           "text":  "\u0007232,000",
+                           "page":  4,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  259,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  260,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  261,
+                           "text":  "\u0007DD1037 awaited",
+                           "page":  4,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  263,
+                           "text":  "\u0007C+I",
+                           "page":  4,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  264,
+                           "text":  "\u0007Health Team programme",
+                           "page":  4,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  265,
+                           "text":  "\u000740,000",
+                           "page":  4,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  268,
+                           "text":  "\u0007ADD awaited",
+                           "page":  4,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  270,
+                           "text":  "\u0007Sub-total",
+                           "page":  4,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  271,
+                           "text":  "\u00071,512,800",
+                           "page":  4,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  272,
+                           "text":  "\u000761,100",
+                           "page":  4,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  276,
+                           "text":  "\u0007Projects in pipeline",
+                           "page":  4,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  278,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\u0007Free Schools",
+                           "page":  4,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  280,
+                           "text":  "\u000780,000",
+                           "page":  4,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  281,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  282,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  285,
+                           "text":  "\u0007RODMA Victoria Docks",
+                           "page":  4,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  286,
+                           "text":  "\u0007295,000",
+                           "page":  4,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  287,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  288,
+                           "text":  "\u0007-",
+                           "page":  4,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  291,
+                           "text":  "\u0007Sub-total",
+                           "page":  4,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  292,
+                           "text":  "\u0007375,000",
+                           "page":  4,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  293,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  294,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  295,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  296,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  297,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  279.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

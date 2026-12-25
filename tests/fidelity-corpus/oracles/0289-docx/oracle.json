@@ -1,0 +1,321 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0289-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:24Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0289-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0289-docx.docx",
+                   "sha256":  "6edd00778bacfd58b64ba05e739e1b63a3b4092e8c388f21a37f100a1a5aa8f3",
+                   "bytes":  24115
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  46,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Note of the ",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Job Evaluation- Operational Steering Group",
+                           "page":  1,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  3,
+                           "text":  "27th June at 11am ",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "In attendance: ",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Alan Taylor\t\tJob Evaluation Manager",
+                           "page":  1,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Rosie Docherty\tJob Evaluation Independent Technical Advisor",
+                           "page":  1,
+                           "yPt":  202.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Lynn Norwood \tChief Executives",
+                           "page":  1,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Julia McCreadie  \tDevelopment and Regeneration Services",
+                           "page":  1,
+                           "yPt":  229.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "David McClelland\tEducation",
+                           "page":  1,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Jan Buchanan\tGlasgow Life (Chair)",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Moira Carrigan\tFinancial Services",
+                           "page":  1,
+                           "yPt":  271.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Andy Waddell \tNeighbourhoods and Sustainability ",
+                           "page":  1,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Jackie Kerr\t\tSocial Work / HSCP",
+                           "page":  1,
+                           "yPt":  298.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Brian Smith\t\tUnison",
+                           "page":  1,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Mandy McDowall\tUnison",
+                           "page":  1,
+                           "yPt":  326.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Mary Dawson\tUnison",
+                           "page":  1,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Sylvia Haughey\tUnison",
+                           "page":  1,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Rhea Wolfson\tGMB",
+                           "page":  1,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Geraldine Agbour\tGMB",
+                           "page":  1,
+                           "yPt":  381.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Wendy Dunsmore\tUnite",
+                           "page":  1,
+                           "yPt":  395.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Naghat Ahmed\tProject Manager",
+                           "page":  1,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  423
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Apologies: ",
+                           "page":  1,
+                           "yPt":  451.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Janice Timoney \tFinancial Services",
+                           "page":  1,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Eddie Cassidy \tUnite",
+                           "page":  1,
+                           "yPt":  495
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Julie Emley\t\tJob Evaluation Support Manager ",
+                           "page":  1,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "  \t\t",
+                           "page":  1,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  536.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Welcome and Introductions – Lynn Norwood welcomed everyone to the inaugural meeting of the Operational Steering Group (OSG). Members were asked to give a brief introduction to the group.  ",
+                           "page":  1,
+                           "yPt":  559.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  603.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Job Evaluation - Independent Technical Adviser - Rosie Docherty –Lynn Norwood introduced Rosie Docherty to the OSG and Rosie gave an overview of her background and the support she is providing the Job Evaluation Team. Lynn Norwood also advised the group that Rosie Docherty will attend the OSG until the group are fully established and will then be able to attend the OSG as and when required.\u000b",
+                           "page":  1,
+                           "yPt":  618.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Chair of OSG – Lynn Norwood advised the OSG that they would be required to nominate a member to Chair the OSG. Following a short discussion, it was agreed that four nominees from the membership of the OSG would chair the OSG on a rotating basis over the duration of the group. Nominees are, Jan Buchanan, Director of Finance and Corporate services, Glasgow Life, Julia McCreadie, Head of Catering and Facilities Management, Development and Regeneration Services, Jackie Kerr, assistant Chief Officer, Social Work/ HSCP and Janice Timoney, head of Customer and Business, Financial Services.  Jan Buchanan will chair the next meeting of the OSG and a schedule will be compiled to reflect the rotating chair arrangement. ",
+                           "page":  1,
+                           "yPt":  723
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  176.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Terms of Reference – Naghat Ahmed presented the draft Job Evaluation Operational Steering Group Terms of Reference. Following a brief discussion, Naghat Ahmed agreed to make a number of small amendments to the draft paper, which will be the final Job Evaluation Operational Steering Group Terms of Reference which will be tabled for the next OSG meeting. ",
+                           "page":  2,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Job Evaluation (JE) Project Plan – Naghat Ahmed presented the draft Job Evaluation Project Plan to the OSG and gave the group a general overview of how the plan will assist the OSG in determining the progress of the Job Evaluation project. As part of the governance arrangements, Naghat Ahmed will provide an updated project plan to the OSG in advance of each meeting. ",
+                           "page":  2,
+                           "yPt":  280.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Methodology/Approach to JE categorisation – Alan Taylor, Job Evaluation Manager presented a report to the OSG in relation to the Benchmarking Methodology to be used by the Job Evaluation Team. Following a brief discussion, whilst the OSG was happy to endorse the proposed methodology, the OSG have specifically requested that each table containing a specific grade, highlights up to five positions that have the highest number of post holders that could be considered in the determination of the benchmark position(s). Alan Taylor will present the refined data to the OSG at the next meeting.  ",
+                           "page":  2,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  506.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "SJC Awareness Overview Training – Lynn Norwood advised that SJC Job Evaluation Awareness Training has been organised for all members of the OSG for Wednesday 17 July 2019, between 9.30am to 12.30pm, in Room 2.23, City Chambers, East Building. Lynn Norwood also intimated that there was a limited number of places available for members of the OSG, or indeed the newly nominated OSG Chair(s) to attend the SJC Job Analyst Training on the 4 and 5 July 2019 at Eastgate.   ",
+                           "page":  2,
+                           "yPt":  521.25
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "AOCB",
+                           "page":  2,
+                           "yPt":  640.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Date of next meeting – Thursday 11 July 2019 at 2pm, City Chambers, Committee Corridor.",
+                           "page":  2,
+                           "yPt":  655.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "A schedule of meetings and submission dates will be provided at the next OSG meeting.",
+                           "page":  2,
+                           "yPt":  685.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Any items for the next OSG should be submitted in line with the schedule of meetings.  ",
+                           "page":  2,
+                           "yPt":  716.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  755.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

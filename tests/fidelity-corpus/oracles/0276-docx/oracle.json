@@ -1,0 +1,267 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0276-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:41Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0276-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0276-docx.docx",
+                   "sha256":  "1af4729cf4fd7df9747cbde32e339b4736d3e5f9760b4a7ea9b06e29ec6d7d7f",
+                   "bytes":  13618
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  37,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to Primary Fires (Commercial Buildings) within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  122.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  135.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "I am wondering whether you are able to supply me with some data for my review. I am looking for the following information for all Primary Fires involving Commercial Buildings Only that your Fire Service has attended over the last ten years or so:",
+                           "page":  1,
+                           "yPt":  147.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  186
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Incident Number",
+                           "page":  1,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Date Of Call",
+                           "page":  1,
+                           "yPt":  211.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Time Of Call",
+                           "page":  1,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Address Of Fire",
+                           "page":  1,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Postcode Of Fire",
+                           "page":  1,
+                           "yPt":  249
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Easting",
+                           "page":  1,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Northing",
+                           "page":  1,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Property Type",
+                           "page":  1,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "First Pump Arriving Attendance Time",
+                           "page":  1,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Second Pump Arriving Attendance Time",
+                           "page":  1,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Number Of Pumps Attending",
+                           "page":  1,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Length Of Fire Brigade Attendance",
+                           "page":  1,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Time Fire Started",
+                           "page":  1,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Time Fire Put Out",
+                           "page":  1,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Fire Alarms?",
+                           "page":  1,
+                           "yPt":  375.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Sprinklers?",
+                           "page":  1,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Floor Area Damaged",
+                           "page":  1,
+                           "yPt":  400.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Main Cause Of Ignition",
+                           "page":  1,
+                           "yPt":  413.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Are you able to provide me with this data under a “Freedom Of Information Request”?",
+                           "page":  1,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  451.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  476.65
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The response is:   ",
+                           "page":  1,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (“the Act”).  As it happens, you don’t need to use the Act to access these details are they are reasonable access to you through our online portal at:",
+                           "page":  1,
+                           "yPt":  514.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "https://data-humbersidefrs.opendata.arcgis.com/",
+                           "page":  1,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  666.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

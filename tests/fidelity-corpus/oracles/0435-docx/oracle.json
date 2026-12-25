@@ -1,0 +1,1791 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0435-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:21Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0435-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0435-docx.docx",
+                   "sha256":  "709220dcaae82cd62f28b42a6465b4a0a8a765b755e009e0d56f1ccc1fa57e0b",
+                   "bytes":  171515
+               },
+    "oraclePdf":  null,
+    "pageCount":  17,
+    "paragraphCount":  291,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  147.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  186
+                       },
+                       {
+                           "index":  5,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  405.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  439.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Building together for a strong future: ",
+                           "page":  1,
+                           "yPt":  474
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Stoke-on-Trent Housing Strategy 2016 - 2021",
+                           "page":  1,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "DRAFT",
+                           "page":  1,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "July 2016  ",
+                           "page":  1,
+                           "yPt":  582.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  627.4
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  649.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  694.9
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  717.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  739.9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  117
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Building together for a strong future: ",
+                           "page":  2,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Stoke-on-Trent Housing Strategy",
+                           "page":  2,
+                           "yPt":  190.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "DRAFT ",
+                           "page":  2,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  272.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "The City of Stoke-on-Trent-is a city on the move. ",
+                           "page":  2,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "It is rediscovering and reframing those things that have made it great in the past – in particular its world-renowned ceramics industry. It is planning on making much more of its unique features and natural assets. It is exploiting its geography – between north and south – and its regional and national connectivity. It is growing as a place of learning with Staffordshire University concentrating its facilities in the city centre. And it is embracing new opportunities to expand its economy and generate thousands of new jobs, giving the City momentum to become a critical economic driver for Staffordshire and Cheshire. ",
+                           "page":  2,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "The City Council is looking at itself as a facilitator of change.  It is becoming more commercial in its outlook and improving its governance and efficiency. With the support of its  residents the Council will make this happen, staying true to the city’s motto Vis Unita Fortior, which translates as: Stronger Together. ",
+                           "page":  2,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  29,
+                           "text":  "To make Stoke-on-Trent a place where people actively choose to live and work, we are looking carefully at what needs to happen in our housing and residential areas. We are looking at all the accommodation available within the city – its size, design, location, quality and attractiveness – and its ability to meet the aspirations and needs of both Stoke-on-Trent residents and new residents who may be attracted to live and work in the city. Our overall aim is to enhance the ‘housing offer’ alongside other improvements so that people can find a home they want in a place they like and will build a life in our city. ",
+                           "page":  2,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "We believe Stoke-on-Trent has a lot to offer people and that it can enhance this offer further. This powerful blend of action will bring energy and interest and, in time, will make Stoke-on-Trent a thriving and modern core\u0002 UK City. It will be a great place to live where people can fulfil their potential, businesses can thrive, and more vulnerable citizens can live happily\u0002. ",
+                           "page":  2,
+                           "yPt":  602.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Contents",
+                           "page":  3,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "1.\tA city for living in\t4",
+                           "page":  3,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "2.\tA home for every stage of life\t5",
+                           "page":  3,
+                           "yPt":  147
+                       },
+                       {
+                           "index":  36,
+                           "text":  "3.\tMaking development viable\t8",
+                           "page":  3,
+                           "yPt":  170.25
+                       },
+                       {
+                           "index":  37,
+                           "text":  "4.\tA focus on people\t11",
+                           "page":  3,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "5.\tLocality Plans\t15",
+                           "page":  3,
+                           "yPt":  217.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Appendix 1: Evidence-base underpinning this strategy\t15",
+                           "page":  3,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Appendix 2: Summary of anticipated impact of relevant sections of Housing and Planning Act 2016\t15",
+                           "page":  3,
+                           "yPt":  264
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Appendix 3: Evidence underpinning locality plans\t15",
+                           "page":  3,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  352.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  374.65
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\f",
+                           "page":  3,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "A city for living in ",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Stoke-on-Trent has an abundance of assets – physical such as green spaces and cultural such as our heritage in fine porcelain. We are going to employ and enhance them to make a much more liveable city. Here’s a flavour of what we’re doing. ",
+                           "page":  4,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Green Stoke-on-Trent: a system of healthy green transport corridors throughout the city ",
+                           "page":  4,
+                           "yPt":  150
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Stoke-on-Trent is one of the greenest cities in the UK. This abundance of parks and green spaces is appreciated by Stoke-on-Trent’s citizens who come out in force to help maintain and improve them. It also has many canals, rivers and brooks that flow through several of Stoke-on-Trent’s towns, criss-crossing the city. Stoke-on-Trent is a perfect size for people who like to get around by bicycle, scooter and even on foot. ",
+                           "page":  4,
+                           "yPt":  176.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Stoke-on-Trent has an extensive network of green transport routes through parks and along waterways, connecting popular places with each other for use by cyclists, walkers and buggy-users. This inspired the CycleStoke  programme that ran from 2008-11 file:///C:/Users/Merron/Downloads/CycleStokeend_of_programme_report_final.pdf  . We intend to enhance further these transport routes to make it easy to get around using healthy modes of transport.",
+                           "page":  4,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  337.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Connected Stoke-on-Trent: quick and easy access to just about everywhere",
+                           "page":  4,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Stoke-on-Trent is already well-connected by Intercity rail links to London, Manchester, Birmingham, Wolverhampton, Stafford and to Lichfield and Burton by road. It is just 45 minutes to Manchester Airport and less than 30 minutes to the Peak District and Alton Towers.",
+                           "page":  4,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "The planned High Speed (HS2) station in Crewe will enhance this connectivity further. The accompanying housing and transport development planned for the ‘corridor’ linking Stoke-on-Trent to Crewe will provide more residential opportunities for those who need national connectivity. ",
+                           "page":  4,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  485.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Unique history and heritage: a stage for creative industries and alternative cultural experiences",
+                           "page":  4,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Stoke-on-Trent has many attractive industrial buildings from many eras, the canal network, and other unique features associated with potteries. We will retain and renovate, and build sensitively around them to maximise peoples enjoyment of an urban landscape that is truly unique. We have already embarked on developing new aesthetically pleasing homes and converted warehouse residences. With our partners we intend to continue developing the Spode factory and other sites. ",
+                           "page":  4,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  606.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Alongside new homes, new infrastructure is coming to support the creative industries; artist studios, low-cost workspace, co-working possibilities, exhibition spaces – all at a fraction of the cost of similar spaces in London, yet accessible for artists who want to build their profile in the capital. The spaces we design will have a strong artistic/cultural theme, reinforcing Stoke-on-Trent’s reputation as a nationally significant creative hub. We are proud to have been a location of choice for the BBC’s Great pottery throwdown: http://www.bbc.co.uk/programmes/b06nwm7b.We will build on this, going from strength to strength. Stoke-on-Trent will become a setting of choice for high profile and innovative theatre productions, concerts, independent cinema, photography and food experiences. Our bid for the European City of Culture shows our level of ambition\u0002.  ",
+                           "page":  4,
+                           "yPt":  619.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  99
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Outstanding countryside: for all to enjoy",
+                           "page":  5,
+                           "yPt":  112.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  125.65
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Stoke-on-Trent is close to some very attractive countryside that draws walkers, cyclists, sailors and other outdoor enthusiasts from miles around. Yes, sailors!",
+                           "page":  5,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  "The Staffordshire Moorlands has stunning gritstone outcrops – The Roaches, Coombe Hill, Cheeks Hill and Axe Edge Moor – as well as Rudyard Lake\u0002, Churnet Valley also known as ‘The Rhineland of Staffordshire’ and some unique features such as the Churnet Valley Railway. Not much further afield is the Peak District with a great many walks, bike rides, beautiful scenery and visitor attractions. And for those who prefer staying closer to the city, there is Park Hall, a national nature reserve and geological special interest site with woodlands, heathland, ponds to enjoy.",
+                           "page":  5,
+                           "yPt":  179.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  72,
+                           "text":  "A centre of excellence for sport",
+                           "page":  5,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  300.4
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Stoke-on-Trent has been awarded the prestigious status of European City of Sport 2016. Inspired by the cycling and football heroes Stoke-on-Trent produced, this accolade has increased the commitment of the city to providing high level sporting opportunities, including cycling and running events as well as table tennis, gymnastics and darts. For people of any age, Stoke-on-Trent is a place to excel in sport.",
+                           "page":  5,
+                           "yPt":  313.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Affordable Stoke-on-Trent: some of the most affordable housing in the country ",
+                           "page":  5,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "In most places, getting a foot on the property ladder has become a pipe dream for many young and not-so-young people as house prices have risen faster than incomes. Stoke-on-Trent bucks this trend. The relative affordability of the housing here – 2-bed terraces valued at £75k – is in stark contrast to many of the surrounding areas and as the economy strengthens and incomes rise the affordability will improve further. We are committed to helping young people access a mortgage without having to draw on the bank of Mum and Dad, which means there are great opportunities for those who don’t see themselves as ‘Generation Rent’. ",
+                           "page":  5,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  515.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  528.4
+                       },
+                       {
+                           "index":  81,
+                           "text":  "A home for every stage of life ",
+                           "page":  5,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Stoke-on-Trent’s population is growing steadily and will grow over the next 20-25 years, meaning more new households who will need accommodation. So across the City:",
+                           "page":  5,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Recent growth has been mainly due to births, international migration, students coming to study and people living longer. Expansion of the universities and NHS teaching hospital will drive further increases in the number of students and the older population is also expected to grow significantly.  ",
+                           "page":  5,
+                           "yPt":  604.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Stoke-on-Trent does not typically attract new graduates emerging from other universities, nor retain young people who graduate locally, due to a shortage of both employment and housing opportunities",
+                           "page":  5,
+                           "yPt":  665.25
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Young economically active people can’t always get access to a mortgage to buy their first home due to complexities around lending criteria and affordability (although some could afford to service a loan if they were able to access one). Some choose to rent privately in the long-term while others are saving for a deposit and hoping that they will at some point be able to buy their own home. ",
+                           "page":  6,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Economically active people who can afford to tend to move out of the City; we believe this is partly because there are too few homes that meet their aspirations. ",
+                           "page":  6,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "A significant number of people who work in the City stay in hotels during the week, returning home for weekends.",
+                           "page":  6,
+                           "yPt":  174.75
+                       },
+                       {
+                           "index":  88,
+                           "text":  "There are probably already sufficient affordable homes for rent. However, changes in welfare entitlement has increased the demand for 1 and 2 bedroom homes in the social housing sector.",
+                           "page":  6,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  89,
+                           "text":  "[See Appendix 1 - full statistics to be supplied in final doc]  ",
+                           "page":  6,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Stoke-on-Trent has more than enough of some types of dwelling and an insufficient number of others. Compared to neighbouring areas and the national average, it has: ",
+                           "page":  6,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  91,
+                           "text":  "more semi-detached homes and pre-1919 terraces and fewer larger detached homes and flats ",
+                           "page":  6,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  92,
+                           "text":  "more than average 2 and 3 bedroom dwellings and insufficient 4 and 5 bedroom dwellings",
+                           "page":  6,
+                           "yPt":  330.75
+                       },
+                       {
+                           "index":  93,
+                           "text":  "significantly more social rented homes (also more than the regional average)",
+                           "page":  6,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  "insufficient good quality private renting options for temporary and permanent renters ",
+                           "page":  6,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  95,
+                           "text":  "below average but improving conditions in private housing (both rented and owned). ",
+                           "page":  6,
+                           "yPt":  376.15
+                       },
+                       {
+                           "index":  96,
+                           "text":  "81% of all dwellings are valued within Council Tax Bands A and B (the lowest bands) compared to 44% of dwellings nationally. ",
+                           "page":  6,
+                           "yPt":  399
+                       },
+                       {
+                           "index":  97,
+                           "text":  "What this imbalance means is that as households evolve, from a single person to a couple, a young then growing family or even ‘empty nesters’, they can’t always find the sort of home they want. ",
+                           "page":  6,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Over the next few years, we want the balance of housing in the city to change, so that there are enough homes of different types, sizes and quality for people at all stages in their lives to aspire to. We consider it to be critical to Stoke-on-Trent’s economic future to increase the number of larger homes in attractive environments so that people who make up the skilled workforce, and who can support economic growth, are not compelled to look outside the city for a suitable home. Doing this should support a higher wage economy, enabling wealth to spread to more people, which will in time enable more people to afford to buy a home. This strategy sets out how this will be done. ",
+                           "page":  6,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Stoke-on-Trent’s private rented sector has grown in size over the past 15 years but the quality has not kept pace so the sector is currently detracting from our vision for a thriving city. We want to increase the stakes and we will do this by both increasing the quantity of new good quality homes and compelling private landlords to raise their game. We want a sector where both the homes and the residential environments are up to scratch; better homes, better managed, better maintained.",
+                           "page":  6,
+                           "yPt":  611.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "While there are probably sufficient affordable (social rented) homes already, they are not always of a type or quality to meet modern expectations. We anticipate the numbers of council homes reducing over the coming years, due to (1) Right to Buy sales and (2) forced sales of higher value council homes (see Housing and Planning Act 2016). We intend to provide some new social homes to replace those that are sold and to improve the balance and quality in particular locations. In doing so, we aim to be more flexible than in the past, so that the supply can adapt as the housing market and demand for homes changes. For example, we could provide time-limited affordable housing that could be sold on the open market after, say, 5 or 10 years, if the housing market dynamics support this course of action.  ",
+                           "page":  6,
+                           "yPt":  705.4
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "We have identified five stages of life, each of which brings with it different needs and aspirations for housing: students, young people, people who want to settle down, maturing families, older people. We are focused on making sure there are suitable homes and support available for people in all these life stages. ",
+                           "page":  7,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Students studying at the university: The university campus and teaching facilities in Stafford are closing in the summer of 2016 and relocating to Stoke-on-Trent. This will increase the requirement for more student accommodation. It will also increase the number of new graduates emerging with qualifications who could be persuaded to stay on and eventually settle in the city. We:",
+                           "page":  7,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  106,
+                           "text":  "will work with the University on projections for the student population and what this means for accommodation requirements. We will also encourage and support the University to adopt an accreditation system specifically for students choosing to rent privately ",
+                           "page":  7,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  107,
+                           "text":  "are looking for some new student accommodation in line with those projections",
+                           "page":  7,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Young people: We want all young people to have routes to independence and to choose to stay living in Stoke-on-Trent, including those going through the apprenticeship route to learn a trade or profession within a company, new graduates emerging from the university and those leaving the care system. We are looking:",
+                           "page":  7,
+                           "yPt":  370.15
+                       },
+                       {
+                           "index":  109,
+                           "text":  "for new studios and flats for rent on the private market",
+                           "page":  7,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  110,
+                           "text":  "to widen the choice through innovative options such as co-living, where young people live ‘independently together’ having their own private space as well as shared facilities https://www.thecollective.co.uk/coliving/old-oak ",
+                           "page":  7,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  111,
+                           "text":  "to offer a scheme that would incentivise 20-32 year olds to purchase an existing dwelling in Stoke-on-Trent. This could be a rent to purchase product that provides an incentive for every year the individual remains renting a home in Stoke-on-Trent (with an upper limit) and could only be cashed in towards a deposit for a mortgage to purchase a home in the City. This would be a means of enabling young people to build a deposit to access a mortgage and purchase a reasonably priced home in Stoke-on-Trent. ",
+                           "page":  7,
+                           "yPt":  508.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "to upgrade the quality of private rented housing available in the city and to increase the range available ",
+                           "page":  7,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "build some 1 bed council homes to let social homes on short-term tenancies, typically 2 or 5 years",
+                           "page":  7,
+                           "yPt":  636.75
+                       },
+                       {
+                           "index":  114,
+                           "text":  "for ideas from partners how best to support our more vulnerable 16-25 year olds to find their own routes to independence in a safe environment – those for whom mainstream adult housing options are not the answer. We know there are successful models of supported accommodation that support young care leavers and others to develop life skills and to grow and mature in their own way\u0002 and we are looking to learn from them and make sure these routes are available within Stoke-on-Trent. ",
+                           "page":  7,
+                           "yPt":  672.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "People wanting to settle down: We want people – individuals and young families – to be able to find a home of choice to settle down in Stoke-on-Trent, that they can afford to buy or rent. We are looking:",
+                           "page":  8,
+                           "yPt":  108
+                       },
+                       {
+                           "index":  116,
+                           "text":  "for some additional new, high quality 2 and 3 bed homes for sale, shared ownership and market, and mainly 2 bed affordable/social rent (due to spare room housing benefit limits)",
+                           "page":  8,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  117,
+                           "text":  "to offer deals and mortgages to people who want to buy a poor quality dwelling in a regeneration area at a low price and refurbish it to a high standard",
+                           "page":  8,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "to offer ‘access’ products to help unlock mortgage finance to enable those who want to buy a home for the first time to do so ",
+                           "page":  8,
+                           "yPt":  231.75
+                       },
+                       {
+                           "index":  119,
+                           "text":  "to upgrade the quality and quantity of private rented housing available in the city, so that it becomes a tenure of choice for those who want to rent in the long-term",
+                           "page":  8,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  120,
+                           "text":  "to offer self-build options for those who want to off-set the cost of labour by participating in building their own home.",
+                           "page":  8,
+                           "yPt":  303.75
+                       },
+                       {
+                           "index":  121,
+                           "text":  "Identify the potential demand for different models of community housing such as through a Community Land Trust or cooperative model, with a view to making these options happen if the demand is there   ",
+                           "page":  8,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Maturing families: We want maturing families to be able to find a place they want to live in Stoke-on-Trent as their families grow in size and age. We are looking:",
+                           "page":  8,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  123,
+                           "text":  "for new 3, 4 and 5 bed homes in attractive locations in Stoke-on-Trent, with adequate parking facilities and not too far from good secondary schools and bus routes",
+                           "page":  8,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  124,
+                           "text":  "offer products that help to make mortgages for second-time movers affordable ",
+                           "page":  8,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  125,
+                           "text":  "to offer custom-build options for 4 and 5 bedroom homes for those who want to take charge of developing a home in a location they want to live in.    ",
+                           "page":  8,
+                           "yPt":  485.25
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Older people: The number of older people is set to increase – particularly those in the over 79+ age group; this includes those with a physical and/or mental frailty as well as other long term health conditions. There is a need for better designed homes which are flexible enough to support the changing needs of people as they age. We are looking:",
+                           "page":  8,
+                           "yPt":  521.25
+                       },
+                       {
+                           "index":  127,
+                           "text":  "To increase the supply of supported housing – available to rent, buy and for shared-ownership – that are suitable for the needs of older people, incorporating dementia-friendly design, decoration and fittings for example. ",
+                           "page":  8,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  630.75
+                       },
+                       {
+                           "index":  129,
+                           "text":  "To help older people to maintain their homes including providing adaptations including making space for mobility scooters, for example, to support them to maintain their independence and remain in their homes for longer. ",
+                           "page":  8,
+                           "yPt":  645.4
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  688.9
+                       },
+                       {
+                           "index":  131,
+                           "text":  "To provide more accessible and clearer information and raise awareness about housing options and allocations criteria relating to age specific accommodation eg. retirement/ extra care and the availability of home loan and equity release schemes. ",
+                           "page":  9,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  115.5
+                       },
+                       {
+                           "index":  133,
+                           "text":  "To provide financial advice and practical support to assist older people in the public and private sector to move to more suitable accommodation. ",
+                           "page":  9,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  136,
+                           "text":  "Making development viable",
+                           "page":  9,
+                           "yPt":  187.9
+                       },
+                       {
+                           "index":  137,
+                           "text":  "Wanting new homes to be built is one thing, making the investment worthwhile for developers is another. We know that the level of new house-building in the City has been at a low ebb since around 2001 but that is now changing. In 2014/15, the number of homes built was 65% higher than the average for the previous six years and there are other signs too that the market conditions had been improving. ",
+                           "page":  9,
+                           "yPt":  214.5
+                       },
+                       {
+                           "index":  138,
+                           "text":  "We see Stoke-on-Trent’s relatively low house prices as largely positive. In a City that is changing for the better, low house prices can be an attractive draw for people who may not be able afford an equivalent home elsewhere. It can help to stimulate demand which leads to more buoyant house prices over time. But we also know that, in the short and medium term, low prices can make investment in new housing development unviable. ",
+                           "page":  9,
+                           "yPt":  294.75
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Other aspects of Stoke-on-Trent’s current housing market are limiting the ability for the City to move on, and we appreciate that this also has an impact on investor confidence. The high prevalence of pre-1919 on-street terraces, built to support Stoke-on-Trent’s past economic structure, was partly addressed through the RENEW programme\u0002, but we know that more need to be done in certain localities to meet 21st century expectations and aspirations. ",
+                           "page":  9,
+                           "yPt":  375.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "We understand this and we are taking both a positive and proactive approach to planning applications and working with developers - to make sure the planning system is not constraining the right sort of development in the right location - and a flexible approach to individual sites, anticipating the changes in the Housing and Planning Act. We are also taking direct action to make sure developers get a viable return on their investment in Stoke-on-Trent. ",
+                           "page":  9,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  141,
+                           "text":  "We are also intending to establish a Local Housing Company, enabling the Council to take a direct and flexible role in house building (including in partnership with private developers and housing associations). We plan to build high quality private rented accommodation in particular locations through the company as well as other types of housing to fill gaps in the market. ",
+                           "page":  9,
+                           "yPt":  536.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Other, specific actions we are taking include: ",
+                           "page":  9,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Land price: We want to make sure that the places where we want development to happen are also viable and attractive from a development point of view. We will:",
+                           "page":  9,
+                           "yPt":  625.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  652.5
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Package strategic sites – linking good quality viable sites with more challenging onces – to bring sites forward through a single developer",
+                           "page":  9,
+                           "yPt":  666
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  148,
+                           "text":  "Maximise government funding to support site assembly ",
+                           "page":  10,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  85.5
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Invest in site remediation, where appropriate, in partnership with SSEP ",
+                           "page":  10,
+                           "yPt":  99
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  112.15
+                       },
+                       {
+                           "index":  152,
+                           "text":  "Flex planning obligations and accelerate planning permissions of strategically targeted sites.",
+                           "page":  10,
+                           "yPt":  125.65
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  154,
+                           "text":  "Developer cash-flow: We want to make sure that developers feel free to develop rapidly, unconstrained by concerns around sales. We will:",
+                           "page":  10,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  192.75
+                       },
+                       {
+                           "index":  156,
+                           "text":  "Defer payment on sale of council land for housing until completion of schemes / sale of homes",
+                           "page":  10,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  158,
+                           "text":  "Agree a land sale price based on the actual sale price of homes ",
+                           "page":  10,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  160,
+                           "text":  "Support negotiation of deals between private developers and housing associations on purchase of the s106, affordable element up front",
+                           "page":  10,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  300.4
+                       },
+                       {
+                           "index":  162,
+                           "text":  "Providing direct funding for schemes to support infrastructure or build costs we identify that would help to bring the site forward ",
+                           "page":  10,
+                           "yPt":  313.9
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  340.5
+                       },
+                       {
+                           "index":  164,
+                           "text":  "Increasing certainty: We appreciate that uncertainty can make things difficult for developers, so we will increase certainty through a range of options. We will:",
+                           "page":  10,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  166,
+                           "text":  "Consider deals for buying homes developers build in more marginal areas where homes may or may not sell readily ",
+                           "page":  10,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  168,
+                           "text":  "Consider forming joint ventures with individual developers to share risk and future profit ",
+                           "page":  10,
+                           "yPt":  434.65
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  448.15
+                       },
+                       {
+                           "index":  170,
+                           "text":  "Support partnerships between private developers and Registered Providers through which any required affordable housing can be delivered",
+                           "page":  10,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  172,
+                           "text":  "Consider establishing a fund that can be drawn in a flexible way to improve viability eg. through accepting commuted sums where appropriate, and/or making a charge for smaller sites with higher value housing and reinvesting those sums in in key regeneration sites",
+                           "page":  10,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "Consider borrowing money from the Public Works Loans Board (PWLB) to on-lend to social landlords at interest rates benchmarked and deals priced against the PWLB rate, to provide mixed tenure housing in the borough. ",
+                           "page":  10,
+                           "yPt":  568.9
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  609
+                       },
+                       {
+                           "index":  176,
+                           "text":  "Bolster demand: The demand for new homes is largely tied up with accessibility of mortgage finance and we appreciate that stringent affordability tests get in the way these days. We will:",
+                           "page":  10,
+                           "yPt":  622.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  649.5
+                       },
+                       {
+                           "index":  178,
+                           "text":  "Support take up of the government’s Starter Home and Help to Buy Schemes",
+                           "page":  10,
+                           "yPt":  663
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  676.15
+                       },
+                       {
+                           "index":  180,
+                           "text":  "Provide shared ownership homes for those who can only borrow smaller amounts",
+                           "page":  10,
+                           "yPt":  689.65
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  182,
+                           "text":  "Provide mortgages in selective cases (eg. self-build)",
+                           "page":  10,
+                           "yPt":  716.65
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  730.15
+                       },
+                       {
+                           "index":  184,
+                           "text":  "Provide loans for deposits  ",
+                           "page":  10,
+                           "yPt":  743.25
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Renewing and improving housing markets: In some localities, direct action is required to upgrade the quality of existing homes, management practices and neighbourhoods. We will:",
+                           "page":  11,
+                           "yPt":  85.5
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  112.15
+                       },
+                       {
+                           "index":  188,
+                           "text":  "Target some council-managed localities with programmes for improving both the dwellings and the residential environments ",
+                           "page":  11,
+                           "yPt":  125.65
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  190,
+                           "text":  "Consider expanding our ‘homes for £1 + refurbishment’ offer to bring new investment and energy into some localities",
+                           "page":  11,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  192.75
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Consider selective demolition-and-rebuilding programmes – at a low scale – where this is considered the best solution to rebalancing the housing offer",
+                           "page":  11,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  194,
+                           "text":  "Continue dealing with empty homes, moving quickly on those that residents want to prioritise and which have been empty for more than 6 months ",
+                           "page":  11,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Consider extending our Selective Licensing Scheme to other areas to drive up standards in the private rented sector",
+                           "page":  11,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  313.9
+                       },
+                       {
+                           "index":  198,
+                           "text":  "Establish and offer private landlords a managing agent scheme, where management practices are not up to the required standard\u0002",
+                           "page":  11,
+                           "yPt":  327
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Continue our proactive approach to enforcement against poor landlords and consider drawing on new legal powers in the Housing and Planning Act to tackle poor landlords who we know have committed particular housing offences.   ",
+                           "page":  11,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  202,
+                           "text":  "A focus on people ",
+                           "page":  11,
+                           "yPt":  434.25
+                       },
+                       {
+                           "index":  203,
+                           "text":  "The home environment is a very important factor in making us happy, healthy and productive. ",
+                           "page":  11,
+                           "yPt":  460.5
+                       },
+                       {
+                           "index":  204,
+                           "text":  "For some people, having a home they like that meets their and their family’s needs and aspirations is a great motivator in life; a reason for developing skills, developing a career and getting on in life. Some people are in need of occasional support and advice to help them to find and settle in a suitable home as their life-circumstances change. For some people, living independently successfully requires regular support, and this can take a number of forms. Some respond well to intensive support that helps them in a timely way to avert a crisis, stabilise their situation and enable them to make their way in their lives. ",
+                           "page":  11,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  205,
+                           "text":  "This section is focused on how the Council, working with local partners, will act to ensure people can meet their needs relating to housing and support.",
+                           "page":  12,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  206,
+                           "text":  "Cooperative Working … helping people to live their lives well ",
+                           "page":  12,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  207,
+                           "text":  "The City Council and local partners from both public and voluntary sectors have embarked on a new, more joined up and coordinated, way of supporting individuals and households called ‘Cooperative Working’. The underlying principle of Cooperative Working is to help people to ‘live their lives well’. Key features include:",
+                           "page":  12,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  208,
+                           "text":  "People are treated as individuals with a history and a future, and potential to live happy, healthy and productive lives.  ",
+                           "page":  12,
+                           "yPt":  197.25
+                       },
+                       {
+                           "index":  209,
+                           "text":  "People are listened to with compassion, and only have to tell their story once … this takes the form of an ‘Understand Me Conversation’ with a Service Coordinator that explores the question ‘What are the issues that I have in my life that are stopping me from living my life well?’ ",
+                           "page":  12,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  210,
+                           "text":  "A plan is drawn up with the individual/household which reflects their aspirations and maps out routes to achieving them and which helps to build confidence ",
+                           "page":  12,
+                           "yPt":  285.4
+                       },
+                       {
+                           "index":  211,
+                           "text":  "Tailored access to a whole range of services that were previously unconnected to each other offering support, which meets the individual’s particular needs, at the right time and in the right place",
+                           "page":  12,
+                           "yPt":  315
+                       },
+                       {
+                           "index":  212,
+                           "text":  "Encouragement and support for individuals/households to address their issues themselves, and providing the tools to do so and to move forward independently and ",
+                           "page":  12,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  213,
+                           "text":  "Regular reviews of progress against the plan.",
+                           "page":  12,
+                           "yPt":  388.9
+                       },
+                       {
+                           "index":  214,
+                           "text":  "The effect for the individual/household is to hugely increase their chance of getting access to the right sort of support at the right time, which can help to avert full-blown crises, and enable people to get their lives on track. Being supported and empowered in this way is both more effective and less costly.",
+                           "page":  12,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  215,
+                           "text":  "Cooperative Working underpins work to support many of the City’s more vulnerable residents – those living with complex and multiple disadvantage living in all housing tenures and none ie. homeless people. ",
+                           "page":  12,
+                           "yPt":  477.75
+                       },
+                       {
+                           "index":  216,
+                           "text":  "Housing and support for vulnerable and homeless people ",
+                           "page":  12,
+                           "yPt":  529.15
+                       },
+                       {
+                           "index":  217,
+                           "text":  "A recent Homelessness Review undertaken by the council suggests that official declines in statutory homelessness statistics may be offset by increases in other forms of homelessness. The true extent of homelessness in Stoke-on-Trent-on-Trent is likely to include a substantial number of people in the city who have no secure housing available to them and who stay with their family or friends or in other insecure accommodation on a short-term basis.  There is particular concern that young people form a large part of this group, being most at risk of hardship and becoming homeless in light of welfare benefit changes. There is evidence to suggest that many people who become entrenched in a cycle of homelessness and destitution, offending, mental ill-health and substance misuse commonly begin their journey before their 16th birthday.",
+                           "page":  12,
+                           "yPt":  551.65
+                       },
+                       {
+                           "index":  218,
+                           "text":  "The Council supports a range of Housing Related Support and Homeless Prevention services which work with vulnerable people, helping them to gain control over the circumstances of their lives so that they can become less vulnerable, more independent and less at risk of crises that could result in them becoming long-term homeless. We believe that working in this way to prevent crises occurring in people’s lives also helps to stem demand for social care and health services.  ",
+                           "page":  12,
+                           "yPt":  690
+                       },
+                       {
+                           "index":  219,
+                           "text":  "For example, our partners Brighter Futures assist rough sleepers in Stoke-on-Trent and Newcastle-under-Lyme. The service helps people to access health, financial and other services and to help them improve their lives in various ways, as well as access to suitable temporary and then settled accommodation. The aim is for no-one to spend a second night out on the city’s streets. ",
+                           "page":  13,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  220,
+                           "text":  "The council is currently preparing a homelessness strategy\u0002 that has a strong preventative theme and that aims to make sure people have access to suitable, affordable accommodation with appropriate support. In addition to addressing the issues of those with multiple disadvantage through Cooperative Working, the council aims to work with partners to:",
+                           "page":  13,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  221,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  222,
+                           "text":  "Prevent people from becoming homeless, helping people to access safe, secure and affordable accommodation",
+                           "page":  13,
+                           "yPt":  262.15
+                       },
+                       {
+                           "index":  223,
+                           "text":  "Develop sufficient affordable supported housing available for those who need support on hand",
+                           "page":  13,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  224,
+                           "text":  "Make sure there are effective and accessible support services available for those who experience homelessness",
+                           "page":  13,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  225,
+                           "text":  "The Council is committed to implement the required measures to achieve the ‘Gold Standard’ of service provision for people facing homelessness in the city\u0002. ",
+                           "page":  13,
+                           "yPt":  364.5
+                       },
+                       {
+                           "index":  226,
+                           "text":  "Making homes warm, keeping bills low",
+                           "page":  13,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  227,
+                           "text":  "In the period 2012-15, Council action on ‘affordable warmth’ led to 7,200 measures – insulation, heating systems etc – being installed in 4,100 homes. Our plans to continue this work will soon be set out in a new Fuel Poverty Strategy\u0002 for 2016-20 intended to reduce the rate and risk of fuel poverty. The aims are to improve people’s thermal comfort and reduce cold-related illness and excess winter deaths. The objectives of this strategy are to:",
+                           "page":  13,
+                           "yPt":  424.15
+                       },
+                       {
+                           "index":  228,
+                           "text":  "Help and persuade people to use less energy, reducing the amount they spend on energy, by adopting a few simple measures ",
+                           "page":  13,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  229,
+                           "text":  "Improve the fabric of dwellings to increase the internal temperature ",
+                           "page":  13,
+                           "yPt":  534
+                       },
+                       {
+                           "index":  230,
+                           "text":  "Help people to work out how to best maximise their household income and reduce costs",
+                           "page":  13,
+                           "yPt":  549.4
+                       },
+                       {
+                           "index":  231,
+                           "text":  "Increase the amount and proportion of energy generated from renewable and low carbon sources",
+                           "page":  13,
+                           "yPt":  564.4
+                       },
+                       {
+                           "index":  232,
+                           "text":  "Make available additional services and funding throughout the winter to reduce excess deaths and morbidity due to cold homes\u0002 ",
+                           "page":  13,
+                           "yPt":  594
+                       },
+                       {
+                           "index":  233,
+                           "text":  "We will work with energy suppliers and others both to fund and to carry out the necessary activity to achieve these aims by 2020, for example to:",
+                           "page":  13,
+                           "yPt":  631.5
+                       },
+                       {
+                           "index":  234,
+                           "text":  "Install smart meters into all homes ",
+                           "page":  14,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  235,
+                           "text":  "Install energy saving measures that have a minimum EPC rating of E, into fuel poor homes and privately rented properties ",
+                           "page":  14,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  236,
+                           "text":  "Train frontline staff to identify fuel poor households and refer support",
+                           "page":  14,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  237,
+                           "text":  "Help people to switch providers to access cheaper energy (if community energy switch schemes are found to be viable)  ",
+                           "page":  14,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  238,
+                           "text":  "Sell heat directly to customers on an energy network ",
+                           "page":  14,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  239,
+                           "text":  "Developing a District Heat Network in Etruria Valley (anticipated completion date 2019)",
+                           "page":  14,
+                           "yPt":  176.25
+                       },
+                       {
+                           "index":  240,
+                           "text":  "Encourage private landlords to install insulation and other energy saving measures above the minimum standard (and enforce against the minimum)",
+                           "page":  14,
+                           "yPt":  191.65
+                       },
+                       {
+                           "index":  241,
+                           "text":  "Assist older people to get cheap deals on energy, switching supplier as appropriate ",
+                           "page":  14,
+                           "yPt":  220.9
+                       },
+                       {
+                           "index":  242,
+                           "text":  "Work with partners eg. British Gas and Beat the Cold (a local charity) to improve homes and provide relevant advice and support  ",
+                           "page":  14,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  243,
+                           "text":  "Older people …supporting independence and choice ",
+                           "page":  14,
+                           "yPt":  273.75
+                       },
+                       {
+                           "index":  244,
+                           "text":  "The size of the population over the age of 65 is set to grow markedly in Stoke-on-Trent. We know we need to plan ahead for this and that our plan needs to enable older people to make the right choices for themselves as they move through their twilight years from being able-bodied to being frail, and to help them maintain meaningful connection with other people throughout. ",
+                           "page":  14,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  245,
+                           "text":  "Our recently published older people’s housing strategy for 2015-20: Age Friendly Homes, sets out in some detail the Council’s plan and rationale for supporting independence, interdependence and choice for Stoke-on-Trent’s older people\u0002. It contains four priorities that the Council will work to deliver, with partners:",
+                           "page":  14,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  246,
+                           "text":  "Priority 1 – Increasing choice by building new high quality affordable homes that are designed to help older people to live independently (see previous section on ‘A home for every stage in life’)",
+                           "page":  14,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  247,
+                           "text":  "Priority 2 – Improve existing accommodation and neighbourhoods, promoting age friendly communities where older people feel in control, connected, safe and secure.",
+                           "page":  14,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  248,
+                           "text":  "Priority 3 – Provide appropriate support services to enable older people who choose to remain in their own homes for as long as possible and assist people to move home where this is appropriate.",
+                           "page":  14,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  249,
+                           "text":  "Priority 4 – Upgrade access to and quality of information available about the housing and support options available to older people, for example, through availability of clear trusted advice about how to access suitable housing",
+                           "page":  14,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  250,
+                           "text":  "While we will be considering new ways of achieving this, we already have a good set of support services for older residents living in all tenures who are over the age of 55, and we intend to build on them. This includes services provided via commission ‘floating’ support in the community, by Revival, the local home improvement agency\u0002 and within retirement villages with care services (Extra Care). All of these services provide tailored support to meet individuals’ needs and which include help to:",
+                           "page":  14,
+                           "yPt":  597.75
+                       },
+                       {
+                           "index":  251,
+                           "text":  "Access advice on housing options including through the FirstStop service: http://www.firststopcareadvice.org.uk/ ",
+                           "page":  15,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  252,
+                           "text":  "Identify repairs, maintenance and improvements to their property and provide options to adapt and repair; including through a handyperson service as well as advice on project management, timescales and cost for larger-scale works ",
+                           "page":  15,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  253,
+                           "text":  "Set up and maintain a new home",
+                           "page":  15,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  254,
+                           "text":  "Advice on fire, falls and accident prevention",
+                           "page":  15,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  255,
+                           "text":  "Access other relevant advice and services e.g. benefits/money advice, health and social care services ",
+                           "page":  15,
+                           "yPt":  175.9
+                       },
+                       {
+                           "index":  256,
+                           "text":  "Connect to community-based services, friendship and special interest groups of many types ",
+                           "page":  15,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  257,
+                           "text":  "Smooth transfers to hospital and support timely and successful discharge from hospital to promote their recovery and reduce the likelihood of readmission by providing ‘meet-and-greet’ service, short-term practice support and re-ablement, making sure their homes are safe, warm and secure ",
+                           "page":  15,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  258,
+                           "text":  "Keep gardens well-maintained",
+                           "page":  15,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  259,
+                           "text":  "Increase security for victims of crime, for example fitting of locks and bolts",
+                           "page":  15,
+                           "yPt":  294
+                       },
+                       {
+                           "index":  260,
+                           "text":  "Community alarms/assistive technology, including ‘telecare’, which provides a 24-hour response service to summon support from nearby staff in the event of an emergency or if an issue arises in the home as well as other assistive technologies to support a range of needs. ",
+                           "page":  15,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  261,
+                           "text":  "Responding to government policies: The Housing and Planning Act 2016 and Welfare Reform   ",
+                           "page":  15,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  262,
+                           "text":  "The government is in the process of introducing several new housing and welfare policies, including through the Housing and Planning Act 2016, that will require the Council to make some changes to the way it manages the homes it owns. These includes:",
+                           "page":  15,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  263,
+                           "text":  "Letting the large majority of council homes on fixed term tenancies of between 2 and 10 years (rather than secure ‘lifetime’ tenancies)",
+                           "page":  15,
+                           "yPt":  435
+                       },
+                       {
+                           "index":  264,
+                           "text":  "Future successions to secure tenancies, other than when a spouse or civil partner is succeeding, will usually result in the granting of a fixed term (rather than a secure) tenancy",
+                           "page":  15,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  265,
+                           "text":  "High income social tenants (pay to stay) which will require local authority tenants with an income of £31,000 or more (uprated annually in line with inflation) to pay a higher rent. Rents will increase by 15p for every addition £1 earned. This is estimated to affect around 7% of Stoke-on-Trent’s tenants. ",
+                           "page":  15,
+                           "yPt":  494.25
+                       },
+                       {
+                           "index":  266,
+                           "text":  "The introduction of Universal Credit, a single monthly payment to people who receive a range of benefits (instead of several individual payments). This will require people to have a bank account and to be able to manage their money on a month-to-month basis.",
+                           "page":  15,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  267,
+                           "text":  "Housing benefit accommodation size limits: the level of housing benefit that a single person under the age of 35 living in private housing can how claim is limited to the local housing allowance for a room in a shared house, and any households living in any tenure may not be eligible for full benefit to cover the whole rent if they have more bedrooms than they require  ",
+                           "page":  15,
+                           "yPt":  597
+                       },
+                       {
+                           "index":  268,
+                           "text":  "Forced sales of higher value council homes (see section titled ‘A home for every stage in life’ for more on this) ",
+                           "page":  15,
+                           "yPt":  655.5
+                       },
+                       {
+                           "index":  269,
+                           "text":  "Our response to these changes is to: ",
+                           "page":  15,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  270,
+                           "text":  "Undertake ‘pre-tenancy’ work with all applicants approaching the council for accommodation. This includes assessment of eligibility and relative need for a council home taking in: qualification, their community contribution and a review of household income and expenditure. It also includes information and advice about Universal Credit and the Benefit Cap. ",
+                           "page":  15,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  271,
+                           "text":  "Provide support to tenants to help them sustain their tenancies – income advice team, assisting people through the welfare reforms ",
+                           "page":  16,
+                           "yPt":  100.9
+                       },
+                       {
+                           "index":  272,
+                           "text":  "Offer advice and support on preparing for work, becoming employed and increasing the number of hours worked, to all working-age tenants. The opportunities for employment should increase as the economy develops and jobs are created – JET Service (Job and Employment Training) – through Cooperative working ",
+                           "page":  16,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  273,
+                           "text":  "Invite fixed-term tenants to undertake periodic reviews at which we will provide information and advice about housing options and help tenants to plan ahead for the end of their tenancy term – what will the next stage of their housing journey look like and how will they finance it.",
+                           "page":  16,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  274,
+                           "text":  "We will make sure that most of the new social housing that is built has 1 or 2 bedrooms so that should tenants need to claim housing benefit, they will not have to pay additional contribution to the rent   ",
+                           "page":  16,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  275,
+                           "text":  "Make it as easy as possible for residents to declare their earnings to us (to determine whether we need to increase their rent level) and assess their options for housing.",
+                           "page":  16,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  276,
+                           "text":  "Support those affected by increasing rents to access a suitable home ownership option, should they wish to do so",
+                           "page":  16,
+                           "yPt":  310.9
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  278,
+                           "text":  "\f",
+                           "page":  16,
+                           "yPt":  371.65
+                       },
+                       {
+                           "index":  279,
+                           "text":  "Locality Plans ",
+                           "page":  17,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  280,
+                           "text":  "To be added in the final version. ",
+                           "page":  17,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  120.75
+                       },
+                       {
+                           "index":  282,
+                           "text":  "Appendix 1: Evidence-base underpinning this strategy ",
+                           "page":  17,
+                           "yPt":  143.25
+                       },
+                       {
+                           "index":  283,
+                           "text":  "[for final]",
+                           "page":  17,
+                           "yPt":  169.9
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  285,
+                           "text":  "Appendix 2: Summary of anticipated impact of relevant sections of Housing and Planning Act 2016 ",
+                           "page":  17,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  286,
+                           "text":  "[for final]",
+                           "page":  17,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  288,
+                           "text":  "Appendix 3: Evidence underpinning locality plans ",
+                           "page":  17,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  289,
+                           "text":  "[for final]",
+                           "page":  17,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  290,
+                           "text":  "\t",
+                           "page":  17,
+                           "yPt":  353.65
+                       },
+                       {
+                           "index":  291,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  376.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

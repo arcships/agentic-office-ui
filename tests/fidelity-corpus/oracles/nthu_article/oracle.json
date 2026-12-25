@@ -1,0 +1,3148 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "nthu_article",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:55:04Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "nthu_article.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/nthu_article.docx",
+                   "sha256":  "c7ab7d0a9e02e9a9b87c47b49b6dc19dd8435ef2c77a0a95eb2e2e2df320cd9e",
+                   "bytes":  263110
+               },
+    "oraclePdf":  null,
+    "pageCount":  20,
+    "paragraphCount":  334,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  85.05,
+                         "rightMarginPt":  85.05
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  12,
+                          "paragraphs":  102
+                      },
+                      {
+                          "family":  "PMingLiU",
+                          "sizePt":  12,
+                          "paragraphs":  96
+                      },
+                      {
+                          "family":  "DFKai-SB",
+                          "sizePt":  12,
+                          "paragraphs":  32
+                      },
+                      {
+                          "family":  "PMingLiU",
+                          "sizePt":  11,
+                          "paragraphs":  27
+                      },
+                      {
+                          "family":  "Microsoft JhengHei",
+                          "sizePt":  11,
+                          "paragraphs":  18
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  24,
+                          "paragraphs":  13
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  11,
+                          "paragraphs":  13
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  12,
+                          "paragraphs":  8
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  22,
+                          "paragraphs":  7
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  18,
+                          "paragraphs":  4
+                      },
+                      {
+                          "family":  "PMingLiU",
+                          "sizePt":  10,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "DFKai-SB",
+                          "sizePt":  18,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  18,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "DFKai-SB",
+                          "sizePt":  16,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "DFKai-SB",
+                          "sizePt":  13,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "DFKai-SB",
+                          "sizePt":  24,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "DFKai-SB",
+                          "sizePt":  20,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "DFKai-SB",
+                          "sizePt":  9,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  16,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "國立清華大學中國文學系碩博士學位論文格式規範",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  76.15,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  2,
+                           "text":  "經111年11月09日111學年度第一學期第3次系務會議通過",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  109.15,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  127.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  4,
+                           "text":  "論文編印項目次序與頁碼編排",
+                           "page":  1,
+                           "xPt":  109.15,
+                           "yPt":  145.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  5,
+                           "text":  "紙本論文次序",
+                           "page":  1,
+                           "xPt":  121.15,
+                           "yPt":  172.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  6,
+                           "text":  "封面 Front Cover",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  201,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  7,
+                           "text":  "書名頁 Title Page（同封面）",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  220.15,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  8,
+                           "text":  "論文指導教授推薦書(影本)",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  239.25,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  9,
+                           "text":  "學位考試委員審定書(影本)",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  258.4,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  10,
+                           "text":  "授權書（清大電子檔授權書、紙本論文授權書；國家圖書館、華藝授權書）",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  274.5,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  11,
+                           "text":  "誌謝辭 Acknowledgements (可免)",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  295.15,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  12,
+                           "text":  "中文摘要 Chinese Abstract (含中文關鍵字)",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  318,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  13,
+                           "text":  "英文摘要 English Abstract (含英文關鍵字)",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  337.15,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  14,
+                           "text":  "目次 Table of Contents",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  356.25,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  15,
+                           "text":  "表次 List of Tables（可免）",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  375.4,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  16,
+                           "text":  "圖次 List of Figures（可免）",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  394.9,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  17,
+                           "text":  "符號說明 List of Symbols（可免）",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  415.5,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  18,
+                           "text":  "論文正文(從第一章開始排序) Main Text of Thesis",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  434.25,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  19,
+                           "text":  "參考文獻 References（或 引用書目 Works cited / Bibliography）",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  452.25,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  20,
+                           "text":  "附錄 Appendixes（可免）",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  471.4,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  21,
+                           "text":  "名詞附錄 Glossary of Terms (可免)",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  490.5,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  22,
+                           "text":  "索引 Index (可免)",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  509.65,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  23,
+                           "text":  "封底 Back Cover、書背 Spine",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  529.15,
+                           "fontName":  "Microsoft JhengHei",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  545.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  25,
+                           "text":  "電子檔論文次序",
+                           "page":  1,
+                           "xPt":  121.15,
+                           "yPt":  563.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  26,
+                           "text":  "去掉前項藍字項目。",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  590.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  27,
+                           "text":  "頁碼編排",
+                           "page":  1,
+                           "xPt":  121.15,
+                           "yPt":  617.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  28,
+                           "text":  "頁碼從「誌謝辭」開始編排，用小寫羅馬數字標示頁碼（i, ii, iii…）。",
+                           "page":  1,
+                           "xPt":  103.15,
+                           "yPt":  644.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  29,
+                           "text":  "論文本文開始至最末，用阿拉伯數字標示頁碼。",
+                           "page":  1,
+                           "xPt":  103.15,
+                           "yPt":  662.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  30,
+                           "text":  "頁碼標於頁面底端，置中。",
+                           "page":  1,
+                           "xPt":  103.15,
+                           "yPt":  680.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  31,
+                           "text":  "版面配置",
+                           "page":  1,
+                           "xPt":  121.15,
+                           "yPt":  707.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  32,
+                           "text":  "  包括封面，全書版面配置邊界設定為下上2.54公分，左右2.9公分",
+                           "page":  1,
+                           "xPt":  85.15,
+                           "yPt":  725.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  33,
+                           "text":  "封面（與書名頁）、書背格式",
+                           "page":  1,
+                           "xPt":  109.15,
+                           "yPt":  752.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  34,
+                           "text":  "封面顏色：碩士論文土黃色，上光、膠裝；博士論文淺藍色，上光、膠裝（https://registra.site.nthu.edu.tw/var/file/211/1211/img/75/203558730.pdf）。論文封面建議採用亮面雲彩紙。如下範例A、範例B（可直接下載套用。此為教務處公布之格式）。",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  73.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  35,
+                           "text":  "論文指導教授推薦書、學位考試委員審定書、授權書",
+                           "page":  2,
+                           "xPt":  109.15,
+                           "yPt":  154.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  36,
+                           "text":  "推薦書、審定書自中文系網頁下載，相關規定請洽詢系辦。授權書包括：「國立清華大學博碩士論文全文電子檔著作權授權書」、「國立清華大學博碩士紙本論文著作權授權書」、「國家圖書館博碩士論文電子檔案上網授權書」、「華藝博碩士論文全文電子學位論文授權書」，相關規定可參附件一，或國立清華大學圖書館博碩士論文全系統，常見問題第7項。",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  181.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  37,
+                           "text":  "中英文摘要",
+                           "page":  2,
+                           "xPt":  109.15,
+                           "yPt":  280.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  38,
+                           "text":  "摘要應裝訂於論文內。內容應說明研究目的、論述重點、研究方法或程序、研究結果與結論及關鍵詞（5-7個）等，以500字為原則，至多不超過二頁，橫式書寫，行距建議設定為1.2行（word中選「多行」，設定1.2），段距0.5行。標題「摘要」二字或「Abstract」16級字，置中，可加黑。「關鍵詞：」或「Key words:」12級，可加黑；與摘要主文間，空一行。英文與數字用Times New Roman。如範例C（中文）與範例D（英文）。",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  307.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  39,
+                           "text":  "目次",
+                           "page":  2,
+                           "xPt":  109.15,
+                           "yPt":  424.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  40,
+                           "text":  "包括各章、各節、節下小標之標題、參考文獻、附錄及其所在之頁數。「目次」二字標題置中，16級標楷體。各目次12級字。若有表次、圖次，則列於其後，均使用新頁開始表列，「表目次」（或「圖目次」）二字16級標楷體，其下各表（或各圖）用12級字。英文與數字用Times New Roman。目次格式如範例E，表次格式如範例F，圖次格式如範例G。",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  451.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  41,
+                           "text":  "論文正文",
+                           "page":  2,
+                           "xPt":  109.15,
+                           "yPt":  550.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  42,
+                           "text":  "章節標題",
+                           "page":  2,
+                           "xPt":  121.15,
+                           "yPt":  568.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  43,
+                           "text":  "章次與章名間空一格，如「第一章　緒論」。18級，標楷體，置中。各章新頁起。節次與節名間空一格，如「第一節　研究動機」。16級，標楷體，置中。章節以下小節所使用符號，依「一、」、「（一）」、「1、」、「（1）」……等順序表示，14級（或12級），左齊。",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  586.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  44,
+                           "text":  "內文",
+                           "page":  2,
+                           "xPt":  121.15,
+                           "yPt":  658.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  45,
+                           "text":  "請用新式標號，惟書名號改用《》，篇名號改用〈〉。在行文中，書名和篇名連用時，省略篇名號，如《莊子‧天下》。若為英文，書名請用斜體，篇名請用“ ”。日文翻譯成中文，行文時亦請一併改用中文新式標號。",
+                           "page":  2,
+                           "xPt":  103.15,
+                           "yPt":  676.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  46,
+                           "text":  "行距建議設定為1.2行（word中選「多行」，設定1.2），各段「左右對齊」。",
+                           "page":  2,
+                           "xPt":  103.15,
+                           "yPt":  748.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  47,
+                           "text":  "引文",
+                           "page":  3,
+                           "xPt":  121.15,
+                           "yPt":  91.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  48,
+                           "text":  "所有引文均須核對無誤。引文左縮排3字元，標楷體12級。若需特別引用之外文，也依上述格式處理，字體建議用Times New Roman。外文引文，亦可翻譯成流暢達意之中文，於註腳中附上所引篇章之外文原名，並得視需要將所徵引之原文置於註腳中。",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  109.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  49,
+                           "text":  "圖（或圖版）、表",
+                           "page":  3,
+                           "xPt":  121.15,
+                           "yPt":  181.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  50,
+                           "text":  "圖（圖版）、表，需有序號（圖1、表1）、名稱（圖1 桃花源圖）",
+                           "page":  3,
+                           "xPt":  103.15,
+                           "yPt":  205.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  51,
+                           "text":  "圖（圖版）號及圖名列於圖下方；表號、表名列於表上方。資料來源列於下方（表中資料來源亦可用腳註）。",
+                           "page":  3,
+                           "xPt":  103.15,
+                           "yPt":  235.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  52,
+                           "text":  "註釋",
+                           "page":  3,
+                           "xPt":  121.15,
+                           "yPt":  271.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  53,
+                           "text":  "註釋號碼請用阿拉伯數字隨文標示，如 1、2、3、……，置於標點符號之後。註釋文字則置於每頁下方，以細黑線與正文分開。",
+                           "page":  3,
+                           "xPt":  103.15,
+                           "yPt":  289.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  54,
+                           "text":  "各章註釋號碼各自新起，從1開始。",
+                           "page":  3,
+                           "xPt":  103.15,
+                           "yPt":  325.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  55,
+                           "text":  "文史哲類文章註釋體例，請以下列格式為原則；未有示例者，請遵照指導教授指示。",
+                           "page":  3,
+                           "xPt":  103.15,
+                           "yPt":  343.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  56,
+                           "text":  "（1）引用專書：",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  388.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  57,
+                           "text":  "王夢鷗，《禮記校證》（臺北：藝文印書館，1976年），頁 102。",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  414,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  58,
+                           "text":  "孫康宜著，李奭學譯，《陳子龍柳如是詩詞情緣》，增訂本（西安：陝西師範大學出版社，1998年），頁 21-30。",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  432,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Mark Edward Lewis, Writing and Authority in Early China (Albany: State University of New York Press, 1999), pp. 5-10.",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  468,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  60,
+                           "text":  "René Wellek and Austin Warren, Theory of Literature, 3rd ed. (New York: Harcourt, 1962), p. 289.",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  504,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  61,
+                           "text":  "西村天囚，〈宋學傳來者〉，《日本宋學史》（東京：梁江堂書店，1909年），上編（三），頁 22。",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  540,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  62,
+                           "text":  "荒木見悟，〈明清思想史の諸相〉，《中國思想史の諸相》（福岡：中國書店，1989年），第二篇，頁 205。",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  576,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  63,
+                           "text":  "（2）引用論文：",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  622.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  64,
+                           "text":  "  Ａ. 期刊論文：",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  649.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  65,
+                           "text":  "王叔岷，〈論校詩之難〉，《臺大中文學報》第 3期（1979年12月），頁 1-5。",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  675,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  66,
+                           "text":  "林慶彰，〈民國初年的反詩序運動〉，《貴州文史叢刊》1997年第 5期（1997年9月），頁1-12。",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  693,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Joshua A. Fogel, “‘Shanghai-Japan’: The Japanese Residents’ Association of Shanghai,” Journal of Asian Studies 59/4 (Nov. 2000): 927-950.",
+                           "page":  3,
+                           "xPt":  85.15,
+                           "yPt":  729,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  68,
+                           "text":  "子安宣邦，〈朱子「神鬼論」の言說的構成――儒家的言說の比較研究序論〉，《思想》792號（1990年1月），頁 133。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  72,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  69,
+                           "text":  "  Ｂ. 論文集論文：",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  118.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  70,
+                           "text":  "余英時，〈清代思想史的一個新解釋〉，《歷史與思想》（臺北：聯經出版事業公司，1976年），頁 121-156。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  144,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  71,
+                           "text":  "John C. Y. Wang, “Early Chinese Narrative: The Tso-chuan as Example,” in Andrew H. Plaks, ed., Chinese Narrative: Critical and Theoretical Essays (Princeton: Princeton University Press, 1977), pp. 3-20.",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  180,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  72,
+                           "text":  "伊藤漱平，〈日本『紅樓夢』の流行――幕末から現代までの書誌的素描〉，收入古田敬一編，《中國文學の比較文學的研究》（東京：汲古書院，1986年），頁 474-475。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  234,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Ｃ. 學位論文：",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  298.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  74,
+                           "text":  "陳國球，《唐詩的傳承：明代復古詩論研究》（香港：香港大學中國文學系博士論文，1988年），頁 20。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  324,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Douglas Edward Skonicki, “Cosmos, State and Society: Song Dynasty Arguments concerning the Creation of Political Order,” Ph. D. dissertation (Harvard University, 2007), p. 20.",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  360,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  76,
+                           "text":  "鍋島亞朱華，《明末における『大學』解釈――李見羅と許敬菴を中心に》（東京：二松學舎大學博士學位論文，2009年），頁62。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  414,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  77,
+                           "text":  "（3）引用古籍：",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  460.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Ａ. 原書只有卷數，無篇章名，注明全書之版本項，例如：",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  487.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  79,
+                           "text":  "〔宋〕司馬光，《資治通鑑》（〔南宋〕鄂州覆〔北宋〕刊龍爪本，約西元 12世紀），卷 2，頁 2上。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  513,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  80,
+                           "text":  "〔明〕郝敬，《尚書辨解》（臺北：藝文印書館，1969年《百部叢書集成》，據《湖北叢書》本影印），卷 3，頁 2上。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  549,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  81,
+                           "text":  "〔清〕曹雪芹，《紅樓夢》第一回，見俞平伯校訂，王惜時參校，《紅樓夢八十回校本》（北京：人民文學出版社，1958年），頁 1-5。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  585,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  82,
+                           "text":  "那波魯堂，《學問源流》（大阪：崇高堂，寬政十一年〔1733〕刊本），頁 22上。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  621,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Ｂ. 原書有篇章名者，應注明篇章名及全書之版本項，例如：",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  667.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  84,
+                           "text":  "〔宋〕蘇軾，〈祭張子野文〉，《蘇軾文集》（北京：中華書局，1986年），卷 63，頁 1943。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  693,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  85,
+                           "text":  "〔梁〕劉勰，〈神思〉，見周振甫著，《文心雕龍今譯》（北京：中華書局，1998年），頁 248。",
+                           "page":  4,
+                           "xPt":  85.15,
+                           "yPt":  729,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  86,
+                           "text":  " 王業浩，〈鴛鴦塚序〉，見孟稱舜撰，陳洪綬評點，《節義鴛鴦塚嬌紅記》，收入林侑蒔主編，《全明傳奇》（臺北：天一出版社影印，出版年不詳），王序頁 3a。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  72,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Ｃ. 原書有後人作注者，例如：",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  136.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  88,
+                           "text":  "〔晉〕王弼著，樓宇烈校釋，《老子周易王弼注校釋》（臺北：華正書局，1983年），上編，頁 45。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  162,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  89,
+                           "text":  "〔唐〕李白著，瞿蛻園、朱金城校注，〈贈孟浩然〉，《李白集校注》（上海：上海古籍出版社，1998年），卷9，頁 593。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  198,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Ｄ. 西方古籍請依西方慣例。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  244.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  91,
+                           "text":  "（4）引用報紙：",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  271.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  92,
+                           "text":  "余國藩著，李奭學譯，〈先知‧君父‧纏足──狄百瑞著《儒家的問題》商榷〉，《中國時報》第 39 版（人間副刊），1993 年 5月 20-21日。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  297,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Michael A. Lev, “Nativity Signals Deep Roots for Christianity in China,” Chicago Tribune [Chicago] 18 March 2001, Sec. 1, p. 4.",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  333,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  94,
+                           "text":  "藤井省三，〈ノーベル文學賞に中國系の高行健氏：言語盜んで逃亡する極北の作家〉，《朝日新聞》第 3版，2000年 10月13日。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  369,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  95,
+                           "text":  "（5）再次徵引：",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  415.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Ａ. 若再次徵引時，可用下列簡便方式處理，如：",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  442.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  97,
+                           "text":  "註1 劉樂賢，〈從出土文獻看兵陰陽〉，《清華中文學林》第1期（2005年 1月），頁 1。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  469.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  98,
+                           "text":  "註2 劉樂賢，〈從出土文獻看兵陰陽〉，頁 5。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  505.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Ｂ. 若為外文，如：",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  532.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  100,
+                           "text":  "註1 Patrick Hanan, “The Nature of Ling Meng-Ch’u’s Fiction,” in Andrew H. Plaks, ed., Chinese Narrative: Critical and Theoretical Essays (Princeton: Princeton University Press, 1977), p. 89.",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  559.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  101,
+                           "text":  "註2 Hanan, “The Nature of Ling Meng-chu’s Fiction,” pp. 91-92.",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  613.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  102,
+                           "text":  "註3 那波魯堂，《學問源流》（大阪：崇高堂，寬政十一年〔1733〕刊本），頁 22上。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  631.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  103,
+                           "text":  "註4 那波魯堂，《學問源流》，頁 28上。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  667.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  104,
+                           "text":  "（6）注釋中有引文時，請注明所引注文之出版項。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  694.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  105,
+                           "text":  "（7）注解名詞，則標注於該名詞之後；注解整句與獨立引文，標注於句末標點符號之後。",
+                           "page":  5,
+                           "xPt":  85.15,
+                           "yPt":  721.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  106,
+                           "text":  "（8）徵引資料來自電子資料庫或網頁者，需加注資料庫名稱、網址及瀏覽日期。",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  73.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  107,
+                           "text":  "華語文教學、語言學論文，依照最新版APA格式。注釋體例採社會科學式，在正文中直接列出作者、文獻出版年、頁碼，如：李如龍（2001）、連金發（2002: 187-190）、（太田辰夫2003[1958]: 107），出版資料則於文後引用書目中詳列。",
+                           "page":  6,
+                           "xPt":  121.15,
+                           "yPt":  118.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  108,
+                           "text":  "其他體例",
+                           "page":  6,
+                           "xPt":  121.15,
+                           "yPt":  199.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  109,
+                           "text":  "年代標示：文章中若有年代，儘量使用國字，其後以括號附注西元年代，西元年則用阿拉伯數字。如：",
+                           "page":  6,
+                           "xPt":  103.15,
+                           "yPt":  217.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  110,
+                           "text":  "‧司馬遷（c.145- c.87 B.C.E.）",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  253.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  111,
+                           "text":  "‧項羽（232-202 B.C.E.）",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  271.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  112,
+                           "text":  "‧馬援（14 B.C.E.-49 C.E.）",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  289.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  113,
+                           "text":  "‧道光辛丑年（1841）",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  307.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  114,
+                           "text":  "‧黃宗羲（梨洲，1610-1695）",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  325.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  115,
+                           "text":  "‧徐渭（明武宗正德十六年〔1521〕－明神宗萬曆十一年〔1593〕）",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  343.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  116,
+                           "text":  "原則上，年代標示的體例，需全文一致。另，生卒年標示，建議標示卒於1911前者即可，當代著者部分可斟酌省略。",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  361.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  117,
+                           "text":  "參考文獻（引用書目）",
+                           "page":  6,
+                           "xPt":  109.15,
+                           "yPt":  406.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  118,
+                           "text":  "參考文獻分類，原則上依類相從。並請依循指導教授與本系「碩博士班審查委員會」之建議。",
+                           "page":  6,
+                           "xPt":  121.15,
+                           "yPt":  424.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  119,
+                           "text":  "例如：可依照一般學報分「傳統文獻」和「近人論著」兩部分，視文中引用狀況另列「報刊文獻」、「網路資料」兩類。「傳統文獻」以時代排序，「近人論著」、「報刊文獻」以作者姓氏筆畫排序，外文著述以作者姓氏字母排序。可參範例H。",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  461.65,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  120,
+                           "text":  "關於清末民初著作之歸類，建議以論著性質、寫作年代或其他可供判斷的線索，彈性列入「傳統文獻」或「近人論著」。例如林紓《畏廬論文等三種》可歸於「傳統文獻」，魯迅《中國小說史略》可歸於「近人論著」。",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  515.65,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  121,
+                           "text":  "各條書目之格式設定為：「第一行凸排」、「3字元」",
+                           "page":  6,
+                           "xPt":  121.15,
+                           "yPt":  568.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  122,
+                           "text":  "參考文獻書目，不需以括號標誌出版項。如範例H。",
+                           "page":  6,
+                           "xPt":  121.15,
+                           "yPt":  586.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  123,
+                           "text":  "外文著作中譯本，請置於中文著作類最末端，並在作者名字前以中括號註明國籍。例如： ",
+                           "page":  6,
+                           "xPt":  121.15,
+                           "yPt":  604.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  124,
+                           "text":  "〔美〕雷可夫（George Lakoff）、詹森（Mark Johnson）著，周世箴譯注，《我們賴以生存的譬喻》，臺北：聯經出版事業公司，2006年。",
+                           "page":  6,
+                           "xPt":  85.15,
+                           "yPt":  641.65,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  125,
+                           "text":  "同一作者有兩本（篇）以上著作時，則依著作出版先後排列，第二本以下作者以底線替代。如範例H。",
+                           "page":  6,
+                           "xPt":  121.15,
+                           "yPt":  676.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  126,
+                           "text":  "附錄",
+                           "page":  6,
+                           "xPt":  109.15,
+                           "yPt":  721.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  127,
+                           "text":  "附錄應有標題名稱，可參範例E",
+                           "page":  6,
+                           "xPt":  121.15,
+                           "yPt":  739.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  128,
+                           "text":  "附錄若為表、圖，則標題改為附表、附圖（目次亦應隨之更改），若附表（圖）數目為2以上，仍應編號。原則上，各表、圖應有名稱。",
+                           "page":  7,
+                           "xPt":  121.15,
+                           "yPt":  73.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\f國  立  清  華  大  學",
+                           "page":  7,
+                           "xPt":  85.15,
+                           "yPt":  109.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  124.5,
+                           "yPt":  130.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  131,
+                           "text":  "碩  士  論  文",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  168.4,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  221.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  257.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  134,
+                           "text":  "李商隱詩典故研究",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  288.75,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  20
+                       },
+                       {
+                           "index":  135,
+                           "text":  " A Study of Allusions in the Poems of Li Shangyin",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  330.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  365.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  401.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  437.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  473.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  509.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  22
+                       },
+                       {
+                           "index":  141,
+                           "text":  "系別：中國文學系",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  542.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  142,
+                           "text":  "學號：110ＯＯＯＯＯ",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  578.65,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  143,
+                           "text":  "研 究 生：黃庭堅 (Huang, Tingjian)",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  614.65,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  144,
+                           "text":  "指導教授：蘇東坡 (Su, Dongpo) ",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  650.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  691.15,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  146,
+                           "text":  "中 華 民 國 一一○ 年 七 月",
+                           "page":  8,
+                           "xPt":  85.15,
+                           "yPt":  722.65,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\f",
+                           "page":  9,
+                           "xPt":  85.15,
+                           "yPt":  79.15,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  148,
+                           "text":  " 範例B ",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  72.75,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  91.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  118.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  136.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  154.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  172.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  154,
+                           "text":  "書背文字：",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  190.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  155,
+                           "text":  "標楷體，數字用Times New Roman",
+                           "page":  10,
+                           "xPt":  109.15,
+                           "yPt":  208.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  156,
+                           "text":  "級數：論文題目得放大2級",
+                           "page":  10,
+                           "xPt":  109.15,
+                           "yPt":  226.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  157,
+                           "text":  "（如題目14級，題目以外12級）",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  244.15,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  405.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  423.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  441.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  459.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  477.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  495.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  513.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  531.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  549.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  567.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  585.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  603.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  621.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  639.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  657.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  675.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  693.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  711.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  729.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  177,
+                           "text":  "\f",
+                           "page":  10,
+                           "xPt":  85.15,
+                           "yPt":  747.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  178,
+                           "text":  "摘 要",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  76.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  179,
+                           "text":  "摘要應裝訂於論文內。內容應說明研究目的、論述重點、研究方法或程序、研究結果與結論及關鍵詞五至七個，以500字為原則，至多不超過二頁，橫式書寫。摘要應裝訂於論文內。內容應說明研究目的、論述重點、研究方法或程序、研究結果與結論及關鍵詞五至七個，以500字為原則，至多不超過二頁，橫式書寫。摘要應裝訂於論文內。內容應說明研究目的、論述重點、研究方法或程序、研究結果與結論及關鍵詞五至七個，以500字為原則，至多不超過二頁，橫式書寫。",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  120,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  180,
+                           "text":  "摘要應裝訂於論文內。內容應說明研究目的、論述重點、研究方法或程序、研究結果與結論及關鍵詞五至七個，以500字為原則，至多不超過二頁，橫式書寫。摘要應裝訂於論文內。內容應說明研究目的、論述重點、研究方法或程序、研究結果與結論及關鍵詞五至七個，以500字為原則，至多不超過二頁，橫式書寫。摘要應裝訂於論文內。內容應說明研究目的、論述重點、研究方法或程序、研究結果與結論及關鍵詞五至七個，以500字為原則，至多不超過二頁，橫式書寫。……",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  258.75,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  181,
+                           "text":  "關鍵詞：關鍵詞一，關鍵詞二，關鍵詞三，關鍵詞四，關鍵詞五",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  397.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  417.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  435.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  453.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  471.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  489.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  507.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  525.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  543.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  561.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\f",
+                           "page":  11,
+                           "xPt":  85.15,
+                           "yPt":  579.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Abstract",
+                           "page":  12,
+                           "xPt":  85.15,
+                           "yPt":  80.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  193,
+                           "text":  "This abstract will be found in this paper. This abstract will be found in this paper. This abstract will be found in this paper. This abstract will be found in this paper. This abstract will be found in this paper. This abstract will be found in this paper. This abstract will be found in this paper. This abstract will be found in this paper. This abstract will be found in this paper. This abstract will be found in this paper. This abstract explains the paper. ………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………. This abstract will be found in this paper.",
+                           "page":  12,
+                           "xPt":  85.15,
+                           "yPt":  120.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  194,
+                           "text":  "Key words: keyword1, keyword2, keyword3, keyword4, keyword5",
+                           "page":  12,
+                           "xPt":  85.15,
+                           "yPt":  367.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  85.15,
+                           "yPt":  397.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  85.15,
+                           "yPt":  417.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  85.15,
+                           "yPt":  435.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  85.15,
+                           "yPt":  453.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  85.15,
+                           "yPt":  471.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  200,
+                           "text":  "\f",
+                           "page":  12,
+                           "xPt":  85.15,
+                           "yPt":  489.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  201,
+                           "text":  "目 次",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  76.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  202,
+                           "text":  "誌謝辭……………………………………………………………………………………i",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  124.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  203,
+                           "text":  "中文摘要………………………………………………………………………………..iii",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  169.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  204,
+                           "text":  "英文摘要……………………………………………………………………………iv",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  214.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  205,
+                           "text":  "目次……………………………………………………………………………………v",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  259.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  206,
+                           "text":  "表目次………………………………………………………………………………vii",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  304.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  207,
+                           "text":  "圖目次………………………………………………………………………………viii",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  349.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  208,
+                           "text":  "緒論…………………………………………………………………………1",
+                           "page":  13,
+                           "xPt":  133.15,
+                           "yPt":  394.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  209,
+                           "text":  "第一節　研究動機與目的………………………………………………………1",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  439.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  210,
+                           "text":  "第二節　研究範圍………………………………………………………………3",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  484.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  211,
+                           "text":  "第三節　文獻回顧………………………………………………………………6",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  529.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  212,
+                           "text":  "第四節　研究方法（或程序）與章節安排…………………………………10",
+                           "page":  13,
+                           "xPt":  85.15,
+                           "yPt":  574.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  213,
+                           "text":  "這是第二章………………………………………………………………15",
+                           "page":  13,
+                           "xPt":  133.15,
+                           "yPt":  619.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  214,
+                           "text":  "這是第一節…………………………………………………………16",
+                           "page":  13,
+                           "xPt":  133.15,
+                           "yPt":  664.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  215,
+                           "text":  "這是第一節下第一小節……………………………………………18",
+                           "page":  13,
+                           "xPt":  109.15,
+                           "yPt":  709.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  216,
+                           "text":  "這是第一節下第二小節……………………………………………23",
+                           "page":  14,
+                           "xPt":  109.15,
+                           "yPt":  79.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  217,
+                           "text":  "第二節　這是第二節…………………………………………………………27",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  124.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  218,
+                           "text":  "第三節　這是第三節…………………………………………………………45",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  169.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  219,
+                           "text":  "這是第三章（第三節以下，依照前章標示方法，類推）……………59",
+                           "page":  14,
+                           "xPt":  133.15,
+                           "yPt":  214.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  220,
+                           "text":  "這是第四章………………………………………………………………91",
+                           "page":  14,
+                           "xPt":  133.15,
+                           "yPt":  259.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  221,
+                           "text":  "結論………………………………………………………………………121",
+                           "page":  14,
+                           "xPt":  133.15,
+                           "yPt":  304.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  222,
+                           "text":  "參考文獻（或引用書目）……………………………………………………………125",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  349.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  223,
+                           "text":  "附錄一　附錄一的標題……………………………………………………………135",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  394.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  224,
+                           "text":  "附錄二　附錄二的標題……………………………………………………………139",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  439.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  225,
+                           "text":  "\t",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  469.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  487.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  227,
+                           "text":  "v",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  505.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  228,
+                           "text":  "表 目 次",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  526.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  229,
+                           "text":  "表1 李商隱典故來源總表……………………………………………………………26",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  574.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  230,
+                           "text":  "表2 李商隱各時期使用典故一覽表…………………………………………………51",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  619.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  231,
+                           "text":  "表3 李商隱詩神話典故一覽表………………………………………………………70",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  664.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  694.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  712.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  730.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  85.15,
+                           "yPt":  748.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  73.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  91.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  109.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  127.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  145.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  163.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  181.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  199.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  217.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  245,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  235.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  253.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  271.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  289.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  307.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  325.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  343.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  361.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  253,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  379.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  397.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  415.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  433.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  451.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  469.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  487.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  505.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  261,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  523.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  541.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  559.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  264,
+                           "text":  "圖 目 次",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  580.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  265,
+                           "text":  "圖1 明汲古閣《唐人八家詩‧李商隱集》書影……………………………………29",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  628.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  266,
+                           "text":  "圖2 范增，李商隱詩意圖……………………………………………………………62",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  673.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  267,
+                           "text":  "圖3 溥儒，李商隱詩意圖……………………………………………………………80",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  718.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  85.15,
+                           "yPt":  748.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  85.15,
+                           "yPt":  73.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  85.15,
+                           "yPt":  91.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  85.15,
+                           "yPt":  109.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  85.15,
+                           "yPt":  127.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  85.15,
+                           "yPt":  145.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  85.15,
+                           "yPt":  163.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  85.15,
+                           "yPt":  181.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  276,
+                           "text":  "\f",
+                           "page":  16,
+                           "xPt":  85.15,
+                           "yPt":  199.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  277,
+                           "text":  "參考文獻",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  76.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  278,
+                           "text":  "傳統文獻",
+                           "page":  17,
+                           "xPt":  109.15,
+                           "yPt":  118.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  279,
+                           "text":  "［唐］房玄齡等，《晉書》，北京：中華書局，1974 年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  147,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  280,
+                           "text":  "［唐］魏徵、［唐］令狐德棻，《隋書》，北京：中華書局，1973 年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  168.75,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  281,
+                           "text":  "〔唐〕李商隱著，劉學鍇、余恕誠集解，《李商隱詩歌集解》，北京：中華書局，1988年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  190.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  282,
+                           "text":  "［後晉］劉昫等，《舊唐書》，北京：中華書局，1975 年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  233.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  283,
+                           "text":  "〔宋〕司馬光，《資治通鑑》，〔南宋〕鄂州覆〔北宋〕刊龍爪本，約西元 12世紀。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  255,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  284,
+                           "text":  "〔明〕郝敬，《尚書辨解》，臺北：藝文印書館，1969年《百部叢書集成》，據《湖北叢書》本影印。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  298.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  285,
+                           "text":  "近人論著",
+                           "page":  17,
+                           "xPt":  109.15,
+                           "yPt":  348.4,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  286,
+                           "text":  "陳國球，《唐詩的傳承：明代復古詩論研究》，香港：香港大學中國文學系博士論文，1988年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  377.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  287,
+                           "text":  "王叔岷，〈論校詩之難〉，《臺大中文學報》第3期，1979年12月，頁 1-5。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  420.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  288,
+                           "text":  "余英時，〈清代思想史的一個新解釋〉，《歷史與思想》，臺北：聯經出版事業公司，1976年，頁 121-156。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  442.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  289,
+                           "text":  "柯慶明，《境界的再生》，臺北：幼獅文化事業公司，1977年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  485.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  290,
+                           "text":  "　　　，《中國文學的美感》，增訂新版，新北：聯經出版事業公司，2022年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  507,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  291,
+                           "text":  "劉苑如，《身體‧性別‧階級──六朝志怪的常異論述與小說美學》，臺北：中央研究院中國文哲研究所，2002 年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  550.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  292,
+                           "text":  "［日］吉川幸次郎著，鄭清茂譯，《宋詩概說》，臺北：聯經出版事業公司，1977年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  593.25,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  293,
+                           "text":  "［日］興膳宏著，蕭燕婉譯註，《中國文學理論》，臺北：聯經出版事業公司，2014年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  636.75,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  294,
+                           "text":  "［美］宇文所安著，賈晉華、錢彥譯，《晚唐：九世紀中葉的中國詩歌（827-860）》，北京：生活‧讀書‧新知三聯書店，2011年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  679.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  295,
+                           "text":  "［美］孫康宜著，李奭學譯，《陳子龍柳如是詩詞情緣》，增訂本，西安：陝西師範大學出版社，1998年。",
+                           "page":  17,
+                           "xPt":  85.15,
+                           "yPt":  723,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  296,
+                           "text":  "植木久行，《唐詩の風土》，東京：研文出版，1983年。",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  75,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  297,
+                           "text":  "Lewis, Mark Edward. Writing and Authority in Early China. Albany: State University of New York Press, 1999. ",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  97.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  298,
+                           "text":  "Sontag, Susan. Illness as Metaphor and AIDS and Its Metaphors. New York: Farrar, Straus and Giroux, 1989. ",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  140.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  299,
+                           "text":  "報刊文獻",
+                           "page":  18,
+                           "xPt":  109.15,
+                           "yPt":  190.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  300,
+                           "text":  "余國藩著，李奭學譯，〈先知‧君父‧纏足──狄百瑞著《儒家的問題》商榷〉，《中國時報》第39版（人間副刊），1993年5月20-21日。",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  219,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  301,
+                           "text":  "Lev, Michael A. “Nativity Signals Deep Roots for Christianity in China,” Chicago Tribune [Chicago] 18 March 2001, Sec. 1, p. 4.",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  262.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  302,
+                           "text":  "網路資料",
+                           "page":  18,
+                           "xPt":  109.15,
+                           "yPt":  312.4,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  303,
+                           "text":  "漢籍電子文獻資料庫，http://hanji.sinica.edu.tw/，瀏覽日期：2019 年10 月 14 日。",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  339.4,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  375.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  393.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  411.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  429.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  308,
+                           "text":  "\f",
+                           "page":  18,
+                           "xPt":  85.15,
+                           "yPt":  447.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  73.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  310,
+                           "text":  "附件一：",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  91.15,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  109.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  312,
+                           "text":  "清大(電子授權書) 必備，不論是否授權都要裝訂【授權書簽名：請用藍筆親簽】",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  132.75,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  313,
+                           "text":  "清大(紙本授權書) 必備，不論是否授權都要裝訂【授權書簽名：請用藍筆親簽】",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  168.75,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  314,
+                           "text":  "國家圖書館(電子授權書) 有授權才要裝訂(2 張。1 張裝訂在論文中、1 張繳交圖書館櫃檯)【授權書簽名：請用藍筆親簽】",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  205.9,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  315,
+                           "text":  "國家圖書館(紙本論文延後公開/下架申請書)→紙本論文有申請延後公開才要繳交【正本夾附在註冊組轉交國圖那本論文上】",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  260.25,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  316,
+                           "text":  "華藝(電子授權書) 有授權才要交【不要裝訂，繳交圖書館櫃檯】【授權書簽名：請用藍筆親簽】",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  315.75,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  317,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  371.65,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  408.4,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  319,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  444.4,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  320,
+                           "text":  "或",
+                           "page":  19,
+                           "xPt":  85.15,
+                           "yPt":  479.65,
+                           "fontName":  "DFKai-SB",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  321,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  85.15,
+                           "yPt":  73.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  322,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  85.15,
+                           "yPt":  467.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  85.15,
+                           "yPt":  485.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  324,
+                           "text":  "相關規定參考鏈結：",
+                           "page":  20,
+                           "xPt":  85.15,
+                           "yPt":  502.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  325,
+                           "text":  "清大「紙本論文裝訂順序」：https://registra.site.nthu.edu.tw/var/file/211/1211/img/75/203558730.pdf",
+                           "page":  20,
+                           "xPt":  103.15,
+                           "yPt":  520.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  326,
+                           "text":  "清大總圖「博碩士論文下載區」（浮水印下載）：",
+                           "page":  20,
+                           "xPt":  103.15,
+                           "yPt":  556.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  327,
+                           "text":  "https://www.lib.nthu.edu.tw/ETD/downloads/downloads.htm",
+                           "page":  20,
+                           "xPt":  85.15,
+                           "yPt":  575.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  328,
+                           "text":  "清大教務處註冊組研究生「畢業」相關規定與表格：",
+                           "page":  20,
+                           "xPt":  103.15,
+                           "yPt":  592.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  329,
+                           "text":  "https://registra.site.nthu.edu.tw/p/404-1211-5155.php",
+                           "page":  20,
+                           "xPt":  85.15,
+                           "yPt":  611.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  330,
+                           "text":  "中文系相關規定與表格下載區：",
+                           "page":  20,
+                           "xPt":  103.15,
+                           "yPt":  628.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  331,
+                           "text":  "https://cl.site.nthu.edu.tw/p/426-1401-22.php?Lang=zh-tw",
+                           "page":  20,
+                           "xPt":  85.15,
+                           "yPt":  647.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  332,
+                           "text":  "《清華中文學報》撰稿格式：",
+                           "page":  20,
+                           "xPt":  103.15,
+                           "yPt":  664.9,
+                           "fontName":  "PMingLiU",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  333,
+                           "text":  "https://cl.site.nthu.edu.tw/var/file/401/1401/attach/33/pta_111387_8502516_66143.pdf",
+                           "page":  20,
+                           "xPt":  85.15,
+                           "yPt":  683.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  334,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  85.15,
+                           "yPt":  719.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

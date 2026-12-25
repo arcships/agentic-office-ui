@@ -1,0 +1,273 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0183-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:04Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0183-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0183-docx.docx",
+                   "sha256":  "00d10737a45e65965b81df5ddc7cb72cf6e9aeb789d0d0a8bdb8b550395426fc",
+                   "bytes":  26949
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  38,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2016/47",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to Air Conditioning Inspections within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "This request relates to UK Legislation, specifically TM44 Air Conditioning Inspections. ",
+                           "page":  1,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Q. Are you responsible for any buildings with more than 12kw of air conditioning present?",
+                           "page":  1,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Q. Who is the responsible person for ensuring that your buildings are inspected and reports lodged, please provide the name, address, and telephone number of the responsible person.",
+                           "page":  1,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Q. If your TM44 Air Conditioning Inspection Certificates are in place, what is their expiry date?  ",
+                           "page":  1,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Q. What was the order value of the works placed with the Company who undertook the work?",
+                           "page":  1,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Q. How many Certificates were produced?",
+                           "page":  1,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Q. Was the TM44 Inspector independent as required under the Regulations?",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Q. Name the Inspector Organisation.",
+                           "page":  1,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  316.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Q. Are you responsible for any buildings with more than 12kw of air conditioning present?",
+                           "page":  1,
+                           "yPt":  330
+                       },
+                       {
+                           "index":  20,
+                           "text":  "A. Yes",
+                           "page":  1,
+                           "yPt":  342.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Q. Who is the responsible person for ensuring that your buildings are inspected and reports lodged, please provide the name, address, and telephone number of the responsible person.",
+                           "page":  1,
+                           "yPt":  356.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "A. Ultimately the Chief Fire Officer is responsible for ensuring all regulations are met accordingly however these powers may be delegated, in this case delegated to John Mann, Humberside Fire and Rescue Service, Summergroves Way, Hull Tel No 01482567144.",
+                           "page":  1,
+                           "yPt":  381.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Q. If your TM44 Air Conditioning Inspection Certificates are in place, what is their expiry date?",
+                           "page":  1,
+                           "yPt":  421.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "A. 06 Jan 2019",
+                           "page":  1,
+                           "yPt":  434.25
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Q. What was the order value of the works placed with the Company who undertook the work?",
+                           "page":  1,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  26,
+                           "text":  "A. £655.00",
+                           "page":  1,
+                           "yPt":  460.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Q. How many Certificates were produced?",
+                           "page":  1,
+                           "yPt":  474
+                       },
+                       {
+                           "index":  28,
+                           "text":  "A. One",
+                           "page":  1,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Q. Was the TM44 Inspector independent as required under the Regulations?",
+                           "page":  1,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "A. Yes",
+                           "page":  1,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Q. Name the Inspector Organisation.",
+                           "page":  1,
+                           "yPt":  526.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "A. ACI Reports Ltd",
+                           "page":  1,
+                           "yPt":  538.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  552
+                       },
+                       {
+                           "index":  34,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  565.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  654.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  667.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

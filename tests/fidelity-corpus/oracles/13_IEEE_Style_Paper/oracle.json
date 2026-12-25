@@ -1,0 +1,395 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "13_IEEE_Style_Paper",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:51:16Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "13_IEEE_Style_Paper.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/13_IEEE_Style_Paper.docx",
+                   "sha256":  "ca9e94626946656fd33db0371960ba8c034d6944665e58d3db8ddc489246a603",
+                   "bytes":  37958
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  37,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  10,
+                          "paragraphs":  31
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  14,
+                          "paragraphs":  5
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  24,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "A Novel Approach to Document Conversion\u000bUsing Layout-Aware Parsing",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  2,
+                           "text":  "First Author, Second Author, Third Author\u000bDepartment of Computer Science, University of Technology\u000bemail@university.edu",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  177.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Abstract",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  240.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  4,
+                           "text":  "This paper presents a novel approach to converting document formats while preserving layout fidelity. We propose a multi-pass parsing algorithm that analyzes document structure, extracts semantic content, and reconstructs the layout in the target format. Our method achieves 95% layout accuracy on a benchmark of 500 documents across various formats including DOCX, XLSX, and PDF.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  260.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  5,
+                           "text":  "1. Introduction",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  337.15,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Document format conversion is a fundamental problem in information technology. Organizations frequently need to convert documents between formats for archival, sharing, and processing purposes. The challenge lies in preserving the visual layout, formatting, and semantic structure of the original document [1].",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  357,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Traditional approaches rely on simple text extraction followed by re-rendering, which often loses important formatting information such as margins, indentation, font styles, and table layouts [2].",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  420,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  8,
+                           "text":  "2. Related Work",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  470.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Several approaches have been proposed for document conversion. Smith et al. [4] introduced a rule-based system that handles specific format pairs.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  490.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  10,
+                           "text":  "3. Experimental Results",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  540.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Table 1 shows the comparison of our method against baselines.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  560.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Method",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  583.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Accuracy (%)",
+                           "page":  1,
+                           "xPt":  198,
+                           "yPt":  583.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Speed (docs/s)",
+                           "page":  1,
+                           "xPt":  306,
+                           "yPt":  583.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Memory (MB)",
+                           "page":  1,
+                           "xPt":  414,
+                           "yPt":  583.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  583.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Rule-based",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  595.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  18,
+                           "text":  "78.2",
+                           "page":  1,
+                           "xPt":  198,
+                           "yPt":  595.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  19,
+                           "text":  "120",
+                           "page":  1,
+                           "xPt":  306,
+                           "yPt":  595.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  20,
+                           "text":  "256",
+                           "page":  1,
+                           "xPt":  414,
+                           "yPt":  595.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  595.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  22,
+                           "text":  "ML-based",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  607.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  23,
+                           "text":  "85.5",
+                           "page":  1,
+                           "xPt":  198,
+                           "yPt":  607.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  24,
+                           "text":  "45",
+                           "page":  1,
+                           "xPt":  306,
+                           "yPt":  607.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  25,
+                           "text":  "1024",
+                           "page":  1,
+                           "xPt":  414,
+                           "yPt":  607.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  607.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Ours",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  619.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  28,
+                           "text":  "95.1",
+                           "page":  1,
+                           "xPt":  198,
+                           "yPt":  619.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  29,
+                           "text":  "89",
+                           "page":  1,
+                           "xPt":  306,
+                           "yPt":  619.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  30,
+                           "text":  "512",
+                           "page":  1,
+                           "xPt":  414,
+                           "yPt":  619.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  619.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  32,
+                           "text":  "References",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  655.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  33,
+                           "text":  "[1] A. Brown, Document Processing: Principles and Practice, IEEE Trans., vol. 45, 2023.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  675.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  34,
+                           "text":  "[2] C. Davis et al., Layout-aware text extraction from PDF documents, Proc. ICDAR, 2022.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  690.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  35,
+                           "text":  "[3] E. Fisher and G. Harris, Cross-format document conversion, J. Info. Sci., 2021.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  706.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  36,
+                           "text":  "[4] I. Smith et al., Rule-based multi-format document converter, Proc. DocEng, 2020.",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  37,
+                           "text":  "[5] K. Johnson and L. Lee, Learning document conversion, Proc. ACL, 2023.",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  87.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

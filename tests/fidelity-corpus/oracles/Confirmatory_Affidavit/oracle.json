@@ -1,0 +1,402 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "Confirmatory_Affidavit",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:52:52Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "Confirmatory_Affidavit.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/Confirmatory_Affidavit.docx",
+                   "sha256":  "88dea80677f422afd08c2b0d19eab85d8e2e69cbbf0f4bc949ddf5113990f239",
+                   "bytes":  36193
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  35,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Arial",
+                          "sizePt":  12,
+                          "paragraphs":  23
+                      },
+                      {
+                          "family":  "Arial MT",
+                          "sizePt":  12,
+                          "paragraphs":  5
+                      },
+                      {
+                          "family":  "Arial MT",
+                          "sizePt":  13,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "Arial MT",
+                          "sizePt":  10,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Arial MT",
+                          "sizePt":  8.5,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Arial MT",
+                          "sizePt":  7.5,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Arial MT",
+                          "sizePt":  11.5,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Arial MT",
+                          "sizePt":  11,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  72.4,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  124.5,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  136.15,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  8.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "I, the undersigned,",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  150.4,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  164.65,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  7.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Sofia Verbitckaia",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  178.15,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  192,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  8,
+                           "text":  "hereby state under oath,",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  205.9,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  219.4,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  234.4,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  11,
+                           "text":  "I am an adult female with full legal capacity and currently reside at Fuga Qui minima aut, Sunt magni praesenti.",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  249.4,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  304.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  13,
+                           "text":  "I am a Russian national, born in Omck / Russia, on 21 December 1999. I have been issued with a Russian passport, with passport number 770752777. A copy of my passport is attached hereto marked as Annexure \"A1\". ",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  332.25,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  11.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  412.15,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  15,
+                           "text":  "I confirm the content of the Affidavit in terms of regulation 3(2)(d) of the Immigration Regulations, 2014, deposed to by my spouse Jada Randolph, in as far it relates to me.",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  439.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  522.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  550.15,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  18,
+                           "text":  "__________________________________",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  564,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  19,
+                           "text":  "SOFIA VERBITCKAIA",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  595.9,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  609.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  21,
+                           "text":  "SIGNED AT __________________ ON THIS THE ____ DAY OF __________ 2026.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  637.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  658.15,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  23,
+                           "text":  "I hereby certify that the deponent to this affidavit has acknowledged to me that:",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  678.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  699.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  25,
+                           "text":  "She knows and understands the contents hereof and that it is true and correct;",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  720.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  26,
+                           "text":  "She has no objection to taking the prescribed oath; and",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  741,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  27,
+                           "text":  "She regards the prescribed oath as binding on her conscience.",
+                           "page":  2,
+                           "xPt":  108,
+                           "yPt":  72,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  92.65,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  29,
+                           "text":  "I certify that the deponent has confirmed aforesaid (a) to (c) before me, that the contents of this affidavit is sworn to duly and that the Regulations as contained in Government Notice No. R.1258 of 21 July 1972 (as amended) and Government Notice No. R.1648 dated 19 August 1977 (as amended) have been complied with.",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  113.25,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u000b________________________",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  196.15,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  31,
+                           "text":  "COMMISSIONER OF OATHS",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  237.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Name:",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  258.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Address:",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  279,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Designation:",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  299.65,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  320.25,
+                           "fontName":  "Arial MT",
+                           "fontSizePt":  11
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

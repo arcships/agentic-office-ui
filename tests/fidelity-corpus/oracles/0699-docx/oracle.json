@@ -1,0 +1,297 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0699-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:28:56Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0699-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0699-docx.docx",
+                   "sha256":  "ac8eb4f729be1bc90f55afc6211515517e10fdbef93e0c08b361d18fd491d4b0",
+                   "bytes":  71348
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  42,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  223.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Subject:\tLand East of Victoria Centre, Acton Lane, Park Royal, London, NW10 (OPDC application reference 17-0017-OPDC)",
+                           "page":  1,
+                           "yPt":  237
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Meeting date:13 December 2017",
+                           "page":  1,
+                           "yPt":  264.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Report to:\tPlanning Committee",
+                           "page":  1,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Report of:\tDirector of Planning",
+                           "page":  1,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  8,
+                           "text":  "For Decision.",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "________________________________________________________________",
+                           "page":  1,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "This report will be considered in public.",
+                           "page":  1,
+                           "yPt":  361.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "________________________________________________________________",
+                           "page":  1,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  388.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Introduction",
+                           "page":  1,
+                           "yPt":  414.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "This addendum report supplements the main committee report for agenda item 5 which relates to the planning application at Land East of Victoria Centre. It has been produced for the purposes of considering the application against the Consultation Draft London Plan (2017), which was published after the main committee report had been finalised. It also provides some minor clarifications to the main report.",
+                           "page":  1,
+                           "yPt":  434.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Consultation Draft London Plan (December 2017)",
+                           "page":  1,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "On 1 December 2017, the Draft London Plan was published for public consultation until 2 March 2018. Whilst the Draft London Plan will not hold full weight for decision making purposes until it has been through examination and is finally published, it is a material consideration in the determination of this planning application. ",
+                           "page":  1,
+                           "yPt":  549
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Draft London Plan policy H15 (Specialist older persons housing) supports the provision of affordable housing within specialist older persons housing schemes, in accordance with Policy H5 (Delivering Affordable Housing) and Policy H6 (Threshold approach to applications). It goes on to require developments of this nature to deliver the highest standards of accessible and inclusive design in accordance with Policy D3 (Inclusive Design). ",
+                           "page":  1,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  19,
+                           "text":  "The proposed development provides 35% affordable housing and has been fully viability tested in accordance with the threshold approach, in line with guidance set out in the Mayor’s Affordable Housing and Viability SPG. It also meets the required inclusive design standards.  ",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Table 4.4 (Annual borough benchmarks for specialist older persons housing) of the Consultation Draft London Plan (2017) provides a benchmark for the provision of 230 new specialist housing units per annum within the London Borough of Brent. The proposal would contribute significantly towards meeting the annual benchmark for this type of accommodation within LBB.",
+                           "page":  2,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Other relevant policies include those relating to Design (chapter 3), Sustainable Infrastructure (chapter 9) and Transport (chapter 10).  Officers are satisfied that the proposal accords with the aims and objectives of the Consultation Draft London Plan and that there are no significant policy conflicts that would indicate an alternative recommendation or necessitate amendments to the scheme.",
+                           "page":  2,
+                           "yPt":  208.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Minor Clarifications",
+                           "page":  2,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Paragraph 2.1(a) refers to 48 x 1 bed units. This should read 49 x 1-bed units, as set out elsewhere in the report. For clarification, 49 x 1-bed units equates to 35% affordable housing when measured by units and habitable rooms.",
+                           "page":  2,
+                           "yPt":  322.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Paragraph 2.1 (a) also states that the contribution of £150,000 towards public realm, highways and transport improvements in Park Royal Centre shall be paid prior to the commencement of development.  This should read prior to occupation of the development. This is a more appropriate trigger given the likely timescales anticipated for public realm improvements in the area.",
+                           "page":  2,
+                           "yPt":  370.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "The table beneath paragraph 7.23 should read “Affordable Rent, capped at 80% of Market Rents (exclusive of service charge)” rather than inclusive of service charge. The service charges for the proposed units are estimated to be in the region of £50 per week, in line with those at the nearby Visram House. The total indicative weekly rents inclusive of service charge would therefore be £243. ",
+                           "page":  2,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Whilst the affordable rents reported within the table have been expressed as exclusive of service charge, the estimated weekly rents inclusive of service charge would remain in line with the Local Housing Allowance and below the benefit cap. ",
+                           "page":  2,
+                           "yPt":  534
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Recommendation",
+                           "page":  2,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Part 2.1 of the recommendation in the main Committee report is amended as follows:",
+                           "page":  2,
+                           "yPt":  627
+                       },
+                       {
+                           "index":  29,
+                           "text":  "2.1 Resolve to grant conditional planning permission subject to:",
+                           "page":  2,
+                           "yPt":  660.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "(a) The satisfactory completion of a legal agreement under Section 106 of the Town and Country Planning Act 1990 (as amended) to secure the following:",
+                           "page":  2,
+                           "yPt":  680.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Affordable housing",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  32,
+                           "text":  "The provision of 49 x 1 bed ‘extra care’ affordable housing units (35% by habitable room) as Affordable Rent at up to 80% of Market Rent levels, inclusive of service charges. ",
+                           "page":  3,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "A review mechanism:",
+                           "page":  3,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "A full re-appraisal of scheme viability to be triggered if the permission is not substantially implemented within 24 months after the grant of planning permission to test the scheme’s ability to provide additional affordable housing;",
+                           "page":  3,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  35,
+                           "text":  "A late review triggered on occupation of 75% of units to test the scheme’s ability to provide additional affordable housing.",
+                           "page":  3,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Nomination to all affordable housing units to London Borough of Brent.",
+                           "page":  3,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Public Realm, Highways and Transport",
+                           "page":  3,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Contribution of £150,000 towards public realm, highways and transport improvements in Park Royal Centre, to be paid prior to the occupation of development.",
+                           "page":  3,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  40,
+                           "text":  "The applicant to enter into a Section 278 agreement with the Local Highway Authority to secure highway works including reinstatement of the footway on Acton Lane adjacent to the boundary of the site.",
+                           "page":  3,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  42,
+                           "text":  "4.2\tThe remainder of the recommendation remains unchanged from the main committee report.",
+                           "page":  3,
+                           "yPt":  381.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

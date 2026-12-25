@@ -1,0 +1,124 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "docx-two-columns",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:56:48Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "docx-two-columns.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/test-data/corpus/docx-two-columns.docx",
+                   "sha256":  "5b2924e4b93eb4738752ca20ef8b22e08493652ce2066853d9e7ea3096aefe24",
+                   "bytes":  1112
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  8,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "等线",
+                          "sizePt":  11,
+                          "paragraphs":  8
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Column paragraph 01.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Column paragraph 02.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  97.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Column paragraph 03.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  122.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Column paragraph 04.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  147.75,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Column paragraph 05.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  172.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Column paragraph 06.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  198.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Column paragraph 07.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  223.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Column paragraph 08.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  248.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

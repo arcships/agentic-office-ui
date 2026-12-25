@@ -1,0 +1,123 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0160-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:06Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0160-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0160-docx.docx",
+                   "sha256":  "0b25f99ba42f8b6f970de51dce26720b0b8f62a0423d8280625bede6a13e4ccc",
+                   "bytes":  25535
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  13,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2014-65",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your email in which you asked for remuneration details.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Although have you made the request under the Freedom of Information Act 2000 I don’t propose to deal with it under that legislation as the information you have requested is already available to you in the Annual Statement of Accounts.  This document is available on our website at the following address:",
+                           "page":  1,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "http://www.humbersidefire.gov.uk/uploads/files/Item_10_-_Annual_Statement_of_Accounts_-_Appendix_1_090614.pdf",
+                           "page":  1,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "The specific details you have requested are on page 18 (using the numbers at the top of the page).",
+                           "page":  1,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  387.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

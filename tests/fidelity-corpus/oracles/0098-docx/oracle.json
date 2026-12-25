@@ -1,0 +1,243 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0098-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:27Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0098-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0098-docx.docx",
+                   "sha256":  "b37b967e884d8c403a5266525db1b77da60fdbd94494b46a6246f4af2670dad6",
+                   "bytes":  28189
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  33,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "ECB Guidance Note:  “Food businesses” and allergen information",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "The ECB has recently received a number of queries from Clubs concerning recent regulatory developments in regard to the provision of allergen information about food and drink/cricket teas provided by Clubs to members and guests. ",
+                           "page":  1,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "This Guidance Note is intended to supplement the ECB’s ‘Food and Beverage Management in Cricket Clubs’ document, available at http://static.ecb.co.uk/files/food-and-beverage-brochure-13015.pdf.",
+                           "page":  1,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Is your Club a “food business”?",
+                           "page":  1,
+                           "yPt":  194.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Under European Union law certain operations supplying food need to be registered with their local authority.  These operations are known as “food businesses” and that term applies whether or not an operation is seeking to make a profit. It is therefore important to determine whether your Club will be considered to be a food business and, if so, you will need to register and regulatory requirements relating to allergen information will apply to your Club (see below). ",
+                           "page":  1,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Your Club will be considered a food business if it has (i) a “certain continuity of activities”; and (ii) a “certain degree of organisation”, in regard to its supply of food and drink/cricket teas.  In accordance with Food Standards Agency (FSA) guidance, available at https://www.food.gov.uk/sites/default/files/multimedia/pdfs/hall-provision.pdf,   ‘continuity’ generally means more frequently than once a month and ‘organisation’ is largely dependent on the level of risk involved in supplying food. ",
+                           "page":  1,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "During a cricket season, it is expected that the vast majority of Clubs would be considered to have sufficient ‘continuity’ in regard to their supply of food and drink/cricket teas. ‘Organisation’ is therefore likely to be the determining factor. ",
+                           "page":  1,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Whether a Club has a sufficient level of ‘organisation’ to warrant registration may not be straightforward to determine and the position will vary significantly between Clubs. However, in the ECB’s view, cricket teas consisting of tea/coffee and biscuits, other pre-packaged dry foods (e.g. packets of crisps), and foods that can be kept safely at room temperature are likely to be of limited risk/require less organisation; whereas cricket teas which include the provision of hot or ‘home made’ food (e.g. sandwiches or cakes prepared by the Club), ready-to-eat foods that need to be kept cool to remain safe, or food served to vulnerable persons (e.g. infants or the elderly) would likely be considered higher risk/to require more organisation. ",
+                           "page":  1,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Unfortunately, it will not be clear in all cases whether a Club should or should not register as a food business and many Clubs will be marginal cases. Each Club should therefore first make its own determination in accordance with the FSA Guidance and its own food practices. However, as a general rule, it is the ECB’s recommendation that any Club which (i) charges for any food or drink; and/or (ii) prepares food for its members or guests (i.e. ‘home-made’ food as opposed to pre-packaged, shop bought food); and/or (iii) provides food to the elderly or infants under 5 years old, should seek to register or at least make relevant enquiries of its local authority as to whether it should register.",
+                           "page":  1,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Any Club which is in any doubt as to its position having considered this Guidance Note and the FSA Guidance should seek advice from its local authority and, in the event a Club decides it does not need to register, it should document its reasons for not doing so.",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Allergen advice",
+                           "page":  2,
+                           "yPt":  128.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Food businesses",
+                           "page":  2,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "From 13 December 2014, food businesses came under a legal/regulatory obligation to provide allergen information about the food they provide. This includes a new requirement that applies to ‘loose foods’, which in essence is food and drink which is not pre-packaged (in regard to which allergen/ingredient information should appear on the package). In the context of Clubs, this may include, for example, cooked meals and ‘home-made’ cakes and sandwiches.",
+                           "page":  2,
+                           "yPt":  179.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "There are 14 main allergens that need to be identified if they are used as ingredients in food. Food businesses need to provide information about these allergenic ingredients appearing in foods which they provide. Those 14 allergens are as follows:",
+                           "page":  2,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Cereals containing gluten (you need to specifically declare wheat (such as spelt and Khorasan Wheat), barley, rye and oats); Crustaceans (for example crab, lobster, prawn, shrimp, crayfish); egg; fish; soya beans; milk; peanuts; Nuts (you need to specifically declare almonds, hazelnuts, walnuts, pecan nuts, Brazil nuts, pistachio, cashew, Macademia or Queensland nut ); sulphur dioxide (where added and is above 10mg/ kg in the finished product. Often found in dried fruit and wine); celery; mustard; molluscs (for example snail, oyster, mussels, octopus, squid, scollops); lupin; sesame. ",
+                           "page":  2,
+                           "yPt":  322.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "In the event a food business is providing food which contains any of the above ingredients, there are a number of ways in which allergen information can be provided, including (although not exclusively):",
+                           "page":  2,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Displaying specific information about the allergens contained in specific food on a menu or in suitably prominent locations (for instance, a chalkboard) in Club facilities. For example ‘Egg sandwich – contains egg, wheat, soy and milk’; ‘Tuna salad – contains fish, celery and mustard’; ‘Carrot cake – contains milk, egg, wheat and walnuts (nuts)’; ",
+                           "page":  2,
+                           "yPt":  481.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  543.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Displaying general information which states that allergen sufferers should make themselves known or enquire of Club staff/volunteers if they have concerns about any ingredients. For example ‘FOOD ALLERGIES AND INTOLERANCES – IN THE EVENT YOU SUFFER FROM FOOD ALLERGIES OR INTOLERANCE PLEASE MAKE YOURSELF KNOWN TO CLUB STAFF/VOLUNTEERS’; and",
+                           "page":  2,
+                           "yPt":  558.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  636
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Ensuring information is available to staff/volunteers involved in the provision of food and drink/cricket teas and they are able to handle requests for allergen information;",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Clubs are directed to the relevant FSA Guidance, available at http://www.food.gov.uk/sites/default/files/multimedia/pdfs/publication/loosefoodsleaflet.pdf. ",
+                           "page":  2,
+                           "yPt":  692.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Generally",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Whether or not your Club is a food business, the ECB’s view is that as a matter of good practice all Clubs should provide allergen information to its members and guests in order to mitigate risks to allergen sufferers. Such risks can be mitigated by taking the steps detailed above but also by taking other practical steps, e.g. asking members and visiting teams to inform the Club of any allergies in advance. ",
+                           "page":  3,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Further, all Clubs should be aware what to do in the event of a severe allergic reaction (as detailed in the FSA Guidance):",
+                           "page":  3,
+                           "yPt":  184.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Do not move the person suffering the reaction (this could make them worse);",
+                           "page":  3,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Call 999 immediately and describe what is happening, with reference to the word ‘anaphylaxis’ to ensure the urgency of the situation is communicated effectively;",
+                           "page":  3,
+                           "yPt":  241.15
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Ask the person whether they have an adrenaline pen and, if necessary, help them retrieve it (if someone present is trained appropriately, they may offer to assist); and",
+                           "page":  3,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Send someone outside to wait for the ambulance while someone else waits with the person suffering the reaction.",
+                           "page":  3,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Finally, Club staff and volunteers may find online training provided by the FSA in regard to food allergies to be a useful practical resource, available at http://allergytraining.food.gov.uk/english/. ",
+                           "page":  3,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Additional allergen resources for businesses are also available on the FSA’s website at:  http://www.food.gov.uk/business-industry/allergy-guide/allergen-resources.",
+                           "page":  3,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "April 2015 ",
+                           "page":  3,
+                           "yPt":  425.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

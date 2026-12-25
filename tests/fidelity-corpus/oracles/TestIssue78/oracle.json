@@ -1,0 +1,338 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "TestIssue78",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:55:59Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "TestIssue78.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/TestIssue78.docx",
+                   "sha256":  "725212b5d213b9cb0682f9bf6b053740914c2ca42f1c428e8a4ce1b495527c42",
+                   "bytes":  16327
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  29,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "宋体",
+                          "sizePt":  14,
+                          "paragraphs":  10
+                      },
+                      {
+                          "family":  "等线",
+                          "sizePt":  11,
+                          "paragraphs":  7
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  11,
+                          "paragraphs":  6
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  12,
+                          "paragraphs":  4
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  16,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  10.5,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  87.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  103.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  118.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  5,
+                           "text":  "使 用 单 位 名 称：",
+                           "page":  1,
+                           "xPt":  95.25,
+                           "yPt":  150,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  6,
+                           "text":  "#[userCompany]#",
+                           "page":  1,
+                           "xPt":  265.15,
+                           "yPt":  150,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  505.9,
+                           "yPt":  135,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  8,
+                           "text":  "单  位  内  编 号：",
+                           "page":  1,
+                           "xPt":  95.25,
+                           "yPt":  184.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  9,
+                           "text":  "#[unitName]#",
+                           "page":  1,
+                           "xPt":  265.15,
+                           "yPt":  184.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  505.9,
+                           "yPt":  169.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  11,
+                           "text":  "设   备   代  码 ：",
+                           "page":  1,
+                           "xPt":  95.25,
+                           "yPt":  219,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  12,
+                           "text":  "#[deviceCode]#",
+                           "page":  1,
+                           "xPt":  265.15,
+                           "yPt":  219,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  505.9,
+                           "yPt":  203.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  14,
+                           "text":  "设   备   类  别 ：",
+                           "page":  1,
+                           "xPt":  95.25,
+                           "yPt":  253.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  15,
+                           "text":  "#[cardTypeName]#",
+                           "page":  1,
+                           "xPt":  265.15,
+                           "yPt":  253.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  505.9,
+                           "yPt":  238.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  17,
+                           "text":  "检   测   日  期 ：",
+                           "page":  1,
+                           "xPt":  95.25,
+                           "yPt":  288,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  18,
+                           "text":  "#[checkStart]# 至 #[checkEnd]#",
+                           "page":  1,
+                           "xPt":  265.15,
+                           "yPt":  288,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  505.9,
+                           "yPt":  272.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  307.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  21,
+                           "text":  "填 写 说 明",
+                           "page":  1,
+                           "xPt":  95.25,
+                           "yPt":  327.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  505.9,
+                           "yPt":  323.25,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  23,
+                           "text":  "本原始记录适用于曳引驱动乘客与载货电梯的自行检测；",
+                           "page":  1,
+                           "xPt":  114,
+                           "yPt":  358.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  24,
+                           "text":  "本原始记录的检测基本内容、要求和方法等均依据《电梯自行检测规则》（TSG T7008-2023）和公司正式发布的《电梯检测作业指导书》制定；",
+                           "page":  1,
+                           "xPt":  114,
+                           "yPt":  381.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  25,
+                           "text":  "检测项目分为关键检测项目和一般检测项目两个类别，其中标有“*”的为关键检测项目；",
+                           "page":  1,
+                           "xPt":  114,
+                           "yPt":  428.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  26,
+                           "text":  "检测所使用的仪器、设备应完好，且在计量有效期内；",
+                           "page":  1,
+                           "xPt":  114,
+                           "yPt":  475.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  27,
+                           "text":  "检测过程中，检测人员应当使用检测信息化管理系统（如中奥智检系统、市场局检测系统等），按照《电梯检测作业指导书》的要求如实、规范地记录检测情况，不得漏检、漏记；",
+                           "page":  1,
+                           "xPt":  114,
+                           "yPt":  498.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  28,
+                           "text":  "检测记录填写，应按照如下要求进行填写：",
+                           "page":  1,
+                           "xPt":  114,
+                           "yPt":  568.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  29,
+                           "text":  "检测记录信息页按照检验报告、使用登记证、产品合格证、维保合同等现场实际情况信息进行填写，保证其信息的准确性；",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  589.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,75 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0380-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:49Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0380-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0380-docx.docx",
+                   "sha256":  "27077c4c33db60f99b6d140cb00d438affa86829568725dc5c059b736c1d4bb7",
+                   "bytes":  13248
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  5,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  " Figure 7: Rules to identify couples:",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "A couple relationship is inferred between the oldest two people in a household if either of the following is true:",
+                           "page":  1,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "at least one of the pair has a record on the benefits data where the other person is identified as their partner",
+                           "page":  1,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "the age difference between the two people is 12 years or less",
+                           "page":  1,
+                           "yPt":  169.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  195.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

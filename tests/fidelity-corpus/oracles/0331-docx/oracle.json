@@ -1,0 +1,1509 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0331-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:44Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0331-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0331-docx.docx",
+                   "sha256":  "8467a5f47ea2e0b0d0bedc6067050217a52474e959ffedd48a341635b6701913",
+                   "bytes":  40332
+               },
+    "oraclePdf":  null,
+    "pageCount":  5,
+    "paragraphCount":  244,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  36,
+                         "bottomMarginPt":  36,
+                         "leftMarginPt":  36,
+                         "rightMarginPt":  36
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Estate Development Budget\t",
+                           "page":  1,
+                           "yPt":  61.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  "2021/2022 Main Bid EDB Application form\t",
+                           "page":  1,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "The Estate Development Budget is a discretionary budget the Council funds from the Housing Revenue Account.",
+                           "page":  1,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  167.25
+                       },
+                       {
+                           "index":  8,
+                           "text":  "A Main Bid can be placed by resident associations or groups of tenants that have an idea for a community project that will cost up to £10,000 and result in one of the following:",
+                           "page":  1,
+                           "yPt":  180.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "• an improvement to a council housing owned building or community facility",
+                           "page":  1,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "• an improvement to council housing owned land or local environment ",
+                           "page":  1,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "• an improvement that benefits the community and the quality of life of tenants",
+                           "page":  1,
+                           "yPt":  249.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Please see our bid criteria for further details.",
+                           "page":  1,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "The final date for submitting Main Bids is the 30th September 2020. ",
+                           "page":  1,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "The bids will be voted on by a panel of elected residents in April 2021.",
+                           "page":  1,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Please contact the Community Engagement Team on 294651 if you need any further advice or require any help completing this form.",
+                           "page":  1,
+                           "yPt":  332.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "________________________________________________________________________",
+                           "page":  1,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  "1) Bid type",
+                           "page":  1,
+                           "yPt":  387.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "If you are submitting more than one main bid, please indicate the priority:",
+                           "page":  1,
+                           "yPt":  415.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "☐ One",
+                           "page":  1,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "X  Two ",
+                           "page":  1,
+                           "yPt":  458.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "☐ Three ",
+                           "page":  1,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  489.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "The Estate Development Budget is currently funding three bid types. ",
+                           "page":  1,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Please tell us which one you\u0027re applying for:",
+                           "page":  1,
+                           "yPt":  517.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  531
+                       },
+                       {
+                           "index":  32,
+                           "text":  "☐ Delivery of the project including work being carried out",
+                           "page":  1,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "☐ Supply of materials, goods or equipment ",
+                           "page":  1,
+                           "yPt":  574.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "☐ Grant payment for materials, goods, or equipment (you will need to provide receipts) ",
+                           "page":  1,
+                           "yPt":  603.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  619.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  633
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Bank account ",
+                           "page":  1,
+                           "yPt":  646.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  660.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Your association needs a bank account, or be working with an association who have an organisational bank account, to apply for a grant. ",
+                           "page":  1,
+                           "yPt":  674.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  702
+                       },
+                       {
+                           "index":  43,
+                           "text":  "☐ I confirm our association has a bank account, or is in the progress of setting one up",
+                           "page":  1,
+                           "yPt":  715.9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  731.25
+                       },
+                       {
+                           "index":  45,
+                           "text":  "☐ I confirm we are working with an association with a bank account ",
+                           "page":  1,
+                           "yPt":  745.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "     Name of association: ",
+                           "page":  1,
+                           "yPt":  760.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  774.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  788.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  51,
+                           "text":  "__________________________________________________________",
+                           "page":  2,
+                           "yPt":  63.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "2) Contact details",
+                           "page":  2,
+                           "yPt":  77.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Name of your community group or association:",
+                           "page":  2,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Area of the City (North, East, Central, West):",
+                           "page":  2,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Your first name:",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Last name:",
+                           "page":  2,
+                           "yPt":  187.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Phone number:",
+                           "page":  2,
+                           "yPt":  215.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  229.15
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Email address:",
+                           "page":  2,
+                           "yPt":  243
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  256.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Tell us a second person in your community group or organisation we can talk to about this application",
+                           "page":  2,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  298.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Their first name:",
+                           "page":  2,
+                           "yPt":  312
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  325.9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Their last name:",
+                           "page":  2,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Phone number:",
+                           "page":  2,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Email address:",
+                           "page":  2,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "_________________________________________________________________________",
+                           "page":  2,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "3) Group type",
+                           "page":  2,
+                           "yPt":  422.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "What type of group are you?",
+                           "page":  2,
+                           "yPt":  450
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "☐ Constituted residents’ association/group ",
+                           "page":  2,
+                           "yPt":  477.75
+                       },
+                       {
+                           "index":  81,
+                           "text":  "☐ Informal community group",
+                           "page":  2,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  82,
+                           "text":  "☐ Other (please state): ",
+                           "page":  2,
+                           "yPt":  508.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  524.25
+                       },
+                       {
+                           "index":  84,
+                           "text":  "____________________________________________________________________",
+                           "page":  2,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  85,
+                           "text":  "6) Project details",
+                           "page":  2,
+                           "yPt":  552
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  565.5
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  88,
+                           "text":  "a) Describe your project in no more than 500 words:",
+                           "page":  2,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  621
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Benches: 5/6 ",
+                           "page":  2,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  648.4
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  662.25
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  676.15
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  690
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  703.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  717.4
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  731.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  745.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  759
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  772.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  786.4
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  105,
+                           "text":  "b) How will this project benefit the local community and the quality of life for residents?",
+                           "page":  3,
+                           "yPt":  63.75
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  77.25
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  111,
+                           "text":  "c) Who will benefit from your project?",
+                           "page":  3,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  187.9
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  215.25
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  229.15
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  243
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  256.9
+                       },
+                       {
+                           "index":  120,
+                           "text":  "d) How will you know that this project has had a positive impact on your community?",
+                           "page":  3,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  284.25
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  298.15
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  312
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  325.9
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  126,
+                           "text":  "e) How have you ensured that other residents who will be affected by this project have been consulted?",
+                           "page":  3,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  422.25
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  132,
+                           "text":  "___________________________________________________________________________",
+                           "page":  3,
+                           "yPt":  450
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  134,
+                           "text":  "9) Bank details",
+                           "page":  3,
+                           "yPt":  477.75
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  491.25
+                       },
+                       {
+                           "index":  136,
+                           "text":  "- Name of account ( eg \u0027Anytown Community Group\u0027):",
+                           "page":  3,
+                           "yPt":  505.15
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  519
+                       },
+                       {
+                           "index":  138,
+                           "text":  "- Account number:",
+                           "page":  3,
+                           "yPt":  532.9
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "- Sort code:",
+                           "page":  3,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  574.15
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  601.9
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  615.4
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  629.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "___________________________________________________________________________",
+                           "page":  3,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  657
+                       },
+                       {
+                           "index":  148,
+                           "text":  "10) Evidence",
+                           "page":  3,
+                           "yPt":  670.9
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  684.4
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Please send us documents to support your application. Photographs of documents are acceptable.",
+                           "page":  3,
+                           "yPt":  698.25
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  712.15
+                       },
+                       {
+                           "index":  152,
+                           "text":  "- Evidence that you have spoken to other residents (eg. Social media links, meeting minutes or letters)",
+                           "page":  3,
+                           "yPt":  726
+                       },
+                       {
+                           "index":  153,
+                           "text":  "- Images or links to items you wish to purchase",
+                           "page":  3,
+                           "yPt":  753.4
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  767.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  "Email: communityengagement@brighton-hove.gov.uk",
+                           "page":  3,
+                           "yPt":  781.15
+                       },
+                       {
+                           "index":  156,
+                           "text":  "Post: Second Floor, West Wing, Bartholomew House, Bartholomew Square, Brighton, BN1 1JE",
+                           "page":  4,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  63.75
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  77.25
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  107.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  316.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  344.25
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  371.65
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  454.5
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  496.15
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  509.65
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  551.25
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  578.65
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  592.5
+                       },
+                       {
+                           "index":  197,
+                           "text":  "For internal use",
+                           "page":  4,
+                           "yPt":  606.4
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  620.25
+                       },
+                       {
+                           "index":  199,
+                           "text":  "Date bid received …………………………………..",
+                           "page":  4,
+                           "yPt":  634.15
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Housing   (eg Housing.North@brighton-hove.gov.uk)",
+                           "page":  4,
+                           "yPt":  648
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Does this bid effect the appearance of the estate or is it signage or is it a barbecue?   YES/NO",
+                           "page":  4,
+                           "yPt":  661.9
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  675.75
+                       },
+                       {
+                           "index":  203,
+                           "text":  "If yes, please consult with the Housing cluster team and provide comments below:",
+                           "page":  4,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  717
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  648
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007Senior schemes SeniorsHousing@brighton-hove.gov.uk",
+                           "page":  5,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  208,
+                           "text":  "Is this bid for a seniors scheme?       YES/NO",
+                           "page":  5,
+                           "yPt":  50.25
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  64.15
+                       },
+                       {
+                           "index":  210,
+                           "text":  "If yes, please consult with the Seniors team and provide comments below",
+                           "page":  5,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  213,
+                           "text":  "\u0007Structural work P\u0026Ienquiries@brighton-hove.gov.uk",
+                           "page":  5,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  214,
+                           "text":  "Does this bid involve any structural work?       YES/NO",
+                           "page":  5,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  216,
+                           "text":  "If yes, please consult with the team and provide comments below:",
+                           "page":  5,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\u0007Mechanical and electrical  M\u0026ETeam@brighton-hove.gov.uk",
+                           "page":  5,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  214.5
+                       },
+                       {
+                           "index":  221,
+                           "text":  "Does this bid involve any mechanical or electrical services or work?  YES/NO",
+                           "page":  5,
+                           "yPt":  228.4
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  223,
+                           "text":  "If yes, please consult with the team and provide comments below:",
+                           "page":  5,
+                           "yPt":  255.75
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  269.65
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  227,
+                           "text":  "\u0007Other Property and Investment checks  P\u0026Ienquiries@brighton-hove.gov.uk",
+                           "page":  5,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  228,
+                           "text":  "Does this bid involve anything that would be affected by the capital works programme, redecorating scheme or is it a tap?  YES/NO",
+                           "page":  5,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  339
+                       },
+                       {
+                           "index":  230,
+                           "text":  "If yes, please consult with the team and provide comments below:",
+                           "page":  5,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  234,
+                           "text":  "\u0007Carparks and Garages housing.carparks\u0026garages@brighton-hove.gov.uk",
+                           "page":  5,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  235,
+                           "text":  "Is this bid in a car park or a garage?  YES/NO",
+                           "page":  5,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  422.65
+                       },
+                       {
+                           "index":  237,
+                           "text":  "If yes, please consult with the team and provide comments below:",
+                           "page":  5,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  452.65
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u0007Community Engagement Officer authorisation",
+                           "page":  5,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  531
+                       },
+                       {
+                           "index":  242,
+                           "text":  "Name:                                                                                      Date: ",
+                           "page":  5,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  559.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

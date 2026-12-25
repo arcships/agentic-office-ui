@@ -1,0 +1,621 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0142-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:54Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0142-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0142-docx.docx",
+                   "sha256":  "949fca9553206fafbcb7866022254aa745f619215bac90176c7dbfddbe4cfbf0",
+                   "bytes":  6100612
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  96,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  18,
+                         "bottomMarginPt":  18,
+                         "leftMarginPt":  18,
+                         "rightMarginPt":  18
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  27.4
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\u0007PARC GWYLIAU DEDWYDD\t",
+                           "page":  1,
+                           "yPt":  27.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "CYLCHLYTHYR",
+                           "page":  1,
+                           "yPt":  52.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  37.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  37.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007RHIFYN 1  |  MAWRTH 2019 ",
+                           "page":  1,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  132.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007YN NEWYDD AR GYFER 2019",
+                           "page":  1,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Agoron ni ystafell sychu newydd i chi gael cadw eich cit i gyd yn gynnes a sych ar ôl diwrnod caled o gerdded!",
+                           "page":  1,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  190.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007DARGANFOD",
+                           "page":  1,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "2019 yw Blwyddyn Darganfod Cymru – felly dewch i ddarganfod ein llu o atyniadau, anturiaethau a phrofiadau! https://croeso.cymru/",
+                           "page":  1,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  372.75
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007MAE CROESO I GERDDWYR YNG NGHYMRU! ",
+                           "page":  1,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  499.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  548.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007O’r ffin Gymreig yn y Gogledd i Gas Gwent yn y de ddwyrain, mae Llwybr Arfordir Cymru’n cynnig 870 milltir o arfordir i ddewis ohono, i bobl o bob gallu i gychwyn cerdded eu ffordd i iechyd.",
+                           "page":  1,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Gall cerdded bywiog wella iechyd meddwl a chorfforol a lles, ac mae’n rhoi cyfle ffantastig i bobl o bob oed ffurfio arferion ymarfer corff positif. Yn ogystal â’r enillion ",
+                           "page":  1,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u0007iechyd a lles, mae Llwybr Arfordir Cymru’n cynnig y cyfle i fforio’r awyr agored a’r amgylchedd naturiol a hwyrach ddarganfod gweithgareddau newydd i gymryd rhan ynddynt. ",
+                           "page":  1,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Yma ym Mharc Gwyliau Dedwydd mae milltiroedd o deithiau cerdded godidog ar ein stepen ddrws. Felly cysylltwch rŵan! www.pgd.com",
+                           "page":  1,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007MAE’N FFAITH",
+                           "page":  1,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Mae mynd am dro hamddenol am hanner awr yn llosgi 75 calori. ",
+                           "page":  1,
+                           "yPt":  587.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Mae cerdded am hanner awr yn llosgi 99 ac mae hanner awr o gerdded cyflym yn llosgi 150 calori. ",
+                           "page":  1,
+                           "yPt":  658.9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  555.75
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007RHIFYN 1  |  MAWRTH 2019",
+                           "page":  2,
+                           "yPt":  33.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  27.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  37.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  66.4
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Mae Llwybr Arfordir Cymru’n dathlu ei seithfed pen-blwydd ym Mai 2019 gyda gŵyl gerdded ar hyd yr arfordir o Ogledd i De Cymru.",
+                           "page":  2,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Bydd Cerddwyr Cymru, mewn partneriaeth â sawl grŵp cerdded leol, yn cynnal rhaglen o saith daith cerdded mewn saith lle dros saith diwrnod.",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  56,
+                           "text":  "I ddarganfod mwy, ewch i www.ramblers.org.uk",
+                           "page":  2,
+                           "yPt":  229.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  269.25
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007/",
+                           "page":  2,
+                           "yPt":  56.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  66.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007“Cawsom arhosiad  gwych ym Mharc ",
+                           "page":  2,
+                           "yPt":  312
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Gwyliau Dedwydd. Roedd y staff yn hynod gyfeillgar a’r cyfleusterau yn union ",
+                           "page":  2,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "beth oedden ni eisiau!”",
+                           "page":  2,
+                           "yPt":  370.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  " - Henriette Andersen\u0007I gysylltu â Pharc Gwyliau Dedwydd ewch i  www.pgd.com",
+                           "page":  2,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "I holi am neilltuo lle, ffoniwch John ar 01234 567890. ",
+                           "page":  2,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Edrychwn ymlaen at glywed gennych! ",
+                           "page":  2,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007LLEFYDD GWYCH I YMWELD Â HWY TRA ‘DACH CHI YMA",
+                           "page":  2,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  487.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  509.25
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  509.65
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u000701",
+                           "page":  2,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Y rhan o’r Llwybr Arfordir gerllaw\u0007\u000702",
+                           "page":  2,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Y rheilffordd stêm i lawr y lôn ",
+                           "page":  2,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007\u0007\u000703",
+                           "page":  2,
+                           "yPt":  570.4
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Cynnyrch ffres yn y farchnad leol",
+                           "page":  2,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  611.25
+                       },
+                       {
+                           "index":  83,
+                           "text":  "\u000704",
+                           "page":  2,
+                           "yPt":  565.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Ein tafarn leol am ddiod ar ddiwedd y daith",
+                           "page":  2,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  611.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  576.4
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  703.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  658.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  703.5
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  750
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,285 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0341-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:49Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0341-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0341-docx.docx",
+                   "sha256":  "abf695c990bff4521d46bc748d5cf9fe47cf3da06afe7805a05777d6f297bf28",
+                   "bytes":  33587
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  40,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Appendix G ",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Description of indicative proposed OPDC posts",
+                           "page":  1,
+                           "yPt":  100.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Old Oak and Park Royal is London’s largest regeneration site, and when the HS2 and Crossrail stations open in 2026 it will be the most connected opportunity area in London, and possibly the UK.  There has been significant and continued interest in the location and there is a tremendous amount of work that must be done quickly to ensure that the scale of the opportunity can be planned not only effectively but in a way that maximises the benefits and captures the value for London and Londoners.  ",
+                           "page":  1,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "The HS2 Growth Taskforce identified the huge opportunities for delivering jobs and homes around HS2 stations and it is therefore appropriate that the OPDC has sufficient staff in place to undertake these important and urgent tasks.  The detailed work priorities have been identified in the OPDC Business Plan, and the immediate known priorities for the OPDC staff will be predominantly, although not exclusively, as follows:  ",
+                           "page":  1,
+                           "yPt":  229.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Building a strong vision and compelling proposition: to give Government, the private sector, and investors the confidence to invest in the infrastructure necessary to unlock the development potential; ",
+                           "page":  1,
+                           "yPt":  315
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Community benefit: engaging existing residential and business communities in preparing a Community Charter and Statement of Intent, setting out early activation activities to give them a strong sense of ownership of the emerging new neighbourhood, and newer arrivals the confidence to make it their location of choice; ",
+                           "page":  1,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Planning Framework: creating the foundations for transformational change through robust planning and regeneration policy and transparent governance arrangements that provides clear and consistent leadership and incentives to collaborate; ",
+                           "page":  1,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Publication of an Old Oak and Park Royal Opportunity Area Planning Framework (OAPF), and adoption of a Local Plan and CIL Charging Schedule to help realise the area’s growth potential;",
+                           "page":  1,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Planning Authority: undertaking statutory planning (Development Management) functions seamlessly, in fulfilment of the OPDC’s capacity as planning authority for the designated area;",
+                           "page":  1,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Delivery Strategy: preparation of a strategy alongside a robust delivery programme that sets out development phasing, the land assembly strategy and the framework for future commercial considerations and negotiation, along with clear development guidance on infrastructure delivery;",
+                           "page":  1,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Growth Strategy: preparation of the case to Government and other funding partners for investment, working with London and Partners, UKTI and others to set out and promote the significant development opportunities for potential investors; and secure support to finance and fund early strategic infrastructure;",
+                           "page":  1,
+                           "yPt":  611.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Infrastructure: Development of a phased infrastructure delivery plan to support integrated urban change across the area, including utilities, transport and social infrastructure;",
+                           "page":  1,
+                           "yPt":  670.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Communications Strategy: to foster a nigh quality relationship with local residential and businesses communities, securing their support and ownership, whilst actively marketing the area to developers, that enables a targeted, clear and consistent awareness of the scale of the opportunity; and ",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  14,
+                           "text":  "An overarching Performance Management Framework for the Old Oak and Park Royal Regeneration programme, with excellent financial control and efficiency that secures the maximum benefits through exemplar programme governance, active management of risks and issues, opportunities and challenges.",
+                           "page":  2,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "This list will of course continue to evolve as the full magnitude of this significant and unique regeneration project continues to take shape, but is indicative of the scale of work to be undertaken by the OPDC over the next two years.  The below sets out further information in relation to the nature of the proposed senior level posts.",
+                           "page":  2,
+                           "yPt":  202.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Executive Programme Office and Corporate Governance",
+                           "page":  2,
+                           "yPt":  273
+                       },
+                       {
+                           "index":  17,
+                           "text":  "The Chief Executive Officer will effectively lead the Old Oak and Park Royal Development Corporation (OPDC) to deliver the Mayor’s vision, manage the OPDC relationship with the Board, work with the Chair, Board and management team to set, implement and review the OPDC vision, mission and strategic plan, and enhance the OPDC’s impact and profile with key delivery partners and stakeholders at both local and regional level.  The CEO will lead and guide the recruitment of the OPDC.  This post will be supported by an Executive Assistant, who would also provide day to day support to the Director of Planning.",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "The Head of Programme will provide oversight of all the corporate functions and drive forward delivery of the OPDC business plan by utilising effective programme management, and will undertake and oversee the governance, risks and issues management, budgetary management and assurance for of OPDC.  The Head of Programme will lead on all Corporate Governance management and provide the gateway for the OPDC programme, providing monitoring and oversight of delivery of OPDC Business Plan and leading on the operational management of the OPDC and all its business functions.  The Head of Programme will also manage the shared services arrangements, lead on financial reporting, risk management, assurance and auditing, decision making control and change management control, and lead on contracts and procurement.  The Head of Programme will provide the interface between the Executive and the Secretariat, including leading on the preparation of agendas and reports for board meetings. This is a key role in the delivery of OPDC objectives and will be supported by officers as appropriate.  ",
+                           "page":  2,
+                           "yPt":  405.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  596.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Planning",
+                           "page":  2,
+                           "yPt":  611.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "The Director of Planning will be the Chief Planning Officer for the OPDC, which is the statutory Planning Authority for the designated area.  The Director of Planning will oversee and drive forward the Planning Policy and Planning Development.  This is a key role in the delivery of OPDC objectives, and in order for the OPDC to conduct its responsibilities to the highest standard it is appropriate to follow the planning department structure of the other Mayoral Development Corporation, the London Legacy Development Corporation, (LLDC), and it is therefore recommended that a Director of Planning should be appointed at the earliest opportunity.",
+                           "page":  2,
+                           "yPt":  625.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "The Head of Development Management will lead the day-to-day statutory development management obligations of the OPDC.  Given the scale of regeneration potential at Old Oak there is already substantial interest amongst the development sector and pre-application discussions have commenced on a number of significant development sites.  It is anticipated that the workload will accelerate substantially as pre-application discussions identify in the run-up to submission.  The first major planning application is expected in the summer of 2015 and within the first two years 400 planning applications are expected to be received, of which a quarter are expected to be determined by the OPDC.  ",
+                           "page":  3,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "The Head of Planning Policy will lead the day-to-day work required for the OPDC to fulfil its statutory duty to prepare a Local Plan and CIL.  Given the scale of regeneration potential at Old Oak there a significant opportunity set out a new statutory masterplan that will guide the development of Old Oak and Park Royal over the next 20 years.  As planning making authority, the OPDC has an urgent priority to provide development certainty through the planning framework to ensure the OPDC can be in the best possible position to capture the benefits from the already substantial interest amongst the development sector.  It is anticipated that the workload will be substantial given the need to progress with the Local Plan and CIL preparation rapidly.  ",
+                           "page":  3,
+                           "yPt":  248.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Both roles will play a key function in the delivery of OPDC objectives and align with the planning department structure of the other Mayoral Development Corporation, the LLDC. These roles will be supported by a Principal and Senior Planning Officers, a Planning Officer to lead on validation and a Planning Technician to support the functions of the Planning department. ",
+                           "page":  3,
+                           "yPt":  395.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  469.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Land",
+                           "page":  3,
+                           "yPt":  484.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "The Head of Land will lead the development of the land strategy for Old Oak, in particular development of the land options that will lead preparation of a delivery strategy.  The Head of Land will bring a strong commercial and delivery experience from the housing and property sector to scope out the Corporations’ future commercial work programme.  Over the next six months the Head of Land would prepare a report setting out strategic options for ODPC in relation to land, for consideration and approval by the OPDC Board, develop the public sector land strategy, including proposed governance mechanisms, and establish productive working relationships with key landowners, investors, and interested parties in the development of the land at ODPC. A key priority will be to develop an enhanced understanding of the existing and future value of land associated with investments in new transport infrastructure and known property developments, and investment requirements required to unlock regeneration",
+                           "page":  3,
+                           "yPt":  498.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  675
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Regeneration",
+                           "page":  3,
+                           "yPt":  689.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "The Head of Regeneration and Strategic Partnerships will have responsibility for socio-economic regeneration (employment \u0026 skills, education, community engagement, young people, business development, arts and culture, health and sport) in the OPDC.  Leading the OPDC’s strategic partnership work with key stakeholders, including the development and delivery of policies, strategies, projects and programmes consistent with the objectives and priorities of the OPDC, to build and maintain relationships with a range of external and internal stakeholders and partners.  This important post will take a lead in coordinating bids for external funding and ‘asks’ to central Government and the European Union, and will lead the strategic development and implementation of the OPDC’s socio-economic regeneration strategy to ensure it is developed in a way that is responsive to the needs and expectations of local communities, key stakeholders and partners.  ",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Communications",
+                           "page":  4,
+                           "yPt":  248.25
+                       },
+                       {
+                           "index":  37,
+                           "text":  "The Head of Communications will develop and deliver a communications strategy for Old Oak and Park Royal, including external publicity, and will take a lead on communicating the key messages, including the branding and identify of Old Oak and Park Royal.  This post will oversee the development and delivery of campaign and promotion work with the local resident and business communities, public sector stakeholders, developers, business, investors, and will provide a framework of opportunities for working through sensitive issues with stakeholders.  This post will be the first point of contact for GLA press team, and will client internal and external PR agencies to target messaging as and when required, and lead on development of an annual events programme, and engagement programme and communications such as printed copy, digital media and social media for the OPDC. This post will be supported by two Senior Community Engagement Officers who will provide a vital role in undertaking the day-to-day engagement with the local resident and business communities.",
+                           "page":  4,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "2016/17 Additional Posts",
+                           "page":  4,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Based on current plans it is currently envisaged that in 2016/17 five additional posts will be needed.  These are factored into the budget and include a Head of Delivery, a Senior Officer (Investment \u0026 Delivery) to support the Head of Delivery, a Senior Transport Policy Officer to support the Principal Transport Policy Officer, a Senior Policy Officer (Social Infrastructure) to support the Head of Regeneration and Strategic Partnerships, and an additional Planning Officer to support Planning Development.  It is anticipated the scale of development activities will require support in these areas but the nature of these posts will be subject to further consideration and change.",
+                           "page":  4,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  598.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

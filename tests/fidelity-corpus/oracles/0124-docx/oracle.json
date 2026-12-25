@@ -1,0 +1,789 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0124-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:45Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0124-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0124-docx.docx",
+                   "sha256":  "8312c6d2e4ea317b8db774ba19194ca966f06299812e37cf6943990511e2e902",
+                   "bytes":  27203
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  124,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  35.45,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  35.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  49.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  " 8523/17",
+                           "page":  1,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  4,
+                           "text":  "COM (2017) 184 FINAL",
+                           "page":  1,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  90.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "REPORT FROM THE COMMISSION TO THE COUNCIL AND THE EUROPEAN PARLIAMENT ON THE IMPLEMENTATION AND EVALUATION OF COUNCIL DIRECTIVE 2008/118/EC OF 16 DECEMBER 2008 CONCERNING THE GENERAL ARRANGEMNTS FOR EXCISE DUTY.",
+                           "page":  1,
+                           "yPt":  104.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "COMMISSION STAFF WORKING DOCUMENT ON THE REFIT EVALUATION OF DIRECTIVE 2008/118/EC AND ON THE IMPLEMENTATION OF THE DIRECTIVE. ",
+                           "page":  1,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Submitted by HM Revenue and Customs on 17 May 2017.",
+                           "page":  1,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  228.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  242.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "SUBJECT MATTER",
+                           "page":  1,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Council Directive 2008/118/EC defines the arrangements for the holding and movement of excise goods within the territory of the European Union, with the exception of a small number of territories, where its provisions do not apply.",
+                           "page":  1,
+                           "yPt":  283.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Article 45(2) of the Directive states: “By 1 April 2015, the Commission shall submit to the European Parliament and the Council a report on the implementation of this Directive.” ",
+                           "page":  1,
+                           "yPt":  339
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "To gather evidence for this report, the Commission requested two external evaluation studies. The first evaluation study, on Chapter V of the Directive (i.e. rules on commercial movements of excise goods on which duty has already been paid) was published in 2015.",
+                           "page":  1,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  " The second study, which concentrated on Chapters III and IV of the Directive (i.e. provisions on tax warehousing and the electronic movement and control system), was published in 2016. ",
+                           "page":  1,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  504.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "To inform those studies external analysts sent questionnaires to Member States and EU businesses in order to identify good practice and problems. ",
+                           "page":  1,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  546
+                       },
+                       {
+                           "index":  25,
+                           "text":  "The studies assessed the mandatory evaluation criteria, in accordance with the Better Regulation Guidelines. These considered the five key evaluation questions, i.e. relevance, coherence, effectiveness, efficiency and EU added value.",
+                           "page":  1,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  615
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Based on the studies the Commission`s Staff Working Document and report assesses whether the Directive has reached the intended objectives and to what extent it has achieved its expected effects.",
+                           "page":  1,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  670.15
+                       },
+                       {
+                           "index":  29,
+                           "text":  "It concludes that the Directive generally functions well and that the current arrangements for the holding and movement of excise goods under duty suspension work in an effective and efficient way, and in a way which could not be achieved without EU wide action. ",
+                           "page":  1,
+                           "yPt":  684
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  739.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "However, it identifies some technical and procedural areas which the Commission has committed to analysing further before making any firm legislative proposals.  These are; ",
+                           "page":  2,
+                           "yPt":  35.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "- possible legal and technical improvements to the treatment of irregularities and the handling of claims by Member States; ",
+                           "page":  2,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "- a less burdensome regime for the movement of excise goods of low fiscal risk; ",
+                           "page":  2,
+                           "yPt":  104.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "- potential legal and technical changes to the arrangements used for the supervision of the import, export and transit of excise goods;",
+                           "page":  2,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  35,
+                           "text":  "- the partial or full automation of the duty- paid Business to Business arrangements with a view to reducing administrative burden and compliance costs on traders and Member States and;",
+                           "page":  2,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  36,
+                           "text":  "- improving the arrangements for the cross border distance selling of excise goods.",
+                           "page":  2,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  228.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "The report states that the Commission will give further consideration to these issues. Any formal proposals arising from its work will be subject to Parliamentary scrutiny in the usual way.",
+                           "page":  2,
+                           "yPt":  242.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  283.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "SCRUTINY HISTORY",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  "None.  ",
+                           "page":  2,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  339
+                       },
+                       {
+                           "index":  44,
+                           "text":  "MINISTERIAL RESPONSIBILITY",
+                           "page":  2,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "The Chancellor of the Exchequer has responsibility for UK policy on European Union monetary and economic issues. The Foreign and Commonwealth Secretary and the Secretary of State for Exiting the EU are responsible for overall UK policy towards the EU.",
+                           "page":  2,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  435.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "INTEREST OF DEVOLVED ADMINISTRATIONS",
+                           "page":  2,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Excise duties are a reserved matter under the UK\u0027s devolution settlements and no devolved administration interests arise. The devolved administrations have therefore not been consulted in the preparation of this EM.",
+                           "page":  2,
+                           "yPt":  490.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "LEGAL AND PROCEDURAL ISSUES",
+                           "page":  2,
+                           "yPt":  557.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Legal basis",
+                           "page":  2,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  598.9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Whilst the report is not a legislative proposal, Directive 2008/118/EC has its legal base in Article 113 of the Treaty on the Functioning of the European Union. ",
+                           "page":  2,
+                           "yPt":  612.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  640.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "ii. European Parliament Procedure",
+                           "page":  2,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  667.9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Not applicable.",
+                           "page":  2,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  695.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "iii. Voting procedure",
+                           "page":  2,
+                           "yPt":  709.15
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  723
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Not applicable.",
+                           "page":  2,
+                           "yPt":  736.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  750.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "iv. Impact on United Kingdom Law ",
+                           "page":  3,
+                           "yPt":  35.65
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  49.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  " None.",
+                           "page":  3,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "v. Application to Gibraltar",
+                           "page":  3,
+                           "yPt":  90.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  104.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "The report does not apply to Gibraltar.",
+                           "page":  3,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  76,
+                           "text":  "vi. Fundamental Rights analysis",
+                           "page":  3,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  78,
+                           "text":  "The report has no impacts upon fundamental rights.  ",
+                           "page":  3,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  81,
+                           "text":  "APPLICATION TO THE EUROPEAN ECONOMIC AREA",
+                           "page":  3,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  228.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "The report is not applicable to the European Economic Area. ",
+                           "page":  3,
+                           "yPt":  242.25
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  86,
+                           "text":  "SUBSIDIARITY",
+                           "page":  3,
+                           "yPt":  283.9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Article 113 of the Treaty on the Functioning of the European Union makes provision for harmonisation of excise duties to the extent that it “is necessary to ensure the establishment and the functioning of the internal market and avoid distortion of competition”. ",
+                           "page":  3,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  90,
+                           "text":  "The recommendations that the Commission proposes to take forward for further consideration are proportionate and aim to align the Directive more closely with these objectives. ",
+                           "page":  3,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  421.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  435.75
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  94,
+                           "text":  "CONSULTATION",
+                           "page":  3,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  96,
+                           "text":  "The Commission have opened a public consultation on the Directive which will run from 11 April 2017 until 4 July 2017. This part of the follow up work to the report which will help inform the Commissions deliberations going forward. ",
+                           "page":  3,
+                           "yPt":  490.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  546
+                       },
+                       {
+                           "index":  99,
+                           "text":  "IMPACT ASSESSMENT",
+                           "page":  3,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  573.75
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Not applicable as there are no formal legislative proposals. ",
+                           "page":  3,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  615
+                       },
+                       {
+                           "index":  104,
+                           "text":  "FINANCIAL IMPLICATIONS",
+                           "page":  3,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  642.75
+                       },
+                       {
+                           "index":  106,
+                           "text":  "The report has no financial implications for the UK or EU. ",
+                           "page":  3,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  670.15
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  684
+                       },
+                       {
+                           "index":  109,
+                           "text":  "TIMETABLE",
+                           "page":  3,
+                           "yPt":  697.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  711.75
+                       },
+                       {
+                           "index":  111,
+                           "text":  "The timetable is uncertain. The Maltese Presidency has indicated that it may schedule an introductory discussion at working level before the end of June. However, it is likely that the Maltese will leave it to the Estonian Presidency to draft Council Conclusions and take those through to ECOFIN in the second half of the year.",
+                           "page":  3,
+                           "yPt":  725.25
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  90.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  104.65
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  228.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

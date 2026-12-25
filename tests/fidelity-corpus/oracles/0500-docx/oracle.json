@@ -1,0 +1,999 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0500-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:54Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0500-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0500-docx.docx",
+                   "sha256":  "7a9515b6ad9274075d8e012207f88069e64ae1fcb066f47144fe024f00db564f",
+                   "bytes":  2058468
+               },
+    "oraclePdf":  null,
+    "pageCount":  12,
+    "paragraphCount":  159,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  54,
+                         "rightMarginPt":  54
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  457.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  479.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "//",
+                           "page":  1,
+                           "yPt":  500.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "/\f",
+                           "page":  1,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Contents",
+                           "page":  2,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "About us",
+                           "page":  2,
+                           "yPt":  179.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "The Requirements",
+                           "page":  2,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Pay and Benefits",
+                           "page":  2,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "The Application Process",
+                           "page":  2,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Application Timeframe",
+                           "page":  2,
+                           "yPt":  298.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "What we are looking for ",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Which behaviours",
+                           "page":  2,
+                           "yPt":  357.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "What to expect in the interview",
+                           "page":  2,
+                           "yPt":  387.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Reasonable Adjustments",
+                           "page":  2,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Complaints",
+                           "page":  2,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  484.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\f",
+                           "page":  2,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "About us",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  112.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "“Welcome and thank you for your interest in joining us at the Department for Education”\u000b",
+                           "page":  3,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Join us and become part of a Department that is transforming the way it offers its services to make this an ever-greater country in which children and young people grow and learn.\u000b ",
+                           "page":  3,
+                           "yPt":  257.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "With the DfE, you will make a real difference to the country’s educational landscape and the lives of thousands of children and young people. We work to achieve an educated society in which opportunity is equal for all, no matter what their background or family circumstances. ",
+                           "page":  3,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  356.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Our Department is responsible for: ",
+                           "page":  3,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "teaching and learning for children in early years and primary schools and for young people under the age of 19 years in secondary schools and apprentices in further education; ",
+                           "page":  3,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "supporting professionals who work with children, young people and the education system; ",
+                           "page":  3,
+                           "yPt":  460.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "helping disadvantaged children and young people to achieve more; ",
+                           "page":  3,
+                           "yPt":  502.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "making sure that local services protect and support children; ",
+                           "page":  3,
+                           "yPt":  524.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  "teaching and learning at universities; ",
+                           "page":  3,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  "promoting lifelong learning and wider skills for an educated society; ",
+                           "page":  3,
+                           "yPt":  567
+                       },
+                       {
+                           "index":  37,
+                           "text":  "creating and implementing equality strategy and legislation across government.",
+                           "page":  3,
+                           "yPt":  588.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "In the DfE we have a strong culture of inclusion and diversity and are committed to being an equal opportunities employer. We aim to develop all our staff to enable them to make a full contribution to meeting the Department\u0027s objectives, and to fulfil their own potential. We promote and support the use of a range of flexible working patterns to help staff to balance home and work responsibilities and we treat people fairly irrespective of their working arrangements. ",
+                           "page":  3,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  706.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "We support this culture though our 11 staff networks, including the BAME, LGBT+ networks to the Carers and EU/EEA Nationals networks. We are recognised by leading diversity organisations for promoting diversity in the workplace. This year we achieved the status of becoming a Disability Leader employer and continued to be a member of the Business Disability Forum. We have also earned a spot in the 2018 Stonewall Top 100 employer Index. ",
+                           "page":  3,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  43,
+                           "text":  "/",
+                           "page":  4,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  46,
+                           "text":  "In being dedicated to working across various sites, we have moved away from a London base, valuing our team regardless of their location.",
+                           "page":  4,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  332.25
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  49,
+                           "text":  "/\f",
+                           "page":  4,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  50,
+                           "text":  "The Requirements ",
+                           "page":  5,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  100.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Here at the DfE we are responsible for education and children’s services in England. Our vision is for a highly educated society in which opportunity is equal for children and young people no matter what their background or family circumstances. ",
+                           "page":  5,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "As an Executive Officer (EO) you will provide essential administration support to the development and delivery of the Department’s objectives. ",
+                           "page":  5,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "The key responsibilities of this role include:",
+                           "page":  5,
+                           "yPt":  204.75
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Creating reports and materials using a range of IT platforms including Word, Excel and PowerPoint;",
+                           "page":  5,
+                           "yPt":  227.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Developing and supporting project products such as risk registers, plans and process charts",
+                           "page":  5,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Providing administration support to your team including booking meeting rooms, preparing papers, taking minutes and recording actions",
+                           "page":  5,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Effective prioritisation of own workload identifying and taking effective prompt action;",
+                           "page":  5,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Dealing proactively and with flexibility when faced by competing workloads and priorities;",
+                           "page":  5,
+                           "yPt":  324.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Budget responsibilities where required;",
+                           "page":  5,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Creating effective networks and relationships across teams and the wider department; ",
+                           "page":  5,
+                           "yPt":  365.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "You will have good communication skills, be organised, highly efficient; and required to take your own initiative with minimal supervision, knowing when to seek help. You will take ownership identifying priorities, resolving issues and able to operate with tact and diplomacy to secure the most effective outcome. Embracing the opportunity to work in this diverse role, but what never changes is the opportunity to make a positive difference to people’s lives. ",
+                           "page":  5,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "What matters is that you are passionate about making a clear difference to the education landscape. Join us and you will enjoy a generous benefits package, flexible working patterns and a welcoming inclusive culture that support and furthers your career. ",
+                           "page":  5,
+                           "yPt":  496.15
+                       },
+                       {
+                           "index":  64,
+                           "text":  "/",
+                           "page":  5,
+                           "yPt":  549.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Pay and Benefits",
+                           "page":  6,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  100.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Salary",
+                           "page":  6,
+                           "yPt":  124.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "The starting salary for Executive Officer is £23,195 (National). ",
+                           "page":  6,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Applicants currently holding a permanent post in the Civil Service should note that, if successful, salary on promotion would be determined by the Departments transfer/promotion policies.",
+                           "page":  6,
+                           "yPt":  171.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Pension",
+                           "page":  6,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "You will be entitled to join the highly competitive Civil Service Pension Scheme, which many experts agree is one of the most generous in the UK. ",
+                           "page":  6,
+                           "yPt":  249.4
+                       },
+                       {
+                           "index":  72,
+                           "text":  "The Institute for Fiscal Studies recently said, “the biggest difference between public and private sectors remains the value of employer contributions to public service pensions. These are much more generous in the public sector than in the private sector”. ",
+                           "page":  6,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  73,
+                           "text":  "If you have accrued pension rights in another pension scheme, you may be eligible to transfer these rights into the Civil Service Pension Scheme. ",
+                           "page":  6,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Annual Leave",
+                           "page":  6,
+                           "yPt":  377.65
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Your annual leave allowance will be 25 days, increasing by one day every year to a maximum of 30 days after five years’ service. ",
+                           "page":  6,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "In addition, all staff receive the Queen’s Birthday as a privilege one-day holiday in addition to eight days’ bank and public holidays.\u000b",
+                           "page":  6,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Flexible Working and Family Friendly Culture",
+                           "page":  6,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  78,
+                           "text":  "We offer flexible working arrangements that recognise the importance of a good work/ life balance. We offer support with childcare and holiday play schemes costs by providing childcare vouchers for staff who meet the eligibility criteria. There is also a generous maternity/adoption/paternity leave package.",
+                           "page":  6,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Flexible working is open to everyone regardless of their personal circumstances, where business or operational needs allow. For example, we offer: job share, compressed hours, term-time working, and part-time working.\u000b",
+                           "page":  6,
+                           "yPt":  578.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Development and Progression ",
+                           "page":  6,
+                           "yPt":  639.4
+                       },
+                       {
+                           "index":  81,
+                           "text":  "DfE exists to support lifelong learning, offering all staff a minimum of five days formal learning and development every year, supported by ongoing professional development and opportunities for professional accreditation. We also have many different talent schemes and groups to help you achieve your full potential.",
+                           "page":  6,
+                           "yPt":  663.4
+                       },
+                       {
+                           "index":  82,
+                           "text":  "The Application Process",
+                           "page":  7,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  100.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "/",
+                           "page":  7,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  85,
+                           "text":  "/",
+                           "page":  7,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "/",
+                           "page":  7,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Application Timeframe",
+                           "page":  8,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  100.5
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Completed Application forms need to be submitted by 23:55 on the 1st June 2018. ",
+                           "page":  8,
+                           "yPt":  126
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  139.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "All applications will be reviewed and assessed after the 4th June 2018, and we will inform candidates of the outcome before the 16th June 2018. ",
+                           "page":  8,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Interviews will start week commencing 25th June 2018 and take place in Darlington.",
+                           "page":  8,
+                           "yPt":  195
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "You will hear whether you have been successful with your application over the following weeks.",
+                           "page":  8,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\f",
+                           "page":  8,
+                           "yPt":  275.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "What we are looking for ",
+                           "page":  9,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  100.5
+                       },
+                       {
+                           "index":  100,
+                           "text":  "When completing the form you will provide examples of particular situations from where you displayed the activities for the behaviour. By describing, what and how you did it something, why you did it and the outcome this had will show the panel what you are capable of fulfilling the role. ",
+                           "page":  9,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  190.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "When writing your behaviour statements you should: ",
+                           "page":  9,
+                           "yPt":  204.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Ensure you are content that you have provided evidence to show you have met the criteria within your examples. ",
+                           "page":  9,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  105,
+                           "text":  "not make overarching statements ",
+                           "page":  9,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  106,
+                           "text":  "provide structure to your evidence use the STAR technique; the Situation of the example, the Task you were involved in, Action you took in dealing with the situation and what the Results were and were the aims met. ",
+                           "page":  9,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Use relevant and specific examples to support your evidence, explaining to us what you have done and how you have done it ",
+                           "page":  9,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Use concise text and check spelling. ",
+                           "page":  9,
+                           "yPt":  346.15
+                       },
+                       {
+                           "index":  109,
+                           "text":  "Be honest and factual ",
+                           "page":  9,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Refer to the attached Civil Service Behaviours Framework",
+                           "page":  9,
+                           "yPt":  375.4
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  112,
+                           "text":  "/",
+                           "page":  9,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  113,
+                           "text":  "\f",
+                           "page":  9,
+                           "yPt":  657.75
+                       },
+                       {
+                           "index":  114,
+                           "text":  "7. Which behaviours are we looking for in your application and the examples of the activities you might be doing?",
+                           "page":  10,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Communicating and Influencing ",
+                           "page":  10,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  116,
+                           "text":  "Communicate clearly and concisely both orally and in writing. Take time to consider the best communication channel to use for the audience, including making the best of digital resources and considering value for money. Interact with others in an enthusiastic way. Express ideas clearly and with respect for others. Listen to and value different ideas, views and ways of working. Respond constructively and objectively to comments and questions. Handle challenging conversations with confidence and sensitivity.  ",
+                           "page":  10,
+                           "yPt":  186
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Managing a Quality Service",
+                           "page":  10,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Work with customers to understand their needs and expectations. Create clear plans and set priorities which meet the needs of both the customer and the business. Clearly explain to customers what can be done. Keep colleagues and stakeholders fully informed of plans, possibilities and progress. Identify common problems that affect service, report them and find possible solutions. Deliver good customer service which balances quality and cost effectiveness.",
+                           "page":  10,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Working Together",
+                           "page":  10,
+                           "yPt":  418.9
+                       },
+                       {
+                           "index":  120,
+                           "text":  "Develop a range of contacts outside own team and identify opportunities to share knowledge, information and learning. Show genuine interest when listening to others. Contribute to an inclusive working environment where all opinions and challenges are listened to and all individual needs are taken into account. Ensure it is clear that bullying, harassment and discrimination are unacceptable. Offer support and help to colleagues when in need, including consideration of your own and their wellbeing. Change ways of working to aid cooperation within and between teams in order to achieve results. ",
+                           "page":  10,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  "/",
+                           "page":  10,
+                           "yPt":  564.4
+                       },
+                       {
+                           "index":  122,
+                           "text":  "8. What to expect in the interview ",
+                           "page":  11,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  123,
+                           "text":  "The interview process will assess behaviours and strengths in a blended interview.",
+                           "page":  11,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  124,
+                           "text":  "Behaviour questions",
+                           "page":  11,
+                           "yPt":  134.65
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Behaviours relate to whether you have the skills to carry out specific tasks by asking for examples of your experience.  The following techniques/models may be useful when thinking through responses for interview and demonstrating capability. ",
+                           "page":  11,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  126,
+                           "text":  "An example of a behaviour question would be;",
+                           "page":  11,
+                           "yPt":  217.9
+                       },
+                       {
+                           "index":  127,
+                           "text":  "‘Tell me about a time when you’ve had to deal with a difficult customer.’",
+                           "page":  11,
+                           "yPt":  244.9
+                       },
+                       {
+                           "index":  128,
+                           "text":  "In your preparation for interview, please ensure you refer to the Civil Service Success Profiles Behaviours framework at Level 2. This will provide you with an overview of the expected performance expectation for this post against the above behaviours. ",
+                           "page":  11,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  129,
+                           "text":  "Consider how you might articulate your experience against the behavioral expectation set out. When preparing and responding to behaviours based questions, there are varieties of models you may wish to use.  A selection of these are:",
+                           "page":  11,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  130,
+                           "text":  "The ‘STAR’ model, (situation, task, action and result) or ",
+                           "page":  11,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  131,
+                           "text":  "‘WHO’ model, (what is your personal role, how did you do it and place an emphasis on the successful outcome)",
+                           "page":  11,
+                           "yPt":  399.75
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Strength questions ",
+                           "page":  11,
+                           "yPt":  441.75
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  135,
+                           "text":  "The panel have selected strengths from the Success Profiles – Civil Service Strengths Dictionary. These will be tested alongside the identified behaviours.",
+                           "page":  11,
+                           "yPt":  469.5
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  496.9
+                       },
+                       {
+                           "index":  137,
+                           "text":  "These questions highlight what inspires you, what they like to do and what is important to you.  It is difficult to prepare these types of questions, as there is no right or wrong answer. ",
+                           "page":  11,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  138,
+                           "text":  "The interviewers are looking to find out what kind of activities engage and motivate you to assess abilities and look for genuine pride in what you do. ",
+                           "page":  11,
+                           "yPt":  550.5
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Questions are asked quickly to get a sense of your first natural response.",
+                           "page":  11,
+                           "yPt":  592.15
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Examples of strength-based questions are:",
+                           "page":  11,
+                           "yPt":  619.15
+                       },
+                       {
+                           "index":  141,
+                           "text":  "What motivates you? ",
+                           "page":  11,
+                           "yPt":  646.15
+                       },
+                       {
+                           "index":  142,
+                           "text":  "What do you like doing? What makes this enjoyable?",
+                           "page":  11,
+                           "yPt":  660.75
+                       },
+                       {
+                           "index":  143,
+                           "text":  "?",
+                           "page":  11,
+                           "yPt":  675.4
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Please note: Unlike the Behaviours, the specific strengths being tested are not shared with you in advance. This is to minimise the potential for you to prepare scripted answers.",
+                           "page":  11,
+                           "yPt":  700.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  742.9
+                       },
+                       {
+                           "index":  146,
+                           "text":  "\f9. Reasonable adjustments",
+                           "page":  11,
+                           "yPt":  777.4
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  148,
+                           "text":  "We provide a diverse and inclusive workplace and we want to help you show your full potential whichever type of assessments are used. If you require any reasonable adjustments to our recruitment process please let the recruiting manager know. Examples of adjustments include providing documents in large print or braille, or providing assistance at an assessment centre. ",
+                           "page":  12,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  150,
+                           "text":  "10. Complaints",
+                           "page":  12,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  152,
+                           "text":  "The Department for Education’s recruitment processes are underpinned by the Civil Service Commissioner’s Recruitment Principles. This outlines that the selection process for appointment is on merit based through fair and open competition. ",
+                           "page":  12,
+                           "yPt":  301.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  154,
+                           "text":  "If you feel your application is not processed in accordance with the values in the Civil Service Code or that the recruitment has been conducted in such a way that conflicts with the Civil Service Commissioner’s Recruitment Principles, you may make a complaint. You can do so by contacting the Central Recruitment Team at the following address: CentralRecruitment.OPERATIONS@education.gov.uk",
+                           "page":  12,
+                           "yPt":  364.5
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  469.9
+                       },
+                       {
+                           "index":  157,
+                           "text":  "/",
+                           "page":  12,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  685.9
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  715.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

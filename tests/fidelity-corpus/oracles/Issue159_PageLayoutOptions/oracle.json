@@ -1,0 +1,277 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "Issue159_PageLayoutOptions",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:53:29Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "Issue159_PageLayoutOptions.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/Issue159_PageLayoutOptions.docx",
+                   "sha256":  "c15c38d61c70e6ad9e1e39234bf4a2471225a01441af432253fa3a039ea9ba7d",
+                   "bytes":  1095
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  25,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "等线",
+                          "sizePt":  11,
+                          "paragraphs":  25
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Paragraph 0",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Paragraph 1",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  97.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Paragraph 2",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  122.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Paragraph 3",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  147.75,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Paragraph 4",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  172.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Paragraph 5",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  198.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Paragraph 6",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  223.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Paragraph 7",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  248.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Paragraph 8",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  274.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Paragraph 9",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  299.25,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Paragraph 10",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  324.75,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Paragraph 11",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  349.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Paragraph 12",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  375,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Paragraph 13",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  400.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Paragraph 14",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  425.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Paragraph 15",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  450.75,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Paragraph 16",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  476.25,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Paragraph 17",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  501.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Paragraph 18",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  526.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Paragraph 19",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  552,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Paragraph 20",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  577.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Paragraph 21",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  602.25,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Paragraph 22",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  627.75,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Paragraph 23",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  652.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Right aligned",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  678.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

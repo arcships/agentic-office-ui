@@ -1,0 +1,291 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0108-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:38Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0108-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0108-docx.docx",
+                   "sha256":  "56c750428d600401dc067c455d4da0dc867a6ef82171dbfa8ecdf6a146d67e07",
+                   "bytes":  76918
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  41,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  21.3,
+                         "bottomMarginPt":  35.45,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  2,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  203.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "WRITTEN STATEMENT ",
+                           "page":  1,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "BY",
+                           "page":  1,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "THE WELSH GOVERNMENT",
+                           "page":  1,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  298.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "TITLE ",
+                           "page":  1,
+                           "yPt":  324
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Assets of Community Value ",
+                           "page":  1,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007DATE ",
+                           "page":  1,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u00077 December 2015",
+                           "page":  1,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007BY ",
+                           "page":  1,
+                           "yPt":  382.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Lesley Griffiths, Minister for Communties and Tackling Poverty ",
+                           "page":  1,
+                           "yPt":  382.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  376.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  22,
+                           "text":  "I wish to update Assembly Members on the responses to the Protecting Community Assets consultation which closed on 11 September 2015. A copy of the consultation response is available on the Welsh Government’s website. ",
+                           "page":  1,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  23,
+                           "text":  "http://gov.wales/consultations/people-and-communities/protecting-community-assets-consultation/?status=closed\u0026lang=en",
+                           "page":  1,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  24,
+                           "text":  "The consultation found popular support for establishing a Welsh scheme which would enable community groups to nominate land or buildings, either public or privately owned, if they are judged to enhance a community’s social wellbeing or social interests.  If a successfully nominated asset is subsequently put up for sale, this triggers a process whereby community groups are permitted the opportunity and time to bid for the asset during a moratorium period. ",
+                           "page":  1,
+                           "yPt":  527.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "There was widespread support for the definition of an Asset of Community Value (ACV) set out in the Localism Act 2011. A majority of respondents felt decisions on the listing of assets are best made at a local level, informed by the local context. Local Authorities are best placed to administer such a scheme and maintain the local registers.  This could be undertaken alongside the Local Authorities’  Planning functions. This process could inform Local Authorities\u0027 Planning functions. \"",
+                           "page":  1,
+                           "yPt":  633
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "However, many respondents to the consultation requested further guidance should be provided to Local Authorities to help them administer the scheme.   Many respondents favoured the Welsh Government  compiling  a central list of assets on its web site. ",
+                           "page":  1,
+                           "yPt":  741.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "In view of the consultation responses favouring local control of asset registers, the legislative framework for establishing a Welsh ACV Scheme could be put in place by commencing Chapter 3 part 5 of the Localism Act 2011 and in subsequent Welsh regulation made under the Act.  I consider continuing engagement with stakeholders in Wales, in line with Welsh Government’s Principles for Working with Communities, will ensure the approach being taken is fully fit for the Welsh context. ",
+                           "page":  2,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  168.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The provision of appropriate support to Community Groups wishing to bid for assets was widely raised. It is vital robust and sound advice should be available to ensure any plans for community management of assets or services are realistic and sustainable. The pilot project I have funded in Gwent has so far been encouraging, however, this will need to be carefully evaluated to decide whether it provides a useful model for the rest of the country. I consider the support arrangements to be a necessary and integral part of any approach to protecting community assets.",
+                           "page":  2,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "The majority of respondents supported communities having greater opportunities to purchase assets when they are put up for sale. ",
+                           "page":  2,
+                           "yPt":  315
+                       },
+                       {
+                           "index":  32,
+                           "text":  "The Localism Act does not provide for a ‘community right to first refusal’, where a community group would be able to apply to register an interest in an asset and be given the first opportunity to buy if it comes up for sale  This would require new primary legislation. Any future, detailed proposals would need to be fully assessed to ensure they are within the legislative competence of the Assembly.",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Establishing a Welsh scheme involves resource requirements and would be subject to regulatory impact assessment to determine the expected costs, benefits and impact of the policy. ",
+                           "page":  2,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "As I indicated in my Written Statement of 25 March 2015, legislation in relation to this issue, including making a commencement Order to bring into force the relevant provisions of the Localism Act 2011 will take place after the National Assembly for Wales Election next year.  I am not in a position to commit a future Government to any specific action, however, I believe there is cross-party support for action on this issue. ",
+                           "page":  2,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Protecting assets of community value is one piece of the jigsaw of empowering communities to take control of their prized assets and facilities. Community Asset Transfer is another and the consultation found support for communities being able to initiate asset transfers from the public sector.  Consideration is being given to the transfer of local authority assets as part of the on-going development of the Local Government (Wales) Bill. Further views are being sought as part of the consultation.",
+                           "page":  2,
+                           "yPt":  609
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  714.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "From the perspective of community bodies, the issue raised most frequently as a barrier to asset transfer, was the quality of engagement between Local Authorities and community bodies. The period of notice given to community bodies of a disposal and the quality of information provided (including about liabilities) were frequently cited. ",
+                           "page":  2,
+                           "yPt":  728.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Community bodies were also looking to Local Authorities to adopt a partnership, rather than a transactional, approach and to recognise the need for ongoing support in the early stages of transfer. Local Authorities identified the lack of capacity among community bodies, such as legal and health and safety expertise, as a barrier to doing business.",
+                           "page":  3,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  39,
+                           "text":  "The response to our consultation has demonstrated lively interest in these issues from a wide range of stakeholders.  As I have indicated, action to protect community assets will need to be closely aligned with other work to support and strengthen communities.",
+                           "page":  3,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  251.65
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

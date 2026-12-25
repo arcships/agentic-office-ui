@@ -1,0 +1,141 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0422-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:53Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0422-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0422-docx.docx",
+                   "sha256":  "dc436b28d03279d6272e6f26e35541ffade8ee32a64d80d64df8a89401216160",
+                   "bytes":  19206
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  16,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "TWINKLE LINK",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Hello,",
+                           "page":  1,
+                           "yPt":  126.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "As the Coronavirus spreads, we’re aware that more schools are closing and pupils’ learning is being disrupted. Parents, carers and teachers are looking for ways to ensure the continuity of education during school closures so that no children miss out on valuable learning time.",
+                           "page":  1,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "To support you during this period, Twinkl is offering every teacher in England access to all Twinkl resources with a One Month Ultimate Membership, totally free of charge. We’re also extending this to every parent and carer in your school so your pupils can still have access to high-quality learning during any periods of disruption.",
+                           "page":  1,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Setting this up is really easy to do - go to www.twinkl.co.uk/offer and enter the code UKTWINKLHELPS",
+                           "page":  1,
+                           "yPt":  413.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "We’d like your support to get this message out. Please let your wider school and leadership team know about this opportunity so that you can all share it with your school community. ",
+                           "page":  1,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Please also share this code with parents and share the link above on your website so parents know where to activate their code. ",
+                           "page":  1,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "We’ve also put together some helpful guidance to outline a few ideas for how you can support parents and carers during school closures, ensure high quality learning continues and support teachers, parents and carers to make the most from this offer of help.",
+                           "page":  1,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  9,
+                           "text":  "If you are an existing Twinkl subscriber on Core or Extra you will be able to use this code to upgrade your current membership using the same link as above.",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  10,
+                           "text":  "It’s easy to arrange access yourself through our website. If you do have any questions please get in touch with our TwinklCares team. As we are supporting people globally please bear in mind that we are receiving a large number of enquiries so please only get in touch if your enquiry is of an urgent nature at twinklcares@twinkl.co.uk",
+                           "page":  2,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "You can also visit our website - www.twinkl.co.uk ",
+                           "page":  2,
+                           "yPt":  277.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Our thoughts are with everyone affected by the Coronavirus outbreak and we hope that this will go some way towards helping. ",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Best wishes,",
+                           "page":  2,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "/",
+                           "page":  2,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Jonathan Seaton",
+                           "page":  2,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Twinkl CEO",
+                           "page":  2,
+                           "yPt":  575.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

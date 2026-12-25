@@ -1,0 +1,1923 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0342-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:40Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0342-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0342-docx.docx",
+                   "sha256":  "f242c2250954d51c3529a530a2252d7cb400145ade1657a111175399a679e013",
+                   "bytes":  92996
+               },
+    "oraclePdf":  null,
+    "pageCount":  11,
+    "paragraphCount":  310,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  70.9,
+                         "bottomMarginPt":  70.9,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  70.9,
+                         "bottomMarginPt":  70.9,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  70.9,
+                         "bottomMarginPt":  70.9,
+                         "leftMarginPt":  62.95,
+                         "rightMarginPt":  89.85
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  70.9
+                       },
+                       {
+                           "index":  2,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  83.65
+                       },
+                       {
+                           "index":  3,
+                           "text":  "\u0007/",
+                           "page":  1,
+                           "yPt":  112.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  84
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  165.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\t\t",
+                           "page":  1,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Defence Nuclear Safety Committee",
+                           "page":  1,
+                           "yPt":  226.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "The Recruitment of Two Members",
+                           "page":  1,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  337.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "All applications must be returned by 23:00 hrs on 14th.December 2019",
+                           "page":  1,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  379.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Please quote reference 26015on all correspondence",
+                           "page":  1,
+                           "yPt":  395.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Address for Return of Applications:",
+                           "page":  1,
+                           "yPt":  424.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Email: DBSCivPers-ResNONSTDAPPTS@mod.gov.uk  (preferred method)",
+                           "page":  1,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Postal Address",
+                           "page":  1,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  24,
+                           "text":  "DBS Resourcing: NSAT",
+                           "page":  1,
+                           "yPt":  474.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Oak level 2 WEST #6030-10",
+                           "page":  1,
+                           "yPt":  487.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Abbey Wood North",
+                           "page":  1,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "New Road",
+                           "page":  1,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Stoke Gifford",
+                           "page":  1,
+                           "yPt":  525.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Bristol",
+                           "page":  1,
+                           "yPt":  537.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "BS34 8QW",
+                           "page":  1,
+                           "yPt":  550.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  563.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Tel: 030 679 85048 / 84917",
+                           "page":  1,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  588.4
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\f",
+                           "page":  1,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  70.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Contents",
+                           "page":  2,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  38,
+                           "text":  "About the Defence Nuclear Safety Committee\t3",
+                           "page":  2,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Introduction\t3",
+                           "page":  2,
+                           "yPt":  153
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Terms of Reference\t3",
+                           "page":  2,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Members of the Defence Nuclear Safety Committee\t4",
+                           "page":  2,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Person Specifications – Experience and Competencies Required\t4",
+                           "page":  2,
+                           "yPt":  229.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Role of Members\t4",
+                           "page":  2,
+                           "yPt":  243
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Person Specifications\t4",
+                           "page":  2,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Terms and Conditions of Appointment\t6",
+                           "page":  2,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Public Service Values\t7",
+                           "page":  2,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  47,
+                           "text":  "The Seven Principles of Public Life\t7",
+                           "page":  2,
+                           "yPt":  296.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Applying for a Post\t8",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  49,
+                           "text":  "The Commissioner for Public Appointments\t8",
+                           "page":  2,
+                           "yPt":  360
+                       },
+                       {
+                           "index":  50,
+                           "text":  "How to respond\t8",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Conflict of Interest\t8",
+                           "page":  2,
+                           "yPt":  386.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Selection Process\t8",
+                           "page":  2,
+                           "yPt":  400.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "How we will handle your application\t10",
+                           "page":  2,
+                           "yPt":  413.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Equal opportunities\t10",
+                           "page":  2,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Guaranteed Interview Scheme\t10",
+                           "page":  2,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Data Protection\t10",
+                           "page":  2,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Dealing with your concerns\t11",
+                           "page":  2,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  496.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  529.15
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\fAbout the Defence Nuclear Safety Committee ",
+                           "page":  2,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  82.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Introduction",
+                           "page":  3,
+                           "yPt":  102
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007The Defence Nuclear Safety Committee (DNSC) is the primary source of independent expert advice to the Secretary of State for Defence on all nuclear safety issues associated with the Defence Nuclear Programme (DNP).",
+                           "page":  3,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "The DNP has a scope covering the Nuclear Weapon Programme and the Naval Nuclear Propulsion Programme which encompasses Nuclear Submarines and the infrastructure used to support both programmes. ",
+                           "page":  3,
+                           "yPt":  156
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007Terms of Reference ",
+                           "page":  3,
+                           "yPt":  118.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007The role of the DNSC is to undertake an annualised programme of work to provide advice to the Secretary of State for Defence and senior officials in the Department on all safety matters pertaining to the DNP. The Committee’s work encompasses areas as informed by senior officials and includes security and environmental issues, where such issues have the potential to impact upon nuclear safety. The nuclear safety areas include; equipment and facility design, development, manufacture, and storage, in service support, handling, transport, operational training, operations, decommissioning and disposal, support facilities and capabilities, and the safety of workers and the public. ",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  74,
+                           "text":  "The Committee’s ultimate focus is assuring the Secretary of State for Defence about the soundness of the Department’s safety practices and safety management arrangements.",
+                           "page":  3,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007\fMembers of the Defence Nuclear Safety Committee ",
+                           "page":  3,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Person Specifications – Experience and Competencies Required",
+                           "page":  3,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Role of Members",
+                           "page":  4,
+                           "yPt":  82.9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  102
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Members of the DNSC have a collective responsibility for the operation of the Committee. They must:",
+                           "page":  4,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "engage fully in collective consideration of the issues, taking account of the full range of relevant factors, including any guidance issued by the sponsor Department or the responsible Minister; ",
+                           "page":  4,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "ensure that the Code of Practice on Access to Government Information (including prompt responses to public requests for information) is adhered to; ",
+                           "page":  4,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "produce an Annual Report; ",
+                           "page":  4,
+                           "yPt":  167.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "respond appropriately to complaints, if necessary with reference to the sponsor Department; and ",
+                           "page":  4,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  85,
+                           "text":  "ensure that the Committee does not exceed its powers or functions. ",
+                           "page":  4,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Communications between the Committee and Secretary of State (SofS) will be through the Chair, except where the Committee has agreed that an individual Member should act on its behalf. Nevertheless, any Committee Member has the right of access to SofS on any matter which he or she believes raises important issues relating to his or her duties as a Committee Member. In such cases the agreement of the rest of the Committee should normally be sought.",
+                           "page":  4,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  88,
+                           "text":  "The Committee are assisted by MOD officials, including DNO. The Secretariat will be provided by Director Warhead.",
+                           "page":  4,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  90,
+                           "text":  "The Ministry of Defence is looking to appoint three new Members to the DNSC with expertise in: ",
+                           "page":  4,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  399
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Explosives",
+                           "page":  4,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Regulation",
+                           "page":  4,
+                           "yPt":  436.9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  449.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Person Specifications ",
+                           "page":  4,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Successful candidates will need to work as part of a team of specialists to identify the important issues which could affect the safety management of the DNP, distilling information from a wide range of briefs, presentations and other information sources. Specific criteria for each role is set out below",
+                           "page":  4,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Regulation Post",
+                           "page":  4,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Essential Criteria: ",
+                           "page":  4,
+                           "yPt":  564.75
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Hold or held senior position in regulation of a high hazard or nuclear sector",
+                           "page":  4,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Hold or held a senior position (HM Deputy Chief Inspector or above) within the ONR or held a senior nuclear safety post in a major nuclear licensee",
+                           "page":  4,
+                           "yPt":  590.25
+                       },
+                       {
+                           "index":  103,
+                           "text":  "International reputation and/or experience in the regulation of nuclear safety",
+                           "page":  4,
+                           "yPt":  603
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Knowledge of security informed nuclear safety and its regulation",
+                           "page":  4,
+                           "yPt":  616.15
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Desirable Criteria",
+                           "page":  4,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Knowledge of transport of nuclear materials and its regulation",
+                           "page":  4,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Fellow of an appropriate professional institute",
+                           "page":  4,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  695.25
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  708.4
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  721.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "Explosives Post",
+                           "page":  4,
+                           "yPt":  733.9
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  746.65
+                       },
+                       {
+                           "index":  114,
+                           "text":  "Essential Criteria",
+                           "page":  5,
+                           "yPt":  70.9
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Hold or held a senior position in the defence sector in the explosives field",
+                           "page":  5,
+                           "yPt":  83.65
+                       },
+                       {
+                           "index":  116,
+                           "text":  "Expertise in explosives science and technology including material properties and explosives formulation",
+                           "page":  5,
+                           "yPt":  96
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Expertise in the through life safety management of Ordnance, Munitions and Explosives (OME)",
+                           "page":  5,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Extensive experience of safety culture and regulation surrounding OME",
+                           "page":  5,
+                           "yPt":  122.25
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Desirable Criteria",
+                           "page":  5,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  120,
+                           "text":  "Extensive experience on safety and risk management",
+                           "page":  5,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  121,
+                           "text":  "Fellow of an appropriate institute",
+                           "page":  5,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  227.25
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  126,
+                           "text":  "\u0007\f",
+                           "page":  5,
+                           "yPt":  252.4
+                       },
+                       {
+                           "index":  127,
+                           "text":  "Terms and Conditions of Appointment",
+                           "page":  5,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  128,
+                           "text":  "\u0007Time Commitment and Remuneration",
+                           "page":  5,
+                           "yPt":  561.75
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  70.9
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\u0007Member posts require a time commitment of approximately 20 days a year, for which the daily fee is £380",
+                           "page":  6,
+                           "yPt":  70.9
+                       },
+                       {
+                           "index":  131,
+                           "text":  "Members are expected to spend typically 1 to 2 days per month on Committee business, attend 3 full DNSC briefing sessions per year, and participate fully in any subgroup activities.",
+                           "page":  6,
+                           "yPt":  121.5
+                       },
+                       {
+                           "index":  132,
+                           "text":  "In addition, reasonable travel and subsistence expenses in accordance with MOD policy will be reimbursed.",
+                           "page":  6,
+                           "yPt":  70.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  197.25
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u0007Location",
+                           "page":  6,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u0007Meetings are usually held at Ministry of Defence offices in London, and Abbey Wood in Bristol. Occasional travel to other UK locations may be required.",
+                           "page":  6,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Period of Appointment",
+                           "page":  6,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  142,
+                           "text":  "\u0007Appointments are made by Secretary of State for Defence. Successful candidates will be appointed initially for a period of 5 years and the aim is to make these appointments by November 2019.",
+                           "page":  6,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Reappointment, or an extension of appointment, may be made subject to satisfactory performance assessment and will be at the discretion of Secretary of State for Defence.",
+                           "page":  6,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  144,
+                           "text":  "The Chair and DNO will review Membership/performance annually.",
+                           "page":  6,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  375.4
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007Termination of Appointment",
+                           "page":  6,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u0007Committee Members may resign at any time by notice in writing to the Secretary of State for Defence. ",
+                           "page":  6,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  150,
+                           "text":  "The Chair and individual Committee Members can be removed from office by the Secretary of State for Defence if they fail to perform the duties required of them in line with the standards expected in public office",
+                           "page":  6,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  151,
+                           "text":  "You should note that this post is a public appointment and not an offer of employment. ",
+                           "page":  6,
+                           "yPt":  450.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "Such appointments are not normally subject to the provisions of employment law.",
+                           "page":  6,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  544.15
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  583.9
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u0007On appointment",
+                           "page":  6,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  616.15
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  616.15
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u0007Candidates for this appointment must be British Citizens.",
+                           "page":  6,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  159,
+                           "text":  "If appointed, you will be required to sign the Official Secrets Act and go through the Developed Vetting process.",
+                           "page":  6,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  616.15
+                       },
+                       {
+                           "index":  161,
+                           "text":  "Candidates are expected to inform the Secretary of State if they intend to accept a prominent position in any political party and to understand that the appointment may be terminated if it is felt that the positions are incompatible. If a Member accepts a nomination for election to the House of Commons or the European Assembly, they would be expected to resign. ",
+                           "page":  6,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  679.5
+                       },
+                       {
+                           "index":  163,
+                           "text":  "\u0007Public Service Values",
+                           "page":  6,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  99
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u0007Members of the Defence Nuclear Safety Committee must at all times:",
+                           "page":  7,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  99
+                       },
+                       {
+                           "index":  168,
+                           "text":  "Observe the highest standards of impartiality, integrity and objectivity in relation to the advice they provide and the management of this public body;",
+                           "page":  7,
+                           "yPt":  99
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  170,
+                           "text":  "Be accountable to Parliament through the Secretary of State for Defence and the public more generally for its activities and for the standard of advice it provides; and",
+                           "page":  7,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  174.75
+                       },
+                       {
+                           "index":  172,
+                           "text":  "Comply fully with the Code of Practice on Access to Government Information, in accordance with Government policy on openness.",
+                           "page":  7,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  174,
+                           "text":  "Members are also expected to adhere to the seven principles governing conduct in public life.",
+                           "page":  7,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  301.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "\u0007The Seven Principles of Public Life",
+                           "page":  7,
+                           "yPt":  326.65
+                       },
+                       {
+                           "index":  178,
+                           "text":  "\u0007Selflessness",
+                           "page":  7,
+                           "yPt":  99.4
+                       },
+                       {
+                           "index":  179,
+                           "text":  "\u0007Holders of public office should act solely in terms of the public interest. They should not do so in order to gain financial or other benefits for themselves, their family or their friends",
+                           "page":  7,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  183,
+                           "text":  "\u0007Integrity",
+                           "page":  7,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  184,
+                           "text":  "\u0007Holders of public office should not place themselves under any financial or other obligation to outside individuals or organisations that might seek to influence them in the performance of their official duties",
+                           "page":  7,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u0007Objectivity",
+                           "page":  7,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u0007In carrying out public business, including making public appointments, awarding contracts, or recommending individuals for rewards and benefits, holders of public office should make choices on merit",
+                           "page":  7,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  529.15
+                       },
+                       {
+                           "index":  193,
+                           "text":  "\u0007Accountability",
+                           "page":  7,
+                           "yPt":  478.9
+                       },
+                       {
+                           "index":  194,
+                           "text":  "\u0007Holders of public office are accountable for their decisions and actions to the public and must submit themselves to whatever scrutiny is appropriate to their office.",
+                           "page":  7,
+                           "yPt":  541.9
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  541.9
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  541.9
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  592.5
+                       },
+                       {
+                           "index":  198,
+                           "text":  "\u0007Openness",
+                           "page":  7,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  199,
+                           "text":  "\u0007Holders of public office should be as open as possible about all the decisions and actions that they take. They should give reasons for their decisions and restrict information only when the wider public interest clearly demands",
+                           "page":  7,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007Honesty",
+                           "page":  7,
+                           "yPt":  605.65
+                       },
+                       {
+                           "index":  204,
+                           "text":  "\u0007Holders of public office have a duty to declare any private interests relating to their public duties and to take steps to resolve any conflicts arising, in order to protect the public interest",
+                           "page":  7,
+                           "yPt":  681
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  681
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  681
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  731.65
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007Leadership",
+                           "page":  7,
+                           "yPt":  681.4
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u0007Holders of public office should promote and support these principles by leadership and example",
+                           "page":  7,
+                           "yPt":  744.4
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  744.4
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  744.4
+                       },
+                       {
+                           "index":  212,
+                           "text":  "Applying for a Post ",
+                           "page":  7,
+                           "yPt":  744.75
+                       },
+                       {
+                           "index":  213,
+                           "text":  "The Commissioner for Public Appointments ",
+                           "page":  8,
+                           "yPt":  70.9
+                       },
+                       {
+                           "index":  214,
+                           "text":  "\u0007This appointment is regulated by the Commissioner for Public Appointments to ensure that they are made on merit after fair and open competition. More information about the role of the Commissioner can be found at:",
+                           "page":  8,
+                           "yPt":  95.65
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  114.75
+                       },
+                       {
+                           "index":  216,
+                           "text":  "https://publicappointmentscommissioner.independent.gov.uk",
+                           "page":  8,
+                           "yPt":  114.75
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  165.4
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\u0007How to respond",
+                           "page":  8,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u0007All candidates are required to complete the following in full:",
+                           "page":  8,
+                           "yPt":  115.15
+                       },
+                       {
+                           "index":  221,
+                           "text":  "Diversity Monitoring Form",
+                           "page":  8,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  222,
+                           "text":  "Expressions of Interest Form",
+                           "page":  8,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  223,
+                           "text":  "CV",
+                           "page":  8,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  224,
+                           "text":  "Your application must provide full but concise evidence and information for your suitability for the post. Please ensure that you have read thoroughly the role description and the person specification before preparing your application. The evidence that you provide to support your suitability for the role should relate directly to the criteria set out under the person specification. The written evidence that you provide should not exceed 2 A4 pages. Your application will be assessed on the strength and relevance of the information that you provide and the brevity and clarity of your evidence, will be included as part of the assessment. Please keep a copy of your application and any additional you may submit for your own reference.",
+                           "page":  8,
+                           "yPt":  232.15
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  226,
+                           "text":  "Your completed forms should be returned to the following address by the closing date:",
+                           "page":  8,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  227,
+                           "text":  "Email: DBSCivPers-ResNONSTDAPPTS@mod.gov.uk  (preferred ,ethod)",
+                           "page":  8,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  229,
+                           "text":  "Postal Address",
+                           "page":  8,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  230,
+                           "text":  "DBS Resourcing: NSAT",
+                           "page":  8,
+                           "yPt":  480
+                       },
+                       {
+                           "index":  231,
+                           "text":  "Oak level 2 WEST # 6030-10",
+                           "page":  8,
+                           "yPt":  492.75
+                       },
+                       {
+                           "index":  232,
+                           "text":  "Abbey Wood North",
+                           "page":  8,
+                           "yPt":  505.5
+                       },
+                       {
+                           "index":  233,
+                           "text":  "New Road",
+                           "page":  8,
+                           "yPt":  517.9
+                       },
+                       {
+                           "index":  234,
+                           "text":  "Stoke Gifford",
+                           "page":  8,
+                           "yPt":  530.65
+                       },
+                       {
+                           "index":  235,
+                           "text":  "Bristol",
+                           "page":  8,
+                           "yPt":  543.4
+                       },
+                       {
+                           "index":  236,
+                           "text":  "BS34 8QW",
+                           "page":  8,
+                           "yPt":  556.15
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  568.5
+                       },
+                       {
+                           "index":  238,
+                           "text":  "Telephone: 030 679 85048 / 84917 ",
+                           "page":  8,
+                           "yPt":  581.25
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  594
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  606.75
+                       },
+                       {
+                           "index":  241,
+                           "text":  "\u0007Conflict of Interest",
+                           "page":  8,
+                           "yPt":  619.15
+                       },
+                       {
+                           "index":  242,
+                           "text":  "\u0007If you have any interests that might be relevant to the work of the DNSC and which could lead to a real or perceived conflict of interest if you were to be appointed, please provide details in your application.",
+                           "page":  8,
+                           "yPt":  203.65
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007\f\f\fSelection Process",
+                           "page":  8,
+                           "yPt":  682.5
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u0007Advisory Assessment Panel – the Panel will consist of: the Chair of the DNSC, two representatives from MOD, and an Independent Member.",
+                           "page":  8,
+                           "yPt":  632.25
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  694.9
+                       },
+                       {
+                           "index":  248,
+                           "text":  "Short-Listing – The Advisory Assessment Panel will assess each application against the essential and desirable criteria and decide who to invite to interview",
+                           "page":  8,
+                           "yPt":  694.9
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  732.75
+                       },
+                       {
+                           "index":  250,
+                           "text":  "It is therefore essential for your application to give full but concise information/evidence relevant to the post. Please make sure you have read the role description and person specification before completing your application and preparing your supporting documentation. Your application will be assessed on the strength of the information provided. Please keep a copy of your application and any additional information you may send us for your own reference.",
+                           "page":  9,
+                           "yPt":  70.9
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  252,
+                           "text":  "Interviewing – interviews are likely to take place from week commencing on (Date to be Arranged) at the Ministry of Defence Offices in London. The interview should last in the region of 45 minutes. ",
+                           "page":  9,
+                           "yPt":  121.5
+                       },
+                       {
+                           "index":  253,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  254,
+                           "text":  "Candidates will be able to claim for reasonable expenses incurred travelling to and from interview. Claim forms will be provided with invitations to interview. ",
+                           "page":  9,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  256,
+                           "text":  "\u0007How we will handle your application",
+                           "page":  9,
+                           "yPt":  301.5
+                       },
+                       {
+                           "index":  257,
+                           "text":  "\u0007The advertisement and this information pack will give you details of the vacancy.",
+                           "page":  9,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  259,
+                           "text":  "We will acknowledge receipt of your application ",
+                           "page":  9,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  260,
+                           "text":  "Candidates will be notified in writing whether or not they have been shortlisted",
+                           "page":  9,
+                           "yPt":  364.5
+                       },
+                       {
+                           "index":  261,
+                           "text":  "The proposed sift date is in the week commencing 08 Sep ",
+                           "page":  9,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  262,
+                           "text":  "References will be taken up if candidates are selected for interview. You should ensure that they have given their permission for their names to be used. ",
+                           "page":  9,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  263,
+                           "text":  "All candidates will be notified of the outcome of their application. ",
+                           "page":  9,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  266,
+                           "text":  "\u0007Equal opportunities",
+                           "page":  9,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  268,
+                           "text":  "\u0007This appointment will be governed by the principle of public appointment based on merit with independent assessment and transparency of process. Candidates may come from a wide range of background and experience although the successful candidate will need to demonstrate that they meet all the essential criteria for this appointment. We are keen to see people with diverse experience and backgrounds holding public appointments and hope to receive applications from all sections of the community. Applications from women, ethnic minorities and disabled people will be welcomed. ",
+                           "page":  9,
+                           "yPt":  520.15
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  520.15
+                       },
+                       {
+                           "index":  271,
+                           "text":  "\u0007Guaranteed Interview Scheme",
+                           "page":  9,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  272,
+                           "text":  "\u0007The Ministry of Defence operates a Guaranteed Interview Scheme (GIS) for disabled people. The Equality Act 2010 defines a person as disabled if they have a physical or mental impairment and the impairment has a substantial and long term adverse effect on their ability to carry out normal day-to-day activities. Under the GIS a disabled candidate will be invited for interview if they meet the minimum criteria for the role decided by the Advisory Assessment Panel at sift. To ensure fairness, the panel will not be informed of who has applied under the GIS until they have set the minimum criteria at the start of the sift meeting. If you wish to apply for consideration under the scheme, please tick the Guaranteed Interview Scheme Box at Part D of the Monitoring Information Form",
+                           "page":  9,
+                           "yPt":  520.5
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  662.25
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  662.25
+                       },
+                       {
+                           "index":  275,
+                           "text":  "\u0007Data Protection",
+                           "page":  10,
+                           "yPt":  134.25
+                       },
+                       {
+                           "index":  276,
+                           "text":  "\u0007The Ministry of Defence is required by the Commissioner for Public Appointments to retain information about the people who apply for public appointments, and make this information available to him for audit purposes, if requested to do so. The Ministry of Defence’s data protection policy in relation to the information we collect is set out below.",
+                           "page":  10,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  149.65
+                       },
+                       {
+                           "index":  278,
+                           "text":  "Your initial contact details, including your name and address will be held by the by the Ministry of Defence for a period of up to 2 years.",
+                           "page":  10,
+                           "yPt":  149.65
+                       },
+                       {
+                           "index":  279,
+                           "text":  "If you submit an application, that and any supporting documentation will be retained by the Ministry of Defence for up to 2 years. Information held electronically, including your contact details and the monitoring information provided on Part 2 of the application will also be held for up to 2 years.",
+                           "page":  10,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  281,
+                           "text":  "If you would like these details to be removed from our records as soon as this recruitment exercise is complete, please write or e-mail the Ministry of Defence at the address on the front of this information pack.",
+                           "page":  10,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  326.65
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  284,
+                           "text":  "\u0007Dealing with your concerns",
+                           "page":  10,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  285,
+                           "text":  "\u0007In the first instance",
+                           "page":  10,
+                           "yPt":  150
+                       },
+                       {
+                           "index":  286,
+                           "text":  "For queries about your application, please telephone Ruth O’Grady at Defence Business Services on 030 679 84917 or email:",
+                           "page":  10,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  288,
+                           "text":  "DBSCivPers-ResNONSTDAPPTS@mod.gov.uk",
+                           "page":  10,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  290,
+                           "text":  "If you are not completely satisfied:",
+                           "page":  10,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  291,
+                           "text":  "We aim to process all applications as quickly as possible and to treat all applicants with courtesy. If you feel that you have any complaints about the way your application has been handled, we would like to hear from you.",
+                           "page":  10,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  292,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  484.5
+                       },
+                       {
+                           "index":  293,
+                           "text":  "Please contact the Civ HR Contact Centre on:",
+                           "page":  10,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  294,
+                           "text":  "Email: peopleservices@dbs.mod.uk",
+                           "page":  10,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  295,
+                           "text":  "Tel: 0800 345 7772",
+                           "page":  10,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  296,
+                           "text":  "Quoting reference: 26015 NSAT",
+                           "page":  10,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  297,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  298,
+                           "text":  "Taking it further",
+                           "page":  10,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  299,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  611.25
+                       },
+                       {
+                           "index":  300,
+                           "text":  "If, after receiving a comprehensive response you are still concerned, you can write to the Commissioner for Public Appointments at the address below:",
+                           "page":  10,
+                           "yPt":  623.65
+                       },
+                       {
+                           "index":  301,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  636.4
+                       },
+                       {
+                           "index":  302,
+                           "text":  "The Commissioner for Public Appointments",
+                           "page":  10,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  303,
+                           "text":  "Room G/7",
+                           "page":  10,
+                           "yPt":  687
+                       },
+                       {
+                           "index":  304,
+                           "text":  "Ground Floor",
+                           "page":  10,
+                           "yPt":  699.75
+                       },
+                       {
+                           "index":  305,
+                           "text":  "1 Horse Guards Road",
+                           "page":  10,
+                           "yPt":  712.5
+                       },
+                       {
+                           "index":  306,
+                           "text":  "London SW1A 2HQ",
+                           "page":  10,
+                           "yPt":  724.9
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  737.65
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  750.4
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  310,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  70.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

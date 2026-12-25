@@ -1,0 +1,1137 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0572-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:17Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0572-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0572-docx.docx",
+                   "sha256":  "09c850ca16e21097d1256724fb0ccb85a30305ffae185b6bae04b74e860e3f54",
+                   "bytes":  56898
+               },
+    "oraclePdf":  null,
+    "pageCount":  5,
+    "paragraphCount":  182,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  36,
+                         "leftMarginPt":  50.4,
+                         "rightMarginPt":  21.6
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Ministry of Defence (RAF) Voluntary Band Instructor – RAF Honington",
+                           "page":  1,
+                           "yPt":  50.25
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  64.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Post No 00164889",
+                           "page":  1,
+                           "yPt":  79.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Reference number",
+                           "page":  1,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Air 19/20-Ext-333",
+                           "page":  1,
+                           "yPt":  135.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Business area",
+                           "page":  1,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Air-RAF Honington, Support Wing",
+                           "page":  1,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  199.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Type of role",
+                           "page":  1,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Education and Training Other",
+                           "page":  1,
+                           "yPt":  237
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  249.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Working Pattern",
+                           "page":  1,
+                           "yPt":  262.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "This job is 37 hrs per week worked as Irregular hours – Annualised Hours (Flextime) and not suitable for part time or job share applicants.  The role involves weekly evening rehearsals (Thursday) with the majority of performances being on evenings and weekends.",
+                           "page":  1,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Hours",
+                           "page":  1,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  354.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "37 Net (Conditioned Hours) - Full Time Irregular Hours (Annualised Hours).",
+                           "page":  1,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Contract type",
+                           "page":  1,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Permanent",
+                           "page":  1,
+                           "yPt":  427.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  441.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Length of employment",
+                           "page":  1,
+                           "yPt":  456.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  471
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Permanent – subject to successful completion of a 6-month probationary period.",
+                           "page":  1,
+                           "yPt":  485.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  "LOCATION",
+                           "page":  1,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  525.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Town/City  ",
+                           "page":  1,
+                           "yPt":  540
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  554.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Bury St Edmunds IP31 1EE ",
+                           "page":  1,
+                           "yPt":  568.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  583.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Site  ",
+                           "page":  1,
+                           "yPt":  596.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  609
+                       },
+                       {
+                           "index":  41,
+                           "text":  "RAF Honington",
+                           "page":  1,
+                           "yPt":  621.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  634.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Region  ",
+                           "page":  1,
+                           "yPt":  646.9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  659.65
+                       },
+                       {
+                           "index":  45,
+                           "text":  "East",
+                           "page":  1,
+                           "yPt":  672
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\fABOUT THE JOB",
+                           "page":  1,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  64.9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Job description",
+                           "page":  2,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "1.\tThe Ministry of Defence is seeking to appoint an experienced and highly-motivated musician to the post of Voluntary Band Instructor (Bandmaster) for the Royal Air Force Honington Voluntary Band.  The Voluntary Band consists of amateur musicians, including brass, woodwind and percussion, of varying ability drawn from serving Military and Civil Service personnel as well as Civilian members from across the Eastern Region who make up most of the Band.  Well-known and respected locally, the RAF Honington Voluntary Band has a very high profile and provides music to support Parades and a variety of Functions at RAF Honington and in the local area, requiring evening and weekend commitments.  It performs to enthusiastic audiences at several annual events supporting Service Charities including Wings Appeal and Remembrance.  As well as undertaking conducting duties and delivery of music against the requirements of each performance, the Voluntary Band Instructor delivers full-time administration of the Band and applicants will need to show that they have the necessary skills to do this.  Candidates will need to remain mindful that the day-to-day managerial requirements of the Voluntary Band Instructor represent the majority of this job.",
+                           "page":  2,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "The appointed candidate will, therefore, be required to build on the Band’s accomplishments and lead a group of talented and highly motivated volunteers in delivering further success.",
+                           "page":  2,
+                           "yPt":  280.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  55,
+                           "text":  "2.\tThe Voluntary Band Instructor’s primary duties include, but are not limited to, the following: ",
+                           "page":  2,
+                           "yPt":  318
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  330.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Day-to-day administration of all aspects of the Band in line with the requirements of MOD regulations, and the RAF Voluntary Band Association Business Processes.",
+                           "page":  2,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  368.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Management of the Band\u0027s engagements in accordance with extant Service rules and policies.",
+                           "page":  2,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  393.75
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Health and Safety and Security requirements for performances.",
+                           "page":  2,
+                           "yPt":  408.4
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Conducting evening and weekend engagements. You will be required to appear in uniform at Ceremonial and Public engagements.",
+                           "page":  2,
+                           "yPt":  433.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  459
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Maintenance and procurement of instruments and musical library.",
+                           "page":  2,
+                           "yPt":  473.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Training the Band to perform appropriate music required for Ceremonial, Formal and Informal engagements including marching.",
+                           "page":  2,
+                           "yPt":  498.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  524.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Conducting weekly evening rehearsals.",
+                           "page":  2,
+                           "yPt":  536.65
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  549.4
+                       },
+                       {
+                           "index":  71,
+                           "text":  "h.\tTranscribing/Arranging music for rehearsals and performances in accordance with Copyright and Performing Rights Legislation.",
+                           "page":  2,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  73,
+                           "text":  "   Recruitment of musicians.",
+                           "page":  2,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  612.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Frequent travelling to and from venues to undertake both location assessments and engagements and coordinate.",
+                           "page":  2,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  650.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Attending regular RAF Voluntary Band Association meetings, organized concerts and inspections.",
+                           "page":  2,
+                           "yPt":  663.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  688.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Ensuring mandated returns are sent to the RAFVBA Secretary.",
+                           "page":  2,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  715.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Compiling and managing the Band’s annual finance bid.",
+                           "page":  2,
+                           "yPt":  730.15
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  742.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "3.\tMandatory Requirements: ",
+                           "page":  2,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  50.25
+                       },
+                       {
+                           "index":  85,
+                           "text":  "a.\tConsiderable experience in working with brass / wind band music and instruments (knowledge of percussion instruments would be advantageous). In addition, a formal qualification in a musical discipline (for example - a music diploma) would be a distinct advantage.",
+                           "page":  3,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  100.9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "b.\tDemonstrable conducting ability/experience.  ",
+                           "page":  3,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  126.4
+                       },
+                       {
+                           "index":  89,
+                           "text":  "c.\tTheoretical knowledge and the ability to arrange and transcribe musical compositions.",
+                           "page":  3,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  151.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "d.\tProven administration skills to include use of Microsoft Office package of applications.",
+                           "page":  3,
+                           "yPt":  164.25
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  93,
+                           "text":  "e.\tAbility to teach, march, motivate and lead voluntary band persons of varying skills and backgrounds to build up confidence and effectiveness of the band.",
+                           "page":  3,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "4.\tDesirable Requirements:",
+                           "page":  3,
+                           "yPt":  227.65
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  240
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Experience of working as a Service Musician in a leadership capacity both musically and administratively.",
+                           "page":  3,
+                           "yPt":  252.75
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  278.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Accreditation to an awarding body (for instance LRSM (or equivalent) in Conducting or Wind Band Directing.  Applicants without a formal diploma/qualification, but who can demonstrate requisite experience and ability, will be considered.",
+                           "page":  3,
+                           "yPt":  290.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "c.\tAn understanding of MOD polices and administrative procedures, specifically JSP 813 (Instructions for Service Bands and Military Musicians), AP3223 (Administration and Accounting for Service Funds) and RAF Voluntary Band Association Business Processes would be a distinct advantage.",
+                           "page":  3,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  101,
+                           "text":  "VB BP 1100 – Band Rules",
+                           "page":  3,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "VB BP 1101 – Management of Voluntary Band Engagements",
+                           "page":  3,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  103,
+                           "text":  "VB BP 1102 – Management of Band Property",
+                           "page":  3,
+                           "yPt":  456.4
+                       },
+                       {
+                           "index":  104,
+                           "text":  "VB BP 1103  - Management of Band Finances",
+                           "page":  3,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  105,
+                           "text":  "5.\tSuccessful applicants will have to conduct a set piece and conduct a sight-reading piece at specialist interview.",
+                           "page":  3,
+                           "yPt":  505.5
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  530.65
+                       },
+                       {
+                           "index":  107,
+                           "text":  "6.\tFor further details on the above, please contact either of the following:",
+                           "page":  3,
+                           "yPt":  543.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  109,
+                           "text":  "Sqn Ldr Ted Sellers, Chair RAF Voluntary Band Association; Tel. 01526 327825; edward.sellers237@mod.gov.uk",
+                           "page":  3,
+                           "yPt":  572.65
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  602.25
+                       },
+                       {
+                           "index":  111,
+                           "text":  "WO Kevin Reed, Deputy Chair RAF Voluntary Band Association; Tel. 01522 726060;  kevin.reed985@mod.uk",
+                           "page":  3,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  646.9
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Competencies.  ",
+                           "page":  3,
+                           "yPt":  661.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  675.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "7.\tApplicants will be asked to provide suitable evidence of their suitability for the role against the Civil Service Success Profiles:",
+                           "page":  3,
+                           "yPt":  688.5
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  713.65
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Experience",
+                           "page":  3,
+                           "yPt":  726.4
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Ability",
+                           "page":  3,
+                           "yPt":  739.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Behaviors",
+                           "page":  3,
+                           "yPt":  753
+                       },
+                       {
+                           "index":  120,
+                           "text":  "Strengths",
+                           "page":  4,
+                           "yPt":  50.25
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  63.75
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Reserved / Non-reserved post(s)",
+                           "page":  4,
+                           "yPt":  76.5
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  89.25
+                       },
+                       {
+                           "index":  124,
+                           "text":  "8.\tThis is a non-reserved post and is therefore open to UK, British Commonwealth and European Economic Area (EEA) nationals and certain non-EEA members.",
+                           "page":  4,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Benefits",
+                           "page":  4,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  128,
+                           "text":  "9.\tExcellent leave – 25 days’ annual leave on entry, rising to 30 days after completion of 5 years’ service on an annual increment basis.  Public, Bank and Privilege Holidays holidays.",
+                           "page":  4,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "10.\tExcellent training and development opportunities. ",
+                           "page":  4,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  223.15
+                       },
+                       {
+                           "index":  132,
+                           "text":  "Allowances",
+                           "page":  4,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  250.5
+                       },
+                       {
+                           "index":  134,
+                           "text":  "11.\tThe department is currently reviewing all allowances across the MOD and the outcome of this review may impact the allowances of which the post currently attracts.",
+                           "page":  4,
+                           "yPt":  262.9
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  288.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "12.\tThe post does not offer relocation expenses (move of home, excess fares or temporary transfer). ",
+                           "page":  4,
+                           "yPt":  301.15
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  313.5
+                       },
+                       {
+                           "index":  138,
+                           "text":  "Salary",
+                           "page":  4,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  340.9
+                       },
+                       {
+                           "index":  140,
+                           "text":  "13.\tSalary band for the Grade is £25,383- £28,621 pa to include evenings and weekends.  ",
+                           "page":  4,
+                           "yPt":  353.65
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  142,
+                           "text":  "Grade",
+                           "page":  4,
+                           "yPt":  378.75
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  144,
+                           "text":  "14.\tExecutive Officer D.",
+                           "page":  4,
+                           "yPt":  403.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Contact point for applicants",
+                           "page":  4,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  442.15
+                       },
+                       {
+                           "index":  148,
+                           "text":  "15.\tSqn Ldr Mark Fixter | Station Engagement Officer | RAF Honington | Bury St Edmunds | IP31 1EE | Mil: 95991 7651 | Civ: 01359 237651 | Mil Mobile: 07790 9539   mark.fixter100@mod.gov.uk",
+                           "page":  4,
+                           "yPt":  454.5
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Application/Sift /interview dates and location",
+                           "page":  4,
+                           "yPt":  493.9
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  506.25
+                       },
+                       {
+                           "index":  151,
+                           "text":  "16.\tApplicants are invited to outline their suitability for the post based on experience and against Civil Service Success Profiles.  A sift of the applicants will be held early December 19, with selected candidates then being invited to attend specialist interviews and conducting/performance auditions at RAF Northolt or RAF Cranwell on a date to be confirmed but expected to be in January/February 20.",
+                           "page":  4,
+                           "yPt":  519
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  153,
+                           "text":  "Selection process details",
+                           "page":  4,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  "17.\tCandidates will be required to demonstrate their conducting and rehearsal skills in front of an established Royal Air Force Band.  Candidates will conduct a 25-minute rehearsal of a prepared piece of music of their own choice, followed by a performance of the same piece; the prepared piece of music must demonstrate the candidate’s technical conducting ability, understanding of all wind band instruments, and ability to communicate both verbally and non-verbally.  The performance will be followed by a sight-reading piece (to be selected by Director of Music Headquarters Music Services) and a 15-minute rehearsal and performance.  A specialist interview will also be held.  Feedback will only be provided to candidates if they attend the selection process.",
+                           "page":  4,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  755.25
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  50.25
+                       },
+                       {
+                           "index":  158,
+                           "text":  "Grade Entry Qualifications Required.",
+                           "page":  5,
+                           "yPt":  64.9
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  79.5
+                       },
+                       {
+                           "index":  160,
+                           "text":  "18.\tNil",
+                           "page":  5,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  162,
+                           "text":  "Further information ",
+                           "page":  5,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  164,
+                           "text":  "19.\tThe Role of Voluntary Band Instructor includes the wearing of uniform when performing.",
+                           "page":  5,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  165,
+                           "text":  "20.\tThis is a fixed term appointment in an Education and Training role.",
+                           "page":  5,
+                           "yPt":  176.65
+                       },
+                       {
+                           "index":  166,
+                           "text":  "21.\tThe successful candidate will be required to attend RAF Voluntary Band Association meetings, organized concerts and inspections.  ",
+                           "page":  5,
+                           "yPt":  201.4
+                       },
+                       {
+                           "index":  167,
+                           "text":  "22.\tThe successful candidate must possess a Full UK Driving License.",
+                           "page":  5,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  168,
+                           "text":  "23.\tThe post requires the incumbent to maintain a security clearance minimum of MOD Baseline Personnel Security Standard including Criminal Convictions (Unspent) to include Disclosure Scotland through its Basic Disclosure Service, and, also Access Northern Ireland, where an individual resides or has resided in Northern Ireland.",
+                           "page":  5,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  316.9
+                       },
+                       {
+                           "index":  170,
+                           "text":  "24.     Civil Servants are required to maintain a selection of mandatory training against competencies incl but not limited to:",
+                           "page":  5,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "Fire Awareness Training",
+                           "page":  5,
+                           "yPt":  368.65
+                       },
+                       {
+                           "index":  172,
+                           "text":  "Equality and Diversity",
+                           "page":  5,
+                           "yPt":  391.15
+                       },
+                       {
+                           "index":  173,
+                           "text":  "Unconscious Bias",
+                           "page":  5,
+                           "yPt":  413.65
+                       },
+                       {
+                           "index":  174,
+                           "text":  "Human Factors",
+                           "page":  5,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Information Management",
+                           "page":  5,
+                           "yPt":  459
+                       },
+                       {
+                           "index":  176,
+                           "text":  "Security\t",
+                           "page":  5,
+                           "yPt":  481.9
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  178,
+                           "text":  "25.\tThe post will become vacant on 13 December 19.",
+                           "page":  5,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  567.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,3639 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0423-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:19Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0423-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0423-docx.docx",
+                   "sha256":  "d0c402a54d4a3236d84f3e092944c6ba80e7ed4a54361293494b279566c27367",
+                   "bytes":  59899
+               },
+    "oraclePdf":  null,
+    "pageCount":  18,
+    "paragraphCount":  599,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Civil Society Organisations ",
+                           "page":  1,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Delivering Culture, Sport, Green Space \u0026Tourism Services",
+                           "page":  1,
+                           "yPt":  192
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  238.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  259.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "An Improvement Workbook",
+                           "page":  1,
+                           "yPt":  307.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  355.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Part of CSIT",
+                           "page":  1,
+                           "yPt":  460.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "A toolkit to help the culture, sport, green space \u0026 tourism sectors to",
+                           "page":  1,
+                           "yPt":  487.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "re-group, survive \u0026 re-grow the services for the community",
+                           "page":  1,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  536.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  584.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  608.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  632.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Version 1, July 2011",
+                           "page":  1,
+                           "yPt":  656.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "                                                                  \u0001\f",
+                           "page":  1,
+                           "yPt":  680.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Introduction",
+                           "page":  2,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "This Improvement Workbook has been specifically designed to assist civil society organisations which provide culture, sport, green space \u0026 tourism services.  In broad terms this means…",
+                           "page":  2,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Independent, self-governing, non-governmental organisations which are values driven and which principally invest their resources \u0026 surpluses to further social, environmental, educational or cultural \u0026 sporting objectives in a local community - they include voluntary and community organisations, charities, social enterprises, trusts, co-operatives and mutuals",
+                           "page":  2,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "This Workbook has been developed by relevant bodies from the culture, sport, green space \u0026 tourism sectors to help civil society organisations achieve their Vision \u0026 long-term goals through developing their capacity \u0026 capability.  It is part of the Culture \u0026 Sport Improvement Toolkit (CSIT)\u0002, which aims to improve the capacity and capability of all organisations delivering public culture, sport, green space \u0026 tourism services for the benefit of the community.",
+                           "page":  2,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "CSIT is not a ‘product’, an ‘award’ or ‘badge’; it is a ‘journey’ of improvement in all aspects of the way the organisations or partnerships operate underpinned by the concept of Self-Assessment and self-improvement, in order to develop resilience \u0026 achieve sustainable excellent results for communities  This requires only time, commitment and honesty!  Using CSIT is an investment and valuable aid, which will help organisations to improve, whilst demonstrating to onlookers that the organisation is serious about improvement – not as a one-off but as a way of working. Going forward this will be key to receiving and retaining public investment in your organisation. ",
+                           "page":  2,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  27,
+                           "text":  "The Workbook provides you with Vision Setting, Self-Assessment \u0026 Improvement Planning tools, which should be used on a cyclical basis (e.g. once a year) as part of your normal review \u0026 planning process.  The Self-Assessment involves your leadership team \u0026 other relevant stakeholders developing a consensus view on your organisation’s current strengths \u0026 areas for improvement in relation to the recognised characteristics of excellent civil society organisations.  This provides a sound basis for developing improvement projects/actions, which should be incorporated into your business plans.  Achievement of these improvements over time will develop the capability to achieve your vision and long-term goals.",
+                           "page":  2,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Health Warning!",
+                           "page":  2,
+                           "yPt":  582
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Self-Assessment is not a competition, a points-scoring exercise, a ‘blame game’ or a way to improve your image; it is simply an exercise to help you to develop awareness and agree priorities for improvement.",
+                           "page":  2,
+                           "yPt":  604.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  651
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\f",
+                           "page":  2,
+                           "yPt":  678.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "A Recommended Process",
+                           "page":  3,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Typically the Vision Setting, Self-Assessment \u0026 Improvement Planning process will take approximately 8 hours.  This could be split over 2, 3 or 4 sessions:",
+                           "page":  3,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Establish your Self-Assessment \u0026 Improvement Team – this should include a facilitator \u0026 challenge agent (these could be representatives from a public sector partner / funder or a peer organisation), leaders, key partners \u0026 representatives from professional \u0026 volunteer staff",
+                           "page":  3,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Remind the Team what you are doing this for (i.e. to enhance the capability to survive \u0026 thrive and to make a tangible difference to people in the community)",
+                           "page":  3,
+                           "yPt":  231
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Plan the programme of Vision Setting, Self-Assessment \u0026 Improvement Planning Sessions (these could be completed as part of normal management team meetings)",
+                           "page":  3,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Conduct the Vision Setting session (see section 1), reaching consensus on a clear \u0026 compelling future for the organisation",
+                           "page":  3,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Develop the Self-Assessment Characteristics (see section 2) so that they suit your organisation’s needs \u0026 challenges by adding to or altering the bullet points (it is your Self-Assessment!).  ",
+                           "page":  3,
+                           "yPt":  370.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Conduct the Self-Assessment Sessions (see section 2).  During these sessions, ensure everyone in the Team understands the Characteristic before assessing your progress against it.  When everyone is clear on the criteria, discuss your progress and reach a consensus on ratings, strengths \u0026 areas for improvement (aim to establish 2 to 4 of each).  Move on to the next Characteristic.  Keep the sessions fun \u0026 energetic and avoid intense analysis.",
+                           "page":  3,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Remember that you do not have to work on all areas for improvement…in fact it is very unlikely that you will have the resources to do this",
+                           "page":  3,
+                           "yPt":  500.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Conduct the Improvement Planning session (see section 3), thinking creatively about the way forward, agreeing \u0026 planning actions \u0026 eliciting people’s determination to implement these.",
+                           "page":  3,
+                           "yPt":  547.15
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Document \u0026 communicate the improvement actions as part of your business plan",
+                           "page":  3,
+                           "yPt":  593.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  621
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  637.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  652.9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\f",
+                           "page":  3,
+                           "yPt":  685.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Section 1: Our Vision",
+                           "page":  4,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Discuss \u0026 reach consensus on the following….",
+                           "page":  4,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  50,
+                           "text":  "When we look back, what do we want to be able to say that our organisation has achieved?",
+                           "page":  4,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  56,
+                           "text":  "What do we want the community to say about what we have achieved?",
+                           "page":  4,
+                           "yPt":  315
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  451.9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "What do we want other organisations \u0026 people to be saying about our organisation",
+                           "page":  4,
+                           "yPt":  479.65
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  534.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  561.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  589.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  616.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "How will we know when these things have been achieved?",
+                           "page":  4,
+                           "yPt":  643.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  671.65
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  699
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\f",
+                           "page":  4,
+                           "yPt":  728.25
+                       },
+                       {
+                           "index":  72,
+                           "text":  "What do we want our organisation to be like in 3 years time?",
+                           "page":  5,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  196.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  78,
+                           "text":  "How will we know that when we have achieved these things?",
+                           "page":  5,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  83,
+                           "text":  "What could happen if we didn’t achieve these changes?",
+                           "page":  5,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  471
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  498.4
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "How will achieving these changes benefit the community",
+                           "page":  5,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  663
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  690.4
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\fSection Two: Self-Assessment",
+                           "page":  5,
+                           "yPt":  717.75
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Discuss \u0026 reach consensus on your current progress in relation to the following ten Characteristics…",
+                           "page":  6,
+                           "yPt":  106.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Characteristic One: ",
+                           "page":  6,
+                           "yPt":  134.25
+                       },
+                       {
+                           "index":  98,
+                           "text":  "We focus on identifying \u0026 delivering desired outcomes for the community and other stakeholders",
+                           "page":  6,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "This includes the following:",
+                           "page":  6,
+                           "yPt":  184.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Understanding that the organisation’s existence depends upon achieving sustainable outcomes for the community \u0026 other stakeholders (e.g. funders) ",
+                           "page":  6,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Defining outcomes, based on identified needs \u0026 expectations of the stakeholders",
+                           "page":  6,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Establishing performance measures to measure \u0026 predict achievement of the outcomes",
+                           "page":  6,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Focussing all activities on achieving these results",
+                           "page":  6,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Having the capability to monitor, measure \u0026 report on performance",
+                           "page":  6,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Demonstrating value for money and delivery of better outcomes for local people ",
+                           "page":  6,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  "What is our current progress in relation to these characteristics (tick the appropriate box)?",
+                           "page":  6,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Rating",
+                           "page":  6,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u0007Definitions",
+                           "page":  6,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u0007(",
+                           "page":  6,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  376.15
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u00070",
+                           "page":  6,
+                           "yPt":  396.75
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  6,
+                           "yPt":  396.75
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  396.75
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  115,
+                           "text":  "\u00071",
+                           "page":  6,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  6,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  414
+                       },
+                       {
+                           "index":  119,
+                           "text":  "\u00072",
+                           "page":  6,
+                           "yPt":  434.65
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  6,
+                           "yPt":  434.65
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  434.65
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  432.75
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u00073",
+                           "page":  6,
+                           "yPt":  453.4
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  6,
+                           "yPt":  453.4
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  453.4
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  451.5
+                       },
+                       {
+                           "index":  127,
+                           "text":  "\u00074",
+                           "page":  6,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  128,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  6,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  132,
+                           "text":  "Strengths:",
+                           "page":  6,
+                           "yPt":  519.4
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  574.15
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  601.5
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  137,
+                           "text":  "Areas for Improvement:",
+                           "page":  6,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  684
+                       },
+                       {
+                           "index":  139,
+                           "text":  "\f",
+                           "page":  6,
+                           "yPt":  711.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Characteristic Two:",
+                           "page":  7,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  141,
+                           "text":  "We are led by visionary, forward-thinking \u0026 self-determined leaders who are passionate about making a difference to the community",
+                           "page":  7,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  142,
+                           "text":  "This includes the following:",
+                           "page":  7,
+                           "yPt":  158.25
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Developing purpose \u0026 vision for the organisation and understanding \u0026 committing to the wider vision for the area",
+                           "page":  7,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Having a profile, communicating well, being a powerful influencer \u0026 advocate and campaigning for culture, sport, green space \u0026 tourism and for the organisation",
+                           "page":  7,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "Passionately seeking organisational, team \u0026 individual improvement, driving the organisation forward and being a role model of continuous improvement ",
+                           "page":  7,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Connecting to \u0026 building relationships with local strategic organisations \u0026 partnerships \u0026 relevant public sector bodies (including those with the responsibility for strategic commissioning)",
+                           "page":  7,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  147,
+                           "text":  "Ensuing that the organisation is committed to - \u0026 plans for - equity, inclusion diversity \u0026 social responsibility",
+                           "page":  7,
+                           "yPt":  312.75
+                       },
+                       {
+                           "index":  148,
+                           "text":  "Identifying the roles, responsibilities \u0026 competencies of the leadership team, seeking to meet these competencies (through recruitment, learning \u0026 development) and planning succession",
+                           "page":  7,
+                           "yPt":  332.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "What is our current progress in relation to these characteristics?",
+                           "page":  7,
+                           "yPt":  379.5
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Rating",
+                           "page":  7,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u0007Definitions",
+                           "page":  7,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u0007(",
+                           "page":  7,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u00070",
+                           "page":  7,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  7,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u00071",
+                           "page":  7,
+                           "yPt":  447.4
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  7,
+                           "yPt":  447.4
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  447.4
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  162,
+                           "text":  "\u00072",
+                           "page":  7,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  163,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  7,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u00073",
+                           "page":  7,
+                           "yPt":  484.9
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  7,
+                           "yPt":  484.9
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  484.9
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  170,
+                           "text":  "\u00074",
+                           "page":  7,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  171,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  7,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  535.15
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Strengths:",
+                           "page":  7,
+                           "yPt":  550.5
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  632.65
+                       },
+                       {
+                           "index":  179,
+                           "text":  "Areas for Improvement:",
+                           "page":  7,
+                           "yPt":  660
+                       },
+                       {
+                           "index":  180,
+                           "text":  "\f",
+                           "page":  7,
+                           "yPt":  687.75
+                       },
+                       {
+                           "index":  181,
+                           "text":  "Characteristic Three:",
+                           "page":  8,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  182,
+                           "text":  "We understand \u0026 respond to the needs \u0026 expectations of the community",
+                           "page":  8,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  183,
+                           "text":  "This includes the following:",
+                           "page":  8,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  184,
+                           "text":  "Defining whom the organisation is providing services for",
+                           "page":  8,
+                           "yPt":  156.75
+                       },
+                       {
+                           "index":  185,
+                           "text":  "Understanding the needs \u0026 service expectations of all parts of the community through consultation \u0026 research",
+                           "page":  8,
+                           "yPt":  176.25
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Developing services based on the needs of all parts of the community",
+                           "page":  8,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  187,
+                           "text":  "Working with all parts of the community, including the most deprived or excluded people, to engage them in the activities",
+                           "page":  8,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  188,
+                           "text":  "Engaging people from the community in developing \u0026 delivering the services",
+                           "page":  8,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  189,
+                           "text":  "Improving the delivery of the service in line with customer expectations",
+                           "page":  8,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  190,
+                           "text":  "What is our current progress in relation to these characteristics?",
+                           "page":  8,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  191,
+                           "text":  "Rating",
+                           "page":  8,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  192,
+                           "text":  "\u0007Definitions",
+                           "page":  8,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  193,
+                           "text":  "\u0007(",
+                           "page":  8,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  330
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u00070",
+                           "page":  8,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  196,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  8,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  199,
+                           "text":  "\u00071",
+                           "page":  8,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  200,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  8,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u00072",
+                           "page":  8,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  204,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  8,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  386.65
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u00073",
+                           "page":  8,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  8,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  405.4
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u00074",
+                           "page":  8,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  8,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  424.15
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  457.5
+                       },
+                       {
+                           "index":  216,
+                           "text":  "Strengths",
+                           "page":  8,
+                           "yPt":  472.9
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  528
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  582.75
+                       },
+                       {
+                           "index":  221,
+                           "text":  "Areas for Improvement",
+                           "page":  8,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  671.65
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  684.4
+                       },
+                       {
+                           "index":  225,
+                           "text":  "\f",
+                           "page":  8,
+                           "yPt":  697.15
+                       },
+                       {
+                           "index":  226,
+                           "text":  "Characteristic Four:",
+                           "page":  9,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  227,
+                           "text":  "We operate a soundly based \u0026 transparent system of decision-making \u0026 governance",
+                           "page":  9,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  228,
+                           "text":  "This includes the following:",
+                           "page":  9,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  229,
+                           "text":  "Developing \u0026 implementing a business model which suits the operation (e.g. Community Interest Company, Trust, Company Limited by Guarantee, Co-operative, etc)",
+                           "page":  9,
+                           "yPt":  156.75
+                       },
+                       {
+                           "index":  230,
+                           "text":  "Complying with statutory requirements (e.g. health \u0026 safety, HR, data protection, accounting, child protection)",
+                           "page":  9,
+                           "yPt":  195.4
+                       },
+                       {
+                           "index":  231,
+                           "text":  "Establishing a suitable, professional organisational structure \u0026 management systems, which enables long-term thinking \u0026 planning, innovative service development and effective day-to-day management ",
+                           "page":  9,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  232,
+                           "text":  "Using robust project management techniques to support change, improvement, facility development \u0026 delivery of the services",
+                           "page":  9,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  233,
+                           "text":  "Assessing \u0026 managing risks to the business and creating contingency plans",
+                           "page":  9,
+                           "yPt":  292.15
+                       },
+                       {
+                           "index":  234,
+                           "text":  "Establishing transparent decision-making processes, based on facts, in line with the needs of stakeholders and involving key partners",
+                           "page":  9,
+                           "yPt":  312
+                       },
+                       {
+                           "index":  235,
+                           "text":  "What is our current progress in relation to these characteristics?",
+                           "page":  9,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  236,
+                           "text":  "Rating",
+                           "page":  9,
+                           "yPt":  388.9
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u0007Definitions",
+                           "page":  9,
+                           "yPt":  388.9
+                       },
+                       {
+                           "index":  238,
+                           "text":  "\u0007(",
+                           "page":  9,
+                           "yPt":  388.9
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  387
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u00070",
+                           "page":  9,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  241,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  9,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u00071",
+                           "page":  9,
+                           "yPt":  426.75
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  9,
+                           "yPt":  426.75
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  426.75
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  248,
+                           "text":  "\u00072",
+                           "page":  9,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  249,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  9,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  443.65
+                       },
+                       {
+                           "index":  252,
+                           "text":  "\u00073",
+                           "page":  9,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  253,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  9,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  256,
+                           "text":  "\u00074",
+                           "page":  9,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  257,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  9,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  514.5
+                       },
+                       {
+                           "index":  261,
+                           "text":  "Strengths",
+                           "page":  9,
+                           "yPt":  529.9
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  557.25
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  584.65
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  639.4
+                       },
+                       {
+                           "index":  266,
+                           "text":  "Areas for Improvement",
+                           "page":  9,
+                           "yPt":  667.15
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  700.15
+                       },
+                       {
+                           "index":  268,
+                           "text":  "\f",
+                           "page":  9,
+                           "yPt":  728.65
+                       },
+                       {
+                           "index":  269,
+                           "text":  "Characteristic Five:",
+                           "page":  10,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  270,
+                           "text":  "We create, plan \u0026 manage the future to ensure sustainability",
+                           "page":  10,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  271,
+                           "text":  "This includes the following:",
+                           "page":  10,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  272,
+                           "text":  "Predicting \u0026 understanding the future needs \u0026 characteristics of the community using research from a variety of sources (e.g. community consultation, population profiles, socio-economics, demographics, health trends, etc)",
+                           "page":  10,
+                           "yPt":  156.75
+                       },
+                       {
+                           "index":  273,
+                           "text":  "Understanding what is happening in the wider culture, sport, green space \u0026 tourism sectors, including new practices",
+                           "page":  10,
+                           "yPt":  195.4
+                       },
+                       {
+                           "index":  274,
+                           "text":  "Understanding the political, economic, social, technical, environmental \u0026 legal environment in which the organisation operates and the strategies of relevant national \u0026 local organisations \u0026 partnerships",
+                           "page":  10,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  275,
+                           "text":  "Developing \u0026 communicating a long \u0026 medium term direction \u0026 plan for the organisation, to help the organisation to survive \u0026 thrive in the future and achieve the desired outcomes",
+                           "page":  10,
+                           "yPt":  272.65
+                       },
+                       {
+                           "index":  276,
+                           "text":  "Aligning all activities \u0026 resources to this long \u0026 medium term direction \u0026 plan",
+                           "page":  10,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  277,
+                           "text":  "Identifying the need for, planning \u0026 managing major change with a constancy of purpose, ensuring people are consulted \u0026 engaged in the process",
+                           "page":  10,
+                           "yPt":  330.75
+                       },
+                       {
+                           "index":  278,
+                           "text":  "What is our current progress in relation to these characteristics?",
+                           "page":  10,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  279,
+                           "text":  "Rating",
+                           "page":  10,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  280,
+                           "text":  "\u0007Definitions",
+                           "page":  10,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  281,
+                           "text":  "\u0007(",
+                           "page":  10,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  283,
+                           "text":  "\u00070",
+                           "page":  10,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  284,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  10,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  286,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  287,
+                           "text":  "\u00071",
+                           "page":  10,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  288,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  10,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  443.65
+                       },
+                       {
+                           "index":  291,
+                           "text":  "\u00072",
+                           "page":  10,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  292,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  10,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  293,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  294,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  295,
+                           "text":  "\u00073",
+                           "page":  10,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  296,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  10,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  297,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  299,
+                           "text":  "\u00074",
+                           "page":  10,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  300,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  10,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  301,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  533.25
+                       },
+                       {
+                           "index":  304,
+                           "text":  "Strengths",
+                           "page":  10,
+                           "yPt":  548.65
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  603.75
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  631.15
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  658.5
+                       },
+                       {
+                           "index":  309,
+                           "text":  "Areas for Improvement",
+                           "page":  10,
+                           "yPt":  685.9
+                       },
+                       {
+                           "index":  310,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  713.25
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  735
+                       },
+                       {
+                           "index":  312,
+                           "text":  "\f",
+                           "page":  10,
+                           "yPt":  747.75
+                       },
+                       {
+                           "index":  313,
+                           "text":  "Characteristic Six:",
+                           "page":  11,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  314,
+                           "text":  "We manage \u0026 develop the professional \u0026 volunteer workforce in line with the present \u0026 future needs of the organisation, the community \u0026 the workforce",
+                           "page":  11,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  315,
+                           "text":  "This includes the following:",
+                           "page":  11,
+                           "yPt":  158.25
+                       },
+                       {
+                           "index":  316,
+                           "text":  "Planning the workforce capacity, establishing clear roles \u0026 responsibilities and identifying the required competencies \u0026 knowledge, to ensure the organisation has the capacity to meet the needs of the community",
+                           "page":  11,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  317,
+                           "text":  "Working to attract \u0026 recruit professional \u0026 volunteer staff with the required competencies \u0026 knowledge or the potential to develop ",
+                           "page":  11,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  318,
+                           "text":  "Supporting professionals \u0026 volunteers to develop, learn \u0026 improve in line with the needs of the community, the organisation \u0026 the workforce (through formal training, informal training, mentoring, sharing of knowledge, projects, job swaps, learning from partners, secondments, etc)",
+                           "page":  11,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  319,
+                           "text":  "Developing a team of professionals \u0026 volunteers which own collective responsibility for meeting the needs of the community, engaging everyone in developing \u0026 improving the service and making the best use of people’s knowledge, skills \u0026 creativity",
+                           "page":  11,
+                           "yPt":  312
+                       },
+                       {
+                           "index":  320,
+                           "text":  "Communicating effectively with each other, giving professionals \u0026 volunteers the opportunity to know as much as they need ",
+                           "page":  11,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  321,
+                           "text":  "Rewarding, recognising \u0026 caring for professionals \u0026 volunteers in line with their needs",
+                           "page":  11,
+                           "yPt":  408.4
+                       },
+                       {
+                           "index":  322,
+                           "text":  "What is our current progress in relation to these characteristics?",
+                           "page":  11,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  323,
+                           "text":  "Rating",
+                           "page":  11,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  324,
+                           "text":  "\u0007Definitions",
+                           "page":  11,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  325,
+                           "text":  "\u0007(",
+                           "page":  11,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  326,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  327,
+                           "text":  "\u00070",
+                           "page":  11,
+                           "yPt":  484.9
+                       },
+                       {
+                           "index":  328,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  11,
+                           "yPt":  484.9
+                       },
+                       {
+                           "index":  329,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  484.9
+                       },
+                       {
+                           "index":  330,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  331,
+                           "text":  "\u00071",
+                           "page":  11,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  332,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  11,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  333,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  334,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  335,
+                           "text":  "\u00072",
+                           "page":  11,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  336,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  11,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  338,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  339,
+                           "text":  "\u00073",
+                           "page":  11,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  340,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  11,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  341,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  343,
+                           "text":  "\u00074",
+                           "page":  11,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  344,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  11,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  345,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  346,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  558.4
+                       },
+                       {
+                           "index":  347,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  591.75
+                       },
+                       {
+                           "index":  348,
+                           "text":  "Strengths",
+                           "page":  11,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  349,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  350,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  662.25
+                       },
+                       {
+                           "index":  351,
+                           "text":  "Areas for Improvement",
+                           "page":  11,
+                           "yPt":  689.65
+                       },
+                       {
+                           "index":  352,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  722.65
+                       },
+                       {
+                           "index":  353,
+                           "text":  "\f",
+                           "page":  11,
+                           "yPt":  751.15
+                       },
+                       {
+                           "index":  354,
+                           "text":  "Characteristic Seven:",
+                           "page":  12,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  355,
+                           "text":  "We develop genuine partnership working \u0026 collaborations with public sector, commercial sector \u0026 other civil society bodies to help to provide innovative services which meet the needs \u0026 expectations of the community",
+                           "page":  12,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  356,
+                           "text":  "This includes the following:",
+                           "page":  12,
+                           "yPt":  178.9
+                       },
+                       {
+                           "index":  357,
+                           "text":  "Proactively identifying partners \u0026 partnerships which could help to meet the needs of the community",
+                           "page":  12,
+                           "yPt":  198
+                       },
+                       {
+                           "index":  358,
+                           "text":  "Seeking \u0026 establishing partnerships to help to develop \u0026 deliver the services",
+                           "page":  12,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  359,
+                           "text":  "Building links \u0026 becoming involved in value-adding networks",
+                           "page":  12,
+                           "yPt":  237.4
+                       },
+                       {
+                           "index":  360,
+                           "text":  "Developing \u0026 maintaining effective relationships with partners, identifying \u0026 resolving any conflicts or tensions",
+                           "page":  12,
+                           "yPt":  256.9
+                       },
+                       {
+                           "index":  361,
+                           "text":  "Create \u0026 make the best use of opportunities for collaboration with peers, including mutual peer challenge \u0026 support at organisational, team \u0026 individual level",
+                           "page":  12,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  362,
+                           "text":  "Continually reviewing the value of partnerships and making the necessary changes",
+                           "page":  12,
+                           "yPt":  315.4
+                       },
+                       {
+                           "index":  363,
+                           "text":  "What is our current progress in relation to these characteristics?",
+                           "page":  12,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  364,
+                           "text":  "Rating",
+                           "page":  12,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  365,
+                           "text":  "\u0007Definitions",
+                           "page":  12,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  366,
+                           "text":  "\u0007(",
+                           "page":  12,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  367,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  371.25
+                       },
+                       {
+                           "index":  368,
+                           "text":  "\u00070",
+                           "page":  12,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  369,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  12,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  371,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  372,
+                           "text":  "\u00071",
+                           "page":  12,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  373,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  12,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  374,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  375,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  376,
+                           "text":  "\u00072",
+                           "page":  12,
+                           "yPt":  429.75
+                       },
+                       {
+                           "index":  377,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  12,
+                           "yPt":  429.75
+                       },
+                       {
+                           "index":  378,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  429.75
+                       },
+                       {
+                           "index":  379,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  380,
+                           "text":  "\u00073",
+                           "page":  12,
+                           "yPt":  448.5
+                       },
+                       {
+                           "index":  381,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  12,
+                           "yPt":  448.5
+                       },
+                       {
+                           "index":  382,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  448.5
+                       },
+                       {
+                           "index":  383,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  384,
+                           "text":  "\u00074",
+                           "page":  12,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  385,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  12,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  386,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  387,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  388,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  498.75
+                       },
+                       {
+                           "index":  389,
+                           "text":  "Strengths",
+                           "page":  12,
+                           "yPt":  514.15
+                       },
+                       {
+                           "index":  390,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  541.9
+                       },
+                       {
+                           "index":  391,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  569.25
+                       },
+                       {
+                           "index":  392,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  596.65
+                       },
+                       {
+                           "index":  393,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  394,
+                           "text":  "Areas for Improvement",
+                           "page":  12,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  395,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  678.75
+                       },
+                       {
+                           "index":  396,
+                           "text":  "\f",
+                           "page":  12,
+                           "yPt":  708
+                       },
+                       {
+                           "index":  397,
+                           "text":  "Characteristic Eight:",
+                           "page":  13,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  398,
+                           "text":  "We plan \u0026 manage present \u0026 future financial resources to develop the service, reduce costs \u0026 ensure sustainability",
+                           "page":  13,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  399,
+                           "text":  "This includes the following:",
+                           "page":  13,
+                           "yPt":  158.25
+                       },
+                       {
+                           "index":  400,
+                           "text":  "Allocating \u0026 planning financial resources in line with the long \u0026 medium term direction \u0026 plans",
+                           "page":  13,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  401,
+                           "text":  "Managing financial resources in a robust \u0026 transparent way, with the necessary flexibility in place to meet the changing needs of the community",
+                           "page":  13,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  402,
+                           "text":  "Proactively seeking \u0026 developing diverse \u0026 sustainable funding streams",
+                           "page":  13,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  403,
+                           "text":  "Identifying \u0026 responding to strategic commissioning opportunities ",
+                           "page":  13,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  404,
+                           "text":  "Continually seeking to make internal practices more efficient",
+                           "page":  13,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  405,
+                           "text":  "Establishing collaborations with partners to improve efficiency \u0026 value for money (e.g. joint purchasing, joint commissioning \u0026 funding bids, shared offices, shared back office functions \u0026 shared management)",
+                           "page":  13,
+                           "yPt":  294.75
+                       },
+                       {
+                           "index":  406,
+                           "text":  "What is our current progress relating to these characteristics?",
+                           "page":  13,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  407,
+                           "text":  "Rating",
+                           "page":  13,
+                           "yPt":  371.65
+                       },
+                       {
+                           "index":  408,
+                           "text":  "\u0007Definitions",
+                           "page":  13,
+                           "yPt":  371.65
+                       },
+                       {
+                           "index":  409,
+                           "text":  "\u0007(",
+                           "page":  13,
+                           "yPt":  371.65
+                       },
+                       {
+                           "index":  410,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  411,
+                           "text":  "\u00070",
+                           "page":  13,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  412,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  13,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  413,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  414,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  415,
+                           "text":  "\u00071",
+                           "page":  13,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  416,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  13,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  417,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  418,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  419,
+                           "text":  "\u00072",
+                           "page":  13,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  420,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  13,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  421,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  422,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  423,
+                           "text":  "\u00073",
+                           "page":  13,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  424,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  13,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  425,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  426,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  427,
+                           "text":  "\u00074",
+                           "page":  13,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  428,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  13,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  429,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  430,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  431,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  432,
+                           "text":  "Strengths",
+                           "page":  13,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  433,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  540
+                       },
+                       {
+                           "index":  434,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  567.4
+                       },
+                       {
+                           "index":  435,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  594.75
+                       },
+                       {
+                           "index":  436,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  622.5
+                       },
+                       {
+                           "index":  437,
+                           "text":  "Areas for Improvement",
+                           "page":  13,
+                           "yPt":  649.9
+                       },
+                       {
+                           "index":  438,
+                           "text":  "\f",
+                           "page":  13,
+                           "yPt":  677.25
+                       },
+                       {
+                           "index":  439,
+                           "text":  "Characteristic Nine:",
+                           "page":  14,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  440,
+                           "text":  "We manage physical assets (premises, equipment, machinery, land, information technology) so that they provide long-term value for money for the community",
+                           "page":  14,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  441,
+                           "text":  "This includes the following:",
+                           "page":  14,
+                           "yPt":  158.25
+                       },
+                       {
+                           "index":  442,
+                           "text":  "Making the most of opportunities for asset transfer",
+                           "page":  14,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  443,
+                           "text":  "Making the best use of facilities, including joint use with partners",
+                           "page":  14,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  444,
+                           "text":  "Planning \u0026 implementing preventative maintenance, renewal, refurbishment \u0026 ground maintenance programmes to ensure that value for money and customer satisfaction",
+                           "page":  14,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  445,
+                           "text":  "Implementing a system for dealing with damaged good, equipment \u0026 facilities to maintain customer service",
+                           "page":  14,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  446,
+                           "text":  "Implementing effective systems for storage \u0026 stock control to ensure optimum use of equipment \u0026 consumables",
+                           "page":  14,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  447,
+                           "text":  "Proactively seeking \u0026 making the best use of new technologies, including information technology",
+                           "page":  14,
+                           "yPt":  294.75
+                       },
+                       {
+                           "index":  448,
+                           "text":  "What is out current progress relating to these characteristics?",
+                           "page":  14,
+                           "yPt":  322.9
+                       },
+                       {
+                           "index":  449,
+                           "text":  "Rating",
+                           "page":  14,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  450,
+                           "text":  "\u0007Definitions",
+                           "page":  14,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  451,
+                           "text":  "\u0007(",
+                           "page":  14,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  452,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  453,
+                           "text":  "\u00070",
+                           "page":  14,
+                           "yPt":  371.25
+                       },
+                       {
+                           "index":  454,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  14,
+                           "yPt":  371.25
+                       },
+                       {
+                           "index":  455,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  371.25
+                       },
+                       {
+                           "index":  456,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  457,
+                           "text":  "\u00071",
+                           "page":  14,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  458,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  14,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  459,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  460,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  461,
+                           "text":  "\u00072",
+                           "page":  14,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  462,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  14,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  463,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  464,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  465,
+                           "text":  "\u00073",
+                           "page":  14,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  466,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  14,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  467,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  468,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  469,
+                           "text":  "\u00074",
+                           "page":  14,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  470,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  14,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  471,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  472,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  473,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  478.15
+                       },
+                       {
+                           "index":  474,
+                           "text":  "Strengths",
+                           "page":  14,
+                           "yPt":  493.5
+                       },
+                       {
+                           "index":  475,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  521.25
+                       },
+                       {
+                           "index":  476,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  548.65
+                       },
+                       {
+                           "index":  477,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  576
+                       },
+                       {
+                           "index":  478,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  479,
+                           "text":  "Areas for Improvement",
+                           "page":  14,
+                           "yPt":  630.75
+                       },
+                       {
+                           "index":  480,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  658.15
+                       },
+                       {
+                           "index":  481,
+                           "text":  "\f",
+                           "page":  14,
+                           "yPt":  670.9
+                       },
+                       {
+                           "index":  482,
+                           "text":  "Characteristic Ten:",
+                           "page":  15,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  483,
+                           "text":  "We continuously improve \u0026 continually innovate so that the services meet the needs \u0026 expectations of the community",
+                           "page":  15,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  484,
+                           "text":  "This includes the following: ",
+                           "page":  15,
+                           "yPt":  158.25
+                       },
+                       {
+                           "index":  485,
+                           "text":  "Reviewing performance (using measurement activity) and planning \u0026 implementing improvement in effectiveness \u0026 efficiency ",
+                           "page":  15,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  486,
+                           "text":  "Conducing cyclical Self-Assessment and planning \u0026 implementing improvements",
+                           "page":  15,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  487,
+                           "text":  "Releasing \u0026 making the most of people’s creativity \u0026 social entrepreneurialism to develop innovative services, marketing approaches \u0026 funding solutions",
+                           "page":  15,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  488,
+                           "text":  "Developing \u0026 improving the services in conjunction with the community",
+                           "page":  15,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  489,
+                           "text":  "Learning from peer organisations and organisations in other sectors",
+                           "page":  15,
+                           "yPt":  294
+                       },
+                       {
+                           "index":  490,
+                           "text":  "Learning from the past and using this knowledge to improve the future",
+                           "page":  15,
+                           "yPt":  313.5
+                       },
+                       {
+                           "index":  491,
+                           "text":  "What is our current progress in relation to these characteristics?",
+                           "page":  15,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  492,
+                           "text":  "Rating",
+                           "page":  15,
+                           "yPt":  371.65
+                       },
+                       {
+                           "index":  493,
+                           "text":  "\u0007Definitions",
+                           "page":  15,
+                           "yPt":  371.65
+                       },
+                       {
+                           "index":  494,
+                           "text":  "\u0007(",
+                           "page":  15,
+                           "yPt":  371.65
+                       },
+                       {
+                           "index":  495,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  496,
+                           "text":  "\u00070",
+                           "page":  15,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  497,
+                           "text":  "\u0007Time for action! - nothing has been planned so far",
+                           "page":  15,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  498,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  499,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  500,
+                           "text":  "\u00071",
+                           "page":  15,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  501,
+                           "text":  "\u0007A good start  – we are planning ways of doing this",
+                           "page":  15,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  502,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  503,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  504,
+                           "text":  "\u00072",
+                           "page":  15,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  505,
+                           "text":  "\u0007Steadily improving – we have partly implemented ways of doing this",
+                           "page":  15,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  506,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  507,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  508,
+                           "text":  "\u00073",
+                           "page":  15,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  509,
+                           "text":  "\u0007Time for review and improvement – we have fully \u0026 systematically implemented ways of doing this",
+                           "page":  15,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  510,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  511,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  512,
+                           "text":  "\u00074",
+                           "page":  15,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  513,
+                           "text":  "\u0007A role model…are we really that good? – we have fully \u0026 systematically implemented ways of doing this; the effectiveness of our approaches is measured, reviewed \u0026 improved; there is evidence that they have worked!",
+                           "page":  15,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  514,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  515,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  516,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  517,
+                           "text":  "Strengths",
+                           "page":  15,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  518,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  540
+                       },
+                       {
+                           "index":  519,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  567.4
+                       },
+                       {
+                           "index":  520,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  594.75
+                       },
+                       {
+                           "index":  521,
+                           "text":  "Areas for Improvement",
+                           "page":  15,
+                           "yPt":  622.5
+                       },
+                       {
+                           "index":  522,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  649.9
+                       },
+                       {
+                           "index":  523,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  677.25
+                       },
+                       {
+                           "index":  524,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  525,
+                           "text":  "\f",
+                           "page":  15,
+                           "yPt":  732
+                       },
+                       {
+                           "index":  526,
+                           "text":  "Section 3: Improvement Planning",
+                           "page":  16,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  527,
+                           "text":  "Discuss and reach consensus on the following….",
+                           "page":  16,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  528,
+                           "text":  "What themes (‘golden threads’ \u0026 ‘fault lines’) run throughout the areas for improvement identified in the Self-Assessment?",
+                           "page":  16,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  529,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  196.5
+                       },
+                       {
+                           "index":  530,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  531,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  532,
+                           "text":  "Bearing in mind our Vision \u0026 long-term goals, which areas for improvement are most important to us?",
+                           "page":  16,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  533,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  534,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  535,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  536,
+                           "text":  "Bearing in mind our responses to questions 1 and 2 above, what major improvement projects would make the greatest difference to our stakeholders?",
+                           "page":  16,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  537,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  435
+                       },
+                       {
+                           "index":  538,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  539,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  489.75
+                       },
+                       {
+                           "index":  540,
+                           "text":  "What will have changed when these projects are completed…specifically?",
+                           "page":  16,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  541,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  542,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  543,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  544,
+                           "text":  "Which improvement actions will provide the opportunity for some ‘quick wins’?",
+                           "page":  16,
+                           "yPt":  627
+                       },
+                       {
+                           "index":  545,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  654.4
+                       },
+                       {
+                           "index":  546,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  547,
+                           "text":  "Given your resources, which improvement projects/actions will you be able to complete? ",
+                           "page":  16,
+                           "yPt":  709.5
+                       },
+                       {
+                           "index":  548,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  736.9
+                       },
+                       {
+                           "index":  549,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  764.25
+                       },
+                       {
+                           "index":  550,
+                           "text":  "Think innovatively about the future….what actions could be taken to tackle the improvement priorities? (not ‘what will you do?)",
+                           "page":  17,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  551,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  552,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  553,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  175.5
+                       },
+                       {
+                           "index":  554,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  555,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  556,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  257.65
+                       },
+                       {
+                           "index":  557,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  558,
+                           "text":  "Of these ideas, which are the best?",
+                           "page":  17,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  559,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  560,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  561,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  562,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  422.25
+                       },
+                       {
+                           "index":  563,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  449.65
+                       },
+                       {
+                           "index":  564,
+                           "text":  "What organisation, team or person would be worth learning from?",
+                           "page":  17,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  565,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  504.75
+                       },
+                       {
+                           "index":  566,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  567,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  559.5
+                       },
+                       {
+                           "index":  568,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  569,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  570,
+                           "text":  "What do they do?  This could be an opportunity to arrange a visit to discuss their approaches",
+                           "page":  17,
+                           "yPt":  641.65
+                       },
+                       {
+                           "index":  571,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  572,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  696.75
+                       },
+                       {
+                           "index":  573,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  724.15
+                       },
+                       {
+                           "index":  574,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  751.5
+                       },
+                       {
+                           "index":  575,
+                           "text":  "Who will be responsible for taking the improvement projects/actions forward?  Who will assist?",
+                           "page":  18,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  576,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  577,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  129
+                       },
+                       {
+                           "index":  578,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  156.4
+                       },
+                       {
+                           "index":  579,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  183.75
+                       },
+                       {
+                           "index":  580,
+                           "text":  "When will they be completed by?",
+                           "page":  18,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  581,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  582,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  583,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  293.65
+                       },
+                       {
+                           "index":  584,
+                           "text":  "What support do you need to help you to complete the actions",
+                           "page":  18,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  585,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  586,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  375.75
+                       },
+                       {
+                           "index":  587,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  588,
+                           "text":  "How will you document \u0026 communicate these improvement projects/actions?",
+                           "page":  18,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  589,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  590,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  485.65
+                       },
+                       {
+                           "index":  591,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  592,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  540.4
+                       },
+                       {
+                           "index":  593,
+                           "text":  "What will you do to ensure the improvement projects/actions are completed?",
+                           "page":  18,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  594,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  595,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  622.9
+                       },
+                       {
+                           "index":  596,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  650.25
+                       },
+                       {
+                           "index":  597,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  677.65
+                       },
+                       {
+                           "index":  598,
+                           "text":  "On a scale of 1 – 10 (0 being not committed at all, 10 being passionately committed), how committed are you to each improvement project/action?  ",
+                           "page":  18,
+                           "yPt":  705
+                       },
+                       {
+                           "index":  599,
+                           "text":  "What would it take to move you to a 10?",
+                           "page":  18,
+                           "yPt":  751.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

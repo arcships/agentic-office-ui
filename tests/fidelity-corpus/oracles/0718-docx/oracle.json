@@ -1,0 +1,717 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0718-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:29:05Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0718-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0718-docx.docx",
+                   "sha256":  "4d410485bbca5a50920dd766ef84266b030b01731f5bc7208ef0e5d0c9944ae2",
+                   "bytes":  1103444
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  112,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  161.75,
+                         "bottomMarginPt":  98.85,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Activity",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\u0007Day \u0026 Time",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "\u0007Venue",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "\u0007Cost",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "\u0007Tai Chi",
+                           "page":  1,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Mondays",
+                           "page":  1,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "10.00 – 11.00am",
+                           "page":  1,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Holy Nativity Church",
+                           "page":  1,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Norwich Drive Bevendean BN2 4LG",
+                           "page":  1,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007£1",
+                           "page":  1,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007In Shape for Life",
+                           "page":  1,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Weekly fun fitness sessions and healthy living advice",
+                           "page":  1,
+                           "yPt":  242.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Mondays",
+                           "page":  1,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  16,
+                           "text":  "09.30 – 10:30am",
+                           "page":  1,
+                           "yPt":  242.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007Hangleton Community Centre",
+                           "page":  1,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  18,
+                           "text":  "BN3 8BW",
+                           "page":  1,
+                           "yPt":  242.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007£1",
+                           "page":  1,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007In Shape for Life",
+                           "page":  1,
+                           "yPt":  268.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Weekly fun fitness sessions and healthy living advice",
+                           "page":  1,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007Tuesdays",
+                           "page":  1,
+                           "yPt":  268.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "11.00 - 12.00pm",
+                           "page":  1,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Manor Road Gym",
+                           "page":  1,
+                           "yPt":  268.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "BN2 5EA",
+                           "page":  1,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007£1",
+                           "page":  1,
+                           "yPt":  268.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007In Shape for Life",
+                           "page":  1,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Weekly fun fitness sessions and healthy living advice",
+                           "page":  1,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Tuesdays",
+                           "page":  1,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  32,
+                           "text":  "11.00 - 12.30pm",
+                           "page":  1,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u0007Moulsecoomb Hall",
+                           "page":  1,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  34,
+                           "text":  "BN2 4GA",
+                           "page":  1,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007£1",
+                           "page":  1,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007Pilates ",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "(Booking essential)",
+                           "page":  1,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u0007Tuesdays",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "7.00 - 8.00pm",
+                           "page":  1,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007Hollingdean Community Centre",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  42,
+                           "text":  "BN1 7BH",
+                           "page":  1,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u0007Please call for details",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0007Tai Chi",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007Tuesdays ",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  47,
+                           "text":  "2.00-2.45pm ",
+                           "page":  1,
+                           "yPt":  387.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u0007One Church",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Brighton, BN1 4AA",
+                           "page":  1,
+                           "yPt":  387.75
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007£1",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007Women’s only Pilates",
+                           "page":  1,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007Wednesday",
+                           "page":  1,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "9:30-10:30",
+                           "page":  1,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007St. George’s Hall",
+                           "page":  1,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Newick Road, BN1 9LJ",
+                           "page":  1,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007£1",
+                           "page":  1,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007Pilates",
+                           "page":  1,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Wednesdays",
+                           "page":  1,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "10.00 - 11.00am",
+                           "page":  1,
+                           "yPt":  460.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007Manor Road Gym",
+                           "page":  1,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "BN2 5EA",
+                           "page":  1,
+                           "yPt":  460.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007£1",
+                           "page":  1,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007In Shape for Life ",
+                           "page":  2,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Weekly fun fitness sessions and healthy living advice",
+                           "page":  2,
+                           "yPt":  183.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u0007Wednesdays",
+                           "page":  2,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "12noon-1pm",
+                           "page":  2,
+                           "yPt":  183.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Brighthelm Centre ",
+                           "page":  2,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "BN1 1YD\t",
+                           "page":  2,
+                           "yPt":  183.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007£2",
+                           "page":  2,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007Pilates",
+                           "page":  2,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "For intermediates",
+                           "page":  2,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007Thursdays",
+                           "page":  2,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "9.30 - 10.30am",
+                           "page":  2,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007The Gathering Place",
+                           "page":  2,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Orchid View (Off Cuckmere Way)",
+                           "page":  2,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007£2",
+                           "page":  2,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007Women’s Exercise",
+                           "page":  2,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "\u0007Thursdays",
+                           "page":  2,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "10-11am",
+                           "page":  2,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007Manor Road Gym",
+                           "page":  2,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "BN2 5EA",
+                           "page":  2,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u0007£1",
+                           "page":  2,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u0007Zumba",
+                           "page":  2,
+                           "yPt":  278.25
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007Thursdays",
+                           "page":  2,
+                           "yPt":  278.25
+                       },
+                       {
+                           "index":  91,
+                           "text":  "4.45 - 5.45pm",
+                           "page":  2,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007Ebenezer Church",
+                           "page":  2,
+                           "yPt":  278.25
+                       },
+                       {
+                           "index":  93,
+                           "text":  "BN2 9QD",
+                           "page":  2,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u0007£2",
+                           "page":  2,
+                           "yPt":  278.25
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  278.25
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u0007In Shape for Life",
+                           "page":  2,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Weekly fun fitness sessions and healthy living advice",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "\u0007Fridays",
+                           "page":  2,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  99,
+                           "text":  "9.30 - 11.00am",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u0007Hollingdean Community Centre",
+                           "page":  2,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  101,
+                           "text":  "BN1 7BH",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\u0007£1",
+                           "page":  2,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u0007In Shape for Life",
+                           "page":  2,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Weekly fun fitness sessions and healthy living advice",
+                           "page":  2,
+                           "yPt":  354.4
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007Fridays",
+                           "page":  2,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  107,
+                           "text":  "9.30 - 10.30am",
+                           "page":  2,
+                           "yPt":  354.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u0007Portslade Sports Centre",
+                           "page":  2,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  109,
+                           "text":  "BN41 2WS",
+                           "page":  2,
+                           "yPt":  354.4
+                       },
+                       {
+                           "index":  110,
+                           "text":  "\u0007£2",
+                           "page":  2,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  370.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

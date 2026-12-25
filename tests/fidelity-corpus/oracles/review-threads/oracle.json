@@ -1,0 +1,282 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "review-threads",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:56:44Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "review-threads.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/apps/demo/public/samples/review-threads.docx",
+                   "sha256":  "28c5029ab40dae32ed8f73a4fe33aaa5ecf0f8d5308e71a9ee5d1c77b228b3b3",
+                   "bytes":  38005
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  25,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "微软雅黑",
+                          "sizePt":  10.5,
+                          "paragraphs":  24
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  26,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Review Threads",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  66.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  26
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Threaded comment anchor",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  118.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "LEFT_SEGMENT and RIGHT_SEGMENT",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  149.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Cross paragraph range begins here",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  180,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "the range continues through this middle paragraph",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  210.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "and closes at this point",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  241.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Resolved thread anchor paragraph",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  271.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "simple comment anchor paragraph\u0002\u0002",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  302.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Vendor",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  333.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Amount",
+                           "page":  1,
+                           "xPt":  223.15,
+                           "yPt":  333.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Status",
+                           "page":  1,
+                           "xPt":  388.9,
+                           "yPt":  333.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  333.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Northwind Industrial",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  352.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "1,200.00",
+                           "page":  1,
+                           "xPt":  223.15,
+                           "yPt":  352.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Approved",
+                           "page":  1,
+                           "xPt":  388.9,
+                           "yPt":  352.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  352.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "DELETED_ROW_TARGET",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  370.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "880.00",
+                           "page":  1,
+                           "xPt":  223.15,
+                           "yPt":  370.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Rejected",
+                           "page":  1,
+                           "xPt":  388.9,
+                           "yPt":  370.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  370.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "ROW_HEIGHT_TARGET",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  389.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "2,400.00",
+                           "page":  1,
+                           "xPt":  223.15,
+                           "yPt":  389.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Approved",
+                           "page":  1,
+                           "xPt":  388.9,
+                           "yPt":  389.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  389.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Closing paragraph with two note markers\u0002\u0002",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  426,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

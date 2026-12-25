@@ -1,0 +1,189 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0395-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:03Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0395-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0395-docx.docx",
+                   "sha256":  "da1b6969e11a56fff79f7840edbb130209aafb9cd08fcc993c201fbab4171403",
+                   "bytes":  15566
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  24,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Model exclusion letter 1 (0 – 5 days)",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "From the head teacher notifying the parent, of a fixed period exclusion of 5 school days or fewer in total in one term and where a public examination is not missed",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "\u000bDear [parent/carer\u0027s name]",
+                           "page":  1,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  4,
+                           "text":  "I am writing to inform you of my decision to exclude [child\u0027s name] for a fixed period of [period of exclusion].  This means that [child’s name] will not be allowed in school for this period.  The exclusion [begins/began] on [date] and ends on [date].",
+                           "page":  1,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "I realise that this exclusion may well be upsetting for you and your family but the decision to exclude [child\u0027s name] has not been taken lightly.  [Child\u0027s name] has been excluded for this fixed period because [reason for exclusion].",
+                           "page":  1,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "We will set work for [name of child] to be completed during the period of exclusion as specified in the previous paragraph.  Please ensure that work set by the school is completed and returned to us promptly for marking [detail the arrangements for this]. ",
+                           "page":  1,
+                           "yPt":  294
+                       },
+                       {
+                           "index":  7,
+                           "text":  "[Paragraph for use if pupil is a Looked After Child]",
+                           "page":  1,
+                           "yPt":  363.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "As [pupil name] is a Looked After Child, I have informed the TBAP Multi-Academy Trust who will endeavour to arrange alternative provision from the first day following this exclusion.",
+                           "page":  1,
+                           "yPt":  391.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "You have a duty to ensure that your child is not found in a public place during this exclusion i.e. [specify dates] unless there is reasonable justification for this.  I must warn you that you may be prosecuted or receive a penalty notice from the local authority, if your child is found in a public place during normal school hours, on the specified dates, without reasonable justification.",
+                           "page":  1,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "You have the right to make representations to the governing body. If you wish to make representations please contact [name of contact] on/at [contact details: address, telephone number, email], as soon as possible.  Whilst the governing body has no power to direct reinstatement, they must consider any representations you make and may place a copy of their findings on your child’s school record.",
+                           "page":  1,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "If you think this exclusion has occurred as a result of discrimination then you may also make a claim under the Equality Act 2010 to the First Tier Tribunal (Special Education Needs and Disability) in the case of disability discrimination, or the County Court, in the case of other forms of discrimination. Making a claim would not affect your right to make representations to the governing body.",
+                           "page":  1,
+                           "yPt":  612.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "You also have the right to see a copy of [name of child]\u0027s school record. Due to confidentiality restrictions, you will need to notify me in writing if you wish to be supplied with a copy of [name of child]\u0027s school record.  I will be happy to supply you with a copy if you request it.  There may be a charge for photocopying.",
+                           "page":  1,
+                           "yPt":  695.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "You may find it useful to contact Coram Children’s Legal Centre, which is an independent national advice centre that offers information and support on state education, including on exclusion from school. They can be contacted on 0300 330 5485 or at www.childlawadvice.org.uk. ",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  14,
+                           "text":  "A copy of the Government’s guidance, ‘Exclusion from maintained schools, Academies and Pupil Referral Units in England’, can be downloaded from the Department for Education’s website at: https://www.gov.uk/government/publications/school-exclusion",
+                           "page":  2,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "You may also wish to contact Paul Worts, Senior Exclusions Officer, who can provide advice on the process of exclusion.  He can be contacted by telephoning 0207 745 6614 or by emailing:  paul.worts@rbkc.gov.uk ",
+                           "page":  2,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "[The following paragraph may be used if the head teacher chooses to hold a reintegration interview]",
+                           "page":  2,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  17,
+                           "text":  "You [and your child or pupil’s name] are requested to attend a reintegration interview with me [alternatively specify the name of another member of staff] at [place] on [date] at [time]. If that is not convenient, please contact the school as soon as possible to arrange a suitable alternative date and time. The purpose of the reintegration interview is to discuss how best your child’s return to school can be managed.",
+                           "page":  2,
+                           "yPt":  307.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "[Name of child]\u0027s exclusion expires on [date] and we expect [name of child] to be back in school on [date] at [time].  ",
+                           "page":  2,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Yours sincerely",
+                           "page":  2,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u000b[Name]",
+                           "page":  2,
+                           "yPt":  473.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Head teacher",
+                           "page":  2,
+                           "yPt":  515.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  543
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  606.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

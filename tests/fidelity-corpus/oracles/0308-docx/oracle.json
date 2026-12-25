@@ -1,0 +1,153 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0308-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:26Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0308-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0308-docx.docx",
+                   "sha256":  "61bfb8384f504ac007e407e14f5c91b4aa7f1582a39145adde98586a071354dc",
+                   "bytes":  14587
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  18,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  73.4
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2020/17 ",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to cladding within Humberside Fire and Rescue Service. ",
+                           "page":  1,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "The request is: ",
+                           "page":  1,
+                           "yPt":  128.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Following the Grenfell fire, and a recommendation from the Ministry of Housing, Communities and Local Government\u0027s (formerly the Department for Communities and Local Government) in June 2017 to implement interim mitigating measures to ensure the safety of residents, pending replacement of cladding, how many residential buildings have introduced ‘waking watches’ in your area to ensure they meet fire safety standards? ",
+                           "page":  1,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  231
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Can you list the buildings? ",
+                           "page":  1,
+                           "yPt":  244.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Can you please specify the type of cladding where appropriate? ",
+                           "page":  1,
+                           "yPt":  266.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "The response is:  ",
+                           "page":  1,
+                           "yPt":  310.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "We don’t have any buildings in the Humberside Service area that have introduced ",
+                           "page":  1,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "“waking watches”. ",
+                           "page":  1,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "N/A ",
+                           "page":  1,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  387.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "N/A. ",
+                           "page":  1,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  414.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review. A request for an internal review should be made within 2 months of the date of this email. If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner. The address is: Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF. ",
+                           "page":  1,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  502.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

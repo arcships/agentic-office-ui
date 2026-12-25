@@ -1,0 +1,1758 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0648-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:40Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0648-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0648-docx.docx",
+                   "sha256":  "6c850591053d21af41903d164edba5715191cf6ac3f2078f1a6bbcb2fb60ba2a",
+                   "bytes":  43694
+               },
+    "oraclePdf":  null,
+    "pageCount":  8,
+    "paragraphCount":  284,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  36,
+                         "bottomMarginPt":  36,
+                         "leftMarginPt":  36,
+                         "rightMarginPt":  25.25
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  36,
+                         "bottomMarginPt":  36,
+                         "leftMarginPt":  36,
+                         "rightMarginPt":  36
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Civil Service Competency Framework By Grade – Band A",
+                           "page":  1,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\u0001\u0015\u000b",
+                           "page":  1,
+                           "yPt":  67.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "About this framework\u000bWe are introducing a new competency framework to support the Civil Service Reform Plan and the new performance management system. The competency framework sets out how we want people in the Civil Service to work. It puts the Civil Service values of honesty, integrity, impartiality and objectivity at the heart of everything we do and it aligns to the three high level leadership behaviours that every civil servant needs to model: Set Direction; Engage People and Deliver Results. Civil servants work in a huge range of jobs across the country and overseas but one thing we have in common is that we are here to support the elected Government, providing advice to help shape its policies and ensuring seamless and practical implementation in line with those policies. ",
+                           "page":  1,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Competencies are the skills, knowledge and behaviours that lead to successful performance. The framework outlines 10 competencies, which are grouped into 3 clusters as set out above. For each competency there is a description of what it means in practice and some examples of effective and ineffective behaviours at all levels. The competencies are intended to be discrete and cumulative, with each level building on the levels below i.e. a person demonstrating a competency at level 3 should be demonstrating levels 1 and 2 as a matter of course. These indicators of behaviour are not designed to be comprehensive, but provide a clear sense of and greater understanding and consistency about what is expected from individuals in the Civil Service. ",
+                           "page":  1,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  7,
+                           "text":  "What does it mean for me?",
+                           "page":  1,
+                           "yPt":  612.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "The framework will be used for recruitment, performance management and development discussions and for decisions about progression. Some Departments introduced it in April 2012 with the rest of Government doing so from April 2013. In these new arrangements your business objectives will set out “what” you need to achieve over the year and this competency framework will set out “how” you need to work to achieve those objectives.",
+                           "page":  1,
+                           "yPt":  624.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  672.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Most of you will need to focus on a number of competencies, usually around six, identified with your manager as being essential to your role. You are encouraged to discuss the framework with your line manager to identify the competencies that apply most to your job role.",
+                           "page":  1,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  721.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "This framework has been developed in partnership with Civil Service professions. If you work as part of a profession with a separate framework this will complement your professional framework and should be used alongside it. ",
+                           "page":  1,
+                           "yPt":  733.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "The framework is made up of ten competencies. Below is a list of all the competencies with a high-level summary of each one.",
+                           "page":  1,
+                           "yPt":  769.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Strategic Cluster – Setting Direction",
+                           "page":  2,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  15,
+                           "text":  "1. Seeing the Big Picture ",
+                           "page":  2,
+                           "yPt":  64.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Seeing the big picture is about having an in-depth understanding and knowledge of how your role fits with and supports organisational objectives and the wider public needs. For all staff, it is about focusing your contribution on the activities which will meet Civil Service goals and deliver the greatest value. At senior levels, it is about scanning the political context and taking account of wider impacts to develop long term implementation strategies that maximise opportunities to add value to the citizen and support economic, sustainable growth. ",
+                           "page":  2,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "2. Changing and Improving ",
+                           "page":  2,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "People who are effective in this area are responsive, innovative and seek out opportunities to create effective change. For all staff, it’s about being open to change, suggesting ideas for improvements to the way things are done, and working in ‘smarter’, more focused ways. At senior levels, this is about creating and contributing to a culture of innovation and allowing people to consider and take managed risks. Doing this well means continuously seeking out ways to improve policy implementation and build a leaner, more flexible and responsive Civil Service. It also means making use of alternative delivery models including digital and shared service approaches wherever possible.  ",
+                           "page":  2,
+                           "yPt":  213.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "3. Making Effective Decisions ",
+                           "page":  2,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Effectiveness in this area is about being objective; using sound judgement, evidence and knowledge to provide accurate, expert and professional advice. For all staff, it means showing clarity of thought, setting priorities, analysing and using evidence to evaluate options before arriving at well reasoned justifiable decisions. At senior levels, leaders will be creating evidence based strategies, evaluating options, impacts, risks and solutions. They will aim to maximise return while minimising risk and balancing social, political, financial, economic and environmental considerations to provide sustainable outcomes.",
+                           "page":  2,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "People Cluster - Engaging People",
+                           "page":  2,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "4. Leading and Communicating",
+                           "page":  2,
+                           "yPt":  477.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "At all levels, effectiveness in this area is about leading from the front and communicating with clarity, conviction and enthusiasm. It’s about supporting principles of fairness of opportunity for all and a dedication to a diverse range of citizens. At senior levels, it is about establishing a strong direction and a persuasive future vision; managing and engaging with people with honesty and integrity, and upholding the reputation of the Department and the Civil Service. ",
+                           "page":  2,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "5. Collaborating and Partnering",
+                           "page":  2,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "People skilled in this area create and maintain positive, professional and trusting working relationships with a wide range of people within and outside the Civil Service to help get business done. At all levels, it requires working collaboratively, sharing information and building supportive, responsive relationships with colleagues and stakeholders, whilst having the confidence to challenge assumptions. At senior levels, it’s about delivering business objectives through creating an inclusive environment, encouraging collaboration and building effective partnerships including relationships with Ministers.  ",
+                           "page":  2,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  26,
+                           "text":  "6. Building Capability for All",
+                           "page":  2,
+                           "yPt":  709.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Effectiveness in this area is having a strong focus on continuous learning for oneself, others and the organisation. For all staff, it’s being open to learning, about keeping one’s own knowledge and skill set current and evolving. At senior levels, it’s about talent management and ensuring a diverse blend of capability and skills is identified and developed to meet current and future business needs. It’s also about creating a learning and knowledge culture across the organisation to inform future plans and transformational change.",
+                           "page":  2,
+                           "yPt":  735.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Performance Cluster - Delivering Results ",
+                           "page":  3,
+                           "yPt":  75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "7. Achieving Commercial Outcomes ",
+                           "page":  3,
+                           "yPt":  103.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Being effective in this area is about maintaining an economic, long-term focus in all activities. For all, it’s about having a commercial, financial and sustainable mindset to ensure all activities and services are delivering added value and working to stimulate economic growth. At senior levels, it’s about identifying economic, market and customer issues and using these to promote innovative business models, commercial partnerships and agreements to deliver greatest value; and ensuring tight commercial controls of finances, resources and contracts to meet strategic priorities.",
+                           "page":  3,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  31,
+                           "text":  "8. Delivering Value for Money",
+                           "page":  3,
+                           "yPt":  227.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Delivering value for money involves the efficient, effective and economic use of taxpayers’ money in the delivery of public services. For all staff, it means seeking out and implementing solutions which achieve the best mix of quality and effectiveness for the least outlay. People who do this well base their decisions on evidenced information and follow agreed processes and policies, challenging these appropriately where they appear to prevent good value for money. At senior levels, effective people embed a culture of value for money within their area/function. They work collaboratively across boundaries to ensure that the Civil Service maximises its strategic outcomes within the resources available.",
+                           "page":  3,
+                           "yPt":  253.15
+                       },
+                       {
+                           "index":  33,
+                           "text":  "9. Managing a Quality Service ",
+                           "page":  3,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Effectiveness in this area is about being organised to deliver service objectives and striving to improve the quality of service, taking account of diverse customer needs and requirements. People who are effective plan, organise and manage their time and activities to deliver a high quality and efficient service, applying programme and project management approaches to support service delivery. At senior levels, it is about creating an environment to deliver operational excellence and creating the most appropriate and cost effective delivery models for public services. ",
+                           "page":  3,
+                           "yPt":  391.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "10. Delivering at Pace ",
+                           "page":  3,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Effectiveness in this area means focusing on delivering timely performance with energy and taking responsibility and accountability for quality outcomes. For all staff, it’s about working to agreed goals and activities and dealing with challenges in a responsive and constructive way. At senior levels, it is about building a performance culture to deliver outcomes with a firm focus on prioritisation and addressing performance issues resolutely, fairly and promptly. It is also about leaders providing the focus and energy to drive activities forward through others and encourage staff to perform effectively during challenging and changing times.  ",
+                           "page":  3,
+                           "yPt":  514.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  626.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  652.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  678.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  704.25
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\f1. Seeing the Big Picture",
+                           "page":  3,
+                           "yPt":  704.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Effective Behaviour",
+                           "page":  4,
+                           "yPt":  51.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "People who are effective are likely to…",
+                           "page":  4,
+                           "yPt":  80.65
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0007Ineffective Behaviour",
+                           "page":  4,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "People who are less effective are likely to…",
+                           "page":  4,
+                           "yPt":  80.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u0007Gather information from a range of relevant sources inside and outside their Department to inform own work",
+                           "page":  4,
+                           "yPt":  80.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007Take actions/decisions without regard to the bigger picture",
+                           "page":  4,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007Understand what is required of them in their role and how this contributes to team and Departmental priorities ",
+                           "page":  4,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007Show little interest in the work of the Department, not appreciating they have a role in meeting priorities  ",
+                           "page":  4,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007Consider how their own job links with and impacts on colleagues and others in partner organisations",
+                           "page":  4,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007Work on own tasks in isolation showing little interest in the wider context and relevant developments outside their immediate area",
+                           "page":  4,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "2. Changing and Improving",
+                           "page":  4,
+                           "yPt":  199.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  240
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007Review working practices and come up with ideas to improve the way things are done ",
+                           "page":  4,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007Remain attached to outdated procedures and technologies",
+                           "page":  4,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Learn new procedures, seek to exploit new technologies and help colleagues to do the same",
+                           "page":  4,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007Adopt new processes without reporting difficulties that occur ",
+                           "page":  4,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007Co-operate with and be open to the possibilities of change and consider ways to implement and adapt to change in own work role ",
+                           "page":  4,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Unwilling to consider how change could help in own role",
+                           "page":  4,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007Be constructive in raising issues with managers about implemented changes and the impact these are having on the service",
+                           "page":  4,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007Be resistant to listening to ideas or plans for change, showing little interest in the reasons for change and how they can adapt their behaviour to thrive in the new environment",
+                           "page":  4,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u0007Respond effectively to emergencies",
+                           "page":  4,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007Resistant to sudden changes to usual work routine",
+                           "page":  4,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007 ",
+                           "page":  4,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  479.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "3. Making Effective Decisions",
+                           "page":  4,
+                           "yPt":  505.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  52.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\u0007Make and record effective decisions following the appropriate decision making criteria, framework or guidance",
+                           "page":  5,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u0007Compromise the consistency and quality of decision making",
+                           "page":  5,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u0007Ask questions when unsure what to do",
+                           "page":  5,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u0007Fail to research or use relevant information or support to carry out tasks ",
+                           "page":  5,
+                           "yPt":  106.15
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007Undertake appropriate analysis to support decisions or recommendations",
+                           "page":  5,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007Make decisions or recommendations without the evidence to back them up",
+                           "page":  5,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\u0007Investigate and respond to gaps, errors and irregularities in information ",
+                           "page":  5,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007Overlook anomalies in evidence presented ",
+                           "page":  5,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Speak up to clarify decisions and query these constructively",
+                           "page":  5,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u0007Miss opportunities to take part in constructive conversations about decisions made",
+                           "page":  5,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007Think through the implications of own decisions before confirming how to approach a problem/issue",
+                           "page":  5,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  107,
+                           "text":  "\u0007Give limited consideration to the impact of their decisions",
+                           "page":  5,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  110,
+                           "text":  "4. Leading and Communicating",
+                           "page":  5,
+                           "yPt":  227.65
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  113,
+                           "text":  "\u0007Put forward their own views in a clear and constructive manner, choosing an appropriate communication method, e.g. email/ telephone/ face to face",
+                           "page":  5,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  114,
+                           "text":  "\u0007Miss opportunities to contribute positively to discussions about the organisation or team ",
+                           "page":  5,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u0007Act in a fair and respectful way in dealing with others ",
+                           "page":  5,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007Show bias or a lack of respect and treat some groups more favourably than others ",
+                           "page":  5,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  119,
+                           "text":  "\u0007Write clearly in plain simple language and check work for spelling and grammar, learning from previous inaccuracies ",
+                           "page":  5,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007Make little effort to ensure they express themselves in an effective manner that others can easily understand",
+                           "page":  5,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  122,
+                           "text":  "\u0007Ask open questions to appreciate others’ point of view",
+                           "page":  5,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007Withhold work information and refuse to share knowledge that would help others do a better job",
+                           "page":  5,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  437.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  131,
+                           "text":  "5. Collaborating and Partnering",
+                           "page":  5,
+                           "yPt":  514.9
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  52.15
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\u0007Proactively contribute to the work of the whole team",
+                           "page":  6,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007Focus on own objectives at the expense of supporting colleagues ",
+                           "page":  6,
+                           "yPt":  79.15
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  139,
+                           "text":  "\u0007Get to know fellow team members/colleagues and understand their viewpoints and preferences",
+                           "page":  6,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u0007Is overly critical and blaming of people who have different working styles or development needs ",
+                           "page":  6,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  142,
+                           "text":  "\u0007Seek help when needed in order to complete own work effectively",
+                           "page":  6,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  143,
+                           "text":  "\u0007Miss opportunities to generate better outcomes for the customer through collaboration with others ",
+                           "page":  6,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  145,
+                           "text":  "\u0007Be open to taking on different roles",
+                           "page":  6,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007Assume specific, unvarying role responsibilities  ",
+                           "page":  6,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u0007Try to see issues from others’ perspectives and check understanding",
+                           "page":  6,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u0007Look at issues from own viewpoint only",
+                           "page":  6,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u0007Listen to the views of others and show sensitivity towards others ",
+                           "page":  6,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u0007Not treat all colleagues fairly, equitably or with respect",
+                           "page":  6,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  158,
+                           "text":  "6. Building Capability for All",
+                           "page":  6,
+                           "yPt":  227.65
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  267
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "\u0007Identify own skills, knowledge and behaviour gaps to inform own development plan and discuss these with the line manager",
+                           "page":  6,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  164,
+                           "text":  "\u0007Take a passive approach to personal development, mostly relying on others to identify learning points or dismissing constructive feedback",
+                           "page":  6,
+                           "yPt":  307.5
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u0007Recognise and take time to achieve own learning and development objectives",
+                           "page":  6,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u0007Lack interest in personal development, decline all opportunities to learn e.g. through attending programmes or engaging in work-place learning ",
+                           "page":  6,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  169,
+                           "text":  "\u0007Find ways to learn and personally improve in the completion of day-to-day tasks",
+                           "page":  6,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  170,
+                           "text":  "\u0007Maintain a rigid view of daily tasks, missing opportunities to learn or to improve how they do things",
+                           "page":  6,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u0007Improve own performance by taking on board feedback from colleagues from different backgrounds",
+                           "page":  6,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  173,
+                           "text":  "\u0007Ignore or undervalue the contributions and views of others from different backgrounds",
+                           "page":  6,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  175,
+                           "text":  "\u0007Share learning with team and colleagues; contribute to the team’s shared learning and understanding",
+                           "page":  6,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u0007Keep knowledge and expertise to themselves rather than share for the benefit of the whole team",
+                           "page":  6,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  178,
+                           "text":  "\u0007React constructively to developmental feedback and make changes as a result",
+                           "page":  6,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  179,
+                           "text":  "\u0007Do little to follow through on constructive developmental feedback, ignore or dismiss its value",
+                           "page":  6,
+                           "yPt":  428.65
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  428.65
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  428.65
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  456
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  479.25
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  502.5
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\f7. Achieving Commercial Outcomes ",
+                           "page":  6,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u0007Understand the relevant terms and conditions, including deliverables of relevant contracts",
+                           "page":  7,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u0007Demonstrate little understanding of what suppliers are obliged to deliver, how or by when",
+                           "page":  7,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\u0007Be aware of and comply with Departmental procurement processes and know when to access commercial expertise",
+                           "page":  7,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  192,
+                           "text":  "\u0007Not recognise or understand Departmental procurement procedures",
+                           "page":  7,
+                           "yPt":  89.65
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  89.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "\u0007Check suppliers and partners are providing relevant and timely data to monitor contracts",
+                           "page":  7,
+                           "yPt":  89.65
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u0007Allow inaccurate or late records ",
+                           "page":  7,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  197,
+                           "text":  "\u0007Learn about customers and suppliers needs ",
+                           "page":  7,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  198,
+                           "text":  "\u0007Take no steps to learn who their suppliers and customers are or to understand their interests and concerns",
+                           "page":  7,
+                           "yPt":  143.65
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  143.65
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  143.65
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  170.65
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  183
+                       },
+                       {
+                           "index":  203,
+                           "text":  "8. Delivering Value for Money",
+                           "page":  7,
+                           "yPt":  195
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007Challenge others appropriately where they see wastage ",
+                           "page":  7,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007Be careless or wasteful with resources or see where resources are being wasted but not raise this with team or manager",
+                           "page":  7,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\u0007Be careful with all types of resource (e.g. money, time, materials, fuel, energy) that they use",
+                           "page":  7,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u0007Frequently choose convenience over cost effectiveness",
+                           "page":  7,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  213,
+                           "text":  "\u0007Keep track of spend and make sure work is approved and signed off as necessary",
+                           "page":  7,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  214,
+                           "text":  "\u0007Not follow appropriate control or authorisation processes for work, services or resource use",
+                           "page":  7,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  216,
+                           "text":  "\u0007Handle numbers confidently, collate information ensuring accuracy of financial and performance data",
+                           "page":  7,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  217,
+                           "text":  "\u0007Produce inaccurate financial and performance data with errors or omissions",
+                           "page":  7,
+                           "yPt":  313.5
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  313.5
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\u0007Maintain recognised financial procedures and practices ",
+                           "page":  7,
+                           "yPt":  313.5
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  340.5
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u0007Cut corners and not keep accurate financial records ",
+                           "page":  7,
+                           "yPt":  353.65
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  340.5
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  340.5
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  414
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  437.25
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  460.5
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  483.75
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  231,
+                           "text":  "9. Managing a Quality Service",
+                           "page":  7,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  52.15
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  235,
+                           "text":  "\u0007Communicate in a way that meets and anticipates the customer’s requirements and gives a favourable impression of the Civil Service",
+                           "page":  8,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  236,
+                           "text":  "\u0007Communicate with customers in an unprepared way  ",
+                           "page":  8,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  238,
+                           "text":  "\u0007Actively seek information from customers to understand their needs and expectations ",
+                           "page":  8,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  239,
+                           "text":  "\u0007Act without thinking through the necessary steps and disregard the customer’s circumstances",
+                           "page":  8,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  241,
+                           "text":  "\u0007Act to prevent problems, reporting issues where necessary",
+                           "page":  8,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  243,
+                           "text":  "\u0007Allow service levels to drop or problems to occur before reporting",
+                           "page":  8,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007Gain the knowledge needed to follow the relevant legislation, policies, procedures and rules that apply to the job",
+                           "page":  8,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u0007Miss opportunities to learn or find out about relevant guidance and rules",
+                           "page":  8,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  248,
+                           "text":  "\u0007Encourage customers to access relevant information or support that will help them understand and use services more effectively   ",
+                           "page":  8,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  249,
+                           "text":  "\u0007Keep customers in the dark about relevant and useful information or partners",
+                           "page":  8,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  251,
+                           "text":  "\u0007Take ownership of issues, focus on providing the right solution and keep customers and delivery partners up to date with progress",
+                           "page":  8,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  252,
+                           "text":  "\u0007Treat people unfairly or make unrealistic commitments",
+                           "page":  8,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  253,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  254,
+                           "text":  "\u0007 ",
+                           "page":  8,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  255,
+                           "text":  "10. Delivering at Pace",
+                           "page":  8,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  276.4
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  259,
+                           "text":  "\u0007Work in an organised manner using own knowledge and expertise to deliver on time and to standard",
+                           "page":  8,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  260,
+                           "text":  "\u0007Show little interest in own work or in getting the job done properly",
+                           "page":  8,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  261,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  262,
+                           "text":  "\u0007Work with energy and pace to get the job done",
+                           "page":  8,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  264,
+                           "text":  "\u0007Wait to be told what to do and rely on others to sort out problems",
+                           "page":  8,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  266,
+                           "text":  "\u0007Take responsibility for the quality of own work and keep manager informed of how the work is progressing",
+                           "page":  8,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  267,
+                           "text":  "\u0007Ignore own part in ensuring their team can deliver and avoid  supporting colleagues to get the job done even when the need is clear",
+                           "page":  8,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  269,
+                           "text":  "\u0007Remain focused on delivery ",
+                           "page":  8,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  271,
+                           "text":  "\u0007Be easily discouraged or distracted ",
+                           "page":  8,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  273,
+                           "text":  "\u0007Maintain consistent performance ",
+                           "page":  8,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  275,
+                           "text":  "\u0007Give up quickly when things do not go smoothly",
+                           "page":  8,
+                           "yPt":  405.4
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  277,
+                           "text":  "\u0007Participate in quality assurance of products or services",
+                           "page":  8,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  278,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\u0007Miss the opportunity to suggest improvements through quality assurance",
+                           "page":  8,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  444
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  492.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,1977 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0519-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:35Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0519-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0519-docx.docx",
+                   "sha256":  "41affcd4c87e66af4a14d414c2c03a5d42293459c081ab5d1424773829ab27a0",
+                   "bytes":  2017262
+               },
+    "oraclePdf":  null,
+    "pageCount":  19,
+    "paragraphCount":  274,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  131.8,
+                         "bottomMarginPt":  100,
+                         "leftMarginPt":  50,
+                         "rightMarginPt":  50
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  76.7,
+                         "bottomMarginPt":  90,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  4,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  5,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  6,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  7,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  8,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  9,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  10,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  11,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  12,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  13,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  14,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  15,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  16,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  17,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  18,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  19,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  20,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  21,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  22,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  23,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  24,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  25,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  26,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  27,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  28,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  29,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  30,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  31,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  32,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  49.9,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  33,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  191.25,
+                         "bottomMarginPt":  100.1,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Estates Officer - Property Data \u0026 Analysis ",
+                           "page":  1,
+                           "yPt":  146.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "(REF - 1595935)",
+                           "page":  1,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Higher Executive Officer",
+                           "page":  1,
+                           "yPt":  252.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  280.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Closing Date for applications: 10th October 2018\f",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "\f\fWhy join Defra?",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "/ Thank you for your interest in joining the Defra Property Group /",
+                           "page":  2,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Thank you for your interest in joining the Defra Property Group. ",
+                           "page":  3,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Corporate Property comprises the commercial surveying team which sits within the ‘strategy and innovation’ function of Defra group Property. It manages the property and workspaces used by the Defra group. The Defra group comprises of a collective of organisations including the Environment Agency, Natural England, the Animal \u0026 Plant Health Agency, the Rural Payments Agency and the Marine Management Organisation. The property portfolio is equally diverse ranging from offices, depots, warehouses, land and miscellaneous property rights from easements to sluices and fish traps. ",
+                           "page":  3,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Your role will be to support the efficient and effective management of these property interests, and central to that will be the opportunity to use your skills and experience to protect the interests of the Defra group as an owner and occupier of property. The Corporate Property function is both a supervisory and transactional business which combines in-house knowledge and experience with out-sourced market expertise.\t\t\t\t\t\t\t",
+                           "page":  3,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Our national portfolio extends mainly across England, but we also manage holdings in Wales and Scotland too. There will be plenty of opportunity to travel and see the diverse nature of our environmental business activities. You will be allocated a mixed portfolio, so you will engage with and support staff who are responsible for activities ranging from flood defence maintenance, environmental licencing and animal disease response to landscape stewardship, cattle movement tracking and environmental science. ",
+                           "page":  3,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  13,
+                           "text":  "The activities of the Department touch on all aspects of everyday life and have a material impact on the world around us. From a property perspective our work is both diverse and challenging. You need to be creative and resourceful in finding pragmatic solutions to operational needs, for example you will need to think quickly and us your professional network when faced with the prospect of finding space for technical staff responding to disease outbreak at 12 hours’ notice or agreeing terms to locate weather radar or air pollution monitoring stations on the Cumbrian Fells or Central London. There is ample opportunity to demonstrate your commercial skills managing large and complex office building and supporting colleagues across government in sourcing joint property solutions.",
+                           "page":  3,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "I joined Defra in 2007 taking responsibility for the estate management and strategy function. Having worked in both the public and private sector I can honestly say that I have never worked anywhere which provided such a range of property related issues to deal with nor such a diverse portfolio of business activities on a single estate. No two days are the same.",
+                           "page":  4,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "I hope that you are interested in joining the team.",
+                           "page":  4,
+                           "yPt":  168.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  355.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "John Richards, BSc MRICS",
+                           "page":  4,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\fBackground to Defra, the Department for Environment, Food and Rural Affairs",
+                           "page":  4,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\fWe are the UK government department responsible for safeguarding our natural environment, supporting our world-leading food and farming industry, and sustaining a thriving rural economy. Our broad remit means we play a major role in people’s day-to-day life, from the food we eat, and the air we breathe, to the water we drink.",
+                           "page":  4,
+                           "yPt":  490.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  490.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Links to useful information",
+                           "page":  5,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Creating a great place for living: Defra’s strategy to 2020",
+                           "page":  5,
+                           "yPt":  91.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "https://www.gov.uk/government/publications/defras-strategy-to-2020-creating-a-great-place-for-living ",
+                           "page":  5,
+                           "yPt":  144.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Working for the Department for Environment, Food and Rural Affairs",
+                           "page":  5,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "https://www.civil-service-careers.gov.uk/departments/working-for-the-department-for-environment-food-and-rural-affairs/ ",
+                           "page":  5,
+                           "yPt":  353.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Defra Single Departmental Plan (SDP) 2015 - 2020",
+                           "page":  5,
+                           "yPt":  377.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "https://www.gov.uk/government/publications/defra-single-departmental-plan-2015-to-2020/single-departmental-plan-2015-to-2020 ",
+                           "page":  5,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Department for Environment, Food \u0026 Rural Affairs – website",
+                           "page":  5,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs ",
+                           "page":  5,
+                           "yPt":  144.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Defra 25 Year Environment Plan",
+                           "page":  5,
+                           "yPt":  207.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "https://www.gov.uk/government/publications/25-year-environment-plan\u000e\f\fEquality, Diversity \u0026 Inclusion",
+                           "page":  5,
+                           "yPt":  243
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  36,
+                           "text":  "/ I have always believed that inclusiveness and diversity are essential for success. A diverse workforce better reflects our customers and stakeholders. It brings in the widest range of talent, ideas and approaches to support good policy-making and delivery /",
+                           "page":  5,
+                           "yPt":  498.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Sonia Phippard (Defra diversity and LGB\u0026T champion)",
+                           "page":  6,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\fEquality, Diversity \u0026 Inclusion",
+                           "page":  6,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\fWe passionately believe in equality, diversity \u0026 inclusion and we match that belief with action.",
+                           "page":  6,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "/\u000eWe have active staff networks e.g. Social Mobility; Ethnic Minority; Disability; and Break the Stigma focused on mental health. We run campaigns on building inclusive teams or the This is Me campaign which encourages people to bring their whole self to work. We support career development through talent schemes, internships, and reverse mentoring. We have senior leaders who talk authentically and excitedly about what they are doing personally. We promote and support the use of a range of flexible working patterns to enable staff to balance home and work responsibilities; and we treat people fairly irrespective of their working arrangements. You can read more in our strategy.",
+                           "page":  6,
+                           "yPt":  167.65
+                       },
+                       {
+                           "index":  42,
+                           "text":  "We are committed to being an organisation in which fairness and equality of opportunity is central to the approach in business and working relationships and where the organisational culture reflects and supports these values. In Defra you have the right to a working environment free from discrimination, harassment, bullying and victimisation regardless of race, ethnic or national origin, age, religion, sex, gender identity, marital status, disability, sexual orientation, working hours, trade union membership or trade union activity.",
+                           "page":  6,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "As a Disability Confident employer, we positively welcome applications from disabled people. We are committed to making reasonable adjustments wherever possible to ensure that disabled people can participate fully in the recruitment and selection process so please specify these in your application. ",
+                           "page":  6,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "We will also consider any reasonable adjustments to enable any applicant with a disability to meet the requirements of the post. These are our legal requirements under the Equality Act 2010.",
+                           "page":  6,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "We offer a Guaranteed Interview Scheme for all disabled applicants who provide evidence of meeting the minimum requirements necessary for the post, as set out in this applicant pack. Please complete the Guaranteed Interview form if you consider yourself eligible.\fThe work you will be doing",
+                           "page":  7,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\fBackground",
+                           "page":  7,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "The Corporate Property Surveying team provides professional and technical commercial property advice to the Defra Group. The work involves lease renewals, rent reviews, lease breaks, acquisitions, disposals, business rates mitigation, asset valuations and property management. ",
+                           "page":  7,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "The property data function is central to providing management information which informs central estates policy development.  This role also involves engaging with the Cabinet Office, Office of Government Property, Government Property Agency and Homes England to provide a matrix of property information for government property reporting. ",
+                           "page":  7,
+                           "yPt":  202.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "The Corporate Property team manages the operational property and transactional activity for the Defra Group in collaboration with external professional advisers including Chartered Surveyors and property lawyers.",
+                           "page":  7,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "The role",
+                           "page":  7,
+                           "yPt":  283.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "To support the collation, maintenance, analysis and reporting of property related management information and data. You will be able to demonstrate an understanding of property and associated property information and data. ",
+                           "page":  7,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "You will be able to identify and extract key property data from property deeds and leases and interpret them to populate property databases, analytical tools and property reports.",
+                           "page":  8,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "In addition to sourcing information, you will use your expertise to develop processes for maintaining and reporting accurate estate information. You will also take the lead in managing and maintaining property records, including information held in the central government database (ePIMS). You should be able to demonstrate your ability to manipulate data to provide management information to the Corporate Property Team. ",
+                           "page":  8,
+                           "yPt":  126.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  231
+                       },
+                       {
+                           "index":  59,
+                           "text":  "The accuracy of our data is central to effective management of our estate and informing our decision making, this role is central to ensuring that we identify capture and maintain a current record of our property portfolio. You will also demonstrate a strong understanding of audit principles to ensure our data is not just accurate but that we have assurance of the sources of information and their reliability.",
+                           "page":  8,
+                           "yPt":  363.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  61,
+                           "text":  "As a key role in the administration of data, you will also be experienced in the analysis of data and be able to demonstrate experience of compiling comparative data reports. Experience of compiling information for property performance benchmarking would be desirable. Process and systems development and improvement would be an advantage. ",
+                           "page":  8,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  63,
+                           "text":  "You will be able to demonstrate the ability to work in support of a busy team and capable of working independently. You will report to a Principal Surveyor.",
+                           "page":  8,
+                           "yPt":  126.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "On a typical day you would be expected to gather property transactional information to update property records; supply property information to the team and colleagues; you might run regular core management reports or construct bespoke reports form the property data you manage. You will develop relationships with key colleagues within the property group and be a focal point for all property data related matters.",
+                           "page":  8,
+                           "yPt":  223.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "/\f\fOur office locations",
+                           "page":  8,
+                           "yPt":  292.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "You will be based in one of Defra’s regional hubs – York, Bristol, Newcastle or Leeds. Defra is able to support flexible working, which means that you may be able to work from home or in a closer Defra office for some of the week; however you will need to agree these arrangements with your new manager.",
+                           "page":  8,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\f/",
+                           "page":  8,
+                           "yPt":  471.4
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Defra York Office",
+                           "page":  8,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Foss House, 1-2 Peasholme Green, Kingspool, York YO1 7PX",
+                           "page":  8,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Phone: 01904 641000",
+                           "page":  8,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Directions",
+                           "page":  8,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  419.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "/",
+                           "page":  8,
+                           "yPt":  475.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Defra Bristol Office",
+                           "page":  9,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Horizon House, Deanery Rd, \u000bBristol BS1 5AH",
+                           "page":  9,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Phone: 0370 850 6506",
+                           "page":  9,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Directions",
+                           "page":  10,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  298.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  322.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  298.9
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  322.9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  195.4
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  217.15
+                       },
+                       {
+                           "index":  101,
+                           "text":  "/",
+                           "page":  10,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Defra Newcastle Office",
+                           "page":  10,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Tyneside House, Skinnerburn Road, Newcastle Business Park, Newcastle upon Tyne, NE4 7AR",
+                           "page":  10,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Phone: 0370 850 6506",
+                           "page":  10,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  326.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  435
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  478.9
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  71.65
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  213.4
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  237.4
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  308.65
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  352.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  "Defra Leeds Office",
+                           "page":  11,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Lateral, 8 City Walk, Leeds, LS11 9AT",
+                           "page":  11,
+                           "yPt":  395.65
+                       },
+                       {
+                           "index":  123,
+                           "text":  "Phone: 0370 850 6506",
+                           "page":  11,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  73.9
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\fBenefits of working for Defra",
+                           "page":  11,
+                           "yPt":  122.25
+                       },
+                       {
+                           "index":  131,
+                           "text":  "\fAnnual leave",
+                           "page":  11,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  132,
+                           "text":  "You will be entitled to 25 days’ annual leave (rising, over 5 years, to 30 days) for full time new entrants to the Civil Service and those Civil Servants on modernised terms and conditions. Employees receive 8 public holidays a year, plus an additional day in May to mark the Queen’s birthday.",
+                           "page":  11,
+                           "yPt":  170.25
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Pension",
+                           "page":  11,
+                           "yPt":  194.65
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Defra makes a significant contribution to the cost of your pension and the contributions you make are deducted from your salary before tax is taken. You will be joining the Alpha Career Average Scheme (defined benefits).",
+                           "page":  11,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  135,
+                           "text":  "Flexible working",
+                           "page":  11,
+                           "yPt":  242.65
+                       },
+                       {
+                           "index":  136,
+                           "text":  "Flexible working hours allows for variations in your hours from day to day, suiting your needs, and where this is compatible with business needs. There is further scope to work from home, compressed hours and more.",
+                           "page":  11,
+                           "yPt":  264.4
+                       },
+                       {
+                           "index":  137,
+                           "text":  "Links to useful information",
+                           "page":  11,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  138,
+                           "text":  "For the range of benefits including information on equality and inclusion, pension, annual leave, learning and development and a wide range of other benefits, please see here for the full details. Please follow the link here: Benefits of working for Defra. ",
+                           "page":  11,
+                           "yPt":  308.25
+                       },
+                       {
+                           "index":  139,
+                           "text":  " \fVacancy Description",
+                           "page":  11,
+                           "yPt":  330
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\fJob Title",
+                           "page":  11,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  141,
+                           "text":  "Estates Officer – Property Data and Analysis ",
+                           "page":  11,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  142,
+                           "text":  "Vacancy Reference",
+                           "page":  11,
+                           "yPt":  395.25
+                       },
+                       {
+                           "index":  143,
+                           "text":  "1595935",
+                           "page":  11,
+                           "yPt":  395.25
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Location",
+                           "page":  12,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "Lateral, 8 City Walk, Leeds, LS11 9AT, or,",
+                           "page":  12,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Foss House, Kings Pool, 1-2 Peasholme Green, York YO1 7PX, or,",
+                           "page":  12,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  147,
+                           "text":  "Horizon House, Deanery Rd, Bristol BS1 5AH, or, ",
+                           "page":  12,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  148,
+                           "text":  "Tyneside House, Skinnerburn Road, Newcastle Business Park, Newcastle upon Tyne, NE4 7AR",
+                           "page":  12,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Grade and Salary",
+                           "page":  12,
+                           "yPt":  195.4
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Higher Executive Officer (HEO)",
+                           "page":  12,
+                           "yPt":  231
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Salary from £28,040 - £31,840 (National)",
+                           "page":  12,
+                           "yPt":  252.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "Contract Type",
+                           "page":  12,
+                           "yPt":  288.4
+                       },
+                       {
+                           "index":  153,
+                           "text":  "Permanent.",
+                           "page":  12,
+                           "yPt":  310.15
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  172.9
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  194.65
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  276.4
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  298.15
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  170,
+                           "text":  "\f\f",
+                           "page":  13,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  171,
+                           "text":  "\fAssessment Criteria",
+                           "page":  13,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\fCivil Service Competencies",
+                           "page":  13,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  173,
+                           "text":  "In order to be invited to interview for all of the posts detailed in this pack, you must demonstrate satisfactory evidence of the four essential Civil Service competencies listed; ",
+                           "page":  13,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  167.65
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Making Effective Decisions",
+                           "page":  13,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  176,
+                           "text":  "Demonstrate the ability to use sound judgement, evidence and knowledge to provide accurate, expert and professional advice. This means showing clarity of thought, setting priorities, analysing and using evidence to evaluate options before arriving at well-reasoned justifiable decisions. ",
+                           "page":  13,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  298.5
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Collaborating \u0026 Partnering ",
+                           "page":  13,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  187,
+                           "text":  "•\tBuild and maintain a network of colleagues and contacts to achieve progress on objectives and shared interests.",
+                           "page":  13,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  188,
+                           "text":  "•\tIdentifying and implementing areas of best practice in the administration of property data.",
+                           "page":  13,
+                           "yPt":  451.15
+                       },
+                       {
+                           "index":  189,
+                           "text":  "•\tWork effectively with different organisations to assist in the sourcing of solutions to achieve policy and organisational goals. You will need to demonstrate the ability to develop a network of key stakeholder relationships to both gather and communicate information. You will understand the operational importance of your role in managing information and contribute to both the quality of the information and processes for delivering accurate reporting to assist professional colleagues deliver commercial outcomes.",
+                           "page":  13,
+                           "yPt":  451.15
+                       },
+                       {
+                           "index":  190,
+                           "text":  "\fAssessment Criteria",
+                           "page":  14,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\fDelivering Value for Money",
+                           "page":  14,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  192,
+                           "text":  "•\tAssist in delivering the optimum transactional outcomes and delivering more for less and maximising the use of assets. You will maintain essential management information which support and informs decision making. ",
+                           "page":  14,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  193,
+                           "text":  "•\tAssist with developing options appraisals and final modelling to support the delivery of desired outcomes and financial benefits.",
+                           "page":  14,
+                           "yPt":  126.4
+                       },
+                       {
+                           "index":  194,
+                           "text":  "•\tAbility to demonstrate an understanding of value for money outcomes in a corporate real estate context and a wider understanding of the cost and benefit of property as a service delivery enabler. The analytical work you will undertake will help communicate ownership and occupancy information.\u000e4. Delivering at Pace, ",
+                           "page":  14,
+                           "yPt":  175.9
+                       },
+                       {
+                           "index":  195,
+                           "text":  "Take fully responsibility for delivering expected outcomes and work packages to time and quality standards. ",
+                           "page":  14,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  197,
+                           "text":  "Professional competence",
+                           "page":  14,
+                           "yPt":  296.65
+                       },
+                       {
+                           "index":  198,
+                           "text":  "As an Estates Officer you will demonstrate your knowledge of commercial property, property law (especially tenancies) and a positive track record in property management and transactional activity. ",
+                           "page":  14,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  200,
+                           "text":  "For full information on the all of the Civil Service Competencies go to https://www.gov.uk/government/publications/civil-service-competency-framework",
+                           "page":  14,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Qualifications",
+                           "page":  14,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  202,
+                           "text":  "You must demonstrate you have a degree or equivalent qualification in an appropriate discipline.",
+                           "page":  14,
+                           "yPt":  405.4
+                       },
+                       {
+                           "index":  203,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  471
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\f\fThe Recruitment Process",
+                           "page":  14,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\fTo apply, please complete the CS Jobs application process. You will be required to submit your CV detailing your experience and skillset, as well as your answers to the Civil Service Competencies.",
+                           "page":  14,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  208,
+                           "text":  "At interview candidates will be given the opportunity to provide further evidence against the five Civil Service Competencies. ",
+                           "page":  14,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  209,
+                           "text":  "Further details will be provided to shortlisted candidates in advance of the interviews.",
+                           "page":  14,
+                           "yPt":  195.4
+                       },
+                       {
+                           "index":  210,
+                           "text":  "If you are successful at interview you may be considered for other posts within the Defra Corporate Property Function.",
+                           "page":  14,
+                           "yPt":  305.65
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u000e/\f\fIndicative Timeline",
+                           "page":  15,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  212,
+                           "text":  "Please note that these dates are only indicative at this stage and could be subject to change. If you are unable to meet these timeframes, please let us know in your application letter. ",
+                           "page":  15,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  213,
+                           "text":  "The anticipated timetable is as follows:",
+                           "page":  15,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  214,
+                           "text":  "Advert Closing Date",
+                           "page":  15,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\u000710th October 2018",
+                           "page":  15,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  217,
+                           "text":  "\u0007Short List Meeting",
+                           "page":  15,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u000718th October 2018",
+                           "page":  15,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u0007Interviews",
+                           "page":  15,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u0007W/C 12th November ",
+                           "page":  15,
+                           "yPt":  266.65
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  288.4
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\u0007Interviews will take place in Leeds or York.",
+                           "page":  15,
+                           "yPt":  337.9
+                       },
+                       {
+                           "index":  224,
+                           "text":  "Candidates are asked to note the above timetable, exercising flexibility through the recruitment and selection process as it may not be possible to offer any alternative dates for assessments or interviews. ",
+                           "page":  15,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  225,
+                           "text":  "\fOther matters",
+                           "page":  15,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  226,
+                           "text":  "\fGuaranteed Interview Scheme for Disabled Persons",
+                           "page":  15,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  227,
+                           "text":  "Disabled applicants who meet the essential criteria in the job specification are guaranteed an interview. Selection will be on merit. If you wish to claim a guaranteed interview under the Disability Commitment, you should complete the Equality and Diversity section that forms part of the advert. (Annex C). It is not necessary to state the nature of your disability. ",
+                           "page":  15,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  228,
+                           "text":  "Equal Opportunities ",
+                           "page":  15,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  229,
+                           "text":  "Defra values equality and diversity in employment. We are committed to being an organisation in which fairness and equality of opportunity is central to the approach in business and working relationships and where the organisational culture reflects and supports these values. In Defra you have the right to a working environment free from discrimination, harassment, bullying and victimisation regardless of race, ethnic or national origin, age, religion, sex, gender identity, marital status, disability, sexual orientation, working hours, trade union membership or trade union activity.",
+                           "page":  15,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  231,
+                           "text":  "\u000eCivil Service Commission’s Recruitment Principles",
+                           "page":  16,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  232,
+                           "text":  "Selection for appointment to the Civil Service is on merit, on the basis of fair and open competition, as outlined in the Civil Service Commission’s Recruitment Principles. The Civil Service Commission has two primary functions:",
+                           "page":  16,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  233,
+                           "text":  "Providing assurance that selection for appointment to the Civil Service is on merit on the basis of fair and open competition.  ",
+                           "page":  16,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  234,
+                           "text":  "Hearing and determining appeals made by Civil Servants under the Civil Service Code which sets out the Civil Service values – Honesty, Integrity, Impartiality and Objectivity. ",
+                           "page":  16,
+                           "yPt":  201.4
+                       },
+                       {
+                           "index":  235,
+                           "text":  "More detailed information can be found at the Civil Service Commission website ",
+                           "page":  16,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  236,
+                           "text":  "http://civilservicecommission.independent.gov.uk/.",
+                           "page":  16,
+                           "yPt":  272.25
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  501
+                       },
+                       {
+                           "index":  238,
+                           "text":  "/",
+                           "page":  17,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  239,
+                           "text":  "\f\f\fContact us",
+                           "page":  17,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  240,
+                           "text":  "If you have any questions about the posts detailed in this pack, then please email",
+                           "page":  17,
+                           "yPt":  138
+                       },
+                       {
+                           "index":  241,
+                           "text":  "DefraRecruitment.GRS@CabinetOffice.gov.uk ",
+                           "page":  17,
+                           "yPt":  182.65
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  164.25
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  244.9
+                       },
+                       {
+                           "index":  245,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  308.65
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  395.65
+                       },
+                       {
+                           "index":  253,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  49.9
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  382.9
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  261,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  223.15
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  272.25
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  316.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

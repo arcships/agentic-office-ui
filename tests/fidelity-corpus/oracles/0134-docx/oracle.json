@@ -1,0 +1,2724 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0134-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:39Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0134-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0134-docx.docx",
+                   "sha256":  "6b41ad5d307de5a197412c23956cf1a4aeb7fc3f430f149a0126e3bed94d2ea7",
+                   "bytes":  91164
+               },
+    "oraclePdf":  null,
+    "pageCount":  8,
+    "paragraphCount":  445,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  841.95,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  70.85,
+                         "rightMarginPt":  70.85
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.35,
+                         "heightPt":  841.95,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  70.85,
+                         "rightMarginPt":  70.85
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "\u0001",
+                           "page":  1,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\fCOMMISSION IMPLEMENTING DECISION",
+                           "page":  1,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  3,
+                           "text":  "of XXX",
+                           "page":  2,
+                           "yPt":  68.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  "on amending Commission Implementing Decision (EU) No 2017/1984 determining, pursuant to Regulation (EU) No 517/2014 of the European Parliament and of the Council on fluorinated greenhouse gases, as regards reference values for the period from 30 March 2019 to 31 December 2020 for producers or importers established within the United Kingdom, which have lawfully placed on the market hydrofluorocarbons from 1 January 2015, as reported under that Regulation",
+                           "page":  2,
+                           "yPt":  100.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "THE EUROPEAN COMMISSION,",
+                           "page":  2,
+                           "yPt":  132.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Having regard to the Treaty on the Functioning of the European Union,",
+                           "page":  2,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Having regard to Regulation (EU) No 517/2014 of the European Parliament and of the Council of 16 April 2014 on fluorinated greenhouse gases and repealing Regulation (EC) No 842/2006\u0002, and in particular Article 16(3) thereof,",
+                           "page":  2,
+                           "yPt":  264.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Whereas:",
+                           "page":  2,
+                           "yPt":  284.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "In accordance with Regulation (EU) No 517/2014, the placing on the Union market of at least 100 tonnes of CO2 equivalent of hydrofluorocarbons (\"HFCs\") per year by producers or importers is subject to quantitative limits in order to ensure their gradual reduction.",
+                           "page":  2,
+                           "yPt":  332.25
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Pursuant to Article 16 of Regulation (EU) No 517/2014 the quantitative limits – quotas - are calculated based on reference values determined by the Commission on the basis of the annual average of the quantities of HFCs the producers or importers have reported under Article 19 of Regulation (EU) No 517/2014 to have lawfully placed on the market from 1 January 2015 and onwards, while excluding quantities of HFCs for the uses referred to in Article 15(2) of Regulation (EU) No 517/2014 during the same period, on the basis of available data, in accordance with Annex V to that Regulation.",
+                           "page":  2,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "In accordance with Article 16(5) of Regulation (EU) No 517/2014 HFC quotas are allocated to producers or importers as listed in the Annex to Implementing Decision (EU) 2017/1984\u0002 which are established within the Union or to importers from third countries having mandated an only representative established within the Union as listed in the Annex to Implementing Decision (EU) 2017/1984. ",
+                           "page":  2,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "In light of the notification under Article 50 of the Treaty of the European Union by the United Kingdom and with a view to ensuring that the reference values and quotas for producers and importers established within the United Kingdom reflect the lawful placing on the market of HFCs in the Union of 27 Member States after the withdrawal of the United Kingdom, the reference values for these companies should be re-calculated for 2019 for the period following the withdrawal on 30 March 2019. ",
+                           "page":  2,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "For the period from 1 January to 29 March 2019 the reference values determined in Implementing Decision (EU) 2017/1884 should remain valid and applicable. For the determination of the quota for producers and importers established within the United Kingdom the reference values for the period up to and including 29 March and the period thereafter will be weighted by the number of days the United Kingdom is a Member State of the Union in 2019. ",
+                           "page":  2,
+                           "yPt":  604.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "For companies established within the United Kingdom the newly re-calculated reference values as determined in this Decision are based on additional verified data submitted by these companies to the Commission and complementing the reporting already made pursuant to Article 19 of Regulation (EU) No 517/2014 by differentiating between HFCs placed on the market within the United Kingdom and in the Union of 27 Member States. For companies that have not submitted additional data it should be assumed that all HFCs were placed on the market within the United Kingdom and no reference value should be determined. ",
+                           "page":  2,
+                           "yPt":  693.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "The re-calculated reference values are established for the case that Union law ceases to apply to and in the United Kingdom on 30 March 2019.",
+                           "page":  3,
+                           "yPt":  117.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "The measures provided for in this Decision are in accordance with the opinion of the Committee established by Article 24 of Regulation (EU) No 517/2014.",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "HAS ADOPTED THIS DECISION: ",
+                           "page":  3,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Article 1",
+                           "page":  3,
+                           "yPt":  301.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "The Annex to Implementing Decision (EU) 2017/1984 is amended as follows: ",
+                           "page":  3,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "For the undertakings to which this Decision is addressed and from the date of which the Union law ceases to apply to and in the United Kingdom, the respective reference value is replaced by the reference value set out in the Annex to this Decision or the undertaking is removed from the Annex as specified in the Annex to this Decision. ",
+                           "page":  3,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Article 2",
+                           "page":  3,
+                           "yPt":  372.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "This Decision shall enter into force on the 20 day following that of its publication in the Official Journal of the European Union.",
+                           "page":  3,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Article 3",
+                           "page":  3,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "This Decision is addressed to the following undertakings: ",
+                           "page":  3,
+                           "yPt":  511.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "F-gas Portal ID",
+                           "page":  3,
+                           "yPt":  551.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007Undertaking",
+                           "page":  3,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u00079401",
+                           "page":  3,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007A-Gas (UK) Ltd",
+                           "page":  3,
+                           "yPt":  596.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\u0007Banyard Road, Portbury West",
+                           "page":  3,
+                           "yPt":  594
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  619.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u0007Bristol BS20 7XH",
+                           "page":  3,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  639.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "\u0007United Kingdom",
+                           "page":  3,
+                           "yPt":  633.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  658.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  653.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  678.75
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u000716310",
+                           "page":  3,
+                           "yPt":  593.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007A-Gas Electronic Materials Limited",
+                           "page":  3,
+                           "yPt":  677.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  680.25
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u0007Unit 3, IO Center",
+                           "page":  3,
+                           "yPt":  674.65
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  700.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0007Rugby CV21 1TW",
+                           "page":  3,
+                           "yPt":  694.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  720
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007United Kingdom",
+                           "page":  3,
+                           "yPt":  714.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  739.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  733.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  64.15
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u00079590",
+                           "page":  4,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007AGC Chemicals Europe",
+                           "page":  4,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  65.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007York House",
+                           "page":  4,
+                           "yPt":  60
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  85.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007Hillhouse International Thornton Cleveleys FY5 4QD",
+                           "page":  4,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007United Kingdom",
+                           "page":  4,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u00079605",
+                           "page":  4,
+                           "yPt":  59.65
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007American Pacific Corporation",
+                           "page":  4,
+                           "yPt":  143.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "As represented by: ",
+                           "page":  4,
+                           "yPt":  143.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Envigo Consulting Limited",
+                           "page":  4,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  183
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007Woolley Road",
+                           "page":  4,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007Alconbury, Cambridgeshire PE28 4HS",
+                           "page":  4,
+                           "yPt":  197.25
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007United Kingdom",
+                           "page":  4,
+                           "yPt":  217.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  242.25
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  262.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u000713985",
+                           "page":  4,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007Apollo Scientific Ltd",
+                           "page":  4,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007Whitefield Road",
+                           "page":  4,
+                           "yPt":  258
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007Stockport SK6 2QR",
+                           "page":  4,
+                           "yPt":  277.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007United Kingdom",
+                           "page":  4,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  322.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  317.25
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  342.75
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\u00079418",
+                           "page":  4,
+                           "yPt":  257.65
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u0007BOC Ltd UK",
+                           "page":  4,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u0007The Surrey Research Park,",
+                           "page":  4,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  384
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u000710 Priestley Road",
+                           "page":  4,
+                           "yPt":  378.4
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  403.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007Guildford, Surrey GU2 7XY",
+                           "page":  4,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  423.4
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007United Kingdom",
+                           "page":  4,
+                           "yPt":  417.75
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  437.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u00079676",
+                           "page":  4,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\u0007Coulstock \u0026 Plaice Ltd",
+                           "page":  4,
+                           "yPt":  461.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u0007Questor House",
+                           "page":  4,
+                           "yPt":  459
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  484.5
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007191 Hawley Road",
+                           "page":  4,
+                           "yPt":  478.9
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u0007Dartford Kent DA1 1PU",
+                           "page":  4,
+                           "yPt":  498.75
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "\u0007United Kingdom",
+                           "page":  4,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  543.75
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  563.65
+                       },
+                       {
+                           "index":  114,
+                           "text":  "\u00079692",
+                           "page":  4,
+                           "yPt":  458.65
+                       },
+                       {
+                           "index":  115,
+                           "text":  "\u0007Daikin Airconditioning UK Ltd",
+                           "page":  4,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007The Heights — Brooklands",
+                           "page":  4,
+                           "yPt":  559.5
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  119,
+                           "text":  "\u0007Weybridge — Surrey KT13 0NY",
+                           "page":  4,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  604.9
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u0007United Kingdom",
+                           "page":  4,
+                           "yPt":  599.25
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  624.4
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  618.75
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  644.25
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u00079711",
+                           "page":  4,
+                           "yPt":  559.15
+                       },
+                       {
+                           "index":  126,
+                           "text":  "\u0007Dean \u0026 Wood Limited",
+                           "page":  4,
+                           "yPt":  642.75
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  645.75
+                       },
+                       {
+                           "index":  128,
+                           "text":  "\u000715 Bruntcliffe Avenue, Leeds 27 Industrial Estate",
+                           "page":  4,
+                           "yPt":  640.15
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\u0007Morley, Leeds LS27 0LL",
+                           "page":  4,
+                           "yPt":  660
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  685.5
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u0007United Kingdom",
+                           "page":  4,
+                           "yPt":  679.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  705
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  699.4
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  724.9
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u00079761",
+                           "page":  4,
+                           "yPt":  639.75
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007EUROCHEM (SE) LTDS.",
+                           "page":  4,
+                           "yPt":  723.4
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  726.4
+                       },
+                       {
+                           "index":  139,
+                           "text":  "\u000740 Southernwood Rise",
+                           "page":  4,
+                           "yPt":  720.75
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  64.15
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Folkstone, Kent CT20 3NW",
+                           "page":  5,
+                           "yPt":  58.5
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  84
+                       },
+                       {
+                           "index":  143,
+                           "text":  "\u0007United Kingdom",
+                           "page":  5,
+                           "yPt":  78.4
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u00079763",
+                           "page":  5,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u0007Fenix Fluor Limited",
+                           "page":  5,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u0007Rocksavage Site",
+                           "page":  5,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u0007Runcorn, Cheshire WA7 4JE",
+                           "page":  5,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u0007United Kingdom",
+                           "page":  5,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  184.15
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u00079769",
+                           "page":  5,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u0007Fireboy Xintex Ltd",
+                           "page":  5,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  205.9
+                       },
+                       {
+                           "index":  161,
+                           "text":  "\u000710 Holton Road",
+                           "page":  5,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  163,
+                           "text":  "\u0007Holton Heath Ind. EstatePoole, Dorset BH16 6LT",
+                           "page":  5,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  165,
+                           "text":  "\u0007United Kingdom",
+                           "page":  5,
+                           "yPt":  240
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  259.5
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  169,
+                           "text":  "\u000714063",
+                           "page":  5,
+                           "yPt":  199.9
+                       },
+                       {
+                           "index":  170,
+                           "text":  "\u0007Firetec Systems Ltd",
+                           "page":  5,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u0007Business Centre, Molly millars Lane 6",
+                           "page":  5,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "\u0007Wokingham RG412QZ",
+                           "page":  5,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  326.25
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u0007United Kingdom",
+                           "page":  5,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  365.65
+                       },
+                       {
+                           "index":  180,
+                           "text":  "\u00079789",
+                           "page":  5,
+                           "yPt":  280.5
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u0007Fujitsu General Limited",
+                           "page":  5,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  182,
+                           "text":  "As represented by: ",
+                           "page":  5,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  183,
+                           "text":  "Fujitsu General (U.K.) CO. Limited",
+                           "page":  5,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  403.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\u0007Unit 330 Centennial Park",
+                           "page":  5,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  187,
+                           "text":  "\u0007Centennial Avenue",
+                           "page":  5,
+                           "yPt":  418.15
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  443.65
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u0007Elstree, Herts",
+                           "page":  5,
+                           "yPt":  438
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\u0007United Kingdom",
+                           "page":  5,
+                           "yPt":  457.5
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  502.9
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u00079791",
+                           "page":  5,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  196,
+                           "text":  "\u0007FX FIRE AND SAFETY SOLUTIONS LTD",
+                           "page":  5,
+                           "yPt":  501.4
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  198,
+                           "text":  "\u0007Unit 3 Belvedere Business park",
+                           "page":  5,
+                           "yPt":  498.75
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  524.25
+                       },
+                       {
+                           "index":  200,
+                           "text":  "\u0007Crabtree Manorway South Belvedere Da17 6ah",
+                           "page":  5,
+                           "yPt":  518.65
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  544.15
+                       },
+                       {
+                           "index":  202,
+                           "text":  "\u0007United Kingdom",
+                           "page":  5,
+                           "yPt":  538.5
+                       },
+                       {
+                           "index":  203,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  563.65
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  583.5
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\u00079797",
+                           "page":  5,
+                           "yPt":  498.4
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007Gaspack Services Limited",
+                           "page":  5,
+                           "yPt":  582
+                       },
+                       {
+                           "index":  208,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u0007Unit H1Gellihirion Industrial Estate",
+                           "page":  5,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  604.9
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u0007Pontypridd CF37 5SX",
+                           "page":  5,
+                           "yPt":  599.25
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  624.75
+                       },
+                       {
+                           "index":  213,
+                           "text":  "\u0007United Kingdom",
+                           "page":  5,
+                           "yPt":  619.15
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  644.25
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  638.65
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  217,
+                           "text":  "\u000716319",
+                           "page":  5,
+                           "yPt":  579
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007General Traffic Ltd",
+                           "page":  5,
+                           "yPt":  662.65
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u0007Rutland Mill Adelaide Street Bolton",
+                           "page":  5,
+                           "yPt":  660
+                       },
+                       {
+                           "index":  221,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  685.5
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u0007Bolton BL3 3NY",
+                           "page":  5,
+                           "yPt":  679.9
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  705.4
+                       },
+                       {
+                           "index":  224,
+                           "text":  "\u0007United Kingdom",
+                           "page":  5,
+                           "yPt":  699.75
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  724.9
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  719.25
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  744.75
+                       },
+                       {
+                           "index":  228,
+                           "text":  "\u00079810",
+                           "page":  5,
+                           "yPt":  659.65
+                       },
+                       {
+                           "index":  229,
+                           "text":  "\u0007Halon and Refrigerant Services Limited",
+                           "page":  6,
+                           "yPt":  61.15
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  64.15
+                       },
+                       {
+                           "index":  231,
+                           "text":  "\u0007Factory Road, Sandycroft",
+                           "page":  6,
+                           "yPt":  58.5
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  84
+                       },
+                       {
+                           "index":  233,
+                           "text":  "\u0007Deeside, Clwyd, Flintshire CH5 2QJ",
+                           "page":  6,
+                           "yPt":  78.4
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  235,
+                           "text":  "\u0007United Kingdom",
+                           "page":  6,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  117.75
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  143.25
+                       },
+                       {
+                           "index":  239,
+                           "text":  "\u00079545",
+                           "page":  6,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u0007Harp International Limited",
+                           "page":  6,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  242,
+                           "text":  "\u0007GELLIHIRION INDUSTRIAL ESTATE",
+                           "page":  6,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u0007Pontypridd, Rhondda Cynon Taff CF37 5SX",
+                           "page":  6,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  245,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  184.5
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u0007United Kingdom",
+                           "page":  6,
+                           "yPt":  178.9
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  250,
+                           "text":  "\u000713586",
+                           "page":  6,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  251,
+                           "text":  "\u0007H K Wentworth Ltd",
+                           "page":  6,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  253,
+                           "text":  "\u0007Coalfield Way",
+                           "page":  6,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  255,
+                           "text":  "\u0007Ashby de la Zouch LE65 1JR",
+                           "page":  6,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  257,
+                           "text":  "\u0007United Kingdom",
+                           "page":  6,
+                           "yPt":  259.5
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  284.65
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  261,
+                           "text":  "\u00079829",
+                           "page":  6,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  262,
+                           "text":  "\u0007IDS Refrigeration Ltd",
+                           "page":  6,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  300.4
+                       },
+                       {
+                           "index":  264,
+                           "text":  "\u0007Green Court, Kings Weston Lane",
+                           "page":  6,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  266,
+                           "text":  "\u0007Avonmouth, Bristol BS11 8AZ",
+                           "page":  6,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  268,
+                           "text":  "\u0007United Kingdom",
+                           "page":  6,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  361.5
+                       },
+                       {
+                           "index":  272,
+                           "text":  "\u00079840",
+                           "page":  6,
+                           "yPt":  300.4
+                       },
+                       {
+                           "index":  273,
+                           "text":  "\u0007J \u0026 E Hall Limited",
+                           "page":  6,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  275,
+                           "text":  "\u0007Questor House, 191 Hawley Road",
+                           "page":  6,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  370.9
+                       },
+                       {
+                           "index":  277,
+                           "text":  "\u0007Dartford Kent DA1 1PU",
+                           "page":  6,
+                           "yPt":  371.25
+                       },
+                       {
+                           "index":  278,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\u0007United Kingdom",
+                           "page":  6,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  410.7
+                       },
+                       {
+                           "index":  283,
+                           "text":  "\u00079842",
+                           "page":  6,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  284,
+                           "text":  "\u0007J Reid Trading Limited",
+                           "page":  6,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  419.65
+                       },
+                       {
+                           "index":  286,
+                           "text":  "\u0007Factory Road, Sandycroft",
+                           "page":  6,
+                           "yPt":  414
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  288,
+                           "text":  "\u0007Deeside, Clwyd, Flintshire CH5 2QJ",
+                           "page":  6,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  290,
+                           "text":  "\u0007United Kingdom",
+                           "page":  6,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  291,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  478.9
+                       },
+                       {
+                           "index":  292,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  293,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  498.75
+                       },
+                       {
+                           "index":  294,
+                           "text":  "\u000716356",
+                           "page":  6,
+                           "yPt":  413.65
+                       },
+                       {
+                           "index":  295,
+                           "text":  "\u0007K.P.PAPWORTH \u0026 SONS",
+                           "page":  6,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  296,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  297,
+                           "text":  "\u0007Hall Farm, Conington",
+                           "page":  6,
+                           "yPt":  494.65
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  520.15
+                       },
+                       {
+                           "index":  299,
+                           "text":  "\u0007Cambridge CB23 4LR",
+                           "page":  6,
+                           "yPt":  514.5
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  540
+                       },
+                       {
+                           "index":  301,
+                           "text":  "\u0007United Kingdom",
+                           "page":  6,
+                           "yPt":  534.4
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  559.5
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  553.9
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  305,
+                           "text":  "\u00079857",
+                           "page":  6,
+                           "yPt":  494.25
+                       },
+                       {
+                           "index":  306,
+                           "text":  "\u0007Kidde Products Ltd",
+                           "page":  6,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  580.9
+                       },
+                       {
+                           "index":  308,
+                           "text":  "\u0007Mathisen Way",
+                           "page":  6,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  600.75
+                       },
+                       {
+                           "index":  310,
+                           "text":  "\u0007ColnbrookSlough SL3 0HB",
+                           "page":  6,
+                           "yPt":  595.15
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  620.65
+                       },
+                       {
+                           "index":  312,
+                           "text":  "\u0007United Kingdom",
+                           "page":  6,
+                           "yPt":  615
+                       },
+                       {
+                           "index":  313,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  640.15
+                       },
+                       {
+                           "index":  314,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  315,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  660
+                       },
+                       {
+                           "index":  316,
+                           "text":  "\u00079550",
+                           "page":  6,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  317,
+                           "text":  "\u0007Macron Safety Systems (UK) Ltd",
+                           "page":  6,
+                           "yPt":  658.9
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  661.9
+                       },
+                       {
+                           "index":  319,
+                           "text":  "\u0007Burlingham House, Hewett Road",
+                           "page":  6,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  320,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  321,
+                           "text":  "\u0007Gt Yarmouth NR31ONN",
+                           "page":  6,
+                           "yPt":  676.15
+                       },
+                       {
+                           "index":  322,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  701.65
+                       },
+                       {
+                           "index":  323,
+                           "text":  "\u0007United Kingdom",
+                           "page":  6,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  721.15
+                       },
+                       {
+                           "index":  325,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  326,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  741
+                       },
+                       {
+                           "index":  327,
+                           "text":  "\u00079475",
+                           "page":  6,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  328,
+                           "text":  "\u0007Mexichem UK Limited",
+                           "page":  6,
+                           "yPt":  739.5
+                       },
+                       {
+                           "index":  329,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  742.5
+                       },
+                       {
+                           "index":  330,
+                           "text":  "\u0007The Heath Business \u0026 Technical Park",
+                           "page":  6,
+                           "yPt":  736.9
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  64.15
+                       },
+                       {
+                           "index":  332,
+                           "text":  "\u0007Runcorn, Cheshire WA7 4QX",
+                           "page":  7,
+                           "yPt":  58.5
+                       },
+                       {
+                           "index":  333,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  84
+                       },
+                       {
+                           "index":  334,
+                           "text":  "\u0007United Kingdom",
+                           "page":  7,
+                           "yPt":  78.4
+                       },
+                       {
+                           "index":  335,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  336,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  338,
+                           "text":  "\u00079916",
+                           "page":  7,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  339,
+                           "text":  "\u0007Mitsubishi Electric Air Conditioning Systems Europe Ltd",
+                           "page":  7,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  340,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  341,
+                           "text":  "\u0007Nettlehill Road",
+                           "page":  7,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  343,
+                           "text":  "\u0007Livingston EH54 5EQ",
+                           "page":  7,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  344,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  345,
+                           "text":  "\u0007United Kingdom",
+                           "page":  7,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  346,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  184.15
+                       },
+                       {
+                           "index":  347,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  348,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  349,
+                           "text":  "\u00079478",
+                           "page":  7,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  350,
+                           "text":  "\u0007National Refrigerants Ltd",
+                           "page":  7,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  351,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  205.9
+                       },
+                       {
+                           "index":  352,
+                           "text":  "\u00076 Stanley Street",
+                           "page":  7,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  353,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  354,
+                           "text":  "\u0007Liverpool L1 6AF",
+                           "page":  7,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  355,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  356,
+                           "text":  "\u0007United Kingdom",
+                           "page":  7,
+                           "yPt":  240
+                       },
+                       {
+                           "index":  357,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  358,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  259.5
+                       },
+                       {
+                           "index":  359,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  360,
+                           "text":  "\u00079967",
+                           "page":  7,
+                           "yPt":  199.9
+                       },
+                       {
+                           "index":  361,
+                           "text":  "\u0007Refrigerant Sales Ltd",
+                           "page":  7,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  362,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  363,
+                           "text":  "\u00076 Stanley Street",
+                           "page":  7,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  364,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  365,
+                           "text":  "\u0007Liverpool L1 6AF",
+                           "page":  7,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  366,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  326.25
+                       },
+                       {
+                           "index":  367,
+                           "text":  "\u0007United Kingdom",
+                           "page":  7,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  368,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  369,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  365.65
+                       },
+                       {
+                           "index":  371,
+                           "text":  "\u00079558",
+                           "page":  7,
+                           "yPt":  280.5
+                       },
+                       {
+                           "index":  372,
+                           "text":  "\u0007Refrigerant Solutions Limited",
+                           "page":  7,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  373,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  374,
+                           "text":  "\u00078 Murieston Road, Hale",
+                           "page":  7,
+                           "yPt":  361.5
+                       },
+                       {
+                           "index":  375,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  387
+                       },
+                       {
+                           "index":  376,
+                           "text":  "\u0007Altrincham, Cheshire WA15 9ST",
+                           "page":  7,
+                           "yPt":  381.4
+                       },
+                       {
+                           "index":  377,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  406.9
+                       },
+                       {
+                           "index":  378,
+                           "text":  "\u0007United Kingdom",
+                           "page":  7,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  379,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  380,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  381,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  382,
+                           "text":  "\u00079976",
+                           "page":  7,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  383,
+                           "text":  "\u0007RPL Holdings Limited",
+                           "page":  7,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  384,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  385,
+                           "text":  "\u00078 Murieston Road",
+                           "page":  7,
+                           "yPt":  442.15
+                       },
+                       {
+                           "index":  386,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  387,
+                           "text":  "\u0007Hale, Altrincham WA15 9ST",
+                           "page":  7,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  388,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  389,
+                           "text":  "\u0007United Kingdom",
+                           "page":  7,
+                           "yPt":  481.9
+                       },
+                       {
+                           "index":  390,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  391,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  501.4
+                       },
+                       {
+                           "index":  392,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  526.9
+                       },
+                       {
+                           "index":  393,
+                           "text":  "\u00079996",
+                           "page":  7,
+                           "yPt":  441.75
+                       },
+                       {
+                           "index":  394,
+                           "text":  "\u0007Sea-Fire Europe Ltd",
+                           "page":  7,
+                           "yPt":  525.4
+                       },
+                       {
+                           "index":  395,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  528.4
+                       },
+                       {
+                           "index":  396,
+                           "text":  "\u0007Unity 2 Discovery Voyager Park Portfield Road",
+                           "page":  7,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  397,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  548.25
+                       },
+                       {
+                           "index":  398,
+                           "text":  "\u0007Portsmouth PO2 5FN",
+                           "page":  7,
+                           "yPt":  542.65
+                       },
+                       {
+                           "index":  399,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  400,
+                           "text":  "\u0007United Kingdom",
+                           "page":  7,
+                           "yPt":  562.5
+                       },
+                       {
+                           "index":  401,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  587.65
+                       },
+                       {
+                           "index":  402,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  582
+                       },
+                       {
+                           "index":  403,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  607.5
+                       },
+                       {
+                           "index":  404,
+                           "text":  "\u000710061",
+                           "page":  7,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  405,
+                           "text":  "\u0007URW Refrigeration Wholesale Limited",
+                           "page":  7,
+                           "yPt":  606.4
+                       },
+                       {
+                           "index":  406,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  407,
+                           "text":  "\u000715 Bruntcliffe Avenue, Leeds 27 Industrial Estate",
+                           "page":  7,
+                           "yPt":  603.75
+                       },
+                       {
+                           "index":  408,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  629.25
+                       },
+                       {
+                           "index":  409,
+                           "text":  "\u0007Morley, Leeds LS27 0LL",
+                           "page":  7,
+                           "yPt":  623.65
+                       },
+                       {
+                           "index":  410,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  411,
+                           "text":  "\u0007United Kingdom",
+                           "page":  7,
+                           "yPt":  643.5
+                       },
+                       {
+                           "index":  412,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  413,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  663
+                       },
+                       {
+                           "index":  414,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  688.5
+                       },
+                       {
+                           "index":  415,
+                           "text":  "\u000710063",
+                           "page":  7,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  416,
+                           "text":  "\u0007VACS Europe Limited",
+                           "page":  7,
+                           "yPt":  687
+                       },
+                       {
+                           "index":  417,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  690
+                       },
+                       {
+                           "index":  418,
+                           "text":  "\u0007Budbrooke Point No 2",
+                           "page":  7,
+                           "yPt":  684.4
+                       },
+                       {
+                           "index":  419,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  709.9
+                       },
+                       {
+                           "index":  420,
+                           "text":  "\u0007Budbrooke Industrial Estate",
+                           "page":  7,
+                           "yPt":  704.25
+                       },
+                       {
+                           "index":  421,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  729.75
+                       },
+                       {
+                           "index":  422,
+                           "text":  "\u0007Budbrooke Road",
+                           "page":  7,
+                           "yPt":  724.15
+                       },
+                       {
+                           "index":  423,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  64.15
+                       },
+                       {
+                           "index":  424,
+                           "text":  "\u0007Warwick CV34 5XH",
+                           "page":  8,
+                           "yPt":  58.5
+                       },
+                       {
+                           "index":  425,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  84
+                       },
+                       {
+                           "index":  426,
+                           "text":  "\u0007United Kingdom",
+                           "page":  8,
+                           "yPt":  78.4
+                       },
+                       {
+                           "index":  427,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  428,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  429,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  430,
+                           "text":  "\u000715946",
+                           "page":  8,
+                           "yPt":  57.4
+                       },
+                       {
+                           "index":  431,
+                           "text":  "\u0007Waste Mixtures Limited",
+                           "page":  8,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  432,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  433,
+                           "text":  "\u0007Murieston Road 8",
+                           "page":  8,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  434,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  435,
+                           "text":  "\u0007Altrincham WA159ST",
+                           "page":  8,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  436,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  437,
+                           "text":  "\u0007United Kingdom",
+                           "page":  8,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  438,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  184.15
+                       },
+                       {
+                           "index":  439,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  440,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  441,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  442,
+                           "text":  "Done at Brussels,",
+                           "page":  8,
+                           "yPt":  205.9
+                       },
+                       {
+                           "index":  443,
+                           "text":  "\tFor the Commission",
+                           "page":  8,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  444,
+                           "text":  "\tMiguel ARIAS CANETE\u000b\tMember of the Commission\t",
+                           "page":  8,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  445,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  289.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

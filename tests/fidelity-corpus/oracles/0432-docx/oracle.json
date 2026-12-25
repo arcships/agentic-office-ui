@@ -1,0 +1,1551 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0432-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:26Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0432-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0432-docx.docx",
+                   "sha256":  "45b1e20762972ce55051bb3798262ad595ac10bb39aec031086dbc84ed635d97",
+                   "bytes":  357664
+               },
+    "oraclePdf":  null,
+    "pageCount":  8,
+    "paragraphCount":  251,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  212.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  228.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Intellectual Property Office - Candidate Pack",
+                           "page":  1,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  442.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  619.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  635.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  667.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  683.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  699.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  715.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  732
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "The application process",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  88.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Civil Service Competency Framework",
+                           "page":  2,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "/",
+                           "page":  2,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "The Competency Framework sets out how we want people in the Civil Service to work. The framework outlines ten competencies which are grouped under the three leadership behaviours.  These headings will be used in our vacancies to indicate essential and desirable candidate requirements.  Candidates must use the selection process to demonstrate that they have, at the very least, all the essential requirements and, if possible some or all of the desirable ones. ",
+                           "page":  2,
+                           "yPt":  458.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "The full framework is available online at the following link: ",
+                           "page":  2,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  46,
+                           "text":  "http://resources.civilservice.gov.uk/wp-content/uploads/2012/07/Civil-Service-Competency-Framework-Feb2013.pdf",
+                           "page":  2,
+                           "yPt":  619.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Competencies are used to establish suitability for a post because if you have done something well in the past then it is expected that you can do it again in the future.",
+                           "page":  2,
+                           "yPt":  667.9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  716.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  732
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Civil Service Code",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  88.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Civil Servants are appointed on merit on the basis of fair and open competition and are expected to carry out their roles with dedication and a commitment to the Civil Service and its core values: integrity, honesty, objectivity and impartiality. In this code:",
+                           "page":  3,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "‘integrity’ is putting the obligations of public service above your own personal interests;",
+                           "page":  3,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "‘honesty’ is being truthful and open;",
+                           "page":  3,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "‘objectivity’ is basing your advice and decisions on rigorous analysis of the evidence;",
+                           "page":  3,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "‘impartiality’ is acting solely according to the merits of the case and serving equally well governments of different political persuasions.",
+                           "page":  3,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  313.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "These core values support good government and ensure the achievement of the highest possible standards in all that the Civil Service does. This in turn helps the Civil Service to gain and retain the respect of ministers, Parliament, the public and its customers.",
+                           "page":  3,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Any applicant for an IPO vacancy should be aware of the Code, and will be asked to confirm that they can comply with it at interview. For more information on the Code, please see the following link: ",
+                           "page":  3,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code",
+                           "page":  3,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Preparing an application",
+                           "page":  3,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  538.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "You must show, through the application and interview process, that you have the appropriate level of knowledge, breadth of experience and, where appropriate, professional skill for the post.",
+                           "page":  3,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  71,
+                           "text":  "In most cases, you will be asked to submit an application that sets out why you are suitable for the post using the essential competency headings as your guide.  ",
+                           "page":  3,
+                           "yPt":  619.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  667.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Under each heading you should produce a short and snappy statement that describes one relevant example of your best achievement using first person singular (‘I’ not ‘we’) taking account of any word count rule.",
+                           "page":  3,
+                           "yPt":  683.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  732
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "You are advised to use the STAR model:",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  88.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Situation (what was the setting and conditions, and what was your role);",
+                           "page":  4,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Task (what specifically needed to be done – when, why, etc.);",
+                           "page":  4,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Action (what did you do – in terms of your own contribution and ensuring the contribution of others, How you did it and why);",
+                           "page":  4,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Result (What the outcome was and how you contributed to it – what difference did you make).",
+                           "page":  4,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Your application – key points",
+                           "page":  4,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  249
+                       },
+                       {
+                           "index":  85,
+                           "text":  "The application form is your first opportunity to say why you would be the best person for the job. It is a competition so you really need to ensure that you give your best and strongest competency-based examples to reflect what the post requires.",
+                           "page":  4,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Make it as easy as possible for the sift panel to assess your suitability for the job.  This means thinking about the relevance of your examples and how you set them out in your application form.",
+                           "page":  4,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Unless told otherwise, use one example per competency and use the competency as your heading, providing your example below. Stick to the word count rule if it’s in place.",
+                           "page":  4,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Failure to provide good evidence will not get you through the sift or an interview. ",
+                           "page":  4,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Preparing an application – Your checklist",
+                           "page":  4,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  538.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Have you given yourself enough time to put together a well thought out application form?",
+                           "page":  4,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007Have you reviewed the job description carefully so you have a clear understanding of the role?",
+                           "page":  4,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\u0007Have you got a copy of the competency framework handy whilst you’re putting your examples together?",
+                           "page":  4,
+                           "yPt":  620.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  620.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007Have you chosen you’re most powerful and relevant examples?",
+                           "page":  4,
+                           "yPt":  653.65
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  653.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Have you included the result and described your contribution/impact?",
+                           "page":  4,
+                           "yPt":  670.15
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  670.15
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u0007Did you draft first then refine?",
+                           "page":  4,
+                           "yPt":  702.75
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  702.75
+                       },
+                       {
+                           "index":  107,
+                           "text":  "\u0007Have you avoided jargon (assume that the sift panel will have no knowledge of the situation you are referring to)?",
+                           "page":  4,
+                           "yPt":  719.25
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  719.25
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u0007Have you checked for spelling and typos?",
+                           "page":  4,
+                           "yPt":  751.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  751.9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u0007Have you used the past tense, ‘I’ and not ‘we’ and active language such as: ‘I organised’, ’I accomplished’, ‘I calculated’, etc.",
+                           "page":  5,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "\u0007Have you stuck to the word count limit, where one has been set?",
+                           "page":  5,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  115,
+                           "text":  "\u0007Have you put yourself in the Vacancy Manager’s shoes and read your application through from their perspective before submitting?",
+                           "page":  5,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "If the answer to each of these question is ‘’yes’ – Well Done ",
+                           "page":  5,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  120,
+                           "text":  "The Sift",
+                           "page":  5,
+                           "yPt":  235.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  122,
+                           "text":  "The purpose of the sift is to assess and score the evidence provided on the application form.",
+                           "page":  5,
+                           "yPt":  267
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  124,
+                           "text":  "The sift panel, which is made up of two or three representatives of the business, will discuss and agree standards against which they assess each application.",
+                           "page":  5,
+                           "yPt":  315.4
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  363.75
+                       },
+                       {
+                           "index":  126,
+                           "text":  "There is a single rating scale used throughout Government, which allows candidates to compare feedback from applications made to different departments.",
+                           "page":  5,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  128,
+                           "text":  "Rating",
+                           "page":  5,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007Label",
+                           "page":  5,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\u0007Definition",
+                           "page":  5,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u00071",
+                           "page":  5,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  133,
+                           "text":  "\u0007Not Demonstrated",
+                           "page":  5,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  134,
+                           "text":  "\u0007No positive evidence of the competency",
+                           "page":  5,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u00072",
+                           "page":  5,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007Minimal Demonstration",
+                           "page":  5,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u0007Limited positive evidence of the competency, without consistency",
+                           "page":  5,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u00073",
+                           "page":  5,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Moderate Demonstration",
+                           "page":  5,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "\u0007Moderate positive evidence of the competency, without consistency",
+                           "page":  5,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\u00074",
+                           "page":  5,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  145,
+                           "text":  "\u0007Acceptable Demonstration",
+                           "page":  5,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  146,
+                           "text":  "\u0007Adequate positive and consistent evidence of the competency",
+                           "page":  5,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u00075",
+                           "page":  5,
+                           "yPt":  612.4
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u0007Good Demonstration",
+                           "page":  5,
+                           "yPt":  612.4
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u0007Substantial positive and consistent evidence of the competency",
+                           "page":  5,
+                           "yPt":  612.4
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  612.4
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u00076",
+                           "page":  5,
+                           "yPt":  653.25
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u0007Strong Demonstration",
+                           "page":  5,
+                           "yPt":  653.25
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u0007Substantial, consistent positive evidence of the competency and includes some evidence of exceeding expectation",
+                           "page":  5,
+                           "yPt":  653.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  653.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u00077",
+                           "page":  5,
+                           "yPt":  714
+                       },
+                       {
+                           "index":  157,
+                           "text":  "\u0007Outstanding Demonstration",
+                           "page":  5,
+                           "yPt":  714
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u0007Evidence provided wholly exceeds expectation at this level",
+                           "page":  5,
+                           "yPt":  714
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  714
+                       },
+                       {
+                           "index":  160,
+                           "text":  "\u0007You must score at least 4 for each essential competency (minimum standard).",
+                           "page":  6,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "If the competition is strong, achieving a score of 4 for each competency may not be enough to secure an interview.",
+                           "page":  6,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  164,
+                           "text":  "The IPO operates the Guaranteed Interview Scheme (GIS) which sees all GIS applicants meeting the minimum standard invited to interview.  If applicants who consider themselves as having a disability meet the minimum criteria for the post, they get an interview automatically. ",
+                           "page":  6,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  166,
+                           "text":  "The Interview",
+                           "page":  6,
+                           "yPt":  249
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  168,
+                           "text":  "If you have achieved the pass mark set by the sift panel you will be invited to attend an interview. The purpose of the interview is to test your suitability for the requirements of the role and gives all candidates an opportunity to express their views and present their evidence.",
+                           "page":  6,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  170,
+                           "text":  "You need to prepare well for a good interview.",
+                           "page":  6,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  172,
+                           "text":  "The interview will be based on the competencies that were defined in the vacancy advertisement and will last approximately 45 minutes, although this may vary depending on the role and the number competencies being assessed.",
+                           "page":  6,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  174,
+                           "text":  "Don’t be put off by the panel taking notes.  It’s important that they make a record of your answers so that they are able to score you at the end of the interview and provide feedback at the end of the process. This feedback will be provided via the Civil Service Jobsite.",
+                           "page":  6,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  538.9
+                       },
+                       {
+                           "index":  176,
+                           "text":  "The interview, combined with any other selection activity, will inform the panel which candidate is right for the job based on their merit. The job will be offered to the person who would do it best. ",
+                           "page":  6,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  178,
+                           "text":  "Other assessment activity",
+                           "page":  6,
+                           "yPt":  619.5
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  635.65
+                       },
+                       {
+                           "index":  180,
+                           "text":  "All IPO interview panels test candidates on 3 levels:",
+                           "page":  6,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  667.5
+                       },
+                       {
+                           "index":  182,
+                           "text":  "Suitability for the job;",
+                           "page":  6,
+                           "yPt":  683.65
+                       },
+                       {
+                           "index":  183,
+                           "text":  "Suitability for technical/specialist skill (when appropriate);",
+                           "page":  6,
+                           "yPt":  699.75
+                       },
+                       {
+                           "index":  184,
+                           "text":  "Suitability for the grade.",
+                           "page":  6,
+                           "yPt":  715.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  732
+                       },
+                       {
+                           "index":  186,
+                           "text":  "To help with this some recruitment campaigns will include an additional activity as part of the selection process.  This could be:",
+                           "page":  7,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  188,
+                           "text":  "Written exercise;",
+                           "page":  7,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  189,
+                           "text":  "Work sample exercises;",
+                           "page":  7,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  190,
+                           "text":  "Group role play;",
+                           "page":  7,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  191,
+                           "text":  "Presentation (which may involve a follow up question and answer session);",
+                           "page":  7,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Situational judgement test.",
+                           "page":  7,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  194,
+                           "text":  "If this is the case, candidates will be made aware beforehand.",
+                           "page":  7,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  249
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Feedback",
+                           "page":  7,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  198,
+                           "text":  "The IPO uses the on-line Civil Service Job Site to advertise vacancies across the civil service and externally and manage the recruitment process.",
+                           "page":  7,
+                           "yPt":  297.4
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Candidates will receive feedback on their application form and, if relevant, their interview performance via the on-line system.  This information can be used to support future applications.",
+                           "page":  7,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  202,
+                           "text":  "Preparing for an interview – your checklist",
+                           "page":  7,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  203,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  442.15
+                       },
+                       {
+                           "index":  204,
+                           "text":  "Read through your application form to refresh your memory of the evidence you provided",
+                           "page":  7,
+                           "yPt":  458.65
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  458.65
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\u0007Think about how you might expand on the examples you gave at the interview",
+                           "page":  7,
+                           "yPt":  491.25
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  491.25
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007Think about other strong examples you could use",
+                           "page":  7,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\u0007Arrange a practice interview with people your trust (friends, colleagues, current manager, etc) - practice makes perfect",
+                           "page":  7,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\u0007Research the business and the business unit ",
+                           "page":  7,
+                           "yPt":  573.4
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  573.4
+                       },
+                       {
+                           "index":  214,
+                           "text":  "\u0007Talk to the ‘Vacancy Contact’ about the post (see the job description for details)",
+                           "page":  7,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  216,
+                           "text":  "\u0007Make sure you know where the interview is taking place and how to get there",
+                           "page":  7,
+                           "yPt":  622.5
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  622.5
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007Make sure you take along all requested ID documents",
+                           "page":  7,
+                           "yPt":  655.15
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  655.15
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u0007Think about what to wear, your posture and your non-verbal behaviour",
+                           "page":  7,
+                           "yPt":  672
+                       },
+                       {
+                           "index":  221,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  672
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u0007Remember, it’s not about being good enough for the job, it’s being the best candidate for the job – interviews are competitions",
+                           "page":  7,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  224,
+                           "text":  "\u0007Remember that pretty much everyone feels the same about interviews – they make you nervous; know what works best for you in terms of calming your nerves",
+                           "page":  8,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  227,
+                           "text":  "Reserve lists",
+                           "page":  8,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  229,
+                           "text":  "The IPO reserves the right to create a reserve list where a competition identifies more suitable candidates than there are available vacancies.",
+                           "page":  8,
+                           "yPt":  169.5
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  231,
+                           "text":  "Any reserve lists may be used for up to 12 months to fill the same role or other similar roles with the same essential criteria without further testing of merit.",
+                           "page":  8,
+                           "yPt":  217.9
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  233,
+                           "text":  "If you are eligible for inclusion on a reserve list, you will receive an e-mail to that effect at the end of the process, containing further information on the conditions of the list.",
+                           "page":  8,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  330.75
+                       },
+                       {
+                           "index":  235,
+                           "text":  "Additional advice",
+                           "page":  8,
+                           "yPt":  346.5
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  237,
+                           "text":  "If you are unsure about any part of the process or require additional information about the post to enable you to progress your application you should, in the first instance, contact the named person on the vacancy advertisement as this is most likely to be the vacancy manager.  ",
+                           "page":  8,
+                           "yPt":  378.75
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  239,
+                           "text":  "However, you can also direct your questions to the IPO Human Resources Recruitment Team at adminvacancies@ipo.gov.uk. ",
+                           "page":  8,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  491.65
+                       },
+                       {
+                           "index":  241,
+                           "text":  "Candidates can appeal at any stage of the recruitment process if they believe there has been:",
+                           "page":  8,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  540
+                       },
+                       {
+                           "index":  243,
+                           "text":  "A procedural irregularity;",
+                           "page":  8,
+                           "yPt":  556.15
+                       },
+                       {
+                           "index":  244,
+                           "text":  "An infringement of the Civil Service equal opportunities policy;",
+                           "page":  8,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  245,
+                           "text":  "Exceptional circumstances which were not notified to the interview panel which might have affected performance on the day.",
+                           "page":  8,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  620.25
+                       },
+                       {
+                           "index":  247,
+                           "text":  "It is importance to note that these are appeals about the process not the decision.",
+                           "page":  8,
+                           "yPt":  636.4
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  249,
+                           "text":  "In the first instance, an appeal should be directed to the IPO Human Resources Recruitment Team at adminvacancies@ipo.gov.uk.",
+                           "page":  8,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  717
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  733.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

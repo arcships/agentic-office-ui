@@ -1,0 +1,912 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0320-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:20Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0320-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0320-docx.docx",
+                   "sha256":  "003d9179a53d1c5aaeccfaba13c9d154eae8d93d030efa3c34fdda0c6b887e48",
+                   "bytes":  40580
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  143,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Operational Steering Group (OSG)",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Date: 6th October 2020",
+                           "page":  1,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  111.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  133.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  133.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  133.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  133.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "\u0007Present: ",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Jan Buchanan (Chair)",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007Director of Finance and Corporate Services, Glasgow Life",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007Naghat Ahmed",
+                           "page":  1,
+                           "yPt":  184.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007Project Manager, Chief Executive",
+                           "page":  1,
+                           "yPt":  184.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  184.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007Angela Anderson",
+                           "page":  1,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007Senior Communications Officer, Chief Executive",
+                           "page":  1,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  201.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007Lynn Norwood",
+                           "page":  1,
+                           "yPt":  217.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007Senior Strategic Human Resources Manager, Corporate HR",
+                           "page":  1,
+                           "yPt":  217.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  218.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Alan Taylor",
+                           "page":  1,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007Job Evaluation Manager, Corporate HR",
+                           "page":  1,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007Julia McCreadie",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007Head of Catering and Facilities Management, Development and Regeneration Services",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u0007Moira Carrigan ",
+                           "page":  1,
+                           "yPt":  301.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u0007Head of Financial Systems Control, Financial",
+                           "page":  1,
+                           "yPt":  301.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007Eileen Marshall",
+                           "page":  1,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u0007Director, Neighbourhoods and Sustainability",
+                           "page":  1,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  319.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007Christina Heuston",
+                           "page":  1,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007Assistant Chief Officer (HR), Social Work",
+                           "page":  1,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0007Rhea Wolfson",
+                           "page":  1,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007GMB",
+                           "page":  1,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u0007Geraldine Agbour",
+                           "page":  1,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007GMB",
+                           "page":  1,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007Brian Smith",
+                           "page":  1,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  386.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007Mary Dawson",
+                           "page":  1,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007Colette Hunter",
+                           "page":  1,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u0007Sylvia Haughney",
+                           "page":  1,
+                           "yPt":  436.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  436.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  437.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007Wendy Dunsmore",
+                           "page":  1,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Unite",
+                           "page":  1,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007Rosie Docherty",
+                           "page":  1,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007Independent Job Evaluation Technical Advisor (External)",
+                           "page":  1,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007Julie Emley (Notes)",
+                           "page":  1,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007Corporate HR",
+                           "page":  1,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007Apologies: ",
+                           "page":  1,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u0007Eddie Cassidy",
+                           "page":  1,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007Unite",
+                           "page":  1,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  521.25
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007David McClelland",
+                           "page":  1,
+                           "yPt":  537.75
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u0007Head of Service, Education",
+                           "page":  1,
+                           "yPt":  537.75
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u0007Mandy McDowall",
+                           "page":  1,
+                           "yPt":  554.65
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  554.65
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  594.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\f",
+                           "page":  1,
+                           "yPt":  594.75
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Notes",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007Previous Note (Jan Buchanan)",
+                           "page":  2,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  99,
+                           "text":  "The 12th August 2020 revised note and 9th September 2020 were both approved.",
+                           "page":  2,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Lynn Norwood advised that she updated Robert Anderson with regard to staff expectations for a resolution in March 2021. The Trade Unions advised that the timescales are a real concern and stated that there needs to be recognition that the current timescales are not going to be achieved. Rhea Wolfson raised a concern that the OSG will not have the ability to feed in to the deadlines before the revised paper is submitted to the City Administration Committee (CAC). Lynn reminded the Trade Unions that this is not a matter for the OSG but advised that she would take this information back to Robert Anderson. The Trade Unions advised that they will also be raising this issue separately. ",
+                           "page":  2,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  175.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u0007Operational Steering Sub Group (Alan Taylor)",
+                           "page":  2,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  322.5
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Alan Taylor referred to the paper supplied in advance of the meeting and apologised as the meeting dates proposed in the paper require to be rescheduled. Alan suggested the 22nd October 2020 and the 30th October 2020.  ",
+                           "page":  2,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  109,
+                           "text":  "The Trade Unions requested that Senior Analysts and Analysts should be included as sub group attendees on a rotational basis. Brian Smith and Rhea Wolfson explained that this would help build relationships and encourage a more collaborative structure. Alan Taylor, Lynn Norwood and Rosie Docherty agreed that there is a need for input from the Analysts but advised that this should be gathered out-with the sub group and brought back by the Lead Analysts. Rosie advised that the Analysts need to retain focus on applying the scheme and this would be out-with their remit, and reminded the Trade Unions that Trade Union representation is incorporated as one of the Lead Analysts is a Trade Union nomination. ",
+                           "page":  2,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Brian Smith queried the purpose of the sub group and asked what the expectations are. Alan Taylor confirmed that this group would seek agreement on the principles before feeding back in to the OSG for approval. Jan Buchanan advised that a sub group provides an opportunity to go in to more detail and robust challenge.  Naghat Ahmed confirmed that if a sub group is required, the purpose and objectives need to be made clear. ",
+                           "page":  2,
+                           "yPt":  556.9
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Rosie Docherty suggested that the sub group could look at processes and timescales in order to get a better handle on this. Brian Smith agreed that this would help with clarity but highlighted that without technology to move forward and the subsequent equality impact assessment this would be difficult. Rhea Wolfson also agreed that this would be helpful and recommended that Naghat Ahmed should be part of the discussions. ",
+                           "page":  2,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  674.25
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Jan Buchanan suggested a trial of the sub group with a review to establish if the proposed format works. Agreement was reached to go ahead with the first meeting as a trial with a review at the next OSG. ACTION: Sub group meeting to be scheduled for 22nd October 2020 (Alan Taylor)",
+                           "page":  3,
+                           "yPt":  87.4
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  102
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  118,
+                           "text":  "\u0007Quality Assurance (Alan Taylor)",
+                           "page":  3,
+                           "yPt":  87.4
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  175.9
+                       },
+                       {
+                           "index":  120,
+                           "text":  "Alan Taylor provided a verbal update on Quality Assurance ",
+                           "page":  3,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Training session for the Analysts organised with Rosie Docherty for the 20th October 2020",
+                           "page":  3,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  123,
+                           "text":  "4 posts have been identified for the purposes of the training",
+                           "page":  3,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  124,
+                           "text":  "Catering Assistant",
+                           "page":  3,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Child Development Officer",
+                           "page":  3,
+                           "yPt":  278.25
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Support for Learning Worker",
+                           "page":  3,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  127,
+                           "text":  "Social Care Worker (Field Work)",
+                           "page":  3,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  128,
+                           "text":  "Local guidance issues will feature in the training ",
+                           "page":  3,
+                           "yPt":  322.5
+                       },
+                       {
+                           "index":  129,
+                           "text":  "Further sessions will be organised",
+                           "page":  3,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "Technology constraints will need to be assessed",
+                           "page":  3,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  132,
+                           "text":  "Brian Smith advised that the lack of technology is a big complaint and stated that he is aware of staff using their own mobile phones in order to participate. Brian emphasised the need for technology to be at the forefront in order to move forward with everything else. Alan Taylor acknowledged the frustrations and agreed that participating on a phone is not ideal. Alan assured Brian that they are doing all that they can to try and resolve the technology issues as quickly as possible but stated that he is not in a position to confirm timescales at the moment. Alan informed the group that the aim is to improve on equipment rather than just replace it. Brian acknowledged that technology is an issue across the whole of Glasgow City Council but stated that there is a need to be realistic about what can be achieved without the actual technology that will be used for Job Evaluation. Jan Buchanan confirmed that technology will continue to be raised as a priority. ",
+                           "page":  3,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  395.65
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Rhea Wolfson asked what the current implications are across the team as the lack of technology could be impacting their ability to participate fully and highlighted that there might be equalities issues which need to be reviewed after lockdown.  Alan Taylor acknowledged that the lack of technology is an issue and stated that it varies from hub to hub what devices are being used to participate. Alan confirmed that there are more Analysts than Senior Analysts without council equipment due to the reallocation of their equipment but stated that all Analysts are participating. Alan stressed that this is not ideal and confirmed that he is engaging with the Lead Analysts to ensure the Analysts are comfortable and taking appropriate screen breaks. Alan confirmed that he is working with the Lead Analysts on what needs to be in place for the training to allow the Analysts to fully participate. Lynn Norwood assured the group that she is doing what she can to the IT equipment and advised that the training sessions could be pushed further out if need be. Lynn confirmed that a check in will take place with the teams and Rosie Docherty to allow participation at different stages if required.",
+                           "page":  3,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u0007Next Meeting (Jan Buchanan)",
+                           "page":  4,
+                           "yPt":  87.4
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Next Meeting:  Tuesday 3rd November 2020",
+                           "page":  4,
+                           "yPt":  175.9
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  206.65
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

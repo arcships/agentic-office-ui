@@ -1,0 +1,543 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0359-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:48Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0359-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0359-docx.docx",
+                   "sha256":  "7526a5aa031f7dc1571db9228a71df024543cf755a6c4c1d917f855acb379e25",
+                   "bytes":  22471
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  83,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  27,
+                         "bottomMarginPt":  44.95,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Children’s Services",
+                           "page":  1,
+                           "yPt":  27
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Attendance (statutory), Child Employment/Entertainment, Elective Home Education/Children Missing Education (ACE)",
+                           "page":  1,
+                           "yPt":  39.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  64.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "REFERRAL TO ACE FOR LEGAL ACTION",
+                           "page":  1,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "To be completed by Headteacher or delegated member of school staff ",
+                           "page":  1,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  7,
+                           "text":  "NAME and DESIGNATION  OF REFERRER",
+                           "page":  1,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "CHILD’S FULL NAME",
+                           "page":  1,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  167.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007CHILD’S DATE OF BIRTH",
+                           "page":  1,
+                           "yPt":  180.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  180.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  180.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007ETHNICITY",
+                           "page":  1,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007ADDRESS",
+                           "page":  1,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007 SCHOOL",
+                           "page":  1,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  258
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007FULL NAME OF MOTHER (OR CARER)",
+                           "page":  1,
+                           "yPt":  271.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  283.9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  271.15
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  271.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u0007FULL NAME OF FATHER (OR CARER)",
+                           "page":  1,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  322.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "PERIOD OF ABSENCE FOR IF PROSECUTION IS BEING CONSIDERED",
+                           "page":  1,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u0007From: ",
+                           "page":  1,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007To:",
+                           "page":  1,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  374.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Checklist of information for referral to ACE for consideration of the initiating prosecution in the Magistrates Court ",
+                           "page":  1,
+                           "yPt":  387.4
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007Tick",
+                           "page":  1,
+                           "yPt":  387.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  387.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u0007ACE leaflet ‘School attendance what parents and carers need to know’ has been issued to parent/carer",
+                           "page":  1,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007Attendance printout attached ",
+                           "page":  1,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  451.9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007A persistent absence rate of below 85%% over a six week period (unauthorised absence)",
+                           "page":  1,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007Minimum of three attempts have been made by school staff to resolve issues ",
+                           "page":  1,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  503.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  516.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  529.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Brief summary of issues affecting attendance and action taken to try to resolve matters",
+                           "page":  1,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  580.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  606
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  618.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  631.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  644.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  657.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Signed:",
+                           "page":  1,
+                           "yPt":  670.15
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  682.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Dated:",
+                           "page":  1,
+                           "yPt":  695.25
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  708
+                       },
+                       {
+                           "index":  82,
+                           "text":  "ACE will respond to requests within 5 school days of receiving the request for consideration of a referral for legal action.  ",
+                           "page":  1,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  745.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

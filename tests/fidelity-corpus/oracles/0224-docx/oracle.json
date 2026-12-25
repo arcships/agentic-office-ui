@@ -1,0 +1,2904 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0224-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:36Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0224-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0224-docx.docx",
+                   "sha256":  "c3f6444d746fdc13eb6ae68a4ce8a24b9e61f536eb58eeba9432ae9686aa7340",
+                   "bytes":  142585
+               },
+    "oraclePdf":  null,
+    "pageCount":  12,
+    "paragraphCount":  475,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  0,
+                         "heightPt":  0,
+                         "topMarginPt":  0,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  0,
+                         "rightMarginPt":  0
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  0,
+                         "heightPt":  0,
+                         "topMarginPt":  0,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  0,
+                         "rightMarginPt":  0
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Ffurflen",
+                           "page":  1,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Datganiad o Ddiddordeb",
+                           "page":  1,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Galwad Agored ",
+                           "page":  1,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Dyddiad cau: 14 Ionawr 2018, 23:59.",
+                           "page":  1,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  496.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  509.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "This form is also available in English",
+                           "page":  1,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Mae\u0027r ffurflen hon hefyd ar gael yn Saesneg",
+                           "page":  1,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  551.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Rydym yn croesawu gohebiaeth yn Gymraeg ac yn Saesneg.",
+                           "page":  1,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  578.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  592.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  700.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\f",
+                           "page":  1,
+                           "yPt":  714
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Cynnwys",
+                           "page":  2,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Cwestiwn 1:\tEnw\u0027r prosiect\t3",
+                           "page":  2,
+                           "yPt":  106.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Cwestiwn 2:\tCrynodeb o\u0027r prosiect\t3",
+                           "page":  2,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Cwestiwn 3:\tCymorth y gofynnir amdano gan Cyfoeth Naturiol Cymru\t5",
+                           "page":  2,
+                           "yPt":  143.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Cwestiwn 4:\tManylion yr ymgeisydd\t5",
+                           "page":  2,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Iaith ddewisol:\t6",
+                           "page":  2,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Cwestiwn 5:\tLleoliad y prosiect\t6",
+                           "page":  2,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Cwestiwn 6:\tAmserlen\t6",
+                           "page":  2,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Cwestiwn 7:\tManylion ariannol\t6",
+                           "page":  2,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Cwestiwn 8:\tCyflawni\u0027r heriau\t8",
+                           "page":  2,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Cwestiwn 9:\tYmwreiddio egwyddorion rheoli adnoddau naturiol yn gynaliadwy\t9",
+                           "page":  2,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Cwestiwn 10:\tCefnogaeth ar gyfer y prosiect\t10",
+                           "page":  2,
+                           "yPt":  294
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Cwestiwn 11:\tProfiad yr ymgeisydd\t11",
+                           "page":  2,
+                           "yPt":  312.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Cwestiwn 12:\tY camau nesaf\t12",
+                           "page":  2,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Datganiad gan yr ymgeisydd\t14",
+                           "page":  2,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Gwrthdaro buddiannau\t14",
+                           "page":  2,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\f",
+                           "page":  2,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Cwestiwn 1:\tEnw\u0027r prosiect  ",
+                           "page":  3,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Uchafswm o 25 o lythrennau",
+                           "page":  3,
+                           "yPt":  103.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "     ",
+                           "page":  3,
+                           "yPt":  134.25
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Cwestiwn 2:\tCrynodeb o\u0027r prosiect ",
+                           "page":  3,
+                           "yPt":  164.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  182.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Pa her haen uchaf fydd eich prosiect yn mynd i\u0027r afael â hi?",
+                           "page":  3,
+                           "yPt":  196.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Sicrhau bod tir a dŵr yn cael eu rheoli\u0027n gynaliadwy ac mewn modd integredig a lleihau\u0027r risgiau o beryglon amgylcheddol megis llifogydd a llygredd ",
+                           "page":  3,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u0007\u0015",
+                           "page":  3,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007Gwella gwydnwch ac ansawdd ein hecosystemau trwy well rheolaeth o gynefinoedd, bioamrywiaeth a chysylltedd ",
+                           "page":  3,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007\u0015",
+                           "page":  3,
+                           "yPt":  301.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u0007Helpu pobl i fyw bywydau mwy iach a bodlon trwy wella\u0027r mynediad i\u0027r awyr agored ar gyfer iechyd a lles ",
+                           "page":  3,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007\u0015",
+                           "page":  3,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007Hyrwyddo defnydd cynaliadwy o adnoddau naturiol er mwyn cefnogi’r economi a datblygu sgiliau a dysgu ",
+                           "page":  3,
+                           "yPt":  372
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007\u0015",
+                           "page":  3,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Nodwch yn gryno, ond yn glir, beth mae eich prosiect yn ymwneud ag ef, mewn llai na 250 o eiriau",
+                           "page":  3,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "     ",
+                           "page":  3,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  489.75
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  503.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  531
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  558.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  627.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  655.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  682.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  696.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  710.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  724.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  738
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007\f",
+                           "page":  3,
+                           "yPt":  752.25
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Cwestiwn 3:\tCymorth y gofynnir amdano gan Cyfoeth Naturiol Cymru",
+                           "page":  4,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Nodwch pa un o\u0027r cymorth canlynol yr ydych yn gofyn i ni amdano.",
+                           "page":  4,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  135.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Math o gymorth",
+                           "page":  4,
+                           "yPt":  157.15
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007Ticiwch y blwch ar gyfer pob math o gymorth yr ydych yn gofyn amdano",
+                           "page":  4,
+                           "yPt":  150
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  150
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u0007Cyllid",
+                           "page":  4,
+                           "yPt":  184.15
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\u0007\u0015",
+                           "page":  4,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007Mynediad i dir a reolir gan Cyfoeth Naturiol Cymru",
+                           "page":  4,
+                           "yPt":  210.75
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u0007\u0015",
+                           "page":  4,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  204.75
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u0007Mynediad at ddata",
+                           "page":  4,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u0007\u0015",
+                           "page":  4,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  244.9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u0007Adnoddau anariannol eraill",
+                           "page":  4,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007\u0015",
+                           "page":  4,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  271.15
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  297.4
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Rhowch fwy o fanylion:     ",
+                           "page":  4,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  339
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  408
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  435.4
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  505.15
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  519
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Cwestiwn 4:\tManylion yr ymgeisydd",
+                           "page":  4,
+                           "yPt":  532.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  551.25
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Enw\u0027r prif sefydliad:",
+                           "page":  4,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007     ",
+                           "page":  4,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  565.5
+                       },
+                       {
+                           "index":  122,
+                           "text":  "\u0007Cyfeiriad:",
+                           "page":  4,
+                           "yPt":  597.75
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007     ",
+                           "page":  4,
+                           "yPt":  597.75
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  591.75
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u0007Cod post:",
+                           "page":  4,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  126,
+                           "text":  "\u0007     ",
+                           "page":  4,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  128,
+                           "text":  "\u0007Rhif y cwmni a/neu rif elusen",
+                           "page":  4,
+                           "yPt":  650.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007     ",
+                           "page":  4,
+                           "yPt":  650.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  644.25
+                       },
+                       {
+                           "index":  131,
+                           "text":  "\u0007Enw cyswllt:",
+                           "page":  4,
+                           "yPt":  676.9
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u0007     ",
+                           "page":  4,
+                           "yPt":  676.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  670.9
+                       },
+                       {
+                           "index":  134,
+                           "text":  "\u0007Swydd yn y sefydliad:",
+                           "page":  4,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\u0007     ",
+                           "page":  4,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  697.15
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007E-bost:",
+                           "page":  4,
+                           "yPt":  729.4
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u0007     ",
+                           "page":  4,
+                           "yPt":  729.4
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  723.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u0007Rhif ffôn:",
+                           "page":  4,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007     ",
+                           "page":  4,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  749.65
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Iaith ddewisol: ",
+                           "page":  5,
+                           "yPt":  99
+                       },
+                       {
+                           "index":  145,
+                           "text":  "Gallwch gyflwyno\u0027ch cais yn Gymraeg neu Saesneg. Nodwch isod, trwy roi tic yn y blwch, pa iaith yr hoffech chi gael gohebiaeth ynddi yn y dyfodol.",
+                           "page":  5,
+                           "yPt":  112.5
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  147,
+                           "text":  "Cymraeg   ☐              Saesneg\t☐                                                              ",
+                           "page":  5,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  169.5
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Cwestiwn 5:\tLleoliad y prosiect ",
+                           "page":  5,
+                           "yPt":  197.25
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Ceisiwch gynnwys cymaint o fanylion â phosibl, gan gynnwys cyfeiriad, cod(au) post, cyfeirnod grid ac ati",
+                           "page":  5,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  153,
+                           "text":  "     ",
+                           "page":  5,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  271.15
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  298.5
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  326.25
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  371.65
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  164,
+                           "text":  "Cwestiwn 6:\tAmserlen",
+                           "page":  5,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  165,
+                           "text":  "Dywedwch wrthym pryd yr ydych chi\u0027n meddwl y bydd eich prosiect yn dechrau a diwedd.",
+                           "page":  5,
+                           "yPt":  417.75
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  167,
+                           "text":  "Dyddiad dechrau ",
+                           "page":  5,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\u0007Dyddiad gorffen",
+                           "page":  5,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  170,
+                           "text":  "\u0007     ",
+                           "page":  5,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  171,
+                           "text":  "\u0007     ",
+                           "page":  5,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Cwestiwn 7:\tManylion ariannol",
+                           "page":  5,
+                           "yPt":  514.15
+                       },
+                       {
+                           "index":  176,
+                           "text":  "Darllenwch y canllaw ar gyfer datganiadau o ddiddordeb i gael rhagor o fanylion, megis y gofynion lleiaf ar gyfer arian cyfatebol.",
+                           "page":  5,
+                           "yPt":  532.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  575.65
+                       },
+                       {
+                           "index":  179,
+                           "text":  "\u0007£",
+                           "page":  5,
+                           "yPt":  575.65
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  574.15
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u0007Cyfanswm cost y prosiect",
+                           "page":  5,
+                           "yPt":  597.75
+                       },
+                       {
+                           "index":  182,
+                           "text":  "\u0007     ",
+                           "page":  5,
+                           "yPt":  597.75
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  591.75
+                       },
+                       {
+                           "index":  184,
+                           "text":  "\u0007Cyfanswm y grant y gofynnir i Cyfoeth Naturiol Cymru amdano",
+                           "page":  5,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\u0007     ",
+                           "page":  5,
+                           "yPt":  630.75
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  618
+                       },
+                       {
+                           "index":  187,
+                           "text":  "\u0007Arian cyfatebol (ymgeisydd a chyllid arall)",
+                           "page":  5,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u0007     ",
+                           "page":  5,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  658.15
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  698.25
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  712.15
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  726
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  739.9
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  753.75
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  767.25
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  198,
+                           "text":  "Cwestiwn 8:\tCyflawni\u0027r heriau ",
+                           "page":  6,
+                           "yPt":  99
+                       },
+                       {
+                           "index":  199,
+                           "text":  "Cwblhewch y model rhesymeg isod i nodi pa her y byddai eich cynnig am brosiect yn mynd i\u0027r afael â hi a mewnbynnau, allbynnau, canlyniadau ac effeithiau eich cynnig. Gweler y canllaw am ragor o wybodaeth ac enghraifft.",
+                           "page":  6,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Cyfyngiad geiriau: 30 o eiriau i bob blwch",
+                           "page":  6,
+                           "yPt":  158.65
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  202,
+                           "text":  "Her",
+                           "page":  6,
+                           "yPt":  192.75
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007     ",
+                           "page":  6,
+                           "yPt":  192.75
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  205,
+                           "text":  "\u0007Mewnbwn ",
+                           "page":  6,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\u0007     ",
+                           "page":  6,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  213
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007Allbwn",
+                           "page":  6,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u0007     ",
+                           "page":  6,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  239.25
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u0007Canlyniadau",
+                           "page":  6,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\u0007     ",
+                           "page":  6,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  214,
+                           "text":  "\u0007Effaith",
+                           "page":  6,
+                           "yPt":  298.15
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\u0007     ",
+                           "page":  6,
+                           "yPt":  298.15
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  292.15
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  219,
+                           "text":  "Defnyddiwch y blwch hwn i amlygu gwybodaeth a thystiolaeth ychwanegol i gefnogi\u0027ch cynnig.",
+                           "page":  6,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  220,
+                           "text":  "Cyfyngiad geiriau: 250",
+                           "page":  6,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  221,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  387.4
+                       },
+                       {
+                           "index":  222,
+                           "text":  "     ",
+                           "page":  6,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  415.15
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  429
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  456.4
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  484.15
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  511.5
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  525.4
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  539.25
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  567
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  594.4
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  608.25
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  622.15
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  636
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  650.25
+                       },
+                       {
+                           "index":  242,
+                           "text":  "\f",
+                           "page":  6,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  243,
+                           "text":  "Cwestiwn 9:\tYmwreiddio egwyddorion rheoli adnoddau naturiol yn gynaliadwy",
+                           "page":  7,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  244,
+                           "text":  "Sut mae eich prosiect wedi ystyried egwyddorion rheoli adnoddau naturiol yn gynaliadwy – pa wahaniaeth mae hyn wedi\u0027i wneud?",
+                           "page":  7,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  245,
+                           "text":  "Cyfyngiad geiriau: 500",
+                           "page":  7,
+                           "yPt":  149.65
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  163.15
+                       },
+                       {
+                           "index":  247,
+                           "text":  "     ",
+                           "page":  7,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  253,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  260.25
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  301.5
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  315.4
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  356.65
+                       },
+                       {
+                           "index":  261,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  453.4
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  494.65
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  536.25
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  550.15
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  563.65
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  591.4
+                       },
+                       {
+                           "index":  278,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  279,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  619.15
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  632.65
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  660.4
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  674.25
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  687.75
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  701.65
+                       },
+                       {
+                           "index":  286,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  729.4
+                       },
+                       {
+                           "index":  288,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  743.25
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  757.5
+                       },
+                       {
+                           "index":  291,
+                           "text":  "\f",
+                           "page":  7,
+                           "yPt":  771.4
+                       },
+                       {
+                           "index":  292,
+                           "text":  "Cwestiwn 10:\tCefnogaeth ar gyfer y prosiect ",
+                           "page":  8,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  293,
+                           "text":  "Amlinellwch unrhyw ymgynghoriad, gwaith ymchwil neu dystiolaeth y mae eich prosiect wedi\u0027u hystyried wrth ei ddatblygu.",
+                           "page":  8,
+                           "yPt":  103.5
+                       },
+                       {
+                           "index":  294,
+                           "text":  "Cyfyngiad geiriau: 500",
+                           "page":  8,
+                           "yPt":  130.9
+                       },
+                       {
+                           "index":  295,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  296,
+                           "text":  "     ",
+                           "page":  8,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  297,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  172.9
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  299,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  214.15
+                       },
+                       {
+                           "index":  301,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  255.75
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  269.25
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  310.9
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  324.75
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  338.25
+                       },
+                       {
+                           "index":  310,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  352.15
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  312,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  313,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  393.75
+                       },
+                       {
+                           "index":  314,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  315,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  316,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  435
+                       },
+                       {
+                           "index":  317,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  448.9
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  319,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  320,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  490.15
+                       },
+                       {
+                           "index":  321,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  322,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  517.9
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  325,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  559.15
+                       },
+                       {
+                           "index":  326,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  327,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  328,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  600.75
+                       },
+                       {
+                           "index":  329,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  330,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  628.15
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  642
+                       },
+                       {
+                           "index":  332,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  333,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  334,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  683.25
+                       },
+                       {
+                           "index":  335,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  697.15
+                       },
+                       {
+                           "index":  336,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  711
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  724.9
+                       },
+                       {
+                           "index":  338,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  739.15
+                       },
+                       {
+                           "index":  340,
+                           "text":  "\f",
+                           "page":  8,
+                           "yPt":  753
+                       },
+                       {
+                           "index":  341,
+                           "text":  "Cwestiwn 11:\tProfiad yr ymgeisydd",
+                           "page":  9,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  342,
+                           "text":  "Pa brofiad sydd gan eich sefydliad o redeg prosiect o\u0027r fath? ",
+                           "page":  9,
+                           "yPt":  103.5
+                       },
+                       {
+                           "index":  343,
+                           "text":  "Cyfyngiad geiriau: 500",
+                           "page":  9,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  344,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  130.9
+                       },
+                       {
+                           "index":  345,
+                           "text":  "     ",
+                           "page":  9,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  346,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  347,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  172.9
+                       },
+                       {
+                           "index":  348,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  349,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  350,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  214.15
+                       },
+                       {
+                           "index":  351,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  352,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  353,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  354,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  269.25
+                       },
+                       {
+                           "index":  355,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  356,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  357,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  310.9
+                       },
+                       {
+                           "index":  358,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  324.4
+                       },
+                       {
+                           "index":  359,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  338.25
+                       },
+                       {
+                           "index":  360,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  352.15
+                       },
+                       {
+                           "index":  361,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  362,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  363,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  364,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  365,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  366,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  435
+                       },
+                       {
+                           "index":  367,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  448.9
+                       },
+                       {
+                           "index":  368,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  369,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  490.15
+                       },
+                       {
+                           "index":  371,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  372,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  517.9
+                       },
+                       {
+                           "index":  373,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  374,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  375,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  559.15
+                       },
+                       {
+                           "index":  376,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  377,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  378,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  379,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  380,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  628.15
+                       },
+                       {
+                           "index":  381,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  642
+                       },
+                       {
+                           "index":  382,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  655.5
+                       },
+                       {
+                           "index":  383,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  384,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  683.25
+                       },
+                       {
+                           "index":  385,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  697.15
+                       },
+                       {
+                           "index":  386,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  711
+                       },
+                       {
+                           "index":  387,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  388,
+                           "text":  "\u0007\f",
+                           "page":  9,
+                           "yPt":  725.25
+                       },
+                       {
+                           "index":  389,
+                           "text":  "Cwestiwn 12:\tY camau nesaf",
+                           "page":  10,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  390,
+                           "text":  "Rhestrwch y camau nesaf i ddatblygu eich syniad am brosiect i fod yn gais llawn.",
+                           "page":  10,
+                           "yPt":  103.5
+                       },
+                       {
+                           "index":  391,
+                           "text":  "Cyfyngiad geiriau: 500",
+                           "page":  10,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  392,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  130.9
+                       },
+                       {
+                           "index":  393,
+                           "text":  "     ",
+                           "page":  10,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  394,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  159
+                       },
+                       {
+                           "index":  395,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  172.9
+                       },
+                       {
+                           "index":  396,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  397,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  398,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  214.15
+                       },
+                       {
+                           "index":  399,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  400,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  401,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  402,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  269.25
+                       },
+                       {
+                           "index":  403,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  404,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  405,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  310.9
+                       },
+                       {
+                           "index":  406,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  324.4
+                       },
+                       {
+                           "index":  407,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  338.25
+                       },
+                       {
+                           "index":  408,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  352.15
+                       },
+                       {
+                           "index":  409,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  410,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  411,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  412,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  413,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  414,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  435
+                       },
+                       {
+                           "index":  415,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  448.9
+                       },
+                       {
+                           "index":  416,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  417,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  418,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  490.15
+                       },
+                       {
+                           "index":  419,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  420,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  517.9
+                       },
+                       {
+                           "index":  421,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  422,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  423,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  559.15
+                       },
+                       {
+                           "index":  424,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  425,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  426,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  427,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  428,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  628.15
+                       },
+                       {
+                           "index":  429,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  642
+                       },
+                       {
+                           "index":  430,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  655.5
+                       },
+                       {
+                           "index":  431,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  432,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  683.25
+                       },
+                       {
+                           "index":  433,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  697.15
+                       },
+                       {
+                           "index":  434,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  711
+                       },
+                       {
+                           "index":  435,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  436,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  725.25
+                       },
+                       {
+                           "index":  437,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  739.15
+                       },
+                       {
+                           "index":  438,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  753
+                       },
+                       {
+                           "index":  439,
+                           "text":  "Datganiad gan yr ymgeisydd",
+                           "page":  11,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  440,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  103.5
+                       },
+                       {
+                           "index":  441,
+                           "text":  "Rwyf yn datgan bod yr wybodaeth sydd wedi\u0027i chynnwys yn y cais hwn yn gywir ac yn wir hyd eithaf fy ngwybodaeth a\u0027m cred.",
+                           "page":  11,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  442,
+                           "text":  "Cadarnhaf fy mod wedi darllen a deall y nodiadau cyfarwyddyd ar DoDac unrhyw ganllawiau technegol eraill sydd wedi\u0027u cyflwyno, a bod gennyf yr awdurdod i lofnodi/cyflwyno\u0027r cais hwn ar ran y sefydliad hwn.",
+                           "page":  11,
+                           "yPt":  157.5
+                       },
+                       {
+                           "index":  443,
+                           "text":  "Cadarnhaf fod y sefydliad hwn yn gymwys i ymgeisio a deallaf y gallai\u0027r DoD hwn gael ei wrthod os nad yw\u0027r holl wybodaeth berthnasol wedi\u0027i darparu neu os byddaf yn darparu gwybodaeth anwir/gamarweiniol. ",
+                           "page":  11,
+                           "yPt":  205.9
+                       },
+                       {
+                           "index":  444,
+                           "text":  "Cadarnhaf nad oes unrhyw waith wedi dechrau ar y prosiect hwn.",
+                           "page":  11,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  445,
+                           "text":  "Deallaf y gellid gwneud cais am y DoD hwn o dan gais Rhyddid Gwybodaeth ac chais am Reoliad Gwybodaeth Amgylcheddol yn y dyfodol. ",
+                           "page":  11,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  446,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  447,
+                           "text":  "Gwrthdaro buddiannau",
+                           "page":  11,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  448,
+                           "text":  "A ydych chi neu unrhyw un o\u0027ch cyfarwyddwyr, partneriaid, swyddogion, cyflogeion, asiantau neu weithwyr cysylltiedig yn perthyn neu\u0027n gysylltiedig ag unrhyw swyddog/cyflogai yn Cyfoeth Naturiol Cymru?  A ydych chi\u0027n gyn-gyflogai o Cyfoeth Naturiol Cymru neu a ydych yn cyflogi unrhyw gyn-gyflogeion o Cyfoeth Naturiol Cymru?",
+                           "page":  11,
+                           "yPt":  349.15
+                       },
+                       {
+                           "index":  449,
+                           "text":  "\u0007Ydw \u0015 ",
+                           "page":  11,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  450,
+                           "text":  "Nac ydw \u0015",
+                           "page":  11,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  451,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  452,
+                           "text":  "\u0007Os ydych wedi ateb \u0027Ydw\u0027, darparwch fanylion o\u0027ch perthynas neu gysylltiad, gan gynnwys enw(au) cyn-gyflogai/cyn-gyflogeion.",
+                           "page":  11,
+                           "yPt":  444.4
+                       },
+                       {
+                           "index":  453,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  438.4
+                       },
+                       {
+                           "index":  454,
+                           "text":  "\u0007     ",
+                           "page":  11,
+                           "yPt":  484.5
+                       },
+                       {
+                           "index":  455,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  456,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  524.25
+                       },
+                       {
+                           "index":  457,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  458,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  544.5
+                       },
+                       {
+                           "index":  459,
+                           "text":  "LLOFNOD ELECTRONIG: Trwy e-bostio\u0027r ffurflen hon at y cyfeiriad e-bost FundingApplication@cyfoethnaturiolcymru.gov.uk, rydych yn gwneud y datganiad uchod.",
+                           "page":  11,
+                           "yPt":  558.4
+                       },
+                       {
+                           "index":  460,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  461,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  462,
+                           "text":  "Dyddiad",
+                           "page":  11,
+                           "yPt":  619.9
+                       },
+                       {
+                           "index":  463,
+                           "text":  "\u0007     ",
+                           "page":  11,
+                           "yPt":  619.9
+                       },
+                       {
+                           "index":  464,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  465,
+                           "text":  "\u0007Enw",
+                           "page":  11,
+                           "yPt":  646.15
+                       },
+                       {
+                           "index":  466,
+                           "text":  "\u0007     ",
+                           "page":  11,
+                           "yPt":  646.15
+                       },
+                       {
+                           "index":  467,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  640.15
+                       },
+                       {
+                           "index":  468,
+                           "text":  "\u0007Sefydliad",
+                           "page":  11,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  469,
+                           "text":  "\u0007     ",
+                           "page":  11,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  470,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  666.4
+                       },
+                       {
+                           "index":  471,
+                           "text":  "\u0007Swydd",
+                           "page":  11,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  472,
+                           "text":  "\u0007     ",
+                           "page":  11,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  473,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  692.65
+                       },
+                       {
+                           "index":  474,
+                           "text":  "\u0007\f",
+                           "page":  11,
+                           "yPt":  719.25
+                       },
+                       {
+                           "index":  475,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  367.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,138 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "chinese-mixed",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:03:39Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "chinese-mixed.docx",
+                   "sha256":  "189b875ed681299e768ef21806a80295b592bc6f237972ca2a8d4e0154f8e91e",
+                   "bytes":  35981
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  8,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "微软雅黑",
+                          "sizePt":  10.5,
+                          "paragraphs":  4
+                      },
+                      {
+                          "family":  "MS Mincho",
+                          "sizePt":  10.5,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "MS Gothic",
+                          "sizePt":  26,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "MS Gothic",
+                          "sizePt":  14,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "中文、English、数字与标点混排测试",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  53.65,
+                           "fontName":  "MS Gothic",
+                           "fontSizePt":  26
+                       },
+                       {
+                           "index":  2,
+                           "text":  "本文件用于验证 Vue DOCX Viewer 在中文、English words、1234567890、全角标点，半角 punctuation，以及长句换行场景下的渲染效果。",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  118.15,
+                           "fontName":  "MS Mincho",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "合同编号：CN-EXT-2026-0705；供应商：上海凌云科技有限公司；金额：人民币 1,234,567.89 元；税率：6%。",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  170.25,
+                           "fontName":  "MS Mincho",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Mixed sentence: AI document processing 在真实业务中通常包含 invoices、contracts、receipts、forms 与 handwritten signatures。",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  222.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "编号列表",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  288.4,
+                           "fontName":  "MS Gothic",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  6,
+                           "text":  "1. 准备测试物料",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  316.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "2. 启动浏览器验证",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  347.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "3. 记录样式与功能缺陷",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  378.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

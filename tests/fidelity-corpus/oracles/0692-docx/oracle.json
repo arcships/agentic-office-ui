@@ -1,0 +1,1791 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0692-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:29:14Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0692-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0692-docx.docx",
+                   "sha256":  "6751e69c4c86711e2506b15b340a7bef1b062a591fd6ced63e3c35952860f7e5",
+                   "bytes":  8508797
+               },
+    "oraclePdf":  null,
+    "pageCount":  5,
+    "paragraphCount":  291,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Poverty Leadership Panel\t\t\t\t",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "21st May 2019",
+                           "page":  1,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "The Adelphi Centre",
+                           "page":  1,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "12 Commercial Road",
+                           "page":  1,
+                           "yPt":  119.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  135.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Notes from meeting",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "(List of attendees \u0026 apologies at Appendix)",
+                           "page":  1,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "1.",
+                           "page":  1,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007Welcome and apologies",
+                           "page":  1,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Innocent Jakisa (CAP) and Sandra McDermott (GCC) co-chaired this PLP. Councillor Gow was unable to attend due to a prior commitment.",
+                           "page":  1,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007Actions/attachments",
+                           "page":  1,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u00072.",
+                           "page":  1,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u0007Notes from previous meeting",
+                           "page":  1,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "The action notes from the February 2018 required a slight amendment otherwise they were agreed and seconded.",
+                           "page":  1,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Action points from previous meeting:",
+                           "page":  1,
+                           "yPt":  372
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Gerry Quinn is in discussion with Cordia to resolve the specific case and look at how the process is advertised throughout schools – Cordia will present to the CAP members at their next meeting in June.",
+                           "page":  1,
+                           "yPt":  397.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "UC leaflets are being reviewed and if changed will be provided to the CAP members.",
+                           "page":  1,
+                           "yPt":  471.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "\u00073.",
+                           "page":  1,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007UC Update – Susan Maclachlan",
+                           "page":  1,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Susan provided an update on the progress of the UC Invest to Improve programme, attached is the slide and the supporting information.",
+                           "page":  1,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u0001",
+                           "page":  1,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u00074.",
+                           "page":  1,
+                           "yPt":  602.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Child Poverty update – Rosie Ilett \u0026 Gena Howe",
+                           "page":  1,
+                           "yPt":  602.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Gena provided a status report on the Child Poverty activities.",
+                           "page":  1,
+                           "yPt":  626.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  "More detail to follow",
+                           "page":  1,
+                           "yPt":  649.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  602.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0001",
+                           "page":  1,
+                           "yPt":  628.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  602.25
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u00075.",
+                           "page":  2,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u0007GDA Right’s Now",
+                           "page":  2,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Brian Scott introduced the GDA film about the Right’s Now campaign.",
+                           "page":  2,
+                           "yPt":  96
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Unfortunately the current version of the film is too large to email to PLP partners. I have a copy of the dvd so if anyone wishes to borrow it please let me know. Brian is hoping to get the length of the film reduced, which may make it easier to send out. ",
+                           "page":  2,
+                           "yPt":  133.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u00076.",
+                           "page":  2,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u0007Community Activist Panel (CAP) Update",
+                           "page":  2,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Innocent provided an update on CAP activities, see CAP Newsletter.",
+                           "page":  2,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "He added his thanks for the work of the retiring CAP member Annie MacMillan and congratulations to David Ramsey on his recent marriage.",
+                           "page":  2,
+                           "yPt":  284.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u0001",
+                           "page":  2,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  49,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  309.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u00077.",
+                           "page":  2,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007 A day in the life – Parkhead CAB – Liz Willis (Manager)",
+                           "page":  2,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "This will be a regular agenda item at the PLP and if you have anyone or organisation you would like to hear from please let me know.",
+                           "page":  2,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Liz is the manager of Parkhead Citizens Advice Bureaux and she provided a comprehensive insight into the work of her team. ",
+                           "page":  2,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "All partners to send Gerry names or organisations",
+                           "page":  2,
+                           "yPt":  375.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0001",
+                           "page":  2,
+                           "yPt":  433.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u00078.",
+                           "page":  2,
+                           "yPt":  495.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Special Needs in pregnancy Services (SNiPS) – Geraldine Cotter.",
+                           "page":  2,
+                           "yPt":  495.75
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Geraldine is the CEO of Money Matters based in Govan and she provided background and outcomes from the SNiPS project her organisation delivered in partnership with the NHS",
+                           "page":  2,
+                           "yPt":  533.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  495.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0001",
+                           "page":  2,
+                           "yPt":  521.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  495.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u00079.",
+                           "page":  2,
+                           "yPt":  598.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Citywide Food Strategy – Louise MacKenzie (Group Manager, Strategic Policy and Planning)",
+                           "page":  2,
+                           "yPt":  610.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Louise provided an overview of the early work of the General Purposes City Policy Committee Inquiry on Tackling Food Inequality.",
+                           "page":  2,
+                           "yPt":  654.4
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Action Point: Please review the attached documents and the questions posed on the Powerpoint and send your responses to Gerry to collate by 7th June (I’ll send to Louise).",
+                           "page":  2,
+                           "yPt":  714
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  598.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0001\u0001",
+                           "page":  2,
+                           "yPt":  624.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Action for all PLP Partners",
+                           "page":  3,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u000710",
+                           "page":  3,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007AOB",
+                           "page":  3,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  154.5
+                       },
+                       {
+                           "index":  78,
+                           "text":  "The draft of the Poverty Leadership Panel’s Progress report was issued with the agenda etc and feedback is required to Gerry by 31st May",
+                           "page":  3,
+                           "yPt":  168.4
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Action for all PLP Partners to comment on PLP Progress report",
+                           "page":  3,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u000711",
+                           "page":  3,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  83,
+                           "text":  "\u0007Date of next meeting – 10th September 2019",
+                           "page":  3,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Location – Action point - Suggestions welcome",
+                           "page":  3,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "All partners to consider location for next meeting, must be accessible to all.",
+                           "page":  3,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  355.9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  355.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\f",
+                           "page":  3,
+                           "yPt":  466.9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Appendix ",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  95,
+                           "text":  "In attendance (alpha order)",
+                           "page":  4,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Name",
+                           "page":  4,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007Title/service/department",
+                           "page":  4,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\u0007Bernard Rospendowski",
+                           "page":  4,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u0007CAP member",
+                           "page":  4,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\u0007Brian Scott",
+                           "page":  4,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Glasgow Disability Alliance",
+                           "page":  4,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  156.75
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u0007Debbie Young",
+                           "page":  4,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  172.9
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u0007Fiona Moss",
+                           "page":  4,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u0007Greater Glasgow \u0026 Clyde NHS",
+                           "page":  4,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  189
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u0007Florence O’Hale",
+                           "page":  4,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u0007CAP member",
+                           "page":  4,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  114,
+                           "text":  "\u0007Gena Howe",
+                           "page":  4,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007Gerry Quinn",
+                           "page":  4,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007Innocent Jakisa",
+                           "page":  4,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u0007CAP member",
+                           "page":  4,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007James McCourt",
+                           "page":  4,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  270.4
+                       },
+                       {
+                           "index":  126,
+                           "text":  "\u0007Linda Pople",
+                           "page":  4,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  127,
+                           "text":  "\u0007OPFS",
+                           "page":  4,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007Liz Willis",
+                           "page":  4,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\u0007Parkhead CAB",
+                           "page":  4,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u0007Lorraine Harris",
+                           "page":  4,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  133,
+                           "text":  "\u0007Scottish Social Security",
+                           "page":  4,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  319.15
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\u0007Louise MacKenzie",
+                           "page":  4,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u0007Maureen Adamson",
+                           "page":  4,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  139,
+                           "text":  "\u0007CAP",
+                           "page":  4,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Maureen Mulvey",
+                           "page":  4,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  142,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\u0007Megan O’Neil",
+                           "page":  4,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  145,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  384
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007Michael Igoe",
+                           "page":  4,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u0007CAP member",
+                           "page":  4,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  400.5
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u0007Morag Sweeney",
+                           "page":  4,
+                           "yPt":  417.75
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u0007DWP",
+                           "page":  4,
+                           "yPt":  417.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u0007Nicole Dowie",
+                           "page":  4,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  432.75
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u0007Rob Gallagher",
+                           "page":  4,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  157,
+                           "text":  "\u0007CEO – Glasgow North West CAB",
+                           "page":  4,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u0007Rosie Ilett",
+                           "page":  4,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  160,
+                           "text":  "\u0007CPAG in Scotland",
+                           "page":  4,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  162,
+                           "text":  "\u0007Sandra McDermott",
+                           "page":  4,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  163,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  165,
+                           "text":  "\u0007Shaw Anderson",
+                           "page":  4,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\u0007Steven Andrew",
+                           "page":  4,
+                           "yPt":  515.25
+                       },
+                       {
+                           "index":  169,
+                           "text":  "\u0007CAP member",
+                           "page":  4,
+                           "yPt":  515.25
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  514.15
+                       },
+                       {
+                           "index":  171,
+                           "text":  "\u0007Susan Maclachlan",
+                           "page":  4,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u0007GCC",
+                           "page":  4,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  572.65
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  624.4
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  650.25
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  676.15
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  702
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  753.75
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  184,
+                           "text":  "Apologies",
+                           "page":  5,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "Name",
+                           "page":  5,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  186,
+                           "text":  "\u0007Title/service/department",
+                           "page":  5,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u0007Alison McCrae",
+                           "page":  5,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u0007GCC",
+                           "page":  5,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\u0007Carol Tannahill",
+                           "page":  5,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  192,
+                           "text":  "\u0007GCPH",
+                           "page":  5,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  156.75
+                       },
+                       {
+                           "index":  194,
+                           "text":  "\u0007Councillor Allan Gow",
+                           "page":  5,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u0007GCC Treasurer",
+                           "page":  5,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  172.9
+                       },
+                       {
+                           "index":  197,
+                           "text":  "\u0007Linda De Caestecker",
+                           "page":  5,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  198,
+                           "text":  "\u0007Director of Public Health",
+                           "page":  5,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  189
+                       },
+                       {
+                           "index":  200,
+                           "text":  "\u0007Peter Kelly",
+                           "page":  5,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  201,
+                           "text":  "\u0007Poverty Alliance",
+                           "page":  5,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007Stuart Patrick",
+                           "page":  5,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  204,
+                           "text":  "\u0007Chamber of Commerce",
+                           "page":  5,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\u0007Tressa Burke",
+                           "page":  5,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007Glasgow Disability Alliance",
+                           "page":  5,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  208,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u0007Hilda Campbell",
+                           "page":  5,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\u0007COPE Scotland",
+                           "page":  5,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\u0007Jim Wilson",
+                           "page":  5,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  213,
+                           "text":  "\u0007GCC",
+                           "page":  5,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  270.4
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\u0007Martin Booth",
+                           "page":  5,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  216,
+                           "text":  "\u0007GCC",
+                           "page":  5,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007Val McGrory",
+                           "page":  5,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\u0007DWP",
+                           "page":  5,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u0007Sharon Thomson",
+                           "page":  5,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u0007GCC",
+                           "page":  5,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  319.15
+                       },
+                       {
+                           "index":  224,
+                           "text":  "\u0007Pete Seaman",
+                           "page":  5,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  225,
+                           "text":  "\u0007GCPH",
+                           "page":  5,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  227,
+                           "text":  "\u0007Shona Stephen",
+                           "page":  5,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  228,
+                           "text":  "\u0007Queens Cross Housing",
+                           "page":  5,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  230,
+                           "text":  "\u0007Frank Smart",
+                           "page":  5,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  231,
+                           "text":  "\u0007CAP member",
+                           "page":  5,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  233,
+                           "text":  "\u0007Andy White",
+                           "page":  5,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  234,
+                           "text":  "\u0007GCC",
+                           "page":  5,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  384
+                       },
+                       {
+                           "index":  236,
+                           "text":  "\u0007Annie McMillan",
+                           "page":  5,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u0007CAP member",
+                           "page":  5,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  400.5
+                       },
+                       {
+                           "index":  239,
+                           "text":  "\u0007Cara McDowall",
+                           "page":  5,
+                           "yPt":  417.75
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u0007Glasgow Disability Alliance",
+                           "page":  5,
+                           "yPt":  417.75
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  242,
+                           "text":  "\u0007Chris Adams",
+                           "page":  5,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  243,
+                           "text":  "\u0007City of Edinburgh Council",
+                           "page":  5,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  432.75
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007David Ramsay",
+                           "page":  5,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u0007Glasgow Homelessness Network (GHN)",
+                           "page":  5,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  248,
+                           "text":  "\u0007David Maxwell",
+                           "page":  5,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  249,
+                           "text":  "\u0007Volunteer Glasgow",
+                           "page":  5,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  251,
+                           "text":  "\u0007Donna Henderson",
+                           "page":  5,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  252,
+                           "text":  "\u0007CAP member",
+                           "page":  5,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  253,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  254,
+                           "text":  "\u0007Gillian Burke",
+                           "page":  5,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  255,
+                           "text":  "\u0007GCC",
+                           "page":  5,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  257,
+                           "text":  "\u0007Helen O’Brien",
+                           "page":  5,
+                           "yPt":  515.25
+                       },
+                       {
+                           "index":  258,
+                           "text":  "\u0007CAP member",
+                           "page":  5,
+                           "yPt":  515.25
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  514.15
+                       },
+                       {
+                           "index":  260,
+                           "text":  "\u0007Heather Carbry",
+                           "page":  5,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  261,
+                           "text":  "\u0007GCC",
+                           "page":  5,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  263,
+                           "text":  "\u0007Latiff McLean",
+                           "page":  5,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  264,
+                           "text":  "\u0007Glasgow City Council",
+                           "page":  5,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  266,
+                           "text":  "\u0007Jim Percival",
+                           "page":  5,
+                           "yPt":  564
+                       },
+                       {
+                           "index":  267,
+                           "text":  "\u0007Wise Group (GHeat)",
+                           "page":  5,
+                           "yPt":  564
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  562.9
+                       },
+                       {
+                           "index":  269,
+                           "text":  "\u0007Lorraine McGarrachan",
+                           "page":  5,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  270,
+                           "text":  "\u0007Social Work",
+                           "page":  5,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  579
+                       },
+                       {
+                           "index":  272,
+                           "text":  "\u0007Lynn Naven",
+                           "page":  5,
+                           "yPt":  596.65
+                       },
+                       {
+                           "index":  273,
+                           "text":  "\u0007Glasgow Centre for Population and Health",
+                           "page":  5,
+                           "yPt":  596.65
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  275,
+                           "text":  "\u0007Margaret Fraser",
+                           "page":  5,
+                           "yPt":  612.75
+                       },
+                       {
+                           "index":  276,
+                           "text":  "\u0007NG Homes",
+                           "page":  5,
+                           "yPt":  612.75
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  611.65
+                       },
+                       {
+                           "index":  278,
+                           "text":  "\u0007Mike McNally",
+                           "page":  5,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\u0007GCC",
+                           "page":  5,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  627.75
+                       },
+                       {
+                           "index":  281,
+                           "text":  "\u0007Pauline Lyons",
+                           "page":  5,
+                           "yPt":  645.4
+                       },
+                       {
+                           "index":  282,
+                           "text":  "\u0007Wheatley Group",
+                           "page":  5,
+                           "yPt":  645.4
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  644.25
+                       },
+                       {
+                           "index":  284,
+                           "text":  "\u0007Richard Gass",
+                           "page":  5,
+                           "yPt":  661.5
+                       },
+                       {
+                           "index":  285,
+                           "text":  "\u0007Social Work",
+                           "page":  5,
+                           "yPt":  661.5
+                       },
+                       {
+                           "index":  286,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  660.4
+                       },
+                       {
+                           "index":  287,
+                           "text":  "\u0007Yvonne Maworera",
+                           "page":  5,
+                           "yPt":  677.65
+                       },
+                       {
+                           "index":  288,
+                           "text":  "\u0007NG Homes",
+                           "page":  5,
+                           "yPt":  677.65
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  676.5
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  291,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  718.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

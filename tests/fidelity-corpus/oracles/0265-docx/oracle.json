@@ -1,0 +1,261 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0265-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:28Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0265-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0265-docx.docx",
+                   "sha256":  "accfb1974ecf211fe1d5c81da6bd4f112aa5466542763a884efff05313467301",
+                   "bytes":  31242
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  36,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2018/97",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to mental health related absence in Control within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Please can you give me details of how many of your 999 call handlers have taken time off work due to stress from beginning November 2016 to end October 2017.",
+                           "page":  1,
+                           "yPt":  180.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  208.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "And how many days in total have been taken off in this period.",
+                           "page":  1,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  11,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Please can you give me details of how many of your 999 call handlers have taken time off work due to stress from beginning November 2017 to end October 2018.",
+                           "page":  1,
+                           "yPt":  249.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "And how many days in total have been taken off in this period.",
+                           "page":  1,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  305.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Please can you give me details of how many of your 999 call handlers have taken time off work due to stress from beginning November 2016 to end October 2017.",
+                           "page":  1,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Nil return.",
+                           "page":  1,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "And how many days in total have been taken off in this period.",
+                           "page":  1,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  439.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Nil return.",
+                           "page":  1,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  26,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Please can you give me details of how many of your 999 call handlers have taken time off work due to stress from beginning November 2017 to end October 2018.",
+                           "page":  1,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  508.9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Nil return.",
+                           "page":  1,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  536.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "And how many days in total have been taken off in this period.",
+                           "page":  1,
+                           "yPt":  550.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  564.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Nil return.",
+                           "page":  1,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  590.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  666
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  679.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

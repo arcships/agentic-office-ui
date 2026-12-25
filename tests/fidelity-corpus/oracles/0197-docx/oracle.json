@@ -1,0 +1,669 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0197-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:08Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0197-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0197-docx.docx",
+                   "sha256":  "4707231872b52dd0c93c13f2351073e824ae7dcd14d8d9fefae2afe10250cc48",
+                   "bytes":  231999
+               },
+    "oraclePdf":  null,
+    "pageCount":  7,
+    "paragraphCount":  104,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  77.95,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Proposed Changes to Household Projections for England",
+                           "page":  1,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Summary paper",
+                           "page":  1,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  3,
+                           "text":  "31 January 2017",
+                           "page":  1,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "\f",
+                           "page":  1,
+                           "yPt":  671.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "How to respond",
+                           "page":  2,
+                           "yPt":  81.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "You are invited to provide feedback on the proposed changes to the household projections methodology and on what you need from household projections so that we focus our resources appropriately. The issues that we are especially interested in your views on are outlined in Sections 2 and 3 of the consultation document. The consultation will run from 31 January to 13 March 2017.",
+                           "page":  2,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  176.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Please send your comments via email to snppconsult@ons.gsi.gov.uk by 13 March 2017, indicating in the title of your email that you are responding to the consultation and who you are representing. Your response will be treated in accordance with our Privacy Policy. ",
+                           "page":  2,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  229.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Please include the following information in the main text of your response:",
+                           "page":  2,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Your name",
+                           "page":  2,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Organisation (if applicable)",
+                           "page":  2,
+                           "yPt":  273.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Local authority area(s) that you are representing (if applicable)",
+                           "page":  2,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Your main use of household projections data",
+                           "page":  2,
+                           "yPt":  303.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Email address",
+                           "page":  2,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Telephone number",
+                           "page":  2,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Thank you for taking the time to respond. A response to the consultation will be published in summer 2017 after the consultation closes.  ",
+                           "page":  2,
+                           "yPt":  364.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "1. Introduction ",
+                           "page":  2,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "In the past, household projections for England were produced and published by the Department for Communities and Local Government (DCLG). They projected the number of households in England and its local authority districts for 25 years ahead from the base year and were produced every two years. The household projections are used as part of the assessment of future housing need and demand. Local authorities also use the household projections to assess service provision and provide context for planning decisions. The most recent set are the 2014-based household projections published in July 2016. We plan to publish the next set of household projections, derived from the 2016-based subnational population projections in summer 2018. ",
+                           "page":  2,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  575.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "It has recently been agreed that the Office for National Statistics (ONS) would take over the responsibility for producing household projections from the Department for Communities and Local Government. We hope that the transfer of responsibility will further improve the consistency between the household projections and the national and subnational population projections and allow us to make some efficiencies in their production.",
+                           "page":  2,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "There are two objectives to this consultation. The first is to get your views on the changes that we propose to make to the household projections methodology following the transfer of responsibility to us. Any changes to the methodology will be included in the 2016-based household projections due for publication in summer 2018. ",
+                           "page":  2,
+                           "yPt":  680.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  740.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "The second objective is to improve our understanding of what you need from the household projections and related outputs. We hope that the results of this consultation will help us to produce household projections that are based on an improved, simplified methodology while continuing to meet the needs of our users. More information on the proposed changes to the methodology and user needs can be found in Sections 2 and 3 of this document. ",
+                           "page":  3,
+                           "yPt":  83.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Everyone is welcome to respond to this consultation. A response will be published in summer 2017 after the consultation closes. ",
+                           "page":  3,
+                           "yPt":  176.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "2. Changes to the household projections methodology ",
+                           "page":  3,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The methodology currently used to produce the household projections is published on the DCLG website and gives a detailed explanation of the methods and data sources used. The methodology is split into two stages. Stage One produces projected numbers of households based on long-term demographic trends and Stage Two produces a more detailed breakdown of household by type based on shorter demographic trends. The more detailed household projections by household type produced in Stage Two are constrained to the projected number of households calculated in Stage One. ",
+                           "page":  3,
+                           "yPt":  252.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  357.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "We would like to ask your views on three changes that we propose to make to the methodology used to produce the household projections. The changes, discussed in more detail below, are:",
+                           "page":  3,
+                           "yPt":  372.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Use of the 2011 Census definition for household reference person",
+                           "page":  3,
+                           "yPt":  414
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Use of an age only projection model",
+                           "page":  3,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Move to a one stage production approach.",
+                           "page":  3,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Use of the 2011 Census definition for household reference person",
+                           "page":  3,
+                           "yPt":  493.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "In the first stage of the methodology, Census data is used to calculate a household representative rate, which is the probability of anyone in a particular demographic group being the household reference person. To account for the use of data from earlier censuses, we use the old definition of head of household as a proxy for household reference person. ",
+                           "page":  3,
+                           "yPt":  521.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "We propose that we use the 2011 Census definition for household reference person as defined in the Census Glossary, which is identified very broadly as the oldest economically active individual. Using the standard definition of household reference person would enable the 2011 Census data to be fully incorporated into the projections model. It would also benefit users by making definitions used across government more consistent and remove an out-of-date definition from use. ",
+                           "page":  3,
+                           "yPt":  593.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Use of an age only projection model",
+                           "page":  3,
+                           "yPt":  678.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "The current household projections model breaks down the population by gender and marital status into the six categories of:",
+                           "page":  3,
+                           "yPt":  706.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  748.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Male, single, never married ",
+                           "page":  4,
+                           "yPt":  81.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Female, single and never married",
+                           "page":  4,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Male, married",
+                           "page":  4,
+                           "yPt":  112.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Female, married",
+                           "page":  4,
+                           "yPt":  128.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Male, divorced or widowed",
+                           "page":  4,
+                           "yPt":  144.4
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Female, divorced or widowed ",
+                           "page":  4,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "A household representative rate is then projected across the projection period for each of these 6 groups, within 15 quinary age groups, resulting in 90 projected household representative rates. ",
+                           "page":  4,
+                           "yPt":  189
+                       },
+                       {
+                           "index":  49,
+                           "text":  "We propose that the split of the population by gender and marital status is removed, and the household representative rates are projected for quinary age groups only. There are three reasons for this:",
+                           "page":  4,
+                           "yPt":  230.65
+                       },
+                       {
+                           "index":  50,
+                           "text":  "The split of the population by marital status was made possible by the marital status projections produced by ONS. The most recent set of marital status projections is the 2008-based set published in 2010 and there are no immediate plans to update them. Therefore, over time, they will become less reliable. ",
+                           "page":  4,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Social changes mean that marital status is likely to be less important as a driver of household formation patterns than in previous decades. ",
+                           "page":  4,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "The division of households by gender was only necessary due to the use of the old definition of head of household. If the 2011 Census definition for household reference person is used, there will be no requirement for a gender split. ",
+                           "page":  4,
+                           "yPt":  400.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Using an age only projection model would reduce the number of projected household representative rates from 90 to 15. This change would make the projections easier to understand and use and it is anticipated that very little predictive accuracy would be lost in the process.  ",
+                           "page":  4,
+                           "yPt":  458.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Move to a one stage production approach",
+                           "page":  4,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "The household projections are currently produced in two stages. Stage One uses Census data from 1971 to 2011 to project the household numbers for England, regions and local authorities. Stage Two uses Census data from 2001 and 2011 to project the number of households broken down by household type. The projections by household type produced in Stage Two are constrained to the projected household numbers produced in Stage One. ",
+                           "page":  4,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "We propose to use the Stage Two approach only. This would mean that the household representative rates are projected using only the 2001 and 2011 Censuses, by age only, using the more recent Census definition of household reference person.  ",
+                           "page":  4,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "The removal of Stage One simplifies the methodology significantly and takes away the need for compatibility of definitions with earlier censuses. The formulas used in Stage Two to produce the projected households are easy to understand and are not subject to human judgement to select appropriate weights, which is currently needed in Stage One. A one stage approach is also comparable to the methods used to produce household projections in Scotland, Wales and Northern Ireland. ",
+                           "page":  4,
+                           "yPt":  685.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "A risk in moving to a one stage approach based on data from the two previous censuses is that this shorter period used in estimating trends is less reliable in projecting future long-term trends. We will publish a research note on the evidence on whether this approach is reliable and will take account of that evidence, together with any comments from users, in deciding whether to implement this change.",
+                           "page":  5,
+                           "yPt":  125.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "3. Household  projections  and your  needs",
+                           "page":  5,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "As we take on the responsibility for household projections from the Department for Communities and Local Government, we want to ensure that we continue to meet the needs of our users. ",
+                           "page":  5,
+                           "yPt":  246.75
+                       },
+                       {
+                           "index":  61,
+                           "text":  "We would like your thoughts on our proposed outputs below.    ",
+                           "page":  5,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  62,
+                           "text":  "We intend to publish the following outputs as part of each household projections release: ",
+                           "page":  5,
+                           "yPt":  318
+                       },
+                       {
+                           "index":  63,
+                           "text":  "A Statistical Release",
+                           "page":  5,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  64,
+                           "text":  "A Quality and Methodology Information report which provides users with  information on the strengths and limitations of the output and information on how it was created ",
+                           "page":  5,
+                           "yPt":  378.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "The accompanying data tables that were published alongside the 2014-based household projections release. ",
+                           "page":  5,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "We would also welcome your views on the following:",
+                           "page":  5,
+                           "yPt":  492.75
+                       },
+                       {
+                           "index":  67,
+                           "text":  "In line with the government’s open data policy, we plan to make the household projections available in Excel (xls) and comma-separated values (csv) format. Would you like access to the data in other formats e.g. xml?",
+                           "page":  5,
+                           "yPt":  522
+                       },
+                       {
+                           "index":  68,
+                           "text":  "What other supporting information would you like to see? Would you like comparisons with previous sets of household projections?",
+                           "page":  5,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  69,
+                           "text":  "We would also like to hear any general comments you have regarding the household projections. In particular:",
+                           "page":  5,
+                           "yPt":  627.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Is there anything that is currently published which you would not want changed?",
+                           "page":  5,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  71,
+                           "text":  "How do you use the household projections?  ",
+                           "page":  5,
+                           "yPt":  684
+                       },
+                       {
+                           "index":  72,
+                           "text":  "How useful do you find this consultation process? ",
+                           "page":  5,
+                           "yPt":  699
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Although we don’t expect to take on all changes identified in this consultation in time for the release of the 2016-based household projections, your feedback will help us to determine where future resources should be focused. ",
+                           "page":  5,
+                           "yPt":  726.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "4. Confidentiality and Freedom of Information ",
+                           "page":  6,
+                           "yPt":  81.4
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "ONS does not intend to publish any individual consultation responses but we will publish a document when the consultation has closed which summarises the responses at a high level. However, information provided in response to this consultation, including personal information, may be subject to publication or release to other parties in accordance with the access to information regimes (these are primarily the Freedom of Information Act 2000 (FOIA), the Data Protection Act 1998 (DPA) and the Environmental Information Regulations 2004). This means that your comments may potentially be published. We therefore ask that you do not supply any unnecessary personal information. ",
+                           "page":  6,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "How to comment on the consultation process",
+                           "page":  6,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  79,
+                           "text":  "If you would like to make any comments about the consultation process we have followed, please contact:",
+                           "page":  6,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  330
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Simeon Bowen, Consultations Co-ordinator ",
+                           "page":  6,
+                           "yPt":  345
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Office for National Statistics",
+                           "page":  6,
+                           "yPt":  360
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Room 1.101",
+                           "page":  6,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Government Buildings",
+                           "page":  6,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Cardiff Road",
+                           "page":  6,
+                           "yPt":  405
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Newport ",
+                           "page":  6,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  87,
+                           "text":  "South Wales",
+                           "page":  6,
+                           "yPt":  435
+                       },
+                       {
+                           "index":  88,
+                           "text":  "NP10 8XG",
+                           "page":  6,
+                           "yPt":  450
+                       },
+                       {
+                           "index":  89,
+                           "text":  "5. Background information ",
+                           "page":  6,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  90,
+                           "text":  "1. The household projections methodology report provides background information on the current methodology and data sources that are used to produce the household projections. ",
+                           "page":  6,
+                           "yPt":  511.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "2.  The household projections are produced on a consistent basis across all local authorities in England. The 2014-based household projections for England published on 12 July 2016 are based on the 2014- based subnational population projections published on 26 May 2016 which are consistent at a national level with the 2014-based national population projections for England. ",
+                           "page":  6,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  92,
+                           "text":  "3.  Assumptions made about future fertility, mortality and migration at local authority level in the",
+                           "page":  6,
+                           "yPt":  617.25
+                       },
+                       {
+                           "index":  93,
+                           "text":  "2014-based subnational population projections are based upon recent observed trends from the components of change which are published with the latest mid-year population estimates. ",
+                           "page":  6,
+                           "yPt":  630
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  655.5
+                       },
+                       {
+                           "index":  95,
+                           "text":  "4. The assumptions underlying the household projections are based on demographic trends. They are not forecasts, for example, they do not attempt to predict the impact of future Government policies, changing economic circumstances or other factors that might influence household growth. The projections show the household numbers that would result if the assumptions based in previous demographic trends in the population and rates of household formation were to be realised in practice. ",
+                           "page":  6,
+                           "yPt":  667.9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  744
+                       },
+                       {
+                           "index":  97,
+                           "text":  "5. The household projections have been designed with the intention of best meeting your requirements. We welcome any comments or suggestions on these.",
+                           "page":  7,
+                           "yPt":  81.4
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  106.9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Population Statistics Research Unit",
+                           "page":  7,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Population Statistics Division",
+                           "page":  7,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "January 2017",
+                           "page":  7,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  189.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

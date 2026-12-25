@@ -1,0 +1,249 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0701-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:21Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0701-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0701-docx.docx",
+                   "sha256":  "873b62374be49e19d1f26285658ca34f4e251e706b09950ea7bfbdebac2bc0ea",
+                   "bytes":  69030
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  34,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Guidance for councils in intervention",
+                           "page":  1,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  175.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "There are a number of additional factors that should be considered during the peer challenge process in the case of councils that are subject to intervention. The following points cover those most likely to be encountered, but discussion should take place between the peer challenge sponsor, team leader and peer challenge manager as to how the peer challenge and feedback is undertaken to address the key question: ‘What will most help the council to move forward?’",
+                           "page":  1,
+                           "yPt":  189
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Improvement Board/Commissioner ",
+                           "page":  1,
+                           "yPt":  285.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "The council should consider how they wish to involve the Improvement Board/Commissioner/DfE in the peer challenge process, for example when considering the scope and any key lines of enquiry, attendance at first day meeting and/or feedback session.",
+                           "page":  1,
+                           "yPt":  313.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Managing the feedback ",
+                           "page":  1,
+                           "yPt":  382.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "While care should always be taken in preparing feedback, this is particularly important in this case. In the case of a council in intervention, it must be borne in mind that the feedback presentation and report will usually be seen by a wider group of stakeholders (e.g. the Improvement Board, Commissioner, Ofsted and the DfE) and will be used by these stakeholders to help form judgements regarding the council’s progress. There is also likely to be increased sensitivity generally around any feedback.  ",
+                           "page":  1,
+                           "yPt":  410.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  493.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "The following points apply to all peer challenges but are especially relevant in this case:",
+                           "page":  1,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  521.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Feedback must be measured and factual. Peer teams (and councils) should avoid any temptation to identify strengths unless these really are making a difference to safeguarding services – do not give praise just to give encouragement or balance number of points against areas for further consideration. Similarly, areas for consideration should only be included where these are of significance to general progress.",
+                           "page":  1,
+                           "yPt":  535.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Language used in presentations/reports should be as simple as possible to avoid any chance of misinterpretation.",
+                           "page":  1,
+                           "yPt":  618.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Points must be supported by robust evidence. In non-intervention councils, the peer team may flag up issues where there is only inconclusive evidence (while indicating as much); this should not be done in intervention cases.",
+                           "page":  1,
+                           "yPt":  646.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  716.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Feedback report",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  25,
+                           "text":  "There are specific issues to take into account when preparing the written feedback, although all the points under the general feedback are still relevant. ",
+                           "page":  2,
+                           "yPt":  100.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "There are two additional competing pressures:",
+                           "page":  2,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  155.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Councils will usually want the feedback report ready for presentation at their next improvement board. The council peer challenge sponsor and peer challenge manager should discuss this when drawing up the peer challenge timetable to ensure that this is possible, and reserve time to draft and agree the feedback letter with the team and council. Every effort should be made to try to ensure that the feedback report is available for the next improvement board meeting which may involve considerable shortening of the normal three-week timescale. If absolutely necessary – and with the peer challenge sponsor’s agreement – a draft feedback report may be made available for improvement board consideration. ",
+                           "page":  2,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "The general format of the feedback report should not change. However, for councils in intervention it may be necessary to enlarge on the bullet points made in the feedback presentation to ensure absolutely that the point can be understood by someone who was not at the feedback session. This means that feedback reports to council’s in intervention may need to be longer than with other councils (and produced in a shorter time!).",
+                           "page":  2,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  405.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "The peer challenge manager should agree the dates for quality assurance with the LGA programme manager (children’s services) and children’s safeguarding adviser well in advance, to accommodate the potentially tighter turnaround.",
+                           "page":  2,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  460.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

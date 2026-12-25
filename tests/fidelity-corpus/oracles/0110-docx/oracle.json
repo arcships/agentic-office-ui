@@ -1,0 +1,1347 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0110-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:10:21Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0110-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0110-docx.docx",
+                   "sha256":  "66edecaa0ab0d70ed85e14df77172d0c24162f588e38f62b1e308486805dd4c2",
+                   "bytes":  124394
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  217,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "SEND Assessment Teams 0-25  ",
+                           "page":  1,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\u0007Version 3.2 (June 2019)",
+                           "page":  1,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  61.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "\u0007Team 1",
+                           "page":  1,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Contact Number 01274 439405",
+                           "page":  1,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Emails:",
+                           "page":  1,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "SENDTeam1AssessRequest@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  156.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "SENDTeam1AnnualReview@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  176.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "SENDTeam1Enquiries@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  215.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007Team 2",
+                           "page":  1,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Contact Number 01274 439411",
+                           "page":  1,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Emails:",
+                           "page":  1,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "SENDTeam2AssessRequest@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  156.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "SENDTeam2AnnualReview@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  176.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "SENDTeam2Enquiries@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  95.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Mohammed Shamrez",
+                           "page":  1,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007Senior",
+                           "page":  1,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007Kashmir Rajput",
+                           "page":  1,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007Senior",
+                           "page":  1,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  235.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Janette Hartill",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007Case Worker",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u0007Dianne Vaitekaitis",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007Case Worker",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Razia Farooqi  ",
+                           "page":  1,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\u0007Business Admin",
+                           "page":  1,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u0007Donna Casey",
+                           "page":  1,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007Business Admin",
+                           "page":  1,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u0007Team 3",
+                           "page":  1,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Contact Number 01274 439521",
+                           "page":  1,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Emails:",
+                           "page":  1,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "SENDTeam3AssessRequest@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  53,
+                           "text":  "SENDTeam3AnnualReview@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  54,
+                           "text":  "SENDTeam3Enquiries@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007Team 4",
+                           "page":  1,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Contact Number 01274 439526",
+                           "page":  1,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Emails:",
+                           "page":  1,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "SENDTeam4AssessRequest@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "SENDTeam4AnnualReview@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  61,
+                           "text":  "SENDTeam4Enquiries@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007Judy Ross",
+                           "page":  1,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007Senior",
+                           "page":  1,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Nicola Doherty",
+                           "page":  1,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007Senior",
+                           "page":  1,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007Paulina Rybak",
+                           "page":  1,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Senior",
+                           "page":  1,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007Gill Benzinski",
+                           "page":  1,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007Senior",
+                           "page":  1,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  460.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u0007Diane Maren",
+                           "page":  1,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007Case Worker",
+                           "page":  1,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007Debbie Mathers",
+                           "page":  1,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007Case Worker",
+                           "page":  1,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  479.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u0007Donna Slater",
+                           "page":  1,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007Business Admin",
+                           "page":  1,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u0007John Patchett",
+                           "page":  1,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007Business Admin",
+                           "page":  1,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  518.25
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  518.65
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\u0007Team 5",
+                           "page":  1,
+                           "yPt":  549
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Contact Number 01274 439580",
+                           "page":  1,
+                           "yPt":  568.5
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Emails:",
+                           "page":  1,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  102,
+                           "text":  "SENDTeam5AssessRequest@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "SENDTeam5AnnualReview@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  626.65
+                       },
+                       {
+                           "index":  104,
+                           "text":  "SENDTeam5Enquiries@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  646.15
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  549
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007Team 6",
+                           "page":  1,
+                           "yPt":  549
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Contact Number 01274 439581",
+                           "page":  1,
+                           "yPt":  568.5
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Emails:",
+                           "page":  1,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  109,
+                           "text":  "SENDTeam6AssessRequest@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  110,
+                           "text":  "SENDTeam6AnnualReview@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  626.65
+                       },
+                       {
+                           "index":  111,
+                           "text":  "SENDTeam6Enquiries@bradford.gov.uk",
+                           "page":  1,
+                           "yPt":  646.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  546
+                       },
+                       {
+                           "index":  113,
+                           "text":  "\u0007Andy Bentley",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  114,
+                           "text":  "\u0007Senior",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u0007Brenda Monteith",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007Senior",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  666
+                       },
+                       {
+                           "index":  119,
+                           "text":  "\u0007Paula Hart",
+                           "page":  1,
+                           "yPt":  688.15
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007Case Worker",
+                           "page":  1,
+                           "yPt":  688.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  688.15
+                       },
+                       {
+                           "index":  122,
+                           "text":  "\u0007Donah Worsman",
+                           "page":  1,
+                           "yPt":  688.15
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007Case Worker",
+                           "page":  1,
+                           "yPt":  688.15
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  685.5
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u0007Joy Kelly",
+                           "page":  1,
+                           "yPt":  707.25
+                       },
+                       {
+                           "index":  126,
+                           "text":  "\u0007Business Admin",
+                           "page":  1,
+                           "yPt":  707.25
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  707.25
+                       },
+                       {
+                           "index":  128,
+                           "text":  "\u0007Lynne Robinson",
+                           "page":  1,
+                           "yPt":  707.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007EHC Plan Writer",
+                           "page":  1,
+                           "yPt":  707.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  726.75
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  726.75
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  726.75
+                       },
+                       {
+                           "index":  134,
+                           "text":  "\u0007Rachel Busfield",
+                           "page":  1,
+                           "yPt":  726.75
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\u0007Business Admin",
+                           "page":  1,
+                           "yPt":  726.75
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  724.15
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  743.25
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  743.25
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  743.25
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  743.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  743.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  743.65
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  61.15
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  74.65
+                       },
+                       {
+                           "index":  145,
+                           "text":  "\u0007Telephones",
+                           "page":  2,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  146,
+                           "text":  "\u0007Adam Smith, June Eaton",
+                           "page":  2,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  74.65
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  74.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u0007Main E-Mail Targeted",
+                           "page":  2,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u0007Phil Whaley",
+                           "page":  2,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u0007New E-Mails",
+                           "page":  2,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u0007Ben Mitchell",
+                           "page":  2,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  160,
+                           "text":  "\u0007Performance Data/Capita",
+                           "page":  2,
+                           "yPt":  136.15
+                       },
+                       {
+                           "index":  161,
+                           "text":  "\u0007Ben Mitchell",
+                           "page":  2,
+                           "yPt":  136.15
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  133.5
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  153
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u0007Business Support Manager:",
+                           "page":  2,
+                           "yPt":  169.9
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u0007Claire Willoughby",
+                           "page":  2,
+                           "yPt":  169.9
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  171,
+                           "text":  "\u0007Business Support (Targeted ARs)",
+                           "page":  2,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u0007Jayne Austin",
+                           "page":  2,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  205.9
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u0007Business Support (Targeted ARs)",
+                           "page":  2,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  177,
+                           "text":  "\u0007Douglas Reed",
+                           "page":  2,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  205.9
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  182,
+                           "text":  "\u0007Targeted Assessment Team",
+                           "page":  2,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  183,
+                           "text":  "Contact Number 01274 439460",
+                           "page":  2,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  184,
+                           "text":  "Emails:",
+                           "page":  2,
+                           "yPt":  284.65
+                       },
+                       {
+                           "index":  185,
+                           "text":  "TATeamAssessRequest@bradford.gov.uk",
+                           "page":  2,
+                           "yPt":  303.75
+                       },
+                       {
+                           "index":  186,
+                           "text":  "TATeamAnnualReview@bradford.gov.uk",
+                           "page":  2,
+                           "yPt":  323.25
+                       },
+                       {
+                           "index":  187,
+                           "text":  "TATeamEnquiries@bradford.gov.uk",
+                           "page":  2,
+                           "yPt":  342.75
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  192,
+                           "text":  "\u0007Assistant Manager",
+                           "page":  2,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  193,
+                           "text":  "\u0007Gary Saul",
+                           "page":  2,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  382.15
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  197,
+                           "text":  "\u0007Quality Assurance",
+                           "page":  2,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  198,
+                           "text":  "\u0007Charlie Lowe",
+                           "page":  2,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  202,
+                           "text":  "\u0007EHCP Writer",
+                           "page":  2,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007Rachel Graham",
+                           "page":  2,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  439.9
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007EHCP Writer",
+                           "page":  2,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007Sheila Hickerton",
+                           "page":  2,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  439.9
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  440.25
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\u0007EHCP Writer",
+                           "page":  2,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  213,
+                           "text":  "\u0007TBC",
+                           "page":  2,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  495.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

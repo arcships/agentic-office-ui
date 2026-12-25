@@ -1,0 +1,1608 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0314-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:19Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0314-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0314-docx.docx",
+                   "sha256":  "5b0bd8a8d83705116f57d8d2813c8be170bf3c92045b1946acc2b1fef02d90c7",
+                   "bytes":  45310
+               },
+    "oraclePdf":  null,
+    "pageCount":  9,
+    "paragraphCount":  259,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Operational Steering Group – 12/02/2020",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Present:",
+                           "page":  1,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  5,
+                           "text":  "\u0007Jan Buchanan (Chair)",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "\u0007JB",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Finance \u0026 Corporate Services/Glasgow Life",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Naghat Ahmed",
+                           "page":  1,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007NA",
+                           "page":  1,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007Project Manager/GCC",
+                           "page":  1,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007Angela Anderson",
+                           "page":  1,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007AA",
+                           "page":  1,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Chief Executive’s/GCC",
+                           "page":  1,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007Lynn Norwood",
+                           "page":  1,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007LN",
+                           "page":  1,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Corporate HR/GCC",
+                           "page":  1,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007Alan Taylor",
+                           "page":  1,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007AT",
+                           "page":  1,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007Corporate HR/GCC",
+                           "page":  1,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Janice Timoney",
+                           "page":  1,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007JT",
+                           "page":  1,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007Finance/GCC",
+                           "page":  1,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007Eileen Marshall",
+                           "page":  1,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007EM",
+                           "page":  1,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Neighbourhoods\u0026 Sustainability/GCC",
+                           "page":  1,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u0007Christina Heuston",
+                           "page":  1,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u0007CH",
+                           "page":  1,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007Social Work/GCC",
+                           "page":  1,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007Rhea Wolfson",
+                           "page":  1,
+                           "yPt":  257.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u0007RW",
+                           "page":  1,
+                           "yPt":  257.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u0007GMB",
+                           "page":  1,
+                           "yPt":  257.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  257.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007Geraldine Agbour",
+                           "page":  1,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007GA",
+                           "page":  1,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u0007GMB",
+                           "page":  1,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0007Brian Smith",
+                           "page":  1,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007BS",
+                           "page":  1,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u0007Mary Dawson",
+                           "page":  1,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007MD",
+                           "page":  1,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007Colette Hunter",
+                           "page":  1,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007CH",
+                           "page":  1,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007Rosie Docherty",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007RD",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007Independent Job Evaluation Technical Advisor (External)",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007Julie Emley (Notes)",
+                           "page":  1,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007JE",
+                           "page":  1,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007Corporate HR/GCC",
+                           "page":  1,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Apologies:",
+                           "page":  1,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u0007Wendy Dunsmore",
+                           "page":  1,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007WD",
+                           "page":  1,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Unite",
+                           "page":  1,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007Eddie Cassidy",
+                           "page":  1,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007EC",
+                           "page":  1,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007Unite",
+                           "page":  1,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007Andy Waddell",
+                           "page":  1,
+                           "yPt":  444
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007AW",
+                           "page":  1,
+                           "yPt":  444
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007Neighbourhoods\u0026 Sustainability/GCC",
+                           "page":  1,
+                           "yPt":  444
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  444
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007Mandy McDowall",
+                           "page":  1,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u0007MMcD",
+                           "page":  1,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u0007David McLelland",
+                           "page":  1,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007DMcL",
+                           "page":  1,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u0007Education/GCC",
+                           "page":  1,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  491.65
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  491.65
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  491.65
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  491.65
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007\fNotes",
+                           "page":  1,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Previous Note (JB)",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\tPrevious Note approved",
+                           "page":  2,
+                           "yPt":  116.25
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  130.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007Consistency Checking ",
+                           "page":  2,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "The Trade Unions advised that there are concerns with regard to consistency across the hubs. BS advised that he is aware of inconsistencies in approach with regard to quality assurance and the Job Overview Document (JOD). BS advised that he is aware of JODs being amended and asked why this would happen before going to the line manager. RD advised that a JOD shouldn’t go out to the line manager and job holder until it has been queried by the analysts and all evidence has been captured. RD highlighted that the JOD is then queried again by the line manager and job holder in order for them to identify if there is anything else that needs to be considered by the analysts.  AT acknowledged that discrepancies have occurred with regard to quality assurance across the hubs but advised that the changes are documented and fully auditable as every version of the JOD can still be seen. AT advised that a session has been organised for Friday 14th February with the Leads and RD to tackle this issue and acknowledged that job holders might feel uneasy if the document they see is not the same as from the interview.  JB advised that this issue was highlighted to her by EC and stated that she is comforted to hear that a session has been put in place to address this. ",
+                           "page":  2,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  175.5
+                       },
+                       {
+                           "index":  101,
+                           "text":  "OUTSTANDING ACTION 09/12/2019: Issue revised consistency checking document to OSG (AT). ",
+                           "page":  2,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Hubs",
+                           "page":  2,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  105,
+                           "text":  "RW stated that the analysts at the hubs are feeling frustrated that they are stuck in the hubs and advised that they feel that site visits and interview follow ups are being blocked. RD advised that verification with the line manager and job holder is the next step in the job evaluation process and therefore the analysts need to be careful with interview follow ups as the line manager needs the context of the JOD to fully understand the verification process. RD advised that ground rules need to be set for the hubs and this issue will be discussed at the session that is taking place with the lead analysts on the 14th February. AT acknowledged that the analysts might be feeling frustrated but they are identifying areas for clarification and creating a bank of questions to facilitate the verification process. ",
+                           "page":  2,
+                           "yPt":  468.75
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  483.4
+                       },
+                       {
+                           "index":  107,
+                           "text":  "RW raised a concern that management issues do not seem to be getting dealt with at the hubs and stated that it would appear that issues are coming to the Trade Unions instead as the analysts feel they have no other outlet. RW stated that concerns do not seem to be getting addressed at the hubs and consistency in approach is an issue. RW acknowledged that this is not a matter for the OSG but advised that it needs to be dealt with by management. JB advised that a separate meeting will be organised for W/c 17th February and this will be discussed there.",
+                           "page":  2,
+                           "yPt":  630
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  644.65
+                       },
+                       {
+                           "index":  109,
+                           "text":  "BS raised a concern with regard to the lack of city wide meetings for the analysts. BS stated that the job evaluation process needs to be cross hub to address the inconsistencies that are occurring. AT advised that regular hub meetings are taking place and a job evaluation management meeting has been set up to allow information to flow in and out of the hubs. AT reminded the OSG that only 3 weeks of interviews have been completed and the issues that are being raised at the OSG are live issues which are being discussed. RD stated that a meeting including all of the analysts could be counter-productive but agreed that there does need to be regular meetings and cross hub engagement to ensure everyone is all on the same page. LN advised that there isn’t currently a schedule of meetings but asked if it would be helpful to formally publish a list for the analysts. JB advised that this would be helpful. BS formally requested regular cross hub meetings for the analysts.",
+                           "page":  2,
+                           "yPt":  747
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  111,
+                           "text":  "ACTION: Organise separate meeting (JB)",
+                           "page":  3,
+                           "yPt":  248.25
+                       },
+                       {
+                           "index":  112,
+                           "text":  "ACTION: Schedule of hub meetings to be produced (AT)",
+                           "page":  3,
+                           "yPt":  262.9
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  114,
+                           "text":  "\u0007Soft Launch ",
+                           "page":  3,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  116,
+                           "text":  "RW raised a concern with regard to lessons learned from the soft launch and asked for clarification on the status of those who participated in the soft launch. RW asked if the soft launch interviews will be counted as live and asked when they would receive their JOD as they are still waiting on this. AT advised that the soft launch interviews are live but consistency checking hasn’t taken place yet for the soft launch or any of the recent interviews. AT advised that it will be a considerable amount of time before the JOD’s and posts will be revisited, however, verification will take place in this schedule. RW advised that she would like this process included in the project plan. ",
+                           "page":  3,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Work In Progress: Job Evaluation Team to work with RD to reach agreement on process and apply firstly to the soft launch.",
+                           "page":  3,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u0007Status Reports",
+                           "page":  3,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  123,
+                           "text":  "BS asked if there is an update on his request for a status report. AT advised that this has been worked on and will be issued. JB advised that this will become a standing item on the agenda. AT provided a verbal update for the OSG on the latest stats. ",
+                           "page":  3,
+                           "yPt":  527.65
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Maximum capacity for interviews over the 3 hubs is 9 per hub, totalling 27 per week",
+                           "page":  3,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  126,
+                           "text":  "As of 10th February, 46 Job holders had attended interview",
+                           "page":  3,
+                           "yPt":  600.75
+                       },
+                       {
+                           "index":  127,
+                           "text":  "So far, 10 Job holders have withdrawn from the process",
+                           "page":  3,
+                           "yPt":  616.15
+                       },
+                       {
+                           "index":  128,
+                           "text":  "So far, 13 Job holders have rescheduled ",
+                           "page":  3,
+                           "yPt":  631.5
+                       },
+                       {
+                           "index":  129,
+                           "text":  "111 employees have been scheduled to attend interviews up until the 26th March",
+                           "page":  3,
+                           "yPt":  646.9
+                       },
+                       {
+                           "index":  130,
+                           "text":  "Obtaining the required nomination numbers for the Support for Learning has been problematic",
+                           "page":  3,
+                           "yPt":  661.9
+                       },
+                       {
+                           "index":  131,
+                           "text":  "Trade Union nominations still required as more service positions have been seen at this point than Trade Union",
+                           "page":  3,
+                           "yPt":  677.25
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  707.25
+                       },
+                       {
+                           "index":  133,
+                           "text":  "ACTION: Status reports to be supplied and reviewed at the OSG (AT)",
+                           "page":  3,
+                           "yPt":  737.25
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u0007Cohort 2 (AT)",
+                           "page":  4,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  102
+                       },
+                       {
+                           "index":  138,
+                           "text":  "AT talked through the paper",
+                           "page":  4,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  140,
+                           "text":  "AT advised that he is looking for the OSG to approve the list of positions for cohort 2, however, advised that the positions identified could be amended if need be. AT advised that the next steps would be for management and the Trade Unions to identify the variations and start the process of identifying nominations. AT advised that cohort 2 would commence at the end of April but briefings would need to start at the end of March. ",
+                           "page":  4,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  142,
+                           "text":  "RW raised a concern with regard to the high volume of jobs included for cohort 2 and advised that this could raise continuity issues for the analysts and would need to see how this schedule would work in a plan. AT advised that note taking will be crucial for the analysts to maintain continuity and highlighted that as the volumes drop off, the number of interviews will drop. AT stated that as a result of this, cohort 3 will include more jobs. AT advised that the schedule will be over a 13 week period and although the co-ordination of this will be more complex it shouldn’t impact the hubs. BS asked RD how many jobs would be recommended for the next cohort. RD advised that the analysts need to evaluate jobs across all services at all levels and advised that the numbers in cohort 2 seem better than cohort 1, there needs to be more than one job in a service for consistency checking. RD advised that cross hub discussions will be required and hub processes will need to be addressed to ensure that each hub operates in the same way. ",
+                           "page":  4,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  144,
+                           "text":  "RW stated that there is a need for the exact number of interviews that will be required and asked how the variations are being covered off. AT advised that the numbers for cohort 1 had been communicated but the services still need to provide the variations for the nominations provided. AT advised that the numbers for cohort 2 will depend on the variations.  RW advised that the numbers for cohort 1 had not been received. AT advised that he would send this on.  BS requested the headcount for cohort 2 positions. ",
+                           "page":  4,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  146,
+                           "text":  "BS advised that it might be worthwhile moving the Escorts to another cohort as they are often also Support for Learning Workers and were included in cohort 1.",
+                           "page":  4,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  585.4
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  614.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  629.25
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  643.9
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  658.5
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  673.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  688.15
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  702.75
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  717.4
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  732
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  746.65
+                       },
+                       {
+                           "index":  158,
+                           "text":  "BS asked if there will be focus on prioritising the order of nominations coming through as it might be difficult to get the numbers for all of the positions across in one go. AT asked BS how long it will take to get the nominations across. BS advised that it would take approx. 6 weeks. RW advised that the Trade Unions need to brief their members first in order to establish volunteers. LN asked if there is an opportunity to do briefings jointly (job evaluation team \u0026 Trade Unions) as everyone is trying to achieve the same goal and it would help with resources. The Trade Unions advised that this would not be possible. RD advised the Trade Unions that what they are doing at the OSG is joint, as per the SJC, and it is the best way to go through the process for their members. RD offered support to the Trade Unions to help them with their briefing message.",
+                           "page":  5,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  160,
+                           "text":  "AT asked if the Trade Unions would find it helpful to work with just the management nominations and used the example that the majority of Operative 1 roles will predominantly be union members. The Trade Unions advised that the current agreed split of nominations between management and Trade Unions cannot be changed. ",
+                           "page":  5,
+                           "yPt":  248.25
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  262.9
+                       },
+                       {
+                           "index":  162,
+                           "text":  "BS stated that funding for implementation needs to be confirmed. JB \u0026 RD advised that this is not a topic for the OSG as pay \u0026 grading is separate and does not impact on what we are doing now. JT asked BS if the separation between job evaluation and pay \u0026 grading is being communicated by the Trade Unions to their members. BS advised that it is. ",
+                           "page":  5,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  164,
+                           "text":  "RW advised that GMB cannot support moving to cohort 2 as they feel that there are issues that are not being addressed from the soft launch and this cohort. JB suggested that issues raised could be discussed at the separate meeting and suggested that preparation should start on the detail supplied for cohort 2. LN suggested an agreement in principle for cohort 2. The Trade Unions advised that there is no barrier to planning and preparation but invites should not start. ",
+                           "page":  5,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  424.15
+                       },
+                       {
+                           "index":  166,
+                           "text":  "ACTION: Issue cohort 1 recommended interviews \u0026 headcount for cohort 2 (AT)",
+                           "page":  5,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  167,
+                           "text":  "ACTION: Justification for larger cohort – Technical note (RD)",
+                           "page":  5,
+                           "yPt":  526.5
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  541.15
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  555.75
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  570.4
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  643.5
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  658.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  673.15
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  687.75
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  702.4
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  717
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  731.65
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  746.25
+                       },
+                       {
+                           "index":  183,
+                           "text":  "\u0007Questionnaires",
+                           "page":  5,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  185,
+                           "text":  "CH stated that the timescales to complete the questionnaire are an issue. CH advised that there are members who have been upset and have withdrawn from the process because of the timescales. CH stated that the timescales are unrealistic and advised that there have been occasions where management have expected the questionnaire to be completed in an hour. AT advised that it is the role of the line manager to support the employee and it is not acceptable for job holders to be stressed. AT acknowledged that the questionnaire is a big undertaking and advised that job holders should always have a 2 week turnaround to complete it, the link to the questionnaire is also included in the invite letter in case job holders want to familiarise themselves with it earlier. JB re-iterated this and advised that the questionnaire will take as long as is required to complete it. JT stated that she was concerned by what CH had highlighted as managers should not be putting pressure on staff. JT advised that line managers within finance have been advised that work needs to be realigned to accommodate the requirements of job evaluation. JT \u0026 JB advised that if there are specific instances where the process is falling down they need to be raised at the OSG so that they can be addressed. ",
+                           "page":  6,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u0007Travelling Expenses (AT)",
+                           "page":  6,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  190,
+                           "text":  "AT talked through paper ",
+                           "page":  6,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  192,
+                           "text":  "JT asked for confirmation that the petty cash is only being used for the project and out at the hubs. AT confirmed that this was correct. ",
+                           "page":  6,
+                           "yPt":  395.25
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  194,
+                           "text":  "OSG agreed the travelling expenses arrangements",
+                           "page":  6,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  468.75
+                       },
+                       {
+                           "index":  197,
+                           "text":  "\u0007Project Plan (NA)",
+                           "page":  6,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  483.4
+                       },
+                       {
+                           "index":  199,
+                           "text":  "NA advised the following in relation to the project plan",
+                           "page":  6,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  201,
+                           "text":  "High level project plan that captures the last 6 months ",
+                           "page":  6,
+                           "yPt":  527.25
+                       },
+                       {
+                           "index":  202,
+                           "text":  "Focus on the go live date for interviews",
+                           "page":  6,
+                           "yPt":  541.9
+                       },
+                       {
+                           "index":  203,
+                           "text":  "Status reports will provide more detail ",
+                           "page":  6,
+                           "yPt":  557.25
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  572.65
+                       },
+                       {
+                           "index":  205,
+                           "text":  "RW stated that the project plan is crucial and advised that not enough time is being spent on this. RW stated that the plan does not reflect the project accurately and advised that there is a need to know how this project is going to happen as the plan does not take in to account key stages of the past, current and future elements of the project. RW stated that the issues with the project plan timelines need to be addressed now as there are areas within the process that are missing and not getting talked about e.g. the matching process.  JT agreed that re-baselining and a fuller plan is required. RW requested a revised project plan for review at the next OSG.  JT advised that it would be helpful to see key comms activities within the project plan. AA Advised that this could be integrated in with the project milestones. ",
+                           "page":  6,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  602.65
+                       },
+                       {
+                           "index":  207,
+                           "text":  "RW raised concerns with regard to the timelines in the plan and advised that they are not realistic. BS re-iterated this and advised that there is also a need to be realistic about the resources required to deliver the project. JB stated that we are only 3 weeks in to the project and there is a need to monitor progress in order to be able to fully understand the impact on timescales. LN agreed with JB and advised that there is a need to be confident on how the project will be delivered, and when, before decisions can be made on the timetable. ",
+                           "page":  6,
+                           "yPt":  748.9
+                       },
+                       {
+                           "index":  208,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  209,
+                           "text":  "RD asked if an overview plan would be helpful to understand all of the stages of project. The OSG agreed that this would be helpful. RD also proposed a separate planning meeting for OSG members.",
+                           "page":  7,
+                           "yPt":  174.75
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  211,
+                           "text":  "RD advised that there is still a large amount of work that has not been completed for Glasgow and stated that the project is under resourced from a project management perspective. RD advised that support would help from someone who has been through this before and there is an offer of help available. JB advised RD that resourcing is not a matter for the OSG. RD advised that she would like this formally raised as an issue. JB noted this for discussion with LN. RD stated that this issue cannot wait another 6 weeks until the next OSG and needs to be addressed.",
+                           "page":  7,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  248.25
+                       },
+                       {
+                           "index":  213,
+                           "text":  "ACTION: Revised project Plan to be presented at the next OSG (NA)",
+                           "page":  7,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  214,
+                           "text":  "ACTION: Overview Plan to be provided to OSG (RD)",
+                           "page":  7,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  394.5
+                       },
+                       {
+                           "index":  217,
+                           "text":  "\u0007Risk Register (NA)",
+                           "page":  7,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  219,
+                           "text":  "JT suggested that an issues log may be needed in addition to the risk register. JB agreed",
+                           "page":  7,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  221,
+                           "text":  "ACTION: Consideration to be given with regard to how OSG issues are recorded (NA)",
+                           "page":  7,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\u0007Communications (AA)",
+                           "page":  7,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  225,
+                           "text":  "Managers’ briefing published in January ",
+                           "page":  7,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  527.25
+                       },
+                       {
+                           "index":  227,
+                           "text":  "RW stated that messages should be tested with staff first to see if they understand what is being communicated to them and highlighted that FAQ’s had been sent in by GMB that they haven’t received a response to. AT confirmed that the FAQ’s had been received and are currently being reviewed.  RW highlighted that there is a need to ensure that everything that is being communicated is accurate and asked for anything that will be made public to be reviewed by RD first. RW also asked if planned communications could be circulated round for information in advance of being published to the OSG after being reviewed by RD. AT advised that it would be reasonable for RD to review communications before publication. ",
+                           "page":  7,
+                           "yPt":  542.65
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  557.25
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  703.9
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  718.5
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  733.15
+                       },
+                       {
+                           "index":  233,
+                           "text":  "BS highlighted that there might be a connection with the message in the briefings and the number of cancellations. BS stated that job holders might be pulling out when it is re-iterated to them that the process is voluntary. BS advised that the Trade Unions are trying to reassure job holders that they are not accountable for the outcomes of Job Evaluation. AA advised that she is concerned that people don’t feel confident enough to continue through the process and advised that the briefing will be looked in to.  JB advised that there is a need to revise the communications to ensure the message is getting out there to staff. JB advised that OSG minutes and status updates will be published on the job evaluation website. ",
+                           "page":  7,
+                           "yPt":  747.75
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  235,
+                           "text":  "RW raised a concern that key information is not getting to front line managers and that answers to staff questions are being sought through the Trade Unions instead which shouldn’t be happening. AA advised that there is a process in place for front line managers but this will be looked at.  AT advised that line managers play a key role in the next steps of the job evaluation process and need to understand what is expected of them. RW advised that there is not enough information available on the service arrangements in place to allow job holders to attend interviews. RW stated that although a common sense approach should be applied it is not happening across all of the services and advised that there have been specific issues with DRS. RW advised that Neighbourhoods \u0026 Sustainability provided a plan and communicated how the process will work for job holders which was helpful. RW advised that the issues with DRS have been raised at an operational and strategic level but have not been resolved. JB advised that all job holders should be paid as part of the working day and this issue will be raised with DRS. ",
+                           "page":  8,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  237,
+                           "text":  "AT advised that the accepted position list for the benchmark jobs will be published on the job evaluation website to allow staff to see if their jobs match in to a benchmark position. ",
+                           "page":  8,
+                           "yPt":  424.15
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  240,
+                           "text":  "ACTION: Job holder Interview arrangement agreements to be clarified with DRS. (JB \u0026 LN)",
+                           "page":  8,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  241,
+                           "text":  "ACTION: Managers Q \u0026 A to be prepared. (AA)",
+                           "page":  8,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  242,
+                           "text":  "ACTION: Briefing content to be reviewed (AA \u0026 RD)",
+                           "page":  8,
+                           "yPt":  541.15
+                       },
+                       {
+                           "index":  243,
+                           "text":  "ACTION: OSG minutes, status reports \u0026 accepted position list to be published online (AT)",
+                           "page":  8,
+                           "yPt":  555.75
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  570.4
+                       },
+                       {
+                           "index":  245,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u0007Gauge +",
+                           "page":  8,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  248,
+                           "text":  "RW advised that the inconsistencies between Gauge + and Gauge need to be addressed. RW advised that Gauge + is different to Gauge due to the issues with the help boxes. RD advised that this has been acknowledged by the SJC technical group and RD is attending meetings to scope this out, any outcomes that are highlighted from this will need to be implemented for Glasgow. RD advised that the front screen on Gauge + is different to the SJC specification and although this is not fundamental it should match the standard specification. RD advised that AT is dealing with Pilat and any issues will be dealt with through the user group. ",
+                           "page":  8,
+                           "yPt":  615
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  629.65
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  747
+                       },
+                       {
+                           "index":  251,
+                           "text":  "\u0007OSG Meeting Schedule (JB)",
+                           "page":  8,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  253,
+                           "text":  "Meeting timetable updated for 2020",
+                           "page":  9,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  254,
+                           "text":  "6 weekly schedule ",
+                           "page":  9,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  255,
+                           "text":  "Next meeting either 31st March or 1st April ",
+                           "page":  9,
+                           "yPt":  117
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  132.4
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  147.4
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  162.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

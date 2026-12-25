@@ -1,0 +1,687 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0065-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:49Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0065-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0065-docx.docx",
+                   "sha256":  "4c63ccf19e59f6e4df3101a91090be754f3bb58c4be5eea050f823a4e54e0647",
+                   "bytes":  26515
+               },
+    "oraclePdf":  null,
+    "pageCount":  5,
+    "paragraphCount":  107,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "12372/13 and 12372/13 ADD s 1-2 ",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "COM(2013) 497 Final  ",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "EXPLANATORY MEMORANDUM ON EUROPEAN UNION DOCUMENT ",
+                           "page":  1,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Proposal for a decision of the European Parliament and of the Council on the participation of the Union in a European Metrology Programme for Innovation and Research jointly undertaken by several Member States  ",
+                           "page":  1,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Submitted by Department for Business, Innovation and Skills on  July 2013 ",
+                           "page":  1,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "SUBJECT MATTER ",
+                           "page":  1,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "1.\tThis document proposes the participation by the European Union along with several Member States in the European Metrology Programme for Innovation and Research (EMPIR). (Metrology is the science of Measurement.) EMPIR’s aim is to further develop the integrated European metrology research system which has been created through the current European Metrology Research Programme (EMRP); and provide metrology solutions and measurement technologies which support innovation and industrial competitiveness and help to tackle societal challenges such as health, environment and energy, including supporting policy development and implementation. ",
+                           "page":  1,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "2.\tReliable, traceable measurement is essential to almost all aspects of life. It underpins trade and regulation and is a vital enabler to the undertaking of scientific research. Measurement is necessary to demonstrate advances in manufacturing technology but also new areas of innovation can be opened up by developments in measurement capability. Given its importance as a public good, all developed economies support a national measurement infrastructure.",
+                           "page":  1,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "3.\tEMRP was established, under Article 185 of the Treaty on the Functioning of the European Union (TFEU), as a joint initiative involving 22 Member States. It co-funds a programme of collaborative research with projects consisting of consortia of scientists and engineers, primarily from national measurement institutes, but also involving academia and industrial partners. The interim evaluation indicates that strong integration has been achieved with 50% of dedicated national funding for metrology research in Europe now being jointly programmed. This has reduced fragmentation, avoided unnecessary duplication and helped achieve critical mass by concentrating resources on key areas. EMRP projects deliver European measurement solutions for major societal challenges and provide common European inputs into standards and regulations. ",
+                           "page":  1,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  665.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "4.\tThe successor programme, EMPIR, will build on this success to strongly contribute to achieving the objectives of Horizon 2020. This will be achieved by increasing the emphasis on support for innovation, increasing the number of Member States participating, to 27, and widening the ability of academic and industrial researchers to participate. ",
+                           "page":  1,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "SCRUTINY HISTORY ",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  23,
+                           "text":  "5.\tBIS submitted an EM on Council document no. 17933/11 on 20 December 2011 relating to “Proposal for a Regulation of the European Parliament and the Council establishing Horizon 2020 - The Framework Programme for Research and Innovation (2014-2020)”. The Commons European Scrutiny Committee considered it politically important and cleared it (Report 3, Session 13/14. The House of Lords Select Committee on the European Union cleared it (POS 19/06/2013, Session 13/14). ",
+                           "page":  2,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "MINISTERIAL RESPONSIBILITY ",
+                           "page":  2,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "6.\tThe Secretary of State for Business, Innovation and Skills has primary responsibility on innovation, research and industry matters.",
+                           "page":  2,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  279.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "INTEREST OF THE DEVOLVED ADMINISTRATIONS ",
+                           "page":  2,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "7.\tThe UK’s policy is a reserved matter under the UK’s devolution settlements but the devolved administrations have an interest and have been consulted in the preparation of this EM.",
+                           "page":  2,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  376.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  389.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "LEGAL AND PROCEDURAL ISSUES ",
+                           "page":  2,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "8.\tThe proposal for EMPIR is based on Article 185 of the TFEU, concerning the participation of the European Union in research and development programmes undertaken by several Member States, and is in scope of that Article.  It is subject to the Ordinary Legislative Procedure with qualified majority voting in the Council.  ",
+                           "page":  2,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  39,
+                           "text":  "9.\tThere is no impact on UK law as the proposal simply allows the Union to participate in joint research programmes with Member States. ",
+                           "page":  2,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  527.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "FUNDAMENTAL RIGHTS ANALYSIS",
+                           "page":  2,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "10.\tNo fundamental rights issues arise in relation to this Proposal.",
+                           "page":  2,
+                           "yPt":  570.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  45,
+                           "text":  "APPLICATION TO THE EUROPEAN ECONOMIC AREA ",
+                           "page":  2,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "11.\tEEA countries and associated countries can participate within the Horizon 2020 Programme.",
+                           "page":  2,
+                           "yPt":  627.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  655.15
+                       },
+                       {
+                           "index":  49,
+                           "text":  "SUBSIDIARITY ",
+                           "page":  2,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  682.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "12.\tThe Government considers that the principle of subsidiarity is adequately reflected in the Proposal. It acknowledges the added value resulting from partial scientific and financial integration of national programmes with topic selection voluntarily agreed by an elected committee of participants.",
+                           "page":  2,
+                           "yPt":  696.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  751.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "POLICY IMPLICATIONS ",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "13.\tThe Government recognises that metrology research is a significant contributor to innovation across a very wide range of sectors of the economy and can support work to address a number of societal challenges, such as healthcare, energy and the environment. Because of the need for measurement in so many aspects of life, and the need for international equivalence of measurements, metrology is an area of research which is well suited to international collaborations in order to optimise use of resources.  As a result the UK was one of the principal drivers in supporting the development of the EMRP, and is second only to Germany in terms of the level of participation in it. ",
+                           "page":  3,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "14.\tThe UK funding for EMRP is provided through the National Measurement System (NMS) Programmes operated by the National Measurement Office (NMO), an Executive Agency of the Department for Business, Innovation and Skills. The subject areas and “Grand Challenges” covered by the EMRP programme are closely aligned with the priorities of the NMS Programmes which are set out in a strategy document published in 2011 following public consultation in 2009. ",
+                           "page":  3,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "15.\tThe Commission’s evaluation of the Programme is positive, finding that the programme is well managed and that it has achieved a high degree of integration of national programmes in terms of science, finance and management. Overall on average 50% of European national metrology research funding is now integrated through EMRP. The Evaluation Panel identified two areas for improvement in achieving the overall aims of the Programme. The first was to increase the participation beyond National Metrology Institutes of industrial, and more particularly academic, partners. The second issue was the degree to which the Programme supports the development of metrology capability in those countries with less developed National Metrology Institutes.",
+                           "page":  3,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  61,
+                           "text":  "16.\tThe NMO and the UK’s national measurement institute the National Physical Laboratory (NPL) have been actively involved in shaping the development of the follow on programme, EMPIR, which is being proposed by the Commission. NPL is represented on the committee which will oversee the Programme and is also responsible, under contract, for much of its administration. The proposed EMPIR has addressed both of the EMRP evaluation panel’s recommendations for improvement. The proposed programme also has a greater emphasis on taking scientific developments in metrology through to innovative applications. This will be relevant in providing increased support to the sectors covered in the UK’s industrial strategy.",
+                           "page":  3,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  63,
+                           "text":  "CONSULTATION ",
+                           "page":  3,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  637.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "17.\tThe Commission received 624 responses to an online public consultation carried out in 2012 on a future European Metrology Research Programme. 28 % of these came from individuals and 72 % came from organisations. The latter were mainly research organisations (32 %) and businesses 16 %, of which 69 % SMEs. There was almost unanimous agreement (97 %) on the importance of metrology research for addressing grand challenges; for the European economy and industrial competitiveness; and for European policies, standardisation and regulatory work. ",
+                           "page":  3,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  762
+                       },
+                       {
+                           "index":  68,
+                           "text":  "IMPACT ASSESSMENT ",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "18.\tThe Commission has carried out an Impact Assessment, which is provided as an addendum to the Proposal. The assessment compares the level of investment in metrology in a number of countries both in Europe, the US and Asia. It concludes that taking into account the level of investment and metrology’s role in promoting scientific excellence and industrial competitiveness, a single Member State or even a group of countries acting together could not compete in the global context.  Public intervention at EU level is therefore necessary to integrate diverse national research programmes, achieve the critical mass of investment required and to increase the cost-effectiveness and impact of European activities in this field.\t",
+                           "page":  4,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "19.\tThe Impact Assessment notes a key finding of the interim evaluation panel for of the EMRP, i.e. ‘The Panel had a common view that the Article 185 is an almost perfect instrument for joint programming within the metrology community due to the long-term national funding commitments, the relatively homogenous national structures and the pre-existing networking frameworks.’   It concluded that the proposed European Metrology Programme for Research and Innovation (EMPIR) could build on the success of the EMRP. The improvement from EMRP to EMPIR would result from a stronger focus on innovation and industrial uptake, new support for standardisation and dedicated capacity building. In order to support participating states with less developed metrology systems and allow them to close the gap with more established metrology systems links to other funding sources, such as structural funds were needed.",
+                           "page":  4,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "FINANCIAL IMPLICATIONS ",
+                           "page":  4,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "20.\tThe Government is supportive of the EMPIR proposal, but remains committed to the position that in the MFF negotiation nothing is agreed until everything is agreed, and will not agree to this decision before the overall MFF regulation is formally finalised.",
+                           "page":  4,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  78,
+                           "text":  "21.\tThe Commission currently propose a total value for the Programme of €600M (£514.32M). (Exchange rate £1 = 1.1666 Euro 1 Euro = £0.8572) Of this €300M (£257.16M) will be the Union’s financial contribution, including EFTA appropriations. This total is subject to final agreement on the Horizon 2020 budget, which is itself dependent on the Multi-annual Funding Framework. The maximum ",
+                           "page":  4,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  582.75
+                       },
+                       {
+                           "index":  80,
+                           "text":  "22.\tThe Union funding will be drawn from the following challenges and themes within Horizon 2020.  ",
+                           "page":  4,
+                           "yPt":  596.25
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Leadership in nanotechnologies, advanced materials, biotechnology and advanced manufacturing and processing; ",
+                           "page":  4,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Leadership in information and communications technology ",
+                           "page":  4,
+                           "yPt":  652.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Improving lifelong health and wellbeing ",
+                           "page":  4,
+                           "yPt":  667.15
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Improving food security, developing sustainable agriculture, marine and maritime research and the bio-economy ",
+                           "page":  4,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Making the transition to a reliable, sustainable and competitive energy system  ",
+                           "page":  4,
+                           "yPt":  709.9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Achieving a European transport system that is resource-efficient, environmentally friendly, safe and seamless  ",
+                           "page":  4,
+                           "yPt":  724.5
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Achieving a resource-efficient and climate change resilient economy and a sustainable supply of raw materials  ",
+                           "page":  4,
+                           "yPt":  753
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  89,
+                           "text":  "23.\tA matching figure of up to €300M (£257.16M) will be provided by the participating Member States. The exact distribution of this is dependent on competitive bids but based on experience from EMRP and the relative size of national metrology research budgets, the UK share of this is likely to be 14-23%, i.e. £36-60 M. Subject to future Spending Reviews, this funding would primarily be expected to come from within the BIS National Measurement System Programmes, although there is the possibility for universities to bid into some projects using their own funds or research council grants.",
+                           "page":  5,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "TIMETABLE ",
+                           "page":  5,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "24.\tNegotiations on the Proposal are likely to begin in September with final approval expected by the summer of 2014. ",
+                           "page":  5,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  375.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Rt Hon David Willetts ",
+                           "page":  5,
+                           "yPt":  389.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Minister of State for Universities and Science ",
+                           "page":  5,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Department for Business, Innovation and Skills",
+                           "page":  5,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  444.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

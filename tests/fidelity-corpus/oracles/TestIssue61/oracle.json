@@ -1,0 +1,255 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "TestIssue61",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:55:53Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "TestIssue61.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/TestIssue61.docx",
+                   "sha256":  "2ed27c9cfe720f46d3a29ccec138f32562cd2a899be3244b561f922791ad7da4",
+                   "bytes":  2463
+               },
+    "oraclePdf":  null,
+    "pageCount":  8,
+    "paragraphCount":  22,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "等线",
+                          "sizePt":  11,
+                          "paragraphs":  21
+                      },
+                      {
+                          "family":  "等线",
+                          "sizePt":  36,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "114 學年度春季班國際學生招生簡章",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  192,
+                           "fontName":  "等线",
+                           "fontSizePt":  36
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\f",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  304.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  3,
+                           "text":  "第一章 介紹與大綱\t2",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  4,
+                           "text":  "1.1 背景與研究動機\t3",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  97.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  5,
+                           "text":  "1.1.1 技術定義\t5",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  122.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  6,
+                           "text":  "1.2 專案目標\t6",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  147.75,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  7,
+                           "text":  "第二章 系統設計\t7",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  172.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  8,
+                           "text":  "2.1 系統架構\t8",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  198.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  223.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  10,
+                           "text":  "第一章 介紹與大綱",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  248.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\f",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  274.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  12,
+                           "text":  "1.1 背景與研究動機",
+                           "page":  3,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\f",
+                           "page":  3,
+                           "xPt":  90,
+                           "yPt":  97.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  14,
+                           "text":  "這是一個普通段落的內容，不會出現在導覽窗格中。",
+                           "page":  4,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\f",
+                           "page":  4,
+                           "xPt":  90,
+                           "yPt":  97.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  16,
+                           "text":  "1.1.1 技術定義",
+                           "page":  5,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\f",
+                           "page":  5,
+                           "xPt":  90,
+                           "yPt":  97.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  18,
+                           "text":  "1.2 專案目標",
+                           "page":  6,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\f",
+                           "page":  6,
+                           "xPt":  90,
+                           "yPt":  97.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  20,
+                           "text":  "第二章 系統設計",
+                           "page":  7,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\f",
+                           "page":  7,
+                           "xPt":  90,
+                           "yPt":  97.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  22,
+                           "text":  "2.1 系統架構",
+                           "page":  8,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,549 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0122-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:10Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0122-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0122-docx.docx",
+                   "sha256":  "0c7aca0e06df0b4158dd5bb5200eab8d70d0500e282181a0b611ca13676eed04",
+                   "bytes":  50466
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  84,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Privacy Notice for Phoenix @ Pause Southampton",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Why do we collect and use this information? ",
+                           "page":  1,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  7,
+                           "text":  "In order to carry out this function, Southampton City Council processes personal data about the following types of people:",
+                           "page":  1,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Phoenix @ Pause Customers / Clients\t",
+                           "page":  1,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  210.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  224.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "We hold this personal data securely and use it to:  ",
+                           "page":  1,
+                           "yPt":  238.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  252.4
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Provide a bespoke support service to customers accessing the Phoenix @ Pause service.",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Measure the effectiveness of the Phoenix with Pause programme in the city",
+                           "page":  1,
+                           "yPt":  294.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Complete statutory returns, such as to the Department of Education (DfE)",
+                           "page":  1,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Unless stated, we are the data controller for your personal data, and the following sections provide detail about the information we process, and explains what allows us to do this (the lawful basis), who we may share it with, and how long we keep it for (the retention period).",
+                           "page":  1,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u000bThe categories of information that we collect, hold, and share",
+                           "page":  1,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "As a local authority, we only process data that is necessary for us to carry out our statutory functions. To carry out our duties in respect of Phoenix at Pause in Southampton programme the type of information we process is as follows: \u000b",
+                           "page":  1,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Personal Data",
+                           "page":  1,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  502.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  516.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Case file information",
+                           "page":  1,
+                           "yPt":  530.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Contact Details (Name, address, telephone number, etc.) ",
+                           "page":  1,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Employment details",
+                           "page":  1,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Health information",
+                           "page":  1,
+                           "yPt":  574.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Housing needs",
+                           "page":  1,
+                           "yPt":  589.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "NHS Number",
+                           "page":  1,
+                           "yPt":  603.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "NI Number",
+                           "page":  1,
+                           "yPt":  618.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Relevant Contact (eg Next of Kin / Carer) ",
+                           "page":  1,
+                           "yPt":  633
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Summary of your needs ",
+                           "page":  1,
+                           "yPt":  647.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Record of your progress through the Phoenix @ Pause Southampton programme",
+                           "page":  1,
+                           "yPt":  662.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  690.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Special categories (or sensitive personal data) ",
+                           "page":  1,
+                           "yPt":  704.25
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  718.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Physical or Mental Health",
+                           "page":  1,
+                           "yPt":  732
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Racial or Ethnic Origin",
+                           "page":  1,
+                           "yPt":  746.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  41,
+                           "text":  "The lawful basis on which we use this information ",
+                           "page":  2,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "The use of your personal data is compliant with the following conditions of the General Data Protection Regulation (GDPR) and the Data Protection Act 2018 (DPA2018):",
+                           "page":  2,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Article 6(1)(e) of the GDPR – It is necessary for us to process your information so we can carry out our official functions or public tasks.",
+                           "page":  2,
+                           "yPt":  182.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  211.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Article 9(2)(h) of the GDPR – It is necessary for us to process your personal data so we can provide social care, and maintain our social care systems and records.",
+                           "page":  2,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u000bDetails of our statutory powers and duties can be found on the Local Government Association’s website: https://standards.esd.org.uk/?uri=list%2FpowersAndDuties",
+                           "page":  2,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  309.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Under this lawful basis, we do not require your consent to process this information but we are required, through this privacy notice, to ensure that you are fully informed of why we are collecting this information and what we will do with it. \u000b\u000b",
+                           "page":  2,
+                           "yPt":  323.25
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Storing and Securing Data ",
+                           "page":  2,
+                           "yPt":  392.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "The information provided to us for Phoenix @ Pause service.",
+                           "page":  2,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  55,
+                           "text":  "will be held in the following format:",
+                           "page":  2,
+                           "yPt":  433.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  447.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Digital",
+                           "page":  2,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  489.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "The information provided to us will be held in accordance with the Council’s Retention Schedule, and then it will be securely destroyed.",
+                           "page":  2,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  531
+                       },
+                       {
+                           "index":  62,
+                           "text":  "For information held for the purposes of Phoenix @ Pause Southampton service,",
+                           "page":  2,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "your personal data will be held for the following period:",
+                           "page":  2,
+                           "yPt":  558.75
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "8 years from the date of the last entry.",
+                           "page":  2,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  600.75
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  614.65
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Who do we share information with? ",
+                           "page":  2,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  70,
+                           "text":  "We may share your personal information with external organisations, such as the Police, to prevent and detect crime, however, this would only occur when the law allows us to do so.",
+                           "page":  2,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "We may have to share your information with other teams and departments in the Council, in order to fulfil this, and other statutory duties, and to deliver a sufficient level of service, in the public interest, as a local authority. ",
+                           "page":  2,
+                           "yPt":  711.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  752.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "For the purposes of Phoenix @ Pause Southampton, we will routinely have to share some your data with the following types of organisations:",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Commissioned Providers",
+                           "page":  3,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Healthcare Providers",
+                           "page":  3,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Police",
+                           "page":  3,
+                           "yPt":  156.4
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Probation Services",
+                           "page":  3,
+                           "yPt":  171
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Voluntary and Charitable Organisations",
+                           "page":  3,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  214.15
+                       },
+                       {
+                           "index":  84,
+                           "text":  "25.8.2020",
+                           "page":  3,
+                           "yPt":  228
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

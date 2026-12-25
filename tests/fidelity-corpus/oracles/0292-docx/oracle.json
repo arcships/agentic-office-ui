@@ -1,0 +1,1227 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0292-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:47Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0292-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0292-docx.docx",
+                   "sha256":  "7a3057b187a353080a4798279a4841dea4361bce332d64c53dd61d0d107a8595",
+                   "bytes":  36118
+               },
+    "oraclePdf":  null,
+    "pageCount":  5,
+    "paragraphCount":  197,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Operational Steering Group 13/08/2019",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Present:",
+                           "page":  1,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "\u0007Jan Buchanan (Chair)",
+                           "page":  1,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "\u0007JB",
+                           "page":  1,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Finance \u0026 Corporate Services/Glasgow Life",
+                           "page":  1,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Naghat Ahmed",
+                           "page":  1,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007NA",
+                           "page":  1,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007Project Manager/GCC",
+                           "page":  1,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007Lynn Norwood",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007LN",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Corporate HR/GCC",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007Alan Taylor",
+                           "page":  1,
+                           "yPt":  167.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007AT",
+                           "page":  1,
+                           "yPt":  167.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Corporate HR/GCC",
+                           "page":  1,
+                           "yPt":  167.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  167.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007Julia McCreadie",
+                           "page":  1,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007JMc",
+                           "page":  1,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007Development \u0026 Regeneration Services/GCC",
+                           "page":  1,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007David McLelland",
+                           "page":  1,
+                           "yPt":  195
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007DMcL",
+                           "page":  1,
+                           "yPt":  195
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007Education/GCC",
+                           "page":  1,
+                           "yPt":  195
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  195
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007Janice Timoney",
+                           "page":  1,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007JT",
+                           "page":  1,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Finance/GCC",
+                           "page":  1,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u0007Andy Waddell",
+                           "page":  1,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u0007AW",
+                           "page":  1,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007Neighbourhoods \u0026 Sustainability/GCC",
+                           "page":  1,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007Rhea Wolfson",
+                           "page":  1,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u0007RW",
+                           "page":  1,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u0007GMB",
+                           "page":  1,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007Geraldine Agbour",
+                           "page":  1,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007GA",
+                           "page":  1,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u0007GMB",
+                           "page":  1,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0007Brian Smith",
+                           "page":  1,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007BS",
+                           "page":  1,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u0007Mary Dawson",
+                           "page":  1,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007MD",
+                           "page":  1,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007Jean Kilpatrick",
+                           "page":  1,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007JK",
+                           "page":  1,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007Unison",
+                           "page":  1,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007Wendy Dunsmore",
+                           "page":  1,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007WD",
+                           "page":  1,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007Unite",
+                           "page":  1,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007Eddie Cassidy",
+                           "page":  1,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007EC",
+                           "page":  1,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007Unite",
+                           "page":  1,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u0007Julie Emley (Notes)",
+                           "page":  1,
+                           "yPt":  332.25
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007JE",
+                           "page":  1,
+                           "yPt":  332.25
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007Corporate HR/GCC",
+                           "page":  1,
+                           "yPt":  332.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  332.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  346.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Apologies:",
+                           "page":  1,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007Rosie Docherty",
+                           "page":  1,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007RD",
+                           "page":  1,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007Independent Job Evaluation Technical Advisor (External)",
+                           "page":  1,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  408.4
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Notes",
+                           "page":  1,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007Previous Note",
+                           "page":  1,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  81,
+                           "text":  "JB started the meeting with an introduction and welcomed the attendees. The first item for discussion was the previous note. ",
+                           "page":  1,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Lessons Learned Letter 28/07/19",
+                           "page":  1,
+                           "yPt":  521.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  537
+                       },
+                       {
+                           "index":  85,
+                           "text":  "BS advised that a response is required. LN advised that Robert Anderson is just back this week from annual leave and that this is being reviewed as a Council matter by Robert and Carole Forrest. LN stated that she would still like the OSG to run in parallel with this matter. BS advised that nothing can be agreed until this is dealt with. ",
+                           "page":  1,
+                           "yPt":  550.15
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Travel Expenses \u0026 Employee Arrangements",
+                           "page":  1,
+                           "yPt":  626.65
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  642
+                       },
+                       {
+                           "index":  89,
+                           "text":  "RW asked for an update on travel expenses. LN advised that she is looking to formalise baselines and that there might be an opportunity for local arrangements in conjunction with the conditions of service arrangements. LN made a commitment that additional costs to employees will be reimbursed in line with our terms and conditions.  RW advised that the conditions of service doesn’t cover the specialist and specific arrangements for this project and that guidelines will be required. RW highlighted that the guidance would also need to cover extra time if interviews run on, lifts to interviews, transportation in Council vehicles, etc. LN advised that this guidance will be produced and will incorporate time off for questionnaires, this will be submitted back to the OSG for approval. BS highlighted concerns about how the services will approach this from a resourcing perspective as they will also need to factor in internal training, annual leave, sickness and Trade Union duties in addition to running the services. BS questioned the budget being used to cover this. LN advised that the services will need to manage this operationally. ",
+                           "page":  1,
+                           "yPt":  655.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  149.65
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Recruitment",
+                           "page":  2,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  93,
+                           "text":  "LN talked through the vacancies update paper and advised the following:  ",
+                           "page":  2,
+                           "yPt":  195
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Vacant Lead Analyst post: This vacancy is currently being supported by mentors and the consultant and will be filled when there is a requirement for this",
+                           "page":  2,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Senior Job Analyst post: The remaining part time position at Anniesland will not be filled.",
+                           "page":  2,
+                           "yPt":  249.4
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Vacant Job Analyst posts: 2 positions for Anniesland will be advertised internally at first and then externally if required. ",
+                           "page":  2,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  290.65
+                       },
+                       {
+                           "index":  99,
+                           "text":  "EC objected to the Senior Job Analyst not being filled by another union nomination as this is not what was agreed with regard to the allocation in the CAC report that was approved. LN advised that the objection has been noted. ",
+                           "page":  2,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  344.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357.75
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Analyst Team Issues",
+                           "page":  2,
+                           "yPt":  372
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  387.4
+                       },
+                       {
+                           "index":  105,
+                           "text":  "AT supplied the following update on the team:",
+                           "page":  2,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  416.25
+                       },
+                       {
+                           "index":  107,
+                           "text":  "About one month ago the team felt ready to get started but realised once they started the mock evaluations that there were some gaps in their knowledge. ",
+                           "page":  2,
+                           "yPt":  429.75
+                       },
+                       {
+                           "index":  108,
+                           "text":  "The training has now been more focused and they have completed around 23 out of the 25 sample jobs. ",
+                           "page":  2,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  109,
+                           "text":  "The team are at different stages and are nervous about the next stage but they are ready to go live. ",
+                           "page":  2,
+                           "yPt":  484.5
+                       },
+                       {
+                           "index":  110,
+                           "text":  "The go live will be supported by the mentors",
+                           "page":  2,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  526.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "RW agreed with what has been put in place from a training perspective but highlighted the following concerns: ",
+                           "page":  2,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  566.25
+                       },
+                       {
+                           "index":  114,
+                           "text":  "Note taking raised as a training gap",
+                           "page":  2,
+                           "yPt":  579.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Organisational Charts not available to the team",
+                           "page":  2,
+                           "yPt":  593.65
+                       },
+                       {
+                           "index":  116,
+                           "text":  "Interview preparation processes not in place",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Consistency checking process not in place",
+                           "page":  2,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Concerns over the hub sites",
+                           "page":  2,
+                           "yPt":  636
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  649.9
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  663.4
+                       },
+                       {
+                           "index":  121,
+                           "text":  "AT supplied the following updates: ",
+                           "page":  2,
+                           "yPt":  676.9
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  690
+                       },
+                       {
+                           "index":  123,
+                           "text":  "Note taking: Job Analysts will be the note takers and this has been made clear. All of the analysts have received the same training at the same level and should now know what to focus on. Templates for this have now been provided and there have been demonstrations from the more experienced analysts within the team. The team are now just refining the skills that are already there. ",
+                           "page":  2,
+                           "yPt":  703.5
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  99.4
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Organisation charts: The Analysts are not at the stage where they require organisation charts. LN advised that the HR Managers have been made aware that organisation charts are a requirement and the Support Advisors have been provided with Visio so that they can assist with this task. The linear organisation charts will go hand in hand with the agreed jobs prior to evaluations commencing. ",
+                           "page":  3,
+                           "yPt":  112.5
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  179.65
+                       },
+                       {
+                           "index":  127,
+                           "text":  "Interview preparation process: The Analysts will be evaluating 3 days per week with 2 days for preparation. This hasn’t been flagged up before as a requirement and will be discussed with the team. ",
+                           "page":  3,
+                           "yPt":  193.15
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  129,
+                           "text":  "Consistency checking: This is happening now as part of the training and will be an ongoing part of the process. The team will gain more exposure to this by repetition. Issues with consistency are currently being flagged to the mentors to allow for more focussed training. BS advised that a guidance note for consistency checking is required on a hub by hub basis and for across all of the sites.",
+                           "page":  3,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  332.65
+                       },
+                       {
+                           "index":  131,
+                           "text":  "BS raised concerns about the team moving to 6 interviews per week and advised that he was flagging this as a workload issue as other Council’s haven’t done as many in a week. LN advised that this figure has been built in to accommodate drop off rates. LN advised that this number can be reviewed as we move forward to ensure there are no workload issues. The Chair committed to continuous review of this. ",
+                           "page":  3,
+                           "yPt":  345.4
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  412.5
+                       },
+                       {
+                           "index":  133,
+                           "text":  "EC stated that the Job Evaluation team are concerned that this project will fall in to the same traps as WPBR. The Chair advised that there is a commitment from the group to do this right. ",
+                           "page":  3,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  452.65
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u0007Accommodation Update (AT)",
+                           "page":  3,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  138,
+                           "text":  "Govan: Ready",
+                           "page":  3,
+                           "yPt":  496.5
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Bridgeton (Eastgate): Temporary space is currently being utilised and we are looking for permanent space within this location. ",
+                           "page":  3,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Anniesland: 3 spaces have now been converted for interviews and the desks with equipment are ready. MFD still to be delivered and frosting has been organised for the windows. ",
+                           "page":  3,
+                           "yPt":  544.15
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  591
+                       },
+                       {
+                           "index":  142,
+                           "text":  "BS advised that there will be a requirement for a union Health \u0026 Safety visit to the sites to assess them. AT advised that he will pick this up with Harry Blackwood. ",
+                           "page":  3,
+                           "yPt":  606.4
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\u0007Benchmarking Selection",
+                           "page":  3,
+                           "yPt":  637.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  653.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "LN presented the Benchmarking paper. ",
+                           "page":  3,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  682.5
+                       },
+                       {
+                           "index":  148,
+                           "text":  "CSG/Neighbourhoods \u0026 Sustainability: This group have now been added to the Benchmarking paper. The groupings are based on the grade details held within SAP as they are not on WPBR grades. ",
+                           "page":  3,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  736.5
+                       },
+                       {
+                           "index":  150,
+                           "text":  "CGI: BS queried the CGI WPBR linked employees. LN advised that this still needs to be looked at.   ",
+                           "page":  3,
+                           "yPt":  749.65
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  152,
+                           "text":  "Glasgow Life: BS advised that there are no benchmarks for Glasgow Life at Grades 11 or 12. LN noted this for review at a later stage. WD \u0026 EC raised concerns over how partnership agreements are being captured within Glasgow Life as they have concerns over the number of agreements that are in place without any visibility of them. AT advised that consistency checking should help with this. EC reiterated that unless partnership agreements are disclosed we won’t know about them. ",
+                           "page":  4,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  154,
+                           "text":  "City Property: Employee numbers to be checked.",
+                           "page":  4,
+                           "yPt":  179.65
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  193.15
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  206.65
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u0007Selection Criteria",
+                           "page":  4,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  249.4
+                       },
+                       {
+                           "index":  161,
+                           "text":  "RW advised that the preferred option would be a system of volunteering based on the SJC criteria, allowing access to a larger pool of employees. RW clarified that the definition of a volunteer would be self-identification. LN advised that she was concerned about how this would work due to the staffing numbers. DMcL advised that there would also need to be criteria for not being selected if volunteering. RW advised that there is a need to narrow down the benchmarks by location, etc. before reaching out for volunteers. The group suggested a view of what has been done by other local authorities. ",
+                           "page":  4,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  163,
+                           "text":  "BS highlighted that protected characteristics need to be included and advised that an EQIA should be carried out before go live. LN advised that there might be an opportunity to link in with some of the equality networks for this. ",
+                           "page":  4,
+                           "yPt":  388.9
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  435
+                       },
+                       {
+                           "index":  165,
+                           "text":  "The chair agreed to organise another OSG specifically on selection criteria so that Rosie Docherty can attend to discuss. ",
+                           "page":  4,
+                           "yPt":  450.75
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\u0007Communications",
+                           "page":  4,
+                           "yPt":  495.75
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  511.15
+                       },
+                       {
+                           "index":  170,
+                           "text":  "BS advised that the Unions cannot agree to sign off from the OSG for the all staff communication. BS reiterated that should come from the Leader of the Council. LN advised that this proposal has been rejected. ",
+                           "page":  4,
+                           "yPt":  526.5
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  495.75
+                       },
+                       {
+                           "index":  174,
+                           "text":  "\u0007Briefing session programme",
+                           "page":  4,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  616.5
+                       },
+                       {
+                           "index":  176,
+                           "text":  "LN tabled a 4 week programme to provide the group with a flavour of the cycle will work. RW advised that the Analysts need to have time to review the questionnaire as part of the schedule. LN advised that this has been factored in. ",
+                           "page":  4,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  678.4
+                       },
+                       {
+                           "index":  178,
+                           "text":  "BS requested a copy of the schedule without specific dates so that this can be circulated. LN advised that this will be sent out to the group. ",
+                           "page":  4,
+                           "yPt":  693.75
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  724.5
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  740.25
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  182,
+                           "text":  "\u0007Project plan (NA)",
+                           "page":  5,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  184,
+                           "text":  "The go live date of the 26th August 2019 was not approved.",
+                           "page":  5,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  186,
+                           "text":  "\u0007Next Steps",
+                           "page":  5,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  134.65
+                       },
+                       {
+                           "index":  188,
+                           "text":  "Briefing Presentation",
+                           "page":  5,
+                           "yPt":  150
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  190,
+                           "text":  "AT talked through the proposed briefing presentation for employees, line managers and trade union representatives as part of the interview process. BS recommended the addition of delivering equality and some wording changes to the software text. AT advised that he will make the recommended changes. ",
+                           "page":  5,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  242.65
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Local Guidance",
+                           "page":  5,
+                           "yPt":  258.4
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  273.75
+                       },
+                       {
+                           "index":  194,
+                           "text":  "At advised that the team have had limited exposure to this so far but are now gathering information on topics and developing them between now \u0026 go live. This will come back to the group for approval. ",
+                           "page":  5,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  351.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -88,6 +88,7 @@
         v-model:is-dark="isDark"
         v-model:show-tracked-changes="showTrackedChanges"
         v-model:show-comments="showComments"
+        :revision-display="revisionDisplayOverride"
         style="height: 78vh;"
         @update:view-mode="viewMode = $event"
         @load-start="onViewerLoadStart"
@@ -178,6 +179,8 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, shallowRef } from "vue"
+import { useRoute } from "vue-router"
+import type { DocxRevisionDisplay } from "@arcships/docx-core"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 import {
   bundledDocxWasmUrl,
@@ -230,6 +233,19 @@ const allowMainThreadFallback = ref(false)
 const mainThreadFallbackMaxBytes = ref(0)
 const showTrackedChanges = ref(true)
 const showComments = ref(true)
+
+// Test hook: `?revisionDisplay=inline|balloons|none` pins the review display so a
+// capture can measure one mode at a time. Without it the viewer keeps its own
+// default (balloons), which moves deleted content out of the text flow.
+const REVISION_DISPLAYS: readonly DocxRevisionDisplay[] = ["inline", "balloons", "none"]
+const route = useRoute()
+const revisionDisplayOverride = computed<DocxRevisionDisplay | null>(() => {
+  const raw = route.query.revisionDisplay
+  const value = Array.isArray(raw) ? raw[0] : raw
+  return typeof value === "string" && (REVISION_DISPLAYS as readonly string[]).includes(value)
+    ? (value as DocxRevisionDisplay)
+    : null
+})
 const showToolbar = ref(true)
 const showUpload = ref(true)
 const showDownload = ref(true)

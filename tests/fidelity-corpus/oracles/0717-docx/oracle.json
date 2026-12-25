@@ -1,0 +1,3748 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0717-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:02:02Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0717-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0717-docx.docx",
+                   "sha256":  "110ab8334a2bec63a9c4eddbacc22fea583acadf91a0e7789dcac96495e2c48a",
+                   "bytes":  581210
+               },
+    "oraclePdf":  null,
+    "pageCount":  21,
+    "paragraphCount":  529,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  89.85,
+                         "bottomMarginPt":  98.85,
+                         "leftMarginPt":  70.9,
+                         "rightMarginPt":  73.45
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  229.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Atebion Newydd ar gyfer Natura 2000 yng Nghymru",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  262.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  317.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "New Solutions for Natura 2000 in Wales",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  344.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Rhaglen Natura 2000 LIFE yng Nghymru  / LIFE Natura 2000 Programme for Wales ",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  427.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Adroddiad 4 / Report 4  ",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Dulliau a Threfniadau Rheoli Newydd Arfaethedig ",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Potential New Management Approaches and Mechanisms ",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  533.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  583.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  619.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  693.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "LIFE N2K Wales: LIFE11 NAT/UK/385",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  709.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Supported by LIFE, a financial instrument of the European Community",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  720.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  300.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  324
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  453
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  510.4
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  522
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Published by:",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  533.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Natural Resources Wales",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Cambria House",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  556.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "29 Newport Road",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Cardiff",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  47,
+                           "text":  "CF24 0TP",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  591
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  602.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "0300 065 3000 (Mon-Fri, 8am - 6pm)",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "enquiries@naturalresourceswales.gov.uk",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  637.15
+                       },
+                       {
+                           "index":  52,
+                           "text":  "www.naturalresourceswales.gov.uk ",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  648.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  660
+                       },
+                       {
+                           "index":  54,
+                           "text":  "© Natural Resources Wales",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  671.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  682.9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "All rights reserved. This document may be reproduced with prior permission of",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  694.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Natural Resources Wales",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  706.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  717.4
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  70.9,
+                           "yPt":  729
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Contents",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Executive Summary\t4",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Introduction\t5",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "1.1.\tLIFE Natura 2000 Programme\t5",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "1.2.\tNatura 2000 in Wales\t5",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "1.3.\tDefinitions\t6",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  223.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "1.4.\tMethods\t6",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  242.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "1.5.\tCaveats\t6",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  70,
+                           "text":  "2.\tNew Mechanisms and Approaches\t8",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "2.1.\tTypes of New Mechanisms and Approaches\t9",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  298.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "2.1.1.\tManagement or Funding Mechanisms\t10",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  317.25
+                       },
+                       {
+                           "index":  73,
+                           "text":  "2.2.\tDominant Themes\t10",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  74,
+                           "text":  "3.\tConclusions\t12",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  354.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Appendix A: New Mechanism Case Studies\t13",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Appendix B: Methods Used in Study\t18",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Associated Inventories",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  452.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Inventory 1: Inventory of new mechanisms and approaches\t                                 ",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\f",
+                           "page":  3,
+                           "xPt":  70.9,
+                           "yPt":  480.4
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Crynodeb Gweithredol",
+                           "page":  4,
+                           "xPt":  70.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Mae safleoedd, rhywogaethau a chynefinoedd Natura 2000 yng Nghymru’n elwa o amrywiaeth o fesurau rheoli ac adfer.  Fodd bynnag, er gwaethaf hynny, mae dau draean yn dal mewn cyflwr anffafriol ac mae pwysau presennol a bygythiadau a allai godi yn amharu ar y rhan fwyaf. Dibynnir ar amrywiaeth gymharol gul o drefniadau rheoli wrth gynnal gwaith gwella ac, er bod y rhain yn gallu bod effeithiol iawn ac yn cael eu defnyddio’n aml, mae ganddyn nhw eu cyfyngiadau ac mae prinder arian cyhoeddus yn gallu eu llesteirio. ",
+                           "page":  4,
+                           "xPt":  70.9,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Felly, mae rheswm da dros ystyried defnyddio amrywiaeth ehangach o ddulliau ac atebion ar safleoedd Natura 2000 i ymateb yn well i’r heriau sy’n wynebu Natura 2000 yng Nghymru. Gan ddefnyddio gwybodaeth gan randdeiliaid arbenigol ac adolygu llenyddiaeth, nododd yr astudiaeth hon 89 o drefniadau newydd, posibl, rhai ohonynt sydd eisoes ar gael yng Nghymru ond heb eu defnydddio\u0027n eang, ac eraill sy\u0027n cael eu defnyddio neu\u0027n cael eu profi yn rhywle arall yn y DU, Ewrop a\u0027r byd.  ",
+                           "page":  4,
+                           "xPt":  70.9,
+                           "yPt":  228.75
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Nodwyd amrywiaeth eang o drefniadau a dulliau newydd, y rhan fwyaf yn disgyn i’r categorïau canlynol:",
+                           "page":  4,
+                           "xPt":  70.9,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "ffurfiau newydd o ddeddfwriaeth a rheoliadau",
+                           "page":  4,
+                           "xPt":  88.5,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  88,
+                           "text":  "ffynonellau ariannol, grantiau, buddsoddiadau neu gynlluniau rhyddhad treth newydd",
+                           "page":  4,
+                           "xPt":  88.5,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  89,
+                           "text":  "cyfuno ar anghenion Natura 2000 mewn strategaethau, cynlluniau a pholisïau presennol",
+                           "page":  4,
+                           "xPt":  88.5,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  90,
+                           "text":  "cynlluniau rheoli manylach ynghylch rhai materion penodol ",
+                           "page":  4,
+                           "xPt":  88.5,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  91,
+                           "text":  "targedu mentrau addysg ",
+                           "page":  4,
+                           "xPt":  88.5,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "cynlluniau achredu marchnata a chynnyrch",
+                           "page":  4,
+                           "xPt":  88.5,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  93,
+                           "text":  "mentrau talu ymwelwyr yn ȏl ",
+                           "page":  4,
+                           "xPt":  88.5,
+                           "yPt":  461.65
+                       },
+                       {
+                           "index":  94,
+                           "text":  "cynlluniau i ganiatáu codi tâl am wasanaethau ecosystemau",
+                           "page":  4,
+                           "xPt":  88.5,
+                           "yPt":  475.5
+                       },
+                       {
+                           "index":  95,
+                           "text":  "cyfraniadau gan ddatblygwr",
+                           "page":  4,
+                           "xPt":  88.5,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  70.9,
+                           "yPt":  502.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Roedd llawer o’r trefniadau newydd oedd yn cael eu hystyried yn mynd y tu hwnt i fesurau cadwraeth bioamrywiaeth traddodiadol a rheoli a rheoleiddio syml, yn ystyried a ddylid defnyddio cymhelliant neu reoli ar sail contract ac a fyddai’n bosibl cysylltu a chreu synergedd rhwng rheoli Natura 2000 a chyrraedd nodau amgylcheddol, cymdeithasol ac economaidd eraill. Roedd cryfhau partneriaethau gyda rhanddeiliaid lleol, cymunedau, busnesau ac ymwelwyr er budd pawb yn neges oedd yn treiddio trwyddi draw.",
+                           "page":  4,
+                           "xPt":  70.9,
+                           "yPt":  516.75
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Cynhaliwyd yr astudiaeth yn 2013 gan Raglen Natura 2000 LIFE yng Nghymru, sydd wedi’i sefydlu ar y cyd gan Cyfoeth Naturiol Cymru a LIFE+ yr Undeb Ewropeaidd.",
+                           "page":  4,
+                           "xPt":  70.9,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\fExecutive Summary",
+                           "page":  4,
+                           "xPt":  70.9,
+                           "yPt":  664.9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Natura 2000  sites, species and habitats in Wales benefit from a range of management and restoration measures, however, despite this, two thirds are still in unfavourable condition and most are adversely affected by current pressures and potential threats. A fairly narrow range of well-used management mechanisms are relied upon to deliver improvements and whilst these can be very effective, they do have limitations and are constrained by the size of public budgets. ",
+                           "page":  5,
+                           "xPt":  70.9,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Therefore, there is good reason to explore a wider range of approaches and solutions which may be used on Natura 2000 sites to better address the challenges facing Natura 2000 in Wales. Using data from expert stakeholders and a literature review, this study identified and appraised 89 potential new mechanisms, some which are already available in Wales but not widely used, and others which are in operation or being trialled elsewhere in the UK, Europe and the world.  ",
+                           "page":  5,
+                           "xPt":  70.9,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "A wide range of new mechanisms and approaches were identified, the majority of which fell into the following categories:",
+                           "page":  5,
+                           "xPt":  70.9,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "new forms of legislation and regulation",
+                           "page":  5,
+                           "xPt":  88.5,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  104,
+                           "text":  "new funds, grants, investments or tax relief schemes",
+                           "page":  5,
+                           "xPt":  88.5,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  105,
+                           "text":  "better integration of  the needs of Natura 2000 into existing strategies, plans and policies",
+                           "page":  5,
+                           "xPt":  88.5,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  106,
+                           "text":  "more detailed, issue-specific management plans ",
+                           "page":  5,
+                           "xPt":  88.5,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  107,
+                           "text":  "targeted education initiatives",
+                           "page":  5,
+                           "xPt":  88.5,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  108,
+                           "text":  "marketing and produce accreditation schemes",
+                           "page":  5,
+                           "xPt":  88.5,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  109,
+                           "text":  "visitor payback initiatives ",
+                           "page":  5,
+                           "xPt":  88.5,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "schemes to allow payment for ecosystem services",
+                           "page":  5,
+                           "xPt":  88.5,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  111,
+                           "text":  "developer contributions",
+                           "page":  5,
+                           "xPt":  88.5,
+                           "yPt":  461.65
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  70.9,
+                           "yPt":  475.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Many potential new mechanisms went beyond traditional biodiversity conservation measures and simple regulation and control, to consider the use of incentive or contract based management and the possibilities of making links and synergies between Natura 2000 management and the delivery of other environmental, social and economic goals. The reinforcement of partnerships with local stakeholders, communities, businesses and visitors to achieve mutual benefits appeared as cross-cutting message.",
+                           "page":  5,
+                           "xPt":  70.9,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  114,
+                           "text":  "The study was carried out in 2013 by the LIFE Natura 2000 Programme for Wales, which is co-funded by Natural Resources Wales and EU LIFE+.",
+                           "page":  5,
+                           "xPt":  70.9,
+                           "yPt":  597.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  70.9,
+                           "yPt":  637.5
+                       },
+                       {
+                           "index":  116,
+                           "text":  " \fIntroduction",
+                           "page":  5,
+                           "xPt":  70.9,
+                           "yPt":  663.4
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Whilst Natura 2000 (N2K) sites, species and habitats in Wales benefit from a range of management and restoration activities delivered by farmers, landowners, and the public, private and voluntary sectors, they still face many challenges. Around two thirds of species and habitat features are in unfavourable condition and 98% are currently adversely affected by one or more issues (pressures).\u0002",
+                           "page":  6,
+                           "xPt":  70.9,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  118,
+                           "text":  "At the same time, there is a tendency to rely on a fairly narrow set of familiar management mechanisms to deliver improvements.\u0002 Whilst these may be effective in some cases, they do have limitations and are constrained by the size of public budgets. Furthermore the rate of progress towards favourable condition is relatively slow.",
+                           "page":  6,
+                           "xPt":  70.9,
+                           "yPt":  201.4
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Therefore, in order to begin the process of exploring and introducing new approaches and solutions to better address the challenges facing Special Areas of Conservation and Special Protection areas in Wales, the LIFE Natura 2000 Programme carried out this study in 2013. The study sought to identify and appraise a range of potential new mechanisms, some which are already available in Wales but not widely used, and others which are in operation or being trialled elsewhere in the UK, Europe and the world.  ",
+                           "page":  6,
+                           "xPt":  70.9,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  70.9,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  121,
+                           "text":  "LIFE Natura 2000 Programme",
+                           "page":  6,
+                           "xPt":  124.9,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  122,
+                           "text":  "The LIFE Natura 2000 Programme for Wales is developing a strategic forward plan to manage and restore Natura 2000 species, habitats and sites in Wales. Working with stakeholders it will determine the key challenges facing these European protected sites, and identify the actions required, priorities, costs and funding opportunities to address them. ",
+                           "page":  6,
+                           "xPt":  70.9,
+                           "yPt":  432.75
+                       },
+                       {
+                           "index":  123,
+                           "text":  "The Programme is run by Natural Resources Wales and funded by the European Union scheme LIFE+ Nature. For full details see Natura 2000 in Wales: Facts and Figures report\u0002.",
+                           "page":  6,
+                           "xPt":  70.9,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  70.9,
+                           "yPt":  567
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Natura 2000 in Wales ",
+                           "page":  7,
+                           "xPt":  124.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  126,
+                           "text":  "There are 122 designated Natura 2000 habitat and species features on the 92 Special Areas of Conservation and 20 Special Protection Areas in Wales. These are described in full in Natura 2000 in Wales: Facts and Figures report\u0002.",
+                           "page":  7,
+                           "xPt":  70.9,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  127,
+                           "text":  "Definitions",
+                           "page":  7,
+                           "xPt":  124.9,
+                           "yPt":  171.4
+                       },
+                       {
+                           "index":  128,
+                           "text":  "A ‘mechanism’ as defined for the purposes of this study is a legislative, regulatory or policy instrument which enables organisations to implement management changes on a Natura 200 site to deliver conservation management. For example, agri-environment scheme, direct management or Shoreline Management Plans. Natural Resources Wales conservation officers responsible for Natura 2000 sites routinely log actions required to address issues and risks in the Natural Resources Wales Actions Database. In each case an appropriate mechanism is selected as a means of delivering the action. ",
+                           "page":  7,
+                           "xPt":  70.9,
+                           "yPt":  199.5
+                       },
+                       {
+                           "index":  129,
+                           "text":  "A ‘new’ mechanism was defined as any new management or funding mechanism or approach which is not available or widely used in Wales. ",
+                           "page":  7,
+                           "xPt":  70.9,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  70.9,
+                           "yPt":  361.5
+                       },
+                       {
+                           "index":  131,
+                           "text":  "Methods",
+                           "page":  7,
+                           "xPt":  124.9,
+                           "yPt":  375.4
+                       },
+                       {
+                           "index":  132,
+                           "text":  "The data was obtained from three principle sources:",
+                           "page":  7,
+                           "xPt":  70.9,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Contributions from 76 stakeholders at three workshops held in September 2013. Stakeholders represented organisations with an interest in Natura 2000, including conservation practitioners and specialists, users and regulators. Collectively they represented a wide range of experience and expertise. ",
+                           "page":  7,
+                           "xPt":  85.15,
+                           "yPt":  429
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Literature search to identify mechanisms used or trialled in Wales, the UK, Europe or further afield, to address similar conservation issues. ",
+                           "page":  7,
+                           "xPt":  85.15,
+                           "yPt":  491.25
+                       },
+                       {
+                           "index":  135,
+                           "text":  "The findings were compiled into Inventory 1: New Mechanisms and Approaches for Natura 2000. ",
+                           "page":  7,
+                           "xPt":  70.9,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "For full details for the methods used see Appendix B. ",
+                           "page":  7,
+                           "xPt":  70.9,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  70.9,
+                           "yPt":  597
+                       },
+                       {
+                           "index":  138,
+                           "text":  "Caveats",
+                           "page":  7,
+                           "xPt":  124.9,
+                           "yPt":  610.9
+                       },
+                       {
+                           "index":  139,
+                           "text":  "The workshop data provides a qualitative overview of new mechanisms based on the experience, knowledge and professional expertise of those attending. It should not be considered as fully representative, comprehensive research. Likewise the literature review sought to identify key examples of new mechanisms, but is in no way exhaustive.  ",
+                           "page":  7,
+                           "xPt":  70.9,
+                           "yPt":  639
+                       },
+                       {
+                           "index":  140,
+                           "text":  "The objective of the study was to present new ideas for consideration by site managers, policy makers and other decision makers. The new mechanisms listed in Inventory 1 and in this report are solely a record of the findings and do not represent the opinion or recommendation of Natural Resources Wales or the LIFE Natura 2000 Programme. ",
+                           "page":  8,
+                           "xPt":  70.9,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  141,
+                           "text":  "In practice, some mechanisms listed may not be appropriate for implementation across the Natura 2000 site series in Wales and indeed may have negative impacts in some cases. A more thorough analysis of suitability, benefits and impacts would be needed before introducing any new mechanism.   ",
+                           "page":  8,
+                           "xPt":  70.9,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  142,
+                           "text":  "NB. The inventory includes notes on the benefits and constraints, however, these are not included for every mechanism, only for those for which this subject was discussed in the workshops or identified during the literature review. ",
+                           "page":  8,
+                           "xPt":  70.9,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  70.9,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\fNew Mechanisms and Approaches",
+                           "page":  8,
+                           "xPt":  70.9,
+                           "yPt":  345
+                       },
+                       {
+                           "index":  145,
+                           "text":  "The findings from the workshops and the literature search were drawn together to produce an inventory of new mechanisms and approaches which can be found in Inventory 1. Similar new mechanisms or approaches were classified into broad subject categories, These are shown below:",
+                           "page":  9,
+                           "xPt":  70.9,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Mechanism / Approach Category",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  147,
+                           "text":  "Description",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  223.15
+                       },
+                       {
+                           "index":  148,
+                           "text":  "No of different new mechanisms/ approaches",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "No of times mechanism/approach cited",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Legislation \u0026 regulation",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  152,
+                           "text":  "Use of legislation \u0026 regulation to control activities",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  153,
+                           "text":  "19",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  154,
+                           "text":  "25",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  156,
+                           "text":  "Funds, grants,  investments \u0026 tax relief",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  157,
+                           "text":  "Financial means of contributing to the support of N2K conservation",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  158,
+                           "text":  "11",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  159,
+                           "text":  "22",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  161,
+                           "text":  "Integration",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  162,
+                           "text":  "Integrate N2K needs into existing strategies and action plans, and into the Welsh, national and international policy and planning",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  163,
+                           "text":  "4",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  164,
+                           "text":  "21",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  166,
+                           "text":  "Targeted Education",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  167,
+                           "text":  "Education and awareness raising of N2K sites and issues affecting them",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  168,
+                           "text":  "5",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  169,
+                           "text":  "15",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  171,
+                           "text":  "Payback schemes \u0026 donations",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  172,
+                           "text":  "Funding streams for management through tourism and voluntary contributions",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  173,
+                           "text":  "4",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  174,
+                           "text":  "15",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  176,
+                           "text":  "Management plans",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  177,
+                           "text":  "The review and production of management plans",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  178,
+                           "text":  "8",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  179,
+                           "text":  "13",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  181,
+                           "text":  "Partnerships",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  182,
+                           "text":  "The development and promotion of partnerships working",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  183,
+                           "text":  "4",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  184,
+                           "text":  "13",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Marketing of produce and accreditation",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  187,
+                           "text":  "Marketing of products from N2K sites",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  188,
+                           "text":  "6",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  189,
+                           "text":  "12",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  191,
+                           "text":  "Payment for ecosystem services",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Schemes to allow payment to be made by the public, companies, utilities to those responsible for managing sites providing eco-services",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  193,
+                           "text":  "5",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  194,
+                           "text":  "12",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Advice \u0026 support",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  197,
+                           "text":  "Providing practical solutions via advice and support to overcome barriers to management",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  198,
+                           "text":  "4",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  199,
+                           "text":  "8",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Development",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  202,
+                           "text":  "The better provision of infrastructure and the raising of funds for N2K management from developers",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  203,
+                           "text":  "4",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  204,
+                           "text":  "7",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  206,
+                           "text":  "Business \u0026 enterprise",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  516.4
+                       },
+                       {
+                           "index":  207,
+                           "text":  "Businesses delivering conservation benefit",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  516.4
+                       },
+                       {
+                           "index":  208,
+                           "text":  "4",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  516.4
+                       },
+                       {
+                           "index":  209,
+                           "text":  "6",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  516.4
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  516.4
+                       },
+                       {
+                           "index":  211,
+                           "text":  "Land purchase",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  212,
+                           "text":  "Targeted land purchase by conservation bodies",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  213,
+                           "text":  "2",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  214,
+                           "text":  "6",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  216,
+                           "text":  "Community/user engagement",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  217,
+                           "text":  "Engagement with the community and volunteering on N2K sites",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  218,
+                           "text":  "3",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  219,
+                           "text":  "5",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  221,
+                           "text":  "Information gathering",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  222,
+                           "text":  "Holistic and targeted information gathering",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  223,
+                           "text":  "2",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  224,
+                           "text":  "5",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  226,
+                           "text":  "Spatial approach",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  227,
+                           "text":  "Strategic landscape approach to management ",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  228,
+                           "text":  "3",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  229,
+                           "text":  "4",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  231,
+                           "text":  "Technology",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  232,
+                           "text":  "Support the development of technological solutions to N2K management problems",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  233,
+                           "text":  "1",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  234,
+                           "text":  "3",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  236,
+                           "text":  "TOTAL",
+                           "page":  9,
+                           "xPt":  82.15,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  237,
+                           "text":  " ",
+                           "page":  9,
+                           "xPt":  202.15,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  238,
+                           "text":  "89",
+                           "page":  9,
+                           "xPt":  437.65,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  239,
+                           "text":  "192",
+                           "page":  9,
+                           "xPt":  514.15,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  577.5,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  70.9,
+                           "yPt":  640.5
+                       },
+                       {
+                           "index":  242,
+                           "text":  "89 new mechanisms and approaches were collated, many of which were identified by stakeholders. Many of the mechanisms were cited by different stakeholders a number of times. The most frequently mentioned mechanism was quoted 12 times. ",
+                           "page":  9,
+                           "xPt":  70.9,
+                           "yPt":  666
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  70.9,
+                           "yPt":  719.65
+                       },
+                       {
+                           "index":  244,
+                           "text":  "Types of New Mechanisms and Approaches",
+                           "page":  10,
+                           "xPt":  124.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  245,
+                           "text":  "The measures identified could be categorised into three broad types: ",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  246,
+                           "text":  "a)  Mechanisms which are currently available in Wales but which are rarely used, under-used or poorly implemented/enforced.",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  143.65
+                       },
+                       {
+                           "index":  247,
+                           "text":  "These meet the formal definition of ‘Mechanisms’ described in Section 1.3 above. ",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  248,
+                           "text":  "Those mechanisms which are rarely, if ever, used included, for example Ground Water Regulations and the inheritance tax exemption scheme. Mechanisms regarded as under-used included, for example, bye-laws and targeted land purchase, management planning, targeted education, or employment of Natura 2000 site officers. ",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  249,
+                           "text":  "In some cases, the mechanisms in these categories are not available as options for selection in the Natural Resources Wales Actions Database when conservation practitioners are planning actions for Natura 2000 sites, and this may contribute to the lack of use. In other cases, they are available in the database but rates of usage are still low. Other factors may apply, such as poor knowledge of the mechanism, complexity or inflexibility of the scheme, lack of organisational support and procedures, or fact that the mechanism is very specific and lacks general applicability.",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  250,
+                           "text":  "Other mechanisms, while used more widely are seen to be poorly enforced (e.g. cross-compliance measures) or have a constrained scope (e.g. insufficient number of Nitrate Vulnerable Zones) so that their full potential is not realised. ",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  412.5
+                       },
+                       {
+                           "index":  251,
+                           "text":  "b) Mechanisms which are employed elsewhere but are not currently available for use in Wales",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  471.75
+                       },
+                       {
+                           "index":  252,
+                           "text":  "These mechanisms such as environmental covenants, General Binding Rules, loan funds, biodiversity offsetting schemes currently have no legal or procedural structure in Wales to support them. These could only be used in the future following governmental supported changes to legislation, policy or regulation.",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  511.5
+                       },
+                       {
+                           "index":  253,
+                           "text":  "c) New approaches, initiatives or projects",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  584.65
+                       },
+                       {
+                           "index":  254,
+                           "text":  "Many of the suggestions cited in the inventory were not mechanisms in the strictly defined sense, but rather new approaches, for example, improved integration into other sectors, promoting community involvement or local business involvement, greater use of volunteers or the establishment of grassroot stakeholder groups. Although they can be tackled on a piecemeal basis locally these approaches (if considered of high priority) need to be actively promoted by government and Natural Resources Wales, to embed more firmly into normal ways of working.",
+                           "page":  10,
+                           "xPt":  70.9,
+                           "yPt":  610.5
+                       },
+                       {
+                           "index":  255,
+                           "text":  "In some cases, these new approaches are probably best progressed as prioritised projects or initiatives, where an investment of resources over a fixed period can bring about more long-term change e.g. marketing of produce from Natura 2000 sites, establishing a visitor payback system.",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  157.15
+                       },
+                       {
+                           "index":  257,
+                           "text":  "Management or Funding Mechanisms",
+                           "page":  11,
+                           "xPt":  106.9,
+                           "yPt":  171
+                       },
+                       {
+                           "index":  258,
+                           "text":  "The inventory entries were classified as being directed at either ‘management’, ‘funding’ or a combination of the two. Management mechanisms and approaches comprised the majority (49) and directly addressed barriers to reaching favourable condition of habitats and species on sites. For example, developing codes of conducts for recreational users, creation of management plans to deal with fire, or a pollution incident, or more extensive use of a regulations or permits. ",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  259,
+                           "text":  "Funding mechanisms (21) relate to improved means of obtaining funding for Natura 2000, for example, by placing levies on development, encouraging private sector funding, improved access to grants from other sectors etc. They do not directly influence the nature of management and restoration of sites but enable more work to be done. ",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  260,
+                           "text":  "In some cases, delivery of management and funding are closely connected , for example, management agreements which are based on incentives, payment in lieu of profit or rights forgone, or those where a product of management can be sold at a profit. There were 16 examples of these joint mechanisms. ",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  261,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  262,
+                           "text":  "Dominant Themes",
+                           "page":  11,
+                           "xPt":  124.9,
+                           "yPt":  487.15
+                       },
+                       {
+                           "index":  263,
+                           "text":  "A number of key themes emerged from the study:",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  515.25
+                       },
+                       {
+                           "index":  264,
+                           "text":  "New legislation \u0026 regulation – cited 25 times by stakeholders or in the literature. 14 specific regulations were quoted as needing to be used more frequently, improved or better enforced.  The need to reduce or streamline legislation in general, to reduce red-tape and encourage innovative approaches, was cited 4 times.",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  265,
+                           "text":  "Funds, grants, investments \u0026 tax relief – cited 22 times. The focus was on considering new or improved means of accessing funds for Natura, such as tapping into funds from other sectors, establishing a loan scheme, setting up a permanent Natura 2000 grant fund, or making better use of European funds,",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  266,
+                           "text":  "Payback schemes and donations - cited 15 times. In this closely related theme, stakeholders highlighted the opportunity to generate income from visitors attracted to Wales because of its high quality environment. Suggested schemes included a voluntary tourist levy on hotel rooms or restaurant meals, and web-based crowd-sourced donations. The challenge of directing funds generated in this way directly to site restoration and management rather than a central budget were discussed. ",
+                           "page":  11,
+                           "xPt":  70.9,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  267,
+                           "text":  "Payments for ecosystem services (cited 12 times) was another closely related financial theme. The amendment of agri-environment schemes to align them more closely to specific conservation outcomes on Natura 2000 sites was mentioned. There was significant interest in facilitating private companies and utilities to contribute to the management of sites that deliver services such as water purification or flood control. ",
+                           "page":  12,
+                           "xPt":  70.9,
+                           "yPt":  157.15
+                       },
+                       {
+                           "index":  268,
+                           "text":  "Integration (cited 21 times) of Natura 2000 needs into existing strategies and action plans, and into Welsh, national and international policy and planning, was seen as a key approach which has to date been not fully utilised. It was felt that significant funds and staff existed to deliver a range public benefits which rarely took Natura 2000 into consideration. Alignment of agendas could release substantial resources for Natura 2000. ",
+                           "page":  12,
+                           "xPt":  70.9,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  269,
+                           "text":  "Targeted Education - cited 15 times. Rather than general awareness raising about Natura 2000 to the public or school children, the focus was on using education and awareness raising to address specific issues deliver stated objectives. For example, to change behaviour of recreational users causing damage (perhaps as an alternative to regulation), or to specifically engage and involve the community local to a site. ",
+                           "page":  12,
+                           "xPt":  70.9,
+                           "yPt":  346.5
+                       },
+                       {
+                           "index":  270,
+                           "text":  "Partnership working was cited 13 times. Coordinated working between organisations was emphasised, as was the idea of facilitating grassroots management groups of say farmers, commoners or other users to come up with locally appropriate solutions to a range of problems. ",
+                           "page":  12,
+                           "xPt":  70.9,
+                           "yPt":  441.4
+                       },
+                       {
+                           "index":  271,
+                           "text":  "Management Plans as a mechanism was cited 13 times. Whilst all Natura 2000 sites have core management plans, the opportunity for moving forward with creation of more detailed management plans to address specific issues and risks such as grazing, recreational disturbance, fire, etc was emphasised. The review of management plans for the government estate (e.g. public forests) to ensure the best outcomes for Natura 2000 was proposed. ",
+                           "page":  12,
+                           "xPt":  70.9,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  272,
+                           "text":  "Marketing and accreditation of produce from protected sites was cited 12 times. This included meat primarily but also other products including biomass. The focus was on schemes to promote, market and quality assure high standard meat products which would simultaneously generate income to farmers and conservation improvements. ",
+                           "page":  12,
+                           "xPt":  70.9,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  70.9,
+                           "yPt":  684.4
+                       },
+                       {
+                           "index":  274,
+                           "text":  "Conclusions",
+                           "page":  13,
+                           "xPt":  70.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  275,
+                           "text":  "This study demonstrates that there is a wealth of potential new ideas and opportunities to be explored to improve the management and financial support of Natura 2000 sites in Wales. While not all will be suitable or practical for all sites there is clearly great scope for further investigation. The stakeholder events also revealed a generally high level of enthusiasm amongst the workshop delegates and a clear appetite for change. ",
+                           "page":  13,
+                           "xPt":  70.9,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  276,
+                           "text":  "The range of new mechanisms and approaches was very broad, but many looked beyond traditional biodiversity conservation measures and simple regulation and control and explored the use of incentive or contract based management and the possibilities of making links and synergies between Natura 2000 management and the delivery of other environmental, social and economic goals. The reinforcement of partnerships with local stakeholders, communities, businesses and visitors to achieve mutual benefits appeared as cross-cutting message. ",
+                           "page":  13,
+                           "xPt":  70.9,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  70.9,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  278,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  70.9,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  279,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  70.9,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  70.9,
+                           "yPt":  382.9
+                       },
+                       {
+                           "index":  281,
+                           "text":  "\fAppendix A: New Mechanism Case Studies",
+                           "page":  13,
+                           "xPt":  70.9,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  282,
+                           "text":  "This section highlights five case studies which demonstrate how novel mechanisms have been used to deliver conservation action around the world. Inclusion does not imply any NRW or LIFE Natura 2000 Programme recommendation or endorsement of the initiative or of any specific conservation policy or action.",
+                           "page":  14,
+                           "xPt":  70.9,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  283,
+                           "text":  "Legislation and Regulation Case Study",
+                           "page":  14,
+                           "xPt":  88.9,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  284,
+                           "text":  "New York State Coastal Erosion Management Permit Program",
+                           "page":  14,
+                           "xPt":  99.75,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  99.75,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  286,
+                           "text":  "The Coastal Erosion Management Permit Program is currently being implemented in vulnerable ‘Coastal Erosion Hazard Areas’ in New York State. The programme aims to maintain the natural capacity of shoreline habitats, to protect human populations, reduce costs associated with man-made coastal defences and preserve otherwise vulnerable habitats and species.",
+                           "page":  14,
+                           "xPt":  99.75,
+                           "yPt":  255.75
+                       },
+                       {
+                           "index":  287,
+                           "text":  "This is a regulatory system that issues permits for activities which may have a negative impact on the ability of coastal habitats to act as defences against extreme weather events. If a permit is granted, restrictions are put in place so that consented activities are undertaken in a way that minimizes damage to natural protective features and other natural resources and reduce the impacts of erosion. The permits ensure activities meet a focused set of standards which assess the impacts on coastal features. ",
+                           "page":  14,
+                           "xPt":  99.75,
+                           "yPt":  330.75
+                       },
+                       {
+                           "index":  288,
+                           "text":  "Source: http://www.dec.ny.gov/permits/6064.html",
+                           "page":  14,
+                           "xPt":  99.75,
+                           "yPt":  433.15
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  522,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  70.9,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  291,
+                           "text":  "Marketing and Accreditation of Produce Case Study",
+                           "page":  14,
+                           "xPt":  88.9,
+                           "yPt":  485.25
+                       },
+                       {
+                           "index":  292,
+                           "text":  "Biosphere Reserves in Rhön (Germany) and Entlebuch (Switzerland)",
+                           "page":  14,
+                           "xPt":  99.75,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  293,
+                           "text":  "UNESCO Biosphere Reserves have developed active marketing and labelling schemes to promote the sale of wildlife-friendly meat and other produce.",
+                           "page":  14,
+                           "xPt":  99.75,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  294,
+                           "text":  "This is in response to the decline in traditional farming practice of low-intensity grazing with older breeds, which has lead to undergrazing or abandonment of species-rich habitats. The “protection by utilisation” concept aims to restore the economic viability of this type of farming and directly deliver essential conservation management.",
+                           "page":  14,
+                           "xPt":  99.75,
+                           "yPt":  579
+                       },
+                       {
+                           "index":  295,
+                           "text":  "The approach involves:",
+                           "page":  14,
+                           "xPt":  99.75,
+                           "yPt":  660
+                       },
+                       {
+                           "index":  296,
+                           "text":  "Identifying appropriate products, these are primarily lamb, beef and milk but also herbs, bread, processed meats and shellfish.",
+                           "page":  14,
+                           "xPt":  117.4,
+                           "yPt":  673.9
+                       },
+                       {
+                           "index":  297,
+                           "text":  "Working closely with farmers and co-operatives. (In some cases the marketing initiatives are self-organised).",
+                           "page":  14,
+                           "xPt":  117.4,
+                           "yPt":  701.65
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  522,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  299,
+                           "text":  "Promoting the product as high value, e.g. organic, improved taste and texture, naturally reared, ethical, supporting nature etc.  ",
+                           "page":  15,
+                           "xPt":  117.4,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  300,
+                           "text":  "Actively targeting new markets, especially high quality and niche markets e.g. Direct to restaurants, specialists retailers, direct sales, baby food, farmers’ markets but also regional supermarkets.",
+                           "page":  15,
+                           "xPt":  117.4,
+                           "yPt":  136.15
+                       },
+                       {
+                           "index":  301,
+                           "text":  "Emphasising regional/local aspect, which generates loyalty from producers and customers.",
+                           "page":  15,
+                           "xPt":  117.4,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  302,
+                           "text":  "Developing a distinct brand to aid recognition.",
+                           "page":  15,
+                           "xPt":  117.4,
+                           "yPt":  217.15
+                       },
+                       {
+                           "index":  303,
+                           "text":  "Developing a quality control label with rules and conditions which ensures that the product is sourced from the protected area, is delivering conservation benefits and is of high quality. ",
+                           "page":  15,
+                           "xPt":  117.4,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  304,
+                           "text":  "Conservation objectives are being supported by income from a viable market rather than relying on public funds and bureaucratic support schemes. The marketing approach has also demonstrated additional benefits such as an increase in pride in the area by farmers and customers, and a more positive attitude by farmers to the Biosphere designation. It does require significant up-front input of resources to yield results but can attract grant aid from, for example, EU economic development funds.",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  305,
+                           "text":  "Rhön Biosphere Reserve",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  306,
+                           "text":  "Rhön Biosphere Reserve markets Rhön sheep (a local traditional breed), ‘Biosphere Beef’ and Signal and European Crayfish. Over 10 years Rhön sheep numbers increased from 40 to 4000.",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  307,
+                           "text":  "Rhön brand                                                   Quality assurance ",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  308,
+                           "text":  "                                                                      label",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  485.65
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  511.5
+                       },
+                       {
+                           "index":  310,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  311,
+                           "text":  "Entlebuch Biosphere Reserve ",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  563.25
+                       },
+                       {
+                           "index":  312,
+                           "text":  "Entlebuch Biosphere Reserve has promoted the ‘Real Entlebuch’ label since 2008. They also run programme of events such as gastronomy days and fetes. They have accommodation and restaurant partners who use Biosphere produce and who benefit from mutual advertising and promotion.",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  589.15
+                       },
+                       {
+                           "index":  313,
+                           "text":  "Source: http://www.bfn.de/fileadmin/MDB/documents/themen/internationalernaturschutz/2011-AfriBR-14-Pokorny_Rhoen.pdf",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  314,
+                           "text":  "http:// www.biosphaere.ch/de/regionale-produkte",
+                           "page":  15,
+                           "xPt":  99.75,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  315,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  522,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  316,
+                           "text":  "Targeted Education Case Study",
+                           "page":  16,
+                           "xPt":  88.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  317,
+                           "text":  "Love your Lakes Project, Lake District ",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  124.5
+                       },
+                       {
+                           "index":  318,
+                           "text":  "Education has been used for many years to help address conservation issues however ‘targeted education’ specifically relates to raising awareness in order to change behaviour which contributes to/or delivers outcomes which meet specific measurable targets.",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  319,
+                           "text":  "In 2001 the Lake District Still Waters Partnership identified that Lake Bassenthwaite Special Area of Conservation was in need of urgent attention – in particular phosphate levels within the catchment were excessive. The main contributors where considered to be agriculture and detergents.  ",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  320,
+                           "text":  "In response, the Bassenthwaite Lakes Restoration Programme and the Love Your Lakes project was established by a partnership of statutory and non-statutory organisations. The Love Your Lakes project encouraged local communities, businesses and visitors to change their behaviour to help contribute to a reduction in phosphate.  It differed from other projects because as well as involving environmental bodies it also engaged with local tourism and business organisations.",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  284.65
+                       },
+                       {
+                           "index":  321,
+                           "text":  "Love Your Lakes contacted 400 tourist businesses by post and 226 businesses received a one-to-one advisory visit.  Partnership working enabled 700 additional businesses to be made aware of the project.  A Love Your Lakes approved scheme for businesses was established and the project also improved the availability of phosphate-free detergents for businesses.",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  322,
+                           "text":  "The project involved a great deal of community engagement with 5000 households being contacted by post. As well as the usual leaflets, posters and press releases, local action groups were formed and a number of novel methods were used to engage the public such as performances and a book of poems about the lake.",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  323,
+                           "text":  "The result was a significant rise in the understanding of the issues surrounding water quality in the area and how people could help address them. After the campaign had finished, 98% of those surveyed had a good or excellent level of awareness, and 80% said they used phosphate-free detergents.",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  324,
+                           "text":  "As part of the wider Bassenthwaite Lake restoration project there was a 59% reduction in the phosphate levels between 2001 and 2011. It has now been rolled out to the Windermere catchment.",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  636.4
+                       },
+                       {
+                           "index":  325,
+                           "text":  "Source:",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  689.65
+                       },
+                       {
+                           "index":  326,
+                           "text":  "http://www.bassenthwaite-lake.co.uk/\t http://issuu.com/amymcloughlin/docs/love_your_lakes_report_2011?e=2940830/3198061",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  703.5
+                       },
+                       {
+                           "index":  327,
+                           "text":  "http://www.windermere-reflections.org.uk/projects/choices-for-a-greener-future/",
+                           "page":  16,
+                           "xPt":  99.75,
+                           "yPt":  721.9
+                       },
+                       {
+                           "index":  328,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  522,
+                           "yPt":  118.5
+                       },
+                       {
+                           "index":  329,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  70.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  330,
+                           "text":  "Payment for Ecosystem Services Case Study",
+                           "page":  17,
+                           "xPt":  88.9,
+                           "yPt":  103.5
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  70.9,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  332,
+                           "text":  "Sustainable Catchment Management Programme (SCaMP) in North West England",
+                           "page":  17,
+                           "xPt":  105.75,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  333,
+                           "text":  "Peat ecosystems provide a variety of services, such as habitat for biodiversity, carbon sequestration, water purification and regulation of water supply.  If this natural filter is intact, less expenditure is necessary to maintain water quality. However, in North-West England, there has been significant loss or degradation of upland peat land between the 1940s and 1980s, largely as a result of land being drained for more intensive farming combined with private rights to cut peat.",
+                           "page":  17,
+                           "xPt":  105.75,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  334,
+                           "text":  "United Utilities, a private water company, owns 57,385 hectares in Peak District and Bowland areas of which nearly 30% is on designated land, comprising mainly of upland blanket peat.  Between 2005 and 2010, United Utilities, the RSPB and other partners undertook a peat bog restoration project to reverse damage to an area subject to intensive farming, under the Sustainable Catchment Management Programme (SCaMP). ",
+                           "page":  17,
+                           "xPt":  105.75,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  335,
+                           "text":  "A major part of the programme was to apply an integrated approach to catchment management (across 10,000ha) where sensitive farming practices were adopted to prevent further degradation. The project has demonstrated clear benefits of enhanced biodiversity, peat bog restoration leading to improved water colour and water quality, reduced flood risk and lower long-term costs to customers. These benefits were estimated as worth between £1.2 million and £2.6 million annually (based on costs of ‘end of pipe’ water treatment expected to be avoided).  ",
+                           "page":  17,
+                           "xPt":  105.75,
+                           "yPt":  400.9
+                       },
+                       {
+                           "index":  336,
+                           "text":  "This case study shows how private business can benefit from investing in the natural environment. Due to the success of the first phase, SCaMP 2 is planning to deliver across the two remaining United Utility estates (30,000 ha) in the Lake District and West Pennines.",
+                           "page":  17,
+                           "xPt":  105.75,
+                           "yPt":  523.15
+                       },
+                       {
+                           "index":  337,
+                           "text":  "Source: ",
+                           "page":  17,
+                           "xPt":  105.75,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  338,
+                           "text":  "http://corporate.unitedutilities.com/scamp-index.aspx",
+                           "page":  17,
+                           "xPt":  105.75,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  105.75,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  340,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  522,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  341,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  70.9,
+                           "yPt":  639.75
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  70.9,
+                           "yPt":  653.65
+                       },
+                       {
+                           "index":  343,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  70.9,
+                           "yPt":  667.5
+                       },
+                       {
+                           "index":  344,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  70.9,
+                           "yPt":  681.4
+                       },
+                       {
+                           "index":  345,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  70.9,
+                           "yPt":  695.25
+                       },
+                       {
+                           "index":  346,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  70.9,
+                           "yPt":  708.75
+                       },
+                       {
+                           "index":  347,
+                           "text":  "Development Case Study",
+                           "page":  18,
+                           "xPt":  88.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  348,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  70.9,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  349,
+                           "text":  "Planning Obligations - Section 106 Agreements in Carmarthenshire  (a Community Infrastructure Levy)",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  144
+                       },
+                       {
+                           "index":  350,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  171.75
+                       },
+                       {
+                           "index":  351,
+                           "text":  "Cross Hands in Carmarthenshire has been identified as a growth area in the Carmarthenshire’s Local Development Plan. Located within this area is Caeau Mynydd Mawr Special Area of Conservation (SAC), a site for marsh fritillary butterflies. In addition, there is a series of ‘Rhos’ pasture fields in a defined area approximately 2km around the SAC itself which support the meta-population of marsh fritillary. These fields may be subject to applications for development in the future.",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  185.25
+                       },
+                       {
+                           "index":  352,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  353,
+                           "text":  "Carmarthenshire County Council produced draft Supplementary Planning Guidance (July 2013) with the objective of providing a strategic framework that will ensure that as development proceeds in the area, appropriate land within the same area is managed as supporting habitat for the marsh fritillary butterfly. This will mitigate for the potential loss of supporting habitat and connectivity due to development and ensure the conservation objectives of the Caeau Mynydd Mawr SAC are being met.",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  295.9
+                       },
+                       {
+                           "index":  354,
+                           "text":  "Conservation work is funded from a levy paid by developers to the local authority. These planning obligations have a legislative basis in Section 106 of the Town and Country Planning Act 1990 (as amended).",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  355,
+                           "text":  "Funds from the scheme will be used to secure and manage ‘Rhos’ pasture in the meta-population area. The conservation objectives for the SAC seek to establish 50ha of habitat under management, however the scheme has the potential to provide 100ha of suitable habitat.",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  457.9
+                       },
+                       {
+                           "index":  356,
+                           "text":  "This scheme has some similarities with the Biodiversity Offsetting initiatives which are currently being trialled in Essex and elsewhere in England.",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  357,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  358,
+                           "text":  "Source: http://www.carmarthenshire.gov.uk/English/environment/planning/Planning%20Policy%20and%20Development%20Plans/Local%20Development%20Plan/Documents/Draft%20SPG%20Caeau%20Mynydd%20Mawr%20SAC.pdf",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  566.25
+                       },
+                       {
+                           "index":  359,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  99.75,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  360,
+                           "text":  "",
+                           "page":  18,
+                           "xPt":  522,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  361,
+                           "text":  "\fAppendix B: Methods Used in Study",
+                           "page":  18,
+                           "xPt":  70.9,
+                           "yPt":  613.15
+                       },
+                       {
+                           "index":  362,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  363,
+                           "text":  "Stakeholder Engagement ",
+                           "page":  19,
+                           "xPt":  94.9,
+                           "yPt":  133.9
+                       },
+                       {
+                           "index":  364,
+                           "text":  "A wide range of stakeholders including governmental and non governmental organisations and representatives from the marine and water industry sectors attended three technical workshops across Wales in September 2013. ",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  365,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  366,
+                           "text":  "Date",
+                           "page":  19,
+                           "xPt":  100.15,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  367,
+                           "text":  "Location",
+                           "page":  19,
+                           "xPt":  178.15,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  368,
+                           "text":  "Workshop groups",
+                           "page":  19,
+                           "xPt":  394.15,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  369,
+                           "text":  "Attendees",
+                           "page":  19,
+                           "xPt":  464.65,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  528.75,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  371,
+                           "text":  "18 Sept 13",
+                           "page":  19,
+                           "xPt":  100.15,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  372,
+                           "text":  "Wales Biodiversity Partnership Conference, Bangor University",
+                           "page":  19,
+                           "xPt":  178.15,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  373,
+                           "text":  "1",
+                           "page":  19,
+                           "xPt":  394.15,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  374,
+                           "text":  "6",
+                           "page":  19,
+                           "xPt":  464.65,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  375,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  528.75,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  376,
+                           "text":  "27 Sept 13",
+                           "page":  19,
+                           "xPt":  100.15,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  377,
+                           "text":  "Europe’s Special Places Conference",
+                           "page":  19,
+                           "xPt":  178.15,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  378,
+                           "text":  "Cardiff Millennium Stadium ",
+                           "page":  19,
+                           "xPt":  178.15,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  379,
+                           "text":  "(in association with Welsh Government, NRW and EC DG Environment)",
+                           "page":  19,
+                           "xPt":  178.15,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  380,
+                           "text":  "6",
+                           "page":  19,
+                           "xPt":  394.15,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  381,
+                           "text":  "49",
+                           "page":  19,
+                           "xPt":  464.65,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  382,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  528.75,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  383,
+                           "text":  "12 Sept 13",
+                           "page":  19,
+                           "xPt":  100.15,
+                           "yPt":  356.65
+                       },
+                       {
+                           "index":  384,
+                           "text":  "Relevant Authorities Group meeting, Aberystwyth",
+                           "page":  19,
+                           "xPt":  178.15,
+                           "yPt":  356.65
+                       },
+                       {
+                           "index":  385,
+                           "text":  "1",
+                           "page":  19,
+                           "xPt":  394.15,
+                           "yPt":  356.65
+                       },
+                       {
+                           "index":  386,
+                           "text":  "16",
+                           "page":  19,
+                           "xPt":  464.65,
+                           "yPt":  356.65
+                       },
+                       {
+                           "index":  387,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  528.75,
+                           "yPt":  356.65
+                       },
+                       {
+                           "index":  388,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  100.15,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  389,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  178.15,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  390,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  394.15,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  391,
+                           "text":  "71",
+                           "page":  19,
+                           "xPt":  464.65,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  392,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  528.75,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  393,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  394,
+                           "text":  "Following introductory presentations, workshops participants were asked to draw on their knowledge and experience to identify new funding and management mechanisms which could to address issues affecting Natura 2000 sites. ",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  395,
+                           "text":  "From the list of new measures, participants were then asked to select two or three to consider further by identifing the benefits and constraints associated with the measure.",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  396,
+                           "text":  "Given that management mechanisms and funding mechanisms are often interrelated, delegates were asked to consider both at the same time. There was no attempt to separate these in the workshop discussions. However, delegates were advised that ‘conservation management techniques’ were beyond the scope of the study. ",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  526.15
+                       },
+                       {
+                           "index":  397,
+                           "text":  "Around 172 organisations were invited. One or more representatives from the following organisations attended, as shown below. ",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  398,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  399,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  400,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  698.25
+                       },
+                       {
+                           "index":  401,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  70.9,
+                           "yPt":  724.15
+                       },
+                       {
+                           "index":  402,
+                           "text":  "Type",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  403,
+                           "text":  "Organisation",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  404,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  405,
+                           "text":  "Utilities",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  406,
+                           "text":  "Dwr Cymru",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  407,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  408,
+                           "text":  "Local authorities",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  409,
+                           "text":  "Blaenau Gwent County Borough Council",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  410,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  411,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  412,
+                           "text":  "Gwynedd Council",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  126.4
+                       },
+                       {
+                           "index":  413,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  126.4
+                       },
+                       {
+                           "index":  414,
+                           "text":  "Local planning authority",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  415,
+                           "text":  "Brecon Beacons National Park Authority",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  416,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  417,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  418,
+                           "text":  "Pembrokeshire Coast National Park Authority",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  419,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  420,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  421,
+                           "text":  "Snowdonia National Park Authority",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  422,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  423,
+                           "text":  "Agriculture and fishing sector",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  424,
+                           "text":  "Welsh Fisherman’s Association",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  425,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  426,
+                           "text":  "Marine Relevant Authority Groups and SAC Officers",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  427,
+                           "text":  "Carmarthen Bay \u0026 Estuaries SAC Officer",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  428,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  429,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  430,
+                           "text":  "Cardigan Bay SAC Officer",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  431,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  432,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  433,
+                           "text":  "Pembrokeshire Marine SAC Officer",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  434,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  435,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  436,
+                           "text":  "Pen Llyn a\u0027r Sarnau SAC Officer",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  437,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  438,
+                           "text":  "Conservation Non- Governmental Organisations",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  439,
+                           "text":  "Butterfly Conservation Wales",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  440,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  441,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  442,
+                           "text":  "Canals and Rivers Trust",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  443,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  444,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  445,
+                           "text":  "Commons Vision",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  258.4
+                       },
+                       {
+                           "index":  446,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  258.4
+                       },
+                       {
+                           "index":  447,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  448,
+                           "text":  "Cynnal Cymru",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  270.4
+                       },
+                       {
+                           "index":  449,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  270.4
+                       },
+                       {
+                           "index":  450,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  451,
+                           "text":  "Marine Conservation Society",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  452,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  453,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  454,
+                           "text":  "National Trust England",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  294.4
+                       },
+                       {
+                           "index":  455,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  294.4
+                       },
+                       {
+                           "index":  456,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  457,
+                           "text":  "North Wales Wildlife Trust",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  458,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  459,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  460,
+                           "text":  "RSPB",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  461,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  462,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  234.4
+                       },
+                       {
+                           "index":  463,
+                           "text":  "Severn Rivers Trust",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  464,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  465,
+                           "text":  "Government funded bodies",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  466,
+                           "text":  "Environment Agency",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  467,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  468,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  469,
+                           "text":  "Department of the Environment Food and Rural Affairs ",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  354.4
+                       },
+                       {
+                           "index":  470,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  354.4
+                       },
+                       {
+                           "index":  471,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  472,
+                           "text":  "Joint Nature Conservation Committee",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  473,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  474,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  475,
+                           "text":  "Natural Resources Wales",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  378.4
+                       },
+                       {
+                           "index":  476,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  378.4
+                       },
+                       {
+                           "index":  477,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  478,
+                           "text":  "Natural England",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  479,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  480,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  481,
+                           "text":  "Welsh Local Government Association",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  482,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  483,
+                           "text":  "Welsh Government",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  414.4
+                       },
+                       {
+                           "index":  484,
+                           "text":  "National Assembly for Wales:",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  414.4
+                       },
+                       {
+                           "index":  485,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  414.4
+                       },
+                       {
+                           "index":  486,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  414.4
+                       },
+                       {
+                           "index":  487,
+                           "text":  "Land, Nature and Forestry Division",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  488,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  489,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  414.4
+                       },
+                       {
+                           "index":  490,
+                           "text":  "Biodiversity and Nature Conversation",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  438.4
+                       },
+                       {
+                           "index":  491,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  438.4
+                       },
+                       {
+                           "index":  492,
+                           "text":  "Other",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  493,
+                           "text":  "Milford Haven Port Authority",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  494,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  495,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  496,
+                           "text":  "Astrale",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  497,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  498,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  499,
+                           "text":  "Department of Arts, Heritage and the Gaeltacht",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  500,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  501,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  502,
+                           "text":  "GHK Consultancy",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  503,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  504,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  505,
+                           "text":  "Habitat Matters Ltd",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  498.4
+                       },
+                       {
+                           "index":  506,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  498.4
+                       },
+                       {
+                           "index":  507,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  508,
+                           "text":  "Menter Mon",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  510.4
+                       },
+                       {
+                           "index":  509,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  510.4
+                       },
+                       {
+                           "index":  510,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  511,
+                           "text":  "Burren Project",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  512,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  513,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  111.75,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  514,
+                           "text":  "WWF Germany",
+                           "page":  20,
+                           "xPt":  262.15,
+                           "yPt":  534.4
+                       },
+                       {
+                           "index":  515,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  522,
+                           "yPt":  534.4
+                       },
+                       {
+                           "index":  516,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  70.9,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  517,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  70.9,
+                           "yPt":  566.25
+                       },
+                       {
+                           "index":  518,
+                           "text":  "Literature Review and Other Sources of Data",
+                           "page":  20,
+                           "xPt":  94.9,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  519,
+                           "text":  "A literature and internet search was undertaken to identify novel mechanisms and approaches not currently widely used in Wales, but which have been trialled or adopted elsewhere in the world for conservation benefit, and which could have the potential to be utilised in Wales to address issues affecting Natura 2000. ",
+                           "page":  20,
+                           "xPt":  70.9,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  520,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  70.9,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  521,
+                           "text":  "Some of the newly identified mechanisms were considered in more depth in the form of case studies of real examples of how a mechanism has been utilised successfully in the delivery of conservation benefit.",
+                           "page":  20,
+                           "xPt":  70.9,
+                           "yPt":  682.9
+                       },
+                       {
+                           "index":  522,
+                           "text":  "",
+                           "page":  20,
+                           "xPt":  70.9,
+                           "yPt":  724.5
+                       },
+                       {
+                           "index":  523,
+                           "text":  "A small number of new mechanisms identified in earlier research undertaken by the LIFE Natura 2000 Programme were also included. Data was derived from a series of workshops held in June 2013 which focused issues and risks to Natura 2000 features and an appraisal of existing management mechanisms. Full details are described in Challenges Facing Natura 2000 in Wales, LIFE Natura 2000 Programme for Wales, Report 2 and Addressing the Challenges on Natura 2000 sites in Wales, LIFE Natura 2000 Programme for Wales, Report 3.",
+                           "page":  21,
+                           "xPt":  70.9,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  524,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  70.9,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  525,
+                           "text":  "The findings from the stakeholder workshops, interviews and literature searches were compiled into Inventory 1. Measures which were essentially the same or very similar were grouped under one title, and the number of times they were cited was logged.",
+                           "page":  21,
+                           "xPt":  70.9,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  526,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  70.9,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  527,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  70.9,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  528,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  70.9,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  529,
+                           "text":  "",
+                           "page":  21,
+                           "xPt":  70.9,
+                           "yPt":  309
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

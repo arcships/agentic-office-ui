@@ -1,0 +1,1365 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0007-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:41Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0007-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0007-docx.docx",
+                   "sha256":  "9fa6561abf44aac53f0cadd7b6117c0c6b4284fa141ceafa5af4141307cec71d",
+                   "bytes":  247740
+               },
+    "oraclePdf":  null,
+    "pageCount":  8,
+    "paragraphCount":  220,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  55.25,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "This evidence requirement document which forms part of the Invitation to Tender (ITT) comprises of three individual sections: -",
+                           "page":  1,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  4,
+                           "text":  "THE EVIDENCE REQUIREMENT SPECIFICATION: An outline of the research question to be addressed",
+                           "page":  1,
+                           "yPt":  178.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "PROCUREMENT TIMETABLE: An estimated timetable for the procurement of the proposed research",
+                           "page":  1,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "TENDER REQUIREMENTS AND EVALUATION CRITERIA: Provides guidance to applicants on the information that should be included within tenders and on the evaluation criteria and weightings used by appraisers when assessing and scoring tenders",
+                           "page":  1,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  316.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Tenders for FSA funded projects must be submitted through the FSA electronic public procurement system, ePPS, using the following link: https://fsa-esourcing.eurodyn.com/epps/home.do.  Please refer to the document ‘Guidance for the completion of on-line tenders for science and evidence gathering projects using the Food Standards Agency electronic public procurement system, ePPS’ before completing the application. Failure to do so may result in the tender response not being processed by the system or the response being automatically disqualified during the evaluation stage of the tender process.",
+                           "page":  1,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  447.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\fTHE EVIDENCE REQUIREMENT, INCLUDING PROJECT TIMETABLE ",
+                           "page":  1,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "AND EVALUATION OF TENDERS",
+                           "page":  2,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Evidence Requirement Reference",
+                           "page":  2,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u0007FS102080",
+                           "page":  2,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007Evidence Requirement Title",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007Desk based study on potential alternatives for permitted preservatives",
+                           "page":  2,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  242.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "GENERAL INTRODUCTION",
+                           "page":  2,
+                           "yPt":  262.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "The Food Standards Agency is a non-ministerial government department governed by a Board appointed to act in the public interest, with the task of protecting consumers in relation to food. It is a UK-wide body with offices in London, Aberdeen, Cardiff, Belfast and York. ",
+                           "page":  2,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "The aim of this desk-based study is to gather and assess information on potential alternatives to currently permitted preservatives.  Overall the project links to the FSA Strategy outcome “Food produced or sold in the UK is safe to eat”, more specifically the priority on horizon scanning.  The project also links into the FSA’s Science and Evidence Strategy priority activity theme “Identifying and obtaining the information we need” since the outcomes of the project may be taken into account when developing UK policy on food additives.",
+                           "page":  2,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "This project comes under the Additives sub-programme, which is part of the Chemical Safety Programme.  The aim of the additives sub-programme is to provide information to ensure the use of food additives, processing aids, flavourings and food enzymes does not prejudice food safety.  Information and evidence is also required to underpin policy work in these areas.",
+                           "page":  2,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "A. THE EVIDENCE REQUIREMENT SPECIFICATION",
+                           "page":  2,
+                           "yPt":  596.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  616.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Background",
+                           "page":  2,
+                           "yPt":  636.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "The aim of the project is to examine the availability and feasibility of alternative approaches to the currently permitted preservatives.  Currently the European Food Safety Authority (EFSA) is re-evaluating all food additives which may result in some changes to currently permitted authorisations.  Therefore this project should examine alternative processing techniques, new food additives under development and also food additives which may be permitted outside the European Union\u0002.  In addition, any limitations with current preservative techniques (food additives or processing methods) should be assessed.",
+                           "page":  2,
+                           "yPt":  672.75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  171
+                       },
+                       {
+                           "index":  36,
+                           "text":  "The Evidence Requirement",
+                           "page":  3,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  207.4
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Proposals are invited to carry out a desk based study on potential alternatives for permitted preservatives.",
+                           "page":  3,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "The FSA has proposed this desk based study to gather information on the current use of preservatives (and production techniques) in food and drinks and to investigate any future developments.",
+                           "page":  3,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  "The existing practices in industry should be reviewed and hurdles/difficulties with existing permitted preservatives or production techniques (e.g. aseptic filling) should be assessed. ",
+                           "page":  3,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  386.65
+                       },
+                       {
+                           "index":  44,
+                           "text":  "The information gathered on potential new preservatives, preservatives permitted in countries outside the European Union or new processing techniques should be critically assessed to ascertain its feasibility in food production taking into account:",
+                           "page":  3,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "costs to industry",
+                           "page":  3,
+                           "yPt":  453
+                       },
+                       {
+                           "index":  46,
+                           "text":  "usual storage practices (ambient conditions or refrigeration) which would affect the preservative requirements",
+                           "page":  3,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "the required shelf-life for specific products and the drivers for this",
+                           "page":  3,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  521.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "The information on current and new developments should be broken down into specific food types e.g. soft drinks, meats.  The potential for the extension of use of certain practices (e.g. current permitted additives or production techniques) to a wider range of food and drinks should be assessed.",
+                           "page":  3,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  604.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "The Agency is committed to openness and transparency. As well as the final project report being published on our open access repository Foodbase, we encourage contractors to publish their work in peer reviewed scientific publications wherever possible. Also, in line with the Government’s Transparency Agenda which aims to encourage more open access to data held by government, the Agency is developing a policy on the release of underpinning data from all of its science- and evidence-gathering research projects.,. Underpinning data should also be published in an open, accessible, and re-usable format, such that the data can be made available to future researchers and the maximum benefit is derived from it. The Agency has established the key principles for release of underpinning data that will be applied to all new science- and evidence-gathering projects which we would expect contractors to comply with. These can be found at http://www.food.gov.uk/about-us/data-and-policies/underpinning-data",
+                           "page":  3,
+                           "yPt":  621
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Proposals are therefore invited to:",
+                           "page":  4,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Evidence Requirement Reference: FS102080",
+                           "page":  4,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Conduct a desk-based study to gather, review and critically assess information on the potential alternatives to permitted preservatives in foods and drinks.  Current preservative techniques should also be reviewed to identify possible issues.",
+                           "page":  4,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  344.25
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Applications from a proposal team should be submitted as a single tender on ePPS covering all the requirements outlined above.\f",
+                           "page":  4,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "PROCUREMENT TIMETABLE",
+                           "page":  5,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Table 1 details an estimated project timetable for the project FS102080.  Tenderers should however be aware that the Agency needs to acquire the evidence outlined in this ITT in a timely manner and you should justify your timings in your work plan.",
+                           "page":  5,
+                           "yPt":  135
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  176.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "TABLE 1. ESTIMATED PROJECT TIMETABLE",
+                           "page":  5,
+                           "yPt":  196.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007EXPECTED DATE",
+                           "page":  5,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u0007INVITATION TO (ITT) TENDER ",
+                           "page":  5,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  220.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u000721st August 2014",
+                           "page":  5,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u0007Invitation to Tender (ITT) issued by the Agency ",
+                           "page":  5,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u000721st August 2014",
+                           "page":  5,
+                           "yPt":  262.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007ITT Clarification period opens*",
+                           "page":  5,
+                           "yPt":  262.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  262.9
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u000725th September 2014",
+                           "page":  5,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007ITT Clarification period closes**",
+                           "page":  5,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u00072nd October 2014 ",
+                           "page":  5,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007Closing date for submission of ITT responses",
+                           "page":  5,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007October 2014",
+                           "page":  5,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007Evaluation of ITT responses ",
+                           "page":  5,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  83,
+                           "text":  "\u0007October 2014",
+                           "page":  5,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u0007Tenderers contacted with points raised by appraisers for clarification on their proposal, with 2 weeks to respond",
+                           "page":  5,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u0007November 2014",
+                           "page":  5,
+                           "yPt":  364.5
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u0007Appraisal panel meeting held to consider clarified ITT responses",
+                           "page":  5,
+                           "yPt":  364.5
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  364.5
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u0007November 2014 ",
+                           "page":  5,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007Tenderers notified of outcome of appraisal and preferred Tenderer (or Tenderers) identified",
+                           "page":  5,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007November 2014",
+                           "page":  5,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u0007Clarification meeting with the preferred Tenderer(s). Agreement of Final Specification; Project Plan; Price and Contract Terms",
+                           "page":  5,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007December 2014 ",
+                           "page":  5,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u0007Contract awarded and signed",
+                           "page":  5,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  477.75
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\u0007January 2015",
+                           "page":  5,
+                           "yPt":  492.75
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u0007Project commences",
+                           "page":  5,
+                           "yPt":  492.75
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  492.75
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Latest date for submission of final report to FSA",
+                           "page":  5,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  522
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  107,
+                           "text":  "* If a Tenderer wishes to raise any points of clarification over the procurement process, the actual project objectives or any other query these must be raised through the ePPS system.  ",
+                           "page":  5,
+                           "yPt":  549.75
+                       },
+                       {
+                           "index":  108,
+                           "text":  "** Queries will not be answered after this date.",
+                           "page":  5,
+                           "yPt":  572.65
+                       },
+                       {
+                           "index":  109,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  584.25
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  598.15
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  112,
+                           "text":  "Further Information",
+                           "page":  5,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "For any technical queries, points of clarification regarding the evidence requirement, queries regarding the use of the ePPS programme or the procurement procedures please send them through the clarification tab in the electronic Public Procurement System (ePPS). ",
+                           "page":  5,
+                           "yPt":  639.4
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  694.5
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  708.4
+                       },
+                       {
+                           "index":  116,
+                           "text":  "Closing Date",
+                           "page":  5,
+                           "yPt":  722.25
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Proposals should be submitted on the ePPS system by 15:00 hrs on Thursday 2nd October 2014.",
+                           "page":  5,
+                           "yPt":  736.15
+                       },
+                       {
+                           "index":  118,
+                           "text":  "  ",
+                           "page":  6,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Proposals received after this time will not be considered or evaluated. Please allow sufficient time to upload your tender and all supporting evidence before the closing date.",
+                           "page":  6,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  120,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  121,
+                           "text":  "Notification of Submission of Proposal",
+                           "page":  6,
+                           "yPt":  208.15
+                       },
+                       {
+                           "index":  122,
+                           "text":  "On successfully submitting your tender you should see a popup box appear on the screen indicating that your proposal has been successfully submitted and quoting a reference number.  In addition you will receive an automatic email from ePPS with a reference number.  ",
+                           "page":  6,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  123,
+                           "text":  "EVALUATION OF TENDERS",
+                           "page":  6,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  124,
+                           "text":  "The Tenderers Application consists of the:",
+                           "page":  6,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Technical envelope (80% of overall value), in which applicants should detail the scientific approach, the work plan and their ability to undertake the work, and",
+                           "page":  6,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Financial envelope (20% of overall value), in which applicants should outline all costs to conduct the proposed work, and ",
+                           "page":  6,
+                           "yPt":  400.9
+                       },
+                       {
+                           "index":  127,
+                           "text":  "any other relevant supporting information.  ",
+                           "page":  6,
+                           "yPt":  441.4
+                       },
+                       {
+                           "index":  128,
+                           "text":  "Tenders will be evaluated by FSA internal appraisers and external experts using a numerical system.  The table below shows the weightings that have been allocated to each section and will be used by the appraisers: ",
+                           "page":  6,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  129,
+                           "text":  "TABLE 2. EVALUATION CRITERIA FOR SELECTION OF SUCCESSFUL TENDERER",
+                           "page":  6,
+                           "yPt":  527.65
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  521.65
+                       },
+                       {
+                           "index":  131,
+                           "text":  "\u0007CRITERIA",
+                           "page":  6,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u0007PERCENTAGE WEIGHTINGS",
+                           "page":  6,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  561.75
+                       },
+                       {
+                           "index":  134,
+                           "text":  "\u0007TECHNICAL CRITERIA – 80% overall Value",
+                           "page":  6,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\u0007Made up of",
+                           "page":  6,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  601.9
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007 Tender summary and objectives",
+                           "page":  6,
+                           "yPt":  634.15
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u000710%",
+                           "page":  6,
+                           "yPt":  634.15
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  628.15
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u0007 The scientific approach/scope of work ",
+                           "page":  6,
+                           "yPt":  660.4
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u000720%",
+                           "page":  6,
+                           "yPt":  660.4
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  654.4
+                       },
+                       {
+                           "index":  143,
+                           "text":  "\u0007 The plan and deliverables",
+                           "page":  6,
+                           "yPt":  686.65
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\u000710%",
+                           "page":  6,
+                           "yPt":  686.65
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  680.65
+                       },
+                       {
+                           "index":  146,
+                           "text":  "\u0007 Organisational experience, expertise and staff effort",
+                           "page":  6,
+                           "yPt":  712.9
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u000715%",
+                           "page":  6,
+                           "yPt":  712.9
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  706.9
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u0007 Project management",
+                           "page":  6,
+                           "yPt":  739.5
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u000710%",
+                           "page":  6,
+                           "yPt":  739.5
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u0007 Risk management",
+                           "page":  7,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u00075%",
+                           "page":  7,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  121.5
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u0007Quality management",
+                           "page":  7,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u000710%",
+                           "page":  7,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  147.75
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u0007FINANCIAL CRITERIA – 20% overall value",
+                           "page":  7,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u000720%",
+                           "page":  7,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  162,
+                           "text":  "The Technical Envelope",
+                           "page":  7,
+                           "yPt":  226.5
+                       },
+                       {
+                           "index":  163,
+                           "text":  "The Technical envelope is split in to 7 sections for evaluation.  Guidance on how to complete each section is provided within the actual application form.",
+                           "page":  7,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  273
+                       },
+                       {
+                           "index":  165,
+                           "text":  "A numerical appraisal scoring system will be used to assess the information given in the Technical envelope of the tender.  Appraisers will allocate a score of 0, 30, 60, 80 or 100 to each part of the Technical envelope, depending on the quality and relevance of evidence provided.  The scores will then be subjected to the weightings given in Table 2.",
+                           "page":  7,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  355.9
+                       },
+                       {
+                           "index":  167,
+                           "text":  "All technical criteria will be evaluated as follows:",
+                           "page":  7,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  169,
+                           "text":  "SCORE",
+                           "page":  7,
+                           "yPt":  397.9
+                       },
+                       {
+                           "index":  170,
+                           "text":  "\u0007DESCRIPTION FOR SCORE OF EACH CRITERIA",
+                           "page":  7,
+                           "yPt":  397.9
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  397.9
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u0007100",
+                           "page":  7,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  173,
+                           "text":  "\u0007Tender fully meets or exceeds the criteria set ",
+                           "page":  7,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  175,
+                           "text":  "\u000780",
+                           "page":  7,
+                           "yPt":  433.15
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u0007Tender would require minor modification but almost fully meets the criteria with only a few gaps in the evidence remaining ",
+                           "page":  7,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  178,
+                           "text":  "\u000760",
+                           "page":  7,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  179,
+                           "text":  "\u0007Tender would require some modification but addresses most of the criteria, but may not be detailed enough and/or has several gaps remaining",
+                           "page":  7,
+                           "yPt":  454.5
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  454.5
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u000730",
+                           "page":  7,
+                           "yPt":  496.5
+                       },
+                       {
+                           "index":  182,
+                           "text":  "\u0007Tender would require significant modification due to significant gaps ",
+                           "page":  7,
+                           "yPt":  496.5
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  496.5
+                       },
+                       {
+                           "index":  184,
+                           "text":  "\u00070",
+                           "page":  7,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\u0007Tender does not meet the specification or policy",
+                           "page":  7,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  188,
+                           "text":  "The Financial Envelope",
+                           "page":  7,
+                           "yPt":  550.9
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  190,
+                           "text":  "The Financial envelope is split in to 5 sections.  Guidance on how to complete each section is provided within the actual application form.",
+                           "page":  7,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  192,
+                           "text":  "A numerical appraisal scoring system will be used to assess the information given in the Financial envelope of the tender.  Appraisers will allocate a score of 0, 30, 60, 80 or 100 to the Financial envelope, depending on the quality and relevance of evidence provided.  The scores will then be subjected to the weighting given in Table 2.",
+                           "page":  7,
+                           "yPt":  629.65
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "Requirement for the financial envelope",
+                           "page":  7,
+                           "yPt":  712.5
+                       },
+                       {
+                           "index":  195,
+                           "text":  "Please complete the Finance template provided. Costs should be quoted excluding VAT for the purpose of comparison of tenders. The Agency’s financial year runs from 1 April to 31 March. All costings should be recorded in line with this timescale. ",
+                           "page":  7,
+                           "yPt":  726.4
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  135
+                       },
+                       {
+                           "index":  198,
+                           "text":  "Evaluation of the financial envelope",
+                           "page":  8,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  162.75
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Financial criteria will be evaluated as follows:",
+                           "page":  8,
+                           "yPt":  176.25
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  202,
+                           "text":  "SCORE",
+                           "page":  8,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007DESCRIPTION FOR SCORE OF THE CRITERIA",
+                           "page":  8,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  205,
+                           "text":  "\u0007100",
+                           "page":  8,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\u0007There is full justification for the levels of staffing and the overall resources are appropriate.  The tender is the best value for money for the work proposed to meet the specific evidence requirement advertised",
+                           "page":  8,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u000780",
+                           "page":  8,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u0007There is some justification for the levels of staffing and the overall resources requested.  The tender is reasonable value for money for the work proposed to meet the specific evidence requirement advertised.",
+                           "page":  8,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u000760",
+                           "page":  8,
+                           "yPt":  309.4
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\u0007Limited rational is given for the resources requested and/or the tender does not offer very good value for money, but is not poor value",
+                           "page":  8,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  214,
+                           "text":  "\u000730",
+                           "page":  8,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\u0007The tender is relatively poor value for money with little/no justification for costs or resources requested.",
+                           "page":  8,
+                           "yPt":  330.75
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  330.75
+                       },
+                       {
+                           "index":  217,
+                           "text":  "\u00070",
+                           "page":  8,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007The tender costs are not considered value for money and the applicant provided no rationale for costs or resources requested",
+                           "page":  8,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  387
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

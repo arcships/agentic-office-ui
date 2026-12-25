@@ -1,0 +1,699 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0754-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:29:16Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0754-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0754-docx.docx",
+                   "sha256":  "2d7ade267b43fdb690f36fee28dfcc1a80529151fbb969f32d3a9d7d1d20be1f",
+                   "bytes":  54782
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  109,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  28.35,
+                         "bottomMarginPt":  28.35,
+                         "leftMarginPt":  36,
+                         "rightMarginPt":  36
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  28.5
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Education Performance and Inclusion ",
+                           "page":  1,
+                           "yPt":  44.65
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  59.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Education Act 1996 and Anti Social Behaviour Act 2003",
+                           "page":  1,
+                           "yPt":  75.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Attendance Improvement Meeting",
+                           "page":  1,
+                           "yPt":  107.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  123.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Name of School:",
+                           "page":  1,
+                           "yPt":  139.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  139.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  156.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "To be completed as a contemporaneous record of the meeting and a copy given to all attendees at the close of the meeting. If parent(s)/carer(s) do not attend a copy of this record should be sent to them by post.",
+                           "page":  1,
+                           "yPt":  170.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Name:                                                             Year:                          \tD.O.B.",
+                           "page":  1,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Date Plan Drawn Up:                                      Where AIM is held :",
+                           "page":  1,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  259.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Present:     ",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  284.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  310.15
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Current Attendance        % sessions absence authorised …… sessions absence unauthorised ……",
+                           "page":  1,
+                           "yPt":  322.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  310.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  361.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Background information",
+                           "page":  1,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "provided by school ",
+                           "page":  1,
+                           "yPt":  386.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Reasons for absence ",
+                           "page":  1,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  "given by parent/carer, ",
+                           "page":  1,
+                           "yPt":  459
+                       },
+                       {
+                           "index":  37,
+                           "text":  "student/ pupil ",
+                           "page":  1,
+                           "yPt":  471.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u0007Please tick and date any of the following that have been previously offered/completed",
+                           "page":  1,
+                           "yPt":  502.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  495.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Pre arranged home visit to discuss how to improve attendance ",
+                           "page":  1,
+                           "yPt":  536.25
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Referral to other agencies (please state )",
+                           "page":  1,
+                           "yPt":  549.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Communication with tutor, head of year, head of house , attendance officer, other, to discuss attendance concerns,  e.g. telephone call, e-mails, letters, meetings ",
+                           "page":  1,
+                           "yPt":  562.9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Alternative Curriculum",
+                           "page":  1,
+                           "yPt":  601.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Reduced timetable",
+                           "page":  1,
+                           "yPt":  615
+                       },
+                       {
+                           "index":  48,
+                           "text":  "  ",
+                           "page":  1,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Any other relevant intervention offered (please detail):",
+                           "page":  1,
+                           "yPt":  640.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  653.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  666.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  691.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007Date",
+                           "page":  1,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007Plan to Improve Attendance",
+                           "page":  2,
+                           "yPt":  39.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "This should detail any new intervention that either school, parent or pupil feel would be beneficial.",
+                           "page":  2,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  28.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  78.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Student/Pupil agrees to:",
+                           "page":  2,
+                           "yPt":  91.15
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  116.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "See guidance notes",
+                           "page":  2,
+                           "yPt":  129
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  78.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  78.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Parent(s)/Carers(s)",
+                           "page":  2,
+                           "yPt":  172.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "agrees to:",
+                           "page":  2,
+                           "yPt":  185.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  198
+                       },
+                       {
+                           "index":  69,
+                           "text":  "See guidance notes",
+                           "page":  2,
+                           "yPt":  210.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  223.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "School agrees to:",
+                           "page":  2,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  266.65
+                       },
+                       {
+                           "index":  76,
+                           "text":  "See guidance notes",
+                           "page":  2,
+                           "yPt":  279.4
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  292.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  323.25
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Please give details of any other agencies currently involved and the work they are undertaking ",
+                           "page":  2,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  323.25
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  323.25
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007Agreed Attendance target for the next 4 school weeks …………. % *",
+                           "page":  2,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "…………………………………………………………………………………………………………..",
+                           "page":  2,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Review Date …………………………………………………………………………………………",
+                           "page":  2,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  91,
+                           "text":  "*NB This can be a target of no unauthorised absence during the review period.",
+                           "page":  2,
+                           "yPt":  493.5
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  405.4
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  518.65
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  518.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007As Parent /Carer of ……………………………………. I understand that failure to meet these targets may result in legal proceedings taken against me.",
+                           "page":  2,
+                           "yPt":  537.75
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  563.25
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Signed:  ",
+                           "page":  2,
+                           "yPt":  575.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  588.4
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Parent ……………………………………………...       Parent …………………………………………… ",
+                           "page":  2,
+                           "yPt":  601.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Date: …………………………                                  ",
+                           "page":  2,
+                           "yPt":  626.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  639
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Pupil …………………….……   School ……………………………  Other ……………...…………             ",
+                           "page":  2,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  664.5
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Date: ………………………….   ",
+                           "page":  2,
+                           "yPt":  676.9
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  696.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  709.15
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  721.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

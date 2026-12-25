@@ -1,0 +1,207 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0262-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:39Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0262-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0262-docx.docx",
+                   "sha256":  "d2575ff5fa38ae82d41bea0c71e66c8ae794b3582b185354becfb8b53170db7f",
+                   "bytes":  33376
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  27,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2018/82",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to appliances no longer in service within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  151.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "I would like to know what happens to the fire engines that are no longer in service with the Humberside Fire and Rescue service.",
+                           "page":  1,
+                           "yPt":  163.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "If these are sold off, I would like details of all of the sales of these to include the sale prices and the details of the buyers.  ",
+                           "page":  1,
+                           "yPt":  191.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "I would like to know the initial purchase price of all fire engines that have subsequently been sold off by the Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  246.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "I also want to know if the sales of such fire engines are advertised, and if so where, and how the decision to sell to a particular person is reached.",
+                           "page":  1,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  285.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  298.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "I would like to know what happens to the fire engines that are no longer in service with the Humberside Fire and Rescue service.",
+                           "page":  1,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "We have a disposal committee, which decides to where any end of life appliances are disposed to ",
+                           "page":  1,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "If these are sold off, I would like details of all of the sales of these to include the sale prices and the details of the buyers.  ",
+                           "page":  1,
+                           "yPt":  338.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "They are not sold off, the committee decides where to dispose to, this could include charities to use abroad, however in most instances they are scrapped for the metal value at the time. A fire appliance when scrapped can reach up to £2000.",
+                           "page":  1,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "I would like to know the initial purchase price of all fire engines that have subsequently been sold off by the Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Records of initial purchase prices of appliances now being disposed of, are no longer available, we keep appliances for at least 18 years and as such records do not go back that far",
+                           "page":  1,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "I also want to know if the sales of such fire engines are advertised, and if so where, and how the decision to sell to a particular person is reached.",
+                           "page":  1,
+                           "yPt":  435.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Please refer to my answer above – they are never advertised on the open market",
+                           "page":  1,
+                           "yPt":  463.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  476.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  27,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  97.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

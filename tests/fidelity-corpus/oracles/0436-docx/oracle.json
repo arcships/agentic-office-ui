@@ -1,0 +1,729 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0436-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:29Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0436-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0436-docx.docx",
+                   "sha256":  "69745056f29d06f8113b1c94cb747a235e836821ed3e3b24d8a431d3d548a672",
+                   "bytes":  25715
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  114,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  62.35,
+                         "bottomMarginPt":  62.35,
+                         "leftMarginPt":  62.35,
+                         "rightMarginPt":  62.35
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  62.25
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Role Profile – Land \u0026 Maritime Security TRANSPORT INSPECTOR",
+                           "page":  1,
+                           "yPt":  73.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Department",
+                           "page":  1,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "\u0007Department for Transport",
+                           "page":  1,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Number of vacancies",
+                           "page":  1,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "\u00075 (with potential for 1-2 additional posts in the next 12 months)",
+                           "page":  1,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007Location: Region",
+                           "page":  1,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007London ",
+                           "page":  1,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007Location: City/Town",
+                           "page":  1,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007London",
+                           "page":  1,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u0007Location: Building/Site",
+                           "page":  1,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007Great Minster House, 33 Horseferry Road, SW1P 4DR",
+                           "page":  1,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Grade",
+                           "page":  1,
+                           "yPt":  157.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007HEO",
+                           "page":  1,
+                           "yPt":  157.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  157.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007Salary Minimum",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007£33,990",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Type of Role (Permanent, FTA, Loan/Secondment, Apprentice)",
+                           "page":  1,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007Permanent",
+                           "page":  1,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u0007Reserved/Non Reserved posts",
+                           "page":  1,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007Reserved",
+                           "page":  1,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Security:",
+                           "page":  1,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Basic; Counter Terrorist Check; Security Check;",
+                           "page":  1,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Developed Vetting",
+                           "page":  1,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Security Check (SC) level",
+                           "page":  1,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007Is a Criminal Records Bureau check required?",
+                           "page":  1,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u0007No (Security Check undertaken)",
+                           "page":  1,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u0007Is a medical required for this post?",
+                           "page":  1,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007Yes",
+                           "page":  1,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u0007Job description",
+                           "page":  1,
+                           "yPt":  333
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u0007Background",
+                           "page":  1,
+                           "yPt":  333
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  344.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "The Department for Transport’s Maritime Security Compliance and Land Transport Security Compliance teams have key roles to play in the Government\u0027s counter terrorism strategy, alongside colleagues in other Government Departments, the Police and Security Service. Their aim is to protect the travelling public, maritime and rail transport facilities (dangerous goods, international rail and heavy rail), and those employed in the transport industries from terrorist motivated acts of violence and to retain public confidence in land and maritime transport security. ",
+                           "page":  1,
+                           "yPt":  355.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  448.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "The posts are an exciting opportunity that focus on direct monitoring and assessing of industry compliance against regulatory requirements of the UK land and maritime security regime. Successful applicants will be appointed as Transport Security Inspectors and assigned to either the Maritime Security Compliance team or to the Land Transport Security Compliance team in DfT.",
+                           "page":  1,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  528.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "The posts require the ability to deliver results with, at times, light supervision, often under pressure, and working to tight timescales. A flexible approach is needed, as the work does not always fit to standard conditioned hours. The posts require a willingness to travel regularly within the UK including overnight stays. ",
+                           "page":  1,
+                           "yPt":  540
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  597.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "For those appointed to the maritime posts, once suitable experience has been gained,  there will be a need for occasional international travel and for assisting with inward visits to the UK by visiting foreign government officials for which diplomacy/relationship building skills will be just as important as maritime security knowledge. This is to put us on the path toward a joint cadre of inspectors capable of and expected to flex between domestic and overseas work depending on security priorities.",
+                           "page":  1,
+                           "yPt":  609
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  689.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  700.9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Key Objectives",
+                           "page":  1,
+                           "yPt":  712.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  724.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Undertake close observations, inspections, audits \u0026 tests across the UK as part of a risk-based programme of compliance activity to assess and improve industry compliance with security requirements. ",
+                           "page":  1,
+                           "yPt":  735.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "In the event of less than full compliance with the requirements, follow the ‘stepped approach’ in accordance with internal procedures and guidance, seeking swift and sustainable rectification of any failings by industry. ",
+                           "page":  2,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Ensure accurate, succinct and focussed information about findings of above compliance activity are entered onto the relevant database in a timely manner to contribute to an accurate picture of compliance levels across the transport industries. Write up work activity reports, meeting notes and produce official letters to stakeholders. ",
+                           "page":  2,
+                           "yPt":  120.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Liaise with industry representatives on site visits to conduct compliance activities in an effective, professional and consistent manner likely to improve the chances of achieving maximum compliance; ensuring that constructive feedback is given to appropriate industry management and staff at the conclusion of compliance activity and proactively sharing knowledge and information about the relevant requirements. Promote best practice.",
+                           "page":  2,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Lead some inspections with colleagues; participate in others with colleagues and attend others in a singleton capacity. ",
+                           "page":  2,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Assist in the reaction to and handling of transport security incidents as required. Where required, properly investigate and follow-up actual or alleged breaches of security and assist with the production of appropriate briefing documents. ",
+                           "page":  2,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Pro-actively monitor personal expenditure on travel, subsistence and overtime to ensure value for money and conformity with relevant rules, in the context of a significant amount of travel and out of hours working required to deliver compliance activity in the field and across the UK.",
+                           "page":  2,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  400.15
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  333
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Essential Criteria (to include competencies and professional/specialist requirements) ",
+                           "page":  2,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  469.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  492.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Key Competencies required ",
+                           "page":  2,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  435
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Leading \u0026 Communicating",
+                           "page":  2,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Communicate in a succinct, engaging manner and stand ground when needed",
+                           "page":  2,
+                           "yPt":  458.65
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Communicate using appropriate styles, methods and timing, including digital channels, to maximise understanding and impact.",
+                           "page":  2,
+                           "yPt":  481.9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  516.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Collaborating \u0026 Partnering",
+                           "page":  2,
+                           "yPt":  527.65
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Establish relationships with a range of stakeholders to support delivery of business outcomes",
+                           "page":  2,
+                           "yPt":  540
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  562.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Seeing the Big Picture",
+                           "page":  2,
+                           "yPt":  574.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Actively seek out and share experience to develop understanding and knowledge of own work and of team’s business area",
+                           "page":  2,
+                           "yPt":  586.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  621
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Making Effective Decisions",
+                           "page":  2,
+                           "yPt":  632.65
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Identify a range of relevant and credible information sources and recognise the need to collect new data when necessary from internal and external sources",
+                           "page":  2,
+                           "yPt":  644.65
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Delivering at Pace",
+                           "page":  2,
+                           "yPt":  690.75
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Successfully manage, support and stretch self and team to deliver agreed goals and objectives",
+                           "page":  2,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  726
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  737.65
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Essential role-related requirements",
+                           "page":  2,
+                           "yPt":  748.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  760.5
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Willingness to undergo security clearance to SC level.",
+                           "page":  3,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Very regular working (including travel) away from the office around the UK (2-3 days a week on average), including overnight stays (up to 2 per week on average in Maritime and more like1 night per week in land). Anyone appointed will need to hold a full valid UK driving licence. ",
+                           "page":  3,
+                           "yPt":  74.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "May include some early morning, evening and weekend working by arrangement as necessary to deliver the compliance programme(time off in lieu or overtime available) ",
+                           "page":  3,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  96,
+                           "text":  "You may need to undertake a pre-employment medical relevant to the requirements of the role.",
+                           "page":  3,
+                           "yPt":  168
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Willingness to be contactable on best endeavours basis out of hours and at weekends as necessary to support the response to security related incidents and events. ",
+                           "page":  3,
+                           "yPt":  191.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "A willingness to undertake occasional travel overseas for maritime security inspectors is essential",
+                           "page":  3,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  250.5
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007Desirable criteria (to include competencies and professional/specialist requirements)",
+                           "page":  3,
+                           "yPt":  262.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  308.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  262.5
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Previous regulatory experience.",
+                           "page":  3,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Protective security knowledge.",
+                           "page":  3,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Previous experience in an outward-facing / industry contact role",
+                           "page":  3,
+                           "yPt":  298.5
+                       },
+                       {
+                           "index":  109,
+                           "text":  "Diplomacy/relationship building skills.",
+                           "page":  3,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  262.5
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  343.9
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  355.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  378.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

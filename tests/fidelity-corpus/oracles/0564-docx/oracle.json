@@ -1,0 +1,1778 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0564-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:01:01Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0564-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0564-docx.docx",
+                   "sha256":  "1b9f10b7ea3d6c1e526b392aff1795d51ca0cda161f687bfbe11fb7373c6e38c",
+                   "bytes":  2513573
+               },
+    "oraclePdf":  null,
+    "pageCount":  19,
+    "paragraphCount":  227,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  205.3,
+                         "bottomMarginPt":  100,
+                         "leftMarginPt":  50,
+                         "rightMarginPt":  50
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  76.7,
+                         "bottomMarginPt":  90,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  81.65,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  4,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  81.65,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  5,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  6,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  7,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  72.55,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  8,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  9,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  77.45,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  10,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  11,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  12,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  13,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  14,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  15,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  89.85,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  16,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  130.4,
+                         "bottomMarginPt":  75.35,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     },
+                     {
+                         "index":  17,
+                         "widthPt":  842,
+                         "heightPt":  595,
+                         "topMarginPt":  193.35,
+                         "bottomMarginPt":  73.9,
+                         "leftMarginPt":  49.9,
+                         "rightMarginPt":  49.9
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Senior Technical Architect",
+                           "page":  1,
+                           "xPt":  49.9,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Department for Work and Pensions (DWP)",
+                           "page":  1,
+                           "xPt":  49.9,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "\f",
+                           "page":  1,
+                           "xPt":  49.9,
+                           "yPt":  308.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  "\f",
+                           "page":  1,
+                           "xPt":  58.9,
+                           "yPt":  308.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  49.9,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "This pack provides information for you on the appointment of Senior Technical Architect including details of how to apply.",
+                           "page":  2,
+                           "xPt":  49.9,
+                           "yPt":  99.4
+                       },
+                       {
+                           "index":  7,
+                           "text":  "It contains the following sections:",
+                           "page":  2,
+                           "xPt":  49.9,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  49.9,
+                           "yPt":  142.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "A foreword from Richard Nesbitt-Principal Architect Digital Channels",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "The Digital, Data and Technology Profession (DDaT)",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "About the Department for Work and Pensions (DWP) and DWP Digital",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  12,
+                           "text":  "The Role",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Essential Criteria",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  14,
+                           "text":  "The Recruitment Process",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  277.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Application Instructions",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  300.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Indicative Timeline",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  322.9
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Frequently Asked Questions",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  345.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Annex A (Equal Opportunities Statement)",
+                           "page":  2,
+                           "xPt":  67.9,
+                           "yPt":  368.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  49.9,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  49.9,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  49.9,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  49.9,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\f",
+                           "page":  2,
+                           "xPt":  57.75,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Thank you for your interest in our Senior Technical Architect role. ",
+                           "page":  3,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "This is an exciting time to join DWP Digital. We are transforming the way DWP delivers our services to meet the evolving needs of society and our workforce of 86,000. The Senior Technical Architect role sits right at the heart of that transformation.  ",
+                           "page":  3,
+                           "xPt":  49.9,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "This role presents an exciting opportunity to work with Digital leaders within the department and across government as part of the 17,000 strong DDaT profession. As a Senior Technical Architect you will, lead, deliver and support technical design of a product or part of a shared platform to meet user needs and business objectives. You will also lead on ensuring high quality of technical design, and adherence to enterprise architecture principles and roadmaps",
+                           "page":  3,
+                           "xPt":  49.9,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  27,
+                           "text":  "We are looking for an Architect, experienced in designing large scale, enterprise content management systems. You will bring your experience of leading and delivering in digitally enabled transformation programmes and ideally you will be a trusted advisor to senior officials, helping them make informed strategic choices in how they deliver their programmes.  ",
+                           "page":  3,
+                           "xPt":  49.9,
+                           "yPt":  457.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "This is a big challenge, but also a big opportunity. You will get the chance to work on one of the biggest, most ambitious Digital transformation programmes in the UK. You will have the chance to use and stretch your abilities, strengthen your experience and continue your professional development in a supportive environment. You will work alongside people who care passionately about public service, making a difference and delivering for our customers. ",
+                           "page":  3,
+                           "xPt":  309.4,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "If you have the skills and experience we are looking for then I hope you’ll decide to be part of our team.",
+                           "page":  3,
+                           "xPt":  309.4,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\f",
+                           "page":  3,
+                           "xPt":  423,
+                           "yPt":  422.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "/",
+                           "page":  4,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  49.9,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u000eThis is an unprecedented time for digital, data and technology specialists as government harnesses digital technologies, skills and tools to transform public services on a global scale.",
+                           "page":  4,
+                           "xPt":  49.9,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "There have never been more opportunities to work collectively and creatively as a profession to respond to the changing needs and expectations of millions of people, and deliver services that are simple and easy to use. The digital, data and technology profession comprises 17,000 digital, data and technology colleagues across government, and is rapidly scaling up nationwide in line with our strategy.",
+                           "page":  4,
+                           "xPt":  309.4,
+                           "yPt":  207.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "The UK is recognised as a world leader in digital government; it ranks at the top of the United Nations’ e-government index and countries like the US, Canada, Australia and New Zealand are modelling their digital transformation on ours.",
+                           "page":  4,
+                           "xPt":  309.4,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "In your capacity of Senior Technical Architect at DWP you will join a network of digital, data and technology leaders that has developed into an essential forum for co-ordinating and driving transformation across government.",
+                           "page":  4,
+                           "xPt":  309.4,
+                           "yPt":  457.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "With your colleagues you will set standards and maintain a shared vision to deliver transformation. You’ll share best practice and drive collective efficiencies wherever possible; support and guide our cross government programmes to build digital, data and capability and make government a destination of choice for digital, data and technology professionals.",
+                           "page":  4,
+                           "xPt":  568.9,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "And you’ll be a role model and a relentless champion of government as a place where everyone can thrive and where diversity can flourish; a place that reflects the public we serve.",
+                           "page":  4,
+                           "xPt":  568.9,
+                           "yPt":  298.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "The potential to shape our society’s future is enormous and our purpose is to ensure the profession is equipped and inspired to deliver real, meaningful change for users; to do the work of transformation that makes government work better for everyone.\f",
+                           "page":  4,
+                           "xPt":  568.9,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\f",
+                           "page":  5,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "/",
+                           "page":  5,
+                           "xPt":  49.9,
+                           "yPt":  144.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u000eBackground to the DWP",
+                           "page":  5,
+                           "xPt":  49.9,
+                           "yPt":  307.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Often working in partnership with the private and voluntary sector, the Department of Work and Pensions (DWP) provides services and support to over 20 million people and is responsible for over 730 million benefit payments each year totalling £67 billion. At the same time, it is engaged in delivering a once in a generation programme of welfare reform to:",
+                           "page":  5,
+                           "xPt":  309.4,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "tackle poverty and welfare dependency through a simplified welfare system that encourages people to find work, rewards responsible behaviour and protects the most vulnerable;",
+                           "page":  5,
+                           "xPt":  323.65,
+                           "yPt":  312
+                       },
+                       {
+                           "index":  45,
+                           "text":  "promote high levels of employment by helping people who are out of work, including people in disadvantaged groups move into work;",
+                           "page":  5,
+                           "xPt":  323.65,
+                           "yPt":  389.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "help people meet the challenges of an ageing society and maintain standards of living in retirement;",
+                           "page":  5,
+                           "xPt":  323.65,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  47,
+                           "text":  "provide opportunity, choice and independence to help disabled people to take an equal role in society.",
+                           "page":  5,
+                           "xPt":  583.15,
+                           "yPt":  144.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "For further information please go to",
+                           "page":  5,
+                           "xPt":  568.9,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "www.gov.uk/government/organisations/department-for-work-pensions. ",
+                           "page":  5,
+                           "xPt":  568.9,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\f",
+                           "page":  5,
+                           "xPt":  731.25,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "/",
+                           "page":  6,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Everything we do in DWP Digital (known as ‘Digital Group’ internally) is driven by user needs – whether our 86,000 colleagues or 20 million customers. Our products enable delivery of support which helps millions of people, such as Universal Credit, Personal Independence Payment and New State Pension. Internally, we’re modernising one of Europe’s biggest IT estates across 800 locations, and creating a ‘digital workplace’ to help colleagues connect and collaborate. ",
+                           "page":  6,
+                           "xPt":  49.9,
+                           "yPt":  293.65
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  49.9,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "We pioneer innovative use of data to drive business intelligence and automation, and share 10 million data records every day across government and with other partners. Our security team plays a vital role in protecting DWP’s customers, colleagues, data and systems from daily cyber-attacks.",
+                           "page":  6,
+                           "xPt":  309.4,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "We’re transforming public services on which millions rely at pace, driving continuous progress through fortnightly releases, and designing next-generation systems which can accommodate policy changes across successive parliaments.",
+                           "page":  6,
+                           "xPt":  309.4,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "We’re reducing reliance on big suppliers, designing and delivering more digital products ourselves, and - where we continue to outsource our work - working with a much wider range of innovative commercial partners.",
+                           "page":  6,
+                           "xPt":  309.4,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Central to this transformation is a focus on culture and capability. Alongside developing the skills of our existing colleagues, we’re recruiting hundreds of specialists who are the very best in their fields. We value collaboration and creativity as much as technical capability. We’re building an organisation where colleagues are empowered to deliver.",
+                           "page":  6,
+                           "xPt":  309.4,
+                           "yPt":  430.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Our leaders inspire DWP Digital to be the best at what we do: an innovative, outward-looking digital organisation which where people love what they do and are proud to make a positive difference to millions of people’s lives.",
+                           "page":  6,
+                           "xPt":  568.9,
+                           "yPt":  179.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "To find out more about our work and the people who deliver it, please:",
+                           "page":  6,
+                           "xPt":  568.9,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Follow @DWPDigital",
+                           "page":  6,
+                           "xPt":  586.9,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  61,
+                           "text":  "read our regular blogs",
+                           "page":  6,
+                           "xPt":  586.9,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Check our Microsite http://careers.dwp.gov.uk/",
+                           "page":  6,
+                           "xPt":  586.9,
+                           "yPt":  349.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "and our LinkedIn updates https://www.linkedin.com/company/dwp/careers",
+                           "page":  6,
+                           "xPt":  586.9,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  568.9,
+                           "yPt":  434.65
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\f",
+                           "page":  6,
+                           "xPt":  577.9,
+                           "yPt":  434.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "/",
+                           "page":  7,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Senior Technical Architect",
+                           "page":  7,
+                           "xPt":  49.9,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "The locations for this role are Newcastle upon Tyne, Leeds, Sheffield or Manchester.",
+                           "page":  7,
+                           "xPt":  49.9,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  69,
+                           "text":  "About the role",
+                           "page":  7,
+                           "xPt":  49.9,
+                           "yPt":  363.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Digital Channels is made up of 3 Product Areas – Intelligent Automation Garage (IAG), Document Management and Next Generation Contact Centre (NGCC). These 3 areas combine to transform and digitise the way in which DWP delivers customer facing services. ",
+                           "page":  7,
+                           "xPt":  49.9,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "We support 84,000 colleagues with critical services such as Contact Centre, Printing, Robotic Process Automation and Document Retrieval. ",
+                           "page":  7,
+                           "xPt":  309.4,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Over the next 3 years the amount of transactions between DWP and our customers is expected to double. Our challenge is to automate and reduce the amount of time needed to handle these transactions. ",
+                           "page":  7,
+                           "xPt":  309.4,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "This is in areas such as Predictive Messaging, Telephony Self-Service, Automation of repetitive administrative tasks and digitisation of paper notifications. ",
+                           "page":  7,
+                           "xPt":  309.4,
+                           "yPt":  284.25
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Our teams manage change, live run, development and strategic direction for our products. We work across 6 Digital Hubs with diverse, dynamic teams focused on driving better outcomes. ",
+                           "page":  7,
+                           "xPt":  309.4,
+                           "yPt":  361.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "The Document Management team with Digital Channels enables DWP to reduce our reliance on paper communications by creating a range of enhanced, faster, secure and cost effective Digital Channels for the citizen. ",
+                           "page":  7,
+                           "xPt":  309.4,
+                           "yPt":  438.4
+                       },
+                       {
+                           "index":  76,
+                           "text":  "We are responsible for the system that digitise, index, store and electronically deliver incoming customer communications using the paper channel. ",
+                           "page":  7,
+                           "xPt":  568.9,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  77,
+                           "text":  "We are also responsible for the printing activities across the department both in terms of 3000 “Local Printers” any Bulk Printing activity with our print house. ",
+                           "page":  7,
+                           "xPt":  568.9,
+                           "yPt":  229.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "We also support and deliver: ",
+                           "page":  7,
+                           "xPt":  568.9,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Wider business processing \u0026 alignment to the wider cross government digital strategy. (HMTCS, ESA Work Capability, PIP Assessment Providers, Scottish Devolution and wider). ",
+                           "page":  7,
+                           "xPt":  586.9,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "A new Customer Notification solution, using the latest software via new digital integration the new VME replacement platform; supporting business led change, lowering costs, removing expensive \u0026 aged technology/supplier reliance \u0026 enabling channel shift/customer preference.",
+                           "page":  7,
+                           "xPt":  586.9,
+                           "yPt":  405
+                       },
+                       {
+                           "index":  81,
+                           "text":  "General Data Protection Rules compliance mandate by introducing mandatory screens/fields in applications to prevent business users inserting invalid data. Auto disposition will remove records to GDPR specifications at source – manual intervention removed.",
+                           "page":  8,
+                           "xPt":  67.9,
+                           "yPt":  179.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  49.9,
+                           "yPt":  298.15
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Roles and Responsibilities",
+                           "page":  8,
+                           "xPt":  49.9,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Lead, deliver and support technical design of a product or part of a shared platform to meet user needs and business objectives",
+                           "page":  8,
+                           "xPt":  67.9,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Lead on ensuring high quality of technical design, and adherence to enterprise architecture principles and roadmaps",
+                           "page":  8,
+                           "xPt":  67.9,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Build relationships and work collaboratively with Digital professions in agile delivery teams to create VFM solution designs that meet user needs",
+                           "page":  8,
+                           "xPt":  67.9,
+                           "yPt":  469.9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Support development of the DWP Architecture practice by sharing best practice and reference architectures to ensure consistency and coherence of DWP architecture design across DWP",
+                           "page":  8,
+                           "xPt":  327.4,
+                           "yPt":  179.65
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Engage with Enterprise Architects, Domain Architects, Lead Solution Architects and engineering teams to implement the solutions according to agreed and approved architecture designs",
+                           "page":  8,
+                           "xPt":  327.4,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Deliver product solutions and be accountable for product architecture in alignment with engineering",
+                           "page":  8,
+                           "xPt":  327.4,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Identify, capture, share and iterate architecture patterns to ensure consistent and coherent architecture design, contributing to the Enterprise Architecture",
+                           "page":  8,
+                           "xPt":  327.4,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Implement architecture patterns creating reference architectures as real-world working examples of successful architecture design.",
+                           "page":  8,
+                           "xPt":  586.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Create solution options and recommendations - during project discovery and inception phases to drive decision making on best solution design.",
+                           "page":  8,
+                           "xPt":  586.9,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Make technology choices for products in conjunction with the enterprise architecture blueprint, contributing to the update of technology policies where appropriate.",
+                           "page":  8,
+                           "xPt":  586.9,
+                           "yPt":  272.25
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Contribute to building an inclusive digital culture within the department.",
+                           "page":  8,
+                           "xPt":  586.9,
+                           "yPt":  363.75
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Manage junior members of the team and support hiring activities for the Architecture practice.",
+                           "page":  8,
+                           "xPt":  586.9,
+                           "yPt":  414
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\f",
+                           "page":  8,
+                           "xPt":  727.9,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "/",
+                           "page":  9,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  98,
+                           "text":  "The Essential Criteria required to carry out the role are as follows; ",
+                           "page":  9,
+                           "xPt":  49.9,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Experience of Amazon Web Service (AWS) technologies, cloud hosting and networking design patterns, tools and best practice. ",
+                           "page":  9,
+                           "xPt":  64.15,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Experience of Software-as-a-Service (SaaS) cloud-based application deployment technologies, design patterns, tools and best practice. ",
+                           "page":  9,
+                           "xPt":  64.15,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Platform-as-a-Service (PaaS) and Serverless cloud-based application deployment technologies, design patterns, tools and best practice. ",
+                           "page":  9,
+                           "xPt":  64.15,
+                           "yPt":  456.4
+                       },
+                       {
+                           "index":  102,
+                           "text":  "An extensive knowledge of scanning; indexing and automation processes to support an end to end EDRMS / CMS service. ",
+                           "page":  9,
+                           "xPt":  323.65,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Practical Experience of managing/owning a large Enterprise Content Management Service. ",
+                           "page":  9,
+                           "xPt":  323.65,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Demonstrable knowledge/Experience/Management of operating within a multi supplier environment/platform managing High Level Stakeholder Requirements through to Solution Design on to Implementation/Delivery.\f",
+                           "page":  9,
+                           "xPt":  323.65,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  105,
+                           "text":  "/",
+                           "page":  10,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Guaranteed Interview Scheme",
+                           "page":  10,
+                           "xPt":  49.9,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  107,
+                           "text":  "DWP is committed to the employment and career development of disabled people and will guarantee to interview anyone with a disability whose application meets the minimum criteria for the post.",
+                           "page":  10,
+                           "xPt":  49.9,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  49.9,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u000eThe selection process",
+                           "page":  10,
+                           "xPt":  49.9,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  110,
+                           "text":  "The role is being completed in accordance with the Civil Service Recruitment Principles. The selection process will be overseen by the Civil Service Commission through principles of merit and fair and open competition, as outlined in its recruitment principles.",
+                           "page":  10,
+                           "xPt":  309.4,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Stage 1: Application \u0026 Sift \u000b\u000bThe information you provide on your CV and application form will be used to assess you against the essential criteria listed in the advert. \u000b\u000bAll applications will be assessed and sifted based on the essential skills and experience in the job description using the information you provide in your completed application form. \u000b\u000bThe sift panel will use the information relating to your qualifications and employment history (your CV) and your personal statement to assess your experience, skills and knowledge. \u000b\u000bWhen giving details of your employment history you should therefore include details of the work and projects you have been involved in each role and your role and responsibilities therein. \u000b\u000bA NOTE ON ANONYMISATION: DWP operates an anonymised recruitment process. When entering information relating to your employment history you will be asked to remove any personal details that could be used to identify you. This relates to name and contact details which might usually appear on your CV. \u000b\u000bPlease include all other information that you would customarily provide when presenting a CV/cover letter, as the sift panel use this information to assess your application. \u000b\u000bStage 2: Interview \u000b\u000bThe final stage of the process will be a face to face interview where you will be assessed against the essential criteria, behaviors and technical skills listed in the advert. \u000b\u000bThe interview will include a presentation of which details will be provided to candidates successful at sift. \u000b\u000bOnly candidates that have been successful at the previous stage will be invited to attend. \u000b\u000bIf at any time through the selection process, you do not meet the minimum standard required for this role we may contact you to discuss an alternative position. \u000b\u000bFeedback will only be provided if you attend an interview or assessment.",
+                           "page":  10,
+                           "xPt":  309.4,
+                           "yPt":  256.9
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  49.9,
+                           "yPt":  414.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  49.9,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  49.9,
+                           "yPt":  457.9
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  49.9,
+                           "yPt":  479.65
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  239.25
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  326.65
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  370.15
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  413.65
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  309.4,
+                           "yPt":  435.75
+                       },
+                       {
+                           "index":  131,
+                           "text":  "/",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  568.9,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "You will be advised of the format of the final selection panel interview in advance.",
+                           "page":  12,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  142,
+                           "text":  "The locations of the interviews are yet to be confirmed. ",
+                           "page":  12,
+                           "xPt":  49.9,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  143,
+                           "text":  "We may hold a reserve list for up to 6 months.",
+                           "page":  12,
+                           "xPt":  49.9,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Complaints",
+                           "page":  12,
+                           "xPt":  49.9,
+                           "yPt":  237.4
+                       },
+                       {
+                           "index":  145,
+                           "text":  "DWP’s recruitment processes are underpinned by the principle of selection for appointment on merit on the basis of fair and open competition as outlined in the Civil Service Commissioners’ Recruitment Principles details of which can be found here.",
+                           "page":  12,
+                           "xPt":  49.9,
+                           "yPt":  259.15
+                       },
+                       {
+                           "index":  146,
+                           "text":  "If you feel your application has not been treated in accordance with the Principles and you wish to make a complaint, in the first instance you should contact: ",
+                           "page":  12,
+                           "xPt":  49.9,
+                           "yPt":  363.75
+                       },
+                       {
+                           "index":  147,
+                           "text":  "Debra Bradley at DEBRA.BRADLEY@DWP.GOV.UK",
+                           "page":  12,
+                           "xPt":  49.9,
+                           "yPt":  426.75
+                       },
+                       {
+                           "index":  148,
+                           "text":  "If you are not satisfied with the response you receive you can contact the Office of the Civil Service Commissioners.",
+                           "page":  12,
+                           "xPt":  49.9,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  309.4,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Please note:",
+                           "page":  12,
+                           "xPt":  309.4,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Expenses incurred by candidates during the recruitment process will not be reimbursed by the DWP except in exceptional circumstances and only when agreed in advance with the Hiring Manager.",
+                           "page":  12,
+                           "xPt":  309.4,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\f",
+                           "page":  12,
+                           "xPt":  370.9,
+                           "yPt":  243
+                       },
+                       {
+                           "index":  153,
+                           "text":  "/\u000ePlease include:",
+                           "page":  13,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  154,
+                           "text":  "Your CV",
+                           "page":  13,
+                           "xPt":  323.65,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  "A Personal Statement describing how you best meet the Essential Criteria for the role ",
+                           "page":  13,
+                           "xPt":  323.65,
+                           "yPt":  174.75
+                       },
+                       {
+                           "index":  156,
+                           "text":  "A completed diversity questionnaire; and",
+                           "page":  13,
+                           "xPt":  323.65,
+                           "yPt":  225
+                       },
+                       {
+                           "index":  157,
+                           "text":  "A completed Guaranteed Interview Scheme form (if applicable).",
+                           "page":  13,
+                           "xPt":  323.65,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  309.4,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  309.4,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  309.4,
+                           "yPt":  341.25
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  309.4,
+                           "yPt":  363.4
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  309.4,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  309.4,
+                           "yPt":  406.9
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  309.4,
+                           "yPt":  428.65
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  309.4,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  309.4,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  167,
+                           "text":  "Please note that at your interview, you will be required to provide proof of identity and, where necessary, permission to work as required by the government. ",
+                           "page":  13,
+                           "xPt":  568.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\f",
+                           "page":  13,
+                           "xPt":  653.25,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  169,
+                           "text":  "Please note that the dates below are only indicative at this stage and could be subject to change. Please let us know in your application if you are unable to meet these timeframes. ",
+                           "page":  14,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  170,
+                           "text":  "The anticipated timetable is as follows:",
+                           "page":  14,
+                           "xPt":  49.9,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  171,
+                           "text":  "Closing Date",
+                           "page":  14,
+                           "xPt":  49.9,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  172,
+                           "text":  "Please refer to Advert",
+                           "page":  14,
+                           "xPt":  423,
+                           "yPt":  211.15
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  792,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  174,
+                           "text":  "Sift Meeting",
+                           "page":  14,
+                           "xPt":  49.9,
+                           "yPt":  273.75
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Sifting will take place at regular intervals throughout the course of the campaign.",
+                           "page":  14,
+                           "xPt":  423,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  792,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  177,
+                           "text":  "Assessment Exercises",
+                           "page":  14,
+                           "xPt":  49.9,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  178,
+                           "text":  "None.",
+                           "page":  14,
+                           "xPt":  423,
+                           "yPt":  333
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  792,
+                           "yPt":  312
+                       },
+                       {
+                           "index":  180,
+                           "text":  "Final Panel Interviews",
+                           "page":  14,
+                           "xPt":  49.9,
+                           "yPt":  393.75
+                       },
+                       {
+                           "index":  181,
+                           "text":  "Interviews will take place from mid-September to early October. ",
+                           "page":  14,
+                           "xPt":  423,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  792,
+                           "yPt":  372
+                       },
+                       {
+                           "index":  183,
+                           "text":  "Candidates are asked to note the above timetable, exercising flexibility through the recruitment and selection process.\f",
+                           "page":  14,
+                           "xPt":  49.9,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  184,
+                           "text":  "/",
+                           "page":  15,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\u000eWorking Hours: New entrants to the Civil Service and existing Civil Servants appointed on promotion - basic hours of work will be 37 hours per week, excluding lunch breaks. ",
+                           "page":  15,
+                           "xPt":  49.9,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Existing civil servants appointed on level transfer, your current contractual entitlements in relation to basic hours of work will continue to apply.",
+                           "page":  15,
+                           "xPt":  309.4,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  187,
+                           "text":  "Salary: the salary for this role is up to £61,000.    ",
+                           "page":  15,
+                           "xPt":  309.4,
+                           "yPt":  256.9
+                       },
+                       {
+                           "index":  188,
+                           "text":  "The salary for this role is up to £57,275 p.a. Where the maximum salary is offered an additional allowance up to £3,725 may be paid for exceptional candidates depending on skills and experience. ",
+                           "page":  15,
+                           "xPt":  309.4,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  189,
+                           "text":  "In all cases the additional allowance is non-pensionable. The requirement to continue paying an additional allowance and the amount payable is subject to review at least annually. ",
+                           "page":  15,
+                           "xPt":  309.4,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  190,
+                           "text":  "Flexible starting pay may apply to these roles",
+                           "page":  15,
+                           "xPt":  309.4,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  309.4,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Tax-Free Childcare Scheme: More information including eligibility can be found at: ",
+                           "page":  15,
+                           "xPt":  568.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  193,
+                           "text":  "https://www.gov.uk/",
+                           "page":  15,
+                           "xPt":  568.9,
+                           "yPt":  179.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  568.9,
+                           "yPt":  194.65
+                       },
+                       {
+                           "index":  195,
+                           "text":  "Pension: Entitled to membership of a Civil Service Pension Scheme. More information can be found at: ",
+                           "page":  15,
+                           "xPt":  568.9,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  196,
+                           "text":  "http://www.civilservicepensionscheme.org.uk/",
+                           "page":  15,
+                           "xPt":  568.9,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  197,
+                           "text":  "Please note:",
+                           "page":  15,
+                           "xPt":  568.9,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  198,
+                           "text":  "If you previously worked for an employer who participated in the Civil Service Pension Scheme, different conditions may apply, as may your benefits if you left the Civil Service with an early retirement, severance, or redundancy package.\f",
+                           "page":  15,
+                           "xPt":  568.9,
+                           "yPt":  308.25
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  49.9,
+                           "yPt":  295.9
+                       },
+                       {
+                           "index":  200,
+                           "text":  "\u000eAbatement of pension may apply if you are in receipt of a public service pension. In addition, civil servants who have been granted early retirement (under the terms of the Compulsory Early Retirement, Compulsory Early Severance, Flexible Early Retirement or Flexible Early Severance schemes) may be required to repay all or part of their lump sum compensation payments if their re-employment commences during the period represented by the compensation payment.",
+                           "page":  16,
+                           "xPt":  49.9,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Annual leave: ",
+                           "page":  16,
+                           "xPt":  309.4,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  202,
+                           "text":  " New entrants to the Civil Service will be entitled to an annual leave allowance of 25 days in the first year. This will increase to 30 days after 10 years. In addition to this you are entitled to 8 public/bank holidays plus an additional day for the Queen’s Birthday.",
+                           "page":  16,
+                           "xPt":  309.4,
+                           "yPt":  325.9
+                       },
+                       {
+                           "index":  203,
+                           "text":  "Nationality: This post is open to UK Nationals, British Nationals Overseas, British Protected Persons, Commonwealth Citizens, EEA Nationals of other member states and certain non EEA family members and Swiss Nationals under the Swiss EU Agreement.",
+                           "page":  16,
+                           "xPt":  309.4,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  204,
+                           "text":  "Civil Service Code: The Civil Service Code sets out the constitutional framework within which all civil servants work and the values they are expected to uphold.\f",
+                           "page":  16,
+                           "xPt":  568.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  17,
+                           "xPt":  49.9,
+                           "yPt":  295.9
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\u000ePre-employment checks: The responsibilities of the Department mean that we set very high standards for our staff. Honesty and integrity are essential and form part of the core values of the Civil Service. We will always carefully check the suitability of new employees for employment at the DWP and are not tolerant of dishonest behaviour. We do not condone criminal activity in any way. However, within these constraints, we recognise the contribution that ex-offenders can make to a workforce. Our aim is to ensure that potentially suitable candidates for employment are not automatically ruled out from employment with the DWP. As such, having a criminal record will not automatically bar an individual from working with us.",
+                           "page":  17,
+                           "xPt":  49.9,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\f",
+                           "page":  17,
+                           "xPt":  398.25,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  208,
+                           "text":  "/",
+                           "page":  18,
+                           "xPt":  49.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u000eThe DWP is committed to a policy of equal opportunity for all staff. We will not discriminate on grounds of gender, gender identity, race, disability, sexual orientation, religion or belief, age, those with caring responsibilities, part time workers or any other factor irrelevant to a person’s work.",
+                           "page":  18,
+                           "xPt":  49.9,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  210,
+                           "text":  "We encourage a diverse workforce and aim to provide a working environment where all staff at all levels are valued and respected, and where discrimination, bullying, promotion of negative stereotyping and harassment are not tolerated.",
+                           "page":  18,
+                           "xPt":  309.4,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  211,
+                           "text":  "Assessment for recruitment, selection, appraisal, training and career progression purposes is based both on the individual’s ability and suitability for the work.",
+                           "page":  18,
+                           "xPt":  309.4,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  212,
+                           "text":  "We are committed to providing all staff with opportunities to maximise their skills and achieve their potential, offering flexible working arrangements wherever possible.",
+                           "page":  18,
+                           "xPt":  309.4,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  213,
+                           "text":  "As a public authority the DWP has statutory duties placed on it that require it to promote equality of opportunity and eliminate unlawful discrimination. We expect all staff to assist the department in meeting these obligations. All staff should have due regard for the need to promote good relations between individuals from different groups and work towards achieving equality of opportunity for all.",
+                           "page":  18,
+                           "xPt":  568.9,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  214,
+                           "text":  "The DWP has concluded that membership of any group or organisation that promotes hatred in its philosophy, aims, principles or policies based on gender, gender identity, race, disability, sexual orientation, religion or belief is incompatible with the work and values of the DWP.",
+                           "page":  18,
+                           "xPt":  568.9,
+                           "yPt":  276.4
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\f",
+                           "page":  18,
+                           "xPt":  629.25,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  216,
+                           "text":  "Contact us",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  228.4
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  240
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  220,
+                           "text":  "If you would like to discuss the role in more detail, or have any questions, please contact ",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  264
+                       },
+                       {
+                           "index":  221,
+                           "text":  "digitalworkplace.recruitment2019@dwp.gov.uk",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  318
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  340.9
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  19,
+                           "xPt":  49.9,
+                           "yPt":  363.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

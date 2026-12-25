@@ -1,0 +1,2330 @@
+{
+  "$schema": "./word-oracle.schema.json",
+  "schemaVersion": 1,
+  "corpus": {
+    "id": "docx-fidelity",
+    "revision": "2026-12-09"
+  },
+  "thresholds": {
+    "maxPageCountDelta": 0,
+    "maxParagraphCountDelta": 0,
+    "minPageHitRatio": 0.98,
+    "maxDyP95Px": 2,
+    "maxDyPx": 8,
+    "maxDxP95Px": 4
+  },
+  "cases": [
+    {
+      "id": "13_IEEE_Style_Paper",
+      "source": {
+        "path": "sources/external/13_IEEE_Style_Paper.docx",
+        "sha256": "ca9e94626946656fd33db0371960ba8c034d6944665e58d3db8ddc489246a603",
+        "bytes": 37958
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:51:16Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:51:16Z",
+        "pageCount": 2,
+        "paragraphCount": 37,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 90,
+            "rightMarginPt": 90
+          }
+        ],
+        "artifact": "oracles/13_IEEE_Style_Paper/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "14_Thesis_Chapter",
+      "source": {
+        "path": "sources/external/14_Thesis_Chapter.docx",
+        "sha256": "5ff622c53205f6064437104c337481bc5233bd06b79a3789fd019c8629504209",
+        "bytes": 37861
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:51:22Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:51:22Z",
+        "pageCount": 2,
+        "paragraphCount": 44,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 90,
+            "rightMarginPt": 90
+          }
+        ],
+        "artifact": "oracles/14_Thesis_Chapter/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "20260317_sample_CN",
+      "source": {
+        "path": "sources/external/20260317_sample_CN.docx",
+        "sha256": "b1598012909b65e8c8c78ad361cee093bf45a942c7d57f2f211188f89ebad64f",
+        "bytes": 122870
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:51:35Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:51:35Z",
+        "pageCount": 2,
+        "paragraphCount": 85,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 791.95,
+            "topMarginPt": 56.7,
+            "bottomMarginPt": 56.7,
+            "leftMarginPt": 36,
+            "rightMarginPt": 36
+          }
+        ],
+        "artifact": "oracles/20260317_sample_CN/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "20260318_issue",
+      "source": {
+        "path": "sources/external/20260318_issue.docx",
+        "sha256": "36ae945bc0590a4d2b97e5490d92c0e3239797476f2e00d248c060fd4c53a2d1",
+        "bytes": 238523
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:51:49Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:51:49Z",
+        "pageCount": 7,
+        "paragraphCount": 145,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 36,
+            "rightMarginPt": 36
+          }
+        ],
+        "artifact": "oracles/20260318_issue/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "CCU_article",
+      "source": {
+        "path": "sources/external/CCU_article.docx",
+        "sha256": "67ebd3b7627edab2f914a8b9327773dbce7d7b2bf614fc89a79c44c4f9d3c94f",
+        "bytes": 390211
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:52:33Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:52:33Z",
+        "pageCount": 21,
+        "paragraphCount": 440,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 14,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 2,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 3,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 63,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 4,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 5,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 96,
+            "bottomMarginPt": 86.05,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 6,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 77.9,
+            "bottomMarginPt": 86.05,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 7,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 96,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 8,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 96,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 9,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 96,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 10,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 82,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 11,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 96,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 12,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 96,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 13,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 14,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 14,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 14,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 15,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 14,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 16,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 14,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 17,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 69,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 18,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 82,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 19,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 96,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 20,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 67,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 21,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 82,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 22,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 96,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 23,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 67,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 24,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 25,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 14,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 26,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 14,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 27,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 14,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 28,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 66,
+            "bottomMarginPt": 14,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          },
+          {
+            "index": 29,
+            "widthPt": 595.5,
+            "heightPt": 842,
+            "topMarginPt": 68,
+            "bottomMarginPt": 52,
+            "leftMarginPt": 77.95,
+            "rightMarginPt": 63.75
+          }
+        ],
+        "artifact": "oracles/CCU_article/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "chinese-mixed",
+      "source": {
+        "path": "sources/chinese-mixed.docx",
+        "sha256": "189b875ed681299e768ef21806a80295b592bc6f237972ca2a8d4e0154f8e91e",
+        "bytes": 35981
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:03:39Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:03:39Z",
+        "pageCount": 1,
+        "paragraphCount": 8,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          }
+        ],
+        "artifact": "oracles/chinese-mixed/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Class News",
+      "source": {
+        "path": "sources/external/Class News.docx",
+        "sha256": "00697de021096aea802d2fbcac46247d1b9f8d3335705305c25ca71f0123a3d3",
+        "bytes": 235902
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:52:46Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:52:46Z",
+        "pageCount": 6,
+        "paragraphCount": 127,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 36,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 2,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 36,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 3,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 36,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 4,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 36,
+            "rightMarginPt": 36
+          }
+        ],
+        "artifact": "oracles/Class News/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Confirmatory_Affidavit",
+      "source": {
+        "path": "sources/external/Confirmatory_Affidavit.docx",
+        "sha256": "88dea80677f422afd08c2b0d19eab85d8e2e69cbbf0f4bc949ddf5113990f239",
+        "bytes": 36193
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:52:52Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:52:52Z",
+        "pageCount": 2,
+        "paragraphCount": 35,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 72,
+            "rightMarginPt": 72
+          }
+        ],
+        "artifact": "oracles/Confirmatory_Affidavit/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Cooperation Agreement Template",
+      "source": {
+        "path": "sources/external/Cooperation Agreement Template.docx",
+        "sha256": "d1e5950fdd39a4e7067bd01ee89fe1a307a7e30da1113a362b5dffd02bf0798c",
+        "bytes": 16066
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:53:01Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:53:01Z",
+        "pageCount": 7,
+        "paragraphCount": 103,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 104.9,
+            "bottomMarginPt": 99.2,
+            "leftMarginPt": 79.35,
+            "rightMarginPt": 73.7
+          },
+          {
+            "index": 2,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 90,
+            "rightMarginPt": 90
+          }
+        ],
+        "artifact": "oracles/Cooperation Agreement Template/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "docx-fields-controls",
+      "source": {
+        "path": "apps/demo/public/samples/docx-fields-controls.docx",
+        "sha256": "e7892dbecd8e9b9d435dbe0a2731edf645510c7c1cf01ad27510868c12cca7e5",
+        "bytes": 36724
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:56:32Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:56:32Z",
+        "pageCount": 1,
+        "paragraphCount": 22,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 90,
+            "rightMarginPt": 90
+          }
+        ],
+        "artifact": "oracles/docx-fields-controls/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "docx-merged-table",
+      "source": {
+        "path": "test-data/corpus/docx-merged-table.docx",
+        "sha256": "5c20192422684beff138a169a092e4184fd7b847e54885b56798818470223f49",
+        "bytes": 1440
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:56:53Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:56:53Z",
+        "pageCount": 1,
+        "paragraphCount": 36,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 72,
+            "rightMarginPt": 72
+          }
+        ],
+        "artifact": "oracles/docx-merged-table/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "docx-svg-pictures",
+      "source": {
+        "path": "test-data/corpus/docx-svg-pictures.docx",
+        "sha256": "6ed32d8a08ada836152a65dd9b1749130b84a9f2bcea28057ade5963a731d15d",
+        "bytes": 5070
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:56:59Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:56:59Z",
+        "pageCount": 1,
+        "paragraphCount": 7,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 72,
+            "rightMarginPt": 72
+          }
+        ],
+        "artifact": "oracles/docx-svg-pictures/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "docx-two-columns",
+      "source": {
+        "path": "test-data/corpus/docx-two-columns.docx",
+        "sha256": "5b2924e4b93eb4738752ca20ef8b22e08493652ce2066853d9e7ea3096aefe24",
+        "bytes": 1112
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:56:48Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:56:48Z",
+        "pageCount": 1,
+        "paragraphCount": 8,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 72,
+            "rightMarginPt": 72
+          }
+        ],
+        "artifact": "oracles/docx-two-columns/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Fabrikam",
+      "source": {
+        "path": "sources/external/Fabrikam.docx",
+        "sha256": "b508a150504ef38d456d55f0070f56de7a23ed2b8ad07289e0c7d175e20edc65",
+        "bytes": 85782
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:53:10Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:53:10Z",
+        "pageCount": 1,
+        "paragraphCount": 77,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 28.8,
+            "bottomMarginPt": 21.6,
+            "leftMarginPt": 54,
+            "rightMarginPt": 54
+          }
+        ],
+        "artifact": "oracles/Fabrikam/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Invoice",
+      "source": {
+        "path": "sources/external/Invoice.docx",
+        "sha256": "ea8006057fad63b05554de0e14852a8c85bf356d8ff3cb503f30f3c6b5b92cb1",
+        "bytes": 45747
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:53:25Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:53:25Z",
+        "pageCount": 1,
+        "paragraphCount": 119,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 20.15,
+            "bottomMarginPt": 24.4,
+            "leftMarginPt": 54,
+            "rightMarginPt": 54
+          }
+        ],
+        "artifact": "oracles/Invoice/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "invoice-table",
+      "source": {
+        "path": "sources/invoice-table.docx",
+        "sha256": "340d3b8c0e4517d7c789eeea6fefc7006bab13c665b6e607e19d41edc49e68b9",
+        "bytes": 36004
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:03:50Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:03:50Z",
+        "pageCount": 1,
+        "paragraphCount": 45,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          }
+        ],
+        "artifact": "oracles/invoice-table/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Issue159_PageLayoutOptions",
+      "source": {
+        "path": "sources/external/Issue159_PageLayoutOptions.docx",
+        "sha256": "c15c38d61c70e6ad9e1e39234bf4a2471225a01441af432253fa3a039ea9ba7d",
+        "bytes": 1095
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:53:29Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:53:29Z",
+        "pageCount": 1,
+        "paragraphCount": 25,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 72,
+            "rightMarginPt": 72
+          }
+        ],
+        "artifact": "oracles/Issue159_PageLayoutOptions/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "issue202605",
+      "source": {
+        "path": "sources/external/issue202605.docx",
+        "sha256": "0d984e0501e4b64ee54a7231bf6db372d9b54a804abf759eb448859ba76a77eb",
+        "bytes": 29162
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:53:50Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:53:50Z",
+        "pageCount": 3,
+        "paragraphCount": 176,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 28.35,
+            "bottomMarginPt": 39.7,
+            "leftMarginPt": 34,
+            "rightMarginPt": 34
+          }
+        ],
+        "artifact": "oracles/issue202605/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "issue26050501",
+      "source": {
+        "path": "sources/external/issue26050501.docx",
+        "sha256": "f02625abf5b0ec8f3868b6e09724dd0000d102731733e7018008b5ad11905ae6",
+        "bytes": 18842
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:53:55Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:53:55Z",
+        "pageCount": 3,
+        "paragraphCount": 20,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 90,
+            "rightMarginPt": 90
+          }
+        ],
+        "artifact": "oracles/issue26050501/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Issue79_FilledContract",
+      "source": {
+        "path": "sources/external/Issue79_FilledContract.docx",
+        "sha256": "ecfde68f5701341df4d610373938f477081674ef81b0f44f4679a2d32c4b887a",
+        "bytes": 13045
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:54:01Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:54:01Z",
+        "pageCount": 1,
+        "paragraphCount": 48,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 90,
+            "rightMarginPt": 90
+          }
+        ],
+        "artifact": "oracles/Issue79_FilledContract/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Issue79_TemplateContract",
+      "source": {
+        "path": "sources/external/Issue79_TemplateContract.docx",
+        "sha256": "f88f0e9a332d05cea41ac82195c37fb08ba8593a22138af3a9d56d710e956f22",
+        "bytes": 13616
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:54:06Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:54:06Z",
+        "pageCount": 1,
+        "paragraphCount": 48,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 90,
+            "rightMarginPt": 90
+          }
+        ],
+        "artifact": "oracles/Issue79_TemplateContract/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Issue83_Output",
+      "source": {
+        "path": "sources/external/Issue83_Output.docx",
+        "sha256": "6958a536d4d489bce7580f9e598e9b7c597c205cc1cce743ee7f0338c1d3c364",
+        "bytes": 19397
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:54:10Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:54:10Z",
+        "pageCount": 1,
+        "paragraphCount": 3,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 70.85,
+            "bottomMarginPt": 56.7,
+            "leftMarginPt": 70.85,
+            "rightMarginPt": 70.85
+          }
+        ],
+        "artifact": "oracles/Issue83_Output/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "issues66",
+      "source": {
+        "path": "sources/external/issues66.docx",
+        "sha256": "d1118f164b88aa7e04cfbb10b2256898d29fd52b770cdbf2a0b5f38d2bf24c34",
+        "bytes": 20029
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:54:21Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:54:21Z",
+        "pageCount": 3,
+        "paragraphCount": 84,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 841.9,
+            "heightPt": 595.3,
+            "topMarginPt": 65.2,
+            "bottomMarginPt": 65.2,
+            "leftMarginPt": 51.05,
+            "rightMarginPt": 51.05
+          },
+          {
+            "index": 2,
+            "widthPt": 841.9,
+            "heightPt": 595.3,
+            "topMarginPt": 65.2,
+            "bottomMarginPt": 65.2,
+            "leftMarginPt": 51.05,
+            "rightMarginPt": 51.05
+          }
+        ],
+        "artifact": "oracles/issues66/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "MODERN LIVING",
+      "source": {
+        "path": "sources/external/MODERN LIVING.docx",
+        "sha256": "bb11bd8a5fd2f307afbb87556134f60349f43b293b56f2f5c172002c4ab64fcf",
+        "bytes": 339910
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:54:28Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:54:28Z",
+        "pageCount": 2,
+        "paragraphCount": 51,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 18,
+            "leftMarginPt": 36,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 2,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 36,
+            "rightMarginPt": 36
+          }
+        ],
+        "artifact": "oracles/MODERN LIVING/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "nthu_article",
+      "source": {
+        "path": "sources/external/nthu_article.docx",
+        "sha256": "c7ab7d0a9e02e9a9b87c47b49b6dc19dd8435ef2c77a0a95eb2e2e2df320cd9e",
+        "bytes": 263110
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:55:04Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:55:04Z",
+        "pageCount": 20,
+        "paragraphCount": 334,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 85.05,
+            "rightMarginPt": 85.05
+          }
+        ],
+        "artifact": "oracles/nthu_article/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "OSCAR WARD",
+      "source": {
+        "path": "sources/external/OSCAR WARD.docx",
+        "sha256": "03f81a9069e16aa4d7be503a433ed11dd6884854b2e8eae2e8b2911a6a86a672",
+        "bytes": 33550
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:55:09Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:55:09Z",
+        "pageCount": 1,
+        "paragraphCount": 23,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 72,
+            "rightMarginPt": 72
+          }
+        ],
+        "artifact": "oracles/OSCAR WARD/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "page-sizes",
+      "source": {
+        "path": "sources/page-sizes.docx",
+        "sha256": "28719a3e26d8e1328c04b2f73204ef82aef0ad0ecce664049ddcf3134ec77d6f",
+        "bytes": 38003
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:03:57Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:03:57Z",
+        "pageCount": 7,
+        "paragraphCount": 65,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          },
+          {
+            "index": 2,
+            "widthPt": 841.9,
+            "heightPt": 595.3,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          },
+          {
+            "index": 3,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          }
+        ],
+        "artifact": "oracles/page-sizes/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "report-with-image",
+      "source": {
+        "path": "sources/report-with-image.docx",
+        "sha256": "736d71d2aed7802e51ddea4aa7b8b2980ad4ebccce5ce4c9b69105e469f15c6d",
+        "bytes": 56892
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:08:00Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:08:00Z",
+        "pageCount": 2,
+        "paragraphCount": 9,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          }
+        ],
+        "artifact": "oracles/report-with-image/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "review-comments",
+      "source": {
+        "path": "apps/demo/public/samples/review-comments.docx",
+        "sha256": "9e8d1852f7cde12e83bd91d0452a2941fff5b4b55f901235d1ba5c22f1f60e09",
+        "bytes": 36885
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:56:39Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:56:39Z",
+        "pageCount": 1,
+        "paragraphCount": 4,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          }
+        ],
+        "artifact": "oracles/review-comments/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "review-threads",
+      "source": {
+        "path": "apps/demo/public/samples/review-threads.docx",
+        "sha256": "28c5029ab40dae32ed8f73a4fe33aaa5ecf0f8d5308e71a9ee5d1c77b228b3b3",
+        "bytes": 38005
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:56:44Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:56:44Z",
+        "pageCount": 1,
+        "paragraphCount": 25,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          }
+        ],
+        "artifact": "oracles/review-threads/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "SA8000 ch sample",
+      "source": {
+        "path": "sources/external/SA8000 ch sample.docx",
+        "sha256": "60b601c4237c85e7354b1152290270729535c50dcf4cc8e3519943f605d028c9",
+        "bytes": 24718
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:55:23Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:55:23Z",
+        "pageCount": 3,
+        "paragraphCount": 100,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 7.1,
+            "bottomMarginPt": 14.2,
+            "leftMarginPt": 28.35,
+            "rightMarginPt": 28.3
+          }
+        ],
+        "artifact": "oracles/SA8000 ch sample/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "sections-columns",
+      "source": {
+        "path": "sources/sections-columns.docx",
+        "sha256": "c4c1b8ad5f7ab70f4b2d8c7e572a1492b2d614149f80ddcff7041b514a9b994a",
+        "bytes": 59524
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:07:56Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:07:56Z",
+        "pageCount": 4,
+        "paragraphCount": 41,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          },
+          {
+            "index": 2,
+            "widthPt": 792,
+            "heightPt": 612,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          },
+          {
+            "index": 3,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          }
+        ],
+        "artifact": "oracles/sections-columns/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Support_Letter",
+      "source": {
+        "path": "sources/external/Support_Letter.docx",
+        "sha256": "316f41c441051d8e76e493d7e7af960447392a0d63a0aa3d31a806bef1244e8f",
+        "bytes": 38575
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:55:28Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:55:28Z",
+        "pageCount": 1,
+        "paragraphCount": 26,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 72,
+            "rightMarginPt": 72
+          }
+        ],
+        "artifact": "oracles/Support_Letter/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "table-structures",
+      "source": {
+        "path": "sources/table-structures.docx",
+        "sha256": "1c5453c9e0b16a0fc96a4b88655f14796f061aadca1bcc251281d3b3389a6adf",
+        "bytes": 37303
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:07:49Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:07:49Z",
+        "pageCount": 3,
+        "paragraphCount": 452,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 50.4,
+            "bottomMarginPt": 50.4,
+            "leftMarginPt": 57.6,
+            "rightMarginPt": 57.6
+          }
+        ],
+        "artifact": "oracles/table-structures/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "Template for MSc Thesis",
+      "source": {
+        "path": "sources/external/Template for MSc Thesis.docx",
+        "sha256": "fc8fea294f2aa4bf4b98d911250427d1f02a9a5264a971bdccf008df574e4db7",
+        "bytes": 116462
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:55:48Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:55:48Z",
+        "pageCount": 17,
+        "paragraphCount": 210,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 2,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 3,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 4,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 5,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 6,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 7,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 8,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 9,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 10,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          },
+          {
+            "index": 11,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 36,
+            "bottomMarginPt": 36,
+            "leftMarginPt": 50.4,
+            "rightMarginPt": 36
+          }
+        ],
+        "artifact": "oracles/Template for MSc Thesis/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "TestIssue61",
+      "source": {
+        "path": "sources/external/TestIssue61.docx",
+        "sha256": "2ed27c9cfe720f46d3a29ccec138f32562cd2a899be3244b561f922791ad7da4",
+        "bytes": 2463
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:55:53Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:55:53Z",
+        "pageCount": 8,
+        "paragraphCount": 22,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 90,
+            "rightMarginPt": 90
+          }
+        ],
+        "artifact": "oracles/TestIssue61/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "TestIssue78",
+      "source": {
+        "path": "sources/external/TestIssue78.docx",
+        "sha256": "725212b5d213b9cb0682f9bf6b053740914c2ca42f1c428e8a4ce1b495527c42",
+        "bytes": 16327
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:55:59Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:55:59Z",
+        "pageCount": 1,
+        "paragraphCount": 29,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.3,
+            "heightPt": 841.9,
+            "topMarginPt": 72,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 90,
+            "rightMarginPt": 90
+          }
+        ],
+        "artifact": "oracles/TestIssue78/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "TestIssue90",
+      "source": {
+        "path": "sources/external/TestIssue90.docx",
+        "sha256": "3db1222e130ec7d8fbb40c7e43e30081e79042f702e2360d8f7d30db53d368e0",
+        "bytes": 572038
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:56:05Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:56:05Z",
+        "pageCount": 1,
+        "paragraphCount": 22,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 54,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 72,
+            "rightMarginPt": 72
+          }
+        ],
+        "artifact": "oracles/TestIssue90/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "TestIssue91",
+      "source": {
+        "path": "sources/external/TestIssue91.docx",
+        "sha256": "543bc5e64f6d0053d6f19bc8ee2a1a4a8c0a9ce6a6887aed2c0b0a1554f26c07",
+        "bytes": 23567
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:56:14Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:56:14Z",
+        "pageCount": 3,
+        "paragraphCount": 61,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 612,
+            "heightPt": 792,
+            "topMarginPt": 45,
+            "bottomMarginPt": 72,
+            "leftMarginPt": 72,
+            "rightMarginPt": 72
+          }
+        ],
+        "artifact": "oracles/TestIssue91/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    },
+    {
+      "id": "TestIssue93",
+      "source": {
+        "path": "sources/external/TestIssue93.docx",
+        "sha256": "6344c12d731e7485ece2cf81de29ba9215160eeeb98c84f0273af95e5759a2ae",
+        "bytes": 47773
+      },
+      "oracle": {
+        "provider": {
+          "id": "microsoft-word-desktop",
+          "displayName": "Microsoft Word Desktop",
+          "version": "16.0",
+          "build": "16.0.20625"
+        },
+        "environment": {
+          "platform": "win32",
+          "locale": "en-US",
+          "timezone": "China Standard Time",
+          "capturedAt": "2026-12-09T15:56:27Z",
+          "fontPolicy": "host"
+        },
+        "capturedAt": "2026-12-09T15:56:27Z",
+        "pageCount": 1,
+        "paragraphCount": 107,
+        "sections": [
+          {
+            "index": 1,
+            "widthPt": 595.35,
+            "heightPt": 841.95,
+            "topMarginPt": 42.55,
+            "bottomMarginPt": 42.55,
+            "leftMarginPt": 42.55,
+            "rightMarginPt": 42.55
+          }
+        ],
+        "artifact": "oracles/TestIssue93/oracle.json",
+        "pdf": null
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      }
+    }
+  ]
+}
