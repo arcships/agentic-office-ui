@@ -80,6 +80,7 @@ const coreBehaviorFiles = [
   "tests/unit/i18n.test.mjs",
   "tests/unit/image-budget.test.mjs",
   "tests/unit/docx-core.test.mjs",
+  "tests/unit/docx-agent-session.test.mjs",
   "tests/unit/docx-demo-acceptance.test.mjs",
   "tests/unit/docx-search.test.mjs",
   "tests/unit/docx-replace.test.mjs",
