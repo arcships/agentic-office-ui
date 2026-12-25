@@ -5,6 +5,12 @@
 
 export { renderParagraphRuns, type ParagraphRunRenderOptions, type NoteMarkerLabels } from "./paragraph-runs"
 export { renderStaticHtml } from "./static-html"
+export {
+  wrapHtmlInDeterministicLineBoxes,
+  htmlHasAutonomousLayout,
+  computeFallbackScaleXClamp,
+  type DeterministicLineBoxOptions,
+} from "./paragraph-lines"
 
 // Sub-module exports for advanced consumers
 export { renderTextRun, type TextRunRenderContext, type TextRunRenderResult } from "./paragraph-runs-text"

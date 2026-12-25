@@ -433,6 +433,14 @@ export function paragraphExplicitPageBreakStartsNextNode(
   );
 }
 
+export function paragraphStartsWithExplicitPageBreak(paragraph: ParagraphNode): boolean {
+  if (!paragraphHasExplicitPageBreak(paragraph) || paragraphIsOnlyExplicitPageBreak(paragraph)) {
+    return false;
+  }
+  const offsets = collectParagraphExplicitPageBreakOffsets(paragraph);
+  return offsets.includes(0);
+}
+
 export function paragraphHasTrailingExplicitPageBreak(paragraph: ParagraphNode): boolean {
   if (!paragraphHasExplicitPageBreak(paragraph)) {
     return false;
@@ -721,7 +729,7 @@ export function collectTopLevelExplicitPageBreakStartNodeIndexes(
     const hasNextNode = nodeIndex + 1 < nodes.length;
 
     if (node.type === "paragraph") {
-      if (paragraphHasPageBreakBefore(node)) {
+      if (paragraphHasPageBreakBefore(node) || paragraphStartsWithExplicitPageBreak(node)) {
         breaks.add(nodeIndex);
       }
 

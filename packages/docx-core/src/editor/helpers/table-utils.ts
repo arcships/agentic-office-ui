@@ -507,6 +507,28 @@ export function deriveColumnWidthsFromTableRows(
     return undefined;
   }
 
+  // If a row specifies widths for only a subset of its columns (e.g. a 15-twip
+  // spacer cell next to an unsized body cell), fill the unspecified columns
+  // from any known table width (tblW or tblGrid sum) so they are never crushed
+  // to 1 twip.
+  const missingCount = bestCandidate.filter((value) => value <= 0).length;
+  if (missingCount > 0) {
+    const gridSum = (table.style?.columnWidthsTwips ?? []).reduce(
+      (sum, value) => sum + (Number.isFinite(value) && value > 0 ? value : 0),
+      0
+    );
+    const declaredTableTwips =
+      Number.isFinite(table.style?.widthTwips) && (table.style?.widthTwips as number) > 0
+        ? (table.style?.widthTwips as number)
+        : 0;
+    const knownTotalTwips = Math.max(declaredTableTwips, gridSum);
+    const remainingTwips = knownTotalTwips - bestTotalWidth;
+    if (remainingTwips > 0) {
+      const fillTwips = remainingTwips / missingCount;
+      bestCandidate = bestCandidate.map((value) => (value > 0 ? value : fillTwips));
+    }
+  }
+
   return normalizeColumnWidthsTwips(bestCandidate, columnCount);
 }
 
@@ -517,7 +539,7 @@ export function normalizeColumnWidthsTwips(
   const fallback = 1440 / Math.max(1, columnCount);
   const sanitized = Array.from({ length: columnCount }, (_, index) => {
     const raw = widths[index];
-    if (!Number.isFinite(raw)) {
+    if (!Number.isFinite(raw) || (raw as number) <= 0) {
       return fallback;
     }
     return Math.max(1, raw);

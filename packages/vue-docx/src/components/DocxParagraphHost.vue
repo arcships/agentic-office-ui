@@ -12,7 +12,7 @@
     :data-docx-paragraph-host="true"
     :data-docx-paragraph-node-index="paragraphIndex"
     :data-docx-source-id="sourceId"
-    data-testid="editor-paragraph"
+    :data-testid="hasRenderedTocEntries ? 'editor-toc-container' : 'editor-paragraph'"
     :data-node-index="paragraphIndex"
     :suppresscontenteditablewarning="editable ? 'true' : undefined"
     :dir="paragraph.style?.direction"
@@ -39,7 +39,7 @@
     :data-docx-paragraph-host="true"
     :data-docx-paragraph-node-index="paragraphIndex"
     :data-docx-source-id="sourceId"
-    data-testid="editor-paragraph"
+    :data-testid="hasRenderedTocEntries ? 'editor-toc-container' : 'editor-paragraph'"
     :data-node-index="paragraphIndex"
     :dir="paragraph.style?.direction"
     :style="[paragraphStyle, mirrorHostStyle]"
@@ -92,6 +92,7 @@ import {
   reviewDisplayParagraph,
 } from "@arcships/docx-core"
 import { renderParagraphRuns, type ParagraphRunRenderOptions } from "../render/paragraph-runs"
+import { wrapHtmlInDeterministicLineBoxes } from "../render/paragraph-lines"
 import { useDocxMessages } from "../i18n"
 import { paragraphStyleToCss } from "../render/paragraph-style"
 import { renderStaticHtml } from "../render/static-html"
@@ -197,25 +198,34 @@ const props = withDefaults(
     bookmarkTarget?: boolean
     /** Computed TOC entries for a result-less TOC field in this paragraph. */
     tocEntries?: { text: string; level: number; page: number }[]
+    /** Render fixed-height `div.docx-line` boxes in non-editing view mode. */
+    deterministicLineBoxes?: boolean
   }>(),
   {
     editable: false,
     inputSurface: "contenteditable",
     documentTheme: "light" as DocxDocumentTheme,
     revisionDisplay: "inline" as DocxRevisionDisplay,
+    deterministicLineBoxes: true,
   }
 )
 
 const tocEntriesForFieldRaw = inject("docx-toc-entries", undefined) as unknown as { value?: { text: string; level: number; page: number }[] } | undefined
 const tocEntriesForField = computed(() => tocEntriesForFieldRaw?.value ?? [])
 
+const hasRenderedTocEntries = computed(() =>
+  !props.editable &&
+  isResultlessTocFieldParagraph(props.paragraph) &&
+  (tocEntriesForField.value.length > 0 || (props.tocEntries?.length ?? 0) > 0)
+)
+
 function renderTocEntriesHtml(entries: { text: string; level: number; page: number }[]): string {
   const escapeToc = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;")
   return entries.map((entry) => {
     const indent = (entry.level - 1) * 24
     const style = `display:flex;align-items:baseline;margin:0;padding-left:${indent}px`
-    const leader = `<span style="flex:1 1 auto;min-width:24px;border-bottom:1px dotted currentColor;transform:translateY(-4px)"></span>`
-    return `<div style="${style}"><span>${escapeToc(entry.text)}</span>${leader}<span>${entry.page}</span></div>`
+    const leader = `<span data-docx-tab-leader="true" style="flex:1 1 auto;min-width:24px;border-bottom:1px dotted currentColor;transform:translateY(-4px)"></span>`
+    return `<div data-testid="editor-paragraph" data-docx-toc-entry="true" style="${style}"><span>${escapeToc(entry.text)}</span><span style="display:inline-block;width:0;overflow:hidden">\t</span>${leader}<span>${entry.page}</span></div>`
   }).join("")
 }
 
@@ -532,11 +542,7 @@ const displayHtml = computed(() => {
   // A result-less TOC field renders the computed entries (heading text +
   // dotted leader + page number) instead of the empty field runs.
   if (props.tocEntries?.length && isResultlessTocFieldParagraph(props.paragraph)) {
-    const escapeTocText = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    return props.tocEntries.map((entry) => {
-      const indentPx = (entry.level - 1) * 24;
-      return `<div style="display:flex;align-items:baseline;margin:0 0 ${indentPx}px;padding-left:${indentPx}px"><span>${escapeTocText(entry.text)}</span><span style="flex:1 1 auto;min-width:24px;border-bottom:1px dotted currentColor;transform:translateY(-3px)"></span><span>${entry.page}</span></div>`;
-    }).join("");
+    return renderTocEntriesHtml(props.tocEntries);
   }
   const theme = props.documentTheme
   const paddingLeft = String(paragraphStyle.value.paddingLeft ?? "0")
@@ -595,7 +601,17 @@ const displayHtml = computed(() => {
   )
 
   const result = Array.isArray(vnodes) ? vnodes : [vnodes]
-  return result.map((v) => renderStaticHtml(v)).join("")
+  const rawHtml = result.map((v) => renderStaticHtml(v)).join("")
+  if (props.editable || !props.deterministicLineBoxes || props.withinHeaderFooter) {
+    return rawHtml
+  }
+  const lineHeightPx = estimateParagraphLineHeightPx(
+    props.paragraph,
+    props.docGridLinePitchPx
+  )
+  return wrapHtmlInDeterministicLineBoxes(rawHtml, {
+    lineHeightPx,
+  })
 })
 
 function readCurrentDomText(): string {
@@ -1271,6 +1287,13 @@ defineExpose({
    measures a different height and pagination never converges. */
 .docx-paragraph-host__static {
   display: contents;
+}
+
+.docx-paragraph-host :deep(.docx-line) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 .docx-paragraph-host {

@@ -118,7 +118,10 @@ export function syntheticTextBoxParagraphsFromRunXml(
   pageNumberFormat?: string,
   resolveStyleRefFieldValue?: (target: string) => string | undefined
 ): SyntheticTextBoxParagraph[] {
-  const textBoxXml = balancedTagXmlBlocks(runXml, "w:txbxContent")[0];
+  const textBoxXml =
+    balancedTagXmlBlocks(runXml, "w:txbxContent")[0] ??
+    balancedTagXmlBlocks(runXml, "v:textbox")[0] ??
+    balancedTagXmlBlocks(runXml, "wps:txbx")[0];
   if (!textBoxXml) {
     return [];
   }

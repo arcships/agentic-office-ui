@@ -276,9 +276,11 @@ function resolveParagraphForcedPageBreakLineIndexes(params: {
   };
 
   const pageStartsAtNextNode = paragraphExplicitPageBreakStartsNextNode(paragraph);
-  collectParagraphExplicitPageBreakOffsets(paragraph).forEach((textOffset) => {
-    // A break-only paragraph is handled by the node-level page start; a line
-    // split on top of it would put the following node a page too far.
+  const explicitOffsets = collectParagraphExplicitPageBreakOffsets(paragraph);
+  const hasLeadingExplicitBreak = explicitOffsets.includes(0);
+  explicitOffsets.forEach((textOffset) => {
+    // A break-only paragraph is handled by the node-level page start; a leading
+    // break at offset 0 is also handled by hardBreakStartNodeIndexes.
     if (pageStartsAtNextNode || textOffset <= 0 || textOffset >= textLength) {
       return;
     }
@@ -293,6 +295,7 @@ function resolveParagraphForcedPageBreakLineIndexes(params: {
 
   if (
     preferLastRenderedPageBreakHints &&
+    !hasLeadingExplicitBreak &&
     paragraphLastRenderedPageBreakPosition(paragraph) === "internal"
   ) {
     const hintedLineIndex =
@@ -304,7 +307,7 @@ function resolveParagraphForcedPageBreakLineIndexes(params: {
       ) ??
       (() => {
         const textOffset = paragraphLastRenderedPageBreakTextOffset(paragraph);
-        return textOffset === undefined
+        return textOffset === undefined || textOffset <= 1
           ? undefined
           : estimateBreakLineIndexForTextOffset(
               textOffset,
@@ -1147,10 +1150,18 @@ export function buildDocumentPageNodeSegments(
         headerRowCount < estimatedRowHeightsPx.length &&
         rowStartIndex > 0 &&
         !startsInsideHeaderRows;
+      // Keep header reserve bounded so an oversized repeated table header row
+      // can never starve body rows into single-line slivers and explode pages.
       const headerReservePx = repeatsHeaderRows
         ? Math.min(
             headerRowsHeightPx,
-            Math.max(0, currentPageContentHeightPx - minParagraphLineHeightPx)
+            Math.max(
+              0,
+              Math.min(
+                Math.round(currentPageContentHeightPx * 0.4),
+                currentPageContentHeightPx - minParagraphLineHeightPx
+              )
+            )
           )
         : 0;
       const availableHeightPx = Math.max(
@@ -1299,8 +1310,13 @@ export function buildDocumentPageNodeSegments(
         );
         if (sliceHeightPx < rowHeightPx - rowStartOffsetPx) {
           // A single object taller than a full page has no valid horizontal cut.
-          // Preserve progress in that case rather than emitting empty pages.
-          sliceHeightPx = sliceHeightAtGap(rowStartIndex, rowStartOffsetPx, sliceHeightPx) || sliceHeightPx;
+          // Preserve meaningful forward progress rather than emitting slivers.
+          const gapAdjusted = sliceHeightAtGap(rowStartIndex, rowStartOffsetPx, sliceHeightPx);
+          const minProgressPx = Math.max(
+            minParagraphLineHeightPx,
+            Math.min(rowHeightPx - rowStartOffsetPx, Math.round(availableSliceHeightPx * 0.5))
+          );
+          sliceHeightPx = gapAdjusted >= minProgressPx ? gapAdjusted : sliceHeightPx;
         }
 
         if (

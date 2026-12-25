@@ -11,6 +11,10 @@ export interface FontTableEntry {
   family: string;
   /** Child markup of the `w:font` element. */
   xml: string;
+  /** Optional declared substitute family (`w:altName`). */
+  altName?: string;
+  /** True when the entry declares embedded font files. */
+  hasEmbeddedFace?: boolean;
 }
 
 /**
@@ -33,9 +37,38 @@ export function fontTableEntries(fontTableXml: string): FontTableEntry[] {
     }
     const family = attributes.match(/\bw:name="([^"]*)"/i)?.[1]?.trim();
     if (family) {
-      entries.push({ family, xml: fontTableXml.slice(openTag.lastIndex, close) });
+      const xml = fontTableXml.slice(openTag.lastIndex, close);
+      const altName = xml
+        .match(/<w:altName\b[^>]*\bw:val="([^"]+)"/i)?.[1]
+        ?.trim();
+      const hasEmbeddedFace =
+        /<w:embed(?:Regular|Bold|Italic|BoldItalic)\b/i.test(xml);
+      entries.push({
+        family,
+        xml,
+        ...(altName ? { altName } : {}),
+        ...(hasEmbeddedFace ? { hasEmbeddedFace: true } : {}),
+      });
     }
     openTag.lastIndex = close + "</w:font>".length;
   }
   return entries;
+}
+
+/**
+ * Lowercase family name -> declared `w:altName` substitute from `fontTable.xml`.
+ */
+export function fontTableSubstitutions(
+  fontTableXml: string | undefined
+): Map<string, string> {
+  const map = new Map<string, string>();
+  if (!fontTableXml) {
+    return map;
+  }
+  for (const entry of fontTableEntries(fontTableXml)) {
+    if (entry.altName) {
+      map.set(entry.family.toLowerCase(), entry.altName);
+    }
+  }
+  return map;
 }

@@ -442,7 +442,13 @@ export function measureTextWidthPx(
   const gdiFamily = resolveDocxScriptFontFamily(style, "ascii");
   const gdiSize = style?.fontSizePt;
   if (gdiFamily && gdiSize) {
-    const gdiWidth = gdiAdvanceWidthPx(gdiFamily, gdiSize, text, style?.bold === true);
+    const gdiWidth = gdiAdvanceWidthPx(
+      gdiFamily,
+      gdiSize,
+      text,
+      style?.bold === true,
+      style?.italic === true
+    );
     if (gdiWidth !== undefined) return gdiWidth;
   }
 
@@ -882,17 +888,35 @@ const WORD_SINGLE_LINE_EM_BY_FAMILY: Record<string, number> = {
   calibri: 1.2273,
   cambria: 1.1591,
   simsun: 1.2955,
+  nsimsun: 1.2955,
+  "宋体": 1.2955,
+  "新宋体": 1.2955,
+  simhei: 1.2955,
+  "黑体": 1.2955,
+  fangsong: 1.2955,
+  "仿宋": 1.2955,
+  "仿宋_gb2312": 1.2955,
   dengxian: 1.3636,
+  "等线": 1.3636,
+  "等線": 1.3636,
   "microsoft yahei": 1.7143,
+  "微软雅黑": 1.7143,
   "microsoft jhenghei": 1.7366,
+  "微軟正黑體": 1.7366,
   "dfkai-sb": 1.1875,
+  "標楷體": 1.1875,
   "times new roman": 1.1544,
   pmingliu: 1.2955,
+  mingliu: 1.2955,
+  "新細明體": 1.2955,
+  "細明體": 1.2955,
   // KaiTi_GB2312 is not installed on the recording host; Word substitutes a
   // CJK fallback with Microsoft YaHei metrics (SA8000 line-level probe: 12pt →
   // 20.5pt line, 12 × 1.7143; round 300).
   "kaiti_gb2312": 1.7143,
+  "楷体_gb2312": 1.7143,
   kaiti: 1.3,
+  "楷体": 1.3,
 };
 
 export function wordSingleLineEmForParagraph(
