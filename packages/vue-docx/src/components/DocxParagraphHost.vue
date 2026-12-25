@@ -389,7 +389,7 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     props.paragraph,
     props.docGridLinePitchPx
   )
-  resolved.lineHeight = `${Math.max(1, paragraphLineHeightPx).toFixed(2)}px`
+  resolved.lineHeight = `${Number(Math.max(1, paragraphLineHeightPx).toFixed(2))}px`
   // An empty paragraph has no inline content, so the browser gives its block
   // no line box (height collapses to ~font-size). Word still gives every
   // paragraph a first line of full line height (issue202605 empty rows).

@@ -568,7 +568,8 @@ test("the long table repeats its header row on the continuation page", async () 
 test("a table inside the page header renders on every page through the table host", async (t) => {
   const mounted = await mountViewer(t, "table-structures.docx");
   const pages = pageWrappers(mounted.root);
-  assert.equal(pages.length, 2, "the fixture renders two pages");
+  // Word renders table-structures.docx onto 3 pages (tests/fidelity-corpus oracle).
+  assert.equal(pages.length, 3, "the fixture renders three pages");
 
   for (const [pageIndex, page] of pages.entries()) {
     const header = dataNodes(page, "data-docx-page-header")[0];

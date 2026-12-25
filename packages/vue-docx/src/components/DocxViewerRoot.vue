@@ -521,10 +521,15 @@ const paragraphNodeCount = computed(
 // converges and the plan drifts short (case 0012: 40 pages rendered as 26). Above
 // this size, fall back to measuring the pages the reader actually mounts.
 const MEASURE_ALL_PAGES_PARAGRAPH_LIMIT = 300
+// Without a ResizeObserver (custom test renderers) no page ever reports a
+// height, so "measure every page first" would never hand control back to the
+// virtualized window. Only opt in where measurement can actually happen.
+const canMeasureLayout = typeof globalThis.ResizeObserver === "function";
 const renderEveryPage = computed(
   () =>
     isPrinting.value ||
     (measureAllPages.value &&
+      canMeasureLayout &&
       paragraphNodeCount.value <= MEASURE_ALL_PAGES_PARAGRAPH_LIMIT)
 )
 

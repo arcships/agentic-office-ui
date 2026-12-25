@@ -212,7 +212,12 @@ test("DOCX unsupported SVG features render a placeholder and report a diagnostic
     );
     assert.ok(placeholder, `${reason}: expected a placeholder`);
     assert.equal(placeholder.props["aria-label"], "svg picture");
-    assert.ok(vnodeText(placeholder).join(" ").includes("SVG"), `${reason}: placeholder label`);
+    // The label is painted through CSS `::before` from the data attribute so it
+    // never joins the paragraph text that the Word-oracle pairing compares.
+    assert.ok(
+      String(placeholder.props["data-docx-placeholder-label"] ?? "").includes("SVG"),
+      `${reason}: placeholder label`,
+    );
     assert.deepEqual(diagnostics, [
       {
         code: "IMAGE_UNSUPPORTED_FEATURE",
