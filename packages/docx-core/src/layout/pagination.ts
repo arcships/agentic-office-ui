@@ -679,8 +679,11 @@ export function collectTableExplicitPageBreakInfo(table: TableNode): TableExplic
           return;
         }
 
+        const startsWithBreak =
+          paragraphIsOnlyExplicitPageBreak(paragraph) ||
+          paragraphStartsWithExplicitPageBreak(paragraph);
         if (
-          paragraphIsOnlyExplicitPageBreak(paragraph) &&
+          startsWithBreak &&
           rowIndex === 0 &&
           tableRowHasSubstantiveContentOutsideBreakOnlyParagraphs(row) &&
           !tableRowUsesTrailingSignatureCellBreakPattern(table, row)
@@ -688,7 +691,7 @@ export function collectTableExplicitPageBreakInfo(table: TableNode): TableExplic
           return;
         }
 
-        const breakTarget = paragraphIsOnlyExplicitPageBreak(paragraph) ? rowIndex : rowIndex + 1;
+        const breakTarget = startsWithBreak ? rowIndex : rowIndex + 1;
         if (rowBreakTarget === undefined || breakTarget < rowBreakTarget) {
           rowBreakTarget = breakTarget;
         }

@@ -27,6 +27,167 @@ export interface DeterministicLaidOutLine {
   budgetWidthPx?: number;
 }
 
+export interface HtmlLineSliceRange {
+  startOffset: number;
+  endOffset: number;
+  heightPx: number;
+  ascentPx?: number;
+  wordSpacingPx?: number;
+  measuredWidthPx?: number;
+  budgetWidthPx?: number;
+}
+
+const VOID_HTML_TAGS = new Set([
+  "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr",
+]);
+
+function decodeOneHtmlEntity(raw: string): string {
+  if (raw === "&amp;") return "&";
+  if (raw === "&lt;") return "<";
+  if (raw === "&gt;") return ">";
+  if (raw === "&quot;") return '"';
+  if (raw === "&#39;" || raw === "&apos;") return "'";
+  if (raw === "&nbsp;") return "\u00a0";
+  const hex = /^&#x([0-9a-f]+);$/i.exec(raw);
+  if (hex) {
+    const cp = Number.parseInt(hex[1]!, 16);
+    return Number.isFinite(cp) ? String.fromCodePoint(cp) : raw;
+  }
+  const dec = /^&#([0-9]+);$/.exec(raw);
+  if (dec) {
+    const cp = Number.parseInt(dec[1]!, 10);
+    return Number.isFinite(cp) ? String.fromCodePoint(cp) : raw;
+  }
+  return raw;
+}
+
+/**
+ * Slice inline HTML into contiguous text-offset ranges without breaking open
+ * inline tags or losing attributes (`data-docx-text-start`/`end`, comments,
+ * tracked changes, bookmark links). Returns `undefined` if total decoded text
+ * length disagrees with the requested line ranges so callers safely fall back.
+ */
+export function sliceInlineHtmlByTextRanges(
+  html: string,
+  ranges: readonly HtmlLineSliceRange[]
+): DeterministicLaidOutLine[] | undefined {
+  if (!html || ranges.length === 0) {
+    return undefined;
+  }
+  // Tokenize into tags and text atoms with UTF-16 lengths matching JS strings.
+  type Atom =
+    | { kind: "open"; raw: string; name: string }
+    | { kind: "close"; raw: string; name: string }
+    | { kind: "void"; raw: string }
+    | { kind: "text"; raw: string; len: number };
+  const atoms: Atom[] = [];
+  let textTotal = 0;
+  let cursor = 0;
+  const tagOrEntityRe = /<\/?([a-zA-Z][\w:-]*)\b[^>]*\/?>|&(?:#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi;
+  let m: RegExpExecArray | null;
+  while ((m = tagOrEntityRe.exec(html)) !== null) {
+    if (m.index > cursor) {
+      const chunk = html.slice(cursor, m.index);
+      atoms.push({ kind: "text", raw: chunk, len: chunk.length });
+      textTotal += chunk.length;
+    }
+    const raw = m[0];
+    const tagName = m[1]?.toLowerCase();
+    if (tagName) {
+      if (raw.startsWith("</")) {
+        atoms.push({ kind: "close", raw, name: tagName });
+      } else if (raw.endsWith("/>") || VOID_HTML_TAGS.has(tagName)) {
+        atoms.push({ kind: "void", raw });
+      } else {
+        atoms.push({ kind: "open", raw, name: tagName });
+      }
+    } else {
+      const decoded = decodeOneHtmlEntity(raw);
+      atoms.push({ kind: "text", raw, len: decoded.length });
+      textTotal += decoded.length;
+    }
+    cursor = m.index + raw.length;
+  }
+  if (cursor < html.length) {
+    const tail = html.slice(cursor);
+    atoms.push({ kind: "text", raw: tail, len: tail.length });
+    textTotal += tail.length;
+  }
+
+  const lastEnd = ranges[ranges.length - 1]!.endOffset;
+  if (textTotal === 0 || lastEnd <= 0 || Math.abs(textTotal - lastEnd) > 2) {
+    return undefined;
+  }
+
+  const result: DeterministicLaidOutLine[] = [];
+  const openStack: { raw: string; name: string }[] = [];
+  let atomIdx = 0;
+  let atomTextConsumed = 0;
+  let textPos = 0;
+
+  for (let lineIdx = 0; lineIdx < ranges.length; lineIdx += 1) {
+    const range = ranges[lineIdx]!;
+    const targetEnd =
+      lineIdx === ranges.length - 1 ? textTotal : Math.min(textTotal, range.endOffset);
+    let lineHtml = openStack.map((t) => t.raw).join("");
+
+    while (atomIdx < atoms.length) {
+      const atom = atoms[atomIdx]!;
+      if (atom.kind === "open") {
+        // Defer opening tags that sit strictly after the slice boundary.
+        if (textPos >= targetEnd && lineIdx < ranges.length - 1) break;
+        openStack.push({ raw: atom.raw, name: atom.name });
+        lineHtml += atom.raw;
+        atomIdx += 1;
+      } else if (atom.kind === "close") {
+        const popIdx = openStack.map((t) => t.name).lastIndexOf(atom.name);
+        if (popIdx >= 0) openStack.splice(popIdx, 1);
+        lineHtml += atom.raw;
+        atomIdx += 1;
+        if (textPos >= targetEnd && lineIdx < ranges.length - 1 && openStack.length === 0) break;
+      } else if (atom.kind === "void") {
+        if (textPos >= targetEnd && lineIdx < ranges.length - 1) break;
+        lineHtml += atom.raw;
+        atomIdx += 1;
+      } else {
+        const remainingInAtom = atom.len - atomTextConsumed;
+        const needed = targetEnd - textPos;
+        if (needed <= 0 && lineIdx < ranges.length - 1) break;
+        if (remainingInAtom <= needed || atom.raw.startsWith("&")) {
+          // Never split an HTML entity mid-sequence.
+          const piece =
+            atomTextConsumed === 0 ? atom.raw : atom.raw.slice(atomTextConsumed);
+          lineHtml += piece;
+          textPos += remainingInAtom;
+          atomIdx += 1;
+          atomTextConsumed = 0;
+        } else {
+          const piece = atom.raw.slice(atomTextConsumed, atomTextConsumed + needed);
+          lineHtml += piece;
+          atomTextConsumed += needed;
+          textPos += needed;
+          break;
+        }
+      }
+    }
+
+    for (let s = openStack.length - 1; s >= 0; s -= 1) {
+      lineHtml += `</${openStack[s]!.name}>`;
+    }
+
+    result.push({
+      html: lineHtml,
+      heightPx: range.heightPx,
+      ascentPx: range.ascentPx,
+      wordSpacingPx: range.wordSpacingPx,
+      measuredWidthPx: range.measuredWidthPx,
+      budgetWidthPx: range.budgetWidthPx,
+    });
+  }
+
+  return result;
+}
+
 /**
  * True when rendered paragraph HTML contains layout constructs (floating
  * images, drop caps, flex TOC rows, SVG/drawings, math, or tab leaders) that

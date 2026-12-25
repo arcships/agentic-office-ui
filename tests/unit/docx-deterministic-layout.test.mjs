@@ -18,6 +18,7 @@ import {
   fontVerticalMetrics,
   paragraphStartsWithExplicitPageBreak,
   collectDocxHardPageBreakStartNodeIndexes,
+  collectTableExplicitPageBreakInfo,
   buildDocumentPageNodeSegments,
   syntheticTextBoxParagraphsFromRunXml,
   resolveTableRenderMetricsPx,
@@ -27,6 +28,7 @@ import {
 import {
   wrapHtmlInDeterministicLineBoxes,
   renderDeterministicLineBoxesFromLines,
+  sliceInlineHtmlByTextRanges,
   htmlHasAutonomousLayout,
   computeFallbackScaleXClamp,
 } from "../../packages/vue-docx/src/render/paragraph-lines.ts";
@@ -368,4 +370,101 @@ test("renderDeterministicLineBoxesFromLines emits nowrap, word-spacing, and scal
   assert.match(html, /word-spacing:1\.50px/);
   assert.match(html, /transform:scaleX\(0\.9524\)/);
   assert.match(html, /data-docx-text-start="0"/);
+});
+
+test("sliceInlineHtmlByTextRanges splits nested inline HTML and entities across lines safely", () => {
+  const html = `<span data-docx-text-start="0" data-docx-text-end="13">Hello &amp; <strong>World</strong></span>`;
+  // Decoded length of "Hello & World" is 13.
+  const sliced = sliceInlineHtmlByTextRanges(html, [
+    { startOffset: 0, endOffset: 8, heightPx: 18 },
+    { startOffset: 8, endOffset: 13, heightPx: 19, ascentPx: 14 },
+  ]);
+  assert.ok(sliced, "expected sliced lines");
+  assert.equal(sliced.length, 2);
+  assert.equal(sliced[0].heightPx, 18);
+  assert.equal(sliced[1].heightPx, 19);
+  assert.match(sliced[0].html, /&amp;/);
+  assert.match(sliced[0].html, /data-docx-text-start="0"/);
+  assert.match(sliced[0].html, /<\/span>$/);
+  assert.match(sliced[1].html, /<strong>World<\/strong>/);
+  assert.match(sliced[1].html, /^<span[^>]*>/);
+
+  // Length mismatch (>2 chars) safely returns undefined to fall back.
+  const mismatch = sliceInlineHtmlByTextRanges(`<span>Hi</span>`, [
+    { startOffset: 0, endOffset: 12, heightPx: 18 },
+  ]);
+  assert.equal(mismatch, undefined);
+});
+
+test("leading page break inside row 0 of a substantive table does not split header row", () => {
+  // Regression for 1238-docx (81->54): `<w:br w:type="page"/>` followed by text
+  // in row 0 cell 0 previously set breakTarget=rowIndex+1, isolating header row 0.
+  const table = {
+    type: "table",
+    style: {},
+    rows: [
+      {
+        style: {},
+        cells: [
+          {
+            nodes: [
+              {
+                type: "paragraph",
+                sourceXml: `<w:p><w:r><w:br w:type="page"/></w:r><w:r><w:t>Service Area</w:t></w:r></w:p>`,
+                children: [{ type: "text", text: "\nService Area" }],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        style: {},
+        cells: [
+          {
+            nodes: [
+              {
+                type: "paragraph",
+                sourceXml: `<w:p><w:r><w:t>Row 1</w:t></w:r></w:p>`,
+                children: [{ type: "text", text: "Row 1" }],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  const info = collectTableExplicitPageBreakInfo(table);
+  assert.deepEqual(info.startRowIndexes, []);
+  assert.equal(info.breakAfterTable, false);
+});
+
+test("stale mid-paragraph lastRenderedPageBreak on a nearly empty page is ignored", () => {
+  // Regression for nthu_article p5 / 1439-docx: an internal cached break hint
+  // must not leave a single line orphaned on an otherwise empty page.
+  const model = {
+    nodes: [
+      {
+        type: "paragraph",
+        sourceXml: `<w:p><w:r><w:t>Line0 Line1 </w:t></w:r><w:r><w:lastRenderedPageBreak/><w:t>Line2 Line3 Line4 Line5</w:t></w:r></w:p>`,
+        children: [{ type: "text", text: "Line0 Line1 Line2 Line3 Line4 Line5" }],
+      },
+    ],
+    metadata: { headerSections: [], footerSections: [] },
+  };
+  const callbacks = {
+    estimateDocNodeHeightPx: () => 120,
+    paragraphHasVisibleText: () => true,
+    estimateParagraphHeightPx: () => 120,
+    estimateParagraphLineHeightPx: () => 20,
+    estimateTableRowHeightsPx: () => [],
+    paragraphLineCountWithinWidth: () => 6,
+    paragraphWidowControlEnabled: () => false,
+    paragraphCanSplitAcrossPages: () => true,
+    paragraphIsStructuralSectionBreakSpacer: () => false,
+  };
+  const pages = buildDocumentPageNodeSegments(model, 950, 400, callbacks, undefined, [], {
+    allowParagraphLineSplitting: true,
+    preferLastRenderedParagraphStartBreaks: true,
+  });
+  assert.equal(pages.length, 1);
 });

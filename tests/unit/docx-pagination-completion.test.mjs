@@ -108,11 +108,22 @@ test("real wrap-line provider maps a mid-paragraph lastRenderedPageBreak to the 
     estimateTableRowHeightsPx: () => [],
   };
 
+  // Use a 320px preceding paragraph on the 400px page so the 80px paragraph
+  // fits whole when hints are disabled, while both line 1 (60px remaining <= 72px)
+  // and line 2 (40px remaining <= 72px) sit inside the near-bottom hint gate.
+  const pagedModel = modelWith([paragraph("Lead"), model.nodes[0]]);
+  const pagedCallbacks = {
+    ...callbacks,
+    estimateDocNodeHeightPx: (node) => (node === pagedModel.nodes[0] ? 320 : 80),
+    estimateParagraphHeightPx: (node) => (node === pagedModel.nodes[0] ? 320 : 80),
+    paragraphLineCountWithinWidth: (node) => (node === pagedModel.nodes[0] ? 1 : 4),
+    paragraphCanSplitAcrossPages: (node) => node !== pagedModel.nodes[0],
+  };
   const disabled = core.buildDocumentPageNodeSegments(
-    model,
+    pagedModel,
     400,
     10000,
-    callbacks,
+    pagedCallbacks,
     undefined,
     [],
     {
@@ -123,14 +134,14 @@ test("real wrap-line provider maps a mid-paragraph lastRenderedPageBreak to the 
     },
   );
   assert.equal(disabled.length, 1);
-  assert.equal(disabled[0].length, 1);
-  assert.equal(disabled[0][0].paragraphLineRange, undefined);
+  assert.equal(disabled[0].length, 2);
+  assert.equal(disabled[0][1].paragraphLineRange, undefined);
 
   const withProvider = core.buildDocumentPageNodeSegments(
-    model,
+    pagedModel,
     400,
     10000,
-    callbacks,
+    pagedCallbacks,
     undefined,
     [],
     {
@@ -142,20 +153,22 @@ test("real wrap-line provider maps a mid-paragraph lastRenderedPageBreak to the 
   );
   assert.deepEqual(
     withProvider.map((page) =>
-      page.map((segment) => [
-        segment.paragraphLineRange.startLineIndex,
-        segment.paragraphLineRange.endLineIndex,
-      ]),
+      page
+        .filter((segment) => segment.nodeIndex === 1)
+        .map((segment) => [
+          segment.paragraphLineRange.startLineIndex,
+          segment.paragraphLineRange.endLineIndex,
+        ]),
     ),
     [[[0, 2]], [[2, 4]]],
   );
 
   // Without the provider the proportional fallback lands on line 1.
   const withFallback = core.buildDocumentPageNodeSegments(
-    model,
+    pagedModel,
     400,
     10000,
-    callbacks,
+    pagedCallbacks,
     undefined,
     [],
     {
@@ -165,10 +178,12 @@ test("real wrap-line provider maps a mid-paragraph lastRenderedPageBreak to the 
   );
   assert.deepEqual(
     withFallback.map((page) =>
-      page.map((segment) => [
-        segment.paragraphLineRange.startLineIndex,
-        segment.paragraphLineRange.endLineIndex,
-      ]),
+      page
+        .filter((segment) => segment.nodeIndex === 1)
+        .map((segment) => [
+          segment.paragraphLineRange.startLineIndex,
+          segment.paragraphLineRange.endLineIndex,
+        ]),
     ),
     [[[0, 1]], [[1, 4]]],
   );

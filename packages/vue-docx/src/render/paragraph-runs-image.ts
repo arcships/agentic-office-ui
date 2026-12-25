@@ -154,7 +154,10 @@ export function renderImageRun(ctx: ImageRunRenderContext): ImageRunRenderResult
 
   const forceAbsoluteFixedPositionSectionFloat =
     ctx.withinHeaderFooter === true &&
-    isPageOrMarginAnchoredWrappedFloatingImage(child)
+    (isPageOrMarginAnchoredWrappedFloatingImage(child) ||
+      (shouldRenderWrappedFloatingImage(child) &&
+        child.floating?.horizontalRelativeTo?.toLowerCase() === "column" &&
+        Number.isFinite(child.floating?.xPx)))
 
   const forceWrappedTopAnchoredSectionFloat =
     ctx.withinHeaderFooter === true &&

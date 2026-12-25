@@ -83,7 +83,10 @@ import type {
 } from "@arcships/docx-core"
 import {
   DOCX_CLIPBOARD_MIME,
+  buildParagraphPretextLayoutSource,
   compareTextRangeBoundaries,
+  layoutParagraphPretextSource,
+  paragraphAvailableTextWidthPx,
   paragraphText,
   paragraphIsList,
   paragraphTypographyStyle,
@@ -92,7 +95,13 @@ import {
   reviewDisplayParagraph,
 } from "@arcships/docx-core"
 import { renderParagraphRuns, type ParagraphRunRenderOptions } from "../render/paragraph-runs"
-import { wrapHtmlInDeterministicLineBoxes } from "../render/paragraph-lines"
+import {
+  htmlHasAutonomousLayout,
+  renderDeterministicLineBoxesFromLines,
+  sliceInlineHtmlByTextRanges,
+  wrapHtmlInDeterministicLineBoxes,
+  type HtmlLineSliceRange,
+} from "../render/paragraph-lines"
 import { useDocxMessages } from "../i18n"
 import { paragraphStyleToCss } from "../render/paragraph-style"
 import { renderStaticHtml } from "../render/static-html"
@@ -614,6 +623,68 @@ const displayHtml = computed(() => {
   // line-height (never apply docGrid snapping unless the host already does,
   // and skip negative-index header/footer/footnote paragraphs).
   const lineHeightPx = estimateParagraphLineHeightPx(props.paragraph)
+  // Wire single-source Pretext line boxes (`white-space:nowrap`, exact line
+  // height, optional fallback micro scaleX clamp) for standard body paragraphs
+  // whose inline HTML maps 1:1 to character offsets.
+  const canUsePretextLines =
+    !props.lineRange &&
+    Number.isFinite(props.wrappedImageBodyWidthPx) &&
+    (props.wrappedImageBodyWidthPx as number) > 0 &&
+    !htmlHasAutonomousLayout(rawHtml) &&
+    !rawHtml.includes("<img") &&
+    !rawHtml.includes("<br") &&
+    !rawHtml.includes("data-docx-numbering-label") &&
+    !rawHtml.includes("data-docx-note-marker")
+  if (canUsePretextLines) {
+    const budgetWidthPx = paragraphAvailableTextWidthPx(
+      props.paragraph,
+      props.wrappedImageBodyWidthPx as number,
+      props.numberingDefinitions
+    )
+    const source = buildParagraphPretextLayoutSource(props.paragraph, {
+      defaultTabStopPx: props.defaultTabStopPx ?? 48,
+      maxLineWidthPx: budgetWidthPx,
+    })
+    const pretextLayout =
+      source && !source.text.includes("\t") && !source.text.includes("\n")
+        ? layoutParagraphPretextSource(
+            props.paragraph,
+            source,
+            budgetWidthPx,
+            lineHeightPx,
+            []
+          )
+        : undefined
+    if (pretextLayout && pretextLayout.lines.length > 0) {
+      const ranges: HtmlLineSliceRange[] = [];
+      let valid = true;
+      for (let i = 0; i < pretextLayout.lines.length; i += 1) {
+        const line = pretextLayout.lines[i]!;
+        if (line.fragments.length === 0) {
+          valid = false;
+          break;
+        }
+        const firstFrag = line.fragments[0]!;
+        const lastFrag = line.fragments[line.fragments.length - 1]!;
+        const measuredWidthPx = lastFrag.x + lastFrag.width;
+        const heightPx = Math.max(1, line.metrics?.heightPx ?? lineHeightPx);
+        ranges.push({
+          startOffset: firstFrag.startOffset,
+          endOffset: lastFrag.endOffset,
+          heightPx,
+          ascentPx: line.metrics?.ascentPx,
+          measuredWidthPx,
+          budgetWidthPx,
+        });
+      }
+      if (valid) {
+        const sliced = sliceInlineHtmlByTextRanges(rawHtml, ranges);
+        if (sliced && sliced.length > 0) {
+          return renderDeterministicLineBoxesFromLines(sliced);
+        }
+      }
+    }
+  }
   return wrapHtmlInDeterministicLineBoxes(rawHtml, {
     lineHeightPx,
   })

@@ -14,6 +14,7 @@ import {
   paragraphLastRenderedPageBreakTextOffset,
   paragraphStartsWithLastRenderedPageBreak,
   paragraphExplicitPageBreakStartsNextNode,
+  paragraphHasExplicitPageBreak,
   paragraphHasNoVisibleContent,
   paragraphHasPageBreakBefore,
   resolveDocumentSectionsFromMetadata,
@@ -246,7 +247,7 @@ function resolveParagraphForcedPageBreakLineIndexes(params: {
   numberingDefinitions?: NumberingDefinitionSet;
   preferLastRenderedPageBreakHints: boolean;
   resolveLastRenderedPageBreakLineIndex?: DocumentPageSegmentationOptions["paragraphLastRenderedPageBreakLineIndex"];
-}): number[] {
+}): { lineIndexes: number[]; hintLineIndexes: Set<number> } {
   const {
     paragraph,
     lineCount,
@@ -257,7 +258,7 @@ function resolveParagraphForcedPageBreakLineIndexes(params: {
   } = params;
   const textLength = paragraphTextContentLength(paragraph);
   if (textLength <= 0) {
-    return [];
+    return { lineIndexes: [], hintLineIndexes: new Set() };
   }
 
   // A paragraph estimated as a single line can still carry an inline break;
@@ -265,12 +266,21 @@ function resolveParagraphForcedPageBreakLineIndexes(params: {
   // instead of being dropped.
   const lineCountForBreak = Math.max(lineCount, 2);
   const breakLineIndexes = new Set<number>();
-  const addBreakLineIndex = (lineIndex: number | undefined): void => {
+  const hintLineIndexes = new Set<number>();
+  const addBreakLineIndex = (
+    lineIndex: number | undefined,
+    isHint = false
+  ): void => {
     if (lineIndex === undefined) {
       return;
     }
     const clamped = Math.max(1, Math.min(lineCountForBreak, lineIndex));
     if (clamped < lineCountForBreak) {
+      if (isHint && !breakLineIndexes.has(clamped)) {
+        hintLineIndexes.add(clamped);
+      } else if (!isHint) {
+        hintLineIndexes.delete(clamped);
+      }
       breakLineIndexes.add(clamped);
     }
   };
@@ -315,10 +325,13 @@ function resolveParagraphForcedPageBreakLineIndexes(params: {
               lineCountForBreak
             );
       })();
-    addBreakLineIndex(hintedLineIndex);
+    addBreakLineIndex(hintedLineIndex, true);
   }
 
-  return [...breakLineIndexes].sort((left, right) => left - right);
+  return {
+    lineIndexes: [...breakLineIndexes].sort((left, right) => left - right),
+    hintLineIndexes
+  };
 }
 
 function tableHeaderRowCount(table: TableNode): number {
@@ -684,11 +697,20 @@ export function buildDocumentPageNodeSegments(
       );
       const afterSpacingPx = paragraphAfterSpacingPx(node, layoutDefaults);
       const atPageTop = pageConsumedHeightPx <= 0;
-      const consumedNodeHeightPx = resolveParagraphConsumedHeightPx(
-        rawNodeHeightPx,
-        effectiveBeforeSpacingPx,
-        atPageTop
-      );
+      // A break-only paragraph (`<w:br w:type="page"/>` with no visible text)
+      // following content on a full page must stay on that page and terminate
+      // it instead of spilling onto an extra blank page before the hard break.
+      const isBreakOnlyAfterContent =
+        !atPageTop &&
+        paragraphHasExplicitPageBreak(node) &&
+        paragraphHasNoVisibleContent(node);
+      const consumedNodeHeightPx = isBreakOnlyAfterContent
+        ? 0
+        : resolveParagraphConsumedHeightPx(
+            rawNodeHeightPx,
+            effectiveBeforeSpacingPx,
+            atPageTop
+          );
       const paragraphLineHeightPx = Math.max(
         1,
         normalizedPositivePixelValue(
@@ -715,7 +737,10 @@ export function buildDocumentPageNodeSegments(
           allowKeepNextOverflow: keepNextOverflowSplit
         }) &&
         (!widowControlEnabled || paragraphLineCount > 3);
-      const forcedPageBreakLineIndexes = resolveParagraphForcedPageBreakLineIndexes({
+      const {
+        lineIndexes: forcedPageBreakLineIndexes,
+        hintLineIndexes: forcedPageBreakHintLineIndexes
+      } = resolveParagraphForcedPageBreakLineIndexes({
         paragraph: node,
         lineCount: paragraphLineCount,
         availableWidthPx: nodeMetrics.pageContentWidthPx,
@@ -784,18 +809,36 @@ export function buildDocumentPageNodeSegments(
         let isFirstSegment = true;
         while (lineCursor < paragraphLineCount) {
           const linesRemaining = paragraphLineCount - lineCursor;
-          const nextForcedBreakLineIndex = forcedPageBreakLineIndexes.find(
-            (lineIndex) => lineIndex > lineCursor
-          );
-          const linesAvailableBeforeForcedBreak =
-            nextForcedBreakLineIndex === undefined
-              ? linesRemaining
-              : Math.max(0, nextForcedBreakLineIndex - lineCursor);
           const topSpacingPx = isFirstSegment
             ? pageConsumedHeightPx > 0
               ? beforeSpacingPx
               : 0
             : 0;
+          const nextForcedBreakLineIndex = forcedPageBreakLineIndexes.find(
+            (lineIndex) => {
+              if (lineIndex <= lineCursor) {
+                return false;
+              }
+              if (!forcedPageBreakHintLineIndexes.has(lineIndex)) {
+                return true;
+              }
+              // Stale Word `w:lastRenderedPageBreak` hints inside a paragraph
+              // must obey the same near-bottom tolerance as paragraph-start
+              // hints; otherwise they create nearly empty orphan pages.
+              const projectedConsumedPx =
+                pageConsumedHeightPx +
+                topSpacingPx +
+                segmentConsumedHeightPx(lineCursor, lineIndex);
+              return shouldHonorParagraphStartLastRenderedPageBreak({
+                pageConsumedHeightPx: projectedConsumedPx,
+                pageContentHeightPx: currentPageContentHeightPx
+              });
+            }
+          );
+          const linesAvailableBeforeForcedBreak =
+            nextForcedBreakLineIndex === undefined
+              ? linesRemaining
+              : Math.max(0, nextForcedBreakLineIndex - lineCursor);
           const mustKeepBottomSpacing =
             linesRemaining <= minLinesPerSegment &&
             nextForcedBreakLineIndex === undefined;

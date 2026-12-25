@@ -8,10 +8,12 @@ export { renderStaticHtml } from "./static-html"
 export {
   wrapHtmlInDeterministicLineBoxes,
   renderDeterministicLineBoxesFromLines,
+  sliceInlineHtmlByTextRanges,
   htmlHasAutonomousLayout,
   computeFallbackScaleXClamp,
   type DeterministicLineBoxOptions,
   type DeterministicLaidOutLine,
+  type HtmlLineSliceRange,
 } from "./paragraph-lines"
 
 // Sub-module exports for advanced consumers
