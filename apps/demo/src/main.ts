@@ -33,6 +33,7 @@ const router = createRouter({
     { path: "/pdf-surface", component: () => import("./pages/PdfSurfacePage.vue") },
     { path: "/pdf-viewer", component: () => import("./pages/PdfViewerPage.vue") },
     { path: "/pdf-editor", component: () => import("./pages/PdfEditorPage.vue") },
+    { path: "/agent-workspace", component: () => import("./pages/AgentWorkspacePage.vue") },
     { path: "/components", component: () => import("./pages/ComponentsPage.vue") },
     { path: "/file-components", component: () => import("./pages/FileComponentsPage.vue") },
     { path: "/file-system", component: () => import("./pages/FileSystemPage.vue") },

@@ -41,6 +41,7 @@ function onApiMapToggle(event: Event) {
 }
 
 const navItems = [
+  { path: "/agent-workspace", title: "Agent Workspace", desc: "Unified DOCX/XLSX/PPTX/PDF studio with live L1 Agent tools, proposal diffs, and byte-preserving round-trips", status: "Ready", statusClass: "ready" },
   { path: "/docx-surface", title: "DOCX Surface", desc: "最小分页文档面：宿主持有工具栏、选择模式与确认后的引用。", status: "Ready", statusClass: "ready" },
   { path: "/docx-viewer", title: "DOCX Viewer", desc: "View Word and OpenDocument text files with pagination and thumbnails", status: "Ready", statusClass: "ready" },
   { path: "/docx-editor", title: "DOCX Editor", desc: "Edit DOCX text, formatting, tables and positioned images with undo and redo", status: "Ready", statusClass: "ready" },
