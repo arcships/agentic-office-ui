@@ -100,6 +100,7 @@ const coreBehaviorFiles = [
   "tests/unit/docx-pagination-performance.test.mjs",
   "tests/unit/docx-paragraph-spacing.test.mjs",
   "tests/unit/docx-line-metrics.test.mjs",
+  "tests/unit/docx-deterministic-layout.test.mjs",
   "tests/unit/docx-pagination-fidelity.test.mjs",
   "tests/unit/docx-pagination-completion.test.mjs",
   "tests/unit/docx-pagination-measure-loop.test.mjs",
