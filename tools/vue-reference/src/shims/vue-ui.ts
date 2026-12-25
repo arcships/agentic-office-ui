@@ -59,3 +59,4 @@ export { default as CsvViewer } from "../../../../packages/vue-ui/src/components
 export { default as SchemaBuilder } from "../../../../packages/vue-ui/src/components/SchemaBuilder.vue";
 
 export { default as FileSystem } from "../../../../packages/vue-ui/src/components/FileSystem.vue";
+export { default as SignaturePad } from "../../../../packages/vue-ui/src/components/SignaturePad.vue";

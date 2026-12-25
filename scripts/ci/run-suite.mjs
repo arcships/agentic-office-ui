@@ -395,6 +395,7 @@ command("vue-component-behavior-2", process.execPath, [
       "tests/component/docx-drawing-objects.test.mjs",
       "tests/component/docx-block-highlights.test.mjs",
       "tests/component/docx-page-budget.test.mjs",
+      "tests/component/docx-cursor-agent.test.mjs",
 
     ]),
     command("vue-component-behavior-3", process.execPath, [
@@ -1015,6 +1016,9 @@ for (const step of steps) {
       encoding: "utf8",
       env: { ...baseEnv, ...(step.env || {}) },
       maxBuffer: 64 * 1024 * 1024,
+      shell:
+        process.platform === "win32" &&
+        step.executable.toLowerCase().endsWith(".cmd"),
     });
     status = result.status ?? 1;
     signal = result.signal || null;
