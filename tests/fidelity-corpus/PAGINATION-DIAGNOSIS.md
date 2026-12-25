@@ -3894,3 +3894,14 @@ column-break nodes in sec26: 363,365,368,371,372,375
   - pagination-layout `mergedInterParagraphSpacingPx`：measured 高度回加 DOM 已合并的部分 → segmenter 再 collapse → 恰好一次
 - 结果：13_IEEE 2 页 = Word、pageHit 100%、dy p1 1.56 / p2 0.87（行级 ±2）；全量 25 PASS / 15 FAIL；单测 114/116
 - 14_Thesis_Chapter 仍 pages −1：行级显示表格内每行比 Word 高 ~1.3px、表后 +11；DOM 表 131 / measured 行和 120 / 估算 108 / Word ~112 → 表格 cell 行高（padding/line-height）偏大；且快照块框用估算行高（108）而预算用 measured（120）→ 框与预算不一致（待修）
+### 第 328–329 轮：表格 chrome / 8px 间隔 / 列表 after 双扣 / geometricPrecision → 25 PASS / 15 FAIL（14_Thesis PASS）
+
+- 14_Thesis_Chapter：Word 2 页。行级显示：表格每行 DOM 20 vs Word 19、表后 +11、bullet 段 consumed 仅 8px
+  - 修 1：`.docx-table-host` 去掉 Word 没有的 margin-bottom 8px
+  - 修 2：DocxTableHost measured 行高补上表格 chrome（offsetHeight − 行和，仅整表全行已测且 ≤8px）
+  - 修 3：pagination-layout `mergedInterParagraphSpacingPx` 同时回加 DOM 按 contextual 抑制的 after（列表相邻项）→ bullet 段 8→21 ✓
+  → 14_Thesis 2 页 = Word、pageHit 100%
+- Template for MSc Thesis 回归（pages +1）："1. Single Author…" 段我们 6 行 vs Word 4 行：第 2 行末 "3." 我们 678.3 vs 列宽 677（Word 677.1 贴边放下）→ 边界折行；之前 PASS 靠列表 after 双扣的欠账巧合
+- DOM 文本宽度：Chrome 整数 advance 比 hmtx 宽 ~0.9% → `.docx-paragraph-host` 加 `text-rendering: geometricPrecision`，移除旧的 TNR −0.006em 补偿 → DOM 与估算一致
+- parse-pdf-lines 新增 `widthPt`（Word 行宽，可做行级宽度对账）
+- 全量 25 PASS / 15 FAIL；单测 114/116（demo 417 空页、known 381）

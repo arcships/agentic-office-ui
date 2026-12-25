@@ -1542,6 +1542,27 @@ function emitMeasuredRowHeights(): void {
     })
   const offsetTop = tableElement.offsetTop
   if (Number.isFinite(offsetTop)) tableOffsetTopPx.value = Math.max(0, Math.round(offsetTop as number))
+  // Collapsed borders sit between the rows and are not part of any
+  // `tr.offsetHeight`, yet the table really occupies them (14_Thesis_Chapter:
+  // the rows summed to 120 while the table was 124). Charge that chrome to the
+  // last measured row of a whole table so the paginator budget matches the
+  // rendered table.
+  if (!slice && tableElement.offsetHeight > 0) {
+    const measuredIndexes = rowHeightsPx
+      .map((heightPx, index) => (Number.isFinite(heightPx) && heightPx > 0 ? index : -1))
+      .filter((index) => index >= 0)
+    // Only a fully measured, whole table has a meaningful row sum; and only a
+    // border-sized difference is chrome (anything larger means unmeasured
+    // rows, nested content or a caption, which the estimate must keep).
+    if (measuredIndexes.length > 0 && measuredIndexes.length === props.table.rows.length) {
+      const rowsSumPx = measuredIndexes.reduce((sum, index) => sum + (rowHeightsPx[index] ?? 0), 0)
+      const chromePx = tableElement.offsetHeight - rowsSumPx
+      if (chromePx > 0 && chromePx <= 8) {
+        const lastIndex = measuredIndexes[measuredIndexes.length - 1]
+        rowHeightsPx[lastIndex] = (rowHeightsPx[lastIndex] ?? 0) + chromePx
+      }
+    }
+  }
   if (rowHeightsPx.some((heightPx) => Number.isFinite(heightPx) && heightPx > 0)) {
     measuredRowHeights.value = rowHeightsPx
     emit("measure", props.tableIndex, rowHeightsPx, completeRowIndexes, occupiedSpans)
@@ -1583,7 +1604,9 @@ onUnmounted(() => {
 <style scoped>
 .docx-table-host {
   position: relative;
-  margin-bottom: 8px;
+  /* No spacer after a table: Word\u0027s gap after a table is only the next
+     paragraph\u0027s space-before (14_Thesis_Chapter: 8px here pushed everything
+     below the table off Word\u0027s line grid). */
 }
 .docx-table-host--editable:hover {
   outline: 1px solid #93c5fd;

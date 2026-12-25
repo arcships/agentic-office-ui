@@ -472,7 +472,9 @@ export function renderParagraphRuns(
     // family (fontkit hmtx vs canvas measureText, round 240-N). A small
     // negative spacing narrows TNR text to match Word\u0027s wrap points.
     const GDI_LETTER_SPACING_EM: Record<string, number> = {
-      "times new roman": -0.006,
+      // Paragraph hosts render with text-rendering: geometricPrecision, so the
+      // browser already uses the font\u0027s hmtx advances (the same numbers as
+      // the GDI estimator); no per-family compensation is needed any more.
     }
     const segmentFamily = (segment.fontFamily ?? "").toLowerCase().trim().replace(/[\u0022\u0027]/g, "")
     const gdiLs = GDI_LETTER_SPACING_EM[segmentFamily]

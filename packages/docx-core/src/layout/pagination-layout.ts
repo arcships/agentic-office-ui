@@ -347,19 +347,27 @@ function mergedInterParagraphSpacingPx(
 ): number {
   const node = model.nodes[nodeIndex];
   const previous = model.nodes[nodeIndex - 1];
-  if (!node || node.type !== "paragraph" || !previous || previous.type !== "paragraph") {
+  if (!node || node.type !== "paragraph") {
     return 0;
   }
-  if (paragraphsSuppressInterParagraphSpacing(previous, node)) {
-    return 0;
+  let mergedPx = 0;
+  // Space-before merged into the previous paragraph's space-after (max rule).
+  if (previous && previous.type === "paragraph" && !paragraphsSuppressInterParagraphSpacing(previous, node)) {
+    mergedPx += Math.max(
+      0,
+      Math.min(
+        paragraphBeforeSpacingPx(node, layoutDefaults),
+        paragraphAfterSpacingPx(previous, layoutDefaults)
+      )
+    );
   }
-  return Math.max(
-    0,
-    Math.min(
-      paragraphBeforeSpacingPx(node, layoutDefaults),
-      paragraphAfterSpacingPx(previous, layoutDefaults)
-    )
-  );
+  // Space-after the DOM dropped between same-list neighbours (the segmenter
+  // drops it again from the raw height, so hand it back first).
+  const next = model.nodes[nodeIndex + 1];
+  if (next && next.type === "paragraph" && paragraphsSuppressInterParagraphSpacing(node, next)) {
+    mergedPx += paragraphAfterSpacingPx(node, layoutDefaults);
+  }
+  return mergedPx;
 }
 
 function createSegmentationCallbacks(

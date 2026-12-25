@@ -1279,6 +1279,10 @@ defineExpose({
   outline: none;
   white-space: pre-wrap;
   word-wrap: break-word;
+  /* Lay text out with the font\u0027s fractional advances (like Word and the
+     GDI estimator) instead of Chrome\u0027s hinted integer advances, which made
+     the DOM ~0.9% wider and wrap earlier than Word (Template for MSc Thesis). */
+  text-rendering: geometricPrecision;
 }
 .docx-paragraph-host--editable {
   cursor: text;
