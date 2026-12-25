@@ -21,7 +21,7 @@
       class="docx-cursor-agent__input"
       data-testid="docx-cursor-agent-input"
       data-docx-pagination-ignore="true"
-      :aria-label="ariaLabel"
+      :aria-label="resolvedAriaLabel"
       autocomplete="off"
       autocapitalize="off"
       autocorrect="off"
@@ -43,11 +43,12 @@
 </template>
 
 <script setup lang="ts">
-import { watch } from "vue"
+import { computed, watch } from "vue"
 import type {
   DocxEditorController,
   DocxRevisionDisplay,
 } from "@arcships/docx-core"
+import { useDocxMessages } from "../i18n"
 import DocxCaretLayer from "./DocxCaretLayer.vue"
 import DocxSelectionLayer from "./DocxSelectionLayer.vue"
 import {
@@ -84,9 +85,12 @@ const props = withDefaults(
     showCaret: true,
     showSelection: true,
     blink: true,
-    ariaLabel: "Document editor input",
+    ariaLabel: undefined,
   },
 )
+
+const m = useDocxMessages()
+const resolvedAriaLabel = computed(() => props.ariaLabel ?? m.value.docx.editor.paragraphText)
 
 const emit = defineEmits<{
   caretChange: [rect: DocxCaretRect | undefined]

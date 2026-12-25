@@ -50,6 +50,7 @@
           v-if="activeFormat === 'docx'"
           :editor="docxEditor"
           :editable="true"
+          revision-display="inline"
           :show-toolbar="true"
           :show-find="true"
           :show-comment-tools="true"
@@ -89,6 +90,7 @@
           ref="pdfEditorRef"
           :key="pdfMountKey"
           :src="pdfSrc"
+          :url-policy="pdfUrlPolicy"
           :file-name="pdfFileName"
           default-zoom="fit-width"
           default-mode="annotate"
@@ -417,16 +419,36 @@ const QUICK_ACTIONS: Record<OfficeFormat, QuickAction[]> = {
   pptx: [
     { id: "outline", label: "读取大纲", tool: "read_deck_outline", args: {} },
     { id: "audit", label: "布局审计", tool: "audit_layout", args: {} },
-    { id: "add-slide", label: "新增幻灯片", tool: "add_slide", args: { title: "Agent Summary Slide" } },
-    { id: "add-text", label: "添加文本框", tool: "add_textbox", args: { slideIndex: 0, text: "Key Highlight: +24% YoY", x: 60, y: 120, width: 320, height: 60 } },
-    { id: "land-pages", label: "生成 2 页", tool: "land_generated_pages", args: { pages: [{ title: "Agenda", bullets: ["Context", "Metrics", "Next steps"] }, { title: "Metrics", bullets: ["99.2% readable", "Zero eval sandbox"] }] } },
-    { id: "script", label: "运行布局脚本", tool: "run_layout_script", args: { slideIndex: 0, code: "const slide = getSlide(); const els = findElements({}); if (els.length > 0) { moveBy(els[0].id, 0, 0); }" } },
+    { id: "add-slide", label: "新增幻灯片", tool: "add_slide", args: { backgroundColor: "#F8FAFC", speakerNotes: "Added by Agent Workspace" } },
+    { id: "add-text", label: "添加文本框", tool: "add_textbox", args: { slideId: "", text: "Key Highlight: +24% YoY", box: { x: 762000, y: 1524000, width: 4572000, height: 914400 }, fontSize: 24, bold: true } },
+    {
+      id: "land-pages",
+      label: "生成 2 页",
+      tool: "land_generated_pages",
+      args: {
+        pages: [
+          {
+            elements: [
+              { type: "textbox", text: "Agenda", box: { x: 609600, y: 457200, width: 7924800, height: 685800 }, fontSize: 32, bold: true, role: "title" },
+              { type: "textbox", text: "Context · Metrics · Next steps", box: { x: 609600, y: 1371600, width: 7924800, height: 1371600 }, fontSize: 18 },
+            ],
+          },
+          {
+            elements: [
+              { type: "textbox", text: "Metrics", box: { x: 609600, y: 457200, width: 7924800, height: 685800 }, fontSize: 32, bold: true, role: "title" },
+              { type: "textbox", text: "500/500 readable · Zero eval sandbox", box: { x: 609600, y: 1371600, width: 7924800, height: 1371600 }, fontSize: 18 },
+            ],
+          },
+        ],
+      },
+    },
+    { id: "script", label: "运行布局脚本", tool: "run_layout_script", args: { slideId: "", script: "const els = findElements({}); if (els.length > 0) { moveBy(els[0].id, 0, 0); }" } },
   ],
   pdf: [
     { id: "outline", label: "读取大纲", tool: "read_pdf_outline", args: {} },
     { id: "fields", label: "读取表单域", tool: "list_form_fields", args: {} },
     { id: "annots", label: "列出批注", tool: "list_annotations", args: { pageIndex: 0 } },
-    { id: "comment", label: "添加审阅注记", tool: "add_review_comment", args: { pageIndex: 0, rect: { x: 72, y: 72, width: 24, height: 24 }, contents: "Agent review note" } },
+    { id: "comment", label: "添加审阅注记", tool: "add_review_comment", args: { pageIndex: 0, x: 72, y: 72, contents: "Agent review note" } },
     { id: "freetext", label: "添加文本框", tool: "insert_free_text", args: { pageIndex: 0, rect: { x: 72, y: 110, width: 220, height: 34 }, contents: "Approved in workspace" } },
     { id: "redact", label: "标记脱敏", tool: "mark_redaction", args: { pageIndex: 0, rect: { x: 72, y: 160, width: 140, height: 22 }, overlayText: "REDACTED" } },
   ],
@@ -451,6 +473,8 @@ const docxEditor = useDocxEditor({
   starterModel: createBlankDocumentModel(),
   initialFileName: DEFAULT_SAMPLES.docx.name,
   initialDocumentTheme: isDark ? "dark" : "light",
+  initialShowTrackedChanges: true,
+  initialRevisionDisplay: "inline",
 })
 const docxAgent = useDocxAgentSession(docxEditor, {
   sourceBytes: () => docxSourceBytes.value,
@@ -474,6 +498,13 @@ const pdfMountKey = ref(0)
 const pdfSrc = ref<string | null>(null)
 const pdfFileName = ref(DEFAULT_SAMPLES.pdf.name)
 const pdfEditorRef = ref<InstanceType<typeof PdfEditor> | null>(null)
+const pdfUrlPolicy = {
+  baseUrl: globalThis.location.href,
+  allowRelativeUrl: true,
+  allowedProtocols: [globalThis.location.protocol, "blob:"],
+  allowedOrigins: [globalThis.location.origin],
+  allowHttpOnLocalhost: true,
+}
 let activePdfObjectUrl: string | null = null
 
 const activeAccept = computed(() => DEFAULT_SAMPLES[activeFormat.value].accept)
@@ -599,6 +630,8 @@ async function loadBytesIntoFormat(format: OfficeFormat, bytes: Uint8Array, file
       type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     })
     await docxEditor.importDocxFile(file)
+    docxEditor.setShowTrackedChanges(true)
+    docxEditor.setRevisionDisplay("inline")
     docxAgent.syncFromController()
   } else if (format === "xlsx") {
     mountXlsxFromBuffer(copy.buffer, fileName)
@@ -698,10 +731,24 @@ async function executeTool(tool: string, args: Record<string, unknown>): Promise
   }
 }
 
+function resolveActionArgs(tool: string, baseArgs: Record<string, unknown>): Record<string, unknown> {
+  const args = JSON.parse(JSON.stringify(baseArgs)) as Record<string, unknown>
+  if (activeFormat.value === "pptx" && (tool === "add_textbox" || tool === "add_shape" || tool === "add_table" || tool === "run_layout_script")) {
+    const activeSlideId =
+      pptxEditorRef.value?.editor.activeSlide.value?.id ??
+      pptxEditorRef.value?.getDeck().slides[0]?.id
+    if (activeSlideId && !args.slideId) {
+      args.slideId = activeSlideId
+    }
+  }
+  return args
+}
+
 function runQuickAction(action: QuickAction): void {
+  const resolvedArgs = resolveActionArgs(action.tool, action.args)
   selectedToolName.value = action.tool
-  toolArgsJson.value = JSON.stringify(action.args, null, 2)
-  void executeTool(action.tool, action.args)
+  toolArgsJson.value = JSON.stringify(resolvedArgs, null, 2)
+  void executeTool(action.tool, resolvedArgs)
 }
 
 function runConsoleTool(): void {
