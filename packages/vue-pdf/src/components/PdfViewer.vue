@@ -1799,6 +1799,23 @@ onBeforeUnmount(() => {
   void releaseCurrentDocument({ closeDocument }).finally(() => runtime?.dispose())
 })
 
+async function refreshPageInPlace(pageIndex?: number): Promise<void> {
+  const doc = renderDocument.value
+  const runtime = runtimeForDocument
+  if (!doc || !runtime) return
+  const target = pageIndex ?? activePage.value - 1
+  if (target < 0 || target >= doc.pageCount) return
+  selectionGeometries.delete(target)
+  selectionGeometryRequests.delete(target)
+  characterTextCache.delete(target)
+  if (target === activePage.value - 1) {
+    await renderCurrentPage(latestRequestId)
+  } else if (target === facingPageNumber.value - 1) {
+    await renderFacingPage()
+  }
+  void thumbnailPipeline.refreshPage(runtime, doc, target)
+}
+
 defineExpose({
   thumbnailUrls,
   setActivePage,
@@ -1812,6 +1829,15 @@ defineExpose({
   rotateBy,
   getPageCount: () => numPages.value,
   getActivePage: () => activePage.value,
+  getRuntime: () => runtimeForDocument,
+  getRenderDocument: () => renderDocument.value,
+  getPageAnnotations: async (pageIndex?: number) => {
+    const doc = renderDocument.value
+    const runtime = runtimeForDocument
+    if (!doc || !runtime || typeof runtime.getPageAnnotations !== "function") return []
+    return runtime.getPageAnnotations(doc, pageIndex ?? activePage.value - 1)
+  },
+  refreshPage: refreshPageInPlace,
   download: handleDownload,
   print: printAllPages,
   search: async (query: string) => {
@@ -2002,6 +2028,14 @@ defineExpose({
                   :style="selectionRectStyle(rect)"
                 />
               </div>
+              <slot
+                name="page-overlay"
+                :page="renderedPage"
+                :page-index="renderedPageNumber - 1"
+                :page-number="renderedPageNumber"
+                :zoom="renderedZoom"
+                :rotation="renderedRotation"
+              />
             </div>
           </div>
           <div

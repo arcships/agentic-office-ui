@@ -190,6 +190,73 @@ export type {
   PdfPageLayoutRow,
 } from "./pdf/pdf-page-layout"
 
+export {
+  PDF_AGENT_TOOLS,
+  createPdfAgentSession,
+  validatePdfAgentToolCall,
+} from "./pdf/pdf-agent"
+export type {
+  OfficeAgentToolCall,
+  OfficeAgentToolCallResult,
+  OfficeAgentToolDefinition,
+  OfficeAgentToolParameterSchema,
+  OfficeAgentTransactionInput,
+  OfficeAgentTransactionResult,
+  OfficeEditApplyMode,
+  OfficeEditProposal,
+  OfficeEditableSession,
+  OfficeEditableSessionState,
+  OfficeExportBytesOptions,
+  OfficeProposalStatus,
+  OfficeSaveLocalOptions,
+  OfficeSaveLocalResult,
+  OfficeSaveMode,
+  PdfAgentSessionHost,
+  PdfAgentSessionOptions,
+  PdfEditableSession,
+  PdfHistoryEntry,
+} from "./pdf/pdf-agent"
+export { usePdfAgentSession } from "./pdf/usePdfAgentSession"
+export {
+  buildPdfAnnotationObject,
+  createPdfAnnotationId,
+  parseHexColorToRgb,
+  pdfAnnotationSubtypeLabel,
+  resolveTextRangeRects,
+  toEmbedPdfRect,
+  toIncrementalAnnotationSpec,
+} from "./pdf/pdf-mutation-runtime"
+export type {
+  BuiltPdfAnnotation,
+  PdfAnnotationCreateBase,
+  PdfAnnotationCreateInput,
+  PdfAnnotationCreateKind,
+  PdfDocumentDirtyState,
+  PdfFreeTextCreateInput,
+  PdfInkCreateInput,
+  PdfLineCreateInput,
+  PdfRedactCreateInput,
+  PdfSaveOptions,
+  PdfSaveResult,
+  PdfSaveStrategy,
+  PdfShapeCreateInput,
+  PdfStampCreateInput,
+  PdfStickyNoteCreateInput,
+  PdfTextMarkupCreateInput,
+} from "./pdf/pdf-mutation-runtime"
+export {
+  appendPdfIncrementalUpdate,
+  hasPdfByteRangeSignature,
+  savePdfBytesToLocal,
+} from "./pdf/pdf-save"
+export type {
+  IncrementalAnnotationSpec,
+  IncrementalAnnotationSubtype,
+  PdfSaveLocalOptions,
+  PdfSaveLocalResult,
+  PdfSaveMode,
+} from "./pdf/pdf-save"
+
 export type {
   PdfEditorFeatureFlags,
   PdfEditorLeftPanel,

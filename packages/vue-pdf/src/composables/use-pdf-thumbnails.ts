@@ -17,6 +17,13 @@ export interface PdfThumbnailUse {
     document: PdfRenderDocument,
     options?: { signal?: AbortSignal },
   ): Promise<void>
+  /** Re-render a single page's thumbnail in-place without clearing other pages. */
+  refreshPage(
+    runtime: PdfRenderRuntime,
+    document: PdfRenderDocument,
+    pageIndex: number,
+    options?: { signal?: AbortSignal },
+  ): Promise<void>
   /** Abort pending renders and release every thumbnail URL. */
   clear(): void
   /** Release the loader for good. */
@@ -100,11 +107,35 @@ export function usePdfThumbnails(options: PdfThumbnailLoaderOptions = {}): PdfTh
     }
   }
 
+  async function refreshPage(
+    runtime: PdfRenderRuntime,
+    document: PdfRenderDocument,
+    pageIndex: number,
+    requestOptions: { signal?: AbortSignal } = {},
+  ): Promise<void> {
+    if (disposed || pageIndex < 0 || pageIndex >= document.pageCount) return
+    const current = generation
+    let nextUrl = ""
+    try {
+      const blob = await runtime.renderThumbnail(document, pageIndex, { signal: requestOptions.signal })
+      if (disposed || current !== generation || requestOptions.signal?.aborted) return
+      nextUrl = URL.createObjectURL(blob)
+      const previous = urls.value[pageIndex + 1]
+      urls.value = { ...urls.value, [pageIndex + 1]: nextUrl }
+      nextUrl = ""
+      if (previous) revoke(previous)
+    } catch {
+      // Leave the previous thumbnail intact if the refresh fails.
+    } finally {
+      if (nextUrl) revoke(nextUrl)
+    }
+  }
+
   function dispose(): void {
     if (disposed) return
     disposed = true
     clear()
   }
 
-  return { urls, load, clear, dispose }
+  return { urls, load, refreshPage, clear, dispose }
 }

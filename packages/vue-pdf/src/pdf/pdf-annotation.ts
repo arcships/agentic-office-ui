@@ -6,6 +6,7 @@ import {
   type PdfLinkTarget,
 } from "@embedpdf/models"
 import { pdfIntrinsicRectToCanonical } from "./pdf-coordinate-transform"
+import { pdfAnnotationSubtypeLabel } from "./pdf-mutation-runtime"
 import type { PdfFormFieldType, PdfRenderAnnotation, PdfRenderPageInfo } from "./pdf-render-runtime"
 
 /** Protocols a PDF link may target before the host applies its own URL policy. */
@@ -82,11 +83,21 @@ export function mapPdfAnnotationObjects(
     if (flags.some((flag) => HIDDEN_ANNOTATION_FLAGS.has(flag))) continue
     const rect = annotation.rect
     if (!rect || !rect.origin || !rect.size) continue
-    const appearance = annotation as PdfAnnotationObject & { color?: string; opacity?: number }
+    const appearance = annotation as PdfAnnotationObject & {
+      color?: string
+      strokeColor?: string
+      strokeWidth?: number
+      opacity?: number
+      author?: string
+      subject?: string
+      overlayText?: string
+    }
+    const subtype = pdfAnnotationSubtypeLabel(annotation.type)
     const canonical: PdfRenderAnnotation = {
       id: annotation.id,
       pageIndex: page.index,
       kind: "annotation",
+      subtype,
       rect: pdfIntrinsicRectToCanonical(page, {
         x: rect.origin.x,
         y: rect.origin.y,
@@ -94,7 +105,14 @@ export function mapPdfAnnotationObjects(
         height: Math.abs(rect.size.height),
       }),
       ...(typeof appearance.color === "string" ? { color: appearance.color } : {}),
+      ...(typeof appearance.strokeColor === "string" ? { strokeColor: appearance.strokeColor } : {}),
+      ...(typeof appearance.strokeWidth === "number" ? { strokeWidth: appearance.strokeWidth } : {}),
       ...(typeof appearance.opacity === "number" ? { opacity: appearance.opacity } : {}),
+      ...(typeof appearance.author === "string" && appearance.author ? { author: appearance.author } : {}),
+      ...(typeof appearance.subject === "string" && appearance.subject ? { subject: appearance.subject } : {}),
+      ...(typeof appearance.overlayText === "string" && appearance.overlayText
+        ? { overlayText: appearance.overlayText }
+        : {}),
       ...(flags.length ? { flags: [...flags] } : {}),
     }
     if (annotation.type === PdfAnnotationSubtype.LINK) {
