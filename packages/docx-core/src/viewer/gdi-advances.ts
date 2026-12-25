@@ -446,6 +446,7 @@ export function gdiAdvanceWidthPx(
   let total = 0;
   for (const ch of text) {
     const cp = ch.codePointAt(0);
+    if (cp === undefined) continue;
     const units = table.advances[cp];
     if (units === undefined) {
       if (cp !== undefined && cp < 32) continue;

@@ -44,8 +44,8 @@ jobs:
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Build demo
-        run: pnpm --filter=demo build
+      - name: Build packages and demo
+        run: pnpm build
 
       - name: Serve demo
         run: |

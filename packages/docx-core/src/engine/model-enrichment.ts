@@ -663,12 +663,13 @@ function correctNoSpacingParagraphSpacing(model: DocModel, pkg: OoxmlPackage): v
       if (!styleId || !noSpacingStyleIds.has(styleId)) {
         continue;
       }
-      const spacing = node.style?.spacing;
-      if (!spacing) {
+      const style = node.style;
+      const spacing = style?.spacing;
+      if (!style || !spacing) {
         continue;
       }
       if ((spacing.beforeTwips ?? 0) !== 0 || (spacing.afterTwips ?? 0) !== 0) {
-        node.style.spacing = { ...spacing, beforeTwips: 0, afterTwips: 0 };
+        style.spacing = { ...spacing, beforeTwips: 0, afterTwips: 0 };
       }
     }
   };
