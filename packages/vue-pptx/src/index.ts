@@ -16,6 +16,8 @@ export type {
 } from "@arcships/office-interaction"
 
 export const PptxViewer = PptxViewerComponent
+export { default as PptxEditor } from "./PptxEditor.vue"
+export { default as PptxEditorStage } from "./PptxEditorStage.vue"
 export { default as PptxThumbnail } from "./PptxThumbnail.vue"
 export { default as PptxStage } from "./PptxStage.vue"
 export { default as PptxLinkMenu } from "./PptxLinkMenu.vue"
@@ -28,6 +30,32 @@ export {
 } from "./pptx-file-types"
 export { usePptxDocument } from "./composables/usePptxDocument"
 export { usePptxPlayback } from "./composables/usePptxPlayback"
+export { usePptxEditor } from "./composables/usePptxEditor"
+export { usePptxAgentSession } from "./composables/usePptxAgentSession"
+export type {
+  PptxEditorLayoutScriptOutcome,
+  PptxEditorSource,
+  UsePptxEditorOptions,
+  UsePptxEditorReturn,
+} from "./composables/usePptxEditor"
+export type {
+  PptxAgentSession,
+  UsePptxAgentSessionOptions,
+} from "./composables/usePptxAgentSession"
+export type { PptxEditorMode } from "./PptxEditor.vue"
+export {
+  PPTX_FONT_FAMILIES,
+  PPTX_SHAPE_PRESETS,
+  computeSnapGuides,
+  elementBoxToRectPx,
+  getShapeSvgSpec,
+  pptxFillToCss,
+  pptxHexToCss,
+  type RectPx,
+  type ShapeSvgSpec,
+  type SnapGuide,
+  type SnapResult,
+} from "./editor-geometry"
 
 export type {
   PptxDocumentState,

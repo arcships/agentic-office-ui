@@ -11,7 +11,14 @@ export default defineConfig({
       cssFileName: "style",
     },
     rollupOptions: {
-      external: ["vue", "@arcships/pptx-core", "@arcships/pptx-core/browser", "@arcships/office-interaction", "@arcships/vue-ui"],
+      external: [
+        "vue",
+        "@arcships/pptx-core",
+        "@arcships/pptx-core/browser",
+        "@arcships/pptx-core/editor",
+        "@arcships/office-interaction",
+        "@arcships/vue-ui",
+      ],
     },
   },
 })
