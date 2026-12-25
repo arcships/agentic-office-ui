@@ -1,0 +1,1133 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "Invoice",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:53:25Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "Invoice.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/Invoice.docx",
+                   "sha256":  "ea8006057fad63b05554de0e14852a8c85bf356d8ff3cb503f30f3c6b5b92cb1",
+                   "bytes":  45747
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  119,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  20.15,
+                         "bottomMarginPt":  24.4,
+                         "leftMarginPt":  54,
+                         "rightMarginPt":  54
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Century Gothic",
+                          "sizePt":  9,
+                          "paragraphs":  115
+                      },
+                      {
+                          "family":  "Century Gothic",
+                          "sizePt":  8,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "Century Gothic",
+                          "sizePt":  36,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  54,
+                           "yPt":  46.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  54,
+                           "yPt":  55.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "INVOICE ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  67.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  36
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  67.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  121.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  121.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "DATE: ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  137.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Date ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  148.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  159.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "INVOICE # ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  170.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "100 ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  181.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  192.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "CUSTOMER ID: ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  204,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "ABC12345",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  214.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "TO: ",
+                           "page":  1,
+                           "xPt":  374.25,
+                           "yPt":  137.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Anjali Chaturvedi ",
+                           "page":  1,
+                           "xPt":  405.75,
+                           "yPt":  137.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Extra Frame Photography ",
+                           "page":  1,
+                           "xPt":  405.75,
+                           "yPt":  149.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "89 Pacific Ave ",
+                           "page":  1,
+                           "xPt":  405.75,
+                           "yPt":  162,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "San Francisco, CA ",
+                           "page":  1,
+                           "xPt":  405.75,
+                           "yPt":  174,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "123-456-7890 ",
+                           "page":  1,
+                           "xPt":  405.75,
+                           "yPt":  186,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  405.75,
+                           "yPt":  198.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  138,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  237.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  237.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  54,
+                           "yPt":  254.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "SALESPERSON ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  271.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "JOB ",
+                           "page":  1,
+                           "xPt":  239.25,
+                           "yPt":  271.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "PAYMENT TERMS ",
+                           "page":  1,
+                           "xPt":  374.25,
+                           "yPt":  271.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "DUE DATE ",
+                           "page":  1,
+                           "xPt":  491.25,
+                           "yPt":  271.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  265.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Oscar Ward ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  293.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Sales ",
+                           "page":  1,
+                           "xPt":  239.25,
+                           "yPt":  293.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Due on receipt ",
+                           "page":  1,
+                           "xPt":  374.25,
+                           "yPt":  293.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "1/30/23 ",
+                           "page":  1,
+                           "xPt":  491.25,
+                           "yPt":  293.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  288,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  54,
+                           "yPt":  312.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "QTY  ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  328.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "DESCRIPTION ",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  328.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "UNIT PRICE ",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  328.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "LINE TOTAL ",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  328.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  324,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  42,
+                           "text":  "10 ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  348.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  43,
+                           "text":  "20” x 30” hanging frames ",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  348.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "15.00 ",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  348.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "150.00 ",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  348.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  343.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "50 ",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  368.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "5” x 7” standing frames ",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  368.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "5.00 ",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  368.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "250.00 ",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  368.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  364.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  388.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  388.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  388.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  388.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  384.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  409.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  409.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  409.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  409.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  405,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  429.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  429.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  429.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  429.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  425.25,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  450,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  450,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  450,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  450,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  445.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  470.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  470.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  470.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  470.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  466.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  490.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  490.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  490.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  490.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  486.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  511.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  511.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  511.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  511.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  506.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  531.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  531.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  531.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  531.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  526.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  552,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  552,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  552,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  552,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  547.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  572.25,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  572.25,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  572.25,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  572.25,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  567.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  592.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  592.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  104,
+                           "text":  "SUBTOTAL ",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  592.5,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  105,
+                           "text":  "400.00 ",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  591.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  588,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  614.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  614.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  109,
+                           "text":  "SALES TAX ",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  614.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "20.00 ",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  613.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  610.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  636.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  636.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  114,
+                           "text":  "TOTAL ",
+                           "page":  1,
+                           "xPt":  419.25,
+                           "yPt":  636.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  115,
+                           "text":  "420.00 ",
+                           "page":  1,
+                           "xPt":  490.9,
+                           "yPt":  636,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558,
+                           "yPt":  632.25,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  117,
+                           "text":  "MAKE ALL CHECKS PAYABLE TO CREATE \u0026 CO.",
+                           "page":  1,
+                           "xPt":  54,
+                           "yPt":  680.25,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Thank you for your business! ",
+                           "page":  1,
+                           "xPt":  54,
+                           "yPt":  690,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  119,
+                           "text":  " CREATE \u0026 CO. 123 MAIN ST. | SEATTLE, WA 78910 | PHONE: 111-222-3333 | FAX: 111-222-3334",
+                           "page":  1,
+                           "xPt":  54,
+                           "yPt":  727.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

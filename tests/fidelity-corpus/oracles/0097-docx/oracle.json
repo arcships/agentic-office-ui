@@ -1,0 +1,717 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0097-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:05Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0097-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0097-docx.docx",
+                   "sha256":  "56fd42c371ada77b500276d3b9d9e5264cccc21884a5b7d08bdcf3492c8a5dd5",
+                   "bytes":  37393
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  112,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "14422/13",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "COM(2013) 661 final",
+                           "page":  1,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  7,
+                           "text":  "EXPLANATORY MEMORANDUM ON EUROPEAN UNION DOCUMENT ",
+                           "page":  1,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  10,
+                           "text":  "REPORT FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT AND THE COUNCIL ON THE GUARANTEE FUND AND ITS MANAGEMENT IN 2012 ",
+                           "page":  1,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\t\t\t\t\tOctober 2013",
+                           "page":  1,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Submitted by HM Treasury",
+                           "page":  1,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "SUBJECT MATTER",
+                           "page":  1,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "This report covers the management and position of the Guarantee Fund for external actions (‘the Fund’), which was set up in order to repay EU creditors in the event of default of beneficiaries of loans granted or guaranteed by the EU. The European Investment Bank (EIB) is responsible for the financial management of the Fund. The EIB are legally required to report on the annual status of the Fund and its management every year.",
+                           "page":  1,
+                           "yPt":  375.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "The financial position of the Fund is the sum of all the financial flows since the setting up of the Fund in 1994. As of 31 December 2012 the Fund totalled EUR 2.02 billion (bn) (£1.69bn)\u0002. The major positive constituents include: EU budget payments to the Fund of EUR 3.54bn (£2.96bn); successive yearly net results EUR 0.85bn (£0.71bn); and recoveries of payments made by the Fund for defaults EUR 0.58bn (£0.48bn). Major deductions include: successive repayments to the budget EUR 2.50bn (£2.09bn); and calls on the Fund’s resources EUR 0.52bn (£0.43bn).",
+                           "page":  1,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  596.25
+                       },
+                       {
+                           "index":  25,
+                           "text":  "According to Article 3 of Council Regulation (EC, Euratom) No. 480/2009 of May 2009 the Fund should amount to 9% of the total outstanding capital liabilities arising from each operation, plus any unpaid interest due. To adjust the Fund to 9% of total outstanding capital liabilities, an amount of EUR 0.16bn (£0.13bn) was transferred on the 20 February 2013 from the EU budget for the provisioning of the Fund.",
+                           "page":  1,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Since November 2011, the EIB has faced arrears on Syrian sovereign loans. As a consequence the EIB has made four calls on the EU Guarantee Fund in 2012 for a total amount of EUR 0.04bn (£0.03bn), of which EUR 2.15 million (£1.80 million) has been recovered. The report notes that no new financing operations have been pursued by the EIB in Syria since May 2011 and all ongoing disbursements and technical assistance services to the Syrian Arab Republic have been suspended since November 2011 until further notice. ",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "The Funds liquid assets are invested in accordance with the management principles agreed between the Commission and the EIB. Accordingly, 20% of the Fund must be invested in short-term investments (up to one year). In 2012 the Fund delivered an absolute return of +7.80%.",
+                           "page":  2,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "The operations covered by the Fund include the operations of the EIB outside the EU. The External Mandate for the EIB is currently in the process of being discussed at the Council and Parliament. The outcome of these discussions will impact on the amount required for the Fund.",
+                           "page":  2,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  "MINISTERIAL RESPONSIBILITY",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  35,
+                           "text":  "The Chancellor of the Exchequer has responsibility for United Kingdom policy on European Union monetary and economic issues. The Foreign and Commonwealth Secretary is responsible for overall United Kingdom policy towards the European Union.",
+                           "page":  2,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  37,
+                           "text":  "INTEREST OF DEVOLVED ADMINISTRATIONS",
+                           "page":  2,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "EU budget policy is a reserved matter under the UK\u0027s devolution settlements and no devolved administration interests arise. The devolved administrations have therefore not been consulted in the preparation of this EM.",
+                           "page":  2,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "LEGAL AND PROCEDURAL ISSUES",
+                           "page":  2,
+                           "yPt":  527.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  541.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Legal basis",
+                           "page":  2,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  568.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Article 8 of Council Regulation (EC, Euratom) No. 480/2009 of May 2009, in conjunction with Article 352 of the Treaty on the Functioning of the European Union and Article 203 of the Treaty establishing the European Atomic Energy Community.",
+                           "page":  2,
+                           "yPt":  582.4
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  637.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Legislative procedure",
+                           "page":  2,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  665.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Not applicable: this is not a proposal for legislation.",
+                           "page":  2,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  706.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Voting procedure",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Not applicable: this is not a proposal for legislation.",
+                           "page":  3,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Impact on United Kingdom Law ",
+                           "page":  3,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Not applicable: this is not a proposal for legislation",
+                           "page":  3,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Application to Gibraltar",
+                           "page":  3,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Not applicable: this is not a proposal for legislation.",
+                           "page":  3,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Analysis of Fundamental Rights Compliance",
+                           "page":  3,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Not applicable: this is not a proposal for legislation.",
+                           "page":  3,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  71,
+                           "text":  "APPLICATION TO THE EUROPEAN ECONOMIC AREA",
+                           "page":  3,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Not applicable.",
+                           "page":  3,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "SUBSIDIARITY",
+                           "page":  3,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "No subsidiarity issues arise.",
+                           "page":  3,
+                           "yPt":  375.75
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  389.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "POLICY IMPLICATIONS",
+                           "page":  3,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  81,
+                           "text":  "The Fund helps to manage some risks associated with borrowing and lending activities undertaken by the EU and the EIB. The Government notes this update on the position and management of the Fund at 31 December 2012. The report is an important contribution to the transparent operation and proper scrutiny of the Fund’s activities. ",
+                           "page":  3,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "The Government will continue to monitor the operation of the Fund, in order to ensure sound financial management.",
+                           "page":  3,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  541.15
+                       },
+                       {
+                           "index":  85,
+                           "text":  "REGULATORY IMPACT ASSESSMENT",
+                           "page":  3,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  568.9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Not applicable.",
+                           "page":  3,
+                           "yPt":  582.4
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  596.25
+                       },
+                       {
+                           "index":  89,
+                           "text":  "FINANCIAL IMPLICATIONS",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  91,
+                           "text":  "This report has no financial implications for the UK Government. The Government notes however that EUR 0.16bn (£0.13bn) was transferred on 20 February 2013 from the EU budget for the provisioning of the fund at its target level of 9%.",
+                           "page":  3,
+                           "yPt":  637.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  706.9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  96,
+                           "text":  "TIMETABLE",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  98,
+                           "text":  " Currently, there are no plans for ministerial discussion of this document.",
+                           "page":  4,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  107,
+                           "text":  "\t\t\t\t    NICKY MORGAN",
+                           "page":  4,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  108,
+                           "text":  "ECONOMIC SECRETARY",
+                           "page":  4,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  109,
+                           "text":  "HM TREASURY",
+                           "page":  4,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  292.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

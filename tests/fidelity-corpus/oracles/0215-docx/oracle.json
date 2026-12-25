@@ -1,0 +1,171 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0215-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:21Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0215-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0215-docx.docx",
+                   "sha256":  "1019757ac7f27c8befd11d4dc5d7dac0a756cdd385d4a056e02ec820c584a902",
+                   "bytes":  45266
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  21,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2017/51",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to fridge/freezer incidents within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "How many fires are believed to have been caused by fridge freezers in 2015? 2016 and so far in 2017?",
+                           "page":  1,
+                           "yPt":  164.25
+                       },
+                       {
+                           "index":  8,
+                           "text":  "How many fires are believed to have been caused by fridges in 2015? 2016 and so far in 2017?",
+                           "page":  1,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "How many fires are believed to have been caused by freezers in 2015? 2016 and so far in 2017?",
+                           "page":  1,
+                           "yPt":  202.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "If you have the details and it is within cost limit, can I have a breakdown of the makes of these fridge freezers / fridges / freezers?",
+                           "page":  1,
+                           "yPt":  227.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "If not, can I find out how many of the above were made by Hotpoint?",
+                           "page":  1,
+                           "yPt":  253.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  14,
+                           "text":  "The response is: ",
+                           "page":  1,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Please see attached spreadsheet relating to fridge/freezers. Please note we do not separate the category.",
+                           "page":  1,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  343.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0001",
+                           "page":  1,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review. A request for an internal review should be made within 2 months of the date of this email. If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner. The address is: Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  496.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

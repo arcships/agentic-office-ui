@@ -1,0 +1,477 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0123-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:32Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0123-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0123-docx.docx",
+                   "sha256":  "cf372875667dc5a7bc9d40371170ff5f46aa3d8256810a62bedb3a2d4840b501",
+                   "bytes":  970588
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  72,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  22.7,
+                         "bottomMarginPt":  22.7,
+                         "leftMarginPt":  36,
+                         "rightMarginPt":  36
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  111
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Dates and Times",
+                           "page":  1,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "17 March 2017\u000b9:00-4:30 ",
+                           "page":  1,
+                           "yPt":  150.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  187.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Venue",
+                           "page":  1,
+                           "yPt":  199.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  187.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "New Parks House, Pindar Road, Leicester LE3 9RN",
+                           "page":  1,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Audience",
+                           "page":  1,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007  ",
+                           "page":  1,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Anyone who has completed AET2 training",
+                           "page":  1,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Areas",
+                           "page":  1,
+                           "yPt":  297.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  " covered",
+                           "page":  1,
+                           "yPt":  313.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Course",
+                           "page":  1,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "outcomes",
+                           "page":  1,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  442.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Visual systems and structures.",
+                           "page":  1,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Managing Anxiety and emotional understanding.",
+                           "page":  1,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Social Stories and Cartoon Strip Conversations.",
+                           "page":  1,
+                           "yPt":  324.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Social understanding and communication (friendship and relationship skills).",
+                           "page":  1,
+                           "yPt":  339
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Be able to plan, assess and evaluate interventions.",
+                           "page":  1,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Be able to select appropriate interventions to meet the needs",
+                           "page":  1,
+                           "yPt":  423.4
+                       },
+                       {
+                           "index":  38,
+                           "text":  "of pupils with ASD (Autism Spectrum Disorder).",
+                           "page":  1,
+                           "yPt":  438
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Have a better understanding of how to put the “theory into",
+                           "page":  1,
+                           "yPt":  451.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "practice”.",
+                           "page":  1,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007Presenters",
+                           "page":  1,
+                           "yPt":  480
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  496.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  528.4
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007Maggie Brooks",
+                           "page":  1,
+                           "yPt":  480
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  480.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u0007Cost",
+                           "page":  1,
+                           "yPt":  544.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u0007£115 per delegate or £172 for a teaching assistant and teacher/SENCo pair from LCC maintained schools.",
+                           "page":  1,
+                           "yPt":  544.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "£138 per delegate or £207 for a teaching assistant and teacher/SENCo pair from non-maintained schools..",
+                           "page":  1,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "(*LCC = Leicester City Council)",
+                           "page":  1,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007How to apply",
+                           "page":  1,
+                           "yPt":  627.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  643.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  659.65
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  669.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Closing date",
+                           "page":  1,
+                           "yPt":  685.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  702
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Via LLS website: http://removingbarriers.lls.leicester.gov.uk/courses",
+                           "page":  1,
+                           "yPt":  627.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "FOR FULL TERMS AND CONDITIONS PLEASE SEE LLS WEBSITE",
+                           "page":  1,
+                           "yPt":  655.15
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "10 March 2017",
+                           "page":  1,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  627.75
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  718.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u0007Lunch \u0026 Light refreshments will be provided ",
+                           "page":  1,
+                           "yPt":  718.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  732
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  718.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007\u001f",
+                           "page":  1,
+                           "yPt":  761.65
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  782.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

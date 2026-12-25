@@ -1,0 +1,405 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0368-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:04Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0368-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0368-docx.docx",
+                   "sha256":  "dc3e89bf0cd1789de6dd282f377cd05a715b3487fab6c8967e08a50eb4aa9562",
+                   "bytes":  43746
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  60,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "CSIT",
+                           "page":  1,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "A toolkit to help the culture, sport, green space \u0026 tourism sectors to",
+                           "page":  1,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "re-group, survive \u0026 re-grow the services for the community",
+                           "page":  1,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  211.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Document 3.1",
+                           "page":  1,
+                           "yPt":  239.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Introduction to Self-Assessment Tools",
+                           "page":  1,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Assessing \u0026 understanding your organisation’s, or partnership’s, current strengths \u0026 areas for improvement",
+                           "page":  1,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  435.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  451.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "“He who asks the questions cannot avoid the answers”",
+                           "page":  1,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "A Cameroon proverb!",
+                           "page":  1,
+                           "yPt":  510.4
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  555.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  587.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  603.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  619.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  636
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  652.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Version 2, July 2011",
+                           "page":  1,
+                           "yPt":  668.25
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "\u0001",
+                           "page":  1,
+                           "yPt":  697.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  753.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  88.9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "The Role \u0026 Value of Self-Assessment",
+                           "page":  2,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Once you have established a clear \u0026 compelling vision \u0026 organisational goal you will begin to focus on implementing the necessary organisational changes to achieve the goals.  To do this effectively you will need to establish the organisational capabilities required for future success and develop a consensus on your current stage of progress in relation to these capabilities.  For most organisations \u0026 partnerships, Self-Assessment against a recognised organisational benchmark is a very powerful way to achieve this.  ",
+                           "page":  2,
+                           "yPt":  133.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Self-Assessment helps people to understand what causes future success and provides the opportunity for teams to develop consensus on current strengths \u0026 areas for improvement.  Conducted effectively it will also improve team working \u0026 partnership development and give people an insight to the way the organisation or partnership works.",
+                           "page":  2,
+                           "yPt":  237.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Self-Assessment can be supported by the following useful tools:",
+                           "page":  2,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "360-degree feedback to identify stakeholder perceptions, and….",
+                           "page":  2,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Peer-Led Challenge of the Self-Assessment, or…",
+                           "page":  2,
+                           "yPt":  345
+                       },
+                       {
+                           "index":  35,
+                           "text":  "External Validation of the Self-Assessment (provided through the Local Government Group at a cost)",
+                           "page":  2,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "If your organisation or partnership is not ready to achieve self-driven improvement activity a more significant Peer Review can be considered provided by the Local Government Group at a cost.",
+                           "page":  2,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  37,
+                           "text":  "The CSIT Benchmark provides the basis for Self-Assessment for the culture, sport, green space \u0026 tourism sectors (and for the other assessment tools identified above).",
+                           "page":  2,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Self-Assessment Tools\u0002",
+                           "page":  2,
+                           "yPt":  485.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "This Toolkit contains the following Self-Assessment options from which you can choose depending upon your specific needs and available resources:",
+                           "page":  2,
+                           "yPt":  514.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "A quick \u0026 incisive High-level Diagnostic (conducted by senior leaders) – see CSIT Document 3.2",
+                           "page":  2,
+                           "yPt":  556.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Self-Assessment against the full CSIT Benchmark (conducted by teams representing an organisation or partnership) – see CSIT Document 3.3",
+                           "page":  2,
+                           "yPt":  579.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Self-Assessment of one or more key red threads which run throughout the CSIT Benchmark (conducted by leaders or teams from an organisation or partnership), including the following:",
+                           "page":  2,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Outcomes Focus – see CSIT Document 3.4",
+                           "page":  2,
+                           "yPt":  659.65
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Community \u0026 Civil Society at the Heart – see CSIT Document 3.5",
+                           "page":  2,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Efficiency \u0026 Value for Money - see CSIT Document 3.6",
+                           "page":  2,
+                           "yPt":  699
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Collaborative Working - see CSIT Document 3.7",
+                           "page":  3,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Innovation - see CSIT Document 3.8",
+                           "page":  3,
+                           "yPt":  76.5
+                       },
+                       {
+                           "index":  48,
+                           "text":  "One Team - see CSIT Document 3.9",
+                           "page":  3,
+                           "yPt":  96
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Meet the Needs of the Organisation’s People - see CSIT Document 3.10",
+                           "page":  3,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Knowledge Management - see CSIT Document 3.11",
+                           "page":  3,
+                           "yPt":  135.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Insight to Environmental Sustainability - see CSIT Document 3.12",
+                           "page":  3,
+                           "yPt":  155.25
+                       },
+                       {
+                           "index":  52,
+                           "text":  "These three tools are supported by…",
+                           "page":  3,
+                           "yPt":  178.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Guidance on Effective Self-Assessment Workshops - see CSIT Document 3.13",
+                           "page":  3,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "A Summary of Peer-Led Challenge \u0026 Validation - see CSIT Document 3.14",
+                           "page":  3,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Templates to help to obtain 360 feedback relating to the operation of your organisation or partnership - see CSIT Document 3.15",
+                           "page":  3,
+                           "yPt":  249.4
+                       },
+                       {
+                           "index":  56,
+                           "text":  "The Toolkit also offers a framework \u0026 guidance to enable you to help civil society organisations to conduct value-adding Self-Assessment \u0026 improvement planning as part of your capacity building programme - see CSIT Document 5",
+                           "page":  3,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  379.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  419.65
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

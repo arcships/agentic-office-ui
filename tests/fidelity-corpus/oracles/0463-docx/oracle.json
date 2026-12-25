@@ -1,0 +1,681 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0463-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:53Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0463-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0463-docx.docx",
+                   "sha256":  "6f389bb02adda51ac1e05f537576400b58da9d5e16887848f261209a2712290b",
+                   "bytes":  30214
+               },
+    "oraclePdf":  null,
+    "pageCount":  10,
+    "paragraphCount":  106,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "HOM/2323/17 Border Force Officer",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "EXTERNAL",
+                           "page":  1,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Home Office",
+                           "page":  1,
+                           "yPt":  182.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Closing date: ",
+                           "page":  1,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "9 October 2017",
+                           "page":  1,
+                           "yPt":  252.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Reference number",
+                           "page":  1,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  381.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Salary",
+                           "page":  1,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "£24,165 - £27,790 plus Annualised Hours Allowance (from 29.44% to 41.50%)",
+                           "page":  1,
+                           "yPt":  432.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Grade",
+                           "page":  1,
+                           "yPt":  496.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Executive Officer",
+                           "page":  1,
+                           "yPt":  516.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Contract type",
+                           "page":  1,
+                           "yPt":  547.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Permanent",
+                           "page":  1,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Business area",
+                           "page":  1,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Home Office - Border Force - Gatwick Airport",
+                           "page":  1,
+                           "yPt":  619.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Type of role",
+                           "page":  1,
+                           "yPt":  649.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Operational Delivery",
+                           "page":  1,
+                           "yPt":  670.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Working pattern",
+                           "page":  1,
+                           "yPt":  700.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Full-time, Part-time",
+                           "page":  1,
+                           "yPt":  721.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Hours",
+                           "page":  1,
+                           "yPt":  751.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "37 (Full Time) 30 (Part Time): Fixed Rosters",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Number of posts",
+                           "page":  2,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "70",
+                           "page":  2,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  139.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  170.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Location",
+                           "page":  2,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Gatwick, South East, RH6 0LX",
+                           "page":  2,
+                           "yPt":  252.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "About the job",
+                           "page":  2,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Job description",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Border Force at Gatwick operates 24 hours a day, 365 days of the year. \u000b\u000bOperational staff at Gatwick Airport are engaged in a variety of exciting and flexible roles – this includes checking all passengers arriving by air for immigration control purposes as well as the detection and interception of prohibited goods (such as drugs, cash, tobacco, alcohol, firearms, counterfeit goods).  You will be deployed to the either the Immigration Arrivals Control or the Detection (Customs) areas of the port. \u000b\u000bWorking Environment \u000b\u000bGatwick Airport is the second busiest airport in the UK. We process passengers from across Europe and the rest of the world. It’s busy, challenging and involves direct contact with members of the public and other external stakeholders. Border Force Officers operate across both terminals and you will be deployed at either during the course of your shift. \u000b\u000bWhat makes a good Border Force Officer? \u000b\u000bWe are looking for staff who: \u000b• have excellent interpersonal skills and are flexible, adaptable and creative in solving problems and dealing with change; \u000b• have a strong sense of personal ethics and honesty; \u000b• enjoy dealing with colleagues, members of the public and external stakeholders; \u000b• are able to confidently manage potentially difficult and challenging situations; \u000b• can demonstrate sound communication and relationship building skills and thrive working as part of a team; \u000b• think in an objective and analytical manner; \u000b• are robust at enforcing UK law whilst maintaining professionalism and sensitivity. \u000b\u000bKey Tasks and Responsibilities ",
+                           "page":  2,
+                           "yPt":  344.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u000bImmigration Arrivals",
+                           "page":  3,
+                           "yPt":  272.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  " Operating the EU / EEA primary control point (PCP), ",
+                           "page":  3,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  "making decisions to allow free movement of EEA and Swiss nationals and taking appropriate action in cases where further examination is required (e.g. suspected forgeries, impostors, child traffickers, or where the Border Force has identified that further questioning is required of the passenger); \u000b• Operating the non-EEA primary control point (PCP), making decisions to admit non-EEA passengers under the Immigration Act. \u000b• Profiling people for border offences, making referrals to the secondary examination area, conducting and noting interviews as necessary. \u000b• Conducting casework and dealing with associated queries resulting from work on the immigration control. \u000b• Ensuring arrangements are made for the issuing of appropriate documentation following a decision to detain, refuse entry or remove an individual. \u000b• Demonstrating the professional behaviours associated with a law enforcement organisation. ",
+                           "page":  3,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  639.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Detection (Commodity \u0026 Response Teams) CART",
+                           "page":  3,
+                           "yPt":  656.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Work as part of a team of Officers in the detection of prohibited and/or restricted goods.",
+                           "page":  3,
+                           "yPt":  673.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Make profiled interceptions based upon risk and operational priority in line with current guidance.",
+                           "page":  3,
+                           "yPt":  705.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Conduct searches of person including Body Scan, urine test and hospital x-ray.",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Take part in progression of civil or criminal investigations including where appropriate offence interviews, minding duties and preparation of paperwork for Court.",
+                           "page":  4,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Engage with assurance programme including quality completion of notebooks, entries and maintenance of official equipment.",
+                           "page":  4,
+                           "yPt":  154.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Attendance at court both as a witness ",
+                           "page":  4,
+                           "yPt":  203.65
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Manage own attendance/absence including AHW/AHA records. ",
+                           "page":  4,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Attend Medical emergencies.",
+                           "page":  4,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Process European Arrest Warrants, Detention at ports.",
+                           "page":  4,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Process Deportation Orders as required.",
+                           "page":  4,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Undertake prisoner minding duties.",
+                           "page":  4,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Support the Immigration Control (PCP) as required.",
+                           "page":  4,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "As required, progress PCP casework.",
+                           "page":  4,
+                           "yPt":  339
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  355.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  372.75
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Detection (International Trade)\u000b",
+                           "page":  4,
+                           "yPt":  389.25
+                       },
+                       {
+                           "index":  54,
+                           "text":  "To work as part of a team of Officers and Assistant Officers, working collaboratively with other agencies such as HMRC. The work involves:",
+                           "page":  4,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Checking, endorsing and challenging claims made under the VAT retail export scheme",
+                           "page":  4,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Accurately calculating and collecting revenue due and operating the cash register and stream line terminal",
+                           "page":  4,
+                           "yPt":  510
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Stamping documents relating to goods carried as baggage in order to discharge international trade regulatory requirements ",
+                           "page":  4,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Making proper and considered examinations of commercial goods ",
+                           "page":  4,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Ensuring commercial exports are properly and fully documented",
+                           "page":  4,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Ensuring lock up procedure is fully implemented",
+                           "page":  4,
+                           "yPt":  661.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Ensuring Firearms procedures are properly and fully adhered to",
+                           "page":  4,
+                           "yPt":  678.75
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  715.15
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Note: You will have the option on the application to indicate a preference for one of the three areas (Immigration, CART and International Trade) but we cannot guarantee that if successful you will be posted to your preferred option.",
+                           "page":  4,
+                           "yPt":  731.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u000bEssential Criteria \u000bYou must have the following:",
+                           "page":  5,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "British Citizenship (this is a reserved post). You will be required to produce a valid British passport if you reach the interview stage.",
+                           "page":  5,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "2 A Levels (grades A-C) or equivalent qualifications PLUS GCSE English and Maths (Grades A-C)",
+                           "page":  5,
+                           "yPt":  223.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "A Full driving license is required if you wish to apply for the posts in the customs areas as you will be required to undertake airside driving.",
+                           "page":  5,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  308.25
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Note: The minimum age requirement  for all of these posts is 18 (as all will involve shift working roles)",
+                           "page":  5,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u000bDesirable Criteria\u000b• Communication Skills: The primary role of the Border Force Officer is to be able to engage confidently with the public. You must also be able to demonstrate you can handle challenging conversations or interviews. \u000b• Effective Decision Making: You will need to demonstrate that you can examine complex information, obtain further information and deliver verbally and in writing why you have reached your decision. \u000b• Learning New Skills/Acquiring New Knowledge: A Border Force Officer is required (particularly initially) to take in a lot of new information about the various parts the job entails. This includes acquiring knowledge of the various pieces of legislation that we work within as well as successfully passing various parts of out training programme. You will need to be able demonstrate that you have the ability to absorb a significant amount of information/knowledge in a short space of time. ",
+                           "page":  5,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Benefits",
+                           "page":  5,
+                           "yPt":  688.9
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Pensions",
+                           "page":  5,
+                           "yPt":  730.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Civil Service pension schemes may be available for successful candidates.",
+                           "page":  6,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Allowances",
+                           "page":  6,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Annualised Hours (variable rates dependant on the roster worked)\u000b\u000bAnnualised Hours Working is payable for working shifts, including night duties, weekends and public holidays. AHW will be paid following completion of the initial training period. \u000b\u000bPlease refer to the candidate pack for further information on Annualised Hours Working (AHW).",
+                           "page":  6,
+                           "yPt":  139.9
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  289.9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Things you need to know",
+                           "page":  6,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Security",
+                           "page":  6,
+                           "yPt":  361.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Successful candidates must meet the security requirements before they can be appointed. The level of security needed is security check.",
+                           "page":  6,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Please note that you will need to be resident in the United Kingdom for the five years immediately prior to making your application (unless you have spent time working abroad for HM Government) in order for your SC clearance application to succeed.",
+                           "page":  6,
+                           "yPt":  448.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Selection process details",
+                           "page":  6,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  85,
+                           "text":  "After submission of your personal details you will be invited to complete a Verbal Reasoning online test. \u000b\u000bPlease complete the online test as soon as possible (within 24-48 hours is recommended), the closing date for the test is Midnight on 2017. \u000b\u000bGuidance for the test will be available when you are invited to take the test. The test is administered online and accessed via the CS Jobs website. \u000b\u000bSome applicants may have difficulty using the test, for different reasons. While the test should work on most operating systems and modern browsers with a good internet connection, we cannot guarantee that every combination will work. At the beginning, the test will check what browser you are using, and alert you if it is likely to be incompatible. \u000b\u000bYou CANNOT complete the Test on a mobile phone or tablet. \u000b\u000bFor Online Test information please refer to attachments below. ",
+                           "page":  6,
+                           "yPt":  566.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  87,
+                           "text":  "What Happens Next?\u000b\u000bIf you successfully pass the Verbal Reasoning online test you will be invited to complete a CV and Personal Statement. ",
+                           "page":  7,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Your CV should contain full details of your educational qualifications and details of all jobs during the last 5 years. The closing date for your application is Midnight on  \u000b\u000bYour Personal Statement must include the following: \u000b\u000b1. Please provide an example describing where you have had to discuss a difficult but important issue with someone else, or a group of people. What were the difficulties? What did you do to ensure you and others understood each other? How did you know whether this was successful? \u000b\u000b2. Please provide an example describing the most difficult decision you have had to make. Why was it particularly difficult? Did you consider a range of options? How did you come to your final decision? How did you communicate that? \u000b\u000b3. Please provide an example describing where in the past you have had to learn a lot of new information in a short period of time. We are particularly interested to know how you approached this. What did you take into consideration? Did you have to adapt to acquire this new skill/knowledge? How did you do that? Were you successful? ",
+                           "page":  7,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  705.75
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Please note that although the personal statement on the system will allow you to submit up to 1200 words it must not however, exceed more than 500 words in total.\u000b\u000bAn initial sift will take place of your first example within your Personal Statement. If you progress, the next stage of the assessment process will include an interview. \u000b\u000bFeedback will only be provided if you attend an interview or assessment.",
+                           "page":  7,
+                           "yPt":  722.25
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Nationality requirements",
+                           "page":  8,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Open to British Citizens only.",
+                           "page":  8,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Working for the Civil Service",
+                           "page":  8,
+                           "yPt":  270.4
+                       },
+                       {
+                           "index":  95,
+                           "text":  "The Civil Service Code sets out the standards of behaviour expected of civil servants.\u000b\u000bWe recruit by merit on the basis of fair and open competition, as outlined in the Civil Service Commission\u0027s recruitment principles.",
+                           "page":  8,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  96,
+                           "text":  "The Civil Service embraces diversity and promotes equality of opportunity. There is a guaranteed interview scheme (GIS) for candidates with disabilities who meet the minimum selection criteria.",
+                           "page":  8,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Apply and further information",
+                           "page":  8,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Contact point for applicants",
+                           "page":  8,
+                           "yPt":  495.75
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Gatwickstaffingandrecruitment@homeoffice.gsi.gov.uk\u000b",
+                           "page":  8,
+                           "yPt":  516.4
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Online test instructions",
+                           "page":  8,
+                           "yPt":  562.5
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Please complete the online test at your earliest convenience as you will have until midnight on  2017 to submit your completed test. If you fail to complete the online test before the deadline your application will be withdrawn.",
+                           "page":  8,
+                           "yPt":  582.75
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Sift/interview dates and location",
+                           "page":  8,
+                           "yPt":  663.4
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Interviews to take place at Gatwick with dates to be confirmed however likely to be during October and November 2017. ",
+                           "page":  8,
+                           "yPt":  684
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Further information",
+                           "page":  8,
+                           "yPt":  731.25
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Training \u000b• Candidates should be aware that this role requires a lengthy, accredited training process which must be passed before an applicant is allowed to undertake the duties of the role. \u000b• All aspects of this training and mentoring programme are tested and failure to pass will be deemed as poor performance. \u000b• Candidates who have successfully completed their probation will be managed within the Performance Management policy. Failure in any aspects of the training will trigger the use of the departmental Managing Poor Performance policy and this may lead to a decision to dismiss on the grounds of inefficiency. In certain circumstances the department may consider a request to re-grade as an alternative to dismissal. \u000b• Currently, training courses are run on a full time basis where part-time applicants revert to part-time working when posted to their team.\u000b• Please note subject to local arrangements `training period’ may also include any mentoring period following class room training. \u000b\u000bHealth Standard / Personal Safety Training \u000bThese roles can be physically demanding and require a high level of flexibility to meet changing demands. Successful candidates will be required to complete specialist training including Personal Safety Training (PST) up to and including level 3. You will be required to attend and pass a course in personal safety, arrest and restraint techniques and also refresh these skills on an annual basis. This will involve physical activity and physical contact with delegates on the course. You will be required to complete a PST health declaration and, if necessary, attend a medical examination. A formal offer will not be made if you are not physically fit to undertake and pass the training. \u000b\u000bPlease ensure that you read all of the information provided within the Candidate Information Pack including important information on the impact on your terms and conditions.  \u000b\u000bExisting Civil Servants should note that some of the Home Office terms and conditions of employment have changed. It is the candidate’s responsibility to ensure they are aware of the Terms and Conditions they will adopt should they be successful in application and should refer to the notes for candidates for further details. Transfer Terms: Voluntary \u000b",
+                           "page":  9,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  105.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

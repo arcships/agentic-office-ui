@@ -1,0 +1,550 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "MODERN LIVING",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:54:28Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "MODERN LIVING.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/MODERN LIVING.docx",
+                   "sha256":  "bb11bd8a5fd2f307afbb87556134f60349f43b293b56f2f5c172002c4ab64fcf",
+                   "bytes":  339910
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  51,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  36,
+                         "bottomMarginPt":  18,
+                         "leftMarginPt":  36,
+                         "rightMarginPt":  36
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  36,
+                         "bottomMarginPt":  36,
+                         "leftMarginPt":  36,
+                         "rightMarginPt":  36
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "AvenirNext LT Pro Medium",
+                          "sizePt":  11,
+                          "paragraphs":  33
+                      },
+                      {
+                          "family":  "AvenirNext LT Pro Medium",
+                          "sizePt":  9,
+                          "paragraphs":  8
+                      },
+                      {
+                          "family":  "AvenirNext LT Pro Light",
+                          "sizePt":  5,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "Franklin Gothic Demi",
+                          "sizePt":  24,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "Franklin Gothic Demi",
+                          "sizePt":  18,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "Franklin Gothic Demi",
+                          "sizePt":  28,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "AvenirNext LT Pro Medium",
+                          "sizePt":  12,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  36,
+                           "fontName":  "AvenirNext LT Pro Light",
+                           "fontSizePt":  5
+                       },
+                       {
+                           "index":  2,
+                           "text":  "MODERN LIVING ",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  73.9,
+                           "fontName":  "Franklin Gothic Demi",
+                           "fontSizePt":  28
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Your guide to buy or rent ",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  117.75,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  4,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  153.4,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  392.25,
+                           "yPt":  55.9,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  6,
+                           "text":  "OCTOBER / 20XX / ISSUE #10 ",
+                           "page":  1,
+                           "xPt":  428.25,
+                           "yPt":  49.9,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.4,
+                           "yPt":  44.25,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  170.65,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  392.25,
+                           "yPt":  170.65,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  428.25,
+                           "yPt":  170.65,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.4,
+                           "yPt":  159,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Ready to settle? ",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  464.65,
+                           "fontName":  "Franklin Gothic Demi",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  13,
+                           "text":  "By Peyton Davis ",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  499.9,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Newsletters are periodicals used to advertise or update your subscribers with information about your product or blog. They can be printed or emailed and are an excellent way to maintain regular contact with your subscribers and drive traffic to your site. Type the content of your newsletter here. ",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  523.9,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Newsletters are periodicals used to advertise or update your subscribers with information about your product or blog. They are an excellent way to maintain regular contact with your subscribers. Type the content of your newsletter here. ",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  523.9,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Newsletters are periodicals used to advertise or update your subscribers with information about your product or blog. Type the content of your newsletter here.",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  523.9,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  392.25,
+                           "yPt":  466.15,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  18,
+                           "text":  "WHAT’S NEW ",
+                           "page":  1,
+                           "xPt":  428.25,
+                           "yPt":  465,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  19,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  428.25,
+                           "yPt":  479.25,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.4,
+                           "yPt":  454.5,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  41.25,
+                           "yPt":  464.65,
+                           "fontName":  "Franklin Gothic Demi",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  392.25,
+                           "yPt":  466.15,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  23,
+                           "text":  "TAKE A LOOK INSIDE ",
+                           "page":  1,
+                           "xPt":  431.65,
+                           "yPt":  522.4,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Add description text here to get your subscribers interested in your topic ",
+                           "page":  1,
+                           "xPt":  431.65,
+                           "yPt":  543,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "PROPERTY TRENDS ",
+                           "page":  1,
+                           "xPt":  431.65,
+                           "yPt":  584.65,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Add description text here to get your subscribers interested in your topic",
+                           "page":  1,
+                           "xPt":  431.65,
+                           "yPt":  605.25,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "ARE YOU READY TO LIST? ",
+                           "page":  1,
+                           "xPt":  431.65,
+                           "yPt":  646.9,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Add description text here to get your subscribers interested in your topic",
+                           "page":  1,
+                           "xPt":  431.65,
+                           "yPt":  667.15,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.4,
+                           "yPt":  504.75,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  721.5,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\f",
+                           "page":  1,
+                           "xPt":  45,
+                           "yPt":  721.5,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  36,
+                           "fontName":  "AvenirNext LT Pro Light",
+                           "fontSizePt":  5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Take a look inside ",
+                           "page":  2,
+                           "xPt":  41.25,
+                           "yPt":  53.25,
+                           "fontName":  "Franklin Gothic Demi",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  34,
+                           "text":  "By Kemen Ikaztegieta ",
+                           "page":  2,
+                           "xPt":  41.25,
+                           "yPt":  88.5,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Newsletters are periodicals used to advertise or update your subscribers with information about your product or blog. They can be printed or emailed and are an excellent way to maintain regular contact with your subscribers and drive traffic to your site. Type the content of your newsletter here. ",
+                           "page":  2,
+                           "xPt":  41.25,
+                           "yPt":  112.5,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Newsletters are periodicals use to advertise or update your subscribers with information about your product or blog. They can be printed or emailed and are an excellent way to maintain regular contact with your subscribers and drive traffic to your site. Type your content here. ",
+                           "page":  2,
+                           "xPt":  41.25,
+                           "yPt":  112.5,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Newsletters are periodicals use to advertise or update your subscribers with information about your product or blog. Type the content of your newsletter here.",
+                           "page":  2,
+                           "xPt":  41.25,
+                           "yPt":  112.5,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  338.25,
+                           "yPt":  54.75,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Property trends ",
+                           "page":  2,
+                           "xPt":  378.75,
+                           "yPt":  54.75,
+                           "fontName":  "Franklin Gothic Demi",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  40,
+                           "text":  "By Vanja Jovanovic ",
+                           "page":  2,
+                           "xPt":  378.75,
+                           "yPt":  82.9,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "/",
+                           "page":  2,
+                           "xPt":  378.75,
+                           "yPt":  106.5,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Newsletters are periodicals used to advertise or update your subscribers with information about your product or blog. They can be printed or emailed and are an excellent way to maintain regular contact with your subscribers and drive traffic to your site. Type the content of your newsletter here. ",
+                           "page":  2,
+                           "xPt":  378.75,
+                           "yPt":  231,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Newsletters are periodicals used to advertise or update your subscribers with information about your product or blog. Type the content of your newsletter here. ",
+                           "page":  2,
+                           "xPt":  378.75,
+                           "yPt":  231,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Newsletters are periodicals used to advertise or update your subscribers with information about your product or blog. Type the content of your newsletter here.",
+                           "page":  2,
+                           "xPt":  378.75,
+                           "yPt":  231,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  576.4,
+                           "yPt":  43.15,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Are you \u000bready to list? ",
+                           "page":  2,
+                           "xPt":  46.9,
+                           "yPt":  614.65,
+                           "fontName":  "Franklin Gothic Demi",
+                           "fontSizePt":  18
+                       },
+                       {
+                           "index":  47,
+                           "text":  "By Adrian King ",
+                           "page":  2,
+                           "xPt":  46.9,
+                           "yPt":  664.5,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Newsletters are periodicals used to advertise or update your subscribers with information about your product or blog. They can be printed or emailed and are an excellent way to maintain regular contact with your subscribers and drive traffic to your site. Type the content of your newsletter here. ",
+                           "page":  2,
+                           "xPt":  186.4,
+                           "yPt":  614.65,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Newsletters are periodicals used to advertise or update your subscribers with information about your product or blog. Type the content of your newsletter here. ",
+                           "page":  2,
+                           "xPt":  186.4,
+                           "yPt":  614.65,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  576.4,
+                           "yPt":  602.65,
+                           "fontName":  "AvenirNext LT Pro Medium",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  719.25,
+                           "fontName":  "AvenirNext LT Pro Light",
+                           "fontSizePt":  5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

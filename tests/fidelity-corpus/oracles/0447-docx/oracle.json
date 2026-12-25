@@ -1,0 +1,1107 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0447-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:42Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0447-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0447-docx.docx",
+                   "sha256":  "69a1741f334a7c225389bc29d7bedeebd5ac8568ae35dde3c10780dceb1eafaa",
+                   "bytes":  77793
+               },
+    "oraclePdf":  null,
+    "pageCount":  9,
+    "paragraphCount":  177,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "INFORMATION FOR CANDIDATES",
+                           "page":  1,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "FOR POSTS ADVERTISED ",
+                           "page":  1,
+                           "yPt":  303.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "AT STAGES 1-3",
+                           "page":  1,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  354.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  453.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  494.65
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  536.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  549.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  563.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  591.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  618.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  632.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "/\fThis document gives candidates information which they may find ",
+                           "page":  1,
+                           "yPt":  676.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "useful when applying for Home Office roles.",
+                           "page":  2,
+                           "yPt":  58.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  74.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  88.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Eligibility ",
+                           "page":  2,
+                           "yPt":  116.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "All candidates must have successfully completed their period of probation before the advert closing date.",
+                           "page":  2,
+                           "yPt":  143.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Non-surplus staff are not eligible to apply for vacancies if they have a live discipline, attendance or performance warning, or are undergoing any formal procedures regarding attendance, performance or discipline or are subject to any restrictions of duties as a result of disciplinary action.  Home Office applicants with an attendance management warning are not eligible to apply for vacancies during the initial 3 month improvement (live warning) period; however they can apply for posts during the following 9 month sustained improvement period.",
+                           "page":  2,
+                           "yPt":  186
+                       },
+                       {
+                           "index":  35,
+                           "text":  "The Home Office will only give priority consideration to applications from surplus staff and those staff from within the Home Office who require a reasonable adjustment move as a result of a recommendation from OHS. ",
+                           "page":  2,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "To be eligible to apply for vacancies at stages 1-3 you must have been recruited through a fair and open competition and be a Civil Service employee when taking up a new Civil Service appointment.",
+                           "page":  2,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Surplus Staff",
+                           "page":  2,
+                           "yPt":  438.4
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  452.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Applications from surplus staff on level transfer will, where appropriate, be considered before applications from other staff and in line with the process for redeployees.  ",
+                           "page":  2,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  493.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Application Process",
+                           "page":  2,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "If you are considering applying for an advertised vacancy, you must first speak with your line manager, or if they are absent, your manager’s line manager.  They will consider any time restrictions in place and the needs of the business.  ",
+                           "page":  2,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Once you have submitted your application it cannot be amended; only submit your application when you have completely finished and answered all the relevant questions. PLEASE NOTE: when you reach the declaration section of the application form you will be presented with a list of statements to read and agree to.  If you tick to agree the statements then click the ‘continue’ button and your application will then be submitted.",
+                           "page":  2,
+                           "yPt":  589.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Late applications will not be accepted and you may only apply once for the same vacancy between stages 1-3. ",
+                           "page":  2,
+                           "yPt":  679.9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "For all non-surplus staff an initial sift based on the first competency may be held if a large number of applications are received. For those who meet the minimum standard on the first competence, all competences will then be considered. Feedback will be provided, where applicable, at the last stage of the selection process.",
+                           "page":  2,
+                           "yPt":  718.15
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Where an initial sift based on the first competency is held, the minimum standard may be raised before going on to assess the remaining competencies.  However, any candidates applying under the Guaranteed Interview Scheme will only be required to meet the standard minimum criteria.",
+                           "page":  3,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Where an initial sift based on the first competency is held, those meeting the minimum standard may be invited to interview without the remaining competencies being assessed.",
+                           "page":  3,
+                           "yPt":  108.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Where the post advertised is public facing your fluency in English will be assessed as part of the interview process.  ",
+                           "page":  3,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "All applications must be made on-line. Paper applications will only be considered if you have a disability that prevents you from applying on-line. If this is the case, please email homeofficejobs.csr@hmrc.gsi.gov.uk",
+                           "page":  3,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "A reserve list may be held for 12 months",
+                           "page":  3,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Disabled staff are encouraged to apply under the Guaranteed Interview Scheme.",
+                           "page":  3,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  53,
+                           "text":  "For posts based in Northern Ireland",
+                           "page":  3,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "In order to ensure an open and fair recruitment and selection process both the Equality Act 2010 and Section 75 (NI) will be complied with. ‘Section 75 of the Northern Ireland ACT 1998 promotes equality of opportunity between persons of different religious belief, political action, racial group, age, marital status or sexual orientation; between men and women generally; between persons with a disability and persons without; and between persons with dependants and persons without. The Home Office will not tolerate any discrimination on those grounds.",
+                           "page":  3,
+                           "yPt":  332.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Pre-appointment Checks",
+                           "page":  3,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  456.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "If you are recommended for appointment and transfer into the Home Office, enquiries will be carried out into your nationality, health and other matters, to ensure that you qualify for appointment.  To enable these enquiries to be completed, amongst other identification documents we will need to see your current valid passport or European Union Identification Card.",
+                           "page":  3,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Where a Disclosure and Barring Service (DBS) check is required, to avoid delay we will send completed Criminal Disclosure checking forms to the Disclosure and Barring Service on your behalf. However, we recognise in exceptional circumstances some applicants will want to send their completed forms direct. If you will be doing this, please advise Civil Service Resourcing of your intention by emailing homeofficejobs.csr@hmrc.gsi.gov.uk",
+                           "page":  3,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Release Periods",
+                           "page":  3,
+                           "yPt":  665.25
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Unless you are a surplus employee and on the redeployment register, the normal default release date is four weeks but in exceptional circumstances the timeframe of the release date may be flexible.  You and the importing and exporting line managers should liaise over the release date to ensure it meets the needs of both departments as far as possible.  ",
+                           "page":  3,
+                           "yPt":  691.15
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Detached Duty/Loan ",
+                           "page":  3,
+                           "yPt":  780.4
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Staff applying for a post on Detached Duty or Loan should ensure they have the Head of Unit’s support to return to the parent unit/department at the end of the detached duty/loan period.",
+                           "page":  4,
+                           "yPt":  56.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Posting Length",
+                           "page":  4,
+                           "yPt":  111.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "The expectation within the Home Office is that staff will normally remain in post for a minimum of two years and will not apply for Home Office roles on level transfer during that time. ",
+                           "page":  4,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Dual Workplace Arrangements",
+                           "page":  4,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Candidates and hiring managers need to be aware that if there will be a requirement to work regularly out of more than one location, e.g. Sheffield and London, there may be a tax implication on any expenses paid by the employer as all locations will be deemed to be permanent workplaces. Regular is defined as one day a week/4 days a month. You and the recruiting manager will need to be clear on the arrangements for the travel expenses and who will be required to pay the costs of travel to both locations. Day subsistence will not be paid in relation to travel to a permanent workstation. ",
+                           "page":  4,
+                           "yPt":  230.65
+                       },
+                       {
+                           "index":  71,
+                           "text":  "The options are: ",
+                           "page":  4,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Staff meet their own costs of travel e.g. for travel between Croydon and London; Liverpool, Manchester and Salford. .",
+                           "page":  4,
+                           "yPt":  377.65
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  74,
+                           "text":  "The employer pays the expenses for travel, e.g.to London if the role is based in Sheffield but staff be required to pay the tax.",
+                           "page":  4,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  452.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "As above but the employer pays the expenses and tax. ",
+                           "page":  4,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  77,
+                           "text":  "It should also be noted that the expenses paid by the employer will form part of the P60 earnings and may therefore affect any tax credits or child benefit, or their tax band and that the employer will not compensate for any loss. ",
+                           "page":  4,
+                           "yPt":  494.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Shift Working Roles",
+                           "page":  4,
+                           "yPt":  556.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Some HO roles in operational areas may require shift working to support business needs.  Shift patterns can include early starts, evening working, night shifts   weekends and public holidays.  It is your responsibility to be aware of the shift pattern which relates to your post before accepting the offer.",
+                           "page":  4,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Annualised Hours Working (AHW)",
+                           "page":  4,
+                           "yPt":  663.75
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Under annualised hours arrangements, you will work an agreed number of hours over a 12 month period. You will be required to work flexibly on any day of the week, including weekends, nights, Public Holidays and the Privilege day, and the hours may vary each week. ",
+                           "page":  4,
+                           "yPt":  693.4
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  757.15
+                       },
+                       {
+                           "index":  83,
+                           "text":  "The rate payable under annualised hours is driven by business requirements and may vary depending on location. Your initial rate will be confirmed when you have started in post and will be paid as a percentage of your basic salary.  If a member of staff has agreed an Annualised Hours arrangement, this does not become a permanent or guaranteed right.  Annualised Hours working is subject to changes in operational needs and managers can adjust, cease or suspend it, for operational or performance reasons. The Annualised Hours year runs from 1 April to 31 March.  If an individual begins working on an Annualised Hours basis part way through the year, they will receive a part-year agreement and the Annualised Hours Allowance will be pro-rated for the remainder of the year to reflect that agreement. ",
+                           "page":  5,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  201.4
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Pay \u0026Transfer Terms",
+                           "page":  5,
+                           "yPt":  227.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Individuals are responsible for ensuring they fully understand the financial implications of any potential move and the impact (if any) on their terms and conditions.  If an individual is in any doubt they should seek clarification before accepting a job offer.  ",
+                           "page":  5,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Home Office posts are offered on Voluntary Transfer Terms unless specified in the advert.",
+                           "page":  5,
+                           "yPt":  324.4
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Civil Service Reform ",
+                           "page":  5,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  89,
+                           "text":  "The Home Office is updating its terms and conditions of employment as part of the Civil Service Reform.",
+                           "page":  5,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  90,
+                           "text":  "It is the candidate’s responsibility to ensure they are aware of the Terms and Conditions they will adopt and should they be successful in application, they may find Annex A helpful.",
+                           "page":  5,
+                           "yPt":  427.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Nationality",
+                           "page":  5,
+                           "yPt":  485.25
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Please check the advert to see if the post is reserved or non-reserved.  The nationality and residency requirement which apply to the advertised role are set out below.",
+                           "page":  5,
+                           "yPt":  511.15
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Non-Reserved posts ",
+                           "page":  5,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Posts are open to UK Nationals, British Nationals (Overseas), British Protected Persons, Commonwealth Citizens, EEA Nationals of other member states and certain non EEA family members and Swiss nationals under the Swiss EU agreement.  There must be no employment restriction or time limit on your permitted stay in the UK. You should normally have been resident in the United Kingdom for the last 3 years if the role requires CTC clearance, 5 years for SC clearance and 10 years for DV.",
+                           "page":  5,
+                           "yPt":  578.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Reserved posts ",
+                           "page":  5,
+                           "yPt":  683.65
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Posts are open to UK nationals i.e. British citizens, British subjects under Part IV of the British Nationality Act 1981 having the right of abode in the UK and British Dependent Territories citizens acquiring citizenship from connection with Gibraltar. You should normally have been resident in the United Kingdom for the last 3 years if the role requires CTC clearance, 5 years for SC clearance and 10 years for DV.",
+                           "page":  5,
+                           "yPt":  709.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "If you are unsure as to your eligibility on this point, please telephone the Shared Service Centre (SSC) on 0845 010 0122 for advice.",
+                           "page":  6,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  84.4
+                       },
+                       {
+                           "index":  99,
+                           "text":  "For Border Force and Immigration Enforcement Operational Roles only",
+                           "page":  6,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  136.15
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Shift Working",
+                           "page":  6,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Where posts are open to full and part-time staff. Due to the current business position, part time opportunities are very limited and cannot be guaranteed.  Shifts will be allocated according to business requirements and staff may not be able to specify fixed days off in any week.  This will apply to all staff including those who work part-time and those who have Flexible Working Arrangements in place.",
+                           "page":  6,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Annualised Hours Working (AHW)",
+                           "page":  6,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  104,
+                           "text":  "See Annualised Hours Working paragraph above.",
+                           "page":  6,
+                           "yPt":  301.9
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Minimum Age",
+                           "page":  6,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  107,
+                           "text":  "These roles require attendance on a 24/7 shift rota, including early, late \u0026 night shift, weekend \u0026 public holidays.  In line with the Working Time Directive applicants must be aged 18 and over.",
+                           "page":  6,
+                           "yPt":  363.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Training",
+                           "page":  6,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  109,
+                           "text":  "Candidates should be aware that this role requires a lengthy, accredited training process which must be passed before an applicant is legally allowed to undertake the duties of the role. ",
+                           "page":  6,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "All aspects of this training and mentoring programme are tested and failure to pass will be deemed as poor performance.  ",
+                           "page":  6,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Candidates who have successfully completed their probation will be managed within the Performance Management policy.  Failure in any aspects of the training will trigger the use of the departmental Managing Poor Performance policy and this may lead to a decision to dismiss on the grounds of inefficiency.  In certain circumstances the department may consider a request to re-grade as an alternative to dismissal.",
+                           "page":  6,
+                           "yPt":  558.4
+                       },
+                       {
+                           "index":  112,
+                           "text":  "New recruits to the Home Office, including transfers from other Government Departments, will not receive AHA during their initial training, or periods where they are being mentored but not working a shift pattern or weekends.  Staff previously in receipt of AHA: Home Office staff on level transfer or promotion will receive the rate of AHA applicable to the new role during the initial training periods ",
+                           "page":  6,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Health Standard/Personal Safety Training ",
+                           "page":  6,
+                           "yPt":  745.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "Some Border Force and Immigration Enforcements roles can be physically demanding and require a high level of flexibility to meet changing demands.  Successful candidates will be required to complete specialist training including Personal Safety Training (PST) up to and including level 3.  You will be required to attend and pass a course in personal safety, arrest and restraint techniques and also refresh these skills on an annual basis.  This will involve physical activity and physical contact with delegates on the course.  You will be required to complete a PST health declaration and, if necessary, attend a medical examination.  A formal offer will not be made if you are not physically fit to undertake the training.",
+                           "page":  7,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Uniform",
+                           "page":  7,
+                           "yPt":  199.5
+                       },
+                       {
+                           "index":  116,
+                           "text":  "You will be required to wear a uniform whilst on duty, which will be provided to you after your start date.",
+                           "page":  7,
+                           "yPt":  229.15
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Border Force Grading",
+                           "page":  7,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "You will be classified as a Border Force Assistant Officer/Border Force Officer/Border Force Higher Officer/Border Force Senior Officer in your new role, however due to the legislative processes involved when staff from HM Revenue and Customs merged with Immigration you will officially work as an Assistant Immigration Officer/Immigration Officer/CIO/HMI or a Customs Officer.  This is a statutory procedure and whilst you may notice this on official documentation you should consider yourself a Border Force Assistant Officer/ Border Force Officer/Border Force Higher Officer/Border Force Senior Officer.",
+                           "page":  7,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  "\f Annex A",
+                           "page":  7,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  120,
+                           "text":  "HOME OFFICE – NEW TERMS AND CONDITIONS",
+                           "page":  8,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  121,
+                           "text":  "The table below sets out the terms and conditions that apply to certain groups of staff within the Home Office and Her Majesty’s Passport Office. Please note some changes are effective from date of post advertisement, others from start date.",
+                           "page":  8,
+                           "yPt":  93
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  123,
+                           "text":  "The general principle: ",
+                           "page":  8,
+                           "yPt":  156.4
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  125,
+                           "text":  "If you joined the Home Office before March 2013 (when the first of the changes was rolled out across the civil service) and you are not promoted, you are on pre-modernised terms and conditions and the only change that will be applied to you is the rebranding of 1.5 privilege days to annual leave from the beginning of the leave year in 2014. ",
+                           "page":  8,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  126,
+                           "text":  "If you are promoted and the job advert in response to which you applied was published on or after 31 August 2014, you will have done so on the basis of accepting modernised terms and conditions.",
+                           "page":  8,
+                           "yPt":  252.4
+                       },
+                       {
+                           "index":  127,
+                           "text":  "If you are moving on level transfer within the Home Office your terms and conditions will not be affected.",
+                           "page":  8,
+                           "yPt":  294.75
+                       },
+                       {
+                           "index":  128,
+                           "text":  "If you joined the Home Office after March 2013 and are not sure whether you are on modernised terms and conditions, please read the table below or contact the Shared Service Centre.",
+                           "page":  8,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  129,
+                           "text":  "Moves across government  ",
+                           "page":  8,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  130,
+                           "text":  "Staff joining the Home Office from another government department on a permanent and voluntary basis, whether on level transfer or promotion, will do so on the basis that they accept  the Home Office modernised terms and conditions.",
+                           "page":  8,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  131,
+                           "text":  "Modernised terms and conditions for existing Civil Servants ",
+                           "page":  8,
+                           "yPt":  475.5
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  528.4
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  528.4
+                       },
+                       {
+                           "index":  135,
+                           "text":  "Home Office promotees if advertised on or after 31 August 2014",
+                           "page":  8,
+                           "yPt":  554.25
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  612
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  528.4
+                       },
+                       {
+                           "index":  138,
+                           "text":  "Staff joining the Home Office on level transfer or promotion from an OGD on a permanent and voluntary basis if advertised on or after 31 August 2014 ",
+                           "page":  8,
+                           "yPt":  554.25
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  627.75
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  528.4
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Mobility",
+                           "page":  8,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  142,
+                           "text":  "\u0007All grades and all working patterns can be compulsory permanently transferred to any civil service post within the UK and abroad - if deemed reasonable taking into account individual circumstances. ",
+                           "page":  8,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\u0007All grades and all working patterns can be compulsory permanently transferred to any civil service post within the UK and abroad - if deemed reasonable taking into account individual circumstances. ",
+                           "page":  8,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  743.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007Hours of work ",
+                           "page":  9,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u0007Standard full-time working week of 37 hours net regardless of geographical location (pro-rata for part-time staff).",
+                           "page":  9,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  158.25
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u0007Standard full-time working week of 37 hours net regardless of geographical location (pro-rata for part-time staff).",
+                           "page":  9,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  69
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u0007Occupational sick pay",
+                           "page":  9,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u0007If on pre-modernised T\u0026Cs prior to promotion: 5 months full pay and 5 months half pay",
+                           "page":  9,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  242.65
+                       },
+                       {
+                           "index":  156,
+                           "text":  "If on modernised T\u0026Cs prior to promotion: ",
+                           "page":  9,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  157,
+                           "text":  "continue accruing entitlement as for new starters up to 5 months full pay and 5 months half pay during  the fifth year of service ",
+                           "page":  9,
+                           "yPt":  310.15
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u0007If on pre-modernised T\u0026Cs prior to transfer: ",
+                           "page":  9,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  160,
+                           "text":  "5 months full pay and 5 months half pay",
+                           "page":  9,
+                           "yPt":  226.5
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  252.4
+                       },
+                       {
+                           "index":  162,
+                           "text":  "If on modernised T\u0026Cs prior to transfer: ",
+                           "page":  9,
+                           "yPt":  278.25
+                       },
+                       {
+                           "index":  163,
+                           "text":  "continue accruing entitlement as for new starters up to 5 months full pay and 5 months half pay during  the fifth year of service ",
+                           "page":  9,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  377.65
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u0007Privilege leave",
+                           "page":  9,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u00071 day privilege leave in recognition of the Queen’s Birthday ",
+                           "page":  9,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  483.4
+                       },
+                       {
+                           "index":  169,
+                           "text":  "\u00071 day privilege leave in recognition of the Queen’s Birthday ",
+                           "page":  9,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u0007Annual leave",
+                           "page":  9,
+                           "yPt":  509.65
+                       },
+                       {
+                           "index":  173,
+                           "text":  "\u0007Annual leave starts at 25 days rising to 30 days after 10 years of service  – any change to take effect from the start of the next annual leave year after promotion. Existing leave entitlement up to 30 days (excluding 1.5 privilege days that have been rebranded as annual leave) will be honoured. However, the qualifying period for additional days up to 30 days will be aligned to 10 years’ service. ",
+                           "page":  9,
+                           "yPt":  509.65
+                       },
+                       {
+                           "index":  174,
+                           "text":  "\u0007Annual leave starts at 25 days rising to 30 days after 10 years of service. Existing leave entitlement up to 30 days (excluding 1.5 privilege days that have been rebranded as annual leave) will be honoured.  However, the qualifying period for additional days up to 30 days will be aligned to 10 years’ service.",
+                           "page":  9,
+                           "yPt":  509.65
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  509.65
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  742.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

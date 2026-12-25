@@ -1,0 +1,755 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "Fabrikam",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:53:10Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "Fabrikam.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/Fabrikam.docx",
+                   "sha256":  "b508a150504ef38d456d55f0070f56de7a23ed2b8ad07289e0c7d175e20edc65",
+                   "bytes":  85782
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  77,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  28.8,
+                         "bottomMarginPt":  21.6,
+                         "leftMarginPt":  54,
+                         "rightMarginPt":  54
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Century Gothic",
+                          "sizePt":  8,
+                          "paragraphs":  65
+                      },
+                      {
+                          "family":  "Century Gothic",
+                          "sizePt":  24,
+                          "paragraphs":  10
+                      },
+                      {
+                          "family":  "Century Gothic",
+                          "sizePt":  10,
+                          "paragraphs":  2
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  54,
+                           "yPt":  28.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  10
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  54.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  90.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  4,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  101.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  112.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  6,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  124.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  135.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  8,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  147,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  54.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  90.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  11,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  101.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  112.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  13,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  124.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  135.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  15,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  147,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558.4,
+                           "yPt":  46.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  198.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  234.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  19,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  245.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  256.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  21,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  268.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  279.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  23,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  291,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  198.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  234.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  26,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  245.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  256.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  28,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  268.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  279.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  30,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  291,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558.4,
+                           "yPt":  190.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  342.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  378.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  34,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  389.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  400.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  36,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  412.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  423.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  38,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  435,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  342.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  378.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  41,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  389.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  400.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  43,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  412.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  423.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  45,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  435,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558.4,
+                           "yPt":  334.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  486.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  522.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  49,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  533.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  544.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  51,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  556.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  567.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  53,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  579,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  486.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  522.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  56,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  533.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  544.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  58,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  556.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  567.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  60,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  579,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558.4,
+                           "yPt":  478.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  630.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  666.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  64,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  677.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  688.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  66,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  700.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  711.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  68,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  82.9,
+                           "yPt":  723,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Fabrikam, Inc. ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  630.75,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  24
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Kristel Kangro ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  666.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  71,
+                           "text":  "1234 East Main Street ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  677.65,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Portland, OR 54321 ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  688.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  73,
+                           "text":  "www.fabrikam.com ",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  700.15,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  711.4,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  75,
+                           "text":  "(415) 555-0123 | kristel@fabrikam.com",
+                           "page":  1,
+                           "xPt":  334.9,
+                           "yPt":  723,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  558.4,
+                           "yPt":  622.9,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u001f",
+                           "page":  1,
+                           "xPt":  54,
+                           "yPt":  756,
+                           "fontName":  "Century Gothic",
+                           "fontSizePt":  10
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -36,6 +36,7 @@ import {
   type PageSegmentationTableCallbacks,
   type OverflowBreakCollectionOptions
 } from "./page-segmentation-table";
+import { paragraphsSuppressInterParagraphSpacing } from "../editor/helpers/paragraph-tracked";
 import {
   constrainParagraphLineSplit,
   sumLineHeightsPx,
@@ -160,23 +161,13 @@ function resolveParagraphSegmentNonFlowReservePx(
   if (!paragraphSegmentHasPartialLineRange(paragraphLineRange)) {
     return 0;
   }
-
-  const topPx =
-    paragraphLineRange && paragraphLineRange.startLineIndex > 0
-      ? Math.max(0, PARAGRAPH_SEGMENT_TOP_BLEED_PX)
-      : 0;
-  const bottomPx = Math.max(0, PARAGRAPH_SEGMENT_DESCENDER_BLEED_PX);
-  const lineHeightSafetyPx = Math.max(
-    0,
-    Math.ceil((paragraphLineRange?.lineHeightPx ?? 0) * 0.9)
-  );
-  return (
-    topPx +
-    bottomPx +
-    Math.max(0, PARAGRAPH_SEGMENT_VISUAL_SAFETY_PX, lineHeightSafetyPx)
-  );
+  // Word splits a paragraph as soon as the next line box fits inside the
+  // content box (SA8000: line at 1074px fits on page 2, next line moves to the
+  // next page). Reserving ~0.9 line of safety here made single lines refuse to
+  // split, pushing whole paragraphs to the next page (+1 page / misplaced
+  // lines). Keep no reserve: the layout estimate is the placement truth.
+  return 0;
 }
-
 function shouldHonorParagraphStartLastRenderedPageBreak(params: {
   pageConsumedHeightPx: number;
   pageContentHeightPx: number;
@@ -548,22 +539,12 @@ export function buildDocumentPageNodeSegments(
     );
     const nodeMetrics = metricsBySection[currentMetricsIndex] ?? fallbackMetrics;
 
-    // Word ignores a page break at the top of a page. A break-only paragraph
-    // that overflowed onto a fresh page must not push the next node onto yet
-    // another page (demo.docx: two such paragraphs otherwise add a blank page).
-    const breakAtTopOfPage =
-      currentPageSegments.length === 1 &&
-      currentPageSegments[0].nodeIndex === nodeIndex - 1 &&
-      model.nodes[nodeIndex - 1]?.type === "paragraph" &&
-      paragraphExplicitPageBreakStartsNextNode(
-        model.nodes[nodeIndex - 1] as ParagraphNode
-      ) &&
-      paragraphHasNoVisibleContent(model.nodes[nodeIndex - 1] as ParagraphNode);
-
+    // A break-only paragraph that itself overflowed onto a fresh page still
+    // breaks: Word leaves that page blank and starts the next node on the
+    // following page (demo.docx pages 5 and 14 are exactly such blank pages).
     if (
       hardBreakStartNodeIndexes.has(nodeIndex) &&
-      currentPageSegments.length > 0 &&
-      !breakAtTopOfPage
+      currentPageSegments.length > 0
     ) {
       startNextPageForSection(sectionStartPageParityByNodeIndex.get(nodeIndex));
       pageConsumedHeightPx = 0;
@@ -617,7 +598,7 @@ export function buildDocumentPageNodeSegments(
         );
       }
 
-      const rawNodeHeightPx = Math.max(
+      let rawNodeHeightPx = Math.max(
         1,
         normalizedPositivePixelValue(
           callbacks.estimateParagraphHeightPx(
@@ -629,12 +610,44 @@ export function buildDocumentPageNodeSegments(
           1
         )
       );
-      if ((globalThis as any).__PAG_DEBUG__ && nodeIndex < 8) {
-        console.log(
-          "[pe] idx=" + nodeIndex +
-          " est=" + Math.round(rawNodeHeightPx) +
-          " len=" + String((node as any).children?.map((c: any) => c.text ?? "").join("") ?? "").length
-        )
+      // Word contextual spacing: consecutive same-style paragraphs with
+      // `w:contextualSpacing` drop the inter-paragraph space. The estimate
+      // above carries raw before+after, so subtract the suppressed parts
+      // (Template for MSc Thesis ListParagraph items).
+      const previousSpacingNode = model.nodes[nodeIndex - 1];
+      const nextSpacingNode = model.nodes[nodeIndex + 1];
+      const contextualSuppressBefore =
+        previousSpacingNode?.type === "paragraph" &&
+        paragraphsSuppressInterParagraphSpacing(previousSpacingNode, node);
+      const contextualSuppressAfter =
+        nextSpacingNode?.type === "paragraph" &&
+        paragraphsSuppressInterParagraphSpacing(node, nextSpacingNode);
+      if (contextualSuppressBefore) {
+        rawNodeHeightPx = Math.max(
+          1,
+          rawNodeHeightPx - paragraphBeforeSpacingPx(node, layoutDefaults)
+        );
+      }
+      if (contextualSuppressAfter) {
+        rawNodeHeightPx = Math.max(
+          1,
+          rawNodeHeightPx - paragraphAfterSpacingPx(node, layoutDefaults)
+        );
+      }
+      // Word merges adjacent paragraph spacing as max(prev after, this before).
+      const rawBeforeSpacingPx = paragraphBeforeSpacingPx(node, layoutDefaults);
+      const previousAfterSpacingPx =
+        previousSpacingNode?.type === "paragraph"
+          ? paragraphAfterSpacingPx(previousSpacingNode, layoutDefaults)
+          : 0;
+      const effectiveBeforeSpacingPx = contextualSuppressBefore
+        ? 0
+        : Math.max(0, rawBeforeSpacingPx - Math.max(0, previousAfterSpacingPx));
+      if (!contextualSuppressBefore && effectiveBeforeSpacingPx < rawBeforeSpacingPx) {
+        rawNodeHeightPx = Math.max(
+          1,
+          rawNodeHeightPx - (rawBeforeSpacingPx - effectiveBeforeSpacingPx)
+        );
       }
       const paragraphTooTallForSinglePage =
         rawNodeHeightPx > nodeMetrics.pageContentHeightPx + pageOverflowTolerancePx;
@@ -670,7 +683,7 @@ export function buildDocumentPageNodeSegments(
       const atPageTop = pageConsumedHeightPx <= 0;
       const consumedNodeHeightPx = resolveParagraphConsumedHeightPx(
         rawNodeHeightPx,
-        paragraphBeforeSpacingPx(node, layoutDefaults),
+        effectiveBeforeSpacingPx,
         atPageTop
       );
       const paragraphLineHeightPx = Math.max(
@@ -800,8 +813,6 @@ export function buildDocumentPageNodeSegments(
             nextForcedBreakLineIndex === undefined &&
             allRemainingHeightPx + allRemainingSegmentReservePx <= remainingHeightPx
           ) {
-            if (nodeIndex === undefined) console.log(803, pageConsumedHeightPx, lineCursor);
-
             currentPageSegments.push({
               nodeIndex,
               consumedHeightPx: allRemainingHeightPx,
@@ -812,7 +823,8 @@ export function buildDocumentPageNodeSegments(
                 lineHeightPx: paragraphLineHeightPx
               }
             });
-            pageConsumedHeightPx += allRemainingHeightPx;
+            pageConsumedHeightPx +=
+              allRemainingHeightPx;
             lineCursor = paragraphLineCount;
             break;
           }
@@ -928,8 +940,6 @@ export function buildDocumentPageNodeSegments(
               nextForcedBreakLineIndex ?? paragraphLineCount
             );
           }
-          if (nodeIndex === undefined) console.log(929, pageConsumedHeightPx, lineCursor);
-
           currentPageSegments.push({
             nodeIndex,
             consumedHeightPx: topSpacingPx + segmentConsumedHeightPx(lineCursor, segmentEndLineIndex),
@@ -942,8 +952,8 @@ export function buildDocumentPageNodeSegments(
           });
 
           pageConsumedHeightPx +=
-            topSpacingPx +
-            segmentConsumedHeightPx(lineCursor, segmentEndLineIndex);
+            (topSpacingPx +
+              segmentConsumedHeightPx(lineCursor, segmentEndLineIndex));
           lineCursor = segmentEndLineIndex;
           isFirstSegment = false;
 
@@ -1044,11 +1054,12 @@ export function buildDocumentPageNodeSegments(
         committedKeepNextChainEndNodeIndex = keepNextChainEndNodeIndex;
       }
       currentPageSegments.push({ nodeIndex, consumedHeightPx: consumedNodeHeightPx });
-      pageConsumedHeightPx += resolveParagraphConsumedHeightPx(
-        rawNodeHeightPx,
-        paragraphBeforeSpacingPx(node, layoutDefaults),
-        pageConsumedHeightPx <= 0
-      );
+      pageConsumedHeightPx +=
+        resolveParagraphConsumedHeightPx(
+          rawNodeHeightPx,
+          effectiveBeforeSpacingPx,
+          pageConsumedHeightPx <= 0
+        );
       continue;
     }
 
@@ -1437,7 +1448,10 @@ export function buildDocumentPageNodeSegments(
       })
       if (leadingSlice) rowSliceStartOffsetPxByRowIndex.delete(rowStartIndex);
       pageConsumedHeightPx +=
-        headerReservePx + TABLE_BOTTOM_BLEED_PX + segmentHeightPx + (tailSlice?.sliceHeightPx ?? 0)
+        headerReservePx +
+        (tailSlice ? TABLE_BOTTOM_BLEED_PX : 0) +
+        segmentHeightPx +
+        (tailSlice?.sliceHeightPx ?? 0)
       if (tailSlice) {
         rowSliceStartOffsetPxByRowIndex.set(
           tailSlice.rowIndex,

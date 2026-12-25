@@ -1,0 +1,1875 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0255-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:58Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0255-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0255-docx.docx",
+                   "sha256":  "196b4954aba7ce9e71c8c6b2bcd1c06e1d8105850eb9c59aba7a38922acaadb6",
+                   "bytes":  38396
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  305,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2018/62",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to arson prevention measures within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "* how many referrals or requests for arson prevention measures has the service received that relate to domestic abuse concerns?",
+                           "page":  1,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "- could this be broken down by month for the years 2014, 2015, 2016, 2017, 2018 to date",
+                           "page":  1,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "* how many arson-proof letter boxes or blanking plates have been fitted to help protect victims of domestic abuse?",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  13,
+                           "text":  "- could this be broken down by month for the years 2014, 2015, 2016, 2017, 2018 to date",
+                           "page":  1,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "* how many enhanced home fire safety checks have been carried out? (relating to domestic abuse/concerns about domestic abuse)",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  "- could this be broken down by month for the years 2014, 2015, 2016, 2017, 2018 to date",
+                           "page":  1,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  316.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Number of all completed jobs where reason for activity is referral from a Domestic Violence partner agencies",
+                           "page":  1,
+                           "yPt":  355.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Row Labels",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007                 January",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007February",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007March",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u0007April",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007May",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007June",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007July",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\u0007August",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u0007September",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u0007October",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007November",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "\u0007December",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007Grand Total",
+                           "page":  1,
+                           "yPt":  381.4
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  381.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u00072014",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u000762",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u000753",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u000749",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u000751",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u000766",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u000753",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u000783",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u000747",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u000765",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u000734",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u000734",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u000725",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007622",
+                           "page":  1,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u00072015",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u000761",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u000764",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u000741",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u000756",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u000763",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u000778",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u000767",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007130",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u000767",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u000774",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u000756",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u000767",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007824",
+                           "page":  1,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u00072016",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u000784",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u000774",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007101",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u000788",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u000765",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u000777",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u000772",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u000756",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u000793",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u000778",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u000757",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u000750",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007895",
+                           "page":  1,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u00072017",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u000735",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u000730",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u000743",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\u000743",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u000745",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u000737",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u000733",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u000746",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u000734",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u000743",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u000736",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u000745",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007470",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  454.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\u00072018",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u000761",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u000745",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\u000740",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u000741",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u000742",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u000735",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u000714",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u0007278",
+                           "page":  1,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  469.5
+                       },
+                       {
+                           "index":  114,
+                           "text":  "\u0007Grand Total",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "\u0007303",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u0007266",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007274",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "\u0007279",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  119,
+                           "text":  "\u0007281",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007280",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u0007269",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  122,
+                           "text":  "\u0007279",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007259",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u0007229",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u0007183",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  126,
+                           "text":  "\u0007187",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  127,
+                           "text":  "\u00073089",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  485.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  131,
+                           "text":  "Number of jobs where Fire Retardant Letterboxes were delivered for individuals recorded with Domestic Abuse concerns",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  84.75
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Row Labels",
+                           "page":  2,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  134,
+                           "text":  "\u0007                 January",
+                           "page":  2,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\u0007March",
+                           "page":  2,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u0007Mat",
+                           "page":  2,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007June",
+                           "page":  2,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u0007October",
+                           "page":  2,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  139,
+                           "text":  "\u0007November",
+                           "page":  2,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u0007December",
+                           "page":  2,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Grand Total",
+                           "page":  2,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  143,
+                           "text":  "\u00072014",
+                           "page":  2,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  126.4
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u00072015",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  157,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  144.4
+                       },
+                       {
+                           "index":  161,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  163,
+                           "text":  "\u00072016",
+                           "page":  2,
+                           "yPt":  157.5
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  157.5
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  170,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  157.5
+                       },
+                       {
+                           "index":  171,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  157.5
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  156.4
+                       },
+                       {
+                           "index":  173,
+                           "text":  "\u00072017",
+                           "page":  2,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  175,
+                           "text":  "\u00072",
+                           "page":  2,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  179,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  171.4
+                       },
+                       {
+                           "index":  183,
+                           "text":  "\u0007Grand Total",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  184,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\u00072",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  186,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  187,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u00072",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  190,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\u000712",
+                           "page":  2,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  215.25
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  228.75
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Number of HSVs carried out for individuals recorded with Domestic Abuse concerns * Please note, the current system was introduced June 2014.",
+                           "page":  2,
+                           "yPt":  242.25
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  198,
+                           "text":  "Row Labels",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  199,
+                           "text":  "\u0007                 January",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  200,
+                           "text":  "\u0007February",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  201,
+                           "text":  "\u0007March",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  202,
+                           "text":  "\u0007April",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007May",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  204,
+                           "text":  "\u0007June",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  205,
+                           "text":  "\u0007July",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  206,
+                           "text":  "\u0007August",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007September",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007October",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u0007November",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\u0007December",
+                           "page":  2,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u0007Grand Total",
+                           "page":  2,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  213,
+                           "text":  "\u00072014",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\u00074",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u000728",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u000720",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u000735",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\u000717",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  224,
+                           "text":  "\u000721",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  225,
+                           "text":  "\u000719",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  226,
+                           "text":  "\u0007145",
+                           "page":  2,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  228,
+                           "text":  "\u00072015",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  229,
+                           "text":  "\u000731",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  230,
+                           "text":  "\u000741",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  231,
+                           "text":  "\u000729",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  232,
+                           "text":  "\u000731",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  233,
+                           "text":  "\u000730",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  234,
+                           "text":  "\u000721",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  235,
+                           "text":  "\u000742",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  236,
+                           "text":  "\u000731",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u000737",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  238,
+                           "text":  "\u000717",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  239,
+                           "text":  "\u000723",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u000716",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  241,
+                           "text":  "\u0007349",
+                           "page":  2,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  243,
+                           "text":  "\u00072016",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u000713",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u000717",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u000712",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  247,
+                           "text":  "\u00079",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  248,
+                           "text":  "\u000713",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  249,
+                           "text":  "\u000732",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  250,
+                           "text":  "\u000735",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  251,
+                           "text":  "\u000728",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  252,
+                           "text":  "\u000725",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  253,
+                           "text":  "\u000723",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  254,
+                           "text":  "\u000724",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  255,
+                           "text":  "\u000721",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  256,
+                           "text":  "\u0007252",
+                           "page":  2,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  326.25
+                       },
+                       {
+                           "index":  258,
+                           "text":  "\u00072017",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  259,
+                           "text":  "\u000718",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  260,
+                           "text":  "\u000717",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  261,
+                           "text":  "\u000725",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  262,
+                           "text":  "\u000722",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  263,
+                           "text":  "\u000724",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  264,
+                           "text":  "\u000729",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  265,
+                           "text":  "\u000719",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  266,
+                           "text":  "\u000723",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  267,
+                           "text":  "\u000714",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  268,
+                           "text":  "\u000721",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  269,
+                           "text":  "\u000725",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  270,
+                           "text":  "\u000712",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  271,
+                           "text":  "\u0007249",
+                           "page":  2,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  341.25
+                       },
+                       {
+                           "index":  273,
+                           "text":  "\u00072018",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  274,
+                           "text":  "\u000727",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  275,
+                           "text":  "\u000728",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  276,
+                           "text":  "\u000724",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  277,
+                           "text":  "\u000719",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  278,
+                           "text":  "\u000722",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\u000715",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  280,
+                           "text":  "\u000714",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  284,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  286,
+                           "text":  "\u0007150",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  356.25
+                       },
+                       {
+                           "index":  288,
+                           "text":  "\u0007Grand Total",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  289,
+                           "text":  "\u000789",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  290,
+                           "text":  "\u0007103",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  291,
+                           "text":  "\u000790",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  292,
+                           "text":  "\u000781",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  293,
+                           "text":  "\u000790",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  294,
+                           "text":  "\u0007101",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  295,
+                           "text":  "\u0007138",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  296,
+                           "text":  "\u0007102",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  297,
+                           "text":  "\u0007111",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  298,
+                           "text":  "\u000778",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  299,
+                           "text":  "\u000794",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  300,
+                           "text":  "\u000768",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  301,
+                           "text":  "\u00071145",
+                           "page":  2,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  372
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  387
+                       },
+                       {
+                           "index":  304,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  2,
+                           "yPt":  399.75
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  450.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

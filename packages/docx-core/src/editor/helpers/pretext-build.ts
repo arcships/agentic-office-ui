@@ -149,7 +149,7 @@ export interface ParagraphMeasureSegment {
 let paragraphPretextSourceGeneration = -1;
 let paragraphPretextLayoutSourceCache = new WeakMap<
   ParagraphNode,
-  Map<number, ParagraphPretextLayoutSource | null>
+  Map<string, ParagraphPretextLayoutSource | null>
 >();
 const paragraphPretextLayoutItemsBySource = new WeakMap<
   ParagraphPretextLayoutSource,
@@ -309,6 +309,10 @@ export function buildParagraphPretextLayoutSource(
     expandTabsForLayout?: boolean;
     /** Document `w:defaultTabStop` in CSS pixels; Word's 48px when omitted. */
     defaultTabStopPx?: number;
+    /** Available line width; a non-left tab whose stop lies beyond it is dropped. */
+    maxLineWidthPx?: number;
+    /** Whether a wrapped left tab may re-align to the first default stop. */
+    wrappedLeftTabRefit?: boolean;
   }
 ): ParagraphPretextLayoutSource | undefined {
   const defaultTabStopPx =
@@ -319,12 +323,13 @@ export function buildParagraphPretextLayoutSource(
   // Tabs in the text depend on the document grid, so variants measured for
   // another default tab stop must not be reused. The two flag bits stay below
   // 4 and the grid contributes a multiple of 4, so the key stays unique.
-  const cacheKey =
-    (options?.allowExplicitLineBreakText ? 1 : 0) +
-    (options?.expandTabsForLayout ? 2 : 0) +
-    (options?.expandTabsForLayout && defaultTabStopPx !== DEFAULT_TAB_STOP_PX
-      ? defaultTabStopPx * 4
-      : 0);
+  const cacheKey = [
+    options?.allowExplicitLineBreakText ? 1 : 0,
+    options?.expandTabsForLayout ? 1 : 0,
+    defaultTabStopPx,
+    Math.round(options?.maxLineWidthPx ?? 0),
+    options?.wrappedLeftTabRefit === false ? 1 : 0,
+  ].join("|");
   // Image and tab spacer text is measured in the current font. Keep only the
   // current generation so old spacer counts cannot be measured in a new face.
   const generation = textMeasurementGeneration();
@@ -455,6 +460,17 @@ export function buildParagraphPretextLayoutSource(
           fallbackTabWidthPx,
           usesCheckboxRowTabFallback
         );
+        const maxLineWidthPx = options?.maxLineWidthPx;
+        if (
+          maxLineWidthPx !== undefined &&
+          options?.wrappedLeftTabRefit === false &&
+          approximateLineWidthPx <= maxLineWidthPx &&
+          approximateLineWidthPx + tabWidthPx > maxLineWidthPx
+        ) {
+          // Word drops a tab whose stop lies beyond the right margin; only a
+          // left tab re-aligns on the wrapped line (the refit flag keeps it).
+          return;
+        }
         const spacerText = buildParagraphPretextTabSpacerText(
           tabWidthPx,
           child.style,

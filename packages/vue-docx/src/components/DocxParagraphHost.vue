@@ -143,6 +143,8 @@ const props = withDefaults(
     suppressSpacingAfter?: boolean
     /** Zero the space before this paragraph (same-list neighbours collapse it). */
     suppressSpacingBefore?: boolean
+    /** Amount to subtract from margin-top: Word gaps merge as max(prev after, before). */
+    spacingBeforeCollapsePx?: number
     /** Resolved `w:beforeAutospacing` gap in CSS pixels (0 when unused). */
     autoSpacingBeforePx?: number
     /** Resolved `w:afterAutospacing` gap in CSS pixels (0 when unused). */
@@ -373,6 +375,13 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     // Keep the shared paragraph typography (alignment/direction) too.
     ...paragraphTypographyStyle(props.paragraph.style),
   }
+  const collapseBeforePx = props.spacingBeforeCollapsePx ?? 0
+  if (collapseBeforePx > 0) {
+    const resolvedMarginTopPx = Number.parseFloat(String(resolved.marginTop ?? ""))
+    if (Number.isFinite(resolvedMarginTopPx)) {
+      resolved.marginTop = `${Math.max(0, resolvedMarginTopPx - collapseBeforePx)}px`
+    }
+  }
   // Word sizes every line from its calibrated font metrics and applies the
   // auto multiple linearly (round 228 calibration). The browser's `normal`
   // under-reports CJK faces, so an explicit value is required in all rules.
@@ -380,7 +389,40 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     props.paragraph,
     props.docGridLinePitchPx
   )
-  resolved.lineHeight = `${Math.max(1, paragraphLineHeightPx).toFixed(2)}px`
+  resolved.lineHeight = `${Number(Math.max(1, paragraphLineHeightPx).toFixed(2))}px`
+  // An empty paragraph has no inline content, so the browser gives its block
+  // no line box (height collapses to ~font-size). Word still gives every
+  // paragraph a first line of full line height (issue202605 empty rows).
+  resolved.minHeight = resolved.lineHeight
+  // Word grows a top-and-bottom wrapped text box's anchor paragraph to the box
+  // height (Confirmatory_Affidavit: +57px). We draw synthetic text boxes as an
+  // absolute overlay, so the DOM box would stay one line tall and the measured
+  // feedback would undo the estimate — pin the anchor paragraph min-height.
+  let floatingAnchorHeightPx = 0
+  for (const child of props.paragraph.children ?? []) {
+    if (child.type !== "image") continue
+    const image = child as {
+      syntheticTextBox?: boolean
+      heightPx?: number
+      floating?: { wrapType?: string }
+    }
+    if (
+      image.syntheticTextBox &&
+      image.floating?.wrapType === "topAndBottom" &&
+      Number.isFinite(image.heightPx) &&
+      (image.heightPx as number) > floatingAnchorHeightPx
+    ) {
+      floatingAnchorHeightPx = image.heightPx as number
+    }
+  }
+  if (floatingAnchorHeightPx > 0) {
+    // Word keeps the paragraph's own line under the box: anchor = line + box.
+    const anchorHeightPx = floatingAnchorHeightPx + paragraphLineHeightPx
+    const currentMinHeightPx = Number.parseFloat(String(resolved.minHeight ?? "0"))
+    if (!(currentMinHeightPx >= anchorHeightPx)) {
+      resolved.minHeight = `${anchorHeightPx.toFixed(2)}px`
+    }
+  }
   // A floating image that outlives this paragraph is cleared by pushing the next
   // paragraph below it; the paragraph's own spacing-before still applies.
   const wrapClearanceTopPx = Math.max(0, Math.round(props.wrapClearanceTopPx ?? 0))
@@ -403,6 +445,7 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     const marginBottomPx = Number.parseFloat(String(resolved.marginBottom ?? ""))
     const keepsTopSpacing = startLineIndex === 0
     const keepsBottomSpacing = endLineIndex >= lineRange.totalLineCount
+    const coversWholeParagraph = keepsTopSpacing && keepsBottomSpacing
     const topSpacingPx = keepsTopSpacing && Number.isFinite(marginTopPx)
       ? marginTopPx
       : 0
@@ -413,13 +456,19 @@ const paragraphStyle = computed<Record<string, any>>(() => {
     // the slot, then clip everything after the slice. Editable slices use
     // `clip` rather than `hidden`: a scroll container would let focus scroll
     // the full paragraph inside the fragment and reveal the wrong lines.
-    resolved.marginTop = `${topSpacingPx - startLineIndex * lineHeightPx}px`
-    resolved.marginBottom = `${bottomSpacingPx}px`
-    resolved.height = `${Math.max(
-      lineHeightPx,
-      sliceLineCount * lineHeightPx + topSpacingPx + bottomSpacingPx
-    )}px`
-    resolved.overflow = props.editable ? "clip" : "hidden"
+    if (!coversWholeParagraph) {
+      // Slice only. A full-range lineRange is just the split path's way of
+      // emitting an ordinary paragraph: applying the slice height formula there
+      // double-counts the bottom spacing (13.1_IEEE: height 68+13 while
+      // margin-bottom 13 also stayed).
+      resolved.marginTop = `${topSpacingPx - startLineIndex * lineHeightPx}px`
+      resolved.marginBottom = `${bottomSpacingPx}px`
+      resolved.height = `${Math.max(
+        lineHeightPx,
+        sliceLineCount * lineHeightPx + topSpacingPx + bottomSpacingPx
+      )}px`
+      resolved.overflow = props.editable ? "clip" : "hidden"
+    }
     const repair = repairWindow.value
     if (repair) {
       resolved.height = repair.style.height
@@ -1230,6 +1279,10 @@ defineExpose({
   outline: none;
   white-space: pre-wrap;
   word-wrap: break-word;
+  /* Lay text out with the font\u0027s fractional advances (like Word and the
+     GDI estimator) instead of Chrome\u0027s hinted integer advances, which made
+     the DOM ~0.9% wider and wrap earlier than Word (Template for MSc Thesis). */
+  text-rendering: geometricPrecision;
 }
 .docx-paragraph-host--editable {
   cursor: text;

@@ -1,0 +1,2257 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0461-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:00:49Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0461-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0461-docx.docx",
+                   "sha256":  "24056945ac9059f70dda64c21cb9dbd7096873ce1ba35d2b4871305d893ff782",
+                   "bytes":  205592
+               },
+    "oraclePdf":  null,
+    "pageCount":  15,
+    "paragraphCount":  316,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  70.85,
+                         "bottomMarginPt":  70.85,
+                         "leftMarginPt":  56.65,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Department for Digital, Culture, Media and Sport (DCMS)",
+                           "page":  1,
+                           "xPt":  56.65,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  56.65,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Office for Civil Society",
+                           "page":  1,
+                           "xPt":  56.65,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Policy Advisers, Band B (HEO/SEO)\u000b\u000b",
+                           "page":  1,
+                           "xPt":  56.65,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Recruitment Pack",
+                           "page":  1,
+                           "xPt":  56.65,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  56.65,
+                           "yPt":  280.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "August 2017",
+                           "page":  1,
+                           "xPt":  56.65,
+                           "yPt":  308.25
+                       },
+                       {
+                           "index":  8,
+                           "text":  "\f",
+                           "page":  1,
+                           "xPt":  56.65,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "“Thank you for your interest in these roles in the Office for Civil Society in DCMS…”",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  212.65,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "“I’m David Rossington, the Director of the Office for Civil Society in DCMS. Our aim is to help citizens communities grow, to become more independent and sustainable.",
+                           "page":  2,
+                           "xPt":  212.65,
+                           "yPt":  150.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "In OCS we support new ways to tackle some of the hardest social challenges we face today and we do it by engaging a huge range of stakeholders in every corner of society.",
+                           "page":  2,
+                           "xPt":  212.65,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Some of the most inspirational and creative minds in the country work with and for OCS to shape programmes that seek to; improve outcomes for our young people, make social action and volunteering a force to transform communities, foster inclusive economic activity and growth for even the most disadvantaged areas.",
+                           "page":  2,
+                           "xPt":  212.65,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  14,
+                           "text":  "If you want to work in a fast-paced, dynamic unit which has direct responsibility for a number of manifesto commitments, reports to a range of high-profile stakeholders and makes a real difference to people’s lives then come and be a part of it. ",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "You don’t need to have experience of working in the Civil Service before - we have a great track record of bringing in people from a range of backgrounds, but experience of working in, or with, civil society organisations will certainly help. We have a wide variety of roles available and you’ll be joining a diverse, friendly and fun team of people with some of the most interesting and worthwhile jobs you’ll find in government. ",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Do get in touch with one of the Deputy Directors below for more information on their team and the roles that are available, and best of luck with your application.”",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  428.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  "David Rossington, Director - Office for Civil Society",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  459
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  476.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\f",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  494.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  56.65,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "/",
+                           "page":  3,
+                           "xPt":  58.5,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "David Knott, Head of Social Action",
+                           "page":  3,
+                           "xPt":  58.5,
+                           "yPt":  199.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "“Hi, I’m David Knott. I lead the Social Action Team. Our mission is to increase social action: enabling growth in the scale and impact of volunteering, community action and the giving of money. We aim to make social action routine in public services and communities. Our approach is catalytic, partnership-based and focused on the most pressing social issues.",
+                           "page":  3,
+                           "xPt":  147,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Our work includes programmes like the Centre for Social Action and Community Organisers and policy leadership from philanthropy to volunteering. We’re a small and supportive team with diverse backgrounds and interest but common passion for social action If you’d like to hear more about the many roles we have available,  please don’t hesitate to get in touch! david.knott@culture.gov.uk” ",
+                           "page":  3,
+                           "xPt":  147,
+                           "yPt":  183
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  147,
+                           "yPt":  259.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  543.4,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "/",
+                           "page":  3,
+                           "xPt":  58.5,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Helen Tabiner, Head of Youth Policy",
+                           "page":  3,
+                           "xPt":  58.5,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  29,
+                           "text":  "“I’m Helen Tabiner, and I jointly lead the Youth Policy Team with Georgia Hutchinson. Our team has an exciting and rewarding policy brief: providing high quality opportunities for young people, outside of formal education, that support them to develop skills for life and work, mix with others and participate in their communities. This includes overseeing the delivery of National Citizen Service; encouraging young people to take part in social action and creating opportunities for them to do so; investing in youth voice activities to hear young people’s views and supporting the sustainability of local youth provision.",
+                           "page":  3,
+                           "xPt":  147,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "We’re a friendly and inclusive team, which offers the opportunity to make a real difference to young people\u0027s lives. If you are interested in the roles that we have available please do not hesitate to get in touch: helen.tabiner@culture.gov.uk / hutchinson-tabiner@culture.gov.uk“",
+                           "page":  3,
+                           "xPt":  147,
+                           "yPt":  393.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  543.4,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\f",
+                           "page":  3,
+                           "xPt":  56.65,
+                           "yPt":  450.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Background to the Department for Digital, Culture, Media and Sport",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Who We Are",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "The Department for Digital, Culture, Media \u0026 Sport (DCMS) is a ministerial department working alongside 45 Arm’s Length Bodies, and is here to help make Britain the world’s most creative, connected and exciting place to live, visit and do business. DCMS works to make sure the communications, creative, media, cultural, tourism, sport and leisure economies have the framework to grow and have real impact on people’s lives.  ",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "We create the conditions for growth by removing barriers, providing strategic direction and supporting innovation and creativity. We want everyone to be able to enjoy our national culture, play sport and have access to effective communications. Our sectors provide 4.4 million jobs and deliver c. £38bn of exports of services, with their value increasing year-on-year. These sectors are important not only for their economic potential; they are critical to creating a global UK whose technological, cultural, creative and sporting assets position us on the world stage as an essential partner for trade and investment. ",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  227.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "The range of sectors the department represents means that it will play a crucial role as we exit the European Union. DCMS will be expanding in 2017 to ensure that we can capitalise on the opportunities presented by exiting the European Union and deepening our relationships with partners around the world. The Digital Economy of the UK, including technology and telecoms sectors, are vital to the continued prosperity of the country as we exit the EU, and these roles will be  fundamental to that by deepening our understanding of the sectors so that we can ensure their requirements are reflected in policy decisions..",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  38,
+                           "text":  "As a department, people are at the heart of our success and it’s important that all of our staff feel valued. In the 2016 Civil Service People Survey DCMS achieved an overall staff engagement score of 69%, 10% higher than the Civil Service average. ",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  414.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Office for Civil Society",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Within this, the Office for Civil Society is helping to build a Shared Society, including working in partnership with civil society and business to tackle some of the hardest social challenges. ",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  41,
+                           "text":  "The Office for Civil Society (OCS) directorate sits within DCMS and is responsible for growing volunteering, social action, community action and philanthropy; creating the conditions for a more independent and resilient voluntary, community and social enterprise sector; promoting social investment and social impact bonds, helping to develop a capital market that supports social impact; leading across government on the development of mutuals; supporting youth policy, leading on the creation of opportunities outside school for young people to develop skills and have a stake in society; and expanding the National Citizen Service.",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  516.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "OCS is a fast-paced, dynamic unit which has direct responsibility for a number of manifesto commitments, reporting to a range of high-profile stakeholders. OCS is recruiting a small number of Band B policy advisors. These are exciting, stretching opportunities to be at the forefront of inspiring work to build a stronger civil society and tackle social issues. The roles will offer the opportunity for stretch and development at the highest levels of the Band B competencies, working on key agendas with keen Ministerial interest.",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  691.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  708.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Department for Digital, Culture, Media and Sport (DCMS): Vacancy 1555796",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  500.25,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Role Title",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Office for Civil Society: Policy Advisors",
+                           "page":  5,
+                           "xPt":  148.9,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  500.25,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Grade and Number of Roles",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "9 x Band B (Higher Executive Officer / Senior Executive Officer)",
+                           "page":  5,
+                           "xPt":  148.9,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  500.25,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Salary",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Band B: £32,152- £37,877",
+                           "page":  5,
+                           "xPt":  148.9,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  500.25,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Contract Type",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Loan or Fixed Term Appointment for up to 2 years",
+                           "page":  5,
+                           "xPt":  148.9,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  500.25,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Location",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "1 Horse Guards Road / 100 Parliament St, London",
+                           "page":  5,
+                           "xPt":  148.9,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  500.25,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Job Description",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  63,
+                           "text":  "We are recruiting for a number of stretching Grade B (HEO/SEO) Policy Advisors across the teams in the Office for Civil Society. ",
+                           "page":  5,
+                           "xPt":  148.9,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "These roles would suit experienced policy officials with an interest in civil society or people with a background working in the voluntary, community, charity and social enterprise sector who would like to work in government.",
+                           "page":  5,
+                           "xPt":  148.9,
+                           "yPt":  383.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "We are recruiting roles across the following teams:",
+                           "page":  5,
+                           "xPt":  148.9,
+                           "yPt":  444.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "The Social Action Team - our mission is to increase social action: enabling growth in the scale and impact of volunteering, community action and the giving of money.  Social action already contributes an estimated £34bn to public services and up to £200bn to the economy, with 3 in 4 adults volunteering and social action providing the glue of our society. This can only grow. Our approach is catalytic, partnership-based and focused on the most pressing social issues. Policy Analysts typically work across one programme theme in the Social Action agenda. Current opportunities include:",
+                           "page":  5,
+                           "xPt":  166.9,
+                           "yPt":  466.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Centre for Social Action",
+                           "page":  5,
+                           "xPt":  166.9,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Community Action and London Voluntary and Community Sector Coordination",
+                           "page":  5,
+                           "xPt":  166.9,
+                           "yPt":  616.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Giving and Volunteering Policy",
+                           "page":  5,
+                           "xPt":  166.9,
+                           "yPt":  646.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "The Youth Team - the team works on the provision of out of school youth activities and projects designed to give young people a voice and contribute to society through volunteering and social action. Our work directly affects the experience of over 100,000 young people a year and has influence on services given to many thousands more. Current projects include:",
+                           "page":  5,
+                           "xPt":  166.9,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  71,
+                           "text":  "National Citizen Service",
+                           "page":  5,
+                           "xPt":  166.9,
+                           "yPt":  750
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Youth Investment Fund",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Step up to Serve",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Youth Parliament",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  121.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "As a Policy Advisor in the Office for Civil Society you will:",
+                           "page":  6,
+                           "xPt":  148.9,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Undertake research and analysis to collect, interpret and present evidence, drawing on experts as appropriate to contribute to policy and programme development. ",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  161.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Support stakeholder engagement by expanding and growing your own professional networks across government and our sector to ensure that their requirements are reflected in policy development as appropriate",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Support programme management (for instance monitoring performance of grantees against grant agreements) actively contributing to higher level decision making for business planning or policy and project implementation to progress strategic objectives.",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  270.4
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Provide administrative and operational support ",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  343.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Demonstrate good decision making within established guidelines, taking ownership and accountability for your area",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Respond flexibly to competing and complex demands.",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "The roles are in a highly innovative and outward-looking part of the Department. Policy research and analytical skills are desirable. Ability to work as part of team and liaise effectively with stakeholders is essential. These roles would suit those with self drive and commitment to OCS’s mission.",
+                           "page":  6,
+                           "xPt":  148.9,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Experience of working in the VCSE sector is not essential but a lively interest in the sector and the mission of the Office for Civil Society most definitely is.",
+                           "page":  6,
+                           "xPt":  148.9,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  500.25,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Selection",
+                           "page":  6,
+                           "xPt":  56.65,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Successful applicants will need to display the following skills for this post :",
+                           "page":  6,
+                           "xPt":  148.9,
+                           "yPt":  545.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Essential",
+                           "page":  6,
+                           "xPt":  148.9,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Excellent verbal and written communication skills",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  599.25
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Good judgement and political understanding",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Resilience and adaptability",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Ability to credibly engage with senior government and industry stakeholders",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  642.75
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Desirable",
+                           "page":  6,
+                           "xPt":  148.9,
+                           "yPt":  672
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Experience working on VCSE, youth etc policy",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  696.4
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Programme and project management",
+                           "page":  6,
+                           "xPt":  166.9,
+                           "yPt":  711
+                       },
+                       {
+                           "index":  95,
+                           "text":  "You will be assessed against the following competencies as part of the assessment process:",
+                           "page":  6,
+                           "xPt":  148.9,
+                           "yPt":  730.5
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Seeing the big picture Delivering at pace",
+                           "page":  7,
+                           "xPt":  166.9,
+                           "yPt":  120.75
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Collaborating and partnering",
+                           "page":  7,
+                           "xPt":  166.9,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Leading and communicating",
+                           "page":  7,
+                           "xPt":  166.9,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Making effective decisions",
+                           "page":  7,
+                           "xPt":  166.9,
+                           "yPt":  179.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Civil Service Competency Framework",
+                           "page":  7,
+                           "xPt":  148.9,
+                           "yPt":  207.4
+                       },
+                       {
+                           "index":  101,
+                           "text":  "For further information about these specific roles contact: ",
+                           "page":  7,
+                           "xPt":  148.9,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Social Action: david.knott@culture.gov.uk",
+                           "page":  7,
+                           "xPt":  148.9,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Youth Policy: hutchinson-tabiner@culture.gov.uk",
+                           "page":  7,
+                           "xPt":  148.9,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  500.25,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u000b",
+                           "page":  7,
+                           "xPt":  508.9,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  324.4
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Department for Digital, Culture, Media and Sport (DCMS): Vacancy 1555796",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  115.15
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  500.25,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Role Title",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Office for Civil Society, Local Policy Advisors",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  500.25,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Grade and Number of Roles",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  114,
+                           "text":  "2 x Band B (Higher Executive Officer / Senior Executive Officer). ",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  115,
+                           "text":  "1 based in Bristol/West of England ",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  211.15
+                       },
+                       {
+                           "index":  116,
+                           "text":  "1 based in London/SE",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  228.75
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  500.25,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Salary",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Band B: £32,152- £37,877",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  500.25,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  121,
+                           "text":  "Contract Type",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Loan or Fixed Term Appointment for up to 2 years",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  500.25,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  124,
+                           "text":  "Locations",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  125,
+                           "text":  "1 Horse Guards Road / 100 Parliament St, London or Bristol ",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  500.25,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  127,
+                           "text":  "Job Description",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  128,
+                           "text":  "We are recruiting for a 2 stretching Grade B (HEO/SEO) Policy Advisors for teams in the Office for Civil Society. ",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  129,
+                           "text":  "These roles would suit experienced policy officials with an interest in civil society or people with a background working in the voluntary, community, charity and social enterprise sector who would like to work in government.",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "The roles are in a highly innovative and outward-looking part of the Department. Policy research and analytical skills are desirable. Ability to work as part of team and liaise effectively with stakeholders is essential. These roles would suit those with self drive and commitment to OCS’s mission.",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  454.5
+                       },
+                       {
+                           "index":  131,
+                           "text":  "The West of England post will be embedded in the Sector Support Team (SST) whose mission is to frame the government’s strategic approach to the VCSE sector to help it grow and thrive. SST work with partners that directly influence the sector e.g. Charity Commission and Big Lottery Fund as well as policy areas that of crucial importance to e.g. the Social Value Act and public sector commissioning.",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  528
+                       },
+                       {
+                           "index":  132,
+                           "text":  "Although mostly based in the West of England the postholder will be expected to travel to London on occasions.",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "The London and South East post will be embedded within the Social Action Team whose mission is to increase social action: enabling growth in the scale and impact of volunteering, community action and the giving of money.",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Both roles will also have a significant role supporting the delivery of the whole range of OCS policies across their respective regions. Responsibilities may include:",
+                           "page":  8,
+                           "xPt":  148.9,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  135,
+                           "text":  "Providing real time local research and insights to improve civil society policy making",
+                           "page":  8,
+                           "xPt":  166.9,
+                           "yPt":  747.75
+                       },
+                       {
+                           "index":  136,
+                           "text":  "Designing and delivering small scale research",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  137,
+                           "text":  "Summarising and interpreting information (e.g. about local policy trends) and championing the use of these findings within OCS",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  138,
+                           "text":  "Logistics and local support for VIP and Ministerial visits",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  174.75
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Delivering high quality account management and outreach ",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Experience of working in the VCSE sector is not essential but a lively interest in the sector and the mission of the Office for Civil Society most definitely is.",
+                           "page":  9,
+                           "xPt":  148.9,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  500.25,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  142,
+                           "text":  "Selection",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Successful applicants will need to display the following skills for this post :",
+                           "page":  9,
+                           "xPt":  148.9,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Essential",
+                           "page":  9,
+                           "xPt":  148.9,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  145,
+                           "text":  "Excellent verbal and written communication skills",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Good judgement and political understanding",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  338.25
+                       },
+                       {
+                           "index":  147,
+                           "text":  "Resilience and adaptability",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  355.9
+                       },
+                       {
+                           "index":  148,
+                           "text":  "Ability to credibly engage with local stakeholders as well as senior government and civil society figures",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Desirable",
+                           "page":  9,
+                           "xPt":  148.9,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Good appreciation of the VCSE sector",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  426.75
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Knowledge of local statutory services e.g. health, local authority, Local Enterprise Partnership structures and the dynamics of working in localities and a frontline environment",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  444.4
+                       },
+                       {
+                           "index":  152,
+                           "text":  "You will be assessed against the following competencies as part of the assessment process.",
+                           "page":  9,
+                           "xPt":  148.9,
+                           "yPt":  487.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "Delivering at pace",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  517.5
+                       },
+                       {
+                           "index":  154,
+                           "text":  "Collaborating and partnering",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  535.15
+                       },
+                       {
+                           "index":  155,
+                           "text":  "Seeing the big picture",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  156,
+                           "text":  "Making effective decisions",
+                           "page":  9,
+                           "xPt":  166.9,
+                           "yPt":  570.4
+                       },
+                       {
+                           "index":  157,
+                           "text":  "Civil Service Competency Framework",
+                           "page":  9,
+                           "xPt":  148.9,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  158,
+                           "text":  "For further information about these specific roles contact: ",
+                           "page":  9,
+                           "xPt":  148.9,
+                           "yPt":  605.65
+                       },
+                       {
+                           "index":  159,
+                           "text":  "London \u0026 South East: Victoria.Westhorp@culture.gov.uk",
+                           "page":  9,
+                           "xPt":  148.9,
+                           "yPt":  623.25
+                       },
+                       {
+                           "index":  160,
+                           "text":  "West of England: Helga.Edstrom@culture.gov.uk",
+                           "page":  9,
+                           "xPt":  148.9,
+                           "yPt":  640.9
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  500.25,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  659.65
+                       },
+                       {
+                           "index":  163,
+                           "text":  " ",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  164,
+                           "text":  "Department for Digital, Culture, Media and Sport (DCMS): Vacancy 1555796",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  498.75,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  166,
+                           "text":  "Role Title",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  167,
+                           "text":  "Office for Civil Society, Youth Policy Team: National Citizen Service Stakeholder and Evaluation Manager",
+                           "page":  10,
+                           "xPt":  150,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  498.75,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  169,
+                           "text":  "Grade and Number of Roles",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  170,
+                           "text":  "1 x Band B (Higher Executive Officer / Senior Executive Officer)",
+                           "page":  10,
+                           "xPt":  150,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  498.75,
+                           "yPt":  192.4
+                       },
+                       {
+                           "index":  172,
+                           "text":  "Salary",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  173,
+                           "text":  "Band B: £32,152- £37,877",
+                           "page":  10,
+                           "xPt":  150,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  498.75,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Contract Type",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  176,
+                           "text":  "Loan or Fixed Term Appointment for up to 2 years",
+                           "page":  10,
+                           "xPt":  150,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  498.75,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  178,
+                           "text":  "Location",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  179,
+                           "text":  "1 Horse Guards Road / 100 Parliament St, London",
+                           "page":  10,
+                           "xPt":  150,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  498.75,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  181,
+                           "text":  "Job Description",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  182,
+                           "text":  "We are recruiting a National Citizen Service (NCS) Stakeholder and Evaluation Manager for the Youth Team, which sits in the Office for Civil Society in DCMS.",
+                           "page":  10,
+                           "xPt":  150,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  183,
+                           "text":  "The Youth Team works on the provision of out of school youth activities and projects designed to give young people a voice and contribute to society through volunteering and social action. We are responsible for NCS, a once in a lifetime voluntary and social development programme which is open to all 15 - 17 year olds across England and Northern Ireland. Since it began, over 300,000 young people have taken part in NCS and government is committed to making it a rite of passage for all young people.",
+                           "page":  10,
+                           "xPt":  150,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  184,
+                           "text":  "This is a policy role in the NCS Programme team that will lead key elements of DCMS\u0027 relationship with NCS Trust and wider stakeholders. The role is also the NCS team lead for evaluation and research. Key areas of responsibility include:",
+                           "page":  10,
+                           "xPt":  150,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  185,
+                           "text":  "Leading NCS programme stakeholder management and external communications. For example, this will include engagement with HMG Departments and Devolved Nations, launch of NCS guidance for local authorities and schools and managing the relationship with the NAO/PAC on NCS.",
+                           "page":  10,
+                           "xPt":  168,
+                           "yPt":  637.15
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Leading engagement with NCS Trust on policy issues, partnerships and delivery of the NCS innovation programme.",
+                           "page":  10,
+                           "xPt":  168,
+                           "yPt":  700.5
+                       },
+                       {
+                           "index":  187,
+                           "text":  "Working with DCMS analysts, NCS Trust and independent evaluators to define and deliver an ongoing programme of evaluation and research. In 2017/18 this will include managing the publication of the 2016 evaluation report, the 2017 programme evaluation and a feasibility study on longer term outcomes.",
+                           "page":  10,
+                           "xPt":  168,
+                           "yPt":  725.65
+                       },
+                       {
+                           "index":  188,
+                           "text":  "Providing effective support and advice for ministers and senior officials",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  134.25
+                       },
+                       {
+                           "index":  189,
+                           "text":  "Leading and supporting work on new and emerging strategic priorities across the NCS Programme team.",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  190,
+                           "text":  "This role is in a highly innovative and outward-looking part of the Department. Policy research and analytical skills are desirable. Ability to work as part of team and liaise effectively with stakeholders is essential. The role would suit those with self-drive and commitment to OCS’s mission.",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  191,
+                           "text":  "Experience of working in the VCSE sector is not essential but a lively interest in the sector and the mission of the Office for Civil Society most definitely is.",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  258
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  498.75,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  193,
+                           "text":  "Selection",
+                           "page":  11,
+                           "xPt":  56.65,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  194,
+                           "text":  "Successful applicants will need to display the following skills for this post :",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  195,
+                           "text":  "Essential",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  346.5
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Excellent verbal and written communication skills",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  197,
+                           "text":  "Good judgement and political understanding",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  376.9
+                       },
+                       {
+                           "index":  198,
+                           "text":  "Resilience and adaptability",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  389.65
+                       },
+                       {
+                           "index":  199,
+                           "text":  "Ability to credibly engage with senior government and industry stakeholders",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Desirable",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  432.4
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Experience working on VCSE, youth etc policy",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  450
+                       },
+                       {
+                           "index":  202,
+                           "text":  "Programme and project management",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  203,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  475.5
+                       },
+                       {
+                           "index":  204,
+                           "text":  "You will be assessed against the following competencies as part of the assessment process:",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  205,
+                           "text":  "Delivering at pace",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  206,
+                           "text":  "Collaborating and partnering",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  207,
+                           "text":  "Seeing the big picture",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  548.65
+                       },
+                       {
+                           "index":  208,
+                           "text":  "Making effective decisions",
+                           "page":  11,
+                           "xPt":  168,
+                           "yPt":  561.4
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  573.75
+                       },
+                       {
+                           "index":  210,
+                           "text":  "Civil Service Competency Framework",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  591.75
+                       },
+                       {
+                           "index":  211,
+                           "text":  " ",
+                           "page":  11,
+                           "xPt":  150,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  498.75,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  56.65,
+                           "yPt":  643.9
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  56.65,
+                           "yPt":  660.4
+                       },
+                       {
+                           "index":  215,
+                           "text":  "Department for Digital, Culture, Media and Sport (DCMS): Vacancy 1555796",
+                           "page":  11,
+                           "xPt":  56.65,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  500.25,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  217,
+                           "text":  "Role Title",
+                           "page":  11,
+                           "xPt":  56.65,
+                           "yPt":  721.9
+                       },
+                       {
+                           "index":  218,
+                           "text":  "Office for Civil Society, Youth Policy Team: National Citizen Service Transition Public Finance Lead",
+                           "page":  11,
+                           "xPt":  148.9,
+                           "yPt":  721.9
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  500.25,
+                           "yPt":  721.9
+                       },
+                       {
+                           "index":  220,
+                           "text":  "Grade and Number of Roles",
+                           "page":  12,
+                           "xPt":  56.65,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  221,
+                           "text":  "1 x Band B (Higher Executive Officer / Senior Executive Officer)",
+                           "page":  12,
+                           "xPt":  148.9,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  500.25,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  223,
+                           "text":  "Salary",
+                           "page":  12,
+                           "xPt":  56.65,
+                           "yPt":  151.5
+                       },
+                       {
+                           "index":  224,
+                           "text":  "Band B: £32,152- £37,877",
+                           "page":  12,
+                           "xPt":  148.9,
+                           "yPt":  151.5
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  500.25,
+                           "yPt":  151.5
+                       },
+                       {
+                           "index":  226,
+                           "text":  "Contract Type",
+                           "page":  12,
+                           "xPt":  56.65,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  227,
+                           "text":  "Loan or Fixed Term Appointment for up to 2 years",
+                           "page":  12,
+                           "xPt":  148.9,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  500.25,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  229,
+                           "text":  "Location",
+                           "page":  12,
+                           "xPt":  56.65,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  230,
+                           "text":  "1 Horse Guards Road / 100 Parliament St, London",
+                           "page":  12,
+                           "xPt":  148.9,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  500.25,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  232,
+                           "text":  "Job Description",
+                           "page":  12,
+                           "xPt":  56.65,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  233,
+                           "text":  "We are recruiting a National Citizen Service (NCS) Transition Public Finance Lead for the Youth Team, which sits in the Office for Civil Society in DCMS. ",
+                           "page":  12,
+                           "xPt":  148.9,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  234,
+                           "text":  "The Youth Team works on the provision of out of school youth activities and projects designed to give young people a voice and contribute to society through volunteering and social action. We are responsible for NCS, a once in a lifetime voluntary and social development programme which is open to all 15 - 17 year olds across England and Northern Ireland. Since it began, over 300,000 young people have taken part in NCS and government is committed to making it a rite of passage for all young people. ",
+                           "page":  12,
+                           "xPt":  148.9,
+                           "yPt":  301.5
+                       },
+                       {
+                           "index":  235,
+                           "text":  "This is a policy role in the NCS Transition team responsible for delivering key elements of the transition plan to establish NCS Trust as a Royal Charter public body. Key areas of responsibility include:",
+                           "page":  12,
+                           "xPt":  148.9,
+                           "yPt":  412.5
+                       },
+                       {
+                           "index":  236,
+                           "text":  "Coordination and delivery of the NCS Transition public finance workstreams to ensure that the new Royal Charter body is compliant with key public finance accountability requirements (driven by the NCS Act, NCS Royal Charter and HMT Managing Public Money).",
+                           "page":  12,
+                           "xPt":  166.9,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  237,
+                           "text":  "Managing input from a cross Government team of public finance experts (including those from DCMS, Cabinet Office and HMT) and working collaboratively with NCS Trust to ensure the plan captures all public finance requirements and pragmatic decisions are taken as to when different elements are implemented, working with policy leads across Government, as required.",
+                           "page":  12,
+                           "xPt":  166.9,
+                           "yPt":  519
+                       },
+                       {
+                           "index":  238,
+                           "text":  "Working with the NCS Trust finance team to ensure that the finance elements of the transition project plan are delivered to time and to develop solutions to emerging issues.",
+                           "page":  12,
+                           "xPt":  166.9,
+                           "yPt":  607.5
+                       },
+                       {
+                           "index":  239,
+                           "text":  "Reporting progress and providing advice on NCS transition finance issues to senior DCMS and Cabinet Office staff and DCMS Ministers.",
+                           "page":  12,
+                           "xPt":  166.9,
+                           "yPt":  645.4
+                       },
+                       {
+                           "index":  240,
+                           "text":  "Supporting the NCS team to deliver the wider transition programme.",
+                           "page":  12,
+                           "xPt":  166.9,
+                           "yPt":  683.25
+                       },
+                       {
+                           "index":  241,
+                           "text":  "This role is in a highly innovative and outward-looking part of the Department. Policy research and analytical skills are desirable. Ability to work as part of team and liaise effectively with stakeholders is essential. The role would suit those with self-drive and commitment to OCS’s mission.",
+                           "page":  12,
+                           "xPt":  148.9,
+                           "yPt":  713.65
+                       },
+                       {
+                           "index":  242,
+                           "text":  "Experience of working in the VCSE sector is not essential but a lively interest in the sector and the mission of the Office for Civil Society most definitely is.",
+                           "page":  13,
+                           "xPt":  148.9,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  500.25,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  244,
+                           "text":  "Selection",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  245,
+                           "text":  "Successful applicants will need to display the following skills for this post :",
+                           "page":  13,
+                           "xPt":  148.9,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  246,
+                           "text":  "Essential",
+                           "page":  13,
+                           "xPt":  148.9,
+                           "yPt":  207.4
+                       },
+                       {
+                           "index":  247,
+                           "text":  "Excellent verbal and written communication skills",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  225
+                       },
+                       {
+                           "index":  248,
+                           "text":  "Good judgement and political understanding",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  249,
+                           "text":  "Resilience and adaptability",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  250.5
+                       },
+                       {
+                           "index":  250,
+                           "text":  "Ability to credibly engage with senior government and industry stakeholders",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  262.9
+                       },
+                       {
+                           "index":  251,
+                           "text":  "Desirable",
+                           "page":  13,
+                           "xPt":  148.9,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  252,
+                           "text":  "Experience working on VCSE, youth etc policy",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  310.9
+                       },
+                       {
+                           "index":  253,
+                           "text":  "Programme and project management",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  148.9,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  255,
+                           "text":  "You will be assessed against the following competencies as part of the assessment process:",
+                           "page":  13,
+                           "xPt":  148.9,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  256,
+                           "text":  "Delivering at pace",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  379.15
+                       },
+                       {
+                           "index":  257,
+                           "text":  "Collaborating and partnering",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  258,
+                           "text":  "Seeing the Big Picture",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  259,
+                           "text":  "Making effective decisions",
+                           "page":  13,
+                           "xPt":  166.9,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  148.9,
+                           "yPt":  429.75
+                       },
+                       {
+                           "index":  261,
+                           "text":  "Civil Service Competency Framework",
+                           "page":  13,
+                           "xPt":  148.9,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  500.25,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  264,
+                           "text":  "Recruitment Process",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  265,
+                           "text":  "How to Apply",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  266,
+                           "text":  "Candidates should apply via the candidate portal on the Civil Service Jobs website.",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  537.75
+                       },
+                       {
+                           "index":  267,
+                           "text":  "You will be asked to provide your CV / career history and a personal statement of up to 800 words outlining evidence on your skills and experience against the essential and desirable criteria set out above for the role that you are interested in.",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  555.75
+                       },
+                       {
+                           "index":  268,
+                           "text":  "Candidates may be required to undertake a work-based assessment, policy or briefing exercise as part of the recruitment process. Further details will be provided to shortlisted candidates if applicable.",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  269,
+                           "text":  "If we identify more appointable candidates than we have roles for at this time, we will operate a reserve list for 12 months.",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  641.65
+                       },
+                       {
+                           "index":  270,
+                           "text":  "The deadline for applications is Friday 22nd September. Applications will then be reviewed over the following week. Applicants invited for an interview will be able to organise these during the week commencing 2nd October, with interviews themselves taking place during the week commencing 9th October.",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  671.65
+                       },
+                       {
+                           "index":  271,
+                           "text":  "Contact Point",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  727.5
+                       },
+                       {
+                           "index":  272,
+                           "text":  "If you have any further queries about the process, please contact Nina.Thorpe@culture.gov.uk ",
+                           "page":  13,
+                           "xPt":  56.65,
+                           "yPt":  746.25
+                       },
+                       {
+                           "index":  273,
+                           "text":  "For queries about the roles, please use the contact details provided in the team welcome messages.",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  274,
+                           "text":  "Feedback",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  121.5
+                       },
+                       {
+                           "index":  275,
+                           "text":  "Only candidates invited to interview or assessment will receive feedback on their application.",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  276,
+                           "text":  "Equal Opportunities",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  158.25
+                       },
+                       {
+                           "index":  277,
+                           "text":  "The Department for Culture, Media and Sport (DCMS) values equality and diversity in employment. We are committed to being an organisation in which fairness and equality of opportunity is central to the approach in business and working relationships and where the organisational culture reflects and supports these values. In DCMS you have the right to a working environment free from discrimination, harassment, bullying and victimisation regardless of race, ethnic or national origin, age, religion, sex, gender identity, marital status, disability, sexual orientation, working hours, trade union membership or trade union activity.",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  278,
+                           "text":  "Guaranteed Interview Scheme for Disabled Persons",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  270.4
+                       },
+                       {
+                           "index":  279,
+                           "text":  "Disabled applicants who meet the essential criteria in the job specification are guaranteed an interview. Selection will be on merit. If you wish to claim a guaranteed interview under the Disability Commitment, you should complete the Equality and Diversity section (Annex C). It is not necessary to state the nature of your disability.",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  280,
+                           "text":  "Civil Service Commission’s Recruitment Principles",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  345
+                       },
+                       {
+                           "index":  281,
+                           "text":  "Selection for appointment to the Civil Service is on merit, on the basis of fair and open competition, as outlined in the Civil Service Commission’s Recruitment Principles. The Civil Service Commission has two primary functions:",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  363.75
+                       },
+                       {
+                           "index":  282,
+                           "text":  "Providing assurance that selection for appointment to the Civil Service is on merit on the basis of fair and open competition. ",
+                           "page":  14,
+                           "xPt":  74.65,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  283,
+                           "text":  "Hearing and determining appeals made by Civil Servants under the Civil Service Code which sets out the Civil Service values – Honesty, Integrity, Impartiality and Objectivity.",
+                           "page":  14,
+                           "xPt":  74.65,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  284,
+                           "text":  "More detailed information can be found at the Civil Service Commission website http://civilservicecommission.independent.gov.uk.",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  285,
+                           "text":  "Complaints",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  286,
+                           "text":  "If you feel your application has not been treated in accordance with the Civil Service Commission’s Recruitment Principles and you wish to make a complaint, you should contact DCMS HR Director Debra.Lang@culture.gov.uk in the first instance.",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  506.25
+                       },
+                       {
+                           "index":  287,
+                           "text":  "Civil Service Code",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  549.4
+                       },
+                       {
+                           "index":  288,
+                           "text":  "As a Civil Servant, you are appointed on merit on the basis of fair and open competition and are expected to carry out your role with dedication and a commitment to the Civil Service and its core values. For more information on the Civil Service code, please visit https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code.",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  289,
+                           "text":  "Official Secrets Act",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  623.65
+                       },
+                       {
+                           "index":  290,
+                           "text":  "The post is covered by the Official Secrets Act. Candidates must exercise care in the use of official information acquired in the course of official duties, and not disclose information which is held in confidence.",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  291,
+                           "text":  "Terms and Conditions",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  688.5
+                       },
+                       {
+                           "index":  292,
+                           "text":  "Terms of Appointment",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  709.5
+                       },
+                       {
+                           "index":  293,
+                           "text":  "Appointments through this campaign will be on a fixed term basis (or loan for existing civil servants) for a period of 2 years.",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  728.25
+                       },
+                       {
+                           "index":  294,
+                           "text":  "Terms of appointment for a serving Civil Servant (loan/permanent) would be by agreement between the individual and their current department, and within normal rules of appointment on level transfer or promotion.",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  295,
+                           "text":  "Remuneration",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  134.25
+                       },
+                       {
+                           "index":  296,
+                           "text":  "The successful candidate will be appointed within the relevant pay range (see table below).  This appointment will be on normal Civil Service terms and conditions.",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  153
+                       },
+                       {
+                           "index":  297,
+                           "text":  "Grade",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  298,
+                           "text":  "Salary Min.",
+                           "page":  15,
+                           "xPt":  133.15,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  299,
+                           "text":  "Salary Max.",
+                           "page":  15,
+                           "xPt":  312.4,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  505.5,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  301,
+                           "text":  "Grade B",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  302,
+                           "text":  "£32,152",
+                           "page":  15,
+                           "xPt":  133.15,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  303,
+                           "text":  "£37,877",
+                           "page":  15,
+                           "xPt":  312.4,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  505.5,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  246.75
+                       },
+                       {
+                           "index":  306,
+                           "text":  "Salary for a serving Civil Servant will be within normal rules of appointment on level transfer or promotion. New entrants to the Civil Service will start on the pay band minimum.",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  307,
+                           "text":  "Location",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  283.9
+                       },
+                       {
+                           "index":  308,
+                           "text":  "These posts will all be located in London unless otherwise stated and may involve some UK and international travel.",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  309,
+                           "text":  "Annual Leave",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  333
+                       },
+                       {
+                           "index":  310,
+                           "text":  "On appointment post holders, including Civil Servants taking up appointment on promotion, will adopt the modernised Civil Service terms and conditions which came into effect from 1 July 2013.  This will entitle post holders to 26.5 days paid leave plus 9 days public and privilege holidays, rising to 31.5 days after 5 years.  ",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  351.75
+                       },
+                       {
+                           "index":  311,
+                           "text":  "Existing Civil Servants appointed on level transfer will retain their current terms and conditions.",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  312,
+                           "text":  "Pension Scheme",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  313,
+                           "text":  "The appointment will be pensionable from the outset. The Civil Service offers excellent pension arrangements and pensions are an important part of the reward package. For detailed information, please visit http://www.civilservicepensionscheme.org.uk/.",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  444
+                       },
+                       {
+                           "index":  314,
+                           "text":  "Conflicts of Interest",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  315,
+                           "text":  "Candidates must declare any interests they may have that might cause questions to be raised about their approach to the business of the Department. They are required to declare any relevant business interests, share holdings, positions of authority, retainers, consultancy arrangements or other connections with commercial, public or voluntary bodies, both for themselves and for their spouses/partners. The successful candidate will be required to give up any conflicting interests and his/her other business and financial interests may be published.",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  316,
+                           "text":  "Please note the terms and conditions provided in this pack are provided in good faith but do not form the basis of contractual entitlement. Full terms and conditions will be shared with successful candidates on offer of appointment.",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  589.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

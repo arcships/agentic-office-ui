@@ -1,0 +1,255 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "docx-fields-controls",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:56:32Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "docx-fields-controls.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/apps/demo/public/samples/docx-fields-controls.docx",
+                   "sha256":  "e7892dbecd8e9b9d435dbe0a2731edf645510c7c1cf01ad27510868c12cca7e5",
+                   "bytes":  36724
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  22,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "微软雅黑",
+                          "sizePt":  10.5,
+                          "paragraphs":  21
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  26,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Fields, Content Controls and Moves",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  26
+                       },
+                       {
+                           "index":  2,
+                           "text":  "This fixture carries PAGE, NUMPAGES and STYLEREF fields with roman and letter formats, block and inline content controls, a tracked move and a footnote anchored inside a table cell.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  123.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Page field:ivofDpages.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  195.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Style reference:I",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  226.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Content control body: Northwind Industrial Supplies.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  257.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Inline control:Low.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  288,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Moved from:old clause location",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  318.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Moved to:new clause location",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  349.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "The table below anchors a footnote inside a cell instead of the body.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  380.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "R0C0",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  411.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "R0C1",
+                           "page":  1,
+                           "xPt":  234,
+                           "yPt":  411.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "R0C2",
+                           "page":  1,
+                           "xPt":  378,
+                           "yPt":  411.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  411.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "R1C0",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  429.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Net total\u0002",
+                           "page":  1,
+                           "xPt":  234,
+                           "yPt":  429.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "R1C2",
+                           "page":  1,
+                           "xPt":  378,
+                           "yPt":  429.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  429.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "R2C0",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  448.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "R2C1",
+                           "page":  1,
+                           "xPt":  234,
+                           "yPt":  448.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "R2C2",
+                           "page":  1,
+                           "xPt":  378,
+                           "yPt":  448.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  448.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Body footnote reference after the table.\u0002",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  466.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

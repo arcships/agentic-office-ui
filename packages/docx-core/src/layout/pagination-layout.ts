@@ -56,6 +56,7 @@ import { paragraphLastRenderedPageBreakLineIndex } from "../editor/helpers/pagin
 import { paragraphHasVisibleText } from "../editor/helpers/paragraph-geometry";
 import { paragraphIsStructuralSectionBreakSpacer } from "../editor/helpers/paragraph-tracked";
 import { paragraphHasExplicitColumnBreak } from "../editor/helpers/paragraph-tracked";
+import { paragraphsSuppressInterParagraphSpacing } from "../editor/helpers/paragraph-tracked";
 import { buildRenderColumnSegmentsForPageSection } from "../editor/helpers/pagination-plan-core";
 import { documentPageNodeSegmentsIdentityKey } from "../editor/helpers/pagination-plan-stabilize";
 import { parseSectionLayout } from "../viewer/section-layout";
@@ -333,6 +334,42 @@ export function resolvePaginationSectionGeometry(
   });
 }
 
+/**
+ * The part of a paragraph's space-before that the renderer merges into the
+ * previous paragraph's space-after (Word: gap = max(prev after, this
+ * before)). Mirrors DocxPageBody's `spacingBeforeCollapsePx` so a measured
+ * height can be reported back in the segmenter's uncollapsed convention.
+ */
+function mergedInterParagraphSpacingPx(
+  model: DocModel,
+  nodeIndex: number,
+  layoutDefaults?: DocumentLayoutDefaults
+): number {
+  const node = model.nodes[nodeIndex];
+  const previous = model.nodes[nodeIndex - 1];
+  if (!node || node.type !== "paragraph") {
+    return 0;
+  }
+  let mergedPx = 0;
+  // Space-before merged into the previous paragraph's space-after (max rule).
+  if (previous && previous.type === "paragraph" && !paragraphsSuppressInterParagraphSpacing(previous, node)) {
+    mergedPx += Math.max(
+      0,
+      Math.min(
+        paragraphBeforeSpacingPx(node, layoutDefaults),
+        paragraphAfterSpacingPx(previous, layoutDefaults)
+      )
+    );
+  }
+  // Space-after the DOM dropped between same-list neighbours (the segmenter
+  // drops it again from the raw height, so hand it back first).
+  const next = model.nodes[nodeIndex + 1];
+  if (next && next.type === "paragraph" && paragraphsSuppressInterParagraphSpacing(node, next)) {
+    mergedPx += paragraphAfterSpacingPx(node, layoutDefaults);
+  }
+  return mergedPx;
+}
+
 function createSegmentationCallbacks(
   model: DocModel,
   measuredParagraphHeightsPxByNodeIndex?: Record<number, number>
@@ -372,7 +409,17 @@ function createSegmentationCallbacks(
         // paragraph measured while clipped/partially laid out reports far less
         // than it needs, and feeding that back made long documents paginate
         // 30% shorter (see case 0012).
-        return Math.round(measuredHeightPx as number);
+        //
+        // The DOM already merged this paragraph's space-before with the previous
+        // paragraph's space-after (Word's max() rule, see DocxPageBody), so the
+        // measured height carries the merged gap. Re-add the merged part: the
+        // segmenter collapses raw heights itself, and must do so exactly once.
+        const nodeIndex = nodeIndexByParagraph.get(paragraph);
+        const mergedPx =
+          nodeIndex === undefined
+            ? 0
+            : mergedInterParagraphSpacingPx(model, nodeIndex, layoutDefaults);
+        return Math.round((measuredHeightPx as number) + mergedPx);
       }
     }
     return estimatePx;
@@ -440,13 +487,13 @@ function sectionMetricsFromGeometry(
 ): PaginationSectionMetrics[] {
   return geometries.map((geometry) => {
     const columnCount = Math.max(1, geometry.columnCount);
+    // Word wraps a column section at its first defined column width (for
+    // sections whose <w:cols> only carries one <w:col>, e.g. CCU 2/3/7-col
+    // continuous sections, the first width is the one Word uses).
     const columnWidthPx = Math.max(
       MIN_SECTION_CONTENT_PX,
       Math.round(
-        Math.min(
-          ...geometry.columnWidthsPx,
-          geometry.contentBoxPx.width
-        )
+        geometry.columnWidthsPx[0] ?? geometry.contentBoxPx.width
       )
     );
     return {
@@ -615,11 +662,47 @@ function tableSegmentHeightPx(params: {
   return Math.max(DEFAULT_MIN_ROW_HEIGHT_PX, heightPx);
 }
 
+function sectionGeometryForNodeIndex(
+  geometries: PaginationSectionGeometry[],
+  nodeIndex: number
+): PaginationSectionGeometry | undefined {
+  let found: PaginationSectionGeometry | undefined = geometries[0];
+  for (const geometry of geometries) {
+    if (geometry.startNodeIndex <= nodeIndex) {
+      found = geometry;
+    } else {
+      break;
+    }
+  }
+  return found;
+}
+
+function splitPageSegmentsBySection(
+  pageSegments: DocumentPageNodeSegment[],
+  sectionGeometries: PaginationSectionGeometry[]
+): { geometry: PaginationSectionGeometry; segments: DocumentPageNodeSegment[] }[] {
+  const runs: { geometry: PaginationSectionGeometry; segments: DocumentPageNodeSegment[] }[] = [];
+  for (const segment of pageSegments) {
+    const geometry = sectionGeometryForNodeIndex(sectionGeometries, segment.nodeIndex);
+    if (!geometry) {
+      continue;
+    }
+    const last = runs[runs.length - 1];
+    if (last && last.geometry === geometry) {
+      last.segments.push(segment);
+    } else {
+      runs.push({ geometry, segments: [segment] });
+    }
+  }
+  return runs;
+}
+
 function projectPageBlocks(params: {
   columns: DocumentPageNodeSegment[][];
   model: DocModel;
   geometry: PaginationSectionGeometry;
   metrics: PaginationSectionMetrics;
+  sectionGeometries?: PaginationSectionGeometry[];
   measuredParagraphHeightsPxByNodeIndex?: Map<number, number>;
 }): PaginatedPageBlock[] {
   const blocks: PaginatedPageBlock[] = [];
@@ -634,7 +717,7 @@ function projectPageBlocks(params: {
 
   params.columns.forEach((columnSegments, columnIndex) => {
     const columnWidthPx = Math.max(
-      24,
+      1,
       Math.round(columnWidthsPx[columnIndex] ?? columnWidthsPx[0] ?? contentBox.width)
     );
     let pageConsumedHeightPx = 0;
@@ -644,6 +727,23 @@ function projectPageBlocks(params: {
       if (!node) {
         continue;
       }
+
+      // Continuous sections can switch column layouts mid-page (CCU page 12:
+      // sec 12 = 2 columns, sec 15 = 3 columns, sec 26 = 7 columns). The
+      // page-level geometry reflects only the page's first section, so use
+      // the segment's own section geometry for the block width — Word wraps
+      // these sections at their own column width.
+      const segmentGeometry = params.sectionGeometries
+        ? sectionGeometryForNodeIndex(params.sectionGeometries, segment.nodeIndex) ?? params.geometry
+        : params.geometry;
+      const segmentColumnWidthPx = Math.max(
+        1,
+        Math.round(
+          segmentGeometry.columnWidthsPx[columnIndex] ??
+            segmentGeometry.columnWidthsPx[0] ??
+            segmentGeometry.contentBoxPx.width
+        )
+      );
 
       if (node.type === "paragraph") {
         const measuredHeightPx = params.measuredParagraphHeightsPxByNodeIndex?.get(
@@ -669,7 +769,7 @@ function projectPageBlocks(params: {
                 metrics: params.metrics,
                 numberingDefinitions,
                 pageConsumedHeightPx,
-                availableWidthPx: columnWidthPx,
+                availableWidthPx: segmentColumnWidthPx,
               measuredParagraphHeightsPxByNodeIndex: params.measuredParagraphHeightsPxByNodeIndex,
                 layoutDefaults
               });
@@ -679,7 +779,7 @@ function projectPageBlocks(params: {
           framePx: {
             x: columnX,
             y: contentBox.y + pageConsumedHeightPx,
-            width: columnWidthPx,
+            width: segmentColumnWidthPx,
             height: height.heightPx
           },
           paragraphLineRange: segment.paragraphLineRange,
@@ -694,7 +794,7 @@ function projectPageBlocks(params: {
         segment,
         metrics: params.metrics,
         numberingDefinitions,
-        availableWidthPx: columnWidthPx,
+        availableWidthPx: segmentColumnWidthPx,
         layoutDefaults
       });
       blocks.push({
@@ -703,7 +803,7 @@ function projectPageBlocks(params: {
         framePx: {
           x: columnX,
           y: contentBox.y + pageConsumedHeightPx,
-          width: columnWidthPx,
+          width: segmentColumnWidthPx,
           height: heightPx
         },
         tableRowRange: segment.tableRowRange,
@@ -867,6 +967,80 @@ export function paginateDocumentLayout(
     const nextSection = pageSections[pageIndex + 1];
     const isLastPageOfSection =
       nextSection === undefined || nextSection !== section;
+
+    // A page can span several continuous sections with different column
+    // layouts (CCU page 20 appendix: 1-col, 2-col, 7-col and 1-col runs all
+    // on one page). Lay each section run out as its own band: multi-column
+    // runs split into columns beside each other, runs stack vertically.
+    const sectionRuns = splitPageSegmentsBySection(pageSegments, sectionGeometries);
+    if (
+      sectionRuns.length > 1 &&
+      sectionRuns.some((run) => Math.max(1, run.geometry.columnCount) > 1)
+    ) {
+      const bandColumns: DocumentPageNodeSegment[][] = [];
+      const bandBlocks: PaginatedPageBlock[] = [];
+      let bandTop = geometry.contentBoxPx.y;
+      for (const run of sectionRuns) {
+        const runGeometry = run.geometry;
+        const columnCount = Math.max(1, runGeometry.columnCount);
+        let runColumns: DocumentPageNodeSegment[][];
+        if (columnCount > 1 && run.segments.length > 0) {
+          let totalHeightPx = 0;
+          for (const segment of run.segments) {
+            totalHeightPx += segment.consumedHeightPx ?? 0;
+          }
+          const bandHeightPx = Math.max(1, Math.round((totalHeightPx * 1.5) / columnCount));
+          runColumns = buildRenderColumnSegmentsForPageSection(
+            model,
+            run.segments,
+            runGeometry.columnWidthsPx,
+            bandHeightPx,
+            model.metadata.numberingDefinitions,
+            undefined,
+            measuredParagraphHeightsPxByNodeIndex,
+            false,
+            forceColumnBreakNodeIndexes,
+            keepTogetherNodeRangeByStartNodeIndex
+          );
+        } else {
+          runColumns = [run.segments];
+        }
+        // The segmenter computed consumedHeightPx at the section's first column
+        // width; inside a band each column has its own width, so let
+        // projectPageBlocks re-estimate heights against the column width.
+        const columnWidthResolvedColumns = runColumns.map((columnSegments) =>
+          columnSegments.map((segment) => ({ ...segment, consumedHeightPx: undefined }))
+        );
+        const shiftedGeometry = {
+          ...runGeometry,
+          contentBoxPx: { ...runGeometry.contentBoxPx, y: bandTop }
+        };
+        const runBlocks = projectPageBlocks({
+          columns: columnWidthResolvedColumns,
+          model,
+          geometry: shiftedGeometry,
+          metrics,
+          sectionGeometries,
+          measuredParagraphHeightsPxByNodeIndex
+        });
+        bandColumns.push(...runColumns);
+        bandBlocks.push(...runBlocks);
+        let bottom = bandTop;
+        for (const block of runBlocks) {
+          bottom = Math.max(bottom, block.framePx.y + block.framePx.height);
+        }
+        bandTop = bottom;
+      }
+      return {
+        index: pageIndex,
+        sectionIndex: section,
+        geometry,
+        segments: bandColumns.flat(),
+        columns: bandColumns,
+        blocks: bandBlocks
+      };
+    }
+
     const columns =
       geometry.columnCount > 1 && pageSegments.length > 0
         ? buildRenderColumnSegmentsForPageSection(
@@ -895,6 +1069,7 @@ export function paginateDocumentLayout(
         model,
         geometry,
         metrics,
+        sectionGeometries,
         measuredParagraphHeightsPxByNodeIndex
       })
     };

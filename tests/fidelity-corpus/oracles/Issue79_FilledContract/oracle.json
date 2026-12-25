@@ -1,0 +1,499 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "Issue79_FilledContract",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:54:01Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "Issue79_FilledContract.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/Issue79_FilledContract.docx",
+                   "sha256":  "ecfde68f5701341df4d610373938f477081674ef81b0f44f4679a2d32c4b887a",
+                   "bytes":  13045
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  48,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "宋体",
+                          "sizePt":  9,
+                          "paragraphs":  39
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  10.5,
+                          "paragraphs":  6
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  10.5,
+                          "paragraphs":  2
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  12,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "测试结算单",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  86.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  2,
+                           "text":  "甲方：甲方公司",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  107.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "乙方：乙方公司",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  125.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  144.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "乙方根据双方签署合同为甲方提供服务。",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  159.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "1.合作时间：2026年06月29日",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  177.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "2.项目汇总",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  195.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "类型项目",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  215.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "项目合作日期",
+                           "page":  1,
+                           "xPt":  231.75,
+                           "yPt":  215.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "总金额（元）",
+                           "page":  1,
+                           "xPt":  373.9,
+                           "yPt":  215.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  511.15,
+                           "yPt":  215.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "技术服务费",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  233.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "2026-06-29",
+                           "page":  1,
+                           "xPt":  231.75,
+                           "yPt":  233.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "666",
+                           "page":  1,
+                           "xPt":  373.9,
+                           "yPt":  233.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  511.15,
+                           "yPt":  233.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "总金额（小写）：666",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  247.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  17,
+                           "text":  "总金额（大写）：陆佰陆拾陆元",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  265.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  285.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "3.乙方按照双方约定内容提供合法有效、等额的增值税专用发票给甲方。",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  299.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "公司名称：甲方公司",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  317.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "纳税人识别号：WUISBIFUWBEUIBUI",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  335.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "注册地址及电话：甲方注册地址",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  353.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "开户行及账号：甲方银行开户行",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  371.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  391.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "开票项目：信息系统增值服务*信息技术服务费现代服务*现代信息技术服务费",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  405.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  425.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "4.甲方以双方签署的协议为付款依据，对本结算单所产生的费用，应支付到以下乙方账户内。",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  438.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "乙方账户信息：",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  456.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "账户名称：乙方公司",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  474.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "开户行：乙方开户行",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  492.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "账号：乙方银行账户",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  510.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  530.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "本结算单与原合同具有同等的法律效力。",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  544.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  563.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  579.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "甲方：甲方公司",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  593.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "乙方：乙方公司",
+                           "page":  1,
+                           "xPt":  303,
+                           "yPt":  593.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  511.15,
+                           "yPt":  595.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "授权代表：张三",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  611.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "授权代表：李四",
+                           "page":  1,
+                           "xPt":  303,
+                           "yPt":  611.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  511.15,
+                           "yPt":  613.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  629.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  43,
+                           "text":  "乙方在此处盖章",
+                           "page":  1,
+                           "xPt":  303,
+                           "yPt":  629.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  511.15,
+                           "yPt":  631.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "日期：2026年06月29日",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  647.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "日期：2026年06月29日",
+                           "page":  1,
+                           "xPt":  303,
+                           "yPt":  647.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  511.15,
+                           "yPt":  649.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  667.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,369 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0174-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:08Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0174-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0174-docx.docx",
+                   "sha256":  "479eab4a4c1a78d71a89b7a38f505d332355113e75f6d7f93fc4ec846ad392d5",
+                   "bytes":  59452
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  54,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  51.05,
+                         "leftMarginPt":  65.2,
+                         "rightMarginPt":  65.2
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Shared Parental Leave: Declaration Form",
+                           "page":  1,
+                           "yPt":  164.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Name of employee:",
+                           "page":  1,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  208.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Office:",
+                           "page":  1,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "I declare that I satisfy the following eligibility requirements to take Shared Parental Leave: ",
+                           "page":  1,
+                           "yPt":  264.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  292.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007Tick",
+                           "page":  1,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007I am the father of the child, or am married to, the civil partner of, or the partner of, the mother:",
+                           "page":  1,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007My partner and I have main responsibility for the care of the child: ",
+                           "page":  1,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007The mother or primary carer of the child is entitled to statutory Maternity or Adoption Leave, Pay or Allowance and has ended or given notice to reduce their Maternity or Adoption entitlements: ",
+                           "page":  1,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007I will have a minimum of 26 weeks’ continuous service at the end of the 15th week before the date the child is due to be born or placed with me for adoption: ",
+                           "page":  1,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007My partner has worked (in an employed or self\u001eemployed capacity) for at least 26 weeks in the 66 week period before the child is born or due to be placed for adoption.  He or she must have earned an average of at least £30 a week in any 13 of those weeks: ",
+                           "page":  1,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  557.25
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u0007I will comply with the organisation\u0027s shared parental leave notice and evidence requirements: ",
+                           "page":  1,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  599.25
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u0007I will immediately inform the HR Office if I cease to care for the child or if the child\u0027s mother informs me that she has revoked the curtailment of her maternity leave or pay period",
+                           "page":  1,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  654.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007The information that I have provided is accurate",
+                           "page":  1,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  682.9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  697.15
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Signed: ________________________________",
+                           "page":  1,
+                           "yPt":  711
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  724.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Date: __________________________________",
+                           "page":  1,
+                           "yPt":  738.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

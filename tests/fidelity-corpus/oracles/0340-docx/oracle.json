@@ -1,0 +1,291 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0340-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:04Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0340-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0340-docx.docx",
+                   "sha256":  "ab09aff5e43b7257b618ee52e6d9d284ce631962d65def3fc5ccba5edbcb5f08",
+                   "bytes":  62084
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  41,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  163.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  175.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "LA communications to schools",
+                           "page":  1,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  202.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Title:",
+                           "page":  1,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Pre-referendum 23 June purdah guidance",
+                           "page":  1,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Summary:",
+                           "page":  1,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007The EU referendum will take place on Thursday 23rd June 2016.  Although the referendum does not have any direct effect on the council and its day to day business, in order to maintain principles of good governance and to avoid unnecessary conflict, basic adherence to the general rules of purdah should apply.",
+                           "page":  1,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007Target school(s):",
+                           "page":  1,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007All",
+                           "page":  1,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Specific schools",
+                           "page":  1,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007For attention of:",
+                           "page":  1,
+                           "yPt":  356.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007All staff",
+                           "page":  1,
+                           "yPt":  356.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  356.25
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007Author:",
+                           "page":  1,
+                           "yPt":  376.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007Rosalind Donovan ACILEx Corporate Executive Support Officer",
+                           "page":  1,
+                           "yPt":  376.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  376.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "\u0007Contact:",
+                           "page":  1,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Rosalind Donovan",
+                           "page":  1,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007Email:",
+                           "page":  1,
+                           "yPt":  418.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u0007roz.donovan@lbhf.gov.uk",
+                           "page":  1,
+                           "yPt":  418.15
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  418.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007Telephone:",
+                           "page":  1,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007020 8753 2701",
+                           "page":  1,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u0007Date:",
+                           "page":  1,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u000723 May 2016",
+                           "page":  1,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "\u0007Action required/\u000bdue date:",
+                           "page":  1,
+                           "yPt":  480
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  480
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  480
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  509.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  535.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

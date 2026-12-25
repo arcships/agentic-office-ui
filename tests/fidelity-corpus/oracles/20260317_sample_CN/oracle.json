@@ -1,0 +1,837 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "20260317_sample_CN",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:51:35Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "20260317_sample_CN.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/20260317_sample_CN.docx",
+                   "sha256":  "b1598012909b65e8c8c78ad361cee093bf45a942c7d57f2f211188f89ebad64f",
+                   "bytes":  122870
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  85,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  791.95,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  36,
+                         "rightMarginPt":  36
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "宋体",
+                          "sizePt":  9.5,
+                          "paragraphs":  26
+                      },
+                      {
+                          "family":  "Arial",
+                          "sizePt":  9.5,
+                          "paragraphs":  25
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  6.5,
+                          "paragraphs":  20
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  10.5,
+                          "paragraphs":  12
+                      },
+                      {
+                          "family":  "Arial",
+                          "sizePt":  12,
+                          "paragraphs":  2
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  119.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\u003c样本信息\u003e",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  133.9,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  3,
+                           "text":  "样本名称",
+                           "page":  1,
+                           "xPt":  40.9,
+                           "yPt":  150.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "lxp-0.5",
+                           "page":  1,
+                           "xPt":  93.4,
+                           "yPt":  150.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  294.4,
+                           "yPt":  151.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  345.75,
+                           "yPt":  150.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.75,
+                           "yPt":  151.15,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "质谱方法",
+                           "page":  1,
+                           "xPt":  40.9,
+                           "yPt":  166.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "20250620-LXP-is-3min.PS",
+                           "page":  1,
+                           "xPt":  93.4,
+                           "yPt":  166.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "色谱方法",
+                           "page":  1,
+                           "xPt":  294.4,
+                           "yPt":  166.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "20250611-LXP-deng-3.LCM",
+                           "page":  1,
+                           "xPt":  345.75,
+                           "yPt":  166.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.75,
+                           "yPt":  166.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "文件名称",
+                           "page":  1,
+                           "xPt":  40.9,
+                           "yPt":  181.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "20250703-1.sif",
+                           "page":  1,
+                           "xPt":  93.4,
+                           "yPt":  181.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "修改时间",
+                           "page":  1,
+                           "xPt":  294.4,
+                           "yPt":  181.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "2025-10-09 10:22:41",
+                           "page":  1,
+                           "xPt":  345.75,
+                           "yPt":  181.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.75,
+                           "yPt":  182.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "瓶号",
+                           "page":  1,
+                           "xPt":  40.9,
+                           "yPt":  197.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "P1-A-1",
+                           "page":  1,
+                           "xPt":  93.4,
+                           "yPt":  197.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "样本类型",
+                           "page":  1,
+                           "xPt":  294.4,
+                           "yPt":  197.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "标样",
+                           "page":  1,
+                           "xPt":  345.75,
+                           "yPt":  197.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.75,
+                           "yPt":  198,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "体积",
+                           "page":  1,
+                           "xPt":  40.9,
+                           "yPt":  213,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "0.5μL",
+                           "page":  1,
+                           "xPt":  93.4,
+                           "yPt":  213,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "仪器名称",
+                           "page":  1,
+                           "xPt":  294.4,
+                           "yPt":  213,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "AITQ2030",
+                           "page":  1,
+                           "xPt":  345.75,
+                           "yPt":  213,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.75,
+                           "yPt":  213.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "采集时间",
+                           "page":  1,
+                           "xPt":  40.9,
+                           "yPt":  228.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "2025-07-03 11:24:11",
+                           "page":  1,
+                           "xPt":  93.4,
+                           "yPt":  228.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "用户",
+                           "page":  1,
+                           "xPt":  294.4,
+                           "yPt":  228.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "admin",
+                           "page":  1,
+                           "xPt":  345.75,
+                           "yPt":  228.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576.75,
+                           "yPt":  229.15,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  245.25,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u003c色谱图\u003e",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  258.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  35,
+                           "text":  "样品名称:lxp-0.5            瓶号:P1-A-1",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  275.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  293.25,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  576,
+                           "yPt":  291.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  449.25,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  465.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  172.15,
+                           "yPt":  465.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  172.15,
+                           "yPt":  558.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  308.65,
+                           "yPt":  465.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  308.65,
+                           "yPt":  558.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  308.65,
+                           "yPt":  573.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  308.65,
+                           "yPt":  589.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  445.15,
+                           "yPt":  465.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  445.15,
+                           "yPt":  558.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  580.9,
+                           "yPt":  464.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  550.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  566.25,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "内标峰图",
+                           "page":  1,
+                           "xPt":  36,
+                           "yPt":  581.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "/",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  121.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  214.15,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "/",
+                           "page":  2,
+                           "xPt":  173.65,
+                           "yPt":  121.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  173.65,
+                           "yPt":  214.15,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  173.65,
+                           "yPt":  229.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "/",
+                           "page":  2,
+                           "xPt":  311.65,
+                           "yPt":  121.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "/",
+                           "page":  2,
+                           "xPt":  449.25,
+                           "yPt":  121.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  582.4,
+                           "yPt":  119.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  206.25,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  222,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "样品名称:lxp-0.5",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  237,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "分析物",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "保留时间",
+                           "page":  2,
+                           "xPt":  126.4,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "峰面积",
+                           "page":  2,
+                           "xPt":  166.15,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  66,
+                           "text":  "峰高",
+                           "page":  2,
+                           "xPt":  210,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "内标名称",
+                           "page":  2,
+                           "xPt":  249.75,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "内标峰面积",
+                           "page":  2,
+                           "xPt":  348.4,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "信噪比",
+                           "page":  2,
+                           "xPt":  393,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "离子比",
+                           "page":  2,
+                           "xPt":  433.15,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "计算浓度",
+                           "page":  2,
+                           "xPt":  478.15,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "单位",
+                           "page":  2,
+                           "xPt":  540.75,
+                           "yPt":  255,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  575.65,
+                           "yPt":  252.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "lxp-1",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "0.50",
+                           "page":  2,
+                           "xPt":  126.4,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "1.573e5",
+                           "page":  2,
+                           "xPt":  166.15,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "2.520e4",
+                           "page":  2,
+                           "xPt":  210,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  78,
+                           "text":  "lxp-is",
+                           "page":  2,
+                           "xPt":  249.75,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "3.310e4",
+                           "page":  2,
+                           "xPt":  348.4,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "1.0",
+                           "page":  2,
+                           "xPt":  393,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "0.084",
+                           "page":  2,
+                           "xPt":  433.15,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "1.08032",
+                           "page":  2,
+                           "xPt":  478.15,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  540.75,
+                           "yPt":  271.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  6.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  575.65,
+                           "yPt":  268.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  36,
+                           "yPt":  285.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  9.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

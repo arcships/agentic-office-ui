@@ -1,0 +1,219 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0396-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:52Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0396-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0396-docx.docx",
+                   "sha256":  "6914bbad81226932e599b2637f3ddaa0905a682c98baf1e4f30dc542f683a9d4",
+                   "bytes":  16818
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  29,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  63.8,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Model exclusion letter 2 (6 – 15 days)",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "From head teacher notifying the parent of a fixed period exclusion which will result in the pupil being excluded for more than 5 school days and up to and including 15 school days in total in one term",
+                           "page":  1,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Dear [parent/carer\u0027s name]",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "I am writing to inform you of my decision to exclude [child\u0027s name] for a fixed period of [specify period].  This means that [child\u0027s name] will not be allowed in school for this period.  The exclusion [begins/began] on [date] and ends on [date].",
+                           "page":  1,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "I realise that this exclusion may well be upsetting for you and your family, but the decision to exclude [child\u0027s name] has not been taken lightly.  [Child\u0027s name] has been excluded for this fixed period because [reason(s) for exclusion].",
+                           "page":  1,
+                           "yPt":  252.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "We will set work for [name of child] to be completed during the first five school days of this exclusion.  Please ensure that work set by the school is completed and returned to us promptly for marking [detail the arrangements for this]. ",
+                           "page":  1,
+                           "yPt":  307.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "You have a duty to ensure that your child is not found in a public place during the first five school days of this exclusion i.e. [specify dates] unless there is reasonable justification for this.  I must warn you that you may be prosecuted or receive a penalty notice from the local authority, if your child is found in a public place during normal school hours, on the specified dates, without reasonable justification.",
+                           "page":  1,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  8,
+                           "text":  "[Paragraph for use if this exclusion is for more than five consecutive days - secondary age pupil] ",
+                           "page":  1,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "From the sixth school day of [pupil name]’s exclusion [specify date] until the expiry of the exclusion [specify date] we will provide suitable full-time education.  I have today informed the TBAP Multi-Academy Trust of [pupil name]’s exclusion and they will contact you directly about the arrangements for [pupil name]’s education from the sixth day of exclusion.",
+                           "page":  1,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "[Primary schools excluding pupils of compulsory school age for more than five consecutive days must make arrangements with a local/neighbouring school to receive the pupil and outline the details and contact person at the receiving school]",
+                           "page":  1,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "[Paragraph for use if pupil is a Looked After Child]",
+                           "page":  1,
+                           "yPt":  639.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "As [pupil name] is a Looked After Child, the TBAP Multi-Academy Trust will endeavour to arrange alternative provision from the first day following this exclusion.",
+                           "page":  1,
+                           "yPt":  667.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "You have the right to request a meeting of the governing board at which you may make representations and the governing board must consider whether the excluded pupil should be reinstated.  As the total number of days of exclusion exceeds more than five school days in one term the governing board must meet if you request it to do so.  The latest date by which the governing board must meet is [insert date — no later than 50 school days from the date the governing board is notified of this exclusion].  If you wish to make representations to the governing board and wish to be accompanied by a friend or representative please contact [name of contact] on/at [contact details - address, telephone number, email], as soon as possible. [Pupil’s name] is also able to attend and participate in the meeting if you feel it is appropriate to do so. Please advise if you have a disability or special needs which would affect your ability to attend a meeting at the school.  Also, please inform [contact] if it would be helpful for you to have an interpreter present at the meeting. ",
+                           "page":  1,
+                           "yPt":  709.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "If you think this exclusion has occurred as a result of discrimination then you may also make a claim under the Equality Act 2010 to the First Tier Tribunal (Special Education Needs and Disability) in the case of disability discrimination, or the County Court, in the case of other forms of discrimination.  Making a claim would not affect your right to make representations to the governing board. ",
+                           "page":  2,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "You may find the following sources of free and impartial advice and information useful:",
+                           "page":  2,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Coram Children’s Legal Centre: www.childlawadvice.org.uk (0300 330 5485).",
+                           "page":  2,
+                           "yPt":  334.9
+                       },
+                       {
+                           "index":  17,
+                           "text":  "ACE Education: http://www.ace-ed.org.uk/ (advice line service 0300 0115 142 on Monday to Wednesday from 10am to 1pm during term time).",
+                           "page":  2,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "A copy of the Government’s guidance, ‘Exclusion from maintained schools, Academies and Pupil Referral Units in England’, can be downloaded from the Department for Education’s website at: https://www.gov.uk/government/publications/school-exclusion",
+                           "page":  2,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "[And where considered relevant by the head teacher, links to services such as:] ",
+                           "page":  2,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Information Advice \u0026 Support Services Network (formerly known as the local parent partnership) https://councilfordisabledchildren.org.uk/information-advice-and-support-services-network/about",
+                           "page":  2,
+                           "yPt":  501
+                       },
+                       {
+                           "index":  21,
+                           "text":  "National Autistic Society (NAS School Exclusion Service (England) (0808 800 4002 or schoolexclusions@nas.org.uk) ",
+                           "page":  2,
+                           "yPt":  556.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Independent Parental Special Education Advice (http://www.ipsea.org.uk/ .",
+                           "page":  2,
+                           "yPt":  598.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  625.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  653.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "[The following paragraph may be used if the head teacher chooses to hold a reintegration interview]",
+                           "page":  2,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  26,
+                           "text":  "You [and your child or pupil’s name] are requested to attend a reintegration interview with me [alternatively specify the name of another member of staff] at [place] on [date] at [time]. If that is not convenient, please contact the school as soon as possible to arrange a suitable alternative date and time. The purpose of the reintegration interview is to discuss how best your child’s return to school can be managed.",
+                           "page":  2,
+                           "yPt":  723
+                       },
+                       {
+                           "index":  27,
+                           "text":  "[Name of child]\u0027s exclusion expires on [date] and we expect [name of child] to be back in school on [date] at [time].  ",
+                           "page":  3,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Yours sincerely",
+                           "page":  3,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  29,
+                           "text":  "[Name]Head teacher",
+                           "page":  3,
+                           "yPt":  196.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

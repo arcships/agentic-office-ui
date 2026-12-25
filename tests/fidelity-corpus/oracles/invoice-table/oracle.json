@@ -1,0 +1,461 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "invoice-table",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:03:50Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "invoice-table.docx",
+                   "sha256":  "340d3b8c0e4517d7c789eeea6fefc7006bab13c665b6e607e19d41edc49e68b9",
+                   "bytes":  36004
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  45,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "微软雅黑",
+                          "sizePt":  10.5,
+                          "paragraphs":  44
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  26,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "INVOICE INV-2026-0705",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  26
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Vendor: Northwind Industrial Supplies    Customer: Extend Labs Ltd.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  105.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Tax ID: US-98-7654321    Due Date: 2026-08-04",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  136.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Item",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  167.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Description",
+                           "page":  1,
+                           "xPt":  140.25,
+                           "yPt":  167.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Qty",
+                           "page":  1,
+                           "xPt":  223.15,
+                           "yPt":  167.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Unit Price",
+                           "page":  1,
+                           "xPt":  306,
+                           "yPt":  167.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Tax",
+                           "page":  1,
+                           "xPt":  388.9,
+                           "yPt":  167.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Line Total",
+                           "page":  1,
+                           "xPt":  471.75,
+                           "yPt":  167.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  167.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "A-100",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  186,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "OCR document page processing",
+                           "page":  1,
+                           "xPt":  140.25,
+                           "yPt":  186,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "1200",
+                           "page":  1,
+                           "xPt":  223.15,
+                           "yPt":  186,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "$0.18",
+                           "page":  1,
+                           "xPt":  306,
+                           "yPt":  186,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "7%",
+                           "page":  1,
+                           "xPt":  388.9,
+                           "yPt":  186,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "$216.00",
+                           "page":  1,
+                           "xPt":  471.75,
+                           "yPt":  186,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  186,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "B-210",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  258.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Human-in-the-loop verification seats",
+                           "page":  1,
+                           "xPt":  140.25,
+                           "yPt":  258.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "12",
+                           "page":  1,
+                           "xPt":  223.15,
+                           "yPt":  258.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "$89.00",
+                           "page":  1,
+                           "xPt":  306,
+                           "yPt":  258.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "7%",
+                           "page":  1,
+                           "xPt":  388.9,
+                           "yPt":  258.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "$1,068.00",
+                           "page":  1,
+                           "xPt":  471.75,
+                           "yPt":  258.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  258.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "C-310",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  331.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Secure retention storage GB",
+                           "page":  1,
+                           "xPt":  140.25,
+                           "yPt":  331.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "500",
+                           "page":  1,
+                           "xPt":  223.15,
+                           "yPt":  331.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "$0.12",
+                           "page":  1,
+                           "xPt":  306,
+                           "yPt":  331.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "7%",
+                           "page":  1,
+                           "xPt":  388.9,
+                           "yPt":  331.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "$60.00",
+                           "page":  1,
+                           "xPt":  471.75,
+                           "yPt":  331.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  331.15,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "D-410",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  385.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Workflow automation connector",
+                           "page":  1,
+                           "xPt":  140.25,
+                           "yPt":  385.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "3",
+                           "page":  1,
+                           "xPt":  223.15,
+                           "yPt":  385.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "$450.00",
+                           "page":  1,
+                           "xPt":  306,
+                           "yPt":  385.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "7%",
+                           "page":  1,
+                           "xPt":  388.9,
+                           "yPt":  385.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "$1,350.00",
+                           "page":  1,
+                           "xPt":  471.75,
+                           "yPt":  385.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  385.9,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Subtotal",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  440.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "$2,694.00",
+                           "page":  1,
+                           "xPt":  471.75,
+                           "yPt":  440.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  440.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Total Due",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  458.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "$2,882.58",
+                           "page":  1,
+                           "xPt":  471.75,
+                           "yPt":  458.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  549.4,
+                           "yPt":  458.65,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Payment terms: Net 30. Please include invoice number on wire remittance.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  477.4,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

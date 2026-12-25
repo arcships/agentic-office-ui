@@ -1,0 +1,213 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0147-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:40Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0147-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0147-docx.docx",
+                   "sha256":  "d2cdb5607069a2b22236652c3b4e431d5ac225290d00a7cd079ea79e3e89115f",
+                   "bytes":  16127
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  28,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  53.85,
+                         "bottomMarginPt":  53.85,
+                         "leftMarginPt":  53.85,
+                         "rightMarginPt":  53.85
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "MANCHESTER CITY COUNCIL",
+                           "page":  1,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  67.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "THE TOWN AND COUNTRY PLANNING (GENERAL PERMITTED DEVELOPMENT) (ENGLAND) ORDER 2015 (AS AMENDED)",
+                           "page":  1,
+                           "yPt":  80.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  106.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "NOTICE OF CONFIRMATION OF A DIRECTION MADE UNDER ARTICLE 4(1)",
+                           "page":  1,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  6,
+                           "text":  "RELATING TO CHANGES OF USE FROM",
+                           "page":  1,
+                           "yPt":  133.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "OFFICES TO DWELLINGHOUSES",
+                           "page":  1,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  8,
+                           "text":  "IN PARTS OF NORTH MANCHESTER",
+                           "page":  1,
+                           "yPt":  159.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  172.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  186
+                       },
+                       {
+                           "index":  11,
+                           "text":  "NOTICE IS HEREBY GIVEN that Manchester City Council has confirmed the direction (“the Direction”) made on 18th April 2018 under Article 4(1) of the Town and Country Planning (General Permitted Development) (England) Order 2015 (‘GPDO’).  The Council consulted on the Direction from 26th April – 7th June 2018 and has considered the representations received during this period.  The Direction was confirmed on 1st April 2019.",
+                           "page":  1,
+                           "yPt":  199.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "The Direction relates to the description of development referred to in Part 3 of Schedule 2 to the GPDO indicated below in relation to the areas within the metropolitan district of Manchester indicated:",
+                           "page":  1,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Description of Development: Class O – Development consisting of a change of use of a building and any land within its curtilage from a use falling within Class B1(a) (offices) of the Schedule to the Town and Country Planning (Use Classes) Order 1987, to a use falling within Class C3 (dwellinghouses) of that Schedule.",
+                           "page":  1,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Areas to which development under Class O relate: those parts of North Manchester, comprising: Cheetham Hill District Centre; Central Park North; and Hexagon Tower, Crumpsall.",
+                           "page":  1,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  424.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "The effect of the Direction once it comes into force is that the permission granted by Article 3 of the GPDO shall not apply to such development and such development shall not be carried out within the areas specified unless planning permission is granted by the Council.",
+                           "page":  1,
+                           "yPt":  437.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  21,
+                           "text":  "A copy of the Direction and of the maps defining the areas to which the Direction relates may be seen at Manchester Central Library, St Peter’s Square, Manchester M2 5PD, on Monday to Thursday 9am to 8pm and Friday and Saturday 9am to 5pm or can be viewed on the Council’s website at www.manchester.gov.uk/strategicplanning",
+                           "page":  1,
+                           "yPt":  490.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  543
+                       },
+                       {
+                           "index":  23,
+                           "text":  "The Direction shall come into force on 1st May 2019",
+                           "page":  1,
+                           "yPt":  556.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  569.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Dated: 8th April 2019",
+                           "page":  1,
+                           "yPt":  582.75
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  595.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Julie Roscoe, Head of Planning, Building Control and Licensing",
+                           "page":  1,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "(Duly authorised officer of the Council)",
+                           "page":  1,
+                           "yPt":  622.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

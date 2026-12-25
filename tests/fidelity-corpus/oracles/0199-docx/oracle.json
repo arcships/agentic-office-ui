@@ -1,0 +1,405 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0199-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:20Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0199-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0199-docx.docx",
+                   "sha256":  "8f49d73a65daedb6f5fc01aa138b1814185c8a775c772b5df7862a94d434d36f",
+                   "bytes":  30045
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  60,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2017/02",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to financial BACs software within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "I am writing to you under the Freedom of Information Act 2000 to request the following information from Finance (Accounts Receivable/Payable) and IT (Information Technology):",
+                           "page":  1,
+                           "yPt":  171.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  210.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Who provides the organisations BACS payments and Direct Debit collection software?",
+                           "page":  1,
+                           "yPt":  228.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Please provide a list of your suppliers of the above software.",
+                           "page":  1,
+                           "yPt":  248.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "How you came to the decision to choose these companies?",
+                           "page":  1,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Are these solution(s) hosted on premise or cloud hosted?",
+                           "page":  1,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Please provide expenditure on computer software used for Bacs payment processing and Direct Debit collection. For financial years 2014/2015 and 2015/2016.",
+                           "page":  1,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "When does your current contract(s) with BACs payment and direct debit collection software expire?",
+                           "page":  1,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Will this service(s) be tendered and if so where?",
+                           "page":  1,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "What is the total value of your current BACS payment and Direct Debit collection software contract(s) and over what period?",
+                           "page":  1,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "With whom does the organisation hold its primary bank account?",
+                           "page":  1,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Does the organisation, acting as a Bureau, provide Bacs processing on behalf on any other organisation?",
+                           "page":  1,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "What payments types does the organisation use? (e.g Bacs (Direct Credit), Direct Debit, Faster Payments, etc.).",
+                           "page":  1,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Who is the person responsible for BACS processing and Direct Debit collection software?",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Name",
+                           "page":  1,
+                           "yPt":  574.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Position",
+                           "page":  1,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Telephone Number",
+                           "page":  1,
+                           "yPt":  599.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Email",
+                           "page":  1,
+                           "yPt":  612.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Please provide the information below each question, signifying your response(s) by a change of font or highlighted text, spaced between other questions.",
+                           "page":  1,
+                           "yPt":  644.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "If it is not possible to provide the information requested due to the information exceeding the cost of compliance limits identified in Section 12, please provide advice and assistance, under your Section 16 obligations, as to how I can refine my request to be included in the scope of the Act.",
+                           "page":  1,
+                           "yPt":  690.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  755.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  768
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  780.4
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  793.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  805.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  818.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "The response is:",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  35,
+                           "text":  "    ",
+                           "page":  2,
+                           "yPt":  84.75
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Who provides the organisations BACS payments and Direct Debit collection software? Natwest Provide BACS (we don’t use direct debits)",
+                           "page":  2,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Please provide a list of your suppliers of the above software. N/A",
+                           "page":  2,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  38,
+                           "text":  "How you came to the decision to choose these companies? Natwest is our bank.",
+                           "page":  2,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Are these solution(s) hosted on premise or cloud hosted? Premises",
+                           "page":  2,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Please provide expenditure on computer software used for Bacs payment processing and Direct Debit collection. For financial years 2014/2015 and 2015/2016. 2014/15 £430 2015/16 £430",
+                           "page":  2,
+                           "yPt":  199.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "When does your current contract(s) with BACs payment and direct debit collection software expire? Renewed contract with bank in 2015 for 7 years",
+                           "page":  2,
+                           "yPt":  258.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Will this service(s) be tendered and if so where? At the appropriate time via Hull City Council (who completed the tender exercise)",
+                           "page":  2,
+                           "yPt":  297.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "What is the total value of your current BACS payment and Direct Debit collection software contract(s) and over what period? £430 per annum for 7 years",
+                           "page":  2,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "With whom does the organisation hold its primary bank account? Natwest",
+                           "page":  2,
+                           "yPt":  375.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Does the organisation, acting as a Bureau, provide Bacs processing on behalf on any other organisation? No",
+                           "page":  2,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "What payments types does the organisation use? (e.g Bacs (Direct Credit), Direct Debit, Faster Payments, etc.). BACS/CHAPS",
+                           "page":  2,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Who is the person responsible for BACS processing and Direct Debit collection software?",
+                           "page":  2,
+                           "yPt":  472.9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Name Martyn Ransom           ",
+                           "page":  2,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Position Finance Manager",
+                           "page":  2,
+                           "yPt":  519.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Telephone Number 01482 567176",
+                           "page":  2,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Email MRansom@humbersidefire.gov.uk",
+                           "page":  2,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  557.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  54,
+                           "text":  "These contact details should not be added to email or similar distribution lists.",
+                           "page":  2,
+                           "yPt":  582.75
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Should you want to use this information for commercial purposes, you will need to contact me again to request appropriate permission.",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  633.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  646.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  2,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  735.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -66,6 +66,8 @@ import { paragraphHasExplicitColumnBreak } from "./paragraph-tracked";
 import { paragraphBorderInsetPx } from "./style-block-css";
 import { resolveListParagraphIndent } from "./xml-parsing-extra";
 import { twipsToSignedPixels } from "./ooxml-helpers";
+import { paragraphAvailableTextWidthPx } from "./paragraph-geometry";
+import { paragraphLineCountWithinWidth } from "./line-height-wrap";
 
 // ---------------------------------------------------------------------------
 // Locally ported helpers (not yet available as standalone exports in helpers/)
@@ -99,106 +101,6 @@ function paragraphMaxFontSizePx(paragraph: ParagraphNode): number {
   });
 
   return Math.max(1, Math.round(maxFontSizePx));
-}
-
-function paragraphAvailableTextWidthPx(
-  paragraph: ParagraphNode,
-  availableWidthPx: number,
-  numberingDefinitions?: NumberingDefinitionSet
-): number {
-  const safeAvailableWidthPx = Math.max(24, Math.round(availableWidthPx));
-  const resolvedIndent = resolveListParagraphIndent(
-    paragraph,
-    numberingDefinitions
-  );
-  const leftIndentPx = Math.max(
-    0,
-    twipsToSignedPixels(resolvedIndent?.leftTwips) ?? 0
-  );
-  const rightIndentPx = Math.max(
-    0,
-    twipsToSignedPixels(paragraph.style?.indent?.rightTwips) ?? 0
-  );
-  const firstLineIndentPx = twipsToSignedPixels(resolvedIndent?.firstLineTwips);
-  const hangingIndentPx = twipsToSignedPixels(resolvedIndent?.hangingTwips);
-  const firstLineDeltaPx =
-    firstLineIndentPx ?? (hangingIndentPx ? -hangingIndentPx : 0);
-  const textIndentReductionPx =
-    Number.isFinite(firstLineDeltaPx) && (firstLineDeltaPx as number) > 0
-      ? (firstLineDeltaPx as number)
-      : 0;
-  const leftBorderInsetPx = paragraphBorderInsetPx(
-    paragraph.style?.borders?.left
-  );
-  const rightBorderInsetPx = paragraphBorderInsetPx(
-    paragraph.style?.borders?.right
-  );
-
-  return Math.max(
-    24,
-    Math.round(
-      safeAvailableWidthPx -
-        leftIndentPx -
-        rightIndentPx -
-        textIndentReductionPx -
-        leftBorderInsetPx -
-        rightBorderInsetPx
-    )
-  );
-}
-
-function estimateParagraphLineCountWithinWidth(
-  paragraph: ParagraphNode,
-  availableWidthPx?: number,
-  numberingDefinitions?: NumberingDefinitionSet
-): number {
-  const textContent = paragraph.children
-    .map((child) => {
-      if (child.type === "text") {
-        return child.text;
-      }
-      if (child.type === "form-field") {
-        return "____";
-      }
-      return "";
-    })
-    .join("");
-  if (!textContent) {
-    return 1;
-  }
-
-  if (
-    !Number.isFinite(availableWidthPx) ||
-    (availableWidthPx as number) <= 0
-  ) {
-    return Math.max(1, textContent.split(/\r?\n/).length);
-  }
-
-  const effectiveWidthPx = paragraphAvailableTextWidthPx(
-    paragraph,
-    availableWidthPx as number,
-    numberingDefinitions
-  );
-  const lineHeightPx = estimateParagraphLineHeightPx(paragraph);
-  const roughCharsPerLine = Math.max(
-    1,
-    Math.floor(effectiveWidthPx / Math.max(1, lineHeightPx * 0.55))
-  );
-  let lines = 1;
-  let lineCharCount = 0;
-  for (const char of textContent) {
-    if (char === "\n" || char === "\r") {
-      lines += 1;
-      lineCharCount = 0;
-      continue;
-    }
-    lineCharCount += 1;
-    if (lineCharCount > roughCharsPerLine) {
-      lines += 1;
-      lineCharCount = 1;
-    }
-  }
-  return Math.max(1, lines);
 }
 
 // ---------------------------------------------------------------------------
@@ -627,10 +529,11 @@ function resolveParagraphColumnRenderLineRange(
   const totalLineCount =
     pretextLayout && pretextLayout.lineCount > 0
       ? pretextLayout.lineCount
-      : estimateParagraphLineCountWithinWidth(
+      : paragraphLineCountWithinWidth(
           paragraph,
           availableWidthPx,
-          numberingDefinitions
+          numberingDefinitions,
+          layoutDefaults
         );
 
   return {

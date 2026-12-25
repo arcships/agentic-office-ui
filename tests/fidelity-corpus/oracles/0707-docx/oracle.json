@@ -1,0 +1,255 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0707-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:28:58Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0707-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0707-docx.docx",
+                   "sha256":  "32a92fd3e94ccdbad01835a0c0b38833535d9c0e95af3db1eafbf14ad7da6b00",
+                   "bytes":  14830
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  35,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72.05,
+                         "rightMarginPt":  76.7
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Freedom of Information - Humberside Fire and Rescue ",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "2020/24 - Additional payments to Principal Managers ",
+                           "page":  1,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to Additional payments to Principal Managers within Humberside Fire and Rescue Service. ",
+                           "page":  1,
+                           "yPt":  116.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "The request is: ",
+                           "page":  1,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Have any additional bonus payments been made to fire and rescue service principal managers in the financial year 1 April 2018 - 31 March 2019: ",
+                           "page":  1,
+                           "yPt":  178.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Please indicate the total amounts of additional bonus payments to fire and rescue service principal managers in the financial year 1 April 2018 - 31 March 2019: ",
+                           "page":  1,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "The response is:  ",
+                           "page":  1,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  8,
+                           "text":  "1. ",
+                           "page":  1,
+                           "yPt":  273
+                       },
+                       {
+                           "index":  9,
+                           "text":  "  ",
+                           "page":  1,
+                           "yPt":  297.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007Chief fire officer ",
+                           "page":  1,
+                           "yPt":  297.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007Other principal managers (apart from the chief fire officer) ",
+                           "page":  1,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007Additional bonus payments ",
+                           "page":  1,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007No ",
+                           "page":  1,
+                           "yPt":  326.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007No ",
+                           "page":  1,
+                           "yPt":  326.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007            2. ",
+                           "page":  1,
+                           "yPt":  363.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  349.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  349.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  349.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007   ",
+                           "page":  1,
+                           "yPt":  400.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007Chief fire officer ",
+                           "page":  1,
+                           "yPt":  400.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007Other principal managers (apart from the chief fire officer) ",
+                           "page":  1,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Additional bonus payments ",
+                           "page":  1,
+                           "yPt":  423.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007 None ",
+                           "page":  1,
+                           "yPt":  430.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007 None ",
+                           "page":  1,
+                           "yPt":  430.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  423.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007  ",
+                           "page":  1,
+                           "yPt":  451.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  473.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review. A request for an internal review should be made within 2 months of the date of this email. If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner. The address is: Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF. ",
+                           "page":  1,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "  ",
+                           "page":  1,
+                           "yPt":  561.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "  ",
+                           "page":  1,
+                           "yPt":  583.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  627.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

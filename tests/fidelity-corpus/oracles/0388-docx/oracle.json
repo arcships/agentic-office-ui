@@ -1,0 +1,1977 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0388-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:53Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0388-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0388-docx.docx",
+                   "sha256":  "9521c0babaa0befe496dcf99029acda7985ad26f20ddef1573310d22ecdfe126",
+                   "bytes":  210258
+               },
+    "oraclePdf":  null,
+    "pageCount":  9,
+    "paragraphCount":  322,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  36,
+                         "bottomMarginPt":  36,
+                         "leftMarginPt":  36,
+                         "rightMarginPt":  36
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  51.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  67.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Title:  \t\tNeeds \u0026 Redistribution Technical Working Group",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Paper:\tNR TWG 17-09 Discussion paper regarding the approach to Local Council Tax Support in the Fair Funding Review by the Special Interest Group of Municipal Authorities (SIGOMA)",
+                           "page":  1,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  175.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Date: \t\t16 November 2017",
+                           "page":  1,
+                           "yPt":  189
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Venue: \tSouthwark Council",
+                           "page":  1,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  246.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Background",
+                           "page":  1,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "As central funding diminishes Council Tax is becoming an increasingly important element of funding. This is true of every authority but the following chart may help to illustrate why the members we represent are concerned at the prospect of a trend in this direction without any balancing adjustment.",
+                           "page":  1,
+                           "yPt":  316.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  20,
+                           "text":  "This trend is projected to continue, with Council Tax at 2019-20 projected at £27,585 million, representing on average 61% of Spending Power and as much as 90% at individual authority level. ",
+                           "page":  1,
+                           "yPt":  558.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "The resource adjustment has been a historic and important feature of settlement formula and remains a feature of the baseline needs calculation within business rates retention, albeit the value of resource adjustment diminishes as settlement funding diminishes.",
+                           "page":  1,
+                           "yPt":  601.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  645.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "The value of the resource adjustment in 2013-14 to local authorities was £16.2 billion. ",
+                           "page":  1,
+                           "yPt":  660
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  674.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "£6.2 billion was within the headline £6,550 million Relative Resource (RR) adjustment “block”. Group members will be aware that “Needs” and “Central Share” allocations are inflated by the Relative Resource value. Authorities are allocated an increased Needs \u0026 Central share but have that allocation reduced by their share of RR value within net funding, coming back to DCLGs overall control total for formula. ",
+                           "page":  1,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  762
+                       },
+                       {
+                           "index":  28,
+                           "text":  "In addition, there was a similar adjustment of £10 billion within Central Share or “Basic Amount” (BA) block. The amount of BA allocated in 2013-14 of £9,987 million comprised a basic needs element of £21,414 and a basic resource element of £11,423\u0002, offsetting each other for a net allocation to each authority.",
+                           "page":  2,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The quantum of the resource adjustment was part of the Government-set control totals and, it will hopefully be clear from the above, did not impact on the overall funding total. If the total value of RR increased then either total needs block or total basic amount would also increase and vice-versa. The amounts of RR and BA were set by Ministers and not linked explicitly to values of band d tax or council tax requirement. The impact on authorities depended on whether their needs share proportions were higher or lower than their resource proportions.",
+                           "page":  2,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "In 2013-14 when the gross adjustment was £16.2 billion the total value of Council Tax\u0002 was £19.1 billion, the comparison for formula elements and Council Tax by region were:",
+                           "page":  2,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "2013-14 Formula and Council Tax by Region",
+                           "page":  2,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "\u0007Gross formula allocations adjustment\u0002",
+                           "page":  2,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "£m",
+                           "page":  2,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u0007Council Tax support grant  added to formula £m",
+                           "page":  2,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u0007Gross resource adjustment",
+                           "page":  2,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  40,
+                           "text":  "£m",
+                           "page":  2,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007Resource  ",
+                           "page":  2,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "/ Gross formula",
+                           "page":  2,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "%",
+                           "page":  2,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u0007Net",
+                           "page":  2,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Council",
+                           "page":  2,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Tax requirement",
+                           "page":  2,
+                           "yPt":  259.15
+                       },
+                       {
+                           "index":  47,
+                           "text":  "£ m",
+                           "page":  2,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u0007Resource ",
+                           "page":  2,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  49,
+                           "text":  "/ Council Tax",
+                           "page":  2,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "%",
+                           "page":  2,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007Shire districts",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u00072,083",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007168",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007-1,051",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u000750.4",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u00071,149",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u000791.5",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  287.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Shire Counties",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u00079,666",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007921",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007-6,020",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u000762.3",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u00077,797",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u000777.2",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u0007Inner London",
+                           "page":  2,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u00072,804",
+                           "page":  2,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007187",
+                           "page":  2,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007-1,079",
+                           "page":  2,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u000738.5",
+                           "page":  2,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007764",
+                           "page":  2,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007141.2",
+                           "page":  2,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007Outer London",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u00073,416",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007337",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007-1,673",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u000749.0",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u00071,759",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u000795.1",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u0007Unitary",
+                           "page":  2,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u00077,450",
+                           "page":  2,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u0007725",
+                           "page":  2,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u0007-3,504",
+                           "page":  2,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\u000747.0",
+                           "page":  2,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u00074,254",
+                           "page":  2,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u000782.3",
+                           "page":  2,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007Metropolitan Districts",
+                           "page":  2,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u00077,966",
+                           "page":  2,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u0007807",
+                           "page":  2,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007-2,860",
+                           "page":  2,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u000735.9",
+                           "page":  2,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u00073,363",
+                           "page":  2,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  98,
+                           "text":  "\u000785.0",
+                           "page":  2,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  347.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u0007Total £m_average %",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u000733,385",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\u00073,145",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007-16,187",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u000748.5",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u000719,086",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u000784.8",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  371.25
+                       },
+                       {
+                           "index":  109,
+                           "text":  "As might be expected, the ratio of resource adjustment relative to gross formula varies, and in a way that we might expect. If inner London and Met districts could be depicted as relatively high needs, they have the lower ratio of resource to needs adjustment with mets the lowest at 35.9%.",
+                           "page":  2,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  429.4
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Perhaps less intuitive is the % variation in Resource as a proportion of Council Tax income. Since the Resource Adjustment is based on fixed values multiplied partly by Council Tax base and partly by population, the ratio is higher for relatively low band D and lower for relatively high band D.  ",
+                           "page":  2,
+                           "yPt":  444
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "If all authorities had the same level of band D tax we would expect the proportions to be more similar. In fact there is a significant variation in the values of Band D set by authorities. This variation has been consistent over the last 5 years. The next table shows a box plot of the regional variations at 2017 which are similar to those at 2011. ",
+                           "page":  2,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Box plot – Average Band D Council Tax 2017",
+                           "page":  2,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  116,
+                           "text":  "/ ",
+                           "page":  3,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Whilst the explanations or narrative that might accompany this graph may vary, we suggest to the group that the mechanism of adjusting resource based on expected or nominal Council Tax values is something the new mechanism should recognise so long as Council Tax continues in its current form and without a revaluation.",
+                           "page":  3,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  120,
+                           "text":  "Our final point in this section is to show how the mechanism has been impacted by a combination of the settlement funding mechanism, and changes in Council Tax since 2013. As we have already mentioned, the value of the resource adjustment (and all other blocks within formula) has fallen as the total of settlement funding has fallen. The method by which this has been done, cutting RSG in proportion to baseline funding, means that the ratio of Resource to gross formula has stayed about the same\u0002. The ratio of Resource adjustment to Council Tax has, however, dramatically reduced from an average of 84.8% to an average of 42.2% as the following table shows",
+                           "page":  3,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  123,
+                           "text":  "2017-18 Formula and Council Tax by Region",
+                           "page":  3,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u0007Gross formula allocations adjustment\u0002",
+                           "page":  3,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  126,
+                           "text":  "£m",
+                           "page":  3,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  127,
+                           "text":  "\u0007Council Tax support grant in formula £m",
+                           "page":  3,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  128,
+                           "text":  "\u0007Gross resource adjustment",
+                           "page":  3,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  129,
+                           "text":  "£m",
+                           "page":  3,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\u0007Resource  ",
+                           "page":  3,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  131,
+                           "text":  "/ gross formula",
+                           "page":  3,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  132,
+                           "text":  "%",
+                           "page":  3,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  133,
+                           "text":  "\u0007Net",
+                           "page":  3,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Council",
+                           "page":  3,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  135,
+                           "text":  "Tax",
+                           "page":  3,
+                           "yPt":  450
+                       },
+                       {
+                           "index":  136,
+                           "text":  "£ m",
+                           "page":  3,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007Resource ",
+                           "page":  3,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  138,
+                           "text":  "/ Council Tax",
+                           "page":  3,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  139,
+                           "text":  "%",
+                           "page":  3,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Shire districts",
+                           "page":  3,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "\u00071,083",
+                           "page":  3,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  143,
+                           "text":  "\u000787",
+                           "page":  3,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\u0007-539",
+                           "page":  3,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  145,
+                           "text":  "\u000749.8",
+                           "page":  3,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "\u00071,350",
+                           "page":  3,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u000739.9",
+                           "page":  3,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u0007Shire Counties",
+                           "page":  3,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u00075,450",
+                           "page":  3,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u0007520",
+                           "page":  3,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u0007-3,369",
+                           "page":  3,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u000761.8",
+                           "page":  3,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u00078,959",
+                           "page":  3,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u000737.6",
+                           "page":  3,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  157,
+                           "text":  "\u0007Inner London",
+                           "page":  3,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u00071,771",
+                           "page":  3,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u0007118",
+                           "page":  3,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  160,
+                           "text":  "\u0007-680",
+                           "page":  3,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  161,
+                           "text":  "\u000738.4",
+                           "page":  3,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "\u0007930",
+                           "page":  3,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  163,
+                           "text":  "\u000773.1",
+                           "page":  3,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  165,
+                           "text":  "\u0007Outer London",
+                           "page":  3,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u00072,043",
+                           "page":  3,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u0007202",
+                           "page":  3,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\u0007-990",
+                           "page":  3,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  169,
+                           "text":  "\u000748.5",
+                           "page":  3,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  170,
+                           "text":  "\u00072,065",
+                           "page":  3,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "\u000747.9",
+                           "page":  3,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  173,
+                           "text":  "\u0007Unitary",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  174,
+                           "text":  "\u00074,386",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  175,
+                           "text":  "\u0007428",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u0007-2,035",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  177,
+                           "text":  "\u000746.4",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  178,
+                           "text":  "\u00074,975",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  179,
+                           "text":  "\u000740.9",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u0007Metropolitan Districts",
+                           "page":  3,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  182,
+                           "text":  "\u00074,906",
+                           "page":  3,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  183,
+                           "text":  "\u0007497",
+                           "page":  3,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  184,
+                           "text":  "\u0007-1,751",
+                           "page":  3,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\u000735.7",
+                           "page":  3,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  186,
+                           "text":  "\u00073,932",
+                           "page":  3,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  187,
+                           "text":  "\u000744.5",
+                           "page":  3,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  535.9
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u0007Total £m_average %",
+                           "page":  3,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  190,
+                           "text":  "\u000719,639",
+                           "page":  3,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\u00071,852",
+                           "page":  3,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  192,
+                           "text":  "\u00079,364",
+                           "page":  3,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  193,
+                           "text":  "\u000747.7",
+                           "page":  3,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  194,
+                           "text":  "\u000722,211",
+                           "page":  3,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u000742.2",
+                           "page":  3,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  197,
+                           "text":  "\u0007G:\\Sigoma\\Working and Steering Groups (External)\\Working Groups\\RatesRetention\\New groups 2016\\[Needs_resource_counciltax_paper for officersTempv.xlsx]CTRperTaxbase",
+                           "page":  3,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  198,
+                           "text":  "We suggest the group should identify and explain this issue to steering group and ministers and possibly identify a range of Resource Adjustment Values that more closely reflects the relationship to Council Tax established in 2013 ",
+                           "page":  3,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  611.25
+                       },
+                       {
+                           "index":  200,
+                           "text":  "A more detailed authority level illustration of the resource adjustment calculations for a Met district and a shire area are attached as Appendix A.",
+                           "page":  3,
+                           "yPt":  625.9
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  654.75
+                       },
+                       {
+                           "index":  202,
+                           "text":  "Is the current methodology fit for purpose? ",
+                           "page":  3,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  203,
+                           "text":  "We suggest that there is nothing fundamentally wrong with the apportionment basis but that the resource equalisation value needs to be lifted to reflect a consistent proportion of Council Tax income and hence increase Needs values.",
+                           "page":  3,
+                           "yPt":  684
+                       },
+                       {
+                           "index":  204,
+                           "text":  "How could the current methodology be improved?",
+                           "page":  4,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  205,
+                           "text":  "We suggest that DCLG could model and share the impact of varying the extent to which Resource adjustment is used to increase Needs and Basic Amount.",
+                           "page":  4,
+                           "yPt":  50.65
+                       },
+                       {
+                           "index":  206,
+                           "text":  "What value should the resource adjustment be set at? ",
+                           "page":  4,
+                           "yPt":  79.5
+                       },
+                       {
+                           "index":  207,
+                           "text":  "We suggest that the resource adjustment should be fixed relative to the size of total Council tax income (but apportioned by tax base)",
+                           "page":  4,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  208,
+                           "text":  "If the move to a simpler formula results in the removal of tier level aggregations, how should a needs basis be adapted?",
+                           "page":  4,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  209,
+                           "text":  "The tier level method could still be used to allocate basic funding but tier level resource adjustments need not be aggregated together",
+                           "page":  4,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  181.5
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  199.9
+                       },
+                       {
+                           "index":  212,
+                           "text":  "Reliefs and Support",
+                           "page":  4,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  237
+                       },
+                       {
+                           "index":  214,
+                           "text":  "Up to 2013, councils were reimbursed for the amount of Council Tax they had foregone under Council Tax Benefit rules.  This reimbursement was treated as Council Tax income by authorities and amounted to an overall total of around £3,660 million in 2012-13.",
+                           "page":  4,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  216,
+                           "text":  "With the introduction of business rate retention in 2013-14 came the withdrawal of Council Tax Benefit. From this date authorities carried the responsibility for “Council Tax Support” (CTS), a locally devised scheme (within certain national parameters) to reduce Council Tax bills for low income residents. ",
+                           "page":  4,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  218,
+                           "text":  "This was initially financed by a £3,295 million Government grant, representing 90% of the projected 2013 benefit cost. The grant was, however, rolled into formula grant in 2013-14 and each authority has thus suffered a reduction in Council Tax Support Grant each year in proportion to its reduction in Settlement Funding. Our last estimate of the value of CTS within settlement at 2017-18 (taking into account the inflationary increase in rates and the Government’s reductions in RSG) was £1,962 million, 60% of the 2013-14 rolled-in value. By 2019-20 our estimate of the value of CTS grant is £1,736 million, 53% of its 2013-14 rolled in value.",
+                           "page":  4,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  469.9
+                       },
+                       {
+                           "index":  220,
+                           "text":  "It has been argued that some of the recent historic growth in Tax base (used by DCLG to project future growth) is in fact a consequence of some councils reducing their Council Tax support",
+                           "page":  4,
+                           "yPt":  484.15
+                       },
+                       {
+                           "index":  221,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  222,
+                           "text":  "The proportions of CTS as a % of overall funding varies from one authority to another, as the proportions of dependent households vary. Again, there is a marked variation across the deprivation deciles with the least deprived authorities tending to have the lowest proportionate cost of CTS, as is shown in the following chart. SIGOMA authorities are highlighted by a red dash.",
+                           "page":  4,
+                           "yPt":  528
+                       },
+                       {
+                           "index":  223,
+                           "text":  "/",
+                           "page":  4,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  224,
+                           "text":  "On the demand side, authorities have apparently been unable to match reductions in the grant with reductions in benefit. Latest Revenue estimate data for 2017-18 suggests that Council Tax Support is estimated to have cost a total £3,300-£3,400\u0002 million, of which pensioners alone would be £1,500 million. ",
+                           "page":  4,
+                           "yPt":  750.4
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  65.25
+                       },
+                       {
+                           "index":  226,
+                           "text":  "The chart below shows the reported change in Council Tax Support between the 2013-14 DCLG estimate and 2017-18 Revenue Estimate. For about 183 of the 353 billing authorities the cost of Council Tax support has increased by comparison to the 2013 grant value. Across all deprivation deciles the percentage change varies between, on average, cuts of 20% and increases of 30%. No authority achieved a cut of 40% to match the reduction in grant within Settlement.",
+                           "page":  5,
+                           "yPt":  79.5
+                       },
+                       {
+                           "index":  227,
+                           "text":  "/",
+                           "page":  5,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  228,
+                           "text":  "The outlier in 5th most deprived is Breckland District.",
+                           "page":  5,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  229,
+                           "text":  "G:\\Sigoma\\Working and Steering Groups (External)\\Working Groups\\RatesRetention\\New groups 2016\\[Needs_resource_counciltax_paper for officersTempv.xlsx]CT support",
+                           "page":  5,
+                           "yPt":  330.75
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  339
+                       },
+                       {
+                           "index":  231,
+                           "text":  "One of the key requirements of local support schemes is the protection of Pensioners. This means that although support can theoretically be reduced to zero for working age claimants, pension age taxpayers must be given the same support as they would have received under benefit rules. The reducing value of benefit within Settlement means that the total value could soon be adequate only to finance the total payable to pensioners.",
+                           "page":  5,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  233,
+                           "text":  "Would group members support identification of a new baseline of Council Tax support within 2020 settlement based on other objective benefit claimant data (say un-employed working age and benefit claimants of retirement age) multiplied by a national centrally set amount per claimant? This could then be re-established as a rolled in grant within funding or amended at full value within the Resource Adjustment.",
+                           "page":  5,
+                           "yPt":  440.65
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  235,
+                           "text":  "Settlement 2015 - further recognition of Council Tax Income",
+                           "page":  5,
+                           "yPt":  528
+                       },
+                       {
+                           "index":  236,
+                           "text":  "In recognition of the falling value of the Resource Adjustment, the 2015, 4 year Settlement incorporated Council Tax into the calculation of Revenue Support Grant for 2016-17 onwards, something not previously done.  ",
+                           "page":  5,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  590.25
+                       },
+                       {
+                           "index":  238,
+                           "text":  "An illustration of the method, using the same two authority types, is attached in appendix B. In simple terms the calculation of reductions at authority level are made by applying tier % reductions to Settlement Funding value plus 2015-16 Council Tax Base rather than to Settlement Funding alone. The % reductions at tier level are still determined centrally by DCLG and so may not necessarily yield reductions that all would consider “fair” in future years.",
+                           "page":  5,
+                           "yPt":  604.5
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  677.25
+                       },
+                       {
+                           "index":  240,
+                           "text":  "This change in methodology resulted in some very different RSG allocations and in some authorities having a negative RSG determination (not possible under the previous methodology) Negative RSG increases in size over the four year settlement and was in total: 2017-18 £2.27m, 2018-19 £22.82m, 2019-20 £152.88m.",
+                           "page":  5,
+                           "yPt":  691.9
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  65.25
+                       },
+                       {
+                           "index":  242,
+                           "text":  "Following the 2015 settlement consultation, the 15 authorities with a negative RSG allocation in 2017-18 had their RSG reduced to nil rather than a negative allocation and DCLG created a transition grant of £150 million in 2016-17 and 2017-18 for 219, mainly district authorities, with the worst RSG impacts.",
+                           "page":  6,
+                           "yPt":  79.5
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  244,
+                           "text":  "Should the new method of calculating RSG reduction continue beyond 2019-20?",
+                           "page":  6,
+                           "yPt":  138
+                       },
+                       {
+                           "index":  245,
+                           "text":  "Setting cuts relative to overall CT requirement takes no account of the varying band D levels set by authorities, as referred to above. If this method continues it would be better to set cuts by reference to an imputed CT requirement, that is by a “standard” CT amount, multiplied by tax base rather than on Council Tax requirement.",
+                           "page":  6,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  247,
+                           "text":  "Subject to the above we are supportive of applying cuts at a level that takes into account the whole of resources available to authorities and would be interested in the views of other members.",
+                           "page":  6,
+                           "yPt":  225
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  249,
+                           "text":  "Council Tax Linked to Adult Social Care",
+                           "page":  6,
+                           "yPt":  268.9
+                       },
+                       {
+                           "index":  250,
+                           "text":  "Since 2016-17, councils with responsibility for adult social services have had a “flexibility” to raise Council Tax by a further 2% above the 2% general referendum cap\u0002. At the same time DCLG have introduced an additional Better Care fund for adult social care authorities, further enhanced for early years in the 2017 Budget. The amounts of grant and estimated additional Council Tax through the flexibility are:",
+                           "page":  6,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  252,
+                           "text":  "\u00072017-18",
+                           "page":  6,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  253,
+                           "text":  "£m",
+                           "page":  6,
+                           "yPt":  382.15
+                       },
+                       {
+                           "index":  254,
+                           "text":  "\u00072018-19",
+                           "page":  6,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  255,
+                           "text":  "£m",
+                           "page":  6,
+                           "yPt":  382.15
+                       },
+                       {
+                           "index":  256,
+                           "text":  "\u00072019-20",
+                           "page":  6,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  257,
+                           "text":  "£m",
+                           "page":  6,
+                           "yPt":  382.15
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  259,
+                           "text":  "\u0007Additional Better Care Grant",
+                           "page":  6,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  260,
+                           "text":  "\u00071,115.0",
+                           "page":  6,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  261,
+                           "text":  "\u00071,499.0",
+                           "page":  6,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  262,
+                           "text":  "\u00071,837.0",
+                           "page":  6,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  264,
+                           "text":  "\u0007Potential Council Tax raised through ASC flexibility",
+                           "page":  6,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  265,
+                           "text":  "\u0007814.2",
+                           "page":  6,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  266,
+                           "text":  "\u00071,289.6",
+                           "page":  6,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  267,
+                           "text":  "\u00071,811.5",
+                           "page":  6,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  418.15
+                       },
+                       {
+                           "index":  270,
+                           "text":  "The amount of Council Tax that could be raised through Adult Social Care flexibility will vary depending upon the size of an authority’s Council Tax base and will bear no relationship to the cost of care. The additional Better Care funding allocations do, however, take into account the amount of funding that each authority could raise through the flexibility, so that the two funding streams combined should add to a distribution based on social care deprivation.",
+                           "page":  6,
+                           "yPt":  432.4
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  505.15
+                       },
+                       {
+                           "index":  272,
+                           "text":  "Should the social care Council Tax flexibility be combined into an overall cap (assuming a cap must remain)? In which case, should adult social care funding be rolled into settlement? Or,",
+                           "page":  6,
+                           "yPt":  519.75
+                       },
+                       {
+                           "index":  273,
+                           "text":  "Should the social care Council Tax flexibility and Additional Better Care fund be ignored for Fair funding purposes, as long the Additional Better Care fund remains in force at the 2019-20 value.",
+                           "page":  6,
+                           "yPt":  549
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  275,
+                           "text":  "Again, using CT requirement tends to favour authorities who are setting comparatively low band D. We suggest that an imputed level of Council Tax should be used to adjust Social care funding and that there should be regular updates to this figure.",
+                           "page":  6,
+                           "yPt":  592.5
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  636
+                       },
+                       {
+                           "index":  277,
+                           "text":  "On balance and subject to the above comment, our members support the principle of a social care precept so long as Additional Better Care Grant and its interaction with ASC precept continues.",
+                           "page":  6,
+                           "yPt":  650.65
+                       },
+                       {
+                           "index":  278,
+                           "text":  "\f",
+                           "page":  6,
+                           "yPt":  679.9
+                       },
+                       {
+                           "index":  279,
+                           "text":  "APPENDIX A",
+                           "page":  7,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  280,
+                           "text":  "Resource adjustment in Settlement Funding Formula at 2013-14",
+                           "page":  7,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  281,
+                           "text":  "The tables illustrate calculations for a single tier metropolitan authority, Sheffield, and a combination of upper and lower tier authorities making up Dorset County. In both cases the calculations are carried out at tier level but will roll up into one adjustment for the single tier authority. ",
+                           "page":  7,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  116.65
+                       },
+                       {
+                           "index":  283,
+                           "text":  "In our examples it can be seen that Sheffield loses less Resource Equalisation amount (£22.9 million v £78.0 million) due to a lower tax base than Dorset whilst losing more in Basic Amount Resource (£103.2 million v £76.9 million) due to a higher population (though it should be remembered that the population ratio works to Sheffield’s advantage in the Needs part of the Basic Amount calculation). In summary the two adjustments are:",
+                           "page":  7,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  285,
+                           "text":  "Resource Equalisation",
+                           "page":  7,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  286,
+                           "text":  "The table illustrates that the main local variable is the Council Tax Base value, weighted by the authority tier proportions set by DCLG, though the allocation is also affected by the lowest baseline resource allocation:",
+                           "page":  7,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  287,
+                           "text":  "Summary of Resource Equalisation Adjustment 2013-14. Illustration at authority level",
+                           "page":  7,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  288,
+                           "text":  "/",
+                           "page":  7,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  289,
+                           "text":  "Basic amount deduction is the product of population and lowest per head tier value",
+                           "page":  7,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  291,
+                           "text":  "Basic Amount Resource Adjustment",
+                           "page":  7,
+                           "yPt":  471.75
+                       },
+                       {
+                           "index":  292,
+                           "text":  "The table illustrates that the main variable affecting the relative allocations is the local population",
+                           "page":  7,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  293,
+                           "text":  "Summary of Basic Amount resource adjustment 2013-14. Illustration at authority level",
+                           "page":  7,
+                           "yPt":  501
+                       },
+                       {
+                           "index":  294,
+                           "text":  "/",
+                           "page":  7,
+                           "yPt":  515.65
+                       },
+                       {
+                           "index":  295,
+                           "text":  "G:\\Sigoma\\Working and Steering Groups (External)\\Working Groups\\RatesRetention\\New groups 2016\\[Needs_resource_counciltax_paper for officersTempv.xlsx]ResourceAdjustment",
+                           "page":  7,
+                           "yPt":  687.4
+                       },
+                       {
+                           "index":  296,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  695.65
+                       },
+                       {
+                           "index":  297,
+                           "text":  "A more detailed analysis of the two data sets follows ",
+                           "page":  7,
+                           "yPt":  709.9
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  724.5
+                       },
+                       {
+                           "index":  299,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  739.15
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  753.75
+                       },
+                       {
+                           "index":  301,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  302,
+                           "text":  "Note the tier share percentages set by Government. DCLG will wish to alter these proportions if a similar model is used which may in turn lead them to reconsider the overall value of the resource adjustment.  As Settlement Funding falls so does the value of the Resource adjustment within it. ",
+                           "page":  8,
+                           "yPt":  50.65
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  304,
+                           "text":  "/",
+                           "page":  8,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  531
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  549.75
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  586.5
+                       },
+                       {
+                           "index":  310,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  623.65
+                       },
+                       {
+                           "index":  312,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  313,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  660.75
+                       },
+                       {
+                           "index":  314,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  315,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  697.9
+                       },
+                       {
+                           "index":  316,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  716.25
+                       },
+                       {
+                           "index":  317,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  734.65
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  753.4
+                       },
+                       {
+                           "index":  319,
+                           "text":  "Appendix B",
+                           "page":  9,
+                           "yPt":  36
+                       },
+                       {
+                           "index":  320,
+                           "text":  "Council Tax adjusted within Revenue Support Grant cuts",
+                           "page":  9,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  321,
+                           "text":  "Illustration of Mechanism",
+                           "page":  9,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  322,
+                           "text":  "/",
+                           "page":  9,
+                           "yPt":  91.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

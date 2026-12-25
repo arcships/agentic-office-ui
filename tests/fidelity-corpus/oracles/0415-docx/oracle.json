@@ -1,0 +1,381 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0415-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:08Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0415-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0415-docx.docx",
+                   "sha256":  "eaf695f1e839473dff7a3716e481d996b8283e9fbe4fa3c2707fa8562cce4d68",
+                   "bytes":  62760
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  56,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  79.2,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Economics Internship applications 2016: FAQs",
+                           "page":  1,
+                           "yPt":  50.25
+                       },
+                       {
+                           "index":  2,
+                           "text":  "The following questions provide some more detail on the CMA, the internship post and the application process. If you have further questions which aren’t answered here, please contact recruitment@cma.gsi.gov.uk.",
+                           "page":  1,
+                           "yPt":  84.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "How many posts are available?",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "A total of six posts will be available for the Economics Internship programme.",
+                           "page":  1,
+                           "yPt":  180.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Where will I be working?",
+                           "page":  1,
+                           "yPt":  212.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "All six posts will be based in our offices at:",
+                           "page":  1,
+                           "yPt":  241.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Victoria House",
+                           "page":  1,
+                           "yPt":  267
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Southampton Row",
+                           "page":  1,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "London",
+                           "page":  1,
+                           "yPt":  294.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "WC1B 4AD",
+                           "page":  1,
+                           "yPt":  308.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Does the CMA provide accommodation?",
+                           "page":  1,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Unfortunately we are unable to provide or facilitate finding accommodation.",
+                           "page":  1,
+                           "yPt":  368.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "I have a mixed undergraduate degree, can I apply?",
+                           "page":  1,
+                           "yPt":  400.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Yes. You can apply so long as economics makes up at least 50 per cent of your degree.",
+                           "page":  1,
+                           "yPt":  429
+                       },
+                       {
+                           "index":  15,
+                           "text":  "I am studying in the UK/EU but I am a non EEA citizen, can I apply?",
+                           "page":  1,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "This is a Non Reserved post and is therefore open to UK, British Commonwealth and European Economic Area (EEA) Nationals and certain non EEA members. For more information see https://www.gov.uk/government/publications/nationality-rules. ",
+                           "page":  1,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Will I receive a salary? How much do I get paid?",
+                           "page":  1,
+                           "yPt":  548.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "The CMA only offers paid internships. The Economics Intern position is graded at Administrative Officer and the corresponding salary is £19,796 pro rata.",
+                           "page":  1,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "How long will I work each day?",
+                           "page":  1,
+                           "yPt":  622.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "You will be contracted to work 37 hours a week for a standard 5 day working week.",
+                           "page":  1,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "What is the length of the programme?",
+                           "page":  1,
+                           "yPt":  683.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Interns may be able to choose between a fixed term contract of three months and a fixed term contract of six months.",
+                           "page":  1,
+                           "yPt":  711.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Will I get any time off?",
+                           "page":  2,
+                           "yPt":  50.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Yes, although the exact amount will depend upon the length of your internship. AO posts are entitled to 25 days paid leave pro-rated (not including public holidays).",
+                           "page":  2,
+                           "yPt":  79.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "When will I start?",
+                           "page":  2,
+                           "yPt":  124.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "We anticipate that successful candidates will start work in Early July. There may be some flexibility around starting dates depending upon individual circumstances.",
+                           "page":  2,
+                           "yPt":  153
+                       },
+                       {
+                           "index":  27,
+                           "text":  "What will I be doing?",
+                           "page":  2,
+                           "yPt":  198.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Due to the fast-moving mix of cases at the CMA, it is not possible to outline definitively upfront the projects you will be working on. However in general, economists at the CMA are responsible for:",
+                           "page":  2,
+                           "yPt":  227.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Undertaking research and conducting analysis.",
+                           "page":  2,
+                           "yPt":  280.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Providing economic advice and support to project/case teams, including non-economists.",
+                           "page":  2,
+                           "yPt":  310.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Working as a constructive and supportive member of project/case teams.",
+                           "page":  2,
+                           "yPt":  355.9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Demonstrating the CMA’s values of ambition, excellence, commitment, fairness and teamwork.",
+                           "page":  2,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Delivering clear, concise and accurate material in plain English.",
+                           "page":  2,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Contributing to the timely delivery of high quality outputs, including its analytical rigour and content.",
+                           "page":  2,
+                           "yPt":  460.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Your internship will involve supporting senior economists on live cases or real-time evaluations, and to lead on discrete but manageable sections of analysis. This may involve data work, reviewing documents, liaising with stakeholders or consulting the literature. ",
+                           "page":  2,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  561.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "The role profile has some further details on what interns may do in the different directorates of the CMA.",
+                           "page":  2,
+                           "yPt":  575.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Do you operate a training programme for interns?",
+                           "page":  2,
+                           "yPt":  621
+                       },
+                       {
+                           "index":  39,
+                           "text":  "The CMA holds a number of regular seminars and training sessions which interns are strongly encouraged to attend. For example, the CMA hosts a regular seminar series with external speakers and there is a monthly internal economist meeting. ",
+                           "page":  2,
+                           "yPt":  649.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  691.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Additional training sessions with a focus on economic techniques used by competition authorities, may be scheduled where capacity permits. In addition, there will be social outings such as lunches, as well as chances to network with senior economists. ",
+                           "page":  2,
+                           "yPt":  705
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Who will be my manager?",
+                           "page":  3,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "You will be line managed by either an Assistant Economist or an Economic Advisor, although you may have various work managers depending on which projects you work on.",
+                           "page":  3,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  44,
+                           "text":  "How will you assess the essay question from written applications?",
+                           "page":  3,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "We are looking for candidates who can structure their response to make their answer clear and concise. We are also looking to test your knowledge of economic theory and your ability to apply this knowledge to real life situations.",
+                           "page":  3,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  46,
+                           "text":  "How will you assess the competency questions from written applications?",
+                           "page":  3,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "All answers to competency questions should be written with reference to the Civil Service guidance. Please focus your answers on specific examples of occasions when you have demonstrated the relevant competencies.",
+                           "page":  3,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Where and when will you be holding interviews?",
+                           "page":  3,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  49,
+                           "text":  "For candidates who pass the written application sift and those on the guaranteed interview scheme, we envisage that interviews will be held in early to mid April. You will be able to choose a date for your interview on the online system. Interviews will be held at our offices at Victoria House (near Holborn, Tottenham Court Road and Russell Square tube stations) in London. ",
+                           "page":  3,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "How long will the interview last?",
+                           "page":  3,
+                           "yPt":  506.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Interviews will last for around 45 minutes.",
+                           "page":  3,
+                           "yPt":  534.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "What will the interview test?",
+                           "page":  3,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Interview questions will focus on two areas:",
+                           "page":  3,
+                           "yPt":  595.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Economic knowledge – a series of questions will seek to test your knowledge of core economic concepts and their ability to apply that knowledge to practical scenarios.",
+                           "page":  3,
+                           "yPt":  621
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Competency based questions – a series of questions will assess your ability to meet the core competencies of the internship role. These competencies are: making effective decisions, leading and communicating, delivering at pace and, collaborating and partnering. More information about these competencies can be found on the Civil Service Jobs website (https://www.gov.uk/government/publications/civil-service-competency-framework)",
+                           "page":  3,
+                           "yPt":  682.9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  112.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

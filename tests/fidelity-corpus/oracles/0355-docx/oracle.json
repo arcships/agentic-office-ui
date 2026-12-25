@@ -1,0 +1,3285 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0355-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:56Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0355-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0355-docx.docx",
+                   "sha256":  "9d50c068dc207f479008b06ab495275578b15757cd287e1173ccab9240f0d0a9",
+                   "bytes":  34088
+               },
+    "oraclePdf":  null,
+    "pageCount":  6,
+    "paragraphCount":  540,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  28.35,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  63.7
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  28.5
+                       },
+                       {
+                           "index":  2,
+                           "text":  "NETWORK \u0026 TRAFFIC MANAGEMENT",
+                           "page":  1,
+                           "yPt":  39.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Section 50 Licence Application for placing NEW or repairing EXISTING APPARATUS in the Highway, Section 50, New Roads \u0026 Street Works Act 1991",
+                           "page":  1,
+                           "yPt":  55.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  83.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Gloucestershire County Council Reference Number :",
+                           "page":  1,
+                           "yPt":  95.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  " (for GCC use only)",
+                           "page":  1,
+                           "yPt":  107.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  95.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  107.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  95.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007Network \u0026Traffic Management, Gloucestershire County Council, 6th Floor Block 5 West,",
+                           "page":  1,
+                           "yPt":  119.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Shire Hall, Gloucester, GL1 2TH",
+                           "page":  1,
+                           "yPt":  132.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "SECTION 1 - Owner of Apparatus",
+                           "page":  1,
+                           "yPt":  157.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  157.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Private ownership",
+                           "page":  1,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007Surname:",
+                           "page":  1,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007Forenames (in full):",
+                           "page":  1,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007Address:",
+                           "page":  1,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  240.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007Postcode",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u0007Telephone:",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\u0007Mobile:",
+                           "page":  1,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u0007Email: ",
+                           "page":  1,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Company or organisation ownership",
+                           "page":  1,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u0007Company/Organisation Name:",
+                           "page":  1,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007Registered Company/Organisation address:",
+                           "page":  1,
+                           "yPt":  381.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  381.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u0007Company Registration no.",
+                           "page":  1,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007Postcode:",
+                           "page":  1,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u0007Telephone:",
+                           "page":  1,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007Mobile:",
+                           "page":  1,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007Email: ",
+                           "page":  1,
+                           "yPt":  475.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  475.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007Company address for correspondence",
+                           "page":  1,
+                           "yPt":  496.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "(if different from above)",
+                           "page":  1,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  496.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007Q1: Will a company seal be affixed to the Section 50 licence?",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Yes",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  554.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007No",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u0007If No please refer to Q2 and Q3 as the Section 50 licence will need to be signed by individuals authorised to sign on behalf of the company/organisation.",
+                           "page":  1,
+                           "yPt":  569.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  569.25
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Q2: Name of the company Director/Chairperson/Other (please state title)",
+                           "page":  1,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007Q3: Name of company Secretary/Director/Vice Chairperson/ Other (please state title)",
+                           "page":  1,
+                           "yPt":  647.65
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  647.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  691.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  714.75
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  726
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  737.65
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  749.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "SECTION 2 - Precise Location of Proposed Works",
+                           "page":  2,
+                           "yPt":  29.25
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  29.25
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007Site plan to be submitted with form",
+                           "page":  2,
+                           "yPt":  45.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  45.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u0007Property Name / No :",
+                           "page":  2,
+                           "yPt":  60
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  73.9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  60
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u0007 Road/Street :",
+                           "page":  2,
+                           "yPt":  60
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  60
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  60
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007District/Parish/Ward :",
+                           "page":  2,
+                           "yPt":  88.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  88.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007City/Town/Village :",
+                           "page":  2,
+                           "yPt":  88.15
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  102
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  88.15
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  88.15
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u0007Postcode: ",
+                           "page":  2,
+                           "yPt":  116.25
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  116.25
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  116.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  116.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  135.4
+                       },
+                       {
+                           "index":  101,
+                           "text":  "SECTION 3 - Details of Company and Persons Conducting the Works",
+                           "page":  2,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Photocopies of card ID should also be provided when submitting the application",
+                           "page":  2,
+                           "yPt":  170.65
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  170.65
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u0007Company Name:",
+                           "page":  2,
+                           "yPt":  191.65
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  191.65
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u0007Company Address:",
+                           "page":  2,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  110,
+                           "text":  "\u0007Postcode",
+                           "page":  2,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u0007Telephone:",
+                           "page":  2,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u0007Mobile:",
+                           "page":  2,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  268.15
+                       },
+                       {
+                           "index":  118,
+                           "text":  "\u0007Email: ",
+                           "page":  2,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007Supervisors Name :",
+                           "page":  2,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  122,
+                           "text":  "\u0007Accreditation No :",
+                           "page":  2,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u0007Operatives Name :",
+                           "page":  2,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  127,
+                           "text":  "\u0007Accreditation No :",
+                           "page":  2,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\u0007Operatives Name :",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u0007Accreditation No :",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  387.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  399
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  138,
+                           "text":  "SECTION 4 - Insurance",
+                           "page":  2,
+                           "yPt":  422.65
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  422.65
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u0007Public Liability Insurance of a minimum of £5 million must be provided up to completion of the permanent reinstatement.  ",
+                           "page":  2,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  141,
+                           "text":  "We may also require Public Liability Insurance cover up to £10million dependant on location, the nature of the work, and apparatus affected",
+                           "page":  2,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  142,
+                           "text":  "Proof of insurance must be submitted with this form",
+                           "page":  2,
+                           "yPt":  496.15
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  510.4
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  145,
+                           "text":  "\u0007Company Name:",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007Company Address:",
+                           "page":  2,
+                           "yPt":  551.25
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  551.25
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u0007Postcode",
+                           "page":  2,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u0007Telephone:",
+                           "page":  2,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u0007Policy No:",
+                           "page":  2,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u0007Expiry Date:",
+                           "page":  2,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  645.4
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  657
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  668.25
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  679.9
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  691.5
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  702.75
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  714.4
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  726
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  737.25
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  748.9
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  28.5
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  39.75
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  51.4
+                       },
+                       {
+                           "index":  171,
+                           "text":  "SECTION 5 - Type of Works (Discuss with Contractor)",
+                           "page":  3,
+                           "yPt":  63.4
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  63.4
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u0007Reason for works (eg storm drainage for renovated property):",
+                           "page":  3,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  121.9
+                       },
+                       {
+                           "index":  178,
+                           "text":  "Including if works are to existing apparatus",
+                           "page":  3,
+                           "yPt":  135.4
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  108
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  163.9
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  163.9
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  163.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\u0007Type of apparatus (eg pipe/cable/duct): ",
+                           "page":  3,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  186,
+                           "text":  "\u0007Pipe",
+                           "page":  3,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u0007Cable",
+                           "page":  3,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  190,
+                           "text":  "\u0007Duct",
+                           "page":  3,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  196,
+                           "text":  "\u0007Other (please specify)",
+                           "page":  3,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  201,
+                           "text":  "\u0007Diameter of apparatus ",
+                           "page":  3,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  203,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007Specific cables (if electrical)",
+                           "page":  3,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  208,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  214,
+                           "text":  "\u0007The materials of the apparatus being installed",
+                           "page":  3,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  336
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u0007Estimated length of excavation:",
+                           "page":  3,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  221,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u0007m",
+                           "page":  3,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  226,
+                           "text":  "\u0007Average depth of excavation:",
+                           "page":  3,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  227,
+                           "text":  "\u0007Up to 1.5m",
+                           "page":  3,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  229,
+                           "text":  "\u0007More than 1.5 m",
+                           "page":  3,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  232,
+                           "text":  "\u0007       No excavation (eg Thrust bore)",
+                           "page":  3,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  238,
+                           "text":  "\u0007Estimated length of apparatus:",
+                           "page":  3,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u0007m",
+                           "page":  3,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u0007Proposed Start Date :",
+                           "page":  3,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  245,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  251,
+                           "text":  "\u0007Planned Finish Date :",
+                           "page":  3,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  253,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  483
+                       },
+                       {
+                           "index":  260,
+                           "text":  "\u0007Estimated duration :",
+                           "page":  3,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  261,
+                           "text":  "\u0007Hrs",
+                           "page":  3,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  262,
+                           "text":  "\u0007Days",
+                           "page":  3,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  263,
+                           "text":  "\u0007Mnths",
+                           "page":  3,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  493.15
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  507.75
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  522
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  522
+                       },
+                       {
+                           "index":  276,
+                           "text":  "\u0007Work lies within :",
+                           "page":  3,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  277,
+                           "text":  "\u0007Verge",
+                           "page":  3,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  278,
+                           "text":  "\u0007Footway",
+                           "page":  3,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\u0007C’way",
+                           "page":  3,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  280,
+                           "text":  "\u0007All",
+                           "page":  3,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  286,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  288,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  561
+                       },
+                       {
+                           "index":  291,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  561
+                       },
+                       {
+                           "index":  292,
+                           "text":  "\u0007Hours of working :",
+                           "page":  3,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  293,
+                           "text":  "\u0007Day",
+                           "page":  3,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  294,
+                           "text":  "\u000724 hrs",
+                           "page":  3,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  295,
+                           "text":  "\u0007Night",
+                           "page":  3,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  296,
+                           "text":  "\u0007AM only",
+                           "page":  3,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  297,
+                           "text":  "\u0007PM only",
+                           "page":  3,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  299,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  301,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  305,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  310,
+                           "text":  "\u0007Proposed Traffic Control :",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  311,
+                           "text":  "\u0007Stop/Go boards",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  312,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  313,
+                           "text":  "\u0007Temp 2 way traffic signals",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  314,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  315,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  316,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  317,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  624.75
+                       },
+                       {
+                           "index":  318,
+                           "text":  "\u0007       (10 days notice required)",
+                           "page":  3,
+                           "yPt":  624.75
+                       },
+                       {
+                           "index":  319,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  624.75
+                       },
+                       {
+                           "index":  320,
+                           "text":  "\u0007Road closure",
+                           "page":  3,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  321,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  322,
+                           "text":  "\u00073/4 way traffic signals",
+                           "page":  3,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  324,
+                           "text":  "\u0007Give and Take",
+                           "page":  3,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  325,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  326,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  327,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  328,
+                           "text":  "\u0007(12 weeks notice required)",
+                           "page":  3,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  329,
+                           "text":  "\u0007(10 days notice required)",
+                           "page":  3,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  330,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  332,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  658.9
+                       },
+                       {
+                           "index":  333,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  670.15
+                       },
+                       {
+                           "index":  334,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  335,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  693.4
+                       },
+                       {
+                           "index":  336,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  716.25
+                       },
+                       {
+                           "index":  338,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  739.15
+                       },
+                       {
+                           "index":  340,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  750.75
+                       },
+                       {
+                           "index":  341,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  28.5
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  39.75
+                       },
+                       {
+                           "index":  343,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  51.4
+                       },
+                       {
+                           "index":  344,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  345,
+                           "text":  "SECTION 6 - Declaration by Owner of Apparatus",
+                           "page":  4,
+                           "yPt":  78.75
+                       },
+                       {
+                           "index":  346,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  78.75
+                       },
+                       {
+                           "index":  347,
+                           "text":  "\u0007I confirm that the foregoing details are correct, and acknowledge that the works referred to above must be conducted in accordance with the requirements of the New Roads and Street Works Act 1991, the Traffic Management Act 2004 and associated legislation and codes of practices, together with any other conditions imposed by the Street Authority in the relevant licence.",
+                           "page":  4,
+                           "yPt":  94.9
+                       },
+                       {
+                           "index":  348,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  163.9
+                       },
+                       {
+                           "index":  349,
+                           "text":  "I also acknowledge the statutory need for me to pay the prescribed inspection fees which will be imposed by the Street Authority, including any defect inspection fees and the cost of any necessary remedial works conducted by the Street Authority during the guarantee period, along with the required administration/capitalised charge fees.",
+                           "page":  4,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  350,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  351,
+                           "text":  "I also acknowledge that the licence is granted on the condition that I will indemnify the Street Authority against any claims in respect of injury, damage or loss arising out of :-",
+                           "page":  4,
+                           "yPt":  246.75
+                       },
+                       {
+                           "index":  352,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  353,
+                           "text":  "(a)  The placing or presence in the street of apparatus to which the licence relates, or",
+                           "page":  4,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  354,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  301.9
+                       },
+                       {
+                           "index":  355,
+                           "text":  "(b)   The execution by any person of any works authorised by the licence.",
+                           "page":  4,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  356,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  357,
+                           "text":  "I also acknowledge that I have read and understand the Guidance Notes for Applicants ",
+                           "page":  4,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  358,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  359,
+                           "text":  "I agree that any connections made in the highway complies with the regulations of the relevant Statutory Undertaker.",
+                           "page":  4,
+                           "yPt":  370.9
+                       },
+                       {
+                           "index":  360,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  361,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  95.25
+                       },
+                       {
+                           "index":  362,
+                           "text":  "\u0007Signed :",
+                           "page":  4,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  363,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  364,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  426.75
+                       },
+                       {
+                           "index":  365,
+                           "text":  "\u0007Date :",
+                           "page":  4,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  366,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  367,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  368,
+                           "text":  "\u0007Print Name: ",
+                           "page":  4,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  369,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  371,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  372,
+                           "text":  "\u0007In the Capacity of:",
+                           "page":  4,
+                           "yPt":  468.75
+                       },
+                       {
+                           "index":  373,
+                           "text":  "(owner/contractor/other)",
+                           "page":  4,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  374,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  468.75
+                       },
+                       {
+                           "index":  375,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  376,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  468.75
+                       },
+                       {
+                           "index":  377,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  378,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  379,
+                           "text":  "IMPORTANT",
+                           "page":  4,
+                           "yPt":  520.5
+                       },
+                       {
+                           "index":  380,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  534.4
+                       },
+                       {
+                           "index":  381,
+                           "text":  "All communications relating to this Licence should be sent to :",
+                           "page":  4,
+                           "yPt":  548.25
+                       },
+                       {
+                           "index":  382,
+                           "text":  "Streetworks@gloucestershire.gov.uk",
+                           "page":  4,
+                           "yPt":  561.75
+                       },
+                       {
+                           "index":  383,
+                           "text":  "Tel : 08000 514514",
+                           "page":  4,
+                           "yPt":  575.65
+                       },
+                       {
+                           "index":  384,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  520.5
+                       },
+                       {
+                           "index":  385,
+                           "text":  "\u0007SECTION 8 – Conditions ",
+                           "page":  4,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  386,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  387,
+                           "text":  "\u00071.",
+                           "page":  4,
+                           "yPt":  606.75
+                       },
+                       {
+                           "index":  388,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  618.4
+                       },
+                       {
+                           "index":  389,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  629.65
+                       },
+                       {
+                           "index":  390,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  391,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  652.9
+                       },
+                       {
+                           "index":  392,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  393,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  675.75
+                       },
+                       {
+                           "index":  394,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  687.4
+                       },
+                       {
+                           "index":  395,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  396,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  710.25
+                       },
+                       {
+                           "index":  397,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  721.9
+                       },
+                       {
+                           "index":  398,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  733.15
+                       },
+                       {
+                           "index":  399,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  744.75
+                       },
+                       {
+                           "index":  400,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  756.4
+                       },
+                       {
+                           "index":  401,
+                           "text":  "2.",
+                           "page":  5,
+                           "yPt":  28.9
+                       },
+                       {
+                           "index":  402,
+                           "text":  "\u0007The Street Authority for the Highway mentioned at the beginning of the Section 50 Application (hereinafter called “the Highway”) hereby grant to the party named in Section 1 of Section 50 Application  (hereinafter called “the Licensee”) with the intent that the same shall benefit and run with the property described in Section 2 of the Section 50 Application hereto Licence under Section 50 of the New Roads and Street Works Act 1991 to place and leave in the Highway in the position shown by a red line on the plan attached hereto the apparatus (hereinafter referred to as “the Apparatus”) short particulars of which are set out in Section 5 of the Section 50 Application pack hereto and to maintain, repair and reinstate the Apparatus and break open and have access to the Highway for those purposes upon the terms and subject to the conditions hereinafter specified and subject also to the relevant conditions and provisions contained in Schedule 3 of the said Act and the Licensee hereby accepts the Licence upon and subject to the said terms, conditions and provisions.",
+                           "page":  4,
+                           "yPt":  606.75
+                       },
+                       {
+                           "index":  403,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  744.75
+                       },
+                       {
+                           "index":  404,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  756.4
+                       },
+                       {
+                           "index":  405,
+                           "text":  "This licence is granted to the owner of apparatus and his Successor in Title and where he proposes to part with his interest in the apparatus, he shall before doing so give at least 6 weeks written notice to the Street Authority of the intention to abandon the apparatus or transfer the licence stating to whom the benefit of the licence is to be transferred, and also give written Notice to the Street Authority of the date of transfer.",
+                           "page":  5,
+                           "yPt":  28.9
+                       },
+                       {
+                           "index":  406,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  28.9
+                       },
+                       {
+                           "index":  407,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  408,
+                           "text":  "3.",
+                           "page":  5,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  409,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  410,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  411,
+                           "text":  "a)",
+                           "page":  5,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  412,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  413,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  414,
+                           "text":  "b)",
+                           "page":  5,
+                           "yPt":  144
+                       },
+                       {
+                           "index":  415,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  416,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  167.25
+                       },
+                       {
+                           "index":  417,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  418,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  419,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  420,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  213
+                       },
+                       {
+                           "index":  421,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  224.65
+                       },
+                       {
+                           "index":  422,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  423,
+                           "text":  "c)",
+                           "page":  5,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  424,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  425,
+                           "text":  "The Licensee shall :-",
+                           "page":  5,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  426,
+                           "text":  "Conduct all the relevant works in accordance with the requirements of the New Roads and Street Works Act 1991, and its associated Secondary Legislation and Codes of Practices.",
+                           "page":  5,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  427,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  428,
+                           "text":  "Indemnify the Street Authority against any claim in respect of injury, damage or loss arising out of :-",
+                           "page":  5,
+                           "yPt":  144
+                       },
+                       {
+                           "index":  429,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  430,
+                           "text":  "the placing or presence in the street of apparatus to which the licence relates, or",
+                           "page":  5,
+                           "yPt":  167.25
+                       },
+                       {
+                           "index":  431,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  432,
+                           "text":  "the execution by any person of any works authorised by the licence; and the former Licensee shall indemnify the Street Authority against any claim in respect of injury, damage or loss arising out of the execution by the Authority or the Licensee of any works under Paragraph 7",
+                           "page":  5,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  433,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  434,
+                           "text":  "Give at least 6 weeks written Notice to the Street Authority of his intention to cease using or abandon the apparatus.",
+                           "page":  5,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  435,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  436,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  437,
+                           "text":  "\u00074.",
+                           "page":  5,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  438,
+                           "text":  "\u0007The Licensee shall pay the Street Authority in connection with the granting of the licence",
+                           "page":  5,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  439,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  293.65
+                       },
+                       {
+                           "index":  440,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  441,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  442,
+                           "text":  "\u0007New apparatus:",
+                           "page":  5,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  443,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  444,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  445,
+                           "text":  "\u0007The sum of £100 in respect of administration expenses (non-returnable)",
+                           "page":  5,
+                           "yPt":  316.5
+                       },
+                       {
+                           "index":  446,
+                           "text":  "The sum of £180 which the Street Authority will accept as a capitalised payment  in lieu of the annual fee for administering the licence recoverable under Schedule 3 Section 2b of the New Roads and Street Works Act 1991.",
+                           "page":  5,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  447,
+                           "text":  "The sum of £190.00 for the chargeable inspection fees, per unit of inspection.",
+                           "page":  5,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  448,
+                           "text":  "Works in excess of 200 metres length will be subject to additional Inspection Fees of £150.00 per 200 metres or part thereof.",
+                           "page":  5,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  449,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  450,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  316.9
+                       },
+                       {
+                           "index":  451,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  452,
+                           "text":  "\u0007Existing Apparatus: ",
+                           "page":  5,
+                           "yPt":  408.4
+                       },
+                       {
+                           "index":  453,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  454,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  282
+                       },
+                       {
+                           "index":  455,
+                           "text":  "\u0007The sum of £60 in respect of administration expenses (non-returnable)",
+                           "page":  5,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  456,
+                           "text":  "The sum of £150.00 for the chargeable inspection fees, per unit of inspection.",
+                           "page":  5,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  457,
+                           "text":  "Works in excess of 200 metres length will be subject to additional Inspection Fees of £150.00 per 200 metres or part thereof.",
+                           "page":  5,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  458,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  466.15
+                       },
+                       {
+                           "index":  459,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  460,
+                           "text":  "\u00075.",
+                           "page":  5,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  461,
+                           "text":  "\u0007Any licence issued under this procedure by the Street Authority must not be construed as conferring any right for the applicant to make any connection to a sewer, drain, pipe, cable or other apparatus.",
+                           "page":  5,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  462,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  463,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  477.75
+                       },
+                       {
+                           "index":  464,
+                           "text":  "\u00076.",
+                           "page":  5,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  465,
+                           "text":  "\u0007The licence hereby granted shall remain in force until withdrawn by the Street Authority under Schedule 3 of the New Roads and Street Works Act 1991 or surrendered to the Street Authority by the Licensee",
+                           "page":  5,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  466,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  467,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  468,
+                           "text":  "\u00077.",
+                           "page":  5,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  469,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  470,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  569.65
+                       },
+                       {
+                           "index":  471,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  580.9
+                       },
+                       {
+                           "index":  472,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  592.5
+                       },
+                       {
+                           "index":  473,
+                           "text":  "a)",
+                           "page":  5,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  474,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  615.4
+                       },
+                       {
+                           "index":  475,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  627
+                       },
+                       {
+                           "index":  476,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  638.65
+                       },
+                       {
+                           "index":  477,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  649.9
+                       },
+                       {
+                           "index":  478,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  661.5
+                       },
+                       {
+                           "index":  479,
+                           "text":  "b)",
+                           "page":  5,
+                           "yPt":  673.15
+                       },
+                       {
+                           "index":  480,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  684.4
+                       },
+                       {
+                           "index":  481,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  482,
+                           "text":  "c)",
+                           "page":  5,
+                           "yPt":  707.65
+                       },
+                       {
+                           "index":  483,
+                           "text":  "\u0007The Licence",
+                           "page":  5,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  484,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  569.65
+                       },
+                       {
+                           "index":  485,
+                           "text":  "The Street Authority may determine this licence at any time :-",
+                           "page":  5,
+                           "yPt":  580.9
+                       },
+                       {
+                           "index":  486,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  592.5
+                       },
+                       {
+                           "index":  487,
+                           "text":  "on the expiration of such period as may be specified in the Notice being a period of not less than seven working days beginning with the date of service of the Notice on the Licensee of any condition of this licence is contravened by the Licensee or if the Street Authority becomes aware of the fact that the Licensee intends to cease using  or has abandoned the apparatus or intends to do so, or",
+                           "page":  5,
+                           "yPt":  604.15
+                       },
+                       {
+                           "index":  488,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  661.5
+                       },
+                       {
+                           "index":  489,
+                           "text":  "the Licensee has parted with or intends to part with his interest in the apparatus in a case where assignment of the licence is prohibited, or",
+                           "page":  5,
+                           "yPt":  673.15
+                       },
+                       {
+                           "index":  490,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  491,
+                           "text":  "the Street Authority considers the withdrawal of the licence is necessary for the purpose of the exercise of their function as Street Authority.",
+                           "page":  5,
+                           "yPt":  707.65
+                       },
+                       {
+                           "index":  492,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  558.4
+                       },
+                       {
+                           "index":  493,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  730.5
+                       },
+                       {
+                           "index":  494,
+                           "text":  "\u0007NB : Under sub-paragraph (C) not less than 3 months notice will be given by the Street Authority",
+                           "page":  5,
+                           "yPt":  730.5
+                       },
+                       {
+                           "index":  495,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  742.15
+                       },
+                       {
+                           "index":  496,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  753.4
+                       },
+                       {
+                           "index":  497,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  28.5
+                       },
+                       {
+                           "index":  498,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  40.15
+                       },
+                       {
+                           "index":  499,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  28.9
+                       },
+                       {
+                           "index":  500,
+                           "text":  "\u00078. ",
+                           "page":  6,
+                           "yPt":  51.4
+                       },
+                       {
+                           "index":  501,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  51.4
+                       },
+                       {
+                           "index":  502,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  503,
+                           "text":  "a)",
+                           "page":  6,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  504,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  505,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  506,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  507,
+                           "text":  "b)",
+                           "page":  6,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  508,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  509,
+                           "text":  "\u0007Where a licence expires or is withdrawn or surrendered the Street Authority :-",
+                           "page":  6,
+                           "yPt":  51.4
+                       },
+                       {
+                           "index":  510,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  511,
+                           "text":  "may remove the apparatus to which the licence relates or alter it in such manner as they think fit and reinstate the street and may recover from the former Licensee the expenses incurred by them in doing so.",
+                           "page":  6,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  512,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  513,
+                           "text":  "if satisfied that the former Licensee can, within such reasonable time as they may specify, remove the apparatus or alter it in such a manner as they may require and reinstate the street, they may authorise him to do so as his own expense. A further licence will be required for such works.",
+                           "page":  6,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  514,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  515,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  51.75
+                       },
+                       {
+                           "index":  516,
+                           "text":  "\u00079.",
+                           "page":  6,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  517,
+                           "text":  "\u0007The Licence does not confer any right on the Licensee, as against the owners of land on which the highway is situated, to use the land. The Licensee must make his own arrangements with such owners in cases where their consent is needed.",
+                           "page":  6,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  518,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  212.65
+                       },
+                       {
+                           "index":  519,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  520,
+                           "text":  "\u000710.",
+                           "page":  6,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  521,
+                           "text":  "\u0007In this Licence the terms :-",
+                           "page":  6,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  522,
+                           "text":  "“Licensee” shall include the Successor in Title - Personal Representative - Receiver - Liquidator or Trustee of the Licensee.",
+                           "page":  6,
+                           "yPt":  235.5
+                       },
+                       {
+                           "index":  523,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  258.4
+                       },
+                       {
+                           "index":  524,
+                           "text":  "“Highway” shall include and apply to each and every Highway, when more than one Highway is specified in the Section 2 of form Section 50 Application hereto.",
+                           "page":  6,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  525,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  526,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  527,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  528,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  316.5
+                       },
+                       {
+                           "index":  529,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  530,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  531,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  351
+                       },
+                       {
+                           "index":  532,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  533,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  534,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  535,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  396.75
+                       },
+                       {
+                           "index":  536,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  408.4
+                       },
+                       {
+                           "index":  537,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  538,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  539,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  540,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  454.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

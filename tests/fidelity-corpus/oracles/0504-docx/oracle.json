@@ -1,0 +1,567 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0504-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:14Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0504-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0504-docx.docx",
+                   "sha256":  "3d2cd1e64494e96458a9f51d7524863fe8aca5b59bccfc6899281efa58e7ffb0",
+                   "bytes":  515517
+               },
+    "oraclePdf":  null,
+    "pageCount":  6,
+    "paragraphCount":  87,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  108
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  108
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  108.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "\u0007/",
+                           "page":  1,
+                           "yPt":  276
+                       },
+                       {
+                           "index":  5,
+                           "text":  "            ",
+                           "page":  1,
+                           "yPt":  528.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "//",
+                           "page":  1,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Provider Market Oversight ",
+                           "page":  1,
+                           "yPt":  627
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Provider Risk and Assurance Deputy Director",
+                           "page":  1,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Role Description",
+                           "page":  1,
+                           "yPt":  705.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "June 2018 ",
+                           "page":  1,
+                           "yPt":  731.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  750.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Provider Risk and Assurance Deputy Director, Department for Education Business Area:  Provider Market Oversight, Education and Skills Funding Agency ",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Number of Vacancies: 1 ",
+                           "page":  2,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Location: London, Coventry or Sheffield ",
+                           "page":  2,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Grade:  SCS Band 1  ",
+                           "page":  2,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Salary c.£90,000 ",
+                           "page":  2,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Hours – full-time; job share arrangements will also be considered ",
+                           "page":  2,
+                           "yPt":  201.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Introduction \t",
+                           "page":  2,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Dear Applicant ",
+                           "page":  2,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Thank you for showing an interest in this vital area of work. ",
+                           "page":  2,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "An exciting opportunity to join a new service at its start, in a pivotal leadership role. ",
+                           "page":  2,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "From 1 April 2018, the Education and Skills Funding Agency established Provider Market Oversight Directorate under Matthew Atkinson as Director with responsibility for providing assurance over some £60bn of public funds annually.  ",
+                           "page":  2,
+                           "yPt":  338.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "In addition, the function will provide value through driving forward greater analysis of assurance data and insight, to support the key work of preventing failure and assisting in earlier identification of problems and issues to the Agency and the Department for Education, primarily aimed at driving improvement in the Academies, Further Education and Independent Training Provider sectors.    ",
+                           "page":  2,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "The role  ",
+                           "page":  2,
+                           "yPt":  474
+                       },
+                       {
+                           "index":  26,
+                           "text":  "The Provider Risk and Assurance Deputy Director will lead and deliver a comprehensive assurance service for the appropriate use of funds to the CEO and accounting officer of the ESFA, based on agreed JACOP and NAO codes of practice and standards, through expert financial analysis of the financial health of the sector and providers. ",
+                           "page":  2,
+                           "yPt":  496.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "The Deputy Director will lead a team of up to 100 people auditing and reporting on compliance in the Academies sector, on Independent Training Providers and on Further Education Colleges.  Each of the funding regimes relevant to these sectors has significant complexity and the Provider Risk and Assurance Deputy Director will lead and deliver a comprehensive assurance service sitting across these strands of agency responsibility. There is ultimate accountability for this work to the CEO",
+                           "page":  2,
+                           "yPt":  579
+                       },
+                       {
+                           "index":  28,
+                           "text":  "and accounting officer of the ESFA, based on agreed JACOP and NAO codes of practice and standards, through expert financial analysis of the financial health of the sector and providers. ",
+                           "page":  2,
+                           "yPt":  676.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "The Deputy Director will be responsible for setting the Frameworks and Handbooks on which the sectors rely to assist them in compliant financial reporting.   ",
+                           "page":  2,
+                           "yPt":  729.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The Deputy Director will work closely with the Intervention teams in Further Education, Academies and Maintained Schools Group and the Apprenticeships function. ",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  31,
+                           "text":  "The Deputy Director will play a lead role in the Agency’s interaction with the National Audit Office (NAO) and will attend the ESFA’s Audit and Risk Committee chaired by a non-executive director of the Agency and attended by NAO amongst others.  ",
+                           "page":  3,
+                           "yPt":  124.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "The person appointed will also be responsible for appropriate consultation with the sectors with regard to finance and assurance.  ",
+                           "page":  3,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "The Deputy Director will also support the Department’s Operational Finance Director in the development and implementation of a new oversight regime for assurance procedures and protocols across the whole DfE family.   ",
+                           "page":  3,
+                           "yPt":  215.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "The Deputy Director will: ",
+                           "page":  3,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "• place delivery at the heart of their work and engage their teams, customers and other stakeholders throughout the development of their work.  • champion individual creativity, encouraging people in the Group to contribute fully to its development.   • lead self-confident, empowered and high performing teams; never satisfied with anything less than exceptional work and always looking for improvements and development.   ",
+                           "page":  3,
+                           "yPt":  290.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  37,
+                           "text":  "A vision for Market Oversight  ",
+                           "page":  3,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Market Oversight Deputy Directors will be strong leaders who will inspire and engage their teams.  They will deliver high value services to the function without missing a beat when it comes to delivery.   They will value operational independence, require limited oversight and will champion innovation, creativity and flair. ",
+                           "page":  3,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "In addition to leading their own division, the Deputy Directors are expected to make a full corporate contribution to the ESFA, the Department for Education and the wider Civil Service.  They will exemplify the Civil Service values of integrity, honesty, objectivity and impartiality.  They will be enthusiastic advocates for shared services and will be passionate about developing and leading the vision for Market Oversight. ",
+                           "page":  3,
+                           "yPt":  501.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "The Deputy Directors play a lead role in the delivery of excellent, expert services and products to drive improvement in internal processes and in the educational establishments we fund.    ",
+                           "page":  3,
+                           "yPt":  583.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Deputy Directors will work collegiately and corporately with their peers to prioritise and resource work effectively across their division and wider Directorate.  They will be expected to represent Market Oversight Directorate and will routinely be engaging with more senior officials as peers. ",
+                           "page":  3,
+                           "yPt":  636.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Matt Atkinson ",
+                           "page":  3,
+                           "yPt":  704.25
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Director ",
+                           "page":  3,
+                           "yPt":  727.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Provider Market Oversight ",
+                           "page":  3,
+                           "yPt":  750
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Further information about the ESFA can be found at:  https://www.gov.uk/government/organisations/education-and-skills-funding-agency    ",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  46,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "The ESFA’s business plan can be accessed via the following link: https://www.gov.uk/government/publications/esfa-business-plan   ",
+                           "page":  4,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Further information about the Department can be found at: www.education.gov.uk  ",
+                           "page":  4,
+                           "yPt":  170.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "The Department’s Single Departmental Plan can be accessed via the following link https://www.gov.uk/government/publications/department-for-education-singledepartmental-plan-2015-to-2020  ",
+                           "page":  4,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  246
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Person Specification ",
+                           "page":  4,
+                           "yPt":  268.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Essential Criteria ",
+                           "page":  4,
+                           "yPt":  291.75
+                       },
+                       {
+                           "index":  53,
+                           "text":  "The Deputy Director will have extensive background in audit, assurance and compliance with either, large public sector bodies or with significant FTSE 250 companies. You will be accustomed to leading large audit programmes with large teams.  ",
+                           "page":  4,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Existing deputy directors in the Civil Service are expected to have a thorough understanding of the strategic challenges facing the Civil Service, in particular the Civil Service Reform agenda, and a comprehensive understanding of its organisation structure and governance.  External candidates will need to exhibit the aptitude to develop their understanding of the same and integrate into the Civil Service quickly.    ",
+                           "page":  4,
+                           "yPt":  382.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "You will demonstrate excellent interpersonal and communication skills coupled with the ability to make an impact at the highest levels across the organisation.  You will have a track record in making a broad and lasting contribution to strategic and operational objectives.   ",
+                           "page":  4,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "You will have extensive experience of successfully building effective and sustainable relationships with senior stakeholders, creating a collaborative working culture, adding value by demonstrating leadership behaviours and delivering on their commitments.  ",
+                           "page":  4,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "You will be able to demonstrate experience of representing an organisation externally, managing external stakeholder relationships and securing the confidence of stakeholders in decision making through partnership working. ",
+                           "page":  4,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  58,
+                           "text":  "You will have proven experience in achieving strategy development and business planning, particularly focused on improving performance and commercial outcomes. ",
+                           "page":  4,
+                           "yPt":  652.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  " You will have a strong track-record in getting the best from your people by creating the culture and environment that motivates and engages a diverse workforce.   ",
+                           "page":  4,
+                           "yPt":  690.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "They will demonstrate extensive experience in programme and project management with a successful track record of delivering complex transformation programmes. ",
+                           "page":  4,
+                           "yPt":  728.25
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Core Competencies ",
+                           "page":  5,
+                           "yPt":  94.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "A strategic operator ",
+                           "page":  5,
+                           "yPt":  117.75
+                       },
+                       {
+                           "index":  64,
+                           "text":  "• Seeing the big picture - creates a culture of purpose.  Develops and communicates strategies, priorities and plans, including resources, which help put into practice the Shared Service’s long-term direction; • Changing and improving - seeks out opportunities to create effective change for long-term benefits, has a strong focus on and builds a culture of innovation, continuous improvement and learning – for themselves, others, the organisation ",
+                           "page":  5,
+                           "yPt":  140.65
+                       },
+                       {
+                           "index":  65,
+                           "text":  " A corporate leader and manager of people ",
+                           "page":  5,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "• Leading and communicating - exemplifies the desired Shared Service and civil service values and culture, championing the strategic importance of people, talent management and development issues, develops a persuasive future vision with which staff engage, commands credibility with Ministers, stakeholders and the wider sector, speaking with authority in the face of tough negotiation and challenge; ",
+                           "page":  5,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Someone who delivers results ",
+                           "page":  5,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "• Delivering value for money – is able to interpret a wide range of financial and management information and use it to make effective business decisions; • Managing a quality service/achieving commercial outcomes – is able to translate complex aims into clear and manageable plans and determine resource requirements to support the delivery business goals and manages strategic commercial relationships and delivery arrangements actively and effectively to provide on-going value for money to the tax payer. ",
+                           "page":  5,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Additional Qualifications ",
+                           "page":  5,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "A CCAB finance qualification is required ",
+                           "page":  5,
+                           "yPt":  501.4
+                       },
+                       {
+                           "index":  71,
+                           "text":  "How to apply ",
+                           "page":  5,
+                           "yPt":  524.25
+                       },
+                       {
+                           "index":  72,
+                           "text":  "To apply for this post, please submit: ",
+                           "page":  5,
+                           "yPt":  547.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "• A CV with a statement of suitability for the post (maximum 1,200 words), including evidence against the essential criteria and provide the following information:  ",
+                           "page":  5,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  74,
+                           "text":  "• Please provide us with the details of two referees, and let us know whether you would be happy for us to contact them as part of the process. Referees will not, of course, be contacted without your prior consent.",
+                           "page":  5,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  " • A completed Diversity Monitoring Form. All monitoring data will be treated in the strictest confidence and will not affect your application in any way. This form will appear on screen once your application documents are submitted. ",
+                           "page":  5,
+                           "yPt":  660.4
+                       },
+                       {
+                           "index":  76,
+                           "text":  "If applicable, please also submit a completed Guaranteed Interview Scheme Form. ",
+                           "page":  5,
+                           "yPt":  713.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Applications should be submitted via www.gatenbysanderson.com/jobs/GSe44258 ",
+                           "page":  5,
+                           "yPt":  736.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Applications should arrive no later than midnight on Monday 2nd July 2018.  Late applications will not be accepted. ",
+                           "page":  6,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  79,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "For an informal, confidential discussion please contact our advising consultants at GatenbySanderson, Adam Davidson on 020 7426 3968 or Mark Turner on 020 7426 3983. ",
+                           "page":  6,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  81,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  185.25
+                       },
+                       {
+                           "index":  82,
+                           "text":  "The Selection Process Timetable  ",
+                           "page":  6,
+                           "yPt":  208.15
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Advert Closing Date 23:59 on Monday 2nd July 2018 ",
+                           "page":  6,
+                           "yPt":  231
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Short List meeting w/c 9th July 2018 ",
+                           "page":  6,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Final Panel Interviews w/c 16th July 2018 ",
+                           "page":  6,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  86,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Panel Members Matthew Atkinson (Provider Market Oversight), Iain King (Director: DfE finance), and Amy Cox (HR)",
+                           "page":  6,
+                           "yPt":  322.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

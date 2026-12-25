@@ -1,0 +1,327 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0249-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:26Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0249-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0249-docx.docx",
+                   "sha256":  "54bd7d4599f925c2c72e460f9d8bbb11fe506c33c5909b8930e177afa16367cc",
+                   "bytes":  31717
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  47,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2018/30",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to board portal and software supplier within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "1) does your Board / Corporate Manager (the person tasked with managing your Fire Service board, senior management and committee meetings) use a board portal / software supplier for",
+                           "page":  1,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "   paperless board meetings?",
+                           "page":  1,
+                           "yPt":  189
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "2) if yes to the above can you please tell me the name of the supplier, contract expiry and contract review date?",
+                           "page":  1,
+                           "yPt":  214.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "3) if yes can you also please tell me how many users there are and the spend on this software in the last 12 months?",
+                           "page":  1,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "4) can you also provide me with contact details for your Board/Corporate manager (full name, job title, contact number and direct email address) ?",
+                           "page":  1,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  315.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "5) if the person responsible for the contact differs from this individual please can you also supply their full contact details?",
+                           "page":  1,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  19,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  378.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  391.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "does your Board / Corporate Manager (the person tasked with managing your Fire Service board, senior management and committee meetings) use a board portal / software supplier for paperless board meetings?",
+                           "page":  1,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "No",
+                           "page":  1,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  468.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "if yes to the above can you please tell me the name of the supplier, contract expiry and contract review date?",
+                           "page":  1,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Not applicable",
+                           "page":  1,
+                           "yPt":  519.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  532.9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "if yes can you also please tell me how many users there are and the spend on this software in the last 12 months?",
+                           "page":  1,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  570.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Not applicable",
+                           "page":  1,
+                           "yPt":  583.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  596.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "can you also provide me with contact details for your Board/Corporate manager (full name, job title, contact number and direct email address) ?",
+                           "page":  1,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  635.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Details of members of the Corporate Management Team and Senior Managers is available through our website at: http://www.humbersidefire.gov.uk/about-us/who-we-are.",
+                           "page":  1,
+                           "yPt":  648
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  675
+                       },
+                       {
+                           "index":  37,
+                           "text":  "I would also ask you not to add these details into mailing lists without first seeking approval from the individual. ",
+                           "page":  1,
+                           "yPt":  688.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  715.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "if the person responsible for the contact differs from this individual please can you also supply their full contact details?",
+                           "page":  1,
+                           "yPt":  728.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  754.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Not applicable. ",
+                           "page":  1,
+                           "yPt":  766.9
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  780
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  792.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  805.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  817.9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  147.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

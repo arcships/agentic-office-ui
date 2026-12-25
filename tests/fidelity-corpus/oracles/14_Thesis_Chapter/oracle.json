@@ -1,0 +1,468 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "14_Thesis_Chapter",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:51:22Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "14_Thesis_Chapter.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/14_Thesis_Chapter.docx",
+                   "sha256":  "5ff622c53205f6064437104c337481bc5233bd06b79a3789fd019c8629504209",
+                   "bytes":  37861
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  44,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  12,
+                          "paragraphs":  37
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  13,
+                          "paragraphs":  4
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  12,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  16,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  14,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "CHAPTER 3",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  2,
+                           "text":  "METHODOLOGY AND EXPERIMENTAL DESIGN",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  100.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  3,
+                           "text":  "3.1 Research Methodology",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  131.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  4,
+                           "text":  "This chapter describes the research methodology employed in this study. The experimental framework consists of three main phases: data collection, model training, and evaluation.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  150,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The data collection phase involved gathering documents from multiple sources including government repositories, academic databases, and corporate archives. A total of 10,000 documents were collected, spanning 15 different document types.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  207.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  6,
+                           "text":  "3.1.1 Data Collection",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  265.15,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Documents were collected using a web crawler that respected robots.txt directives. Table 3.1 summarizes the distribution of collected documents.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  282,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Document Type",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  324,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Count",
+                           "page":  1,
+                           "xPt":  234,
+                           "yPt":  324,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Percentage",
+                           "page":  1,
+                           "xPt":  378,
+                           "yPt":  324,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  324,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Government Reports",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  338.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  13,
+                           "text":  "3,245",
+                           "page":  1,
+                           "xPt":  234,
+                           "yPt":  338.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  14,
+                           "text":  "32.5%",
+                           "page":  1,
+                           "xPt":  378,
+                           "yPt":  338.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  338.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Academic Papers",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  352.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  17,
+                           "text":  "2,891",
+                           "page":  1,
+                           "xPt":  234,
+                           "yPt":  352.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  18,
+                           "text":  "28.9%",
+                           "page":  1,
+                           "xPt":  378,
+                           "yPt":  352.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  352.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Corporate Documents",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  366.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  21,
+                           "text":  "1,756",
+                           "page":  1,
+                           "xPt":  234,
+                           "yPt":  366.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  22,
+                           "text":  "17.6%",
+                           "page":  1,
+                           "xPt":  378,
+                           "yPt":  366.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  366.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Legal Documents",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  381.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  25,
+                           "text":  "1,234",
+                           "page":  1,
+                           "xPt":  234,
+                           "yPt":  381.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  26,
+                           "text":  "12.3%",
+                           "page":  1,
+                           "xPt":  378,
+                           "yPt":  381.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  381.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Other",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  395.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  29,
+                           "text":  "874",
+                           "page":  1,
+                           "xPt":  234,
+                           "yPt":  395.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  30,
+                           "text":  "8.7%",
+                           "page":  1,
+                           "xPt":  378,
+                           "yPt":  395.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  517.15,
+                           "yPt":  395.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  32,
+                           "text":  "3.2 Model Architecture",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  420,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  33,
+                           "text":  "The proposed model architecture is based on a transformer encoder-decoder framework.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  438.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Multi-head attention mechanism for layout understanding",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  464.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Positional encoding for spatial relationships",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  480.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Cross-attention between text and layout features",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  497.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Format-specific output heads for different target formats",
+                           "page":  1,
+                           "xPt":  108,
+                           "yPt":  514.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  38,
+                           "text":  "3.3 Evaluation Metrics",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  541.15,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  39,
+                           "text":  "We evaluate our approach using three complementary metrics:",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  559.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  40,
+                           "text":  "1. Visual Similarity Score (VSS): Measures pixel-level similarity.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  585,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  41,
+                           "text":  "2. Structural Accuracy (SA): Evaluates document structure preservation.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  610.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  42,
+                           "text":  "3. Content Fidelity (CF): Checks text content correctness.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  636.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  43,
+                           "text":  "3.4 Experimental Setup",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  44,
+                           "text":  "All experiments were conducted on a workstation equipped with an NVIDIA RTX 4090 GPU, 64 GB of RAM, and an Intel Core i9-13900K processor. The model was trained for 100 epochs using the AdamW optimizer with a learning rate of 1e-4 and batch size of 32.",
+                           "page":  2,
+                           "xPt":  90,
+                           "yPt":  90.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

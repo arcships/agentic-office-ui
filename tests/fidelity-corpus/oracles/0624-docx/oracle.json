@@ -1,0 +1,696 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0624-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:28:10Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0624-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0624-docx.docx",
+                   "sha256":  "089115e69268973a48fc0f11287fbcb6069357523558b2b4b721ba02cc66c97e",
+                   "bytes":  123972
+               },
+    "oraclePdf":  null,
+    "pageCount":  5,
+    "paragraphCount":  107,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Appendix 1",
+                           "page":  1,
+                           "yPt":  169.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "London Legacy Development Corporation’s Statement of Risk Appetite",
+                           "page":  1,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "September 2015",
+                           "page":  1,
+                           "yPt":  207.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  7,
+                           "text":  "INTRODUCTION",
+                           "page":  1,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Her Majesty’s Treasury uses the Orange Book definition of risk management “The amount of risk that an organisation is prepared to accept, tolerate, or be exposed to at any point in time.” Risk appetite provides the means to assess whether an organisation (and its component parts) are operating within acceptable limits. ",
+                           "page":  1,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "This paper sets out the Legacy Corporation’s statement of risk appetite. Defining and understanding the Corporation’s risk appetite helps to aid good decision making through understanding what types of risk are acceptable and striking a balance between risk and reward.",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "STATEMENT OF RISK APPETITE",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Within its framework of evidence-based and well-controlled decision-making, the Legacy Corporation is currently willing to adopt a higher risk appetite in some areas in order to fulfil the Legacy Corporation’s mission to use the once-in-a-lifetime opportunity of the London 2012 Games and the creation of Queen Elizabeth Olympic Park to develop a dynamic new heart for east London, creating opportunities for local people and driving innovation and growth in London and the UK.",
+                           "page":  1,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "These areas of higher risk include. ",
+                           "page":  1,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Major developments with senior political support (including in some cases financial underwriting’ (e.g. Olympicopolis); ",
+                           "page":  1,
+                           "yPt":  495.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "innovations, where outputs can be evidenced and evaluated (e.g. e.g. enhancements to improve AMO performance);",
+                           "page":  1,
+                           "yPt":  521.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "undertaking small exploratory and enabling projects to learn and to gather evidence (e.g. investing in feasibility studies);",
+                           "page":  1,
+                           "yPt":  547.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "taking action – spending to save - to maximise investments where performance is poor (e.g. enhancements to improve AMO performance) and remaining assertive on performance management (e.g. the decision to change operators for 3 Mills Studios); and",
+                           "page":  1,
+                           "yPt":  573.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "developing potential sources of partnership and/or commercial income, providing there is a focus on best value for money and that reputational risk can be satisfactorily managed (e.g. Here East).",
+                           "page":  1,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  663.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Through procurement and commercial negotiations the Legacy Corporation passes on a proportion of risk and reward to third parties, in particular to venue operators. This constitutes a medium risk appetite. ",
+                           "page":  1,
+                           "yPt":  682.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "The Legacy Corporation has a low risk appetite around transparency and control of governance and finance, health and safety and security and this will not change.",
+                           "page":  1,
+                           "yPt":  726.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  22,
+                           "text":  "DEFINING RISK APPETITE",
+                           "page":  2,
+                           "yPt":  96.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "The Legacy Corporation measures individual risks against a risk matrix (see Appendix 1). This plots likelihood against consequence for each risk and generates a Red, Amber, Green (RAG) rating: green equates to low; amber to medium; and red to high. Therefore when looking at risk appetite the likelihood of the risk occurring is as important as the consequence.",
+                           "page":  2,
+                           "yPt":  115.15
+                       },
+                       {
+                           "index":  24,
+                           "text":  "As a guide, the consequence of high, medium and low risks can be defined as below, based on HM Treasury guidance:",
+                           "page":  2,
+                           "yPt":  184.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "High: The consequence of risks materialising would be severe. Some immediate action is required to mitigate the risk plus the development of a comprehensive action plan. ",
+                           "page":  2,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Medium:  the consequence of risks materialising would have moderate impact on day-to-day delivery. Some immediate action might be required to address risk impact, plus the development of an action plan. ",
+                           "page":  2,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Low: the consequence of risks materialising would have a minor impact, no immediate action is required but and action plan should be actively considered. ",
+                           "page":  2,
+                           "yPt":  311.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "The below sets out risk appetite for various areas of the Corporation. ",
+                           "page":  2,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Governance processes\t\t\tLow risk appetite ",
+                           "page":  2,
+                           "yPt":  365.65
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Policy compliance\t\t\t\tLow risk appetite",
+                           "page":  2,
+                           "yPt":  379.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Financial processes\t\t\t\tLow risk appetite",
+                           "page":  2,
+                           "yPt":  392.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Health and Safety\t\t\t\tLow risk appetite",
+                           "page":  2,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Equalities and inclusion\t\t\tLow risk appetite",
+                           "page":  2,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Procurement  \t\t\t\t\tLow risk appetite",
+                           "page":  2,
+                           "yPt":  432.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Sustainability\t\t\t\t\tLow risk appetite",
+                           "page":  2,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Planning service (PPDT)\t\t\tLow risk appetite",
+                           "page":  2,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Real Estate developments\t\t\tMedium to high risk appetite",
+                           "page":  2,
+                           "yPt":  472.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Construction projects (not H\u0026S elements)\tMedium risk appetite",
+                           "page":  2,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Security and facilities management\t\tLow risk appetite",
+                           "page":  2,
+                           "yPt":  499.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Venue operators\t\t\t\tMedium risk appetite**",
+                           "page":  2,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Events (not H\u0026S elements)\t\t\tMedium risk appetite",
+                           "page":  2,
+                           "yPt":  526.15
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Social regeneration projects\t\t\tLow risk appetite\t",
+                           "page":  2,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Spend to scope\t\t\t\tHigh risk appetite",
+                           "page":  2,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Investment to return\t\t\t\tHigh risk appetite",
+                           "page":  2,
+                           "yPt":  566.25
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  579.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "* Olympicopolis has a high risk appetite given its senior political support. Other Real Estate developments such as Chobham Manor and East Wick and Sweetwater have a medium risk appetite ",
+                           "page":  2,
+                           "yPt":  592.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "** apart from activities to address lower than anticipated performance, e.g. AMO performance where enhancements could be high risk.",
+                           "page":  2,
+                           "yPt":  636
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  665.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "APPLICATION OF THE CORPORATION’S RISK APPETITE",
+                           "page":  2,
+                           "yPt":  679.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Risk appetite applies at the corporate, directorate and project level. At the corporate level it refers the overall exposure to risk the organisation is willing to accept; and at the directorate and project level to the level of risk beyond which a programme / project would not be considered viable. ",
+                           "page":  2,
+                           "yPt":  698.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "When risk appetite is defined rigidly it can impede innovation and make an organisation overly cautious. It can also fail to reflect the complexity and diversity of decision making in an organisation such as LLDC. However as general rules, the Legacy Corporation:",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  52,
+                           "text":  "will not tolerate risks rated red on the risk scoring matrix where they are avoidable – other than in exceptional circumstances that should be agreed formally by the Executive Management Team. These are more likely to apply in areas shown with a medium or high risk appetite in section 3; ",
+                           "page":  3,
+                           "yPt":  128.65
+                       },
+                       {
+                           "index":  53,
+                           "text":  "has zero tolerance for risks that cannot be mitigated for a number of areas set out below; and",
+                           "page":  3,
+                           "yPt":  179.25
+                       },
+                       {
+                           "index":  54,
+                           "text":  "has a relatively high tolerance for risk flowing from the delivery and communication of strategic and Mayoral priorities, and in particular where the work is innovative and with the potential to catalyse broader beneficial outcomes. Where a given project is proposing to tolerate a relatively high-level of risk, the rationale must be outlined within the project approval documentation or, if they emerge whilst in delivery, reported to the Executive Management Team.",
+                           "page":  3,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Risks that would not be tolerated: As a guide the below table sets out risks that would not be tolerated, this is for illustration and is not exhaustive: ",
+                           "page":  3,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Risk category",
+                           "page":  3,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007Risk would not be tolerated where:",
+                           "page":  3,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  340.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Political",
+                           "page":  3,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007the Corporation is directly associated with extremist, hate speech or discriminatory beliefs",
+                           "page":  3,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007Economic",
+                           "page":  3,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007the Corporation’s financial stability is compromised",
+                           "page":  3,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  65,
+                           "text":  "investment or capital outlay exceeds delegated authority limits",
+                           "page":  3,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007Safety and Wellbeing",
+                           "page":  3,
+                           "yPt":  417.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u0007there is a significant increase in the potential for injury or death",
+                           "page":  3,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  69,
+                           "text":  "the wellbeing of any staff group, contractor or visitor is seriously compromised",
+                           "page":  3,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007Environmental",
+                           "page":  3,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007the Corporation’s activities cause irreparable harm to the environment",
+                           "page":  3,
+                           "yPt":  461.65
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  461.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007Legal",
+                           "page":  3,
+                           "yPt":  491.65
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u0007the Corporation breaches its statutory responsibilities",
+                           "page":  3,
+                           "yPt":  491.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Corporation activities are deemed to be unlawful",
+                           "page":  3,
+                           "yPt":  505.9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  491.25
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007Operations",
+                           "page":  3,
+                           "yPt":  521.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007Operational practices threaten community safety",
+                           "page":  3,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Resilience assets are compromised",
+                           "page":  3,
+                           "yPt":  535.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007Systems",
+                           "page":  3,
+                           "yPt":  550.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "\u0007Core ICT systems/equipment are compromised, targeted or unavailable",
+                           "page":  3,
+                           "yPt":  550.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  550.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007Reputation",
+                           "page":  3,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u0007The Corporation’s standing in the community or with partners is significantly compromised in the long term",
+                           "page":  3,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  609.75
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\tRISK MANAGEMENT PROCESSES",
+                           "page":  3,
+                           "yPt":  634.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "The Legacy Corporation has a well-established process of ensuring that risk management is controlled, shared and dynamic through monthly reporting on Execview and support to this process by the Programme Management Office (PMO).  Risks are reported up to directorate level, through team meetings, for the attention of the relevant Executive Director. Directorate level risk workshops are undertaken by the PMO regularly, at the request of Executive Directors.  The biggest risks to the Corporation are reported up to the corporate level: the corporate risk register is owned by the Executive management team and is reported to every Audit Committee and to the Board through dashboard reporting of the top risks and an annual risk review. The Chief Executive has asked that EMT risk workshops are held ahead of all Audit Committee meetings. ",
+                           "page":  3,
+                           "yPt":  652.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Larger projects such as Olympicopolis and the Stadium have individual QRAs to monitor financial risks against contingency. The corporate QRA brings together financial risks (drawn from Execview by the PMO and updated regularly with risk owners) which may call on corporate contingency and this is reported and reviewed at each meeting of the  Corporation’s change board to help monitor calls on contingency. ",
+                           "page":  4,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Existing and new risks are measured against the agreed risk appetite and any risks which exceed the Corporation’s risk appetite for that particular area will be escalated to sit at the Directorate level for the attention of the relevant Executive Director. The Executive Director is responsible for either ensuring that the mitigation plan is effective in preventing or reducing the impact of the risk, or for escalating the risk to the Corporate level.  Risk appetite is also considered by EMT and the Board when making a decision whether to go ahead with a proposed project or activity. ",
+                           "page":  4,
+                           "yPt":  185.25
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Risk appetite will be reviewed at least annually by EMT to check that the risk thresholds in place are appropriate. In reviewing the risk thresholds, consideration will be given to a number of factors, including, but not limited to:",
+                           "page":  4,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Changes to the organisational strategy (and therefore the corporate objectives); ",
+                           "page":  4,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Changes in the market e.g. construction inflation could make our risk appetite for construction projects lower as they are more costly;",
+                           "page":  4,
+                           "yPt":  342.4
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Availability of capacity to manage new risks, and the cost effectiveness of the risk management;",
+                           "page":  4,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Occurrences of high level (red) risks within the past 12 months;",
+                           "page":  4,
+                           "yPt":  405
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Breaches of current risk thresholds in the past 12 months and the reasons why;",
+                           "page":  4,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Review of the control environment including results from external and internal audits and inspections and the levels of assurance obtained from these;",
+                           "page":  4,
+                           "yPt":  442.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Changes to the way the service operates; and",
+                           "page":  4,
+                           "yPt":  473.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Changes due to political policy and initiatives.",
+                           "page":  4,
+                           "yPt":  492
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Any changes to the Corporation’s risk appetite would be reported to the Audit Committee. ",
+                           "page":  4,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "The risk appetite will be communicated to staff through briefings at team meetings and to new staff through the induction process. ",
+                           "page":  4,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Annexes:",
+                           "page":  4,
+                           "yPt":  573.4
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Annex 1: Legacy Corporation’s risk likelihood and consequence scoring matrix\fAnnex 1: Legacy Corporation’s risk likelihood and consequence scoring matrix",
+                           "page":  4,
+                           "yPt":  598.15
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  96.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

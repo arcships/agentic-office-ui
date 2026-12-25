@@ -1,0 +1,1014 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0474-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:08Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0474-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0474-docx.docx",
+                   "sha256":  "cf64cd2134f34e2860705ec006c9e6a1de1a3eb76e60219f2ba9cfe3da20f3ca",
+                   "bytes":  63177
+               },
+    "oraclePdf":  null,
+    "pageCount":  5,
+    "paragraphCount":  154,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  4,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  14.2,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  5,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     },
+                     {
+                         "index":  6,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  14.2,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Recruitment: Job description\u000band Competency Profile:",
+                           "page":  1,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\u0007/",
+                           "page":  1,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  100.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "\tPart A: details of posting",
+                           "page":  1,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Division",
+                           "page":  1,
+                           "yPt":  143.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007FSA Wales ",
+                           "page":  1,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "\u0007      Business area / Branch",
+                           "page":  1,
+                           "yPt":  143.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Welsh Language Unit",
+                           "page":  1,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  155.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Job title",
+                           "page":  1,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007HEO Welsh Language Officer and Translator",
+                           "page":  1,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007Grade",
+                           "page":  1,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007HEO",
+                           "page":  1,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  162.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  180.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Reports to: Job title",
+                           "page":  1,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Welsh Language Manager (Team Leader)",
+                           "page":  1,
+                           "yPt":  191.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007Grade",
+                           "page":  1,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007SEO",
+                           "page":  1,
+                           "yPt":  192
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  187.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Location / Region",
+                           "page":  1,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007SGH, Cardiff",
+                           "page":  1,
+                           "yPt":  230.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007Conditions (e.g. full time, secondment)",
+                           "page":  1,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007Full Time ",
+                           "page":  1,
+                           "yPt":  230.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  226.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\tPart B: job description",
+                           "page":  1,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Context of the role:",
+                           "page":  1,
+                           "yPt":  284.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\fThe Food Standards Agency (FSA) is an independent government department responsible for food safety and other interests of consumers in relation to food in England, Wales and Northern Ireland. The FSA works with businesses to help them produce safe food, and with local authorities to support them in enforcing regulations relating to food hygiene, standards and animal feeding stuffs.",
+                           "page":  1,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  312
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Everything we do in the FSA contributes to delivering our Vision of being an “Excellent, Accountable, Modern Regulator” and our Mission of “Food We Can Trust”. Now is an exciting opportunity to join the Food Standards Agency as we develop new models for food regulation in Wales, England and Northern Ireland to ensure food is safe and what is says it is. We aim to provide a great place to work, enabled by flexible ways of working, modern technology, and a strong commitment to our Values:",
+                           "page":  1,
+                           "yPt":  371.25
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Accountable – taking responsibility for our actions and holding each other to account ",
+                           "page":  1,
+                           "yPt":  387.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Supported – ensuring we have the skills, tools and support to carry out our roles effectively ",
+                           "page":  1,
+                           "yPt":  483.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Professional – being competent and confident in our ability to deliver to the highest professional standards ",
+                           "page":  1,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Innovative – being agile, dynamic and progressive in our approach to delivering outcomes ",
+                           "page":  1,
+                           "yPt":  525.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Resilient – adapting quickly and effectively to fast-paced changes ",
+                           "page":  1,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Empowered – being prepared to take the initiative and make decisions that improve business delivery",
+                           "page":  1,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "The FSA’s Welsh Language Unit plays a key role in delivering the FSA’s vision and mission by ensuring compliance with the Welsh Language Act 1993 and the Welsh Language Measure 2011, to provide a bilingual experience for consumers in Wales. To this end, the Unit is responsible for advising all FSA staff on Welsh language matters and provides various services to all staff to ensure that the FSA complies with its Welsh Language Scheme. ",
+                           "page":  1,
+                           "yPt":  594.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  636
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  705
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0007\f",
+                           "page":  1,
+                           "yPt":  308.25
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Job Purpose:",
+                           "page":  1,
+                           "yPt":  719.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  734.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\f",
+                           "page":  1,
+                           "yPt":  750
+                       },
+                       {
+                           "index":  49,
+                           "text":  "As the Welsh Language Officer and Translator, your role will be to provide a series of services to all FSA staff as you support the Welsh Language Manager to ensure compliance with the FSA’s Welsh Language Policy and above all, to ensure that both languages are treated equally. You will be required to play a lead role in managing various projects on behalf of the Welsh Language Unit; looking at Welsh language policy and operational matters within the FSA. A large proportion of your time will also include translation. You will report to the Welsh Language Manager and will support the implementation of the new Welsh Language Standards across the FSA, which provide opportunities to broaden the scope of the work of the team and stakeholders.",
+                           "page":  1,
+                           "yPt":  763.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  763.9
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  777.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  14.65
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  777.75
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Key Responsibilities   The post holder will be required to:",
+                           "page":  2,
+                           "yPt":  171.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  183
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Contribute to the full implementation of the Welsh Language Unit’s Action Plan and support the Team Leader to ensure that the FSA complies with its Welsh Language Scheme (soon to be Welsh Language Standards);",
+                           "page":  2,
+                           "yPt":  198.75
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  18.75
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Support the Welsh Language Manager in implementing the new Welsh Language Standards across the Agency and raising awareness of these standards to ensure colleagues are aware of their obligations under Welsh language legislation;",
+                           "page":  3,
+                           "yPt":  36.4
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  52.15
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Support the Welsh Language Manager by contributing to the development and implementation of the Team’s business plan targets and ensure that they are delivered in a timely manner, adopting a flexible approach to meeting business needs;",
+                           "page":  3,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  108.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Provide a range of services to the highest standard to ensure that the FSA complies with the Welsh Language Scheme:",
+                           "page":  3,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  164.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "mainly written translation – ensure that all Welsh language information and resources are user-friendly. Monitor translations undertaken externally to ensure that they are of the required standard",
+                           "page":  3,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "simultaneous translation – ensure effective service at all Welsh Food Advisory Committee meetings and any other public meetings held by the Agency in Wales",
+                           "page":  3,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  "proofreading – provide a detailed and meticulous service to ensure that all FSA publications are of the highest possible standard",
+                           "page":  3,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  71,
+                           "text":  "text checking – assist FSA staff who wish to draft through the medium of Welsh to do so effectively and to the required standard",
+                           "page":  3,
+                           "yPt":  262.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "terminology standardisation – liaise with policy officials to ensure consistent and correct Welsh terminology. Regularly share internally standardised terminology with fellow terminologists in Welsh Government and more widely across the translation sector in Wales ensuring that the FSA’s terminology becomes the standard in this field",
+                           "page":  3,
+                           "yPt":  303.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "uploading text onto websites – be responsible for the correct and precise uploading of all Welsh language text onto all FSA websites and manage all Welsh content going forward",
+                           "page":  3,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "manage the FSA’s translation memory software – whilst using this software on a daily basis to translate the bulk of the FSA’s content, manage and maintain the translation memory and term base to ensure the most efficient and effective use",
+                           "page":  3,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "contribute to the FSA Welsh language social media accounts – currently a Welsh language Facebook page and Twitter account.",
+                           "page":  3,
+                           "yPt":  386.65
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  441.75
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Lead and manage Welsh language projects (e.g. publicity campaigns, new websites) to ensure Welsh language is given due consideration at every step of the process;",
+                           "page":  3,
+                           "yPt":  483.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  524.65
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Work with the Welsh Language Manager to take responsibility for developing effective partnerships with key stakeholders e.g. Welsh Language Commissioner, Cymdeithas Cyfieithwyr Cymru, specialist terminologists;",
+                           "page":  3,
+                           "yPt":  552.4
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  565.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Promote the FSA’s Welsh Language resources to ensure that the Agency not only provides its services through the medium of Welsh but also lets the public know when services are available in Welsh (FSA Welsh Language Scheme 2008-2012, point 3.3); ",
+                           "page":  3,
+                           "yPt":  594.4
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  608.25
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Deal with any other Welsh language matters that may arise e.g. help to cast suitable actors for publicity campaigns, liaison with Welsh-language media, advice on recruitment etc.",
+                           "page":  3,
+                           "yPt":  650.25
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  706.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Mandatory Qualifications / licences, and Membership of professional bodies:",
+                           "page":  3,
+                           "yPt":  14.65
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  749.25
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Degree in Welsh or equivalent degree / experience.",
+                           "page":  3,
+                           "yPt":  760.9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  772.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Full membership of the Association of Welsh Translators (Cymdeithas Cyfieithwyr Cymru) – or basic membership working towards full membership.   ",
+                           "page":  3,
+                           "yPt":  785.65
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  15.75
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Awareness or working knowledge of translation memory software.",
+                           "page":  4,
+                           "yPt":  31.5
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  47.25
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  92.65
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  108.4
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  124.15
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  155.25
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\tPart C: Competency Profile",
+                           "page":  4,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Civil Service Competencies Framework and Professional Framework (Essential)",
+                           "page":  4,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Please refer to the Civil Service Competencies Framework and any Professional Frameworks as applicable – Including the Levels for each grade. ",
+                           "page":  4,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  199.9
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Highlight the six key Competencies Civil service and Professional Frameworks and any aspects of these competency frameworks that are particularly important to the post. ",
+                           "page":  4,
+                           "yPt":  218.65
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Seeing the Big Picture ",
+                           "page":  4,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Develop an understanding of own area’s strategy and how this contributes to departmental priorities",
+                           "page":  4,
+                           "yPt":  264
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Be alert to emerging issues and trends which might impact or benefit own and team’s work",
+                           "page":  4,
+                           "yPt":  283.9
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Making Effective Decisions",
+                           "page":  4,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Make decisions when they are needed, even if they prove difficult or unpopular",
+                           "page":  4,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Leading and Communicating ",
+                           "page":  4,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  114,
+                           "text":  "Communicate using appropriate styles, methods and timing, including digital channels to maximise understanding and impact",
+                           "page":  4,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Communicate in a succinct, engaging manner and stand ground when needed ",
+                           "page":  4,
+                           "yPt":  435.75
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  451.15
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Collaborating and Partnering  ",
+                           "page":  4,
+                           "yPt":  466.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Establish relationships with a range of stakeholders to support delivery of business outcomes",
+                           "page":  4,
+                           "yPt":  500.25
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Encourage collaborative team working within own team and across the Department",
+                           "page":  4,
+                           "yPt":  521.65
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  121,
+                           "text":  "Managing a Quality Service  ",
+                           "page":  4,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Make effective use of project management skills and techniques to deliver outcomes, including identifying risks and mitigating actions",
+                           "page":  4,
+                           "yPt":  582
+                       },
+                       {
+                           "index":  123,
+                           "text":  "Work with team to set priorities, goals, objectives and timescales ",
+                           "page":  4,
+                           "yPt":  598.15
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  613.9
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Delivering at Pace",
+                           "page":  4,
+                           "yPt":  629.65
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Plan ahead but reassess workloads and priorities if situations change or people are facing conflicting demands",
+                           "page":  4,
+                           "yPt":  658.5
+                       },
+                       {
+                           "index":  127,
+                           "text":  "Regularly monitor own and team’s work against milestones or targets and act promptly to keep work on track and maintain performance",
+                           "page":  4,
+                           "yPt":  675
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  690.75
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007\f",
+                           "page":  4,
+                           "yPt":  706.5
+                       },
+                       {
+                           "index":  130,
+                           "text":  "Additional Competencies:",
+                           "page":  4,
+                           "yPt":  735.4
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  280.9
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\fExperience of providing a high quality translation service, including a simultaneous translation service; ",
+                           "page":  4,
+                           "yPt":  764.65
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Understanding of Welsh language legislation and upcoming Welsh Language Standards and experience of implementing Welsh language policy;",
+                           "page":  5,
+                           "yPt":  14.25
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Experience of standardising terminology;",
+                           "page":  5,
+                           "yPt":  25.9
+                       },
+                       {
+                           "index":  135,
+                           "text":  "Highly developed IT skills, including webmaster skills and a variety of social media channels;",
+                           "page":  5,
+                           "yPt":  25.9
+                       },
+                       {
+                           "index":  136,
+                           "text":  "Proven planning, organising and prioritisation skills.",
+                           "page":  5,
+                           "yPt":  37.5
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  66
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u0007\f",
+                           "page":  5,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  139,
+                           "text":  "For further information on the role and the work of the branch, please contact:",
+                           "page":  5,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Line Manager:",
+                           "page":  5,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u0007Sioned Fidler – Welsh Language Manager",
+                           "page":  5,
+                           "yPt":  37.5
+                       },
+                       {
+                           "index":  142,
+                           "text":  "E-mail: sioned.fidler@food.gov.uk",
+                           "page":  5,
+                           "yPt":  172.5
+                       },
+                       {
+                           "index":  143,
+                           "text":  "( 02920 67 8970",
+                           "page":  5,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  207.75
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  228.4
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  226.5
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  243
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  259.5
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  298.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  347.65
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

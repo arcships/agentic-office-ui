@@ -1,0 +1,189 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0200-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:10Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0200-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0200-docx.docx",
+                   "sha256":  "bc084f30c5a218d02039dbcd77d626a42613a72431423510abf4fbb6a1330513",
+                   "bytes":  40455
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  24,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2017/03",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to cyclist incidents within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "For the period beginning January 2006 until the end of December 2016, please provide information for the following questions.  ",
+                           "page":  1,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "1) How many cyclists make complaints to (relevant department) about road safety every month?",
+                           "page":  1,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "2) How many road safety incidents take place each month involving a cyclist?",
+                           "page":  1,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  11,
+                           "text":  "3) How many crashes occur each month involving a cyclist and a motor vehicle?",
+                           "page":  1,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "If the data doesn’t stretch back to 2006, please use the earliest that you have.  When possible, please break up data month by month.  Please provide the responses in an Excel spreadsheet",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  316.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Please see attached spreadsheet relating to cyclist incidents attended by the Service since 2010. We do not hold information on complaints for these type of incidents.",
+                           "page":  1,
+                           "yPt":  342.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  367.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0001",
+                           "page":  1,
+                           "yPt":  393.4
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  531.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

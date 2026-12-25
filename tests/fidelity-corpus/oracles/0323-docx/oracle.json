@@ -1,0 +1,3944 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0323-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:00:10Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0323-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0323-docx.docx",
+                   "sha256":  "a26f733082f3373a36336fdc4a9bb89767ec734283326185ebe9df7f4d14b92a",
+                   "bytes":  283262
+               },
+    "oraclePdf":  null,
+    "pageCount":  16,
+    "paragraphCount":  557,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  842,
+                         "topMarginPt":  53.95,
+                         "bottomMarginPt":  63.8,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  " ",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "The Mayor’s 2020 Vision ",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Submission by London Councils",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Introduction",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "In responding to the Mayor’s proposed development of a 2020 vision for London, we believe it is important for the Mayor to articulate whether this is a strategy he wishes to own personally or to share in the development of with London Councils. The former approach runs the risk of the strategy not surviving beyond the present period of office. Should he wish to work with us to develop a shared vision, then this vision document needs to be one which is iterative and which can continue to evolve over time. ",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Boroughs are eager to build on their critical role in shaping and developing the social and physical infrastructure of our city to meet the aspirations of our communities for 2020 and beyond.  There is, however, a frustration with the lack of devolution to local government by the Mayor and frustration that in some cases devolution from central government, which is enjoyed outside by local authorities outside London, has halted at the regional tier of government at City Hall. In our view this is weakening London’s ability to grow and meet the challenges our City and its residents face. We believe a shared vision for 2020 must resolve these matters and must carry with it a willingness of the Mayor himself to delegate more to boroughs and to support the delegation of powers from central government beyond City Hall to London’s boroughs. ",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Summary",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "This submission sets out changes that London’s boroughs are calling for to enable them to deliver on our shared aspirations for a socially and economically vibrant city in 2020:",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  499.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  528.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Devolved Powers",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  543.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Our first request is for powers to be devolved to borough level to enable more responsive services in the areas of skills development, tackling worklessness and supporting individuals towards economic independence.",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  557.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  601.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Infrastructure and Economic Growth",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  616.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Our second request is for a range of powers and flexibilities that would free boroughs to promote economic growth in their areas and act as clients to develop the infrastructure which can unlock regeneration and growth. ",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  630.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  674.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Leadership of Public Services ",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  688.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Our third call is for an expanded role for boroughs as leaders of place and co-ordinators of all public services in their area, so that new solutions can be developed by joining up multiple public interventions in an efficient and responsive package. This is key to developing services and building neighbourhoods which relate directly to the needs and aspirations of our residents.",
+                           "page":  1,
+                           "xPt":  81,
+                           "yPt":  703.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  23,
+                           "text":  "We call on the Mayor to work with us in promoting this package of freedoms and in ensuring that priorities for infrastructure investment support the crucial role of localities in building the London we all want to see in 2020 and beyond.",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  68.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  112.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Part 1: Context and Supporting Evidence",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  143.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Over the next decade London’s population is forecast to grow by 14 per cent. A global city, with a young, diverse population – during this period London will see growth in the number of young children unmatched across England. There will also be significant growth in the population of adults over 75, but this will be less than that seen across the country. These changes will create unprecedented demands on services for children and older adults although London’s diversity means that these pressures will be felt unevenly.",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  156
+                       },
+                       {
+                           "index":  28,
+                           "text":  "The pressure of London’s residents and the wider economy is reflected in the infrastructure priorities of London’s boroughs. There is an overwhelming need to focus on transport capacity both to facilitate the movement of people and freight and also to unlock the development sites which can provide more housing and space for new economic growth. ",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  253.15
+                       },
+                       {
+                           "index":  29,
+                           "text":  "The need for additional school places is well established but underfunded. The demand for more places sits alongside the need to deepen London’s connectivity and resilience. Super-fast broadband and investment in Wi-Fi infrastructure is a vital component of future economic success. Flood defence, distributed energy and heat generation schemes are required to facilitate the agenda for growth which is essential to meet the needs of a growing city in a sustainable way.",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The challenges facing London include a lack of commissioning capacity across the capital. Setting aside the conclusion of the debate, London Councils is supportive of the Mayor’s intervention to demonstrate leadership on the issue on airport capacity, which contrasts with the government’s approach that transfers the decision on capacity and location into the medium-term. ",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  418.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "At the same time, boroughs experience great frustration at what we perceive to be critical local infrastructure projects which are held up or delayed due to the lack of capacity within TfL. This is not meant as a criticism, but marks a request that powers be devolved to boroughs to initiate and act as a client for local infrastructure, to increase the commissioning capacity to meet the demands of new investment.  London simply cannot develop at the pace it needs to meet present demand, the future requirements of over a million new residents with a commissioning monopoly held by a single organisation.  London’s boroughs need to be freed up to act as commissioning clients to help develop the shared vision for infrastructure and growth we all seek. ",
+                           "page":  2,
+                           "xPt":  85.15,
+                           "yPt":  501.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\f",
+                           "page":  2,
+                           "xPt":  56.65,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Part 2: London Councils’ Call for Change",
+                           "page":  3,
+                           "xPt":  56.65,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  56.65,
+                           "yPt":  70.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Skills, Worklessness and Welfare",
+                           "page":  3,
+                           "xPt":  56.65,
+                           "yPt":  82.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  56.65,
+                           "yPt":  95.25
+                       },
+                       {
+                           "index":  37,
+                           "text":  "We believe that if we are to make the best use of the commissioning of skills provision, including further education, there is a greater need for direct oversight by the Mayor and London’s boroughs. The LEP is setting a strategy for economic growth, while the annual funding of colleges and skills generally takes place outside these strategic economic goals and with no oversight by London’s elected politicians or business leaders.  We believe that higher levels of skills will be required to equip Londoners to meet the needs of the economy and current provision is not meeting this requirement. ",
+                           "page":  3,
+                           "xPt":  74.65,
+                           "yPt":  108
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Devolution of powers would allow the delivery of a skills commissioning strategy which directly relates to the economic priorities and skills needs identified by London’s employers. Such a plan for devolution would match the aspirations set out in Lord Heseltine’s recent report and enable a more flexible and nuanced approach to be developed to meet the skills requirements for London.",
+                           "page":  3,
+                           "xPt":  74.65,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Programmes to tackle worklessness, including the Work Programme are commissioned at a distance by DWP and are unable to build on local knowledge, connections and skills.  Job Centre Plus, for example, remains a highly centralised agency, which is structured in a way that hinders its ability to engage with local partnership initiatives.  This centralist approach risks wasting significant sums of public money, without delivering badly needed services, particularly for those at some distance from employability. ",
+                           "page":  3,
+                           "xPt":  74.65,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Here, the devolution of commissioning powers to boroughs would allow a flexible and responsive local approach tailored to the needs of individuals and would enable local authorities to wrap additional services around the needs of those seeking work. Boroughs lead on the provision of child care, drug and alcohol strategies, commission volunteering projects and often run localised employment schemes. The ability to connect these services and budget regimes together to help people access work can only be achieved at the most local level but offers the best prospect of tailoring approaches to the needs of individual clients. At a time when personalisation is increasingly the focus for the provision of adult and children’s care services, it remains an anomaly that a similar approach is not adopted in preparing people for work.  ",
+                           "page":  3,
+                           "xPt":  74.65,
+                           "yPt":  399.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Infrastructure and Economic Growth ",
+                           "page":  3,
+                           "xPt":  56.65,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  56.65,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Boroughs are keen to play an increasing part in promoting growth, economic development and regeneration, as demonstrated by the range of ambitious plans we have put in place. In order to fully realise these aspirations fully, however, boroughs will require additional powers and flexibilities.",
+                           "page":  3,
+                           "xPt":  74.65,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "In order to pursue an active and vibrant growth strategy, boroughs need to be released to act as commissioners in the development of transport schemes which can unlock small sites and provide the connectivity we believe is vital. TfL will still need to lead on many of the major infrastructure projects of the city,  but there seems to us no reason why this should remain a monopoly. Canary Wharf has recently acted as client for the Isle of Dogs Cross Rail Station and the Royal Borough of Greenwich and Berkeley Homes have had to develop the financial package to secure a Cross Rail Station at Woolwich. ",
+                           "page":  3,
+                           "xPt":  74.65,
+                           "yPt":  648.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "We would like to see boroughs freed to do more. This will become all the more important if the decision is made to create a new airport hub. A new hub will potentially require additional road and public transport capacity to connect it to the heart of the capital. The danger is this will create a bottleneck in commissioning capacity within London and mean other important strategic and local schemes are pushed further back at precisely the time London is expanding more rapidly than at any time in living memory. The creation of more commissioning capacity by using boroughs is crucial to meet the demands which already exist. (A list of some projects identified by boroughs is attached as appendix 1 to this note). This would simply require the delegation by the Mayor of powers (under s38 of the GLA Act 1999) to local authorities or a consortium of local authorities/stakeholders.  ",
+                           "page":  4,
+                           "xPt":  74.65,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  46,
+                           "text":  "In addition, councils require additional planning powers to manage and secure the regeneration and expansion of our Town Centres. For example, we need the tools to safeguard the vitality of town centres, including amendments to use classifications that would allow local decisions on the proliferation of betting shops, alongside provision for full cost recovery that would allow councils to better resource planning services and deliver speedier decisions.",
+                           "page":  4,
+                           "xPt":  74.65,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Boroughs stand ready to promote growth by building more genuinely affordable housing, but desperately need more flexibility to borrow against housing revenue for new developments. Similarly we are keen to have access to new income streams that would allow a platform for further borrowing and investment, such as tolls or a share of the increase in the national tax take.",
+                           "page":  4,
+                           "xPt":  74.65,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Boroughs would welcome clearer powers to encourage developers and contractors to employ local labour and use local supply chains.",
+                           "page":  4,
+                           "xPt":  74.65,
+                           "yPt":  389.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Investment in strategic social and economic infrastructure is an essential requirement for many local growth initiatives that have been identified and it will be important for regional plans to build in these often modest requests which offer a significant payback.",
+                           "page":  4,
+                           "xPt":  74.65,
+                           "yPt":  428.65
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Leadership of Public Services ",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  56.65,
+                           "yPt":  494.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "The community leadership role of councils is underscored by our democratic mandate. As London expands, it becomes increasingly important to ensure public services work in a coordinated manner to meet the demands of a rising population. This can only be done by London’s elected boroughs.   ",
+                           "page":  4,
+                           "xPt":  74.65,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "The evidence of innovative work in boroughs, including the Total Place and Whole Place Community Budget pilots, offers a template for a more ambitious and effective ‘place-shaping’ role for boroughs.  This would see councils working with partners to dovetail and align services to present a seamless service offer that would be built around individual needs.   This approach would overcome the tendency of public service providers, in difficult economic climates, to centralise the delivery of services along the lines of government spending silos.",
+                           "page":  4,
+                           "xPt":  74.65,
+                           "yPt":  575.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "An expanded leadership role, supported by additional flexibilities, would encourage joint initiatives across housing and transport, health and social care, skills and employment and enforcement and local policing to support local priorities in our towns and neighbourhoods.  In particular, this approach also has the potential to tackle the multi-dimensional nature of persistent poverty and inequality and to promote convergence of social and economic outcomes across the capital.  ",
+                           "page":  4,
+                           "xPt":  74.65,
+                           "yPt":  687.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "More autonomy to lead at a local level will allow us to deliver on the priorities of local residents, ranging from the economy, protecting the vulnerable to quality of life issues.   This will be key to delivering a city made up of safe, healthy, green and economically vibrant neighbourhoods and towns.",
+                           "page":  5,
+                           "xPt":  74.65,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  56,
+                           "text":  "In making the case for expanding councils’ leadership and co-ordination role, there is much that we could draw on from the emerging findings of the Community Budget pilots. These warrant closer examination as a template for new ways of working across local public services to drive growth, tackle dependency, create jobs and reduce offending. ",
+                           "page":  5,
+                           "xPt":  74.65,
+                           "yPt":  122.25
+                       },
+                       {
+                           "index":  57,
+                           "text":  "To take this approach forward we need new mechanisms to empower local authorities, such as a new right to bid (possibly sub-regionally, or in partnership with the GLA) for a pooling of budgets and functions across the public sector.  This pooling of budgets and responsibilities under local leadership will be key to joining up the multitude of public interventions in an efficient and responsive package.   ",
+                           "page":  5,
+                           "xPt":  74.65,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Funding",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  273
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  285.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "In order to deliver the social and physical infrastructure that is required to underpin London’s growth, boroughs have identified a range of funding flexibilities and enhancements.   We have set out some headline points here and will use the supporting detail to inform our contribution to the London Funding Commission.  These ideas include:",
+                           "page":  5,
+                           "xPt":  74.65,
+                           "yPt":  298.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "More ambitious plans for business rate retention and growth (challenging the government’s proposals)",
+                           "page":  5,
+                           "xPt":  74.65,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  62,
+                           "text":  "London Boroughs should not be excluded from the opportunities presented by City Deals. ",
+                           "page":  5,
+                           "xPt":  74.65,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Streamlining of funding sources from the GLA group for development (Outer London Fund; Growing places etc) to work towards a single pot with locally determined priorities.",
+                           "page":  5,
+                           "xPt":  74.65,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Creation of an integrated Regeneration function within the GLA to connect the LEP, Housing and Land strategies and Transport Infrastructure together in a more coherent fashion.",
+                           "page":  5,
+                           "xPt":  74.65,
+                           "yPt":  500.65
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Core health and finance settlements that reflect demographic change and the starkly different problems being faced by boroughs that have seen increased need and complexity.",
+                           "page":  5,
+                           "xPt":  74.65,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  66,
+                           "text":  "We would also welcome an open conversation with the Mayor on future use of the Community Infrastructure Levy (CIL), to avoid growing out local development opportunities.",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "For completeness, we also attach at Appendix 2, London Councils’ evidence to the London Finance commission.",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  660
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\f",
+                           "page":  5,
+                           "xPt":  56.65,
+                           "yPt":  672.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Conclusion ",
+                           "page":  6,
+                           "xPt":  56.65,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  56.65,
+                           "yPt":  70.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "London Boroughs are keen to develop a shared vision for London 2020. As part of this endeavour, we hope that the Mayor will commit to working towards an agenda for devolution which enables London’s councils to play a greater role in meeting the needs of our growing population. ",
+                           "page":  6,
+                           "xPt":  74.65,
+                           "yPt":  82.9
+                       },
+                       {
+                           "index":  73,
+                           "text":  "In doing so, we recognise there are obvious areas where work is best conducted at a City wide level. However, it is important to the development of a shared vision that the Mayor commits to ensuring boroughs can be empowered to contribute to work for which they are best suited.  Specifically, we believe:",
+                           "page":  6,
+                           "xPt":  74.65,
+                           "yPt":  150.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Devolution of  power and  influence over:",
+                           "page":  6,
+                           "xPt":  80.65,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  75,
+                           "text":  " The commissioning of adult skills training alongside the Mayor and the LEP;",
+                           "page":  6,
+                           "xPt":  74.65,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "The commissioning of personalised programmes to tackle worklessness and unemployment. ",
+                           "page":  6,
+                           "xPt":  74.65,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Devolved commissioning powers for boroughs to promote economic growth, including: ",
+                           "page":  6,
+                           "xPt":  83.65,
+                           "yPt":  323.25
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Empowering boroughs to deliver directly on transport infrastructure, to improve connectivity and unlock development sites;",
+                           "page":  6,
+                           "xPt":  74.65,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Flexibilities to maximise  borrowing against housing revenue; ",
+                           "page":  6,
+                           "xPt":  74.65,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Measures to ensure developers use local labour and suppliers.",
+                           "page":  6,
+                           "xPt":  74.65,
+                           "yPt":  427.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "An expanded role for boroughs in the leadership and coordination of public services in their area, including:",
+                           "page":  6,
+                           "xPt":  87,
+                           "yPt":  452.65
+                       },
+                       {
+                           "index":  82,
+                           "text":  "The commissioning of personalised programmes to tackle worklessness and unemployment. ",
+                           "page":  6,
+                           "xPt":  74.65,
+                           "yPt":  492
+                       },
+                       {
+                           "index":  83,
+                           "text":  "\fAPPENDIX 1: INFRASTRUCTURE PROJECTS - SELECTION OF BOROUGHS  ",
+                           "page":  6,
+                           "xPt":  56.65,
+                           "yPt":  531.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  66.75
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Borough",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  80.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Project",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  80.25
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  80.25
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Harrow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Step free access Harrow on the Hill station",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Harrow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  112.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Step free access Northwick Park station",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  112.9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  112.9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Harrow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  129
+                       },
+                       {
+                           "index":  95,
+                           "text":  "District Energy Network",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  129
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  129
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Harrow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Harrow and Wealdstone Area Action Plan",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Lewisham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Bakerloo Line extension",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Lewisham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Primary school places",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Lewisham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  193.15
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Secondary school places",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  193.15
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  193.15
+                       },
+                       {
+                           "index":  109,
+                           "text":  "Lewisham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Residential development at Deptford, New Cross, Lewisham Town Centre, Loampit Vale and Catford",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  112,
+                           "text":  "Barking \u0026 Dagenham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  235.15
+                       },
+                       {
+                           "index":  113,
+                           "text":  "A13 Corridor Improvements",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  235.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  235.15
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Barking \u0026 Dagenham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  116,
+                           "text":  "Extension of the DLR from Beckton to Dagenham Dock",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Barking \u0026 Dagenham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Extension of London Overground from Gospel Oak to Barking Riverside",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  121,
+                           "text":  "Barking \u0026 Dagenham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Improvements to Barking Station",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  124,
+                           "text":  "Barking \u0026 Dagenham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  340.5
+                       },
+                       {
+                           "index":  125,
+                           "text":  "School places",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  340.5
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  340.5
+                       },
+                       {
+                           "index":  127,
+                           "text":  "Barking \u0026 Dagenham",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  128,
+                           "text":  "Thames Gateway Heat Main",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  130,
+                           "text":  "Kingston",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  131,
+                           "text":  "Crossrail 2",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Kingston",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Kingston Town Centre Gateway",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  136,
+                           "text":  "Kingston",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  137,
+                           "text":  "District Heat Network",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Kingston",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  140,
+                           "text":  "New secondary school",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  142,
+                           "text":  "Kingston",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Hogsmill valley sewage works",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  145,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Surface access to Heathrow",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  148,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Improvements to A4 Great West Road",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  505.15
+                       },
+                       {
+                           "index":  152,
+                           "text":  "Extension of Overground between Hounslow and Brent Cross via Old Oak Common",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  505.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  505.15
+                       },
+                       {
+                           "index":  154,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  155,
+                           "text":  "Reopening Southall-Brentford line",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  157,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  547.5
+                       },
+                       {
+                           "index":  158,
+                           "text":  "Improvement to Piccadilly line at Boston Manor",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  547.5
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  547.5
+                       },
+                       {
+                           "index":  160,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  563.25
+                       },
+                       {
+                           "index":  161,
+                           "text":  "Upgrade cycle lane along Great West Road",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  563.25
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  563.25
+                       },
+                       {
+                           "index":  163,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  164,
+                           "text":  "Bus Improvements",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  166,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  167,
+                           "text":  "Improved bridges across the borough (Clockhouse Lane, Whitton Road, Hounslow Road, Staines Road, Barnes Rail, Brentford Highstreet)",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  169,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  170,
+                           "text":  "New secondary school",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  172,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  637.5
+                       },
+                       {
+                           "index":  173,
+                           "text":  "Relocation of Waterman\u0027s Art Centre",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  637.5
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  637.5
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  653.65
+                       },
+                       {
+                           "index":  176,
+                           "text":  "High Speed 2 - Old Oak Common station connectivity",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  653.65
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  653.65
+                       },
+                       {
+                           "index":  178,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  669.75
+                       },
+                       {
+                           "index":  179,
+                           "text":  "Hammersmith Flyover",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  669.75
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  669.75
+                       },
+                       {
+                           "index":  181,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  685.5
+                       },
+                       {
+                           "index":  182,
+                           "text":  "Hammersmith Bridge",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  685.5
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  685.5
+                       },
+                       {
+                           "index":  184,
+                           "text":  "Hounslow",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  701.65
+                       },
+                       {
+                           "index":  185,
+                           "text":  "Water management",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  701.65
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  701.65
+                       },
+                       {
+                           "index":  187,
+                           "text":  "Ealing",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  717.75
+                       },
+                       {
+                           "index":  188,
+                           "text":  "Improved orbital rail links",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  717.75
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  717.75
+                       },
+                       {
+                           "index":  190,
+                           "text":  "Ealing",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  191,
+                           "text":  "Network of segregated cycle routes",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  193,
+                           "text":  "Ealing",
+                           "page":  7,
+                           "xPt":  56.65,
+                           "yPt":  749.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "Schools",
+                           "page":  7,
+                           "xPt":  147,
+                           "yPt":  749.65
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  561.4,
+                           "yPt":  749.65
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Ealing",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  55.15
+                       },
+                       {
+                           "index":  197,
+                           "text":  "Primary health care",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  55.15
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  55.15
+                       },
+                       {
+                           "index":  199,
+                           "text":  "Ealing",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Water network",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  202,
+                           "text":  "Ealing",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  203,
+                           "text":  "Wifi provision",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  205,
+                           "text":  "Kensington \u0026 Chelsea",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  206,
+                           "text":  "Crossrail station in the borough",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  208,
+                           "text":  "Lambeth",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  209,
+                           "text":  "Northern Line extension",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  211,
+                           "text":  "Lambeth",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  212,
+                           "text":  "Vauxhall Gyratory",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  214,
+                           "text":  "Lambeth",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  215,
+                           "text":  "Waterloo Station",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  217,
+                           "text":  "Lambeth",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  218,
+                           "text":  "School places",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  220,
+                           "text":  "Lambeth",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  221,
+                           "text":  "Housing",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  223,
+                           "text":  "Lambeth",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  224,
+                           "text":  "Broadband",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  226,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  227,
+                           "text":  "Romford Station interchange",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  229,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  230,
+                           "text":  "Upgrade of Essex Thames-side railway, new station at Beam Park",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  232,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  233,
+                           "text":  "Romford Public Realm",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  235,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  236,
+                           "text":  "Bus access to London Riverside Business Improvement District",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  238,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  239,
+                           "text":  "Bridge over Rainham Creek",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  241,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  242,
+                           "text":  "Improved link between Harold Hill and Harold Wood Crossrail station",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  244,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  245,
+                           "text":  "Flood defence and flood plain works",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  247,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  248,
+                           "text":  "Site remediation work",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  250,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  251,
+                           "text":  "Improved cycle links",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  253,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  254,
+                           "text":  "Access to River Thames",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  256,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  257,
+                           "text":  "Crossrail connecting Stratford to Grays via Rainham",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  259,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  260,
+                           "text":  "Superfast broadband",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  261,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  262,
+                           "text":  "Havering",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  263,
+                           "text":  "Electricity capacity in Romford",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  265,
+                           "text":  "Richmond",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  433.5
+                       },
+                       {
+                           "index":  266,
+                           "text":  "Rail links to Heathrow",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  433.5
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  433.5
+                       },
+                       {
+                           "index":  268,
+                           "text":  "Richmond",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  269,
+                           "text":  "Extension of District Line to Twickenham",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  271,
+                           "text":  "Richmond",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  272,
+                           "text":  "Pedestrian bridges over the Thames",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  274,
+                           "text":  "Richmond",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  275,
+                           "text":  "Primary school places",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  277,
+                           "text":  "Richmond",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  278,
+                           "text":  "Secondary school places",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  279,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  280,
+                           "text":  "Richmond",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  281,
+                           "text":  "Gas and water supplies",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  283,
+                           "text":  "Richmond",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  284,
+                           "text":  "Drainage",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  286,
+                           "text":  "Merton",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  287,
+                           "text":  "New tram stop at Willow Lane industrial estate",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  288,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  289,
+                           "text":  "Merton",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  561.4
+                       },
+                       {
+                           "index":  290,
+                           "text":  "Capacity enhancements to Tramlink between Sutton and Wimbledon",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  561.4
+                       },
+                       {
+                           "index":  291,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  561.4
+                       },
+                       {
+                           "index":  292,
+                           "text":  "Merton",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  293,
+                           "text":  "Schools",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  294,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  295,
+                           "text":  "Merton",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  296,
+                           "text":  "Healthcare",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  297,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  298,
+                           "text":  "Waltham Forest",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  299,
+                           "text":  "Leyton Underground Station Upgrade",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  301,
+                           "text":  "Waltham Forest",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  635.65
+                       },
+                       {
+                           "index":  302,
+                           "text":  "London Overground - Barking to Gospel Oak Line - Electrification",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  635.65
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  635.65
+                       },
+                       {
+                           "index":  304,
+                           "text":  "Waltham Forest",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  661.9
+                       },
+                       {
+                           "index":  305,
+                           "text":  "Improvements to junction at Selborne road and Hoe Street",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  661.9
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  661.9
+                       },
+                       {
+                           "index":  307,
+                           "text":  "Waltham Forest",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  688.5
+                       },
+                       {
+                           "index":  308,
+                           "text":  "Improvement to Orient Way junction",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  688.5
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  688.5
+                       },
+                       {
+                           "index":  310,
+                           "text":  "Waltham Forest",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  714.75
+                       },
+                       {
+                           "index":  311,
+                           "text":  "Improvement to Ruckholt Road Bridge",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  714.75
+                       },
+                       {
+                           "index":  312,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  714.75
+                       },
+                       {
+                           "index":  313,
+                           "text":  "Waltham Forest",
+                           "page":  8,
+                           "xPt":  56.65,
+                           "yPt":  741
+                       },
+                       {
+                           "index":  314,
+                           "text":  "Decentralised Energy Networks - Wood Street; Waltham Forest Town Hall; Walthamstow Town Centre; Blackhorse Lane; Northern Olympic Fringe",
+                           "page":  8,
+                           "xPt":  147,
+                           "yPt":  741
+                       },
+                       {
+                           "index":  315,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  561.4,
+                           "yPt":  741
+                       },
+                       {
+                           "index":  316,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  55.15
+                       },
+                       {
+                           "index":  317,
+                           "text":  "Woolwich Crossrail",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  55.15
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  55.15
+                       },
+                       {
+                           "index":  319,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  320,
+                           "text":  "Fixed crossing at Gallions Reach",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  321,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  322,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  323,
+                           "text":  "Silvertown Crossing",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  325,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  326,
+                           "text":  "Extension of DLR and Greenwich Waterfront Transit to link Greenwich Peninsula to Woolwich Town Centre, Thamesmead and Abbey Wood",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  327,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  328,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  329,
+                           "text":  "School Places",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  330,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  331,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  332,
+                           "text":  "Primary health care",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  333,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  334,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  335,
+                           "text":  "Flood alleviation",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  336,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  337,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  338,
+                           "text":  "Joining up utilities provision with connected communities agenda",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  340,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  341,
+                           "text":  "Retrofit existing buildings",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  343,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  344,
+                           "text":  "District Heat Network",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  345,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  346,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  347,
+                           "text":  "Street lighting",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  348,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  349,
+                           "text":  "Greenwich",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  350,
+                           "text":  "Superfast broadband",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  351,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  241.5
+                       },
+                       {
+                           "index":  352,
+                           "text":  "Westminster",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  353,
+                           "text":  "Crossrail 2",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  354,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  355,
+                           "text":  "Westminster",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  356,
+                           "text":  "School places",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  357,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  358,
+                           "text":  "Westminster",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  359,
+                           "text":  "Superfast broadband",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  360,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  361,
+                           "text":  "Westminster",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  362,
+                           "text":  "Thames Tideway Tunnel",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  363,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  305.25
+                       },
+                       {
+                           "index":  364,
+                           "text":  "Westminster",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  365,
+                           "text":  "Decentralised Energy Network",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  366,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  367,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  368,
+                           "text":  "Crossrail 2",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  369,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  370,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  371,
+                           "text":  "Improvements to Hackney Wick Station",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  372,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  373,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  374,
+                           "text":  "Improvements to Hackney Central Station",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  375,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  376,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  377,
+                           "text":  "Improvements to Dalston Kingsland Station",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  378,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  379,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  380,
+                           "text":  "Improvements to Homerton Station",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  381,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  382,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  383,
+                           "text":  "Additional capacity on North London Line - Electrification of Barking to Gospel Oak",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  384,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  385,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  433.5
+                       },
+                       {
+                           "index":  386,
+                           "text":  "Stoke Newington Gyratory removal",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  433.5
+                       },
+                       {
+                           "index":  387,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  433.5
+                       },
+                       {
+                           "index":  388,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  389,
+                           "text":  "Improvements to road network",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  390,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  391,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  392,
+                           "text":  "Flood alleviation",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  393,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  394,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  395,
+                           "text":  "Healthcare",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  396,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  397,
+                           "text":  "Hackney",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  398,
+                           "text":  "School places",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  399,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  400,
+                           "text":  "Wandsworth",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  401,
+                           "text":  "Regeneration of Nine Elms",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  402,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  513.4
+                       },
+                       {
+                           "index":  403,
+                           "text":  "Wandsworth",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  404,
+                           "text":  "Investment in Clapham Junction",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  405,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  529.5
+                       },
+                       {
+                           "index":  406,
+                           "text":  "Wandsworth",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  407,
+                           "text":  "Improved Transport across borough",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  408,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  409,
+                           "text":  "Wandsworth",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  561.4
+                       },
+                       {
+                           "index":  410,
+                           "text":  "Crossrail 2",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  561.4
+                       },
+                       {
+                           "index":  411,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  561.4
+                       },
+                       {
+                           "index":  412,
+                           "text":  "Wandsworth",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  413,
+                           "text":  "Connecting SW London and Nine Elms to Heathrow",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  414,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  415,
+                           "text":  "Wandsworth",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  416,
+                           "text":  "Nine Elms Footbridge",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  417,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  418,
+                           "text":  "Wandsworth",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  419,
+                           "text":  "Wandsworth Gyratory",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  420,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  421,
+                           "text":  "Wandsworth",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  422,
+                           "text":  "Superfast broadband",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  423,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  424,
+                           "text":  "Southwark",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  425,
+                           "text":  "Bakerloo Line extension",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  426,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  641.25
+                       },
+                       {
+                           "index":  427,
+                           "text":  "Southwark",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  657.4
+                       },
+                       {
+                           "index":  428,
+                           "text":  "Improvements to Elephant and Castle Tube Station",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  657.4
+                       },
+                       {
+                           "index":  429,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  657.4
+                       },
+                       {
+                           "index":  430,
+                           "text":  "Southwark",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  673.5
+                       },
+                       {
+                           "index":  431,
+                           "text":  "Improvements to Burgess Park",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  673.5
+                       },
+                       {
+                           "index":  432,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  673.5
+                       },
+                       {
+                           "index":  433,
+                           "text":  "Southwark",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  434,
+                           "text":  "Camberwell Town Centre Revitalisation",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  435,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  436,
+                           "text":  "Southwark",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  705.4
+                       },
+                       {
+                           "index":  437,
+                           "text":  "Peckham Rye Station",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  705.4
+                       },
+                       {
+                           "index":  438,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  705.4
+                       },
+                       {
+                           "index":  439,
+                           "text":  "Southwark",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  721.5
+                       },
+                       {
+                           "index":  440,
+                           "text":  "Improvements to Surrey Quays road network",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  721.5
+                       },
+                       {
+                           "index":  441,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  721.5
+                       },
+                       {
+                           "index":  442,
+                           "text":  "Southwark",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  737.25
+                       },
+                       {
+                           "index":  443,
+                           "text":  "Canada Water power and water infrastructure - combined heat and power",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  737.25
+                       },
+                       {
+                           "index":  444,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  737.25
+                       },
+                       {
+                           "index":  445,
+                           "text":  "Bexley",
+                           "page":  9,
+                           "xPt":  56.65,
+                           "yPt":  753.4
+                       },
+                       {
+                           "index":  446,
+                           "text":  "Improvements to Queens Road junction with Erith",
+                           "page":  9,
+                           "xPt":  147,
+                           "yPt":  753.4
+                       },
+                       {
+                           "index":  447,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  561.4,
+                           "yPt":  753.4
+                       },
+                       {
+                           "index":  448,
+                           "text":  "Bexley",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  55.15
+                       },
+                       {
+                           "index":  449,
+                           "text":  "Improved connectivity of Crossrail station at Abbey Wood",
+                           "page":  10,
+                           "xPt":  147,
+                           "yPt":  55.15
+                       },
+                       {
+                           "index":  450,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  55.15
+                       },
+                       {
+                           "index":  451,
+                           "text":  "Bexley",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  452,
+                           "text":  "Extension of Crossrail to Ebbsfleet",
+                           "page":  10,
+                           "xPt":  147,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  453,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  454,
+                           "text":  "Bexley",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  455,
+                           "text":  "A bus-based light transit system connecting with Kent Fastrack ",
+                           "page":  10,
+                           "xPt":  147,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  456,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  457,
+                           "text":  "Bexley",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  458,
+                           "text":  "South eastward extension of the underground or DLR systems.",
+                           "page":  10,
+                           "xPt":  147,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  459,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  460,
+                           "text":  "Bexley",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  461,
+                           "text":  "Extension of the Barclay’s Cycle Hire scheme to Bexleyheath",
+                           "page":  10,
+                           "xPt":  147,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  462,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  119.25
+                       },
+                       {
+                           "index":  463,
+                           "text":  "Redbridge",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  135
+                       },
+                       {
+                           "index":  464,
+                           "text":  "New Ilford station to optimise benefits of Crossrail",
+                           "page":  10,
+                           "xPt":  180,
+                           "yPt":  135
+                       },
+                       {
+                           "index":  465,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  135
+                       },
+                       {
+                           "index":  466,
+                           "text":  "Redbridge",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  467,
+                           "text":  "Implementation of urban integration plans for the 4 Crossrail stations in Redbridge",
+                           "page":  10,
+                           "xPt":  180,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  468,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  469,
+                           "text":  "Redbridge",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  470,
+                           "text":  "Additional investment in school places over and above current capital allocations",
+                           "page":  10,
+                           "xPt":  180,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  471,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  177.4
+                       },
+                       {
+                           "index":  472,
+                           "text":  "Redbridge",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  203.65
+                       },
+                       {
+                           "index":  473,
+                           "text":  "Additional affordable housing.  ",
+                           "page":  10,
+                           "xPt":  180,
+                           "yPt":  203.65
+                       },
+                       {
+                           "index":  474,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  203.65
+                       },
+                       {
+                           "index":  475,
+                           "text":  "Hillingdon",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  476,
+                           "text":  "New and improved North-South bus route/s into Hayes",
+                           "page":  10,
+                           "xPt":  180,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  477,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  219.75
+                       },
+                       {
+                           "index":  478,
+                           "text":  "Hillingdon",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  479,
+                           "text":  "Extension of the Central Line to Uxbridge ",
+                           "page":  10,
+                           "xPt":  180,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  480,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  481,
+                           "text":  "Hillingdon",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  482,
+                           "text":  "New school places, requiring school expansion and new building",
+                           "page":  10,
+                           "xPt":  180,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  483,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  484,
+                           "text":  "Hillingdon",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  485,
+                           "text":  "Remedial measures in  relation to bight from constructing HS2",
+                           "page":  10,
+                           "xPt":  180,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  486,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  561.4,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  487,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  488,
+                           "text":  "\f",
+                           "page":  10,
+                           "xPt":  56.65,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  489,
+                           "text":  "                                                                                                                                                              Appendix 2",
+                           "page":  11,
+                           "xPt":  81,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  490,
+                           "text":  "The London Finance Commission ",
+                           "page":  11,
+                           "xPt":  81,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  491,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  81,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  492,
+                           "text":  "Written Evidence from London Councils",
+                           "page":  11,
+                           "xPt":  81,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  493,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  81,
+                           "yPt":  147.75
+                       },
+                       {
+                           "index":  494,
+                           "text":  "Introduction",
+                           "page":  11,
+                           "xPt":  105,
+                           "yPt":  168.4
+                       },
+                       {
+                           "index":  495,
+                           "text":  "This is London Councils’ response to the invitation of the London Finance Commission to submit written evidence for the Commissions’ consideration.  As the work of the Commission has proceeded, it has become increasingly clear that there is a close connection to the emerging work of the Mayor’s 2020 Vision document. There is a consistent thread in the arguments that London Councils is making to in respect of both elements. For completeness, therefore, we attach at Appendix 1 the written submission we have made in respect of the Mayor’s 2020 Vision process.",
+                           "page":  11,
+                           "xPt":  106.5,
+                           "yPt":  199.15
+                       },
+                       {
+                           "index":  496,
+                           "text":  "London Councils represents London’s local authorities and is committed to fighting for more resources for London and getting the best possible deal for the powers, freedoms and resources and support that will enable London local government to secure its commitments most effectively",
+                           "page":  11,
+                           "xPt":  106.5,
+                           "yPt":  312.75
+                       },
+                       {
+                           "index":  497,
+                           "text":  "London Councils is a strong supporter of devolution and localism and believes that local government, with its firm democratic mandate, is best placed to respond to the needs of its local residents.  ",
+                           "page":  11,
+                           "xPt":  106.5,
+                           "yPt":  382.9
+                       },
+                       {
+                           "index":  498,
+                           "text":  "As the current Spending Review enters its final two years, this Commission signals a timely opportunity to re-assess tax and spending arrangements for London. Through a positive and complementary approach, London Councils believes that there is real potential for the Mayor of London and boroughs to use the work of the commission and the 2020 vision to make valuable social and economic improvements for Londoners.",
+                           "page":  11,
+                           "xPt":  106.5,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  499,
+                           "text":  "At a time of considerable pressure on the resources available to public services, with boroughs facing significant year-on-year reductions in core government grant, the scale of the challenge is significant.  London Councils analysis suggests that on the current trajectories for spending power (total income) and service demand, London local government will see a funding gap of at least £2.4bn by 2020.",
+                           "page":  11,
+                           "xPt":  106.5,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  500,
+                           "text":  "This is amplified by high levels of unemployment, increased demand for adult social care, continuing levels of offending and acute housing need. Councils and other public services are responding to these challenges by rigorously examining the way they do business and exploring innovative ways of delivering more for less. In these tough times, it’s even more important that regional and local partners focus on aligning our efforts, building on the achievements both of our different institutions and our joint work. ",
+                           "page":  11,
+                           "xPt":  106.5,
+                           "yPt":  608.25
+                       },
+                       {
+                           "index":  501,
+                           "text":  "\fResponding to the Commissions’ questions",
+                           "page":  11,
+                           "xPt":  81,
+                           "yPt":  707.25
+                       },
+                       {
+                           "index":  502,
+                           "text":  "The Commission has helpfully set out a number of questions and we use these in the following section as a platform for setting out our key proposals and evidence.",
+                           "page":  12,
+                           "xPt":  85.5,
+                           "yPt":  84.4
+                       },
+                       {
+                           "index":  503,
+                           "text":  "Q1. Do you consider the funding arrangements for the capital are too centralised (that is, at the national government level)? Why/why not?",
+                           "page":  12,
+                           "xPt":  56.65,
+                           "yPt":  125.65
+                       },
+                       {
+                           "index":  504,
+                           "text":  "London Councils has consistently argued for greater fiscal autonomy and freedom for local government.  The financial landscape is changing with the funding relationship between central and local government moving from one based on centrally allocated grants to one based upon concepts of financial incentive, underpinned by  risk and reward. Policies such as New Homes Bonus and Business Rate retention signal a funding future in which local authorities will rely less on direct grants; indeed, London Councils’ analysis suggests that by 2019-20 funding for London’s boroughs through direct government grants will reduce by 79% or more (£6.39bn in 2010-11 to £1.36bn by 2018/20).",
+                           "page":  12,
+                           "xPt":  85.5,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  505,
+                           "text":  "London Councils supports the ambition of the London Finance Commission: to help improve the tax and public spending arrangements for London in order to promote jobs and growth, and to examine the potential for greater devolution of both taxation and the control of resources to achieve this goal. A key principle of greater devolution of budgets for the provision of services is the need for the appropriate level and structures of democratic governance. ",
+                           "page":  12,
+                           "xPt":  85.5,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  506,
+                           "text":  "Greater fiscal autonomy for London, and London’s boroughs in particular, is vital to enable long term planning, management and investment of resources that will be required to tackle some of the entrenched, complex issues that our communities face. Current short term grant funding via central silos is insufficient to meet the needs of London’s diverse communities. ",
+                           "page":  12,
+                           "xPt":  85.5,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  507,
+                           "text":  "Our view of devolution is underpinned by the importance of the local democratic mandate. As London expands it becomes increasingly important to ensure public services work in a co-ordinated manner to meet the needs of a rising population. The evidence of innovative work in boroughs, including Total Place and Whole Place Community budgets pilots offers a template for a more ambitious place shaping role for boroughs. Local leadership of place by councils is key to coping with public finance austerity and finding new ways of working across local public services to drive growth, tackle dependency, create jobs and reduce offending.",
+                           "page":  12,
+                           "xPt":  85.5,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  508,
+                           "text":  "Q2. What alternative options would you like to see considered, especially to promote jobs and growth?  Is there a case for greater devolution of taxes, or more direct assignment of tax receipts, to London?  Should any such options cover only existing services run by the GLA and the boroughs, or might they go wider as part of a greater devolution of power?",
+                           "page":  12,
+                           "xPt":  56.65,
+                           "yPt":  578.25
+                       },
+                       {
+                           "index":  509,
+                           "text":  "Devolution of national services",
+                           "page":  12,
+                           "xPt":  56.65,
+                           "yPt":  648.4
+                       },
+                       {
+                           "index":  510,
+                           "text":  "We believe that devolution of national services, currently delivered through Whitehall silos, is key to both better tailored and integrated local services and to securing outcomes with less overall resource.  Joining up at the local level is key to creating the sort of focussed wrap around services that aids prevention of costly interventions and better targets resource for support (e.g. helping people in communities escape from welfare and into work)..  ",
+                           "page":  12,
+                           "xPt":  85.5,
+                           "yPt":  675
+                       },
+                       {
+                           "index":  511,
+                           "text":  "The current piloting of Whole Place Community budgets, including that in west London, is very likely to demonstrate the benefits of this approach at the level of an individual locality, or groups of councils.  It is consistent with the arguments London Councils has previously made both in our 2010 Manifesto for Londoners and, earlier this year, in our ‘asks’ of Mayoral candidates, Governing London Towards 2016.",
+                           "page":  13,
+                           "xPt":  85.5,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  512,
+                           "text":  "A major area of focus for this approach is that of skills, worklessness and welfare. This submission focuses on those areas.  ",
+                           "page":  13,
+                           "xPt":  85.5,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  513,
+                           "text":  "We believe that if we are to make the best use of the commissioning of skills provision, including further education, there is a greater need for direct oversight by the Mayor and London’s boroughs. The LEP is setting a strategy for economic growth, while the annual funding of colleges and skills generally takes place outside these strategic economic goals and with no oversight by London’s elected politicians or business leaders.  We believe that higher levels of skills will be required to equip Londoners to meet the needs of the economy and current provision is not meeting this requirement. ",
+                           "page":  13,
+                           "xPt":  85.5,
+                           "yPt":  179.65
+                       },
+                       {
+                           "index":  514,
+                           "text":  "Devolution of powers would allow the delivery of a skills commissioning strategy which directly relates to the economic priorities and skills needs identified by London’s employers. Such a plan for devolution would match the aspirations set out in Lord Heseltine’s recent report and enable a more flexible and nuanced approach to be developed to meet the skills requirements for London.",
+                           "page":  13,
+                           "xPt":  85.5,
+                           "yPt":  293.65
+                       },
+                       {
+                           "index":  515,
+                           "text":  "Programmes to tackle worklessness, including the Work Programme are commissioned at a distance by DWP and are unable to build on local knowledge, connections and skills.  Job Centre Plus, for example, remains a highly centralised agency, which is structured in a way that hinders its ability to engage with local partnership initiatives.  This centralist approach risks wasting significant sums of public money, without delivering badly needed services, particularly for those at some distance from employability. ",
+                           "page":  13,
+                           "xPt":  85.5,
+                           "yPt":  378.4
+                       },
+                       {
+                           "index":  516,
+                           "text":  "Here, the devolution of commissioning powers to boroughs would allow a flexible and responsive local approach tailored to the needs of individuals and would enable local authorities to wrap additional services around the needs of those seeking work. Boroughs lead on the provision of child care, drug and alcohol strategies, commission volunteering projects and often run localised employment schemes. The ability to connect these services and budget regimes together to help people access work can only be achieved at the most local level but offers the best prospect of tailoring approaches to the needs of individual clients. At a time when personalisation is increasingly the focus for the provision of adult and children’s care services, it remains an anomaly that a similar approach is not adopted in preparing people for work.  ",
+                           "page":  13,
+                           "xPt":  85.5,
+                           "yPt":  477.75
+                       },
+                       {
+                           "index":  517,
+                           "text":  "We believe that the simplest way to achieve devolution would be for the government to devolve the share of central government resources that is applied to these areas in the Capital through national bodies, e.g. the Skills Funding Agency and the Department for Work and Pensions, directly to London local government.",
+                           "page":  13,
+                           "xPt":  85.5,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  518,
+                           "text":  "We would argue for devolution of taxes equivalent to the amount currently spent by these departments through central government DEL – London would then have to manage delivery within a tax envelope for which it is responsible.  This would ensure fiscal discipline for which local government has a proven track and it would introduce incentives to drive efficiencies and a focus on the wider London economy to maintain and improve the tax base.",
+                           "page":  13,
+                           "xPt":  85.5,
+                           "yPt":  705.4
+                       },
+                       {
+                           "index":  519,
+                           "text":  "The lack of detailed regional data makes it impossible to estimate accurately the annual cost of the three areas, but based on such data as is available we know that:",
+                           "page":  14,
+                           "xPt":  85.5,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  520,
+                           "text":  "Approximately £1bn is spent in London on skills provision commissioning (i.e. the Skills Funding Agency budget in London); ",
+                           "page":  14,
+                           "xPt":  81.75,
+                           "yPt":  94.9
+                       },
+                       {
+                           "index":  521,
+                           "text":  "The Work Programme contract values in London equate to £480m for the period June 2011 to April 2016, or in the region of £100m per year; ",
+                           "page":  14,
+                           "xPt":  81.75,
+                           "yPt":  136.9
+                       },
+                       {
+                           "index":  522,
+                           "text":  "The boroughs received £88m in 2012/13 for the administration of Housing Benefit and Council Tax Benefit.  Taking on the management and administration of the wider welfare system in London would add significantly to this cost to account for the additional activity of, for example, supporting extra claimants requiring help with Universal Credit claims.  ",
+                           "page":  14,
+                           "xPt":  81.75,
+                           "yPt":  178.9
+                       },
+                       {
+                           "index":  523,
+                           "text":  "The pragmatic approach to tax devolution is to build on what is already available and where there are existing mechanisms for allocation and an agreed view of borough and GLA influence.  The two obvious areas where this would hold true would be business rates and council tax.",
+                           "page":  14,
+                           "xPt":  85.5,
+                           "yPt":  264
+                       },
+                       {
+                           "index":  524,
+                           "text":  "Both London Councils and the GLA have argued that, under the business rates retention system operating from 2013, the 50% central share of business rates yield that will be taken into Whitehall should remain in London.  If this premise is accepted, the first ask of government might be for full localisation of 100% of the business rates yield.  For 2013/14 this is estimated to be £3.3bn, of which the boroughs would retain 60%, or around £2bn.",
+                           "page":  14,
+                           "xPt":  85.5,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  525,
+                           "text":  "Subject to a full assessment of the funding required for the three areas proposed, it seems likely that this amount would be sufficient and might leave an excess, opening up the opportunity for consideration of other areas that might be suitable for a similar approach, which might include, for instance, offender management/re-offending responsibilities.",
+                           "page":  14,
+                           "xPt":  85.5,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  526,
+                           "text":  "However, the risk involved in planning on the basis of a single, and potentially volatile tax is risky; nor is a move to 100% localisation in one jump likely, which would lead to consideration of other taxes that might be combined into a mixed portfolio.  There are a range of other possibilities for tax devolution and/or assignment, and of course new taxes.  ",
+                           "page":  14,
+                           "xPt":  85.5,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  527,
+                           "text":  "It will be important that taxes selected for devolution create incentives and are viable over time without reliance on changes to the tax rate.  It is equally important that governance systems are created to ensure robust mechanisms for decision making between the boroughs and the GLA.",
+                           "page":  14,
+                           "xPt":  85.5,
+                           "yPt":  559.5
+                       },
+                       {
+                           "index":  528,
+                           "text":  "Local control of Council Tax",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  629.65
+                       },
+                       {
+                           "index":  529,
+                           "text":  "It is well documented that the UK has one of the most centralised taxation systems in the world.  The extent of Whitehall control over council tax is bringing its future as a viable future ‘local’ tax into question.  London Councils believes that for Council Tax to remain viable as a tax base in the future decisions should be made by those with the local democratic mandate to represent, and answer to, their local communities.",
+                           "page":  14,
+                           "xPt":  85.5,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  530,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  56.65,
+                           "yPt":  741
+                       },
+                       {
+                           "index":  531,
+                           "text":  "Deregulation of fees and charges",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  532,
+                           "text":  "There are many services that local government has a statutory duty to deliver, but is required to charge for at a level determined by central government rather than local councillors.  The result is that there are a number of services which leave councils with an overall net loss each year.  This has always been perverse, militating against councils’ ability to work effectively with businesses, help drive growth and it also often has other significant financial consequences for local taxpayers.  In the current financial climate, the time is right for this to be addressed.",
+                           "page":  15,
+                           "xPt":  85.5,
+                           "yPt":  80.65
+                       },
+                       {
+                           "index":  533,
+                           "text":  "London Councils would encourage the Commission to press for deregulation in this area and the freedom for boroughs to set full cost recovery, and in some cases market rate, fees.  Particular examples would be:",
+                           "page":  15,
+                           "xPt":  85.5,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  534,
+                           "text":  "Planning applications",
+                           "page":  15,
+                           "xPt":  81.75,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  535,
+                           "text":  "Building Control",
+                           "page":  15,
+                           "xPt":  81.75,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  536,
+                           "text":  "Land searches",
+                           "page":  15,
+                           "xPt":  81.75,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  537,
+                           "text":  "Licensing",
+                           "page":  15,
+                           "xPt":  81.75,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  538,
+                           "text":  "Q3. In particular regarding capital investment, do you consider that London requires greater financial autonomy to enable it to make effective investment decisions?  How and in what regards?  What implications would this have?",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  539,
+                           "text":  "The Commission is well sighted on the critical need for major capital investment across all of London.  This encompasses not just the need for transport infrastructure investment but also schools and housing.  ",
+                           "page":  15,
+                           "xPt":  85.5,
+                           "yPt":  414.75
+                       },
+                       {
+                           "index":  540,
+                           "text":  "Our work on schools capacity investment is extensive and well documented and we would be pleased to provide the Commission with further details. More broadly, London Councils believes that boroughs need greater devolved commissioning powers in order for boroughs to be able to promote economic growth, including:",
+                           "page":  15,
+                           "xPt":  85.5,
+                           "yPt":  470.25
+                       },
+                       {
+                           "index":  541,
+                           "text":  "Empowering boroughs to deliver directly on transport infrastructure, to improve connectivity and unlock development sites;",
+                           "page":  15,
+                           "xPt":  81.75,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  542,
+                           "text":  "Flexibility to maximise borrowing against housing revenue;",
+                           "page":  15,
+                           "xPt":  81.75,
+                           "yPt":  582.4
+                       },
+                       {
+                           "index":  543,
+                           "text":  "Measures to ensure developers use local labour and suppliers.",
+                           "page":  15,
+                           "xPt":  81.75,
+                           "yPt":  609.75
+                       },
+                       {
+                           "index":  544,
+                           "text":  "These points are developed more fully in our submission to the Mayor on the 2020 Vision process.  ",
+                           "page":  15,
+                           "xPt":  56.65,
+                           "yPt":  637.15
+                       },
+                       {
+                           "index":  545,
+                           "text":  "In this evidence, we also focus on the critical issues of housing investment.  By its very nature housing needs a long term, sustainable future models. The imminent introduction of Universal Credit is creating a heightened demand pressure for affordable homes.  There has been a move towards greater self-financing through the abolition of the HRA subsidy arrangements, but more is needed to allow boroughs to raise additional capital and to remove the stop-start funding programmes.  ",
+                           "page":  15,
+                           "xPt":  85.5,
+                           "yPt":  678
+                       },
+                       {
+                           "index":  546,
+                           "text":  "The current system of borrowing against HRA assets is constrained by two rules; the Prudential Borrowing Framework, introduced in 2003 and secondly, by an aggregate cap on borrowing imposed by the Treasury as part of macro-economic management.",
+                           "page":  16,
+                           "xPt":  85.5,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  547,
+                           "text":  "Lifting the additional Treasury cap on use of HRA borrowing ability can release significant funds to build more homes in London. ",
+                           "page":  16,
+                           "xPt":  85.5,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  548,
+                           "text":  "London Councils research using boroughs’ HRA data suggested that, if the Treasury cap on borrowing were removed, then borrowing up to the Prudential Code cap would allow, broadly, a doubling of investment to be undertaken compared to current levels.  This would in effect double the available borrowing ‘headroom’ from approximately £1.6bn to roughly £3.2bn, allowing up to 54,000 additional homes (depending on tenure) to be built. However, this figure would in practice be lower as some boroughs would choose to use their headroom for other stock investment priorities, or would simply not take advantage of their borrowing potential.",
+                           "page":  16,
+                           "xPt":  85.5,
+                           "yPt":  150.75
+                       },
+                       {
+                           "index":  549,
+                           "text":  "In our view, the Prudential Code, which allows an authority to borrow without needing approval from government, provided this is done within the parameters of a defined budgetary control regime, closely monitored by its auditors, delivers the confidence on debt that HM Treasury requires.  ",
+                           "page":  16,
+                           "xPt":  85.5,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  550,
+                           "text":  "Removal of the cap would deliver much needed investment in housing without undermining the national finances.  This is recognition of the fact that not all of the potential may be utilised as each authority would have different local priorities and different levels of risk appetite. ",
+                           "page":  16,
+                           "xPt":  85.5,
+                           "yPt":  349.15
+                       },
+                       {
+                           "index":  551,
+                           "text":  "Additionally, to simplify the funding of housing investment and more appropriately align tax revenue with spend, specific funding streams should be phased out. For example - Decent Homes; Get Britain Building Fund and the Empty Homes Programme, should go and be replaced by assignment of Stamp Duty, Inheritance Tax and Capital Gains Tax. ",
+                           "page":  16,
+                           "xPt":  85.5,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  552,
+                           "text":  "Of course, any ask in the area of capital and the ability to borrow raises questions about HM Treasury definition of public sector borrowing.  We believe this should be reviewed in so far as it relates to local government investment and risk.",
+                           "page":  16,
+                           "xPt":  85.5,
+                           "yPt":  489.75
+                       },
+                       {
+                           "index":  553,
+                           "text":  "Conclusion",
+                           "page":  16,
+                           "xPt":  74.65,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  554,
+                           "text":  "London Councils believes that the London Finance Commission presents a timely opportunity to present the government with a range of proposals that will address many national imperatives and  priorities – jobs, growth and deficit recovery – and provide a platform for even closer collaboration across the two tiers of London government and with our wider public, private and third sector partners.",
+                           "page":  16,
+                           "xPt":  85.5,
+                           "yPt":  575.65
+                       },
+                       {
+                           "index":  555,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  56.65,
+                           "yPt":  660.4
+                       },
+                       {
+                           "index":  556,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  56.65,
+                           "yPt":  687
+                       },
+                       {
+                           "index":  557,
+                           "text":  "",
+                           "page":  16,
+                           "xPt":  56.65,
+                           "yPt":  705.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,255 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0440-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:30Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0440-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0440-docx.docx",
+                   "sha256":  "84260d6863b41bdcd6a5cc9327c5c723c8019009abed2823dee34a1e6f2dfdb5",
+                   "bytes":  18585
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  35,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  0,
+                         "heightPt":  0,
+                         "topMarginPt":  0,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  0,
+                         "rightMarginPt":  0
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "\t\t\t\t\t\t\t\t\tNo: ..............",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  83.25
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "EXPORT OF DAIRY PRODUCTS TO ANTIGUA - 5745EHC\t\t\t",
+                           "page":  1,
+                           "yPt":  106.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "NOTES FOR THE GUIDANCE OF THE CERTIFYING OFFICIAL",
+                           "page":  1,
+                           "yPt":  128.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  139.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "1. \tExport health certificate 5745EHC may be used for the export of milk and milk products to Antigua. ",
+                           "page":  1,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  10,
+                           "text":  "   \tThis certificate may be signed by a Local Veterinary Inspector appointed by the Department for Environment, Food and Rural Affairs, the Scottish Executive Environment and Rural Affairs Department, or the National Assembly for Wales who is on the appropriate panel for export purposes.  LVIs should affix the LVI stamp to the certificate in the normal manner.",
+                           "page":  1,
+                           "yPt":  185.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\t ",
+                           "page":  1,
+                           "yPt":  253.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "   \tThe stamp and signature must be in a different colour to that of the text.",
+                           "page":  1,
+                           "yPt":  264.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "2.\tPara IV 1. may be signed on the basis of oval marks which demonstrate compliance with EU Regulations (EC) 853/2004 and 854/2004 and Transitional Arrangements under which stocks produced in accordance with Council Directive 92/46/EEC, as implemented in GB by the Dairy Products (Hygiene) Regulations 1995 can be traded until 31/12/2009.",
+                           "page":  1,
+                           "yPt":  298.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  355.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "3. \tParagraph IV 2. i) may be certified by the OV on behalf of the Department provided written authority from the local Animal Health Divisional Office (AHDO) has been received on form 618NDC.",
+                           "page":  1,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  400.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "4.\tParagraph IV 2. ii) a). For more information, Article 27 of EC Directive 2003/85 refers. The link is:-",
+                           "page":  1,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  " \thttp://europa.eu.int/eur-lex/lex/LexUriServ/LexUriServ.do?uri=CELEX:32003L0085:EN:NOT ",
+                           "page":  1,
+                           "yPt":  434.65
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "5.\tParagraph IV 2. ii) b). By accessing the link http://www.oie.int/eng/normes/mcode/en_chapitre_3.6.2.htm the FMD virus inactivation procedures are explained at Article 3.6.2.5. (milk and cream for human consumption) and at Article 3.6.2.6. (milk for animal consumption).       ",
+                           "page":  1,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  23,
+                           "text":  "6.\tParagraph IV 3. refers to the BSE (No2) Order 1988.",
+                           "page":  1,
+                           "yPt":  536.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "7. \tParagraph IV 4. This statement can be signed by an Official Veterinarian on the basis of the following:-",
+                           "page":  1,
+                           "yPt":  559.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  581.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "The Food Standards Agency, in association with the UK environmental agencies, monitors food and the environment in the UK. They publish an annual report - Radioactivity in food and the Environment - which summarises the results of monitoring. The results of this monitoring support the conclusion set out in the paragraph.",
+                           "page":  1,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  649.9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  661.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  683.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Department for Environment, Food and Rural Affairs",
+                           "page":  1,
+                           "yPt":  694.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "1A Page Street",
+                           "page":  1,
+                           "yPt":  706.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "London",
+                           "page":  1,
+                           "yPt":  717.75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "SW1P 4PQ",
+                           "page":  1,
+                           "yPt":  729
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

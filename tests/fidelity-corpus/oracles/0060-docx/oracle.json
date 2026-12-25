@@ -1,0 +1,279 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0060-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:57Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0060-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0060-docx.docx",
+                   "sha256":  "7935327eaa048a7ad301de858b161ccab6206bd56976e154de37572e0bb40e28",
+                   "bytes":  48889
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  39,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  842,
+                         "topMarginPt":  49.65,
+                         "bottomMarginPt":  28.35,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  42.55
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "\f",
+                           "page":  1,
+                           "yPt":  50.25
+                       },
+                       {
+                           "index":  2,
+                           "text":  "City of Edinburgh Council By-election: Thursday 12 November 2020",
+                           "page":  1,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Craigentinny/Duddingston Ward",
+                           "page":  1,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Limit of Candidates’ Election Expenses",
+                           "page":  1,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  50.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  117.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "The Limit on Candidates’ Election Expenses is based on £740 plus 6p per entry in the register of electors as at Monday 5 October 2020 (i.e. the last date for the publication of the Notice of Election).",
+                           "page":  1,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  157.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "It must be stressed that this amount is a maximum amount and that, in addition to verifying the relevant calculation given below (the accuracy of which is not guaranteed), Candidates and their Election Agents must ascertain the amounts applicable to themselves by reference to the relevant legislation, in particular:-",
+                           "page":  1,
+                           "yPt":  169.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  220.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "The Representation of the People (Variation of Limits of Candidates’ Local Government Election Expenses) (Scotland) Order 2005) and",
+                           "page":  1,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "The Representation of the People (Variation of Limits of Candidates’ Local Government Election Expenses) (Scotland) Order 2012.",
+                           "page":  1,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Ward No and Name",
+                           "page":  1,
+                           "yPt":  310.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007No of Entries in the register as at 5 October 2020",
+                           "page":  1,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007Amount per entry in register",
+                           "page":  1,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Plus lump sum",
+                           "page":  1,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007Total Expenses Limit",
+                           "page":  1,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u000714 Craigentinny/Duddingston",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u000724,375",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "FINAL",
+                           "page":  1,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u00076p",
+                           "page":  1,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007£740",
+                           "page":  1,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007£2,203",
+                           "page":  1,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  372.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Candidates are referred to the Electoral Commission’s Guidance for Candidates and Agents (Part 6) for more information.",
+                           "page":  1,
+                           "yPt":  385.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  410.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Forms, declarations and spreadsheets to report and declare a candidate’s spending, as required in law, will be provided to the candidate’s election agent after the close of nomination.  They are also available for download from the Electoral Commision website.",
+                           "page":  1,
+                           "yPt":  423.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Please Note:-",
+                           "page":  1,
+                           "yPt":  474
+                       },
+                       {
+                           "index":  35,
+                           "text":  "The final electorate cannot be confirmed until after the close of registration on 27 October 2020.  This does not change the expenses limit which is based on the last date for the publication of the Notice of Election.",
+                           "page":  1,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Andrew Kerr",
+                           "page":  1,
+                           "yPt":  537.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Returning Officer",
+                           "page":  1,
+                           "yPt":  550.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "5 October 2020",
+                           "page":  1,
+                           "yPt":  563.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

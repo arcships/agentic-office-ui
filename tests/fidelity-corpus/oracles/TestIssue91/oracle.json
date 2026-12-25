@@ -1,0 +1,606 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "TestIssue91",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:56:14Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "TestIssue91.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/TestIssue91.docx",
+                   "sha256":  "543bc5e64f6d0053d6f19bc8ee2a1a4a8c0a9ce6a6887aed2c0b0a1554f26c07",
+                   "bytes":  23567
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  61,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  45,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  12,
+                          "paragraphs":  58
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  13,
+                          "paragraphs":  3
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Bên B chấp nhận chịu, chỉ được gia hạn khi có sự chấp nhận",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  51,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  70.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  3,
+                           "text":  "PHỤ LỤC - KHOẢN VAY VỐN ĐẦU TƯ",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  90.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Số: [CONTRACT_CODE]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  110.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Căn cứ Hợp đồng vay vốn đầu tư chứng khoán số [CONTRACT_CODE ký ngày [OPEN_DATE] (“Hợp Đồng”)",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  130.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Hôm nay, ngày [DAY] tháng [MONTH] năm [YEAR], Chúng tôi gồm:",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  166.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  7,
+                           "text":  "I. BÊN CHO VAY (BÊN A): [DELIVER_CUST_NAME]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  184.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Số CC/CCCD/Giấy ĐKKD/GPTL\u0002: [DELIVER_CARD_ID]\t\t",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  208.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Ngày cấp: [DELIVER_ISSUE_DATE]\t \tNơi cấp: [DELIVER_ISSUE_PLACE]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  230.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Địa chỉ liên hệ: [DELIVER_ADDRESS]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  252.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Email: \t[DELIVER_EMAIL]\t\t\tĐiện thoại: [DELIVER_PHONE]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  274.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Người đại diện: [DELIVER_REPRE_NAME]\t\t\t\t",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  298.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Chức vụ: [DELIVER_REPRE_POSITION]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  320.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Giấy ủy quyền: [DELIVER_AUTHOR_NO]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  342,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Số Tài khoản Ngân hàng: [DELIVER_ACC_BANK_CODE]\t\t\t",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  363.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  16,
+                           "text":  "mở tại Ngân hàng: [DELIVER_BANK_NAME]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  385.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  17,
+                           "text":  "II. BÊN VAY (BÊN B): [CUST_NAME]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  407.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Số CC/CCCD/Giấy ĐKKD/GPTL1: [CARD_ID]\t\t",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  429.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Ngày cấp: [ISSUE_DATE]\t\t",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  451.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Nơi cấp: [ISSUE_PLACE]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  473.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Địa chỉ liên hệ: [ADDRESS]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  495,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Email: \t[EMAIL]\t\t\t\tĐiện thoại: [PHONE]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  519,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Người đại diện: [REPRE_NAME]\t\tChức vụ: [REPRE_POSITION]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  543,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Giấy ủy quyền: [AUTHOR_NO]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  564.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Số Tài khoản Ngân hàng: [ACC_BANK_CODE]\t\t\t",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  586.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  26,
+                           "text":  "mở tại Ngân hàng: [BANK_NAME]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  608.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Số Tài khoản Chứng khoán mở tại CTCK: [DCTERM_CODE]",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  630.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Trong Phụ lục này, Bên Cho Vay và Bên Vay được gọi riêng là “Bên” và được gọi chung là “Các Bên”. Các Bên đã thống nhất ký kết và thực hiện Hợp Đồng với các nội dung tại Phụ Lục này như sau:",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  45,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  98.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  30,
+                           "text":  "ĐIỀU 1: GIÁ TRỊ TÀI SẢN CHO VAY",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  120.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Bên A đồng ý cho Bên B vay và Bên B đồng ý vay số tiền là: [CASH_LOAN] VNĐ (Bằng chữ: [CASH_LOAN_TEXT] đồng).",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  142.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Mục đích vay: Vay vốn đầu tư chứng khoán",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  180,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  33,
+                           "text":  "ĐIỀU 2: THỜI HẠN VÀ PHƯƠNG THỨC VAY",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  202.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Thời hạn vay là: [TERM] ngày, được tính kể từ ngày giải ngân thực tế.",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  223.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Phương thức vay: Bên A giao toàn bộ số tiền cho Bên B vay nêu trên bằng hình thức: Bên A hoặc Bên thứ ba được Bên A ủy quyền chuyển khoản vào tài khoản chứng khoán của Bên B số tài khoản chứng khoán [DCTERM_CODE], mở tại CTCK.",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  245.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Phương thức và thời hạn trả nợ: Đến ngày đáo hạn, Bên B hoặc Bên thứ ba được Bên B ủy quyền sẽ chuyển khoản toàn bộ gốc và lãi cho bên A vào tài khoản ngân hàng của Bên A số tài khoản [DELIVER_REPRE_ACC_BANK_CODE], mở tại [REPRE_BANK_NAME].",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  299.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  37,
+                           "text":  "ĐIỀU 3: LÃI SUẤT",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  352.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Các bên thỏa thuận lãi suất cho toàn bộ số tiền vay nêu trên là [INTEREST_RATE] %/năm. Trong trường hợp Bên B trả nợ trước hạn, lãi vay bên B phải trả tính trên số ngày vay thực tế.",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  374.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Nếu quá thời hạn vay nêu trên mà Bên B không thanh toán số tiền gốc và tiền lãi thì Bên B phải chịu lãi suất quá hạn bằng [EXPIRE RATE]%.",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  409.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  40,
+                           "text":  "ĐIỀU 4: TỶ LỆ YÊU CẦU, TỶ LỆ XỬ LÝ, TỶ LỆ CẢNH BÁO",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  444.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Loại Tài Sản Riêng của Bên Vay và hệ số từng loại Tài Sản Riêng, công thức tính tỷ lệ yêu cầu, tỷ lệ xử lý, tỷ lệ cảnh báo được Bên Cho Vay ủy quyền cho ĐỐI TÁC tính toán và công bố trên Hệ Thống Thông Tin Điện Tử theo từng thời kỳ.",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  463.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  42,
+                           "text":  "ĐIỀU 5: THỎA THUẬN CỦA CÁC BÊN",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  513.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Những chi phí có liên quan đến việc vay vốn như: phí sử dụng hệ thống, phí chuyển tiền và các chi phí khác phát sinh sẽ do Bên B có trách nhiệm thanh toán.",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  532.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Các Bên tự chịu trách nhiệm trước pháp luật về việc giao và nhận tài sản vay;",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  567.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Bên A cam đoan số tiền cho vay trên là tài sản hợp pháp và thuộc quyền sở hữu của bên A;",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  586.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Việc vay và cho vay số tiền nêu trên là hoàn toàn tự nguyện, không bị lừa dối, không bị ép buộc, không nhằm trốn tránh bất kỳ nghĩa vụ nào của bên A;",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  604.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Bên B cam kết sử dụng tiền vay vào đúng mục đích tại Điều 1 của Phụ Lục Hợp Đồng này;",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  639.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Bên B cam kết trả tiền (tiền gốc và tiền lãi) đúng hạn, chỉ được gia hạn khi có sự chấp thuận của Bên A bằng văn bản (nếu có sau này); Trường hợp chậm trả thì Bên B chấp nhận chịu mọi khoản lãi phạt (chịu mọi khoản lãi phạt), lãi quá hạn... theo quy định pháp luật (nếu có);",
+                           "page":  2,
+                           "xPt":  72,
+                           "yPt":  658.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Các Bên cam kết thực hiện đúng theo các quy định tại Hợp đồng và Phụ Lục này. Nếu Bên nào vi phạm Hợp Đồng này thì Bên đó sẽ chịu hoàn toàn trách nhiệm trước pháp luật;",
+                           "page":  3,
+                           "xPt":  72,
+                           "yPt":  45,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Trong quá trình thực hiện, nếu có tranh chấp xảy ra, hai Bên cùng nhau thương lượng, giải quyết trên nguyên tắc tôn trọng quyền lợi của nhau. Nếu không giải quyết được thì một trong hai Bên có quyền khởi kiện yêu cầu Tòa án có thẩm quyền giải quyết theo quy định của pháp luật.",
+                           "page":  3,
+                           "xPt":  72,
+                           "yPt":  79.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Các Bên thống nhất Phụ Lục Hợp Đồng này sẽ có hiệu lực kể từ ngày Các Bên thực hiện xác nhận giao dịch qua Hệ Thống Thông Tin Điện Tử của ĐỐI TÁC.",
+                           "page":  3,
+                           "xPt":  72,
+                           "yPt":  130.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Trong trường hợp Bên A không hoàn tất việc chuyển tiền cho Bên B theo nội dung giao dịch đã được xác nhận trên Hệ Thống Thông Tin Điện Tử của ĐỐI TÁC trong thời hạn 15 phút kể từ thời điểm xác nhận, Phụ Lục Hợp Đồng này sẽ tự động chấm dứt hiệu lực, và giao dịch được xem là chưa được thực hiện. ",
+                           "page":  3,
+                           "xPt":  72,
+                           "yPt":  165,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  72,
+                           "yPt":  231.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  54,
+                           "text":  "BÊN VAY",
+                           "page":  3,
+                           "xPt":  77.25,
+                           "yPt":  250.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  55,
+                           "text":  "(Ký, ghi rõ họ tên, đóng dấu)",
+                           "page":  3,
+                           "xPt":  77.25,
+                           "yPt":  264.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  77.25,
+                           "yPt":  278.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  57,
+                           "text":  "BÊN CHO VAY",
+                           "page":  3,
+                           "xPt":  311.65,
+                           "yPt":  250.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  58,
+                           "text":  "(Ký, ghi rõ họ tên, đóng dấu)",
+                           "page":  3,
+                           "xPt":  311.65,
+                           "yPt":  264.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  311.65,
+                           "yPt":  278.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  540.4,
+                           "yPt":  250.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  72,
+                           "yPt":  291.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  13
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

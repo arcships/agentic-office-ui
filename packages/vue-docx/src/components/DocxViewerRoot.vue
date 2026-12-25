@@ -521,10 +521,15 @@ const paragraphNodeCount = computed(
 // converges and the plan drifts short (case 0012: 40 pages rendered as 26). Above
 // this size, fall back to measuring the pages the reader actually mounts.
 const MEASURE_ALL_PAGES_PARAGRAPH_LIMIT = 300
+// Without a ResizeObserver (custom test renderers) no page ever reports a
+// height, so "measure every page first" would never hand control back to the
+// virtualized window. Only opt in where measurement can actually happen.
+const canMeasureLayout = typeof globalThis.ResizeObserver === "function";
 const renderEveryPage = computed(
   () =>
     isPrinting.value ||
     (measureAllPages.value &&
+      canMeasureLayout &&
       paragraphNodeCount.value <= MEASURE_ALL_PAGES_PARAGRAPH_LIMIT)
 )
 
@@ -2070,6 +2075,9 @@ function flushPaginationMeasurementFeedback(): void {
     tableRowOccupiedSpansByNodeIndex: { ...tableRowOccupiedSpansByNodeIndex },
     pageIdentityKeys: keys,
   }
+  if ((globalThis as any).__DOCX_FEEDBACK_DEBUG__) {
+    (globalThis as any).__DOCX_LAST_FEEDBACK__ = feedback
+  }
   const decision = paginationMeasurementLoop.observe({
     pageIdentityKeys: keys,
     pageContentHeightsPx,
@@ -2361,6 +2369,18 @@ defineExpose({
 </script>
 
 <style scoped>
+/* Image placeholder labels render via ::before so they stay out of innerText
+   / paragraph text extraction (docx-svg-pictures: "SVG" counted as text). */
+:deep(.docx-image-placeholder-label)::before {
+  content: attr(data-docx-placeholder-label);
+}
+/* Mixed font sizes on one line: baseline alignment lets a larger inline box
+   (e.g. a 16px √ next to 14px text) push the line box past line-height
+   (SA8000: 44px vs 42px). Top-aligning the run boxes keeps them inside the
+   paragraph line-height; explicit vertical-align (super/sub) still wins inline. */
+:deep(.docx-paragraph-host span) {
+  vertical-align: top;
+}
 /* A trial can replace paragraph descendants and remove pinned pages in one flush. */
 [data-docx-repair-pinned],
 [data-docx-page-wrapper]:has(:deep([data-repair-version])) {

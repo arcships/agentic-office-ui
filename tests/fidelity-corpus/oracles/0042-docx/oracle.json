@@ -1,0 +1,597 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0042-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:54Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0042-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0042-docx.docx",
+                   "sha256":  "2ec0f45ceb428c1358f0f861f3efec9b5a51ac0c8d576a23c080d18755a7da61",
+                   "bytes":  19255
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  92,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  842,
+                         "topMarginPt":  53,
+                         "bottomMarginPt":  42.25,
+                         "leftMarginPt":  70.9,
+                         "rightMarginPt":  36.85
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Children’s Services",
+                           "page":  1,
+                           "yPt":  52.9
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Attendance (statutory), Child Employment/Entertainment, Elective Home Education/ Children Missing Education (ACE)",
+                           "page":  1,
+                           "yPt":  66.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "REGISTER INSPECTION FORM",
+                           "page":  1,
+                           "yPt":  105.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "SCHOOL",
+                           "page":  1,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  129.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007FORM / CLASS",
+                           "page":  1,
+                           "yPt":  142.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  142.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  142.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007A Local Authority is required access, by law, to inspect school registers and this duty is carried out by ACE team.",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "  ",
+                           "page":  1,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Circle appropriate reply",
+                           "page":  1,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  213
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007Monthly Official Registers were available for inspection.",
+                           "page":  1,
+                           "yPt":  213
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  213
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  213
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  213
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007Names, dates of birth and addresses of pupils were clearly recorded in SIMS and available at the time of the inspection. ",
+                           "page":  1,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Can be viewed / printed on Registration Certificates",
+                           "page":  1,
+                           "yPt":  255.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Paper records held in case of emergency evacuations",
+                           "page":  1,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007Totals of authorised and unauthorised absences for each half term were kept in the official register.",
+                           "page":  1,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  279.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007Daily registers are completed up to and including the day of inspection.",
+                           "page":  1,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "AM and PM sessions recorded each day",
+                           "page":  1,
+                           "yPt":  315
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  327
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007Reason for removal of a pupil removed from school roll is confirmed and recorded",
+                           "page":  1,
+                           "yPt":  327
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  327
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  327
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  327
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007Authorised and unauthorised absence codes were correctly used and supported where necessary with additional information.",
+                           "page":  1,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Comments can be entered in SIMS to accompany the absence code",
+                           "page":  1,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Correspondence can be stored electronically either in SIMS or on the School Network in a clearly identifiable location",
+                           "page":  1,
+                           "yPt":  381.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Paper correspondence can be held on Pupil’s manual file",
+                           "page":  1,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0007Authorised and unauthorised lateness codes were correctly used and supported where necessary with additional information.",
+                           "page":  1,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Comments and/or Minutes Late can be entered in SIMS to accompany the Late code",
+                           "page":  1,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Correspondence can be stored electronically either in SIMS or on the School Network in a clearly identifiable location",
+                           "page":  1,
+                           "yPt":  462.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Paper correspondence can be held on Pupil’s manual file",
+                           "page":  1,
+                           "yPt":  485.65
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007Evidence was recorded of action taken by school staff over (unauthorised) absence.",
+                           "page":  1,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Comments can be entered in SIMS to accompany the absence code",
+                           "page":  1,
+                           "yPt":  520.9
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Correspondence can be stored electronically either in SIMS or on the School Network in a clearly identifiable location",
+                           "page":  1,
+                           "yPt":  532.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Paper correspondence can be held on Pupil’s manual file",
+                           "page":  1,
+                           "yPt":  555.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  498
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Systems are in place for school to identify pupils falling into DfE ‘persistent absence’ (PA) category.",
+                           "page":  1,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "SIMS Attendance reports to be run each week when all attendance marks have been recorded (inc.all the correct absence codes) ",
+                           "page":  1,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007ACE has discussed with the school attendance lead ways in which the SIMS Attendance Reporting can be utilised to better understand a schools attendance profile and take appropriate and timely action. ",
+                           "page":  1,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007YES",
+                           "page":  1,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007NO",
+                           "page":  1,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  614.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  649.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "If the answer to any of the above questions is no, please refer to the supplementary sheet attached.",
+                           "page":  1,
+                           "yPt":  661.15
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  672.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Signed",
+                           "page":  1,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007ACE",
+                           "page":  1,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u0007Date:",
+                           "page":  1,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  716.25
+                       },
+                       {
+                           "index":  91,
+                           "text":  "COPIES TO \tHead teacher",
+                           "page":  1,
+                           "yPt":  727.5
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\t\tACE",
+                           "page":  1,
+                           "yPt":  739.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

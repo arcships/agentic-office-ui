@@ -1,0 +1,842 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "issues66",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:54:21Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "issues66.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/issues66.docx",
+                   "sha256":  "d1118f164b88aa7e04cfbb10b2256898d29fd52b770cdbf2a0b5f38d2bf24c34",
+                   "bytes":  20029
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  84,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  65.2,
+                         "bottomMarginPt":  65.2,
+                         "leftMarginPt":  51.05,
+                         "rightMarginPt":  51.05
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  65.2,
+                         "bottomMarginPt":  65.2,
+                         "leftMarginPt":  51.05,
+                         "rightMarginPt":  51.05
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "宋体",
+                          "sizePt":  10.5,
+                          "paragraphs":  45
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  10.5,
+                          "paragraphs":  25
+                      },
+                      {
+                          "family":  "黑体",
+                          "sizePt":  10.5,
+                          "paragraphs":  11
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  9,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  16,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "楷体_GB2312",
+                          "sizePt":  12,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "微纳加工平台工艺申请表 （2014年版）",
+                           "page":  1,
+                           "xPt":  51,
+                           "yPt":  70.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  2,
+                           "text":  "批号: 显微镜#1-20251126 14:40~20251126 14:45",
+                           "page":  1,
+                           "xPt":  51,
+                           "yPt":  100.15,
+                           "fontName":  "楷体_GB2312",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  3,
+                           "text":  "申请人",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  144.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "init",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  144.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  5,
+                           "text":  "申请人电话",
+                           "page":  1,
+                           "xPt":  182.65,
+                           "yPt":  144.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "020-88888888\u003cbr /\u003e 13888888888",
+                           "page":  1,
+                           "xPt":  256.15,
+                           "yPt":  129,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "申请人邮箱",
+                           "page":  1,
+                           "xPt":  340.15,
+                           "yPt":  144.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "1@my.com",
+                           "page":  1,
+                           "xPt":  443.25,
+                           "yPt":  144.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "申请人签字",
+                           "page":  1,
+                           "xPt":  609.4,
+                           "yPt":  144.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  145.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  789.4,
+                           "yPt":  129.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "付费人",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  179.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "init",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  179.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "课题编号",
+                           "page":  1,
+                           "xPt":  182.65,
+                           "yPt":  179.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "测试项目",
+                           "page":  1,
+                           "xPt":  256.15,
+                           "yPt":  179.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "付费人邮箱",
+                           "page":  1,
+                           "xPt":  340.15,
+                           "yPt":  179.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "1@my.com",
+                           "page":  1,
+                           "xPt":  443.25,
+                           "yPt":  179.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "付费人签字",
+                           "page":  1,
+                           "xPt":  609.4,
+                           "yPt":  179.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  180.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  789.4,
+                           "yPt":  177,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "申请日期",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  202.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "20251126",
+                           "page":  1,
+                           "xPt":  113.25,
+                           "yPt":  202.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "所属单位",
+                           "page":  1,
+                           "xPt":  182.65,
+                           "yPt":  202.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "985高校",
+                           "page":  1,
+                           "xPt":  256.15,
+                           "yPt":  202.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  789.4,
+                           "yPt":  200.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "试验目的及说明",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  242.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "样品材料",
+                           "page":  1,
+                           "xPt":  147,
+                           "yPt":  223.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  239.25,
+                           "yPt":  224.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "样品尺寸",
+                           "page":  1,
+                           "xPt":  418.15,
+                           "yPt":  223.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  538.5,
+                           "yPt":  224.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  789.4,
+                           "yPt":  224.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  242.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "样品数量与编号",
+                           "page":  1,
+                           "xPt":  147,
+                           "yPt":  241.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "0     ",
+                           "page":  1,
+                           "xPt":  239.25,
+                           "yPt":  241.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  789.4,
+                           "yPt":  240.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  242.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "目的",
+                           "page":  1,
+                           "xPt":  147,
+                           "yPt":  260.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  239.25,
+                           "yPt":  261,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  789.4,
+                           "yPt":  259.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "序号",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  278.65,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "工艺名称",
+                           "page":  1,
+                           "xPt":  84.75,
+                           "yPt":  286.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "工艺要求及说明",
+                           "page":  1,
+                           "xPt":  161.25,
+                           "yPt":  286.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "日期",
+                           "page":  1,
+                           "xPt":  325.9,
+                           "yPt":  286.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "计价和确认",
+                           "page":  1,
+                           "xPt":  538.5,
+                           "yPt":  286.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "备注",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  286.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  788.65,
+                           "yPt":  279.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "8",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  342,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  48,
+                           "text":  "显微镜#1",
+                           "page":  1,
+                           "xPt":  84.75,
+                           "yPt":  341.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  161.25,
+                           "yPt":  342,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "2025年11月26日14时40分",
+                           "page":  1,
+                           "xPt":  325.9,
+                           "yPt":  325.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "至",
+                           "page":  1,
+                           "xPt":  325.9,
+                           "yPt":  341.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "2025年11月26日14时45分",
+                           "page":  1,
+                           "xPt":  325.9,
+                           "yPt":  357,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "总费用：0.80￥     ",
+                           "page":  1,
+                           "xPt":  538.5,
+                           "yPt":  310.15,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "机时费：0.80￥",
+                           "page":  1,
+                           "xPt":  538.5,
+                           "yPt":  325.9,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  538.5,
+                           "yPt":  341.25,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "工艺负责人确认：",
+                           "page":  1,
+                           "xPt":  538.5,
+                           "yPt":  357,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "工艺申请人确认：",
+                           "page":  1,
+                           "xPt":  538.5,
+                           "yPt":  372.4,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "总用时：0天0时5分0秒",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  310.15,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "开机用时：         ",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  341.25,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  60,
+                           "text":  "关机用时：",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  357,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "沉积用时：",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  372.4,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  788.65,
+                           "yPt":  310.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "加工平台批准人签字",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  392.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  205.5,
+                           "yPt":  393,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  789.4,
+                           "yPt":  389.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  66,
+                           "text":  "最终服务质量评价（请签名）",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  420,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "非常满意_______\u001f       基本满意_______        不满意_________",
+                           "page":  1,
+                           "xPt":  205.5,
+                           "yPt":  420,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "最终检验结论：",
+                           "page":  1,
+                           "xPt":  533.65,
+                           "yPt":  420,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "最终检验员",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  412.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "（签字）",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  427.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  789.4,
+                           "yPt":  412.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "工艺流程总计价：",
+                           "page":  1,
+                           "xPt":  58.5,
+                           "yPt":  447,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "0.80￥",
+                           "page":  1,
+                           "xPt":  205.5,
+                           "yPt":  447,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "计价核准人签字：",
+                           "page":  1,
+                           "xPt":  340.15,
+                           "yPt":  447,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "日期：",
+                           "page":  1,
+                           "xPt":  533.65,
+                           "yPt":  447,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  701.65,
+                           "yPt":  447.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  789.4,
+                           "yPt":  444.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  78,
+                           "text":  "备注：",
+                           "page":  1,
+                           "xPt":  51,
+                           "yPt":  467.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "1）所有衬底材料部分须清楚填写包括：列明至少表面的三层材料的成分和支撑（主）衬底材料、尺寸和厚度等相关信息。",
+                           "page":  1,
+                           "xPt":  51,
+                           "yPt":  482.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "2）使用涉及设定温度的设备时（如PECVD、蒸镀衬底温度、回流炉、高温炉、键合机等），请填写使用温度的上限和时间。使用如PECVD、蒸镀等设备时，衬底温度没有特殊要求的可填写：常规。",
+                           "page":  1,
+                           "xPt":  51,
+                           "yPt":  498.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "3）使用涉及真空的设备，在样品进入腔室之前必须清洗；可根据样品的材料自己填写使用清洗溶液。",
+                           "page":  2,
+                           "xPt":  51,
+                           "yPt":  66.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "4）涉及沉积和蒸镀使用的原材料时候，必须清楚填写材料的种类、厚度。",
+                           "page":  2,
+                           "xPt":  51,
+                           "yPt":  81.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "5）接触光刻胶的种类，薄光刻胶可使用：AR-P 5350（lift-off正胶）；SUN lift130（负胶）；厚胶可使用SU8。\f",
+                           "page":  2,
+                           "xPt":  51,
+                           "yPt":  97.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  51,
+                           "yPt":  67.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,51 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0661-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:41Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0661-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0661-docx.docx",
+                   "sha256":  "f3c1fbb9d2dcf3f1a0fbacc64c64c64babe5fbd21beb35b145ef99bc24cbe3c7",
+                   "bytes":  258582
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  1,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  0,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  0,
+                         "rightMarginPt":  0
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "o",
+                           "page":  1,
+                           "yPt":  421.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

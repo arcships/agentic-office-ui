@@ -1,0 +1,867 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0465-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:44Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0465-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0465-docx.docx",
+                   "sha256":  "2af59faba7b49fe86957e4b4a27de7cfaeaaa4d8d19f9e8378fc81186ff43076",
+                   "bytes":  34339
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  137,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  842,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  14.15
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Job Description",
+                           "page":  1,
+                           "yPt":  54
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  65.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Customer Service Centre Agent – Level 3",
+                           "page":  1,
+                           "yPt":  89.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  100.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  77.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "\u0007Grade",
+                           "page":  1,
+                           "yPt":  112.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  124.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007AO",
+                           "page":  1,
+                           "yPt":  112.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  112.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007Location",
+                           "page":  1,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007DVSA – Ellipse, Swansea",
+                           "page":  1,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u0007Reporting to",
+                           "page":  1,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007Customer Service Centre Team Leader",
+                           "page":  1,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Directorate",
+                           "page":  1,
+                           "yPt":  184.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007Operations",
+                           "page":  1,
+                           "yPt":  184.5
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  184.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007Role Purpose",
+                           "page":  1,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  220.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "To provide a quality support, advice and guidance service to both internal and external customers contributing to the improvement of road safety, environmental standards and the reduction of vehicle crime.",
+                           "page":  1,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  220.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007Main Duties",
+                           "page":  1,
+                           "yPt":  267.45
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u0007Activities may include",
+                           "page":  1,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007Roles responsibilities, accountabilities",
+                           "page":  1,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Customer Service",
+                           "page":  1,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Handle inbound and outbound customer contact including phone calls and email correspondence relating to all aspects of testing, enforcement and related matters (including HGV, PSV, IVA, Operator Licensing, MOT, Graduated Fixed Penalties, Drivers Hours and Working Time Directive).",
+                           "page":  1,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Adhere to current legislation and processes to provide first point of contact customer resolution.",
+                           "page":  1,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Take and record specific information for Intelligence calls using the CMS system ensuring that the correct RIU receives accurate and effective information.",
+                           "page":  1,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Administration and processing of Scheme and non Scheme related applications including telephone, email and white mail requests, booking amendments, take credit card payments and issue certificates as and when necessary.",
+                           "page":  1,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Preparation of DVSA documentation and records for other areas of DVSA and other Agencies such as TfL, DVLA and DVA.  Preparation of statements/certified documentation for Police and Trading Standards.",
+                           "page":  1,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Deal with any immediate issues and escalate to CSC Team Leaders where appropriate",
+                           "page":  1,
+                           "yPt":  480
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Use of appropriate databases including, but not limited to, VIIS system, VSS, OLBS, MTS, Siebel, eTB. Transport Office Portal and the CSC MI system.",
+                           "page":  1,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "When required, provide a counter service for any visitors at the Ellipse reception and take cash payments over the counter.",
+                           "page":  1,
+                           "yPt":  538.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Deal with and record tier1 complaints on the CMS system.",
+                           "page":  1,
+                           "yPt":  562.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Process telephone bookings, amend and cancel for HGV, PSV and IVA Test Applications and take appropriate credit card payments.",
+                           "page":  1,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Take and record specific information from callers relating to Smoky Vehicles Complete the relevant paperwork and forward the information to the appropriate Area Office.",
+                           "page":  1,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Assist with general administrative duties for the CSC.",
+                           "page":  1,
+                           "yPt":  633.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  645.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Self Management",
+                           "page":  1,
+                           "yPt":  657.4
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Ensure all administrative work is completed and recorded accurately",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Use CSC Agent Guide, DVSA IT systems and other information sources to support customer service",
+                           "page":  1,
+                           "yPt":  681
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Keep up to date with current procedures and legislative requirements",
+                           "page":  1,
+                           "yPt":  704.65
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Provide cover on a rota basis currently between 0730 – 1800 hrs Monday to Friday.",
+                           "page":  1,
+                           "yPt":  717
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Ensure adherence to DVSA policies including H\u0026S, IT and data handling",
+                           "page":  1,
+                           "yPt":  740.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  752.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Collaborating",
+                           "page":  2,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Work effectively as part of a team, actively participate in team meetings and contribute towards staff engagement plan",
+                           "page":  2,
+                           "yPt":  54.4
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Promoting and respecting team working ethics by building good working relationships using co-operation and discussion.",
+                           "page":  2,
+                           "yPt":  78
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Contribute to the continual improvement of working practices as part of DVSA’s Business Excellence Model",
+                           "page":  2,
+                           "yPt":  101.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Leadership",
+                           "page":  2,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007No direct line management",
+                           "page":  2,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Demonstrate leadership by striving to achieve one contact resolution for customers",
+                           "page":  2,
+                           "yPt":  149.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Take ownership of work and manage customer expectations",
+                           "page":  2,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Supervise and provide support to CSC AAs as required.",
+                           "page":  2,
+                           "yPt":  185.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Relationships",
+                           "page":  2,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Internal",
+                           "page":  2,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  68,
+                           "text":  "External",
+                           "page":  2,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007Liaise with other areas of DVSA, CSC Technical Officers, DfT Agencies and external customers and organisations to ensure appropriate information is obtained for resolution of queries or applications.",
+                           "page":  2,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Ensure good relations and communications with all members of the team and respond professionally, in a timely manner to internal and external customers",
+                           "page":  2,
+                           "yPt":  244.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Support the CSC and Department by contribution towards the staff engagement plan.",
+                           "page":  2,
+                           "yPt":  280.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  303.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007Required Qualifications, Skills, Experience and Competencies",
+                           "page":  2,
+                           "yPt":  316.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007Qualification  requirements",
+                           "page":  2,
+                           "yPt":  823.55
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007None",
+                           "page":  2,
+                           "yPt":  340.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  352.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  340.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u0007Skills and Experience",
+                           "page":  2,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  83,
+                           "text":  "\u0007Essential    ",
+                           "page":  2,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Excellent communication and interpersonal skills",
+                           "page":  2,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Ability to handle challenging enquiries",
+                           "page":  2,
+                           "yPt":  415.15
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Basic computer literacy skills e.g. keyboard and word processing skills.",
+                           "page":  2,
+                           "yPt":  427.5
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Experience in a customer facing environment.",
+                           "page":  2,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Manage time effectively",
+                           "page":  2,
+                           "yPt":  451.9
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u0007Desirable ",
+                           "page":  2,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Experience of working in a Contact Centre environment",
+                           "page":  2,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Knowledge of DVSA as an organisation and it’s wider objectives ",
+                           "page":  2,
+                           "yPt":  499.5
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u0007Competencies (behaviours) ",
+                           "page":  2,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  523.5
+                       },
+                       {
+                           "index":  98,
+                           "text":  "\u0007Changing and Improving",
+                           "page":  2,
+                           "yPt":  577.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\u0007Co-operate with and be open to the possibilities of change and consider ways to implement and adapt to change in own work role",
+                           "page":  2,
+                           "yPt":  551.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Be constructive in raising issues with managers about implemented changes and the impact these are having on the service ",
+                           "page":  2,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Respond effectively to emergencies",
+                           "page":  2,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  612.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  551.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u0007Collaborating \u0026 partnering",
+                           "page":  2,
+                           "yPt":  640.5
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u0007Proactively contribute to the work of the whole team",
+                           "page":  2,
+                           "yPt":  627
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Seek help when needed in order to complete own work effectively",
+                           "page":  2,
+                           "yPt":  639
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Be open to taking on different roles",
+                           "page":  2,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  663.4
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  627
+                       },
+                       {
+                           "index":  110,
+                           "text":  "\u0007Managing a Quality Service",
+                           "page":  2,
+                           "yPt":  709.5
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u0007Actively seek information from customers to understand their needs and expectations and manage information appropriately",
+                           "page":  2,
+                           "yPt":  677.65
+                       },
+                       {
+                           "index":  112,
+                           "text":  "Gain the knowledge needed to follow the relevant legislation, policies, procedures and rules that apply to the job ",
+                           "page":  2,
+                           "yPt":  701.25
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Encourage customers to access relevant information or support that will help them understand and use services more effectively",
+                           "page":  2,
+                           "yPt":  724.9
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  750.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  677.65
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u0007Leading \u0026 Communicating",
+                           "page":  3,
+                           "yPt":  61.15
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007Put forward their own views in a clear and constructive manner, choosing an appropriate communication method, e.g. email/telephone/face to face",
+                           "page":  3,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Act in a fair and respectful way in dealing with others",
+                           "page":  3,
+                           "yPt":  66.4
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Write clearly in plain simple language and check work for spelling and grammar, learning from previous inaccuracies",
+                           "page":  3,
+                           "yPt":  78.75
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u0007Please refer to the Civil Service Competency Framework Level attached to the advert on Civil Service Jobs for further information.",
+                           "page":  3,
+                           "yPt":  104.65
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007Any Other requirements",
+                           "page":  3,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  164.25
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Must be willing to work flexibly around the needs of DVSA to provide cover to all customer groups.",
+                           "page":  3,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007Further Information",
+                           "page":  3,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  187.9
+                       },
+                       {
+                           "index":  131,
+                           "text":  "For further information please contact ",
+                           "page":  3,
+                           "yPt":  199.5
+                       },
+                       {
+                           "index":  132,
+                           "text":  "Jill.rowlands@dvsa.gov.uk 01792 454383",
+                           "page":  3,
+                           "yPt":  210.75
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Leanne.thompson@dvsa.gov.uk 01792 454355",
+                           "page":  3,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Bonita.wade@dvsa.gov.uk 01792 454998",
+                           "page":  3,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  187.9
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  257.65
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

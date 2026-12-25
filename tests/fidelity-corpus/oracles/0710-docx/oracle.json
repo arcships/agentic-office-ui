@@ -1,0 +1,879 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0710-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:33:35Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0710-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0710-docx.docx",
+                   "sha256":  "33f810cf9dc992ccba12f6d73f26358eeb05feb98a831eedcef2a53edcca8bfc",
+                   "bytes":  41973
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  139,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  34,
+                         "bottomMarginPt":  34,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "St Mary Magdalen’s Catholic Primary School",
+                           "page":  1,
+                           "yPt":  34.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Spring Street, Brighton",
+                           "page":  1,
+                           "yPt":  48.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "BN1 3EF",
+                           "page":  1,
+                           "yPt":  61.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Tel: 01273 327533",
+                           "page":  1,
+                           "yPt":  75.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  87.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Admissions Policy and Procedures for admission in 2015 – 2016",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "St Mary Magdalen’s Catholic Primary School in Brighton is a voluntary aided school in the Diocese of Arundel \u0026 Brighton.  The school was founded by and is part of the Catholic Church and is in Trusteeship of the Diocese.  The school is conducted as a Catholic school in accordance with canon law, the teachings of the Catholic Church and the Trust Deed of the Diocese of Arundel \u0026 Brighton. It seeks at all times to be a witness to Jesus Christ.",
+                           "page":  1,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  178.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "The school offers a Catholic education.  The governors expect that parents applying for places for their children will accept and uphold the Catholic character and ethos of the school.  The school was set up primarily to serve the Catholic community in St Mary Magdalen’s Parish.  The relevant parish map can be viewed at the school by arrangement. Although Catholic children have priority of admission, the Governing Body also welcomes applications from those of other denominations and faiths who support the religious ethos of the school. ",
+                           "page":  1,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Having consulted with the Diocese, Local Authority, other admission authorities and other relevant groups, the Governors intend to admit into the reception class, in September 2015, up to 30 pupils without reference to ability or aptitude. ",
+                           "page":  1,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Oversubscription Criteria:",
+                           "page":  1,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Where the number of applications for admission exceeds 30, and after the admission of pupils with Statements of Special Educational Needs where the school is named on the Statement, the Governors will offer places using the following criteria in the order stated:- ",
+                           "page":  1,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  369.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "1. \tBaptised Catholic looked after children or previously looked after children (see note a)). ",
+                           "page":  1,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  387.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "2. \tBaptised Catholic children resident in St Mary Magdalen’s parish. Evidence of Baptism will be required (see note b).  ",
+                           "page":  1,
+                           "yPt":  391.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  21,
+                           "text":  "3. \tOther baptised Catholic children. Evidence of Baptism will be required (see note b)). ",
+                           "page":  1,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  433.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "4. \tOther looked after children or previously looked after children (see note a)). ",
+                           "page":  1,
+                           "yPt":  437.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  451.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "5. \tChildren who are members of Eastern Orthodox Churches. Evidence of Baptism will be required. ",
+                           "page":  1,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  468.4
+                       },
+                       {
+                           "index":  27,
+                           "text":  "6. \tChildren who are members of other Christian denominations that are part of Churches Together in England. Evidence of Baptism (or dedication) provided by a priest or minister of a designated place of worship will be required. ",
+                           "page":  1,
+                           "yPt":  471.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "7. \tChildren who are members of other faiths. Evidence of membership of the faith provided by a priest, minister or religious leader of a designated place of worship will be required. ",
+                           "page":  1,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  542.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "8. \tAny other children. ",
+                           "page":  1,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  565.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Priority within the Oversubscription Criteria:",
+                           "page":  1,
+                           "yPt":  576.75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "The governors will apply the following cascading order of priorities within any of the above criteria when applications exceed the number of places available and it is necessary to decide between applications through a priority ranking:   ",
+                           "page":  1,
+                           "yPt":  591.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  631.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Exceptional Social or medical need which make the school particularly suitable for the child in question. Strong and relevant evidence must be provided by an appropriate professional authority (e.g. qualified medical practitioner, education welfare officer, social worker or priest) (see note c)).",
+                           "page":  1,
+                           "yPt":  634.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  674.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "For Oversubscription Criteria 2 or 3 above - The strength of evidence of practice of the faith as demonstrated by the level of the family\u0027s Mass attendance on Sundays (see notes f) and g)). This evidence must be provided by the parent/carer and be endorsed by a priest at the church(es) where the family normally worship. Applications will be ranked in the order shown on the Supplementary Information Form i.e. firstly those attending Mass weekly or at least 3 times a month, then once or twice a month, then less than once a month, then those who do not attend. ",
+                           "page":  1,
+                           "yPt":  679.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  760.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "For Oversubscription Criteria 5, 6, or 7 above - The strength of evidence of practice of the faith as demonstrated by the level of the family\u0027s attendance at services. This evidence must be provided by the parent/carer and be endorsed by the minister/faith leader at the family’s designated place of worship. Applications will be ranked in the order shown on the Supplementary Information Form i.e. firstly those who attend services weekly or at least three times a month, then once or twice a month, then less than once a month, then those who do not attend.",
+                           "page":  1,
+                           "yPt":  765
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  43,
+                           "text":  "A sibling on the school roll at the time of admission. Evidence of the relationship may be required (see note d)).   ",
+                           "page":  2,
+                           "yPt":  79.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  106.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Distance from home (the address at which the child resides) to the school (closest proximity receives highest priority) (see note e)). Evidence of residence may be required.  ",
+                           "page":  2,
+                           "yPt":  111
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "_____________________________________________________________________________________",
+                           "page":  2,
+                           "yPt":  147.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Admission Procedure ",
+                           "page":  2,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "The governing body of St Mary Magdalen’s School is responsible for determining the admission arrangements of the school, including the priority of admissions to the school when the school is oversubscribed.  When the application deadline has closed, the Local Authority (LA) provides to the school a list of all applicants who have applied to the school.  The school will then rank the applications in strict accordance with its published admission arrangements and provide the LA with the ranked list.  The LA is responsible for coordinating the allocation of places in its area, offering individual places to parents on behalf of the school governors on the common offer date of 16th April 2015.",
+                           "page":  2,
+                           "yPt":  175.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  269.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "To apply for a place at this school, you should complete and return the following two forms:",
+                           "page":  2,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "The Common Application Form (CAF) ",
+                           "page":  2,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "All applications for places must be made on the Common Application Form which is available either from the Local Authority (where the parent lives) or on that Local Authority’s website.  For a valid application, the CAF must be returned either in the paper form or online by 15th January 2015. ",
+                           "page":  2,
+                           "yPt":  308.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  349.15
+                       },
+                       {
+                           "index":  56,
+                           "text":  "The school’s Supplementary Information Form (SIF).  ",
+                           "page":  2,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "This is available from the school and the school website and allows the governors to put all applicants in order of priority for admission in line with the published admission policy.   Please note that while completion of the SIF is not mandatory, if a completed SIF is not received, the governing body will only be able to consider the application based on the information provided to the Local Authority on the CAF. To put this in practical terms, if a completed SIF is not received, it is likely that governors will only be able to rank the application within the last i.e.’ Any other children’ criterion. The completed SIF must be returned to the school office by 15th January 2015.  ",
+                           "page":  2,
+                           "yPt":  370.9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  465
+                       },
+                       {
+                           "index":  59,
+                           "text":  "You are advised to keep copies of the forms for your records, whether completed online/ on paper.",
+                           "page":  2,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  491.65
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Late Applications ",
+                           "page":  2,
+                           "yPt":  502.9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "All pieces of paperwork are required on or before the published closing dates referenced above.  Late applications (those where it is reasonable that a parent could have submitted an application by the closing date) will only be processed when those applications have been dealt with.",
+                           "page":  2,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  556.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Any late applications will be considered by the Governors\u0027 Admissions Committee, in the event of there being any available places using the above criteria. If all places have been filled, parents will be offered the opportunity of placing their child’s name on the waiting list. This does not prevent parents from exercising their right to appeal against the decision not to offer a place. ",
+                           "page":  2,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  618.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Waiting Lists ",
+                           "page":  2,
+                           "yPt":  629.65
+                       },
+                       {
+                           "index":  67,
+                           "text":  "If the school is oversubscribed, parents of children who have not been offered a place at the school may ask for their child’s name to be placed on a waiting list. The waiting list will be operated using the same admissions criteria listed above. Placing a child’s name on the waiting list does not guarantee that a place will become available. This does not prevent parents from exercising their right to appeal against the decision not to offer a place.  The waiting list will be maintained for three months.  The waiting list will be ranked in line with the oversubscription criteria each time a child is added to the list.",
+                           "page":  2,
+                           "yPt":  643.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  723.75
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Appeals ",
+                           "page":  2,
+                           "yPt":  734.65
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Parents whose applications for places are unsuccessful may appeal to an Independent Appeal Panel set up in accordance with sections 88 and 94 of the School Standards and Framework Act 1998. Appeals must be made in writing and must set out the reasons on which the appeal is made. Appeals should be made to the Admissions Appeal Clerk at the school address. Parents/Carers have the right to make oral representations to the Appeal Panel.",
+                           "page":  2,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  60.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "In Year Admissions    ",
+                           "page":  3,
+                           "yPt":  69.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "The oversubscription criteria in this admission policy will also apply to applications made outside the normal age of entry to primary education (Reception Year) i.e. in succeeding years or during the academic year.    ",
+                           "page":  3,
+                           "yPt":  82.9
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Please ensure that you contact the school and the Local Authority when making an In-Year application.",
+                           "page":  3,
+                           "yPt":  118.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Visiting the School",
+                           "page":  3,
+                           "yPt":  140.25
+                       },
+                       {
+                           "index":  78,
+                           "text":  "We encourage parents to visit our school in order to find out more about how we work and the education we offer.  Parents are welcome to arrange a visit by contacting the school office.  However, such visits do not form part of the process of deciding which children are to be offered a place at the school.",
+                           "page":  3,
+                           "yPt":  153.75
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  193.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Giving us the wrong information",
+                           "page":  3,
+                           "yPt":  202.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "If a parent/carer is found to have supplied false or incorrect information to gain a place at this school, the governing body reserves the right to withdraw any offer of a place even if the child has already started school.  An example of false or incorrect information would be the use of an address that is not the child’s normal residence.",
+                           "page":  3,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  83,
+                           "text":  "_________________________________________________________________________________",
+                           "page":  3,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Notes (these form part of the admission arrangements):",
+                           "page":  3,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "‘Looked after children’ are children who are in the care of the local authority (LA) as defined by section 22(1) of the Children’s Act 1989.  ‘Previously looked after children’ means such children who were adopted (or subject to residence orders or special guardianship orders) immediately following having been looked after. ",
+                           "page":  3,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  86,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  87,
+                           "text":  "‘Baptised Catholic’ describes a member whose Church of Baptism is ‘in communion with the See of Rome’.  The Catholic Church comprises the Latin Rite (Roman Catholics) and the Eastern or Oriental Rite (composed of Catholic (Uniate) Churches–see below).  This will be evidenced by a certificate of Baptism in a Catholic Church or certificate of reception into full communion with the Catholic Church.",
+                           "page":  3,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Eastern or Oriental Rite Catholic Churches in Full Communion with Rome",
+                           "page":  3,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u0007ALEXANDRIAN",
+                           "page":  3,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007Coptic, Ethiopian (Gheez)",
+                           "page":  3,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u0007ANTIOCHIAN",
+                           "page":  3,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007Malankrese, Maronite, Syrian",
+                           "page":  3,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007ARMENIAN",
+                           "page":  3,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  98,
+                           "text":  "\u0007Armenian",
+                           "page":  3,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u0007CHALDEAN (EAST SYRIAN)",
+                           "page":  3,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007Chaldean, Syro-Malabar",
+                           "page":  3,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  443.25
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007CONSTANTINOPOLITAN (BYZANTINE)",
+                           "page":  3,
+                           "yPt":  456.75
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u0007Albanian, Belarusian, Bulgarian, Georgian, Greek (Hellenic), Greek-Melkite, Hungarian, Italo-Albanian,  Krizevci, Macedonian,  Romanian, Russian, Ruthenian, Slovak (Greek), Ukrainian (Greek)",
+                           "page":  3,
+                           "yPt":  456.75
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  456.75
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Notes: 1. Eastern Orthodox Churches, including the Coptic Orthodox, Greek Orthodox and Russian Orthodox Churches, are NOT in full communion with the See of Rome.    2. ‘Anglican Ordinariates’ are members of the Latin Rite. 3. Anglicans describing themselves as ‘Anglo Catholics’ are members of the Anglican Communion and therefore not in communion with the Holy See.   Please refer any queries to the Catholic Schools Service.",
+                           "page":  3,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\t",
+                           "page":  3,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  109,
+                           "text":  "Exceptional medical need: If the child has a serious medical condition/disability such that the parent feels the child must go to the first-ranked school, this must be specified on the Supplementary Information Form. Governors can only consider applications under this category if supporting evidence is attached, e.g. a letter from a registered health professional, setting out the particular reasons why this school is the most suitable and the difficulties that would be caused if the child attended another school. Governors will make their decision based on the medical evidence provided by the child’s medical consultants. Governors will consult the LA’s medical advisers and only agree to a priority placement if the medical advisers consider it necessary for the child to attend this school. Governors will also take into account any information on exceptional medical need that is provided by the Local Authority from the Common Application Form.",
+                           "page":  3,
+                           "yPt":  565.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  681.4
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Exceptional social need: If parents feel there are sensitive, individual and serious family circumstances, perhaps involving the support services (e.g. social care) these may be considered at the time of the application for a school place.  This will need to be specified on the Supplementary Information Form and evidence provided, e.g. a report from social services or from a priest detailing why this school is the most appropriate placement for the child given the circumstances of the case. Governors will also take into account any information on exceptional social need that is provided by the Local Authority from the Common Application Form.",
+                           "page":  3,
+                           "yPt":  686.25
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  763.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Siblings: For admission to this school, a sibling is defined as a brother or sister (i.e. another child of the same parents, whether living at the same address or not), or a half-brother/ half-sister or a step-brother/ step-sister or an adoptive or foster brother/ sister, living at the same address.  A child will be given sibling priority if they have a sibling at the school at the time of the child’s admission.  Governors will also take into account any information on siblings provided by the Local Authority from the Common Application Form.",
+                           "page":  3,
+                           "yPt":  777
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  73.5
+                       },
+                       {
+                           "index":  115,
+                           "text":  "e)\tDistance: Distance will be measured from the child’s home address to the school from a central point in the building using the Local Authority’s computerised measuring system.",
+                           "page":  4,
+                           "yPt":  78.4
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  117,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  109.15
+                       },
+                       {
+                           "index":  118,
+                           "text":  "A child’s home address is considered to be a residential property that is the child’s only/main residence and not an address that is sometimes used due to certain domestic/special arrangements. The address must be the pupil’s home address that applies at the closing date for applications and which is either owned by the child’s parent, parents, or guardian OR leased or rented by the child’s parent, parents or guardian under a lease or written rental agreement. If parents live separately but share responsibility for the child, and the child lives at two different addresses during the week, the ‘home address’ will be regarded as the one at which the child sleeps for the majority of weekday nights. If two addresses are provided, the Local Authority will decide which address should be used as the main residence for the purpose of processing the application as they only accept one current address. Parents/Carers must notify the school about any address changes during the application deadlines to ensure all applications are treated the same way. ",
+                           "page":  4,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  242.65
+                       },
+                       {
+                           "index":  120,
+                           "text":  " A block of flats has a single address point reference, so applicants living in the same block will be regarded as living the same distance away from the school. In the unlikely event that two or more children live in the same block and in all other ways have equal eligibility for the last available place, the names will be issued a number and drawn randomly to decide which child receives the place.",
+                           "page":  4,
+                           "yPt":  247.5
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  299.65
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Parents/carers/family members: The terms ‘parent’ or ‘carer’ are used for all persons who legally have responsibility for the child. Where the admission arrangements refer to parents or the family’s attendance at Mass, it is sufficient for just one parent to attend. ",
+                           "page":  4,
+                           "yPt":  304.5
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  342.75
+                       },
+                       {
+                           "index":  124,
+                           "text":  "Practice: The definition of Catholic practice for the purpose of admission to this school is membership of the Catholic Church (see note b) above) and attendance at Sunday Mass (this includes the Vigil Mass on Saturday evening as well as other Masses on Sunday),  evidenced by a priest.",
+                           "page":  4,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  386.65
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Starting School at Age 4+: Although children are of compulsory school age from the beginning of the term following their fifth birthday, schools must provide for the admission of all children in the September following their fourth birthday. Parents can choose for their child to start school on a part-time or fulltime basis in the September following their fourth birthday. It is recommended that any decision about whether a child attends part-time or full-time is reached in discussion with the Headteacher (and, if appropriate, staff at the child’s pre-school setting).",
+                           "page":  4,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  468.75
+                       },
+                       {
+                           "index":  128,
+                           "text":  "Parents may also request that their child’s entry be deferred until later in the same school year. The place allocated is then held and is not available to be offered to another child. If parents do not want their child to start school in the September following their fourth birthday, they should talk to the Headteacher (and, if appropriate, the head of the pre-school playgroup/ nursery setting) about when the place is taken up. Places cannot be deferred beyond the beginning of the term after the child’s fifth birthday, nor beyond the school year for which the original application was accepted. Therefore, if your child is four years old between 1 April and 31 August 2010 the latest date the offer of a place may be deferred would be the start of the summer term 2015. ",
+                           "page":  4,
+                           "yPt":  473.65
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  563.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "Infant Class sizes: Current infant class legislation spells out that infant classes (Reception, Year 1 and Year 2) must not contain more than 30 pupils with a single school teacher.  Additional children may only be admitted under very limited exceptional circumstances.  One of these exceptions is where it is a child whose twin or sibling from a multiple birth is allocated the final place in an infant class.  The school will allow this exception where logistically possible.",
+                           "page":  4,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  632.25
+                       },
+                       {
+                           "index":  132,
+                           "text":  "Children with Statements of Special Educational Needs (SEN) naming the school on the Statement:",
+                           "page":  4,
+                           "yPt":  637.15
+                       },
+                       {
+                           "index":  133,
+                           "text":  "These children are admitted under a separate procedure.",
+                           "page":  4,
+                           "yPt":  649.9
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  662.65
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  667.5
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  694.5
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  707.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

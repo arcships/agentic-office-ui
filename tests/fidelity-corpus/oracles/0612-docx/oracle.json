@@ -1,0 +1,2019 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0612-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:01:14Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0612-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0612-docx.docx",
+                   "sha256":  "b6b91caf1611f335117973f2b2e28100cfda5bac173de521cd5cc17aac53db2f",
+                   "bytes":  161030
+               },
+    "oraclePdf":  null,
+    "pageCount":  15,
+    "paragraphCount":  282,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "INFORMATION FOR CANDIDATES",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  303.75
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  388.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  416.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  430.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  444
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  457.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  471.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  485.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  499.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  526.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  540.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  554.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  598.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  612.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  626.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "/\f",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  640.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Terms and Conditions",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  56.25
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Salary ",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  84.75
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "The Home Office will review your pay annually and will engage in a process of collective bargaining with the recognised trade unions – any increase to your salary will be at the discretion of the Home Office. ",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  29,
+                           "text":  "Former Civil Servants who have left the Civil Service early with a severance package or retired with a pension may see either their pension abated or be required to repay some of their lump sum compensation payment. For further information please contact MyCSP:",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Address: MyCSP, PO Box 2017, Liverpool, L69 2BU",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Telephone: 0300 123 6666",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Email: contactcentre@mycsp.co.uk  ",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Dual Workplace arrangements",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Where dual workplace arrangements apply applicants need to be aware that if there will be a requirement to work regularly out of more than one location, e.g. Sheffield and London, there may be a tax implication on any expenses paid by the employer as all locations will be deemed to be permanent workplaces.  Regular is defined as one day a week/4 days a month. You and the recruiting manager will need to be clear on the arrangements for the travel expenses and who will be required to pay the costs of travel to both locations. Day subsistence will not be paid in relation to travel to a permanent workstation.",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  "The options are: ",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Staff meet their own costs of travel e.g. for travel between Croydon and London; Liverpool, Manchester and Salford. ",
+                           "page":  2,
+                           "xPt":  60.4,
+                           "yPt":  527.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "The employer pays the expenses, e.g. for travel to London if the role is based in Sheffield but staff will be required to pay the tax",
+                           "page":  2,
+                           "xPt":  60.4,
+                           "yPt":  559.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "As above but the employer pays the expenses and tax ",
+                           "page":  2,
+                           "xPt":  60.4,
+                           "yPt":  591
+                       },
+                       {
+                           "index":  40,
+                           "text":  "It should also be noted that the expenses paid by the employer will form part of the P60 earnings and may therefore affect any tax credits or child benefit, or their tax band and that the employer will not compensate for any loss.",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  621
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Shift working roles",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  682.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Some HO roles in operational areas may require shift working to support business needs.  Shift patterns can include early starts, evening working, night shifts weekends and public holidays.  It is your responsibility to be aware of the shift pattern which relates to your post before accepting the offer.",
+                           "page":  2,
+                           "xPt":  42.4,
+                           "yPt":  712.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Annualised Hours Working (AHW)",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "The rate payable under annualised hours is driven by business requirements and may vary depending on location.  Your initial rate will be confirmed when you have started in post and will be paid as a percentage of your basic salary.  If a member of staff has agreed an Annualised Hours arrangement, this does not become a permanent or guaranteed right.  Annualised Hours working is subject to changes in operational needs and managers can adjust, cease or suspend it, for operational or performance reasons.  The Annualised Hours year runs from 1 April to 31 March.  If an individual begins working on an Annualised Hours basis part way through the year, they will receive a part-year agreement and the Annualised Hours Allowance will be pro-rated for the remainder of the year to reflect that agreement.",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Grade",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  229.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "As detailed in the advert.",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Pension",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "Pension schemes are available and more information will be provided to successful candidates.",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  316.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "For further information on these schemes please refer to the following website:",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  332.25
+                       },
+                       {
+                           "index":  52,
+                           "text":  "http://www.civilservicepensionscheme.org.uk/    ",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Age of Retirement",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "The Civil Service has adopted a no retirement age policy.  This came into effect on 31 March 2010.",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Annual leave    ",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "New entrants to the Civil Service ",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  473.65
+                       },
+                       {
+                           "index":  58,
+                           "text":  "New entrants to the Civil Service will receive 25 days leave rising to 30 days after 10 years service. In addition, you are entitled to 8 days bank/public holidays and 1 day privilege leave to be taken at a fixed time of the year (Pro-rata for part time). ",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  499.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Existing Civil Servants",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  556.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Please see Annex A for the terms and conditions that will apply to you.",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  582.75
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Hours",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  608.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "New entrants to the Civil Service will work a 37 hour week excluding meal breaks.  Existing Civil Servants should refer to Annex A for the terms and conditions that will apply to them.",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  634.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Nationality",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  676.15
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Please check the advert to see which nationality and residency requirements apply for the advertised role.",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  702
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  744
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  3,
+                           "xPt":  42.4,
+                           "yPt":  769.9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Non-Reserved posts ",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Posts are open to UK Nationals, British Nationals (Overseas), British Protected Persons, Commonwealth Citizens, EEA Nationals of other member states and certain non EEA family members and Swiss nationals under the Swiss EU agreement.  Candidates with dual nationality are in principle eligible for employment in the Civil Service provided that they meet the requirements in relation to one of their nationalities.  Candidates should note the need to be eligible under the Civil Service Nationality Rules.  More information can be found on Gov.UK https://www.gov.uk/government/publications/nationality-rules ",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  68.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "There must be no employment restriction or time limit on your permitted stay in the UK.  You should normally have been resident in the United Kingdom for the last 3 years if the role requires CTC clearance, 5 years for SC clearance and 10 years for DV.  ",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Reserved posts ",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  247.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Posts are open to UK nationals i.e. British citizens, British subjects under Part IV of the British Nationality Act 1981 having the right of abode in the UK and British Dependent Territories citizens acquiring citizenship from connection with Gibraltar.  Candidates with dual nationality are in principle eligible for employment in the Civil Service provided that they meet the requirements in relation to one of their nationalities.  Candidates should note the need to be eligible under the Civil Service Nationality Rules.  More information can be found on Gov.UK https://www.gov.uk/government/publications/nationality-rules ",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  273
+                       },
+                       {
+                           "index":  72,
+                           "text":  "You should normally have been resident in the United Kingdom for the last 3 years if the role requires CTC clearance, 5 years for SC clearance and 10 years for DV.",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "If you are unsure as to your eligibility on this point, please telephone the Shared Service Centre (SSC) on 0845 010 0122 for advice.",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  435.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Health Standard",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  75,
+                           "text":  "You must be able to give regular and effective service.  You will be asked to complete a health declaration, and, if necessary, to attend a medical examination.",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  503.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  535.15
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Probation                    ",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  550.9
+                       },
+                       {
+                           "index":  78,
+                           "text":  "You will serve a period of probation unless you are transferring from another role in the Civil Service and have satisfactorily completed a probation period.  Your performance, conduct and attendance will be monitored and reviewed.\t",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  576.75
+                       },
+                       {
+                           "index":  79,
+                           "text":  " \t",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  624.4
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Posting Length           ",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  640.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "The expectation within the Home Office is that staff will normally remain in post for a minimum of two years and will not apply for Home Office roles on level transfer during that time.",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  666.4
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Secondment\t",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  708
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Where a post is offered on secondment to applicants from outside of the Civil Service, applicants will be appointed on their existing terms and conditions and pension arrangements.",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  733.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  765.4
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  4,
+                           "xPt":  42.4,
+                           "yPt":  781.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Loans",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Where a fixed term appointment (FTA) post is offered on promotion as a loan to an existing civil servant, the successful candidate must seek written confirmation from their parent unit/department that the promotion will be recognised and made substantive.",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  68.25
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Where the parent unit/department refuses to recognise promotion gained through a loan and the candidate on loan is moving to Home Office payroll, the Home Office line manager will place the successful candidate on temporary cover allowance (TCA), which will attract a 10% allowance on their current substantive salary until the end of the loan.",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  123.75
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Confidentiality",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  197.25
+                       },
+                       {
+                           "index":  91,
+                           "text":  "You will be subject to the provisions of the Official Secrets Act and required to exercise care in the use of official information acquired in the course of official duties, and not to disclose information which is held in confidence.",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  223.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Guaranteed Interview Scheme for Disabled Persons",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  280.5
+                       },
+                       {
+                           "index":  93,
+                           "text":  "The Home Office operates a guaranteed interview scheme for people with disabilities (as defined by the Equality Act 2010 and The Disability Discrimination Act 1995 (Amendment) Regulations (Northern Ireland) 2004) who meet the minimum criteria for this appointment as published in the advert.  If you wish to apply for consideration under this scheme, please complete the appropriate section on the online application form. This will enable us to make the appropriate arrangements, if necessary.",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Outside activities",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  95,
+                           "text":  "As a civil servant you may not take part in any activity which would in any way impair your usefulness to the service, or engage in any occupation which may conflict with the interests of your department or be inconsistent with your official position.  Subject to these conditions, work of a minor or short-term nature (for example, vacation work or work after hours) is normally allowed, provided you seek prior permission.",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  437.65
+                       },
+                       {
+                           "index":  96,
+                           "text":  "You will also be subject to certain restrictions, depending on your grade and the nature of your work, on national and local political activities.  These include standing as a candidate in parliamentary or local authority elections, or canvassing on behalf of candidates; and expressing views on matters of political controversy in public speeches or publications.",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  526.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Multiple assignments within the Home Office",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  600.4
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Home Office employees are only able to hold one contract of employment with the department at any single point in time.  Current Home Office staff who apply for a Home Office vacancy and are offered an appointment, will need to choose whether to remain in their current post or move to the new one.  ",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  626.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Equal Opportunities",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  699.75
+                       },
+                       {
+                           "index":  100,
+                           "text":  "The Home Office is committed to a policy of equal opportunity for all staff.  We will not discriminate on grounds of, gender, gender identity, race, disability, sexual orientation, religion or belief, age, marriage and civil partnerships, pregnancy and maternity, caring responsibilities, part-time working, or any other factor irrelevant to a person’s work.  In Northern Ireland discrimination on grounds of political opinion is a protected characteristic.  ",
+                           "page":  5,
+                           "xPt":  42.4,
+                           "yPt":  725.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  "We encourage a diverse workforce and aim to provide a working environment where all staff at all levels are valued and respected, and where discrimination, bullying, promotion of negative stereotyping and harassment are not tolerated.",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  84.4
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Home Office HR procedures (for example, for recruitment and selection, staff appraisals and career progression) are based on an assessment of an individual’s ability and their suitability for the work. We are committed to providing all staff with opportunities to maximise their skills and achieve their potential, offering flexible working arrangements wherever possible.",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "As a public authority, the Home Office has statutory duties placed on it under the Equality Act 2010 and in Northern Ireland under the Northern Ireland Act 1998 that state that it must have due regard of the need to:",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  215.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "eliminate discrimination, harassment, and victimisation ",
+                           "page":  6,
+                           "xPt":  60.4,
+                           "yPt":  273
+                       },
+                       {
+                           "index":  105,
+                           "text":  "advance equality of opportunity, and ",
+                           "page":  6,
+                           "xPt":  60.4,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  106,
+                           "text":  "foster good relations ",
+                           "page":  6,
+                           "xPt":  60.4,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  108,
+                           "text":  "We expect all staff to assist the department in meeting these obligations. ",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  336.4
+                       },
+                       {
+                           "index":  109,
+                           "text":  "The Home Office has concluded that membership of any group or organisation that promotes hatred in its philosophy, aims, principles or policies based on any statutory protected characteristic, is incompatible with the work and values of the Home Office.",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Retention of Personal Data\t",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  420
+                       },
+                       {
+                           "index":  111,
+                           "text":  "The personal data which you have provided, and which we may request in connection with your application, will not be retained beyond 24 months should your application be unsuccessful.  If you are appointed to the post(s) applied for, your personal data will only be used for the purposes of Personnel Management.",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  112,
+                           "text":  "Data Protection",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  519.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "The personal data supplied will be managed confidentially, securely and in accordance with the Data Protection Act 2018.  Details relating to our Recruitment Privacy Information Notice can be found on Gov.UK: https://www.gov.uk/government/publications/recruitment-privacy-information-notice ",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  545.25
+                       },
+                       {
+                           "index":  114,
+                           "text":  "Pre-appointment Enquiries",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  618.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "If you are recommended for appointment enquiries will be carried out on health and other matters, to ensure that you are qualified for appointment.  To enable these enquiries to be completed, we will need to see your current valid passport or European Union Identification Card.",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  644.65
+                       },
+                       {
+                           "index":  116,
+                           "text":  "When the enquiries are completed satisfactorily, it will be for the department to make you a formal offer of appointment.  We may also require other forms of identification which will be confirmed should you be invited to attend an interview for appointment, enquiries will be carried out into your nationality.",
+                           "page":  6,
+                           "xPt":  42.4,
+                           "yPt":  718.15
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Where a Disclosure and Barring Service (DBS) check is required, to avoid delay we will send completed Criminal Disclosure checking forms to the Disclosure and Barring Service on your behalf. However, we recognise in exceptional circumstances some applicants will want to send their completed forms direct. If you will be doing this, please advise Government Recruitment Service of your intention by emailing horecruitment.grs@cabinetoffice.gov.uk.",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Civil Service Commission’s Recruitment Principles\t",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  157.9
+                       },
+                       {
+                           "index":  120,
+                           "text":  "The law requires that selection for appointment to the Civil Service is on merit on the basis of fair and open competition as outlined in the independent Civil Service Commission\u0027s Recruitment Principles.  The Civil Service Commission has two primary functions:",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  183.75
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  225
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Providing assurance that selection for appointment to the Civil Service is on",
+                           "page":  7,
+                           "xPt":  60.4,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  123,
+                           "text":  "merit on the basis of fair and open competition.",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  252.75
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  266.25
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Hearing and determining appeals made by civil servants under the Civil",
+                           "page":  7,
+                           "xPt":  60.4,
+                           "yPt":  280.15
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Service Code which sets out the Civil Service values – impartiality,",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  294
+                       },
+                       {
+                           "index":  127,
+                           "text":  "objectivity, integrity and honesty - and forms part of the relationship",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  128,
+                           "text":  "between civil servants and their employer.",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "More detailed information can be found at on the Civil Service Commission website:",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  349.15
+                       },
+                       {
+                           "index":  131,
+                           "text":  "https://civilservicecommission.independent.gov.uk/recruitment/",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  376.9
+                       },
+                       {
+                           "index":  133,
+                           "text":  "If you feel your application has not been treated in accordance with the Recruitment Principles, and you wish to make a complaint, you should contact the vacancy holder in the first instance who will investigate your complaint.",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  390.75
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  135,
+                           "text":  "If you are not satisfied with the response you receive from the Department, you can contact the Civil Service Commission: ",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  136,
+                           "text":  "https://civilservicecommission.independent.gov.uk/recruitment/civilservicerecruitmentcomplaints/",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  137,
+                           "text":  "Application process  ",
+                           "page":  7,
+                           "xPt":  42.4,
+                           "yPt":  515.25
+                       },
+                       {
+                           "index":  138,
+                           "text":  "Once you have submitted your application it cannot be amended; only submit your application when you have completely finished and answered all the relevant questions. PLEASE NOTE: when you reach the declaration section of the application form you will presented with a list of statements to read and agree to.  If you tick to agree the statements then click the ‘continue’ button your application will then be submitted.",
+                           "page":  7,
+                           "xPt":  60.4,
+                           "yPt":  541.15
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Late applications will not be accepted. ",
+                           "page":  7,
+                           "xPt":  60.4,
+                           "yPt":  630.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "An initial sift based on the first success profile element (i.e. behaviour, technical skill or experience) may be held if a large number of applications are received.  For those who meet the minimum standard on the first element, all further elements (as detailed in the advertised vacancy) will then be considered.",
+                           "page":  7,
+                           "xPt":  60.4,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "Where an initial sift based on the first success profile element is held, the minimum standard may be raised before going on to assess the remaining elements.  However, any candidates applying under the Guaranteed Interview Scheme will only be required to meet the standard minimum criteria.",
+                           "page":  7,
+                           "xPt":  60.4,
+                           "yPt":  729.75
+                       },
+                       {
+                           "index":  142,
+                           "text":  "Where an initial sift based on the first success profile element is held, those meeting the minimum standard may be invited to interview without the remaining elements being assessed.",
+                           "page":  8,
+                           "xPt":  60.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Where the post advertised is public facing your fluency in English will be assessed, as appropriate for the role, as part of the interview process.  ",
+                           "page":  8,
+                           "xPt":  60.4,
+                           "yPt":  100.15
+                       },
+                       {
+                           "index":  144,
+                           "text":  "All applications must be made on-line.  Paper applications will only be considered if you have a disability that prevents you from applying on-line.  If this is the case, please email horecruitment.grs@cabinetoffice.gov.uk",
+                           "page":  8,
+                           "xPt":  60.4,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  145,
+                           "text":  "A reserve list may be held for 12 months.",
+                           "page":  8,
+                           "xPt":  60.4,
+                           "yPt":  199.5
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Disabled staff are encouraged to apply under the Guaranteed Interview Scheme.",
+                           "page":  8,
+                           "xPt":  60.4,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  148,
+                           "text":  "For Border Force and Immigration Enforcement Operational Roles only",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  277.15
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Shift Working\t",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Where posts are open to full and part-time staff.  Due to the current business position, part-time opportunities are very limited and cannot be guaranteed.  Shifts will be allocated according to business requirements and staff may not be able to specify fixed days off in any week.  This will apply to all staff including those who work part-time and those who have Flexible Working Arrangements in place.",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  334.9
+                       },
+                       {
+                           "index":  152,
+                           "text":  "Annualised Hours Working (AHW)",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  153,
+                           "text":  "See Annualised Hours Working paragraph above.",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  457.9
+                       },
+                       {
+                           "index":  154,
+                           "text":  "Minimum Age",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  487.9
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  503.65
+                       },
+                       {
+                           "index":  156,
+                           "text":  "These roles require attendance on a 24/7 shift rota, including early, late \u0026 night shift, weekend \u0026 public holidays.  In line with the Working Time Directive applicants must be aged 18 and over.",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  519.4
+                       },
+                       {
+                           "index":  157,
+                           "text":  "Training            ",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  158,
+                           "text":  "Applicants should be aware that this role requires a lengthy, accredited training process which must be passed before an applicant is legally allowed to undertake the duties of the role.  ",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  595.15
+                       },
+                       {
+                           "index":  159,
+                           "text":  "All aspects of this training and mentoring programme are tested and failure to pass will be deemed as poor performance.  ",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  640.9
+                       },
+                       {
+                           "index":  160,
+                           "text":  "New recruits to the Home Office, including transfers from other Government Departments, will not receive AHA during their initial training, or periods where they are being mentored but not working a shift pattern or weekends.  Staff previously in receipt of AHA: Home Office staff on level transfer or promotion will receive the rate of AHA applicable to the new role during the initial training periods ",
+                           "page":  8,
+                           "xPt":  42.4,
+                           "yPt":  682.5
+                       },
+                       {
+                           "index":  161,
+                           "text":  "Candidates who have successfully completed their probation will be managed within the Performance Management policy.  Failure in any aspects of the training will trigger the use of the departmental Managing Poor Performance policy and this may lead to a decision to dismiss on the grounds of inefficiency.  In certain circumstances the department may consider a request to re-grade as an alternative to dismissal.",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  135.75
+                       },
+                       {
+                           "index":  163,
+                           "text":  "Health Standard/Personal Safety Training",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  164,
+                           "text":  "Some Border Force and Immigration Enforcements roles can be physically demanding and require a high level of flexibility to meet changing demands.  Successful candidates will be required to complete specialist training including Personal Safety Training (PST) up to and including level 3.  You will be required to attend and pass a course in personal safety, arrest and restraint techniques and also refresh these skills on an annual basis.  This will involve physical activity and physical contact with delegates on the course.  You will be required to complete a PST health declaration and, if necessary, attend a medical examination.  A formal offer will not be made if you are not physically fit to undertake the training.",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  165,
+                           "text":  "Uniform",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  336.75
+                       },
+                       {
+                           "index":  166,
+                           "text":  "You will be required to wear a uniform whilst on duty, which will be provided to you after your start date.",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  167,
+                           "text":  "Border Force",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  168,
+                           "text":  "You will be classified as a Border Force Assistant Officer / Border Force Officer/ Border Force Higher Officer / Border Force Senior Officer in your new role, however due to the legislative processes involved when staff from HM Revenue and Customs merged with Immigration you will officially work as an Assistant Immigration Officer/ Immigration Officer/ CIO/ HMI or a Customs Officer.  This is a statutory procedure and whilst you may notice this on official documentation you should consider yourself a Border Force Assistant Officer/ Border Force Officer/ Border Force Higher Officer/ Border Force Senior Officer.                              ",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  438
+                       },
+                       {
+                           "index":  169,
+                           "text":  "Critical incidents",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  563.25
+                       },
+                       {
+                           "index":  170,
+                           "text":  "While you remain an employee of the Home Office Group we reserve the right in the event of a critical incident to recall you to the front line to carry out Border Force duties.  This would apply regardless of grade or post.",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  592.9
+                       },
+                       {
+                           "index":  171,
+                           "text":  "Additional Security Checks",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  654.75
+                       },
+                       {
+                           "index":  172,
+                           "text":  "As well as successfully obtaining UK Security Vetting clearance and passing the right to work and pre-employment screening, anyone who applies to work for Border Force will also be subject to additional Border Force specific security checks, as part of the pre-employment process, to determine their suitability to work for the organisation.  ",
+                           "page":  9,
+                           "xPt":  42.4,
+                           "yPt":  684.4
+                       },
+                       {
+                           "index":  173,
+                           "text":  "Please see the Home Office Recruitment Privacy Information Notice (PIN) on Gov.UK https://www.gov.uk/government/publications/recruitment-privacy-information-notice for more information on how your details may be shared for the purpose of additional security checks.",
+                           "page":  10,
+                           "xPt":  42.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "For Her Majesty’s Passport Office Operational Roles only",
+                           "page":  10,
+                           "xPt":  42.4,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  175,
+                           "text":  "Dress code",
+                           "page":  10,
+                           "xPt":  42.4,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  10,
+                           "xPt":  42.4,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  177,
+                           "text":  "If the primary part of your work involves dealing face to face with the general public, Her Majesty’s Passport Office will provide you with corporate clothing which you will be required to wear on a daily basis.  This will also apply if you are required to move to this type of work during the course of your employment.  ",
+                           "page":  10,
+                           "xPt":  42.4,
+                           "yPt":  161.65
+                       },
+                       {
+                           "index":  178,
+                           "text":  "\fEMPLOYMENT OF EX-OFFENDERS IN THE HOME OFFICE: POLICY STATEMENT",
+                           "page":  10,
+                           "xPt":  42.4,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  179,
+                           "text":  "General Principles",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  68.25
+                       },
+                       {
+                           "index":  180,
+                           "text":  "The principle responsibilities of the Home Office are to protect the public and to secure our borders.  We work with the police and security agencies to ensure we do all we can to achieve these objectives.",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  135.75
+                       },
+                       {
+                           "index":  182,
+                           "text":  "These responsibilities mean that we set very high standards for our staff.  Honesty and integrity are essential and form part of the core values of the Civil Service.  ",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  149.65
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  184,
+                           "text":  "We will always carefully check the suitability of new employees for employment at the Home Office and are not tolerant of dishonest behaviour.  We do not condone criminal activity in any way. ",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  190.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  232.15
+                       },
+                       {
+                           "index":  186,
+                           "text":  "However, within these constraints, we recognise the contribution that ex-offenders can make to a workforce.  Our aim is to ensure that potentially suitable candidates for employment are not automatically ruled out from employment with the Home Office.  As such, having a criminal record will not automatically bar an individual from working with us. This will depend on the:",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  246
+                       },
+                       {
+                           "index":  187,
+                           "text":  "nature of the position; ",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  315
+                       },
+                       {
+                           "index":  188,
+                           "text":  "the circumstances, seriousness and background of the offence(s);",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  189,
+                           "text":  "whether or not the conviction is “spent” (“Spent” convictions need to be declared when applying for security clearance);",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  342.75
+                       },
+                       {
+                           "index":  190,
+                           "text":  "the applicant’s openness shown in declaring the conviction.",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  370.15
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  384
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Pre-appointment Procedures",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  409.9
+                       },
+                       {
+                           "index":  193,
+                           "text":  "We carry out our own pre-employment checks and security clearances which include checks about an applicant’s character and integrity. ",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  435.75
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  463.5
+                       },
+                       {
+                           "index":  195,
+                           "text":  "We exercise vigilance and rigour in the recruitment of staff who will be working in sensitive areas of Departmental business or with vulnerable groups.  For example, where a position involves regularly caring for, supervising, training or being in sole charge of children under the age of 18 or vulnerable adults we will seek enhanced disclosure from the Disclosure and Barring Service. ",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  477.4
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  197,
+                           "text":  "Pre-employment enquiries relating to identity and immigration will be undertaken. This will include any criminal offences that fall under these areas. The relevant form is usually submitted via the recruiting manager but can be sent under separate, confidential cover, to authorised individuals if desired and will normally only be seen by those who need to see it as part of the recruitment process.",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  199,
+                           "text":  "Failure to reveal information that is directly relevant to the position sought could lead to withdrawal of an offer of employment or termination of a contract where employment has already started and then information subsequently comes to light.",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  642.75
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  684
+                       },
+                       {
+                           "index":  201,
+                           "text":  "In addition to the pre-employment checks post in the Home Office will require National Security Vetting checks. All applicants are obliged to complete an online Security Questionnaire or Criminal Convictions Declaration Form when applying for a position within the Home Office. The type of form to be completed depends on the level of clearance required for the post. It includes the requirement to disclose all convictions, spent and unspent.",
+                           "page":  11,
+                           "xPt":  60.4,
+                           "yPt":  697.9
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  11,
+                           "xPt":  42.4,
+                           "yPt":  780.75
+                       },
+                       {
+                           "index":  203,
+                           "text":  "We ensure that all those who are involved in the security vetting process have been suitably trained to identify and assess the relevance and circumstances of offences. We will consider issues such as the post for which the individual is applying, the nature and seriousness of the offence, the length of time since the offence was committed and the relevance of the conviction but each case will be considered individually on its merits.",
+                           "page":  12,
+                           "xPt":  60.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  42.4,
+                           "yPt":  111.4
+                       },
+                       {
+                           "index":  205,
+                           "text":  "Information about convictions or criminal activities provided as part of the Security Vetting process will be treated in strict confidence. A criminal record will not necessarily prevent an individual from gaining security clearance.",
+                           "page":  12,
+                           "xPt":  60.4,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  42.4,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  207,
+                           "text":  "The HO will maintain the confidentiality of any disclosures made and in asking for disclosures we trust the applicant to be honest about their background. Any failure to disclose relevant circumstances or information is likely to be regarded as evidence of unreliability and will be taken into account in assessing suitability for security clearance.",
+                           "page":  12,
+                           "xPt":  60.4,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  208,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  42.4,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  42.4,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  42.4,
+                           "yPt":  275.25
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  12,
+                           "xPt":  42.4,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\fThe Civil Service Code",
+                           "page":  12,
+                           "xPt":  42.4,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  58.5
+                       },
+                       {
+                           "index":  214,
+                           "text":  "Civil Service values",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  215,
+                           "text":  "The statutory basis for the management of the Civil Service is set out in Part 1 of the Constitutional Reform and Governance Act 2010.",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  102.4
+                       },
+                       {
+                           "index":  216,
+                           "text":  "The Civil Service is an integral and key part of the government of the United Kingdom. It supports the government of the day in developing and implementing its policies, and in delivering public services. Civil servants are accountable to ministers, who in turn are accountable to Parliament. ",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  217,
+                           "text":  "As a civil servant, you are appointed on merit on the basis of fair and open competition and are expected to carry out your role with dedication and a commitment to the Civil Service and its core values: integrity, honesty, objectivity and impartiality. In this code:",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  218,
+                           "text":  "‘integrity’ is putting the obligations of public service above your own personal interests",
+                           "page":  13,
+                           "xPt":  60.4,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  219,
+                           "text":  "‘honesty’ is being truthful and open",
+                           "page":  13,
+                           "xPt":  60.4,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  220,
+                           "text":  "‘objectivity’ is basing your advice and decisions on rigorous analysis of the evidence",
+                           "page":  13,
+                           "xPt":  60.4,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  221,
+                           "text":  "‘impartiality’ is acting solely according to the merits of the case and serving equally well governments of different political persuasions",
+                           "page":  13,
+                           "xPt":  60.4,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  222,
+                           "text":  "These core values support good government and ensure the achievement of the highest possible standards in all that the Civil Service does. This in turn helps the Civil Service to gain and retain the respect of ministers, Parliament, the public and its customers.",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  370.15
+                       },
+                       {
+                           "index":  223,
+                           "text":  "This Civil Service Code sets out the standards of behaviour expected of you and other civil servants. These are based on the core values which are set out in legislation. Individual departments may also have their own separate mission and values statements based on the core values, including the standards of behaviour expected of you when you deal with your colleagues. ",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  224,
+                           "text":  "Further information about the Civil Service Code can also be found on the Civil Service Commission website: https://civilservicecommission.independent.gov.uk/code/",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  567
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  592.5
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  618.4
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  644.25
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  670.15
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  721.9
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  747.75
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  13,
+                           "xPt":  42.4,
+                           "yPt":  773.65
+                       },
+                       {
+                           "index":  234,
+                           "text":  "Annex A:  Modernised terms and conditions for existing Civil Servants ",
+                           "page":  14,
+                           "xPt":  42.4,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  42.4,
+                           "yPt":  68.25
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  48,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  238,
+                           "text":  "Home Office staff on promotion in relation to adverts for posts issued on or after 31 August 2014",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  241,
+                           "text":  "Staff joining the Home Office on level transfer or promotion from an OGD on a permanent and voluntary basis in relation to adverts for posts issued on or after 31 August 2014 ",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  209.65
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  551.65,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  244,
+                           "text":  "Mobility",
+                           "page":  14,
+                           "xPt":  48,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  245,
+                           "text":  "All grades and all working patterns can be compulsory permanently transferred to any civil service post within the UK and abroad - if deemed reasonable taking into account individual circumstances. ",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  389.25
+                       },
+                       {
+                           "index":  247,
+                           "text":  "All grades and all working patterns can be compulsory permanently transferred to any civil service post within the UK and abroad - if deemed reasonable taking into account individual circumstances. ",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  551.65,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  250,
+                           "text":  "Hours of work ",
+                           "page":  14,
+                           "xPt":  48,
+                           "yPt":  415.15
+                       },
+                       {
+                           "index":  251,
+                           "text":  "Standard full-time working week of 37 hours net regardless of geographical location (pro-rata for part-time staff).",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  415.15
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  520.5
+                       },
+                       {
+                           "index":  253,
+                           "text":  "Standard full-time working week of 37 hours net regardless of geographical location (pro-rata for part-time staff).",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  415.15
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  472.9
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  551.65,
+                           "yPt":  415.15
+                       },
+                       {
+                           "index":  256,
+                           "text":  "Occupational sick pay",
+                           "page":  14,
+                           "xPt":  48,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  257,
+                           "text":  "If on pre-modernised T\u0026Cs prior to promotion: 5 months full pay and 5 months half pay",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  620.25
+                       },
+                       {
+                           "index":  259,
+                           "text":  "If on modernised T\u0026Cs prior to promotion: ",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  646.15
+                       },
+                       {
+                           "index":  260,
+                           "text":  "continue accruing entitlement as for new starters up to 5 months full pay and 5 months half pay during the fifth year of service ",
+                           "page":  14,
+                           "xPt":  135.4,
+                           "yPt":  687.75
+                       },
+                       {
+                           "index":  261,
+                           "text":  "If on pre-modernised T\u0026Cs prior to transfer: ",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  262,
+                           "text":  "5 months full pay and 5 months half pay",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  572.65
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  264,
+                           "text":  "If on modernised T\u0026Cs prior to transfer: ",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  624.4
+                       },
+                       {
+                           "index":  265,
+                           "text":  "continue accruing entitlement as for new starters up to 5 months full pay and 5 months half pay during the fifth year of service ",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  650.25
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  287.25,
+                           "yPt":  708
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  14,
+                           "xPt":  551.65,
+                           "yPt":  546.75
+                       },
+                       {
+                           "index":  268,
+                           "text":  "Privilege leave",
+                           "page":  15,
+                           "xPt":  48,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  269,
+                           "text":  "1 day privilege leave in recognition of the Queen’s Birthday ",
+                           "page":  15,
+                           "xPt":  135.4,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  135.4,
+                           "yPt":  100.5
+                       },
+                       {
+                           "index":  271,
+                           "text":  "1 day privilege leave in recognition of the Queen’s Birthday ",
+                           "page":  15,
+                           "xPt":  287.25,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  287.25,
+                           "yPt":  84.4
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  551.65,
+                           "yPt":  42.75
+                       },
+                       {
+                           "index":  274,
+                           "text":  "Annual leave",
+                           "page":  15,
+                           "xPt":  48,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  275,
+                           "text":  "Annual leave starts at 25 days rising to 30 days after 10 years of service – any change to take effect from the start of the next annual leave year after promotion. Existing leave entitlement up to 30 days (excluding 1.5 privilege days that have been rebranded as annual leave) will be honoured. However, the qualifying period for additional days up to 30 days will be aligned to 10 years’ service.",
+                           "page":  15,
+                           "xPt":  135.4,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  135.4,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  277,
+                           "text":  "Annual leave starts at 25 days rising to 30 days after 10 years of service. Existing leave entitlement up to 30 days (excluding 1.5 privilege days that have been rebranded as annual leave) will be honoured.  However, the qualifying period for additional days up to 30 days will be aligned to 10 years’ service.",
+                           "page":  15,
+                           "xPt":  287.25,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  278,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  287.25,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  279,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  551.65,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  42.4,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  281,
+                           "text":  "NB: If you are moving on level transfer within the Home Office your terms and conditions will not be affected.",
+                           "page":  15,
+                           "xPt":  42.4,
+                           "yPt":  475.15
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  15,
+                           "xPt":  42.4,
+                           "yPt":  516.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

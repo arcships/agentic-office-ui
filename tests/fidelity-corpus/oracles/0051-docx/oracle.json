@@ -1,0 +1,438 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0051-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:45Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0051-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0051-docx.docx",
+                   "sha256":  "92957350d53f23a31a09def169eb2452bae5231bd62678aaa3b579d2d7c3d0fc",
+                   "bytes":  55368
+               },
+    "oraclePdf":  null,
+    "pageCount":  12,
+    "paragraphCount":  64,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  842,
+                         "topMarginPt":  31.2,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.35,
+                         "heightPt":  841.95,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  61.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "\fCOUNCIL IMPLEMENTING DECISION (EU) 2015/…",
+                           "page":  1,
+                           "yPt":  31.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "of",
+                           "page":  2,
+                           "yPt":  73.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "on granting short-term Union financial assistance to Greece",
+                           "page":  2,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "THE COUNCIL OF THE EUROPEAN UNION,",
+                           "page":  2,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Having regard to the Treaty on the Functioning of the European Union,",
+                           "page":  2,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Having regard to Council Regulation (EU) No 407/2010 of 11 May 2010 establishing a European financial stabilisation mechanism\u0002, and in particular Article 3(2) thereof,",
+                           "page":  2,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Having regard to the proposal from the European Commission,",
+                           "page":  2,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\fWhereas:",
+                           "page":  2,
+                           "yPt":  301.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "(1)\tGreece has requested new financial assistance from the European Stability Mechanism (\"ESM\") and there is an agreement in principle to provide the requested assistance.",
+                           "page":  2,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "(2)\tHowever, Greece needs bridge financing until such assistance can be put into place, in order to preserve the integrity of the euro area, preserve financial stability and avoid further default on its repayment obligations. In view of the severe economic and financial disturbance caused by exceptional circumstances beyond the control of the Government, Greece officially requested some urgent financial assistance from the Union on 15 July 2015 with a view to safeguarding financial stability in Greece, the euro area and the Union. The assistance to be granted to Greece by the ESM will be used to repay the loan received by Greece under the European Financial Stability Mechanism (\"EFSM\").",
+                           "page":  3,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  12,
+                           "text":  "(3)\tThe draft economic and financial adjustment programme (the \"Programme\") submitted by Greece to the Commission and to the Council aims to ensure the adoption of a set of reforms needed to improve the sustainability of public finances and the regulatory environment.",
+                           "page":  3,
+                           "yPt":  135
+                       },
+                       {
+                           "index":  13,
+                           "text":  "(4)\tThe assessment by the Commission, in liaison with the European Central Bank (\"ECB\"), is that Greece needs financing of a total amount of EUR 7 160 million over the month of July 2015. The detailed financial terms should be laid down in a Loan Facility Agreement.",
+                           "page":  3,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "(5)\tThe Union financial assistance should be managed by the Commission.",
+                           "page":  3,
+                           "yPt":  395.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\f(6)\tGreece submitted to the Commission and to the Council the Programme aiming to ensure the adoption of a set of reforms needed to improve the sustainability of public finances and the regulatory environment. On 15 July 2015, an agreement was reached at services level between the Government and the Commission in respect of the Programme, to be laid down in a Memorandum of Understanding on Specific Economic Policy Conditionality (the \"Memorandum of Understanding\").",
+                           "page":  3,
+                           "yPt":  463.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "(7)\tThe Commission should verify at regular intervals that the economic policy conditions attached to the assistance are fulfilled, through missions and regular reporting by the Greek authorities.",
+                           "page":  3,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "(8)\tThe assistance should be provided with a view to supporting the successful implementation of the Programme.",
+                           "page":  4,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "(9)\tThe euro area Member States have communicated their commitment to reimburse jointly and promptly through a dedicated arrangement each non euro area Member State for the amount that that non euro area Member State has paid in own resources corresponding to the use of the general budget of the Union in cases of losses stemming from a Union financial assistance to a euro area Member State under Regulation (EU) No 407/2010. Appropriate arrangements will also be put in place so as to ensure the absence of over-compensation of non euro area Member States, when instruments to protect the general budget of the Union, including the recovery of debt, where necessary by offsetting amounts receivable and payments over time, are activated.",
+                           "page":  4,
+                           "yPt":  259.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\f(10)\tThe EFSM loan is guaranteed by the general budget of the Union. In case of default under this loan, the Commission can call additional funds in excess of its assets taking into account any surplus cash balances, to service the Union\u0027s debt. Regulation (EU, Euratom) No 966/2012 of the European Parliament and of the Council\u0002 (the \"Financial Regulation\") applicable to the general budget of the Union and its detailed rules foresee instruments to protect the Union budget including the recovery of debt, where necessary by offsetting amounts receivable and payments over time. The Commission will apply these instruments,",
+                           "page":  4,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "HAS ADOPTED THIS DECISION:",
+                           "page":  4,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\fArticle 1",
+                           "page":  5,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "1.\tThe Union shall make available to Greece a loan amounting to a maximum of EUR 7 160 million, with a maximum maturity of three months.",
+                           "page":  5,
+                           "yPt":  259.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "2.\tUnion financial assistance under this Decision shall not be made available unless liquid collateral amounting to their exposure has been provided to those Member States whose currency is not the euro under legally binding arrangements such that it is immediately payable to them to the extent required to cover any liability they may incur as a result of any failure by Greece to repay the financial assistance in accordance with its terms.",
+                           "page":  6,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "3.\tThe financial assistance shall be made available immediately after the entry into force of this Decision.",
+                           "page":  6,
+                           "yPt":  135
+                       },
+                       {
+                           "index":  25,
+                           "text":  "4.\tThe Union financial assistance shall be made available by the Commission to Greece in up to two instalments.",
+                           "page":  6,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "5.\tThe instalments shall be released subject to the entry into force of the Loan Agreement and the Memorandum of Understanding, and compliance by Greece with the relevant policy conditionality, in accordance with Article 3.",
+                           "page":  6,
+                           "yPt":  292.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "6.\tGreece shall pay the cost of funding of the Union, with a mark-up of ten basis points.",
+                           "page":  6,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "7.\tThe costs referred to in Article 7 of Regulation (EU) No 407/2010 shall be charged to Greece.",
+                           "page":  6,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\f8.\tIf required, in order to finance the loan in time, the Commission shall be allowed to borrow via a private placement of notes or via any other appropriate financial arrangement that allows it to raise funds at very short term.",
+                           "page":  6,
+                           "yPt":  434.25
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Article 2",
+                           "page":  6,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "1.\tThe assistance shall be managed by the Commission in a manner consistent with Greece\u0027s undertakings.",
+                           "page":  7,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  32,
+                           "text":  "2.\tThe Commission, in consultation with the ECB, shall agree with the Greek authorities the specific economic policy conditions attached to the financial assistance as set out in Article 3. Those conditions shall be laid down in the Memorandum of Understanding, which shall be signed by the Commission and the Greek authorities consistent with the undertakings referred to in paragraph 1 of this Article. The detailed financial terms shall be laid down in a Loan Facility Agreement to be concluded with the Commission.",
+                           "page":  7,
+                           "yPt":  168
+                       },
+                       {
+                           "index":  33,
+                           "text":  "3.\tThe Commission shall verify at regular intervals that the economic policy conditions attached to the assistance are fulfilled, and report to the Economic and Financial Committee. To this end, the Greek authorities shall cooperate in full with the Commission and the ECB, and shall place all the necessary information at their disposal. The Commission shall keep the Economic and Financial Committee informed of all relevant developments.",
+                           "page":  7,
+                           "yPt":  215.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\fArticle 3",
+                           "page":  7,
+                           "yPt":  345.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "1.\tThe economic and financial adjustment programme (the \"Programme\") prepared by the Greek authorities is hereby approved.",
+                           "page":  7,
+                           "yPt":  475.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "2.\tThe disbursement of the assistance shall be conditioned on Greece\u0027s:",
+                           "page":  8,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "(i)\tadopting the measures mentioned in the Programme as having 15 July 2015 as the deadline for adoption;",
+                           "page":  8,
+                           "yPt":  135
+                       },
+                       {
+                           "index":  38,
+                           "text":  "(ii)\ttaking unambiguous steps to prepare the implementation of the other policy conditions listed in the Programme; and",
+                           "page":  8,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  39,
+                           "text":  "(iii)\tobtaining the agreement in principle from ESM members under Article 13(2) of the Treaty establishing the European Stability Mechanism to provide financial assistance to Greece.",
+                           "page":  8,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\f3.\tGreece shall adopt in a timely manner the measures indicated below:",
+                           "page":  8,
+                           "yPt":  256.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "VAT system",
+                           "page":  8,
+                           "yPt":  324.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "adopt, by 15 July 2015, legislation to reform the VAT system. The reform shall target a net revenue gain of 1 % of GDP on an annual basis from parametric changes. The new VAT system shall: (i) unify the rates at a standard 23 % rate, which is to include restaurants and catering, and a reduced 13 % rate for basic food, energy, hotels, and water (excluding sewage), and a super-reduced rate of 6 % for pharmaceuticals, books, and theatre; (ii) streamline exemptions to broaden the base and raise the tax on insurance; and (iii) eliminate discounts on islands, starting with the islands with higher incomes and which are the most popular tourist destinations, except the most remote ones. The reform shall be completed by end-2016, as appropriate and targeted fiscally neutral measures to compensate those inhabitants who are most in need are determined. The new VAT rates on hotels and islands shall be implemented from 1 October 2015.",
+                           "page":  9,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Pensions",
+                           "page":  9,
+                           "yPt":  114.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "adopt legislation to freeze monthly guaranteed contributory pension limits in nominal terms until 2021;",
+                           "page":  9,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  45,
+                           "text":  "adopt legislation to provide to people retiring after the entry into force of the relevant Greek legislation the basic, guaranteed contributory, and means-tested pensions only at the attainment of the statutory normal retirement age of currently 67 years;",
+                           "page":  9,
+                           "yPt":  395.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\fadopt legislation to increase the health contributions for pensioners from 4 % to 6 % on average and extend it to supplementary pensions;",
+                           "page":  9,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "adopt the appropriate legal instrument to instruct all pension funds to fully implement law 3863/2010 to new pension requests submitted from 1 January 2015.",
+                           "page":  9,
+                           "yPt":  511.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Statistical governance",
+                           "page":  10,
+                           "yPt":  108.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "adopt legislation to strengthen the governance of the Hellenic Statistical Authority (ELSTAT). The legislation shall cover (i) the role and structure of the Advisory bodies of the Hellenic Statistical System, including the recasting of the Council of ELSS (Hellenic Statistical System) to an advisory Committee of the ELSS, and the role of the GPAC (Good Practice Advisory Committee); (ii) the recruitment procedure for the President of ELSTAT, to ensure that a President of the highest professional calibre is recruited, following transparent procedures and selection criteria; (iii) the involvement of ELSTAT as appropriate in any legislative or other legal proposal pertaining to any statistical matter; (iv) other issues that have an impact on the independence of ELSTAT, including financial autonomy, the empowerment of ELSTAT to reallocate existing permanent posts and to hire staff where it is needed and to hire specialised scientific personnel, and the classification of the institution as a fiscal policy body in the recent law 4270/2014; role and powers of Bank of Greece in statistics in line with Union legislation.",
+                           "page":  10,
+                           "yPt":  156
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\fImplementation of the Treaty on Stability, Coordination and Governance (TSCG) in the EMU",
+                           "page":  10,
+                           "yPt":  182.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Greece shall implement by 15 July 2015 the relevant provisions of the TSCG.",
+                           "page":  10,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Article 4",
+                           "page":  11,
+                           "yPt":  108.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Greece shall open a special account with the Bank of Greece for the management of the Union financial assistance.",
+                           "page":  11,
+                           "yPt":  147
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Article 5",
+                           "page":  11,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  55,
+                           "text":  "This Decision shall take effect upon notification.",
+                           "page":  11,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\fArticle 6",
+                           "page":  11,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "This Decision is addressed to the Hellenic Republic.",
+                           "page":  11,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Article 7",
+                           "page":  12,
+                           "yPt":  87.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "This Decision shall be published in the Official Journal of the European Union.",
+                           "page":  12,
+                           "yPt":  126.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Done at Brussels,",
+                           "page":  12,
+                           "yPt":  153
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\tFor the Council",
+                           "page":  12,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\tThe President",
+                           "page":  12,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  295.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

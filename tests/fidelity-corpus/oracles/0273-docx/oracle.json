@@ -1,0 +1,465 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0273-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:20Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0273-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0273-docx.docx",
+                   "sha256":  "e0afd99acc8cf631dc5b17ba84721ee5230d751417aeb46911ec5e23a7d4b4c4",
+                   "bytes":  32878
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  70,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2019/07",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to an incident at the Raithlin Energy (UK) Ltd, on 23 January 2019.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  7,
+                           "text":  "On attendance a Fire Officer inspected the site.  Please provide:",
+                           "page":  1,
+                           "yPt":  162.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  175.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "1. Evidence of how long your inspection of the site took",
+                           "page":  1,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "2.  What precisely the inspection consisted of",
+                           "page":  1,
+                           "yPt":  213.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  226.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "3.  What precisely was done to establish if there were any dangers or hazards present, ie: leaks of noxious substances on the site, liquids, gaseous matter, drilling sludge/mud etc? ",
+                           "page":  1,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  264
+                       },
+                       {
+                           "index":  15,
+                           "text":  "4.  What precautionary, protective measures were taken by the firefighters attending the incident or advice given to workers on the site and / or for members of the public witnessing the incident?",
+                           "page":  1,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  "5.  How precisely did the Fire Officer attending the site determine, as he stated, the site was “well managed”?",
+                           "page":  1,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "6.  What evidence does he have to substantiate this statement?",
+                           "page":  1,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  21,
+                           "text":  "7.  The account given by the workers on the West Newton site and that of the witnesses differs.  What steps did the Fire Officer take to determine what precisely happened?   Due to the nature of the well site, and associated risks, in the name of public safety what steps did Humberside Fire and Rescue take to address this when they attended the incident?",
+                           "page":  1,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  23,
+                           "text":  "8.  Please provide a copy of the site incident report (23/01/19)",
+                           "page":  1,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "9.  Please provide copies of all correspondence between 1 January 2018 and 24 January 2019 including emails, details of phone calls, details of meetings and the minutes/notes appertaining to these meetings, between Humberside Fire and Rescue Service, other emergency services, ie: the ambulance service and police forces (community officers and those associated with Operation Trogan, local and/or other national forces), Raithlin Energy (UK) Ltd, Union Jack Oil plc, Beacon Security Services, East Riding of Yorkshire Council, the Health and Safety Executive and Environment Agency.",
+                           "page":  1,
+                           "yPt":  479.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  27,
+                           "text":  "10.  In case of a well blow out or leakage of noxious substances, please provide all information with relation to the procedure for notifying the local community of impending danger, evacuation plans and all emergency planning with regard to the West Newton A well site.  ",
+                           "page":  1,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  618.4
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  630.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The response is:   ",
+                           "page":  1,
+                           "yPt":  643.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "1.    Evidence of how long your inspection of the site took",
+                           "page":  1,
+                           "yPt":  682.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  709.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Two fire engines were on scene at 13:28 and back at their home stations at 13:54 and 14:13 respectively.",
+                           "page":  1,
+                           "yPt":  736.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  775.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "2.  What precisely the inspection consisted of",
+                           "page":  1,
+                           "yPt":  802.15
+                       },
+                       {
+                           "index":  37,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  828.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "We do not hold this information as it is not recorded, but in the context of responding to an emergency call it is usually to establish whether our assistance is needed and ascertain whether any additional resources or agencies are required.  This was an operational response to an emergency 999 call.",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  39,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "3.  What precisely was done to establish if there were any dangers or hazards present, ie: leaks of noxious substances on the site, liquids, gaseous matter, drilling sludge/mud etc? ",
+                           "page":  2,
+                           "yPt":  163.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  202.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "We do not hold this information as it is not recorded, but it is standard practice to undertake a risk assessment process on arrival to establish relevant hazards, relating to fire service operations.",
+                           "page":  2,
+                           "yPt":  229.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  44,
+                           "text":  "4.  What precautionary, protective measures were taken by the firefighters attending the incident or advice given to workers on the site and / or for members of the public witnessing the incident?",
+                           "page":  2,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  359.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "We do not hold this information as these details are not recorded.",
+                           "page":  2,
+                           "yPt":  386.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "5.  How precisely did the Fire Officer attending the site determine, as he stated, the site was “well managed”?",
+                           "page":  2,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  478.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "We do not hold this information as details of any conversations are not usually recorded.",
+                           "page":  2,
+                           "yPt":  505.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  52,
+                           "text":  "6.  What evidence does he have to substantiate this statement?",
+                           "page":  2,
+                           "yPt":  558.75
+                       },
+                       {
+                           "index":  53,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  54,
+                           "text":  "We do not hold this information as details on conversations are not usually recorded.",
+                           "page":  2,
+                           "yPt":  612.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  639
+                       },
+                       {
+                           "index":  56,
+                           "text":  "7.  The account given by the workers on the West Newton site and that of the witnesses differs.  What steps did the Fire Officer take to determine what precisely happened?   Due to the nature of the well site, and associated risks, in the name of public safety what steps did Humberside Fire and Rescue take to address this when they attended the incident?",
+                           "page":  2,
+                           "yPt":  665.65
+                       },
+                       {
+                           "index":  57,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  730.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "We do not hold this information.  The role of the Fire and Rescue Service initially to deal with the emergency incident.  Once the emergency phase has finished (and depending on the nature of the incident) an investigation may be required under legislation, led by relevant agencies.  In this regard, the Service’s powers are limited to fire investigations.   ",
+                           "page":  2,
+                           "yPt":  756.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  821.25
+                       },
+                       {
+                           "index":  60,
+                           "text":  "8.  Please provide a copy of the site incident report (23/01/19)",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  61,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "We do not hold this information as this incident type does not require such a report.",
+                           "page":  3,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  64,
+                           "text":  "10.  In case of a well blow out or leakage of noxious substances, please provide all information with relation to the procedure for notifying the local community of impending danger, evacuation plans and all emergency planning with regard to the West Newton A well site.  ",
+                           "page":  3,
+                           "yPt":  178.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  230.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "The responsibility for this activity in relation to notifying the community falls within the remit of the Environment Agency/Public Health.",
+                           "page":  3,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  296.65
+                       },
+                       {
+                           "index":  68,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  3,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  385.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

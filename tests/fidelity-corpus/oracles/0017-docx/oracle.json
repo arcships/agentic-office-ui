@@ -1,0 +1,1143 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0017-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:10:10Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0017-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0017-docx.docx",
+                   "sha256":  "298bf257911fdbfb67429abd1b53a2a6d77aef48394a745d9e86f580d4d68632",
+                   "bytes":  22483
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  183,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Good Growth Fund ",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Outputs forecast for Rounds 1, 2 and 3",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Output",
+                           "page":  1,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "\u0007Round 1* ",
+                           "page":  1,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Round 2** ",
+                           "page":  1,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "\u0007Round 3***",
+                           "page":  1,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007Number of people who actively participate in a project",
+                           "page":  1,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u000759,226",
+                           "page":  1,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007433,442",
+                           "page":  1,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Number of people entering into employment",
+                           "page":  1,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u0007641",
+                           "page":  1,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007Number of people sustaining employment",
+                           "page":  1,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007124",
+                           "page":  1,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Number of people progressing into work",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007306",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007764",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u00071,499",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007Number of people progressing into more stable, better paid work",
+                           "page":  1,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007324",
+                           "page":  1,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007Amount of public realm being created or improved (m2)",
+                           "page":  1,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "\u000736,857m2",
+                           "page":  1,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u000712,445.2m2",
+                           "page":  1,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u0007122,376m2",
+                           "page":  1,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u0007Numbers of businesses receiving support",
+                           "page":  1,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u00074995",
+                           "page":  1,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  250.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0007Number of volunteering opportunites being created",
+                           "page":  1,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "\u000712821",
+                           "page":  1,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007Number of vacant units being brought back into use",
+                           "page":  1,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u0007871",
+                           "page":  1,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u000734",
+                           "page":  1,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007150",
+                           "page":  1,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007Increase in visitor satisfaction (%)",
+                           "page":  1,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007385%",
+                           "page":  1,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007930.50%",
+                           "page":  1,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Increase in footfall (%)",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007935%",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007982.50%",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  319.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u0007Number of jobs being created",
+                           "page":  1,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007667",
+                           "page":  1,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u00077",
+                           "page":  1,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u00072,040",
+                           "page":  1,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Existing jobs being protected and safeguarded",
+                           "page":  1,
+                           "yPt":  355.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007275",
+                           "page":  1,
+                           "yPt":  355.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  355.15
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  355.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  355.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u0007Amount of commercial/business space being created or improved (m2)",
+                           "page":  1,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u000717,994m2",
+                           "page":  1,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u000715,296.2m2",
+                           "page":  1,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007Increase in business turnover (%)",
+                           "page":  1,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u0007389%",
+                           "page":  1,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007938%",
+                           "page":  1,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  83,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007Investment in community infrastructure ",
+                           "page":  1,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u000715,000",
+                           "page":  1,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u00073",
+                           "page":  1,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007Number of community or cultural events",
+                           "page":  1,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u0007702",
+                           "page":  1,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007TBC",
+                           "page":  1,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  424.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007Number of people accessing community or cultural events",
+                           "page":  1,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u000771,250",
+                           "page":  1,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u000731,060",
+                           "page":  1,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  98,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u0007Size of the night time economy: visitors in area socialising after 7pm ",
+                           "page":  1,
+                           "yPt":  460.15
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007Increase in visitors in the area socialising against baseline",
+                           "page":  1,
+                           "yPt":  460.15
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\u0007120% increase",
+                           "page":  1,
+                           "yPt":  460.15
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007N/A",
+                           "page":  1,
+                           "yPt":  460.15
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  460.15
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u0007Amount of Low cost community space created or improved (m2)",
+                           "page":  2,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007100",
+                           "page":  2,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  107,
+                           "text":  "\u000775m2",
+                           "page":  2,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  90
+                       },
+                       {
+                           "index":  110,
+                           "text":  "\u0007Number of start-ups/SMEs/social enterprises receiving support",
+                           "page":  2,
+                           "yPt":  107.65
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u000720 p.a.",
+                           "page":  2,
+                           "yPt":  107.65
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u000712",
+                           "page":  2,
+                           "yPt":  107.65
+                       },
+                       {
+                           "index":  113,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  107.65
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  107.65
+                       },
+                       {
+                           "index":  115,
+                           "text":  "\u0007Good quality design that meets local needs",
+                           "page":  2,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u0007TBC",
+                           "page":  2,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  118,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u0007Number of people from different backgrounds brought together",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u00071,800",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  122,
+                           "text":  "\u00072,180",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  142.5
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u0007Residents, businesses and other stakeholders from different backgrounds taking part in engagement exercises and opportunities to shape the project",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  126,
+                           "text":  "\u0007100+",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  127,
+                           "text":  "\u0007230",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  128,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "\u0007People engaged feel an increased sense of belonging to the area (%)",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  131,
+                           "text":  "\u000790",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u0007TBC",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  133,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  135,
+                           "text":  "\u0007Affordable workspace created or improved specifically for artists (m2)",
+                           "page":  2,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u00071,133",
+                           "page":  2,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007115.3m2",
+                           "page":  2,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "\u0007Shop fronts improved",
+                           "page":  2,
+                           "yPt":  237
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u000790",
+                           "page":  2,
+                           "yPt":  237
+                       },
+                       {
+                           "index":  142,
+                           "text":  "\u000719",
+                           "page":  2,
+                           "yPt":  237
+                       },
+                       {
+                           "index":  143,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  237
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  237
+                       },
+                       {
+                           "index":  145,
+                           "text":  "\u0007Start-ups/SMEs/ artists using workspace provided / benefitting from low cost space",
+                           "page":  2,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "\u00071,590",
+                           "page":  2,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007250",
+                           "page":  2,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  150,
+                           "text":  "\u0007Number of learners supported",
+                           "page":  2,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u000711,072",
+                           "page":  2,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u0007100",
+                           "page":  2,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  155,
+                           "text":  "\u0007Products/projects/services developed through co-design",
+                           "page":  2,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u00072 x feasibility studies",
+                           "page":  2,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  157,
+                           "text":  "\u000718",
+                           "page":  2,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  160,
+                           "text":  "\u0007Affordable workspace created or safeguarded (m2)",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  161,
+                           "text":  "\u00072,204m2",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  162,
+                           "text":  "\u00072,650m2",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  163,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  165,
+                           "text":  "\u0007Improvements to assets of community value",
+                           "page":  2,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u00073",
+                           "page":  2,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  345.75
+                       },
+                       {
+                           "index":  170,
+                           "text":  "\u0007Signage / noticeboard / gateway features provided or improved ",
+                           "page":  2,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  171,
+                           "text":  "\u000710",
+                           "page":  2,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  173,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  175,
+                           "text":  "\u0007No. of enterprises cooperating with research institutions",
+                           "page":  2,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u000710p.a",
+                           "page":  2,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  177,
+                           "text":  "\u00071",
+                           "page":  2,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  178,
+                           "text":  "\u0007N/A",
+                           "page":  2,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  181,
+                           "text":  "* Aggregated, as per grant agreements",
+                           "page":  2,
+                           "yPt":  414.4
+                       },
+                       {
+                           "index":  182,
+                           "text":  "** Mostly as per grant agreements, but some are as per application forms, subject to change in grant agreements",
+                           "page":  2,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  183,
+                           "text":  "*** As per application forms, subject to change in grant agreements",
+                           "page":  2,
+                           "yPt":  441.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

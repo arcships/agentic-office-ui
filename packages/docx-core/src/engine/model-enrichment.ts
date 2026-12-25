@@ -514,6 +514,168 @@ export function enrichNumberingDefinitionsFromXml(
   }
 }
 
+// The wasm style resolver falls back to `w:szCs` when a style carries only
+// the complex-script size (Invoice.docx Heading1: szCs=64 → 32pt) while Word
+// keeps the Latin size from the basedOn chain (Normal sz=18 → 9pt). Correct
+// runs whose size exactly equals that szCs fallback back to the chain size.
+function correctStyleSzCsFontSizes(model: DocModel, pkg: OoxmlPackage): void {
+  const stylesXml = packagePartContent(pkg, "word/styles.xml");
+  if (!stylesXml) {
+    return;
+  }
+  const styleDefs = new Map<
+    string,
+    { basedOn?: string; szPt?: number; szCsPt?: number }
+  >();
+  for (const match of stylesXml.matchAll(
+    /<w:style\b[^>]*w:styleId="([^"]+)"[^>]*>([\s\S]*?)<\/w:style>/g
+  )) {
+    const styleId = match[1];
+    const body = match[2];
+    const rPrXml = firstTag(body, "w:rPr") ?? body;
+    const szRaw = tagValue(firstTag(rPrXml, "w:sz"));
+    const szCsRaw = tagValue(firstTag(rPrXml, "w:szCs"));
+    const sz = szRaw !== undefined ? Number(szRaw) : Number.NaN;
+    const szCs = szCsRaw !== undefined ? Number(szCsRaw) : Number.NaN;
+    styleDefs.set(styleId, {
+      basedOn: tagValue(firstTag(body, "w:basedOn")),
+      szPt: Number.isFinite(sz) && sz > 0 ? sz / 2 : undefined,
+      szCsPt: Number.isFinite(szCs) && szCs > 0 ? szCs / 2 : undefined,
+    });
+  }
+  const resolveInheritedSzPt = (styleId?: string): number | undefined => {
+    const seen = new Set<string>();
+    let cursor = styleId;
+    while (cursor && !seen.has(cursor)) {
+      seen.add(cursor);
+      const def = styleDefs.get(cursor);
+      if (!def) {
+        return undefined;
+      }
+      if (def.szPt !== undefined) {
+        return def.szPt;
+      }
+      cursor = def.basedOn;
+    }
+    return undefined;
+  };
+  const fixNodes = (nodes: DocModel["nodes"]): void => {
+    for (const node of nodes) {
+      if (node.type === "table") {
+        for (const row of node.rows) {
+          for (const cell of row.cells) {
+            fixNodes(cell.nodes);
+          }
+        }
+        continue;
+      }
+      if (node.type !== "paragraph") {
+        continue;
+      }
+      const styleId = node.style?.styleId;
+      if (!styleId) {
+        continue;
+      }
+      const def = styleDefs.get(styleId);
+      if (!def || def.szPt !== undefined || def.szCsPt === undefined) {
+        continue;
+      }
+      const inheritedSzPt = resolveInheritedSzPt(def.basedOn);
+      if (inheritedSzPt === undefined || inheritedSzPt === def.szCsPt) {
+        continue;
+      }
+      for (const child of node.children) {
+        if (child.type === "text" && child.style?.fontSizePt === def.szCsPt) {
+          child.style.fontSizePt = inheritedSzPt;
+        }
+      }
+    }
+  };
+  fixNodes(model.nodes);
+}
+
+// Word's built-in "No Spacing" style has no basedOn and no explicit spacing; Word
+// keeps its line spacing but drops the before/after it would otherwise inherit
+// from Normal (OSCAR WARD: letter body paragraphs pitch 19.5px, our model
+// inherited Normal before=40 after=200 → 35px each).
+function correctNoSpacingParagraphSpacing(model: DocModel, pkg: OoxmlPackage): void {
+  const stylesXml = packagePartContent(pkg, "word/styles.xml");
+  if (!stylesXml) {
+    return;
+  }
+  const noSpacingStyleIds = new Set<string>();
+  const basedOnByStyleId = new Map<string, string | undefined>();
+  const stylesWithOwnSpacing = new Set<string>();
+  const baseNoSpacingStyleIds: string[] = [];
+  for (const match of stylesXml.matchAll(
+    /<w:style\b[^>]*w:styleId="([^"]+)"[^>]*>([\s\S]*?)<\/w:style>/g
+  )) {
+    const styleId = match[1];
+    const body = match[2];
+    const name = tagValue(firstTag(body, "w:name")) ?? "";
+    const basedOn = tagValue(firstTag(body, "w:basedOn"));
+    basedOnByStyleId.set(styleId, basedOn);
+    const pPr = firstTag(body, "w:pPr");
+    const hasExplicitSpacing = pPr ? /<w:spacing\b/.test(pPr) : false;
+    if (hasExplicitSpacing) {
+      stylesWithOwnSpacing.add(styleId);
+    }
+    const isNoSpacing =
+      styleId.replace(/\s+/g, "").toLowerCase() === "nospacing" ||
+      name.replace(/\s+/g, "").toLowerCase() === "nospacing";
+    if (isNoSpacing && !basedOn && !hasExplicitSpacing) {
+      baseNoSpacingStyleIds.push(styleId);
+    }
+  }
+  // Styles based on NoSpacing (e.g. ContactInfo) inherit the same "no spacing"
+  // semantics unless they declare their own spacing.
+  for (const [styleId, basedOn] of basedOnByStyleId) {
+    if (stylesWithOwnSpacing.has(styleId)) continue;
+    const seen = new Set<string>();
+    let cursor: string | undefined = basedOn;
+    while (cursor && !seen.has(cursor)) {
+      seen.add(cursor);
+      if (baseNoSpacingStyleIds.includes(cursor)) {
+        noSpacingStyleIds.add(styleId);
+        break;
+      }
+      cursor = basedOnByStyleId.get(cursor);
+    }
+  }
+  for (const id of baseNoSpacingStyleIds) noSpacingStyleIds.add(id);
+  if (noSpacingStyleIds.size === 0) {
+    return;
+  }
+  const fixNodes = (nodes: DocModel["nodes"]): void => {
+    for (const node of nodes) {
+      if (node.type === "table") {
+        for (const row of node.rows) {
+          for (const cell of row.cells) {
+            fixNodes(cell.nodes);
+          }
+        }
+        continue;
+      }
+      if (node.type !== "paragraph") {
+        continue;
+      }
+      const styleId = node.style?.styleId;
+      if (!styleId || !noSpacingStyleIds.has(styleId)) {
+        continue;
+      }
+      const style = node.style;
+      const spacing = style?.spacing;
+      if (!style || !spacing) {
+        continue;
+      }
+      if ((spacing.beforeTwips ?? 0) !== 0 || (spacing.afterTwips ?? 0) !== 0) {
+        style.spacing = { ...spacing, beforeTwips: 0, afterTwips: 0 };
+      }
+    }
+  };
+  fixNodes(model.nodes);
+}
+
 export function enrichDocModelTypography(
   model: DocModel,
   pkg: OoxmlPackage
@@ -531,6 +693,8 @@ export function enrichDocModelTypography(
   );
 
   walkNodes(model.nodes, themeFonts);
+  correctStyleSzCsFontSizes(model, pkg);
+  correctNoSpacingParagraphSpacing(model, pkg);
 
   for (const section of model.metadata.headerSections) {
     walkParagraphAutoSpacing(section.nodes);

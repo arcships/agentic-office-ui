@@ -95,7 +95,7 @@ function makeScrollable(node, { clientHeight = 600, clientWidth = 800, scrollTop
 }
 
 test("DOCX spread mode renders two pages side by side with their own page numbers", async () => {
-  const model = modelForViewer(120);
+  const model = modelForViewer(108);
   const mounted = await mount(DocxViewerRoot, {
     model,
     layoutOptions: VIEWER_LAYOUT,
@@ -105,7 +105,8 @@ test("DOCX spread mode renders two pages side by side with their own page number
 
   const root = viewerRoot(mounted.root);
   assert.equal(root.props["data-docx-view-mode"], "spread");
-  assert.equal(root.props["data-docx-page-count"], 6, "120 paragraphs paginate onto 6 pages");
+  // 18 paragraphs per page at the Word-calibrated 15px line: 108 fill 6 pages.
+  assert.equal(root.props["data-docx-page-count"], 6, "108 paragraphs paginate onto 6 pages");
 
   const wrappers = pageWrappers(root);
   assert.ok(wrappers.length >= 2, "the first spread mounts both of its pages");
@@ -153,7 +154,7 @@ test("DOCX spread mode renders two pages side by side with their own page number
 });
 
 test("DOCX single mode mounts one page and snaps the scroll offset to its row", async () => {
-  const model = modelForViewer(120);
+  const model = modelForViewer(108);
   const mounted = await mount(DocxViewerRoot, {
     model,
     layoutOptions: VIEWER_LAYOUT,
@@ -182,7 +183,7 @@ test("DOCX single mode mounts one page and snaps the scroll offset to its row", 
 });
 
 test("DOCX context menu resolves the left and right page of a spread", async () => {
-  const model = modelForViewer(120);
+  const model = modelForViewer(108);
   const contexts = [];
   const mounted = await mount(DocxViewerRoot, {
     model,
@@ -205,7 +206,7 @@ test("DOCX context menu resolves the left and right page of a spread", async () 
 });
 
 test("DOCX viewer switching modes keeps the current page", async () => {
-  const model = modelForViewer(120);
+  const model = modelForViewer(108);
   const viewMode = vue.ref("continuous");
   const mounted = await mount(
     vue.defineComponent({

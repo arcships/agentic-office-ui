@@ -1,0 +1,376 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "docx-merged-table",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:56:53Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "docx-merged-table.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/test-data/corpus/docx-merged-table.docx",
+                   "sha256":  "5c20192422684beff138a169a092e4184fd7b847e54885b56798818470223f49",
+                   "bytes":  1440
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  36,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "等线",
+                          "sizePt":  11,
+                          "paragraphs":  36
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "DOCX merged table fixture",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  72,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Merged A1",
+                           "page":  1,
+                           "xPt":  72.4,
+                           "yPt":  97.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  3,
+                           "text":  "B1",
+                           "page":  1,
+                           "xPt":  126.4,
+                           "yPt":  97.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  4,
+                           "text":  "C1",
+                           "page":  1,
+                           "xPt":  139.5,
+                           "yPt":  97.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  153,
+                           "yPt":  97.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72.4,
+                           "yPt":  97.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  7,
+                           "text":  "B2",
+                           "page":  1,
+                           "xPt":  126.4,
+                           "yPt":  123.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  8,
+                           "text":  "C2",
+                           "page":  1,
+                           "xPt":  139.5,
+                           "yPt":  123.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  153,
+                           "yPt":  123.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  10,
+                           "text":  "A3",
+                           "page":  1,
+                           "xPt":  72.4,
+                           "yPt":  148.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  11,
+                           "text":  "B3",
+                           "page":  1,
+                           "xPt":  126.4,
+                           "yPt":  148.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  12,
+                           "text":  "C3",
+                           "page":  1,
+                           "xPt":  139.5,
+                           "yPt":  148.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  153,
+                           "yPt":  148.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Spacer after vertical merge table",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  175.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Wide header",
+                           "page":  1,
+                           "xPt":  72.4,
+                           "yPt":  200.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Header C",
+                           "page":  1,
+                           "xPt":  133.9,
+                           "yPt":  200.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  179.25,
+                           "yPt":  200.65,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  18,
+                           "text":  "D1",
+                           "page":  1,
+                           "xPt":  72.4,
+                           "yPt":  226.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  19,
+                           "text":  "E1",
+                           "page":  1,
+                           "xPt":  105.4,
+                           "yPt":  226.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  20,
+                           "text":  "F1",
+                           "page":  1,
+                           "xPt":  133.9,
+                           "yPt":  226.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  179.25,
+                           "yPt":  226.5,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Spacer after horizontal merge table",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  252.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Outer A1",
+                           "page":  1,
+                           "xPt":  72.4,
+                           "yPt":  277.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Inner A1",
+                           "page":  1,
+                           "xPt":  73.5,
+                           "yPt":  303.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Inner B1",
+                           "page":  1,
+                           "xPt":  114,
+                           "yPt":  303.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  154.15,
+                           "yPt":  303.4,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Inner A2",
+                           "page":  1,
+                           "xPt":  73.5,
+                           "yPt":  329.25,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Inner B2",
+                           "page":  1,
+                           "xPt":  114,
+                           "yPt":  329.25,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  154.15,
+                           "yPt":  329.25,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Outer A1 tail",
+                           "page":  1,
+                           "xPt":  72.4,
+                           "yPt":  355.15,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Outer B1",
+                           "page":  1,
+                           "xPt":  155.25,
+                           "yPt":  277.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  198.4,
+                           "yPt":  277.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Outer A2",
+                           "page":  1,
+                           "xPt":  72.4,
+                           "yPt":  381,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Outer B2",
+                           "page":  1,
+                           "xPt":  155.25,
+                           "yPt":  381,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  198.4,
+                           "yPt":  381,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  406.9,
+                           "fontName":  "等线",
+                           "fontSizePt":  11
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

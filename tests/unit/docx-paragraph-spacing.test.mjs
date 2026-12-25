@@ -556,12 +556,18 @@ test("a wrapped left tab re-aligns to the next default stop", () => {
   // dropping the tab.
   const lineWidthPx = 120;
   const defaults = { defaultTabStopTwips: 420 };
+  // Pin the face: the word must overflow the 120 px line after the 28 px tab,
+  // and an unpinned paragraph now measures with the document default (Calibri)
+  // where ten M's fit.
+  // fontSizePt is required for the deterministic GDI advance path.
+  const runStyle = { fontFamily: "Times New Roman", fontSizePt: 12 };
   const paragraphWith = (alignment) => ({
     type: "paragraph",
     children: [
-      { type: "text", text: "AAA" },
-      { type: "text", text: "\t" },
-      { type: "text", text: "MMMMMMMMMM" },
+      { type: "text", text: "AAA", style: runStyle },
+      { type: "text", text: "\t", style: runStyle },
+      // Eight M's (≈114px) fit a 120px line alone but not after the 28px tab.
+      { type: "text", text: "MMMMMMMM", style: runStyle },
     ],
     style: { tabStops: [{ alignment, positionTwips: (lineWidthPx + 40) * 15 }] },
   });

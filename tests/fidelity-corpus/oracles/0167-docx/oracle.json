@@ -1,0 +1,213 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0167-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:02Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0167-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0167-docx.docx",
+                   "sha256":  "a4bf78b7da68cdbbcb46f99837038fefe173ee0b7e691d2ddbe474cb26e6e56d",
+                   "bytes":  27577
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  28,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2015/13",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to an incident on 25th January 2015 within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "I would like to receive all the recorded information you hold on the following incident:",
+                           "page":  1,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Date: Sunday 25 January 2015",
+                           "page":  1,
+                           "yPt":  191.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Time:  1:30am",
+                           "page":  1,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Reference number: 1265",
+                           "page":  1,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Location:  Humberston Fitties Chalet Park, Humberston, Grimsby, North East Lincolnshire",
+                           "page":  1,
+                           "yPt":  229.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "The information requested would include, but not limited to:",
+                           "page":  1,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Audio recording or transcript of the call advising you of the incident.",
+                           "page":  1,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Who made the call, was it Cofely security personnel located at the Fitties or someone else, and if so, please identify the source.",
+                           "page":  1,
+                           "yPt":  295.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "The number of appliances attending (reputed to be two).",
+                           "page":  1,
+                           "yPt":  321
+                       },
+                       {
+                           "index":  15,
+                           "text":  "The number of fire officers in attendance (reputed to be eight).",
+                           "page":  1,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Were the vehicles sirens and/or warning lights used in the response.",
+                           "page":  1,
+                           "yPt":  346.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Nature of the incident.",
+                           "page":  1,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Copy of all reports prepared as a result of the incident.",
+                           "page":  1,
+                           "yPt":  371.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Copy of any complaints made or received by yourselves and the responses in respect of this incident.",
+                           "page":  1,
+                           "yPt":  397.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  423.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "The response is:",
+                           "page":  1,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  448.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "This incident call was passed on to Humberside Fire and Rescue Service from Lincolnshire Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  461.25
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "In relation to details of this incident, you may be able to access details by requesting a Fire Extract Report, at the cost of £51.00.",
+                           "page":  1,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  524.65
+                       },
+                       {
+                           "index":  27,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  612.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

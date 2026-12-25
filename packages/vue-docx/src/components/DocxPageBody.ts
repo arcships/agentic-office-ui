@@ -544,6 +544,31 @@ export default defineComponent({
             before: suppressSpacingBefore,
             after: contextualSuppression.after,
           }
+          // Word merges adjacent paragraph spacings as max(prev after, this
+          // before). Collapse exactly once, here in the DOM: the paginator
+          // collapses its own estimate the same way, so a measured height that
+          // already reflects the merged gap must not be collapsed again.
+          const previousNode =
+            segment.nodeIndex > 0 ? props.model.nodes[segment.nodeIndex - 1] : undefined
+          const previousParagraph =
+            previousNode?.type === "paragraph"
+              ? (previousNode as ParagraphNode)
+              : undefined
+          const rawBeforePx = resolveParagraphSpacingPx(
+            node as ParagraphNode,
+            layoutDefaults
+          ).beforePx
+          const spacingBeforeCollapsePx =
+            !previousParagraph || contextualSuppression.before
+              ? 0
+              : Math.max(
+                  0,
+                  Math.min(
+                    resolveParagraphSpacingPx(previousParagraph, layoutDefaults).afterPx,
+                    rawBeforePx
+                  )
+                )
+          const effectiveBeforePx = Math.max(0, rawBeforePx - spacingBeforeCollapsePx)
           const bookmarkTarget = props.bookmarkTarget?.nodeIndex === segment.nodeIndex &&
             props.bookmarkTarget?.tableRowIndex === undefined
           children.push(
@@ -582,6 +607,7 @@ export default defineComponent({
               numberingLabel: paragraphNumberingLabel(segment.nodeIndex),
               suppressSpacingBefore: spacingSuppression.before,
               suppressSpacingAfter: spacingSuppression.after,
+              spacingBeforeCollapsePx: suppressSpacingBefore ? 0 : spacingBeforeCollapsePx,
               autoSpacingBeforePx: autoSpacing.beforePx,
               autoSpacingAfterPx: autoSpacing.afterPx,
               defaultTabStopPx,
@@ -612,7 +638,7 @@ export default defineComponent({
                 // The paginator expects an untrimmed height and subtracts
                 // the model's before-spacing itself when placing a page lead.
                 const pageLeadBeforePx = i === 0
-                  ? resolveParagraphSpacingPx(node, layoutDefaults).beforePx
+                  ? effectiveBeforePx
                   : 0
                 emit("paragraphMeasure", nodeIndex, heightPx + pageLeadBeforePx)
               },

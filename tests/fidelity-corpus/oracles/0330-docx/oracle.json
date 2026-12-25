@@ -1,0 +1,2391 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0330-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:57Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0330-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0330-docx.docx",
+                   "sha256":  "82bb539c238ca914477781a98595d0d827b0b2c04f4e55ffda8841856e206be4",
+                   "bytes":  52845
+               },
+    "oraclePdf":  null,
+    "pageCount":  13,
+    "paragraphCount":  391,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Stronger Communities Fund",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Example Application Form",
+                           "page":  1,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "IMPORTANT NOTE: This is an example application form, please do not complete and send us this form to request funding.",
+                           "page":  1,
+                           "yPt":  147.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "To apply please visit the Stronger Communities website where you can find out more information and apply online.",
+                           "page":  1,
+                           "yPt":  204.4
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  8,
+                           "text":  "The following information is provided to help you plan your application before you go online to complete the form.",
+                           "page":  1,
+                           "yPt":  247.9
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0001",
+                           "page":  1,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Example form – for information only ",
+                           "page":  1,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  339
+                       },
+                       {
+                           "index":  14,
+                           "text":  "COMPLETING THE APPLICATION FORM",
+                           "page":  1,
+                           "yPt":  357.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Please make sure you have read the guidance notes fully to give yourself the best chance of being successful. This gives you support with answering the application questions. ",
+                           "page":  1,
+                           "yPt":  373.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "You will need to have any additional documents in an electronic format (e.g. Word file, pdf, jpeg, etc.) available to upload in the correct section in the application form as you will not be able to submit your application unless it is complete.",
+                           "page":  1,
+                           "yPt":  418.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  461.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u000bBefore completing your application form, please make sure you are able to meet the following requirements:",
+                           "page":  1,
+                           "yPt":  476.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  520.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "(If applying as an organisation) You must provide your organisation’s UK bank account details and governing documents.",
+                           "page":  1,
+                           "yPt":  534.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  " (If applying as an individual or informal group) you must provide details of a UK bank account with two unrelated signatories or else attach a letter from your partner organisation to confirm they can hold and ring-fence the funds on your behalf.",
+                           "page":  1,
+                           "yPt":  564.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "(If applying as an individual or informal group) Individuals applying for more than £5,000 who are partnering with an organisation to ring-fence funds must also provide their governing documents.",
+                           "page":  1,
+                           "yPt":  609
+                       },
+                       {
+                           "index":  24,
+                           "text":  "You will be responsible for all financial and legal aspects of your project. By time of project delivery all successful applicants (including individuals and non-constituted groups) must have relevant insurance, risk assessments, public liability insurance, employers liability and an up-to-date Safeguarding Policy (including digital safeguarding policies for any online delivery) if you are working with children, young people and adults at risk. You should tell us how you will meet these requirements in section 4 if you do not already have these in place. If successful, you will be asked for copies of the relevant documentation at the funding agreement stage.",
+                           "page":  1,
+                           "yPt":  653.25
+                       },
+                       {
+                           "index":  25,
+                           "text":  " (If applying as an individual or informal group) you must provide a copy of a reference statement which vouches for your work in the local community. ",
+                           "page":  2,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Please tick the box to confirm you answer ‘Yes’ to the above four statements",
+                           "page":  2,
+                           "yPt":  160.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "[Tick Box]",
+                           "page":  2,
+                           "yPt":  175.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  200.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  215.25
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Your application form will be assessed, and if your project is eligible for funding it will be shortlisted to be reviewed at a Grants Panel meeting.",
+                           "page":  2,
+                           "yPt":  229.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  258.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Please make sure you save your application regularly by clicking on \u0027Save \u0026 Finish Later\u0027. This will take you back to the home page and you will need to click on the application form link to open your form again but will ensure that you do not lose work unexpectedly. Please note, if you do not work on your application form for 2 hours, you will automatically be logged out of our online system. Any work that you have not saved by then will be lost.",
+                           "page":  2,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "We strongly advise you use Internet Explorer or Mozilla Firefox, as other web browsers do not fully support the application form.",
+                           "page":  2,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  36,
+                           "text":  "GUIDANCE INFORMATION",
+                           "page":  2,
+                           "yPt":  418.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Please read the Stronger Communities application guidance notes for help on how to fill out this form. For a copy of the guidance notes, please click HERE.",
+                           "page":  2,
+                           "yPt":  434.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  463.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "You can find out more about the Stronger Communities fund by visiting the GLA website. ",
+                           "page":  2,
+                           "yPt":  478.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  492.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "For further help on filling out this form, please contact Groundwork on 0207 239 1390 or StrongerCommunitiesFund@groundwork.org.uk",
+                           "page":  2,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  536.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "You do not have to be an organisation to apply for a grant. If you are an individual or informal group, please proceed straight to Section 1b and skip Section 1a. ",
+                           "page":  2,
+                           "yPt":  550.9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "APPLICATION QUESTIONS",
+                           "page":  2,
+                           "yPt":  594.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Section 1a: About your organisation ",
+                           "page":  2,
+                           "yPt":  610.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "If you are an individual or informal group, please proceed to ‘Section 1b: Individual contact information’.",
+                           "page":  2,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  49,
+                           "text":  "In this section we are asking for some basic information about you. ",
+                           "page":  2,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  50,
+                           "text":  " ",
+                           "page":  2,
+                           "yPt":  683.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "1.1  Organisation name",
+                           "page":  2,
+                           "yPt":  697.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  53,
+                           "text":  "1.2  Main contact (this should be the person who is responsible for this application form and answering any questions that we may have)",
+                           "page":  3,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  115.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "1.3 Secondary contact",
+                           "page":  3,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "1.4 Type of Organisation (please tick one)",
+                           "page":  3,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "For more information about voluntary and community group legal structures click here: ",
+                           "page":  3,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  59,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Community Interest Company (CIC)",
+                           "page":  3,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007Local Authority",
+                           "page":  3,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Registered Charity",
+                           "page":  3,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u0007Educational Establishment",
+                           "page":  3,
+                           "yPt":  313.9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  313.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  313.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007Religious Organisation",
+                           "page":  3,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u0007Voluntary/Community Group",
+                           "page":  3,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  383.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007Sports Club",
+                           "page":  3,
+                           "yPt":  418.9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  418.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  418.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u0007Social Enterprise",
+                           "page":  3,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u0007Company Limited by Guarantee",
+                           "page":  3,
+                           "yPt":  488.65
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  488.65
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  488.65
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u0007Other – of you have chosen other, please specify",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  88,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007\u000b",
+                           "page":  3,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "1.4a. If you have selected \u0027other\u0027, please describe/specify below:",
+                           "page":  3,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "1.4b. If you are a company, what is your Company Registration Number?",
+                           "page":  3,
+                           "yPt":  606
+                       },
+                       {
+                           "index":  93,
+                           "text":  "1.4c. If you are a charity, what is your Charity Registration Number?",
+                           "page":  3,
+                           "yPt":  624.75
+                       },
+                       {
+                           "index":  94,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  639.4
+                       },
+                       {
+                           "index":  95,
+                           "text":  "1.5 What does your organisation do? (max 100 words)",
+                           "page":  3,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  97,
+                           "text":  "1.6 Is sport and physical activity the focus of your organisation? Yes or No",
+                           "page":  3,
+                           "yPt":  683.25
+                       },
+                       {
+                           "index":  98,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "1.7.  Are you a constituted organisation?",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  100,
+                           "text":  "You don’t have to be a constituted group to apply for a grant but if you are, please upload your governing document here. If you are not a constituted group, please proceed to section 1b. Please see our guidance notes to understand what we mean by a constituted organisation. ",
+                           "page":  4,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  101,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  102,
+                           "text":  "1.7a. Please upload a copy of your group’s governance document here:",
+                           "page":  4,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  104,
+                           "text":  "1.8 Is your organisation\u0027s turnover less than £300,000 per year?",
+                           "page":  4,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  "1.9 Do you have an organisation/group bank account with at least two signatories?",
+                           "page":  4,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  107,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u00071.9a If Yes, please provide the names of at least two signatories:",
+                           "page":  4,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  217.9
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Section 1b: Individual / informal group contact information",
+                           "page":  4,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  112,
+                           "text":  "Please do not complete this section if you are applying as a fully constituted organisation. ",
+                           "page":  4,
+                           "yPt":  259.15
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  288.4
+                       },
+                       {
+                           "index":  114,
+                           "text":  "\u000b1.1 Please tell us if you are applying as an Individual or an Informal Group?",
+                           "page":  4,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  116,
+                           "text":  "1.2 If you are applying on behalf of an Informal Group, please tell us the name of your group",
+                           "page":  4,
+                           "yPt":  343.9
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  118,
+                           "text":  "1.3  Contact details (this should be the person who is responsible for this application and answering any questions that we may have)",
+                           "page":  4,
+                           "yPt":  388.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  120,
+                           "text":  "1.4 Stronger Communities funding cannot be paid into individual bank accounts. Please confirm whether you will be using a bank account with two unrelated signatories (under £5,000 only) or else provide contact details for your partner organisation who can accept the funds on your behalf.  ",
+                           "page":  4,
+                           "yPt":  433.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  491.25
+                       },
+                       {
+                           "index":  122,
+                           "text":  "1.4a If applying for less than £5000 - do you have a UK Organisation/Group bank account with at least two signatories?",
+                           "page":  4,
+                           "yPt":  505.9
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  534.75
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  549.4
+                       },
+                       {
+                           "index":  125,
+                           "text":  "1.4b Please provide the names of at least two signatories (under £5,000) only). If applicable",
+                           "page":  4,
+                           "yPt":  564
+                       },
+                       {
+                           "index":  126,
+                           "text":  "1.4c If not, please provide contact details for your partner organisation who can accept the funds on your behalf.",
+                           "page":  4,
+                           "yPt":  593.25
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  622.15
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  636.75
+                       },
+                       {
+                           "index":  129,
+                           "text":  " ",
+                           "page":  4,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  131,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  133,
+                           "text":  "1.5 You will also need to provide contact details and a reference statement from a referee who can vouch for your work within the local community. Please make sure they are expecting us to contact them. ",
+                           "page":  5,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  115.5
+                       },
+                       {
+                           "index":  135,
+                           "text":  "Please provide contact details for your referee.",
+                           "page":  5,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  149.25
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  163.9
+                       },
+                       {
+                           "index":  138,
+                           "text":  "We have a \u0027Referee Template\u0027 that you can download and use: Here",
+                           "page":  5,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  192.75
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Please attach letter from Referee here. \u000bPlease note that to upload your file, you must click on browse, select your file and then click on upload.",
+                           "page":  5,
+                           "yPt":  207.4
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  250.9
+                       },
+                       {
+                           "index":  142,
+                           "text":  "1.6 Please provide proof that your partner organisation has agreed to accept the funds on your behalf, and if applying for more than £5,000, the governing documents for your partner organisation.",
+                           "page":  5,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Please refer to the guidance notes for more information on the types of organisations who can accept money on your behalf.",
+                           "page":  5,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  352.9
+                       },
+                       {
+                           "index":  146,
+                           "text":  "If individual/unconstituted group - please upload a letter here from your partner organisation which confirms that they are happy to hold and ring-fence the funds for your project. We have a letter template that you can download and use: HERE.",
+                           "page":  5,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  147,
+                           "text":  "[Upload] ",
+                           "page":  5,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  149,
+                           "text":  "If individual/unconstituted group - If applying for more than £5,000 - please upload your partner organisation governance documents here:",
+                           "page":  5,
+                           "yPt":  440.25
+                       },
+                       {
+                           "index":  150,
+                           "text":  "[Upload]",
+                           "page":  5,
+                           "yPt":  469.15
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  483.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "Section 2: About Your Project",
+                           "page":  5,
+                           "yPt":  498.4
+                       },
+                       {
+                           "index":  153,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  154,
+                           "text":  "Project Details",
+                           "page":  5,
+                           "yPt":  527.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  541.9
+                       },
+                       {
+                           "index":  156,
+                           "text":  "2.1. Project name",
+                           "page":  5,
+                           "yPt":  556.5
+                       },
+                       {
+                           "index":  157,
+                           "text":  " ",
+                           "page":  5,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  158,
+                           "text":  "2.2.  Where will your project take place?",
+                           "page":  5,
+                           "yPt":  585.4
+                       },
+                       {
+                           "index":  159,
+                           "text":  "Please provide full address, including the borough and postcode. Project activity must take place within the Greater London Boundary. If there is no postcode for the site, please provide the postcode of the nearest building. If your project happens in more than one place, please add all the addresses you will be working in the text box below (2.2a). ",
+                           "page":  5,
+                           "yPt":  600
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  652.9
+                       },
+                       {
+                           "index":  161,
+                           "text":  "2.2a If your project is happening in more than one place, please provide any other addresses below.",
+                           "page":  5,
+                           "yPt":  666.4
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  695.25
+                       },
+                       {
+                           "index":  163,
+                           "text":  "Please provide the full address and include the borough and postcode.",
+                           "page":  6,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  164,
+                           "text":  "                                                                                \t                    \t",
+                           "page":  6,
+                           "yPt":  86.65
+                       },
+                       {
+                           "index":  165,
+                           "text":  "2.3. Type of physical activity (short text answer)",
+                           "page":  6,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  115.5
+                       },
+                       {
+                           "index":  167,
+                           "text":  "2.4. When will your project start? Your project start date should be after 26 October",
+                           "page":  6,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  168,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  169,
+                           "text":  "2.5.  When will your project finish?  Your project must be completed by 14 February 2020 latest.",
+                           "page":  6,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "2.6 How many sessions will take place overall?  ",
+                           "page":  6,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  173,
+                           "text":  "2.6a How regular will your sessions be? E.g. daily, weekly, monthly ",
+                           "page":  6,
+                           "yPt":  232.15
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  175,
+                           "text":  "2.7 How many people will be at each individual session? ",
+                           "page":  6,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  176,
+                           "text":  " ",
+                           "page":  6,
+                           "yPt":  275.65
+                       },
+                       {
+                           "index":  177,
+                           "text":  "2.8 Are you working with anyone else on this project? Yes or No  ",
+                           "page":  6,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  179,
+                           "text":  "2.8a If yes – please tell us who they are and what they will be doing?",
+                           "page":  6,
+                           "yPt":  319.15
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  182,
+                           "text":  "2.9 Please explain how your project meets the aims of the grant: to reduce isolation and loneliness and support those most impacted by COVID-19 back to participating in community sport. Up to 250 words",
+                           "page":  6,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  184,
+                           "text":  "2.10 Please tell us about your project and what you will be doing? Describe the activities which will be delivered and what your participants will be doing. Up to 400 words",
+                           "page":  6,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  186,
+                           "text":  "2.10a You can submit a supporting video or audio recording, lasting no more than 3 minutes to support your answer. You should insert a link to the sharing site on which you have posted the media. Information on what is required can be found in the application guidance. ",
+                           "page":  6,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u000b2.10b If you would like to provide any other documents to support your application, please upload them here.",
+                           "page":  6,
+                           "yPt":  523.15
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  562.5
+                       },
+                       {
+                           "index":  190,
+                           "text":  "2.11 How will your sport or physical activity project be used to deliver the changes you are seeking to bring about? You must work towards and clearly demonstrate how it will meet the fund priority to reduce loneliness and social isolation. Up to 300 words",
+                           "page":  6,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  621
+                       },
+                       {
+                           "index":  192,
+                           "text":  "2.12 (Answer only for projects over £5,000) Please provide a project timeline including key events and milestones. (Up to 250 words)",
+                           "page":  6,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  664.5
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  195,
+                           "text":  "2.13 (Answer only for projects over £5,000) Please describe how will you measure the impact of your project? Describe your method of evaluation. (Up to 300 words)",
+                           "page":  7,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  197,
+                           "text":  "2.14 (Answer only for projects over £5,000) Please describe the top three risks to your project, how you aim to mitigate against them and how they would affect the success of the project. This should set out the three main risks that you think might have a negative impact on your project, such as COVID-19, and what actions you will carry out to reduce the chance of those risks occurring or impacting on your project. (Up to 300 words)",
+                           "page":  7,
+                           "yPt":  115.5
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  178.9
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  200,
+                           "text":  "Project Participants",
+                           "page":  7,
+                           "yPt":  208.15
+                       },
+                       {
+                           "index":  201,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  222.4
+                       },
+                       {
+                           "index":  202,
+                           "text":  "2.15 Which of the following groups will take part in the project? (tick as many that apply)",
+                           "page":  7,
+                           "yPt":  237
+                       },
+                       {
+                           "index":  203,
+                           "text":  " ",
+                           "page":  7,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  204,
+                           "text":  "Black, Asian, and minority ethnic Londoners ",
+                           "page":  7,
+                           "yPt":  272.25
+                       },
+                       {
+                           "index":  205,
+                           "text":  "\u0007 ",
+                           "page":  7,
+                           "yPt":  272.25
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  272.25
+                       },
+                       {
+                           "index":  207,
+                           "text":  "\u0007Cared for children or care leavers",
+                           "page":  7,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007 ",
+                           "page":  7,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\u0007Disabled people",
+                           "page":  7,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u0007 ",
+                           "page":  7,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  213,
+                           "text":  "\u0007Gypsies and Travellers",
+                           "page":  7,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  214,
+                           "text":  "\u0007 ",
+                           "page":  7,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  216,
+                           "text":  "\u0007Homeless people or rough sleepers",
+                           "page":  7,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\u0007LGBT + People",
+                           "page":  7,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u0007 ",
+                           "page":  7,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  221,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u0007Older people (aged 75+)",
+                           "page":  7,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\u0007 ",
+                           "page":  7,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  225,
+                           "text":  "\u0007People in lower socio-economic groups",
+                           "page":  7,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  226,
+                           "text":  "\u0007 ",
+                           "page":  7,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  228,
+                           "text":  "\u0007People with experience of the criminal justice system",
+                           "page":  7,
+                           "yPt":  552
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  552
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  552
+                       },
+                       {
+                           "index":  231,
+                           "text":  "\u0007People without qualifications/long term unemployed",
+                           "page":  7,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  232,
+                           "text":  "\u0007 ",
+                           "page":  7,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  587.25
+                       },
+                       {
+                           "index":  234,
+                           "text":  "\u0007People/Households on a low income",
+                           "page":  7,
+                           "yPt":  626.25
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  626.25
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  626.25
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u0007Refugees and asylum seekers",
+                           "page":  7,
+                           "yPt":  666
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  666
+                       },
+                       {
+                           "index":  239,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  666
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u0007UK armed forces veterans",
+                           "page":  8,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  243,
+                           "text":  "\u0007No specific group",
+                           "page":  8,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  245,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u0007Other",
+                           "page":  8,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  186
+                       },
+                       {
+                           "index":  250,
+                           "text":  "2.15a. If other, please detail this here:",
+                           "page":  8,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  219.4
+                       },
+                       {
+                           "index":  252,
+                           "text":  "2.16 Why have you chosen to undertake this project with this group and how will they benefit from participating in your project? What will your project do to help them address these problems? ",
+                           "page":  8,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  253,
+                           "text":  "Be clear about who your target group is and describe the problems these people face in their lives and barriers to participation. ",
+                           "page":  8,
+                           "yPt":  277.9
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  255,
+                           "text":  "2.17 How do you know they wish to take part in the sport and physical activity you are proposing? Please include details of any community consultation and evidence of interest in the project.",
+                           "page":  8,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  257,
+                           "text":  "2.18 How will you ensure your project reaches your target audience(s)? How will you reach out to potential participants? Are you already working with participants or is there a participant recruitment or selection process?",
+                           "page":  8,
+                           "yPt":  379.5
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  423
+                       },
+                       {
+                           "index":  259,
+                           "text":  "2.19 What is the total number of unique participants you expect to attend your project? (i.e. they are only counted once, even if they attend all sessions)",
+                           "page":  8,
+                           "yPt":  437.65
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  466.9
+                       },
+                       {
+                           "index":  261,
+                           "text":  "2.20 How will the project link to wider work done by you, your organisation or partners and how will positive long term engagement and impact be encouraged beyond the life of your project?",
+                           "page":  8,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  264,
+                           "text":  "Section 3: Finance",
+                           "page":  8,
+                           "yPt":  554.25
+                       },
+                       {
+                           "index":  265,
+                           "text":  " ",
+                           "page":  8,
+                           "yPt":  568.5
+                       },
+                       {
+                           "index":  266,
+                           "text":  "3.1 How much funding are you requesting from Stronger Communities Fund?",
+                           "page":  8,
+                           "yPt":  583.15
+                       },
+                       {
+                           "index":  267,
+                           "text":  "All costs should be based on a grant award of between £2,000 – £10,000 from us. In this section you should enter the amount requested from Stronger Communities Fund and budget items rounded up to the nearest pound. Please do not enter, letters, a decimal place, any punctuation marks or a £ sign. For example: You SHOULD enter \u00275000\u0027 but You SHOULD NOT enter \u0027£5000\u0027 or \u0027£5000.00\u0027 or \u00274,999.99\u0027 etc",
+                           "page":  8,
+                           "yPt":  597.75
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  670.5
+                       },
+                       {
+                           "index":  269,
+                           "text":  "3.2 How will you spend your grant?",
+                           "page":  8,
+                           "yPt":  685.15
+                       },
+                       {
+                           "index":  270,
+                           "text":  "Please list how you will spend your grant in the table below. Be sure to break down your budget into the key headings, include a clear description of each and show your workings where appropriate i.e. ‘venue hire (£100 x 12 sessions)’, ‘marketing costs (flyers/advertising)’, ‘sessional workers fees (3x staff x £20 per hour x 100 hours)’, ‘equipment (20 balls/20 pairs of gloves)’ etc. The cost should be the amount that will be covered by Stronger Communities Fund and not the total item cost. Funding only covers revenue, not core capital costs. Please see the guidance notes on what we will and will not fund.",
+                           "page":  9,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  272,
+                           "text":  "3.3 You are not required to have additional funding but if you do please tell us about it below. This is any cash support you may have received towards the project from any other funders.",
+                           "page":  9,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  273,
+                           "text":  "3.4. Please tell us about any non-cash support for your project. \u000bThese can be things that you need for your project but don’t have to pay for. For more information on calculating your non-cash support, please see the guidance notes. There is no limit to the amount of non-cash support for your project.",
+                           "page":  9,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  274,
+                           "text":  "3.5 Have you received Greater London Authority funding before? ",
+                           "page":  9,
+                           "yPt":  310.15
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  324.75
+                       },
+                       {
+                           "index":  276,
+                           "text":  "3.5a If you have ticked yes, please provide further details on the source of funding, amount and fund name below.",
+                           "page":  9,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  277,
+                           "text":  "  ",
+                           "page":  9,
+                           "yPt":  368.25
+                       },
+                       {
+                           "index":  278,
+                           "text":  "Section 4 – Permissions, Policies and Risks",
+                           "page":  9,
+                           "yPt":  382.9
+                       },
+                       {
+                           "index":  279,
+                           "text":  " ",
+                           "page":  9,
+                           "yPt":  397.5
+                       },
+                       {
+                           "index":  280,
+                           "text":  "You will be responsible for meeting all statutory regulations. This can include Health and Safety; protecting children, young people and  adults at risk and maintaining relevant insurances. If you are successful, we may request copies of documents before we release any funds to you.",
+                           "page":  9,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  282,
+                           "text":  "4.1 Your project may need permissions or licences to be delivered. If so, what steps have you taken to identify these and/or make sure these will be in place for when your project starts? Please click HERE for more guidance. Up to 100 words",
+                           "page":  9,
+                           "yPt":  468.75
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  284,
+                           "text":  "4.2 Your project may need certain authorisations/insurance, such as public liability insurance, DBS checks etc. If it does, what steps have you taken to identify these and/or make sure these will be in place for when your project starts? Up to 100 words",
+                           "page":  9,
+                           "yPt":  526.5
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  286,
+                           "text":  "4.3 Your project may need you to consider health and safety and risk management of events, activities etc. If it does, what steps have you taken to identify these and/or make sure adequate policies/measures will be in place for when your project starts? This should include policies or procedures relating to risk assessment, COVID-19, health and safety, or any other relevant procedures which affect your project. You will be expected to follow the latest government guidelines at all times whilst delivering your project. Please get in touch with Groundwork if you would like to discuss this further. Up to 200 words",
+                           "page":  9,
+                           "yPt":  583.9
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  685.9
+                       },
+                       {
+                           "index":  288,
+                           "text":  "4.4 What safeguarding procedures will you put in place to ensure all participants and people at risk of harm are protected? This should include safeguarding policies or procedures relating to children, young people and vulnerable adults in different settings, including online if applicable. It should also consider who is at greater risk of harm from COVID-19 and how you will mitigate against those risks.  Up to 200 words",
+                           "page":  10,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  291,
+                           "text":  "Equalities Monitoring ",
+                           "page":  10,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  292,
+                           "text":  "\u0007This is to understand the diversity of the organisation applying for the funding. As a monitoring section, it will not be weighted and is rather for internal use at the GLA.",
+                           "page":  10,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  293,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  294,
+                           "text":  "Please note: this may not be applicable if applying as an individual/informal group.",
+                           "page":  10,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  295,
+                           "text":  "\u0007Is your organisation BAME-led?",
+                           "page":  10,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  296,
+                           "text":  "Is your organisation disabled-led?",
+                           "page":  10,
+                           "yPt":  193.15
+                       },
+                       {
+                           "index":  297,
+                           "text":  "Is your organization LGBTQ+ led?",
+                           "page":  10,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  298,
+                           "text":  "What percentage of your organisation’s staff/board/trustees are women?",
+                           "page":  10,
+                           "yPt":  218.25
+                       },
+                       {
+                           "index":  299,
+                           "text":  "What percentage of your organisation’s staff/board/trustees are men? ",
+                           "page":  10,
+                           "yPt":  256.15
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  294.4
+                       },
+                       {
+                           "index":  301,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  324.75
+                       },
+                       {
+                           "index":  303,
+                           "text":  "Section 5 – Privacy Information",
+                           "page":  10,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  353.65
+                       },
+                       {
+                           "index":  305,
+                           "text":  "Who we are",
+                           "page":  10,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  306,
+                           "text":  "Data Protection laws changed on 25 May 2018. This notice sets out most of your rights under the new data protection laws - the General Data Protection Regulation (GDPR) - which replace the Data Protection Act and came into effect on the 25 May 2018. Personal data is information which relates to, or could be used to identify you or another person.  Data protection legislation does not relate to non-personal information – for example, about an organisation or your project.",
+                           "page":  10,
+                           "yPt":  382.15
+                       },
+                       {
+                           "index":  307,
+                           "text":  " ",
+                           "page":  10,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  308,
+                           "text":  "Groundwork is the data controller and contract holder (ICO registration number Z6601182) responsible for personal data about Stronger Communities applicants and approved grantees. We do not trade personal data for commercial purposes and will only process your data it if required by law, necessary to administer your grant, or with your consent. Groundwork uses GIFTS grant management system to store your personal data in order for us to administer your grant. GIFTS data is hosted on Microsoft Azure servers within the EU.",
+                           "page":  10,
+                           "yPt":  469.5
+                       },
+                       {
+                           "index":  309,
+                           "text":  " ",
+                           "page":  10,
+                           "yPt":  556.9
+                       },
+                       {
+                           "index":  310,
+                           "text":  "How we will use your personal data",
+                           "page":  10,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  311,
+                           "text":  "We will process the personal data you provide for the purpose of administering your grant application (assessing your application, grant due diligence, processing grant payments grant variations, grant monitoring, end of grant reporting) on the basis of a contract (the Grant Agreement) between yourself and Groundwork.",
+                           "page":  10,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  312,
+                           "text":  " ",
+                           "page":  10,
+                           "yPt":  643.9
+                       },
+                       {
+                           "index":  313,
+                           "text":  "The personal information we will hold will be your name, contact details and payment information. If you are using an accountable body to process your grant funds, we will hold the organisation information and organisation payment information.",
+                           "page":  10,
+                           "yPt":  658.5
+                       },
+                       {
+                           "index":  314,
+                           "text":  " ",
+                           "page":  10,
+                           "yPt":  702.4
+                       },
+                       {
+                           "index":  315,
+                           "text":  "Where you choose to receive email marketing about Groundwork’s other activities, we will process your contact information out on the basis of your consent for us to do so.",
+                           "page":  11,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  316,
+                           "text":  " ",
+                           "page":  11,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  317,
+                           "text":  "To protect our legitimate interests, we may also conduct checks against records held by other government departments, and other agencies for the purposes of assessing your eligibility for a grant, preventing fraud, or for the purposes of the prevention or detection of crime.",
+                           "page":  11,
+                           "yPt":  115.5
+                       },
+                       {
+                           "index":  318,
+                           "text":  " ",
+                           "page":  11,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  319,
+                           "text":  "All information will be shared with Greater London Authority (GLA) (the funding body).",
+                           "page":  11,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  320,
+                           "text":  " ",
+                           "page":  11,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  321,
+                           "text":  "We need to keep the details of financial transactions for 7 years, in the event of a tax or banking enquiry.",
+                           "page":  11,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  322,
+                           "text":  " ",
+                           "page":  11,
+                           "yPt":  232.15
+                       },
+                       {
+                           "index":  323,
+                           "text":  "Please tick the box to confirm that you have read and understand the Privacy Information above, know your rights and how your data will be used.",
+                           "page":  11,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  275.65
+                       },
+                       {
+                           "index":  325,
+                           "text":  "Freedom of Information Act (2000)",
+                           "page":  11,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  326,
+                           "text":  "The Freedom of Information Act (FoIA) provides the public with a right of access to information held by public authorities.  Our funding body, the Greater London Authority (GLA) is a public authority and is subject to FoIA.",
+                           "page":  11,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  327,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  328,
+                           "text":  "Groundwork holds some information on behalf of the GLA, and this information may be subject to requests made to the GLA for its release.  This could include information you provide as part of your application.",
+                           "page":  11,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  329,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  330,
+                           "text":  "The Act does provide a number of exemptions that allow the GLA to withhold information from release into the public domain, these can only be applied on a case-by-case basis; nothing is automatically exempt from release.",
+                           "page":  11,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  464.25
+                       },
+                       {
+                           "index":  332,
+                           "text":  "If the GLA receives a request for any information held by Groundwork about your application, we will contact you to ensure that you can help us identify any information which might not be suitable for disclosure; for example, personal data or information which might affect your, or another parties’ commercial interests.",
+                           "page":  11,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  333,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  537
+                       },
+                       {
+                           "index":  334,
+                           "text":  "However, if you are providing us with information as part of your application which you believe to be sensitive, it would help us if you can explain what these sensitivities are when you apply.  We can not guarantee that any information that might be subject to an FoIA request can be withheld or exempt, but we will always take your considerations into account.",
+                           "page":  11,
+                           "yPt":  551.25
+                       },
+                       {
+                           "index":  335,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  336,
+                           "text":  "More information about FoIA can be found: HERE",
+                           "page":  11,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  638.65
+                       },
+                       {
+                           "index":  338,
+                           "text":  "Please tick the box to confirm that you understand the above regarding Freedom of Information.",
+                           "page":  11,
+                           "yPt":  653.25
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  667.9
+                       },
+                       {
+                           "index":  340,
+                           "text":  "Sharing other Information with you",
+                           "page":  11,
+                           "yPt":  682.15
+                       },
+                       {
+                           "index":  341,
+                           "text":  "We would like to contact you with details of future funding opportunities and information on other areas of Groundwork’s charitable work, by post, email or telephone.",
+                           "page":  12,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  343,
+                           "text":  "If you agree to being contacted in this, please tick the relevant boxes below:",
+                           "page":  12,
+                           "yPt":  115.5
+                       },
+                       {
+                           "index":  344,
+                           "text":  " ",
+                           "page":  12,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  345,
+                           "text":  "Email",
+                           "page":  12,
+                           "yPt":  150.75
+                       },
+                       {
+                           "index":  346,
+                           "text":  "\u0007 ",
+                           "page":  12,
+                           "yPt":  150.75
+                       },
+                       {
+                           "index":  347,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  150.75
+                       },
+                       {
+                           "index":  348,
+                           "text":  "\u0007Post",
+                           "page":  12,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  349,
+                           "text":  "\u0007 ",
+                           "page":  12,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  350,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  351,
+                           "text":  "\u0007Telephone",
+                           "page":  12,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  352,
+                           "text":  "\u0007 ",
+                           "page":  12,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  353,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  354,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  355,
+                           "text":  "When your grant is complete, Groundwork will retain your contact details if you have opted-in to receive our email newsletter.  We will review your interaction with our newsletter, and may ask you to reconfirm consent periodically.",
+                           "page":  12,
+                           "yPt":  270.75
+                       },
+                       {
+                           "index":  356,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  357,
+                           "text":  "You have the right to withdraw your consent at any time either by clicking the “unsubscribe” button or contact us directly by one of the following methods:",
+                           "page":  12,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  358,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  359,
+                           "text":  "Email: info@groundwork.org.uk",
+                           "page":  12,
+                           "yPt":  372.4
+                       },
+                       {
+                           "index":  360,
+                           "text":  "Phone: 0121 236 8565",
+                           "page":  12,
+                           "yPt":  387
+                       },
+                       {
+                           "index":  361,
+                           "text":  "Post: Groundwork Lockside, 5 Scotland Street, Birmingham, B1 2RR",
+                           "page":  12,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  362,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  416.25
+                       },
+                       {
+                           "index":  363,
+                           "text":  "Section 6: Declaration",
+                           "page":  12,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  364,
+                           "text":  " ",
+                           "page":  12,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  365,
+                           "text":  "What happens next",
+                           "page":  12,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  366,
+                           "text":  " ",
+                           "page":  12,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  367,
+                           "text":  "Once we receive your application form we will complete checks to determine if you are eligible to receive funding for your project. If your application meets our requirements, it will then go forward to a Grants Panel meeting. We will let applicants know within 2 weeks of the panel meeting.  ",
+                           "page":  12,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  368,
+                           "text":  "Failure to complete this form fully will delay any consideration of your project.",
+                           "page":  12,
+                           "yPt":  557.25
+                       },
+                       {
+                           "index":  369,
+                           "text":  "Please sign by ticking the box and completing the name and position information below once you are satisfied that you have completed the form.",
+                           "page":  12,
+                           "yPt":  581.65
+                       },
+                       {
+                           "index":  370,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  610.9
+                       },
+                       {
+                           "index":  371,
+                           "text":  "I, as the applicant, declare that I have read and understood the guidance and Application form.",
+                           "page":  12,
+                           "yPt":  625.15
+                       },
+                       {
+                           "index":  372,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  639.75
+                       },
+                       {
+                           "index":  373,
+                           "text":  "I declare that the information given in this Application form is true and accurate to the best of my knowledge and belief.",
+                           "page":  12,
+                           "yPt":  654.4
+                       },
+                       {
+                           "index":  374,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  683.65
+                       },
+                       {
+                           "index":  375,
+                           "text":  "I declare that I have permission from any other partner(s) involved the project to sign the Application form on their behalf.",
+                           "page":  13,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  376,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  377,
+                           "text":  "I understand that information given by me will be treated in confidence but may be submitted for checking against records held by other government departments, and other agencies for the purposes of assessing your eligibility for a grant or for the purposes of the prevention or detection of crime.",
+                           "page":  13,
+                           "yPt":  115.5
+                       },
+                       {
+                           "index":  378,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  379,
+                           "text":  "By ticking this box, I accept all of the above statements and I certify that all of the information I have put in this application is true and to the best of my knowledge.",
+                           "page":  13,
+                           "yPt":  188.25
+                       },
+                       {
+                           "index":  380,
+                           "text":  " ",
+                           "page":  13,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  381,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  231.4
+                       },
+                       {
+                           "index":  382,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  383,
+                           "text":  "Name (Print)____________________________",
+                           "page":  13,
+                           "yPt":  259.15
+                       },
+                       {
+                           "index":  384,
+                           "text":  " ",
+                           "page":  13,
+                           "yPt":  273.75
+                       },
+                       {
+                           "index":  385,
+                           "text":  "Position in Group_________________________ ",
+                           "page":  13,
+                           "yPt":  288.4
+                       },
+                       {
+                           "index":  386,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  387,
+                           "text":  "Date___________________________________",
+                           "page":  13,
+                           "yPt":  317.25
+                       },
+                       {
+                           "index":  388,
+                           "text":  " ",
+                           "page":  13,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  389,
+                           "text":  " ",
+                           "page":  13,
+                           "yPt":  346.5
+                       },
+                       {
+                           "index":  390,
+                           "text":  " ",
+                           "page":  13,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  391,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  375.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

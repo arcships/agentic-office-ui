@@ -1,0 +1,1356 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0604-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:51Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0604-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0604-docx.docx",
+                   "sha256":  "b28917c2a9a50ddbcfb93b96134a2498d9085758ac6a2f95a21a982e355436db",
+                   "bytes":  33698
+               },
+    "oraclePdf":  null,
+    "pageCount":  18,
+    "paragraphCount":  217,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  204.1,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  108.6,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Candidate Information Pack",
+                           "page":  1,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Deputy Director, 2021 Centenary Programme and Events",
+                           "page":  1,
+                           "yPt":  244.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Northern Ireland Office ",
+                           "page":  1,
+                           "yPt":  382.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "SCS Pay Band 1",
+                           "page":  1,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Closing Date: 23:55 on Wednesday, 16 December 2020",
+                           "page":  1,
+                           "yPt":  479.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\fContents",
+                           "page":  1,
+                           "yPt":  507.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "Introduction\t2",
+                           "page":  2,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Welcome to the Northern Ireland Office\t2",
+                           "page":  2,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "About the Northern Ireland Office\t3",
+                           "page":  2,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Diversity \u0026 Inclusion\t3",
+                           "page":  2,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  12,
+                           "text":  "About the role\t5",
+                           "page":  2,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Key Responsibilities\t6",
+                           "page":  2,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Person Specification\t7",
+                           "page":  2,
+                           "yPt":  293.65
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Essential criteria\t7",
+                           "page":  2,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Desirable criteria\t7",
+                           "page":  2,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Benefits of working for the Northern Ireland Office\t8",
+                           "page":  2,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "The Recruitment Process\t10",
+                           "page":  2,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Application\t10",
+                           "page":  2,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Selection Process\t10",
+                           "page":  2,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Shortlist\t11",
+                           "page":  2,
+                           "yPt":  464.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Assessment\t11",
+                           "page":  2,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Offer\t11",
+                           "page":  2,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Expected Timeline\t12",
+                           "page":  2,
+                           "yPt":  530.25
+                       },
+                       {
+                           "index":  25,
+                           "text":  "FAQs\t13",
+                           "page":  2,
+                           "yPt":  552
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Data Sharing\t16",
+                           "page":  2,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Contact us\t17",
+                           "page":  2,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  635.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\f",
+                           "page":  2,
+                           "yPt":  657.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Introduction",
+                           "page":  2,
+                           "yPt":  685.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Welcome to the Northern Ireland Office",
+                           "page":  3,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "“This is an extremely challenging and exciting role which requires good judgement, strong interpersonal skills and the ability to prioritise competing tasks to challenging timescales.”",
+                           "page":  3,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Thank you for your interest in the Northern Ireland Office (NIO) and the Centenary.",
+                           "page":  3,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "If you are looking for a new role the NIO offers a wide range of exciting opportunities. It is a very special place to work. We are a small department with a lot going on and you will be working with a great team of people supporting the delivery of the UK Government’s priorities for Northern Ireland.",
+                           "page":  3,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  35,
+                           "text":  "For a small department, we have a significant role in a number of policy areas that are at the heart of the governments’ agenda: from dealing with the legacy of the Troubles to building a strong economic future for Northern Ireland and much more in between.  The Centenary of Northern Ireland is one of our key priorities over the next 12 months and provides a great opportunity for someone who wants to work at the centre of government and drives to deliver top class results.",
+                           "page":  3,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "We are an organisation whose success is wholly dependent on our people. At the NIO we strive to create an environment where everyone can bring their whole self to work each and every day. We encourage flexible working and have a ‘virtual by default’ approach to the way we work. We are ambitious to increase our diversity of experience, background and thought to harness the value and benefits that different perspectives bring to the policy challenges we face.",
+                           "page":  3,
+                           "yPt":  358.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "I hope you will consider joining us for this exciting opportunity.",
+                           "page":  3,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Best wishes, ",
+                           "page":  3,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Andy Pike, Director of Communications",
+                           "page":  3,
+                           "yPt":  600.75
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\f",
+                           "page":  3,
+                           "yPt":  628.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "About the Northern Ireland Office",
+                           "page":  3,
+                           "yPt":  656.65
+                       },
+                       {
+                           "index":  42,
+                           "text":  "“Passionate about Northern Ireland: flexible, empowering, inclusive.”",
+                           "page":  4,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "What we do",
+                           "page":  4,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "The Northern Ireland Office represents Northern Ireland interests at a UK Government level and UK Government interests in Northern Ireland.  ",
+                           "page":  4,
+                           "yPt":  169.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "We have a wide range of responsibilities, including:",
+                           "page":  4,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "underpinning political stability in Northern Ireland; ",
+                           "page":  4,
+                           "yPt":  241.15
+                       },
+                       {
+                           "index":  47,
+                           "text":  "overseeing the Northern Ireland devolution settlement; ",
+                           "page":  4,
+                           "yPt":  269.25
+                       },
+                       {
+                           "index":  48,
+                           "text":  "leading on national security policy in Northern Ireland; ",
+                           "page":  4,
+                           "yPt":  285.75
+                       },
+                       {
+                           "index":  49,
+                           "text":  "addressing the legacy of Northern Ireland’s past; ",
+                           "page":  4,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  50,
+                           "text":  "delivering elections and constitutional reform in Northern Ireland; ",
+                           "page":  4,
+                           "yPt":  319.15
+                       },
+                       {
+                           "index":  51,
+                           "text":  "playing a key role in rebalancing the NI economy; and",
+                           "page":  4,
+                           "yPt":  335.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "representing NI interests, including  on the border with Ireland, as the UK exits the EU.  ",
+                           "page":  4,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Our small size and diverse portfolio create a stimulating, fast-paced and challenging working environment, with regular engagement with a range of Ministers and senior officials. We support flexible working and have a modern, flexible IT system which helps enable this.",
+                           "page":  4,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Diversity \u0026 Inclusion",
+                           "page":  4,
+                           "yPt":  401.65
+                       },
+                       {
+                           "index":  56,
+                           "text":  "The Northern Ireland Office is committed to being an inclusive employer with a diverse workforce. We encourage applications from people from the widest possible diversity of backgrounds, cultures and experiences.",
+                           "page":  4,
+                           "yPt":  489
+                       },
+                       {
+                           "index":  57,
+                           "text":  "We particularly welcome applications from Black, Asian and Minority Ethnic (BAME) candidates, as they are under-represented within the NIO at this level.",
+                           "page":  4,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  58,
+                           "text":  "The Northern Ireland Office strives to be an inclusive employer and is recognised by its staff and externally as being an employer where Diversity and Inclusion are valued.",
+                           "page":  4,
+                           "yPt":  582
+                       },
+                       {
+                           "index":  59,
+                           "text":  "We hold a Diversity \u0026 Inclusion Charter Mark and are an accredited Disability Confident Leader organisation.",
+                           "page":  4,
+                           "yPt":  625.5
+                       },
+                       {
+                           "index":  60,
+                           "text":  "In March 2018 we won the award for Best Employer for Diversity \u0026 Equality in Northern Ireland (small employer category) in a Gala Award ceremony hosted by Legal-Island, a multi-award-winning workplace compliance company based in Northern Ireland.",
+                           "page":  4,
+                           "yPt":  669.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "We have an active D\u0026I network supporting colleagues through D\u0026I Advocates, championed by our Directors.",
+                           "page":  4,
+                           "yPt":  713.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "We want all our people to feel valued for who they are and we are confident that you will find the NIO a warm, welcoming and inclusive place to work. ",
+                           "page":  5,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "About the role",
+                           "page":  5,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Job Title",
+                           "page":  6,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Deputy Director, 2021 Centenary Programme and Events",
+                           "page":  6,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Location",
+                           "page":  6,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  67,
+                           "text":  "The postholder can be based in Belfast or London.",
+                           "page":  6,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Travel within Northern Ireland and occasional travel between Belfast and London will be required. ",
+                           "page":  6,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Please note the requirements for travel and level of flexibility available as set out in the FAQs section.",
+                           "page":  6,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Salary",
+                           "page":  6,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  71,
+                           "text":  "£73,500 per annum.",
+                           "page":  6,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  72,
+                           "text":  "External candidates should expect their salary upon appointment to be £73,500 per annum.",
+                           "page":  6,
+                           "yPt":  405
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Existing Civil Servants will be appointed in line with the Civil Service pay rules in place on the date of their appointment.",
+                           "page":  6,
+                           "yPt":  432.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Contract Type",
+                           "page":  6,
+                           "yPt":  476.65
+                       },
+                       {
+                           "index":  75,
+                           "text":  "This role is initially being offered on a 12-month fixed term contract with potential for a three to six-month extension.",
+                           "page":  6,
+                           "yPt":  520.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "The Role",
+                           "page":  6,
+                           "yPt":  548.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "As the 2021 Programme and Events Delivery Lead, you will sit within the External Relations and Communications Directorate working across the NIO and with our key centenary partners to deliver the 2021 centenary programme of events. The programme will run for the full length of 2021 and there will be a requirement to undertake programme evaluation in the early months of 2022. ",
+                           "page":  6,
+                           "yPt":  592.15
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Reporting directly to the Director of External Relations and Communications, you will be responsible for delivery and oversight of the overall events programme, events delivery agent and centenary budget working to the Centenary SRO. ",
+                           "page":  6,
+                           "yPt":  619.9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Your role will be closely aligned to the strategic objectives of the NIO and the broader UK Government goals for the sustainability and success of Northern Ireland. This is an exciting opportunity to work in a very important area of the UK Government. You will be joining a small but dedicated team focused on delivery of the 2021 programme and Ministerial ambition for 2021.",
+                           "page":  6,
+                           "yPt":  711
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Key Responsibilities",
+                           "page":  7,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  81,
+                           "text":  "In addition to the 2021 centenary programme, the External Relations and Communications Directorate has a broad range of responsibilities which include the strategic planning and delivery of Ministerial engagements, visit programmes for royal visits and visiting VVIPs, and major public events as well as delivering all the departments proactive and reactive communication activity including across our digital platforms. The business area works closely with a range of senior stakeholders in Whitehall and NI Departments, Royal Households, the Irish Government, local authorities’ businesses, and civil society organisations. The External Relations and Communications Directorate is a busy and varied area of work, requiring outstanding collaboration and partnering skills. ",
+                           "page":  7,
+                           "yPt":  211.9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "As the 2021 Programme and Events Delivery Lead, your main responsibilities will include:",
+                           "page":  7,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Overall responsibility for the delivery and management of the 2021 programme working to the Director level SRO and managing the wider NIO 2021 team; including delivery against the agreed budget and, where appropriate, working to deliver increases in funding;",
+                           "page":  7,
+                           "yPt":  399.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Delivery of all centenary events including the identified signature events which will include a variety of events from conferences, services of reflection to showcasing events;",
+                           "page":  7,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  85,
+                           "text":  "Procurement and management of the nominated agency responsible for events delivery;",
+                           "page":  7,
+                           "yPt":  492
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Engagement with key centenary stakeholder across NI and UKG;",
+                           "page":  7,
+                           "yPt":  540.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Management of the overall team including working collaboratively with the Deputy Director External Relations responsible for policy delivery of 2021;",
+                           "page":  7,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Management and coordination of the cross-Whitehall delivery board for the centenary chaired by NIO Permanent Secretary including working cross-government to ensure that we incorporate wider UK Government objectives into the 2021 programme; and",
+                           "page":  7,
+                           "yPt":  589.9
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Collaborating with the NIO Strategic Communications Lead in relation to the overall communications campaign of 2021 including branding and proactive communications.",
+                           "page":  7,
+                           "yPt":  622.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Person Specification",
+                           "page":  7,
+                           "yPt":  670.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "It is important through your CV and Statement of Suitability that you give evidence and examples of proven experience of each of the selection criteria detailed.",
+                           "page":  8,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  92,
+                           "text":  "The successful candidate will be able to demonstrate:",
+                           "page":  8,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Essential criteria",
+                           "page":  8,
+                           "yPt":  222
+                       },
+                       {
+                           "index":  94,
+                           "text":  "Experience in planning and delivering major events including for government, using project planning and risk management skills including setting the overall strategic direction and approach.",
+                           "page":  8,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Experience of multi-element events programmes which deliver across a set timeline.",
+                           "page":  8,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  96,
+                           "text":  "Experience of managing delivery partners including undertaking the procurement process and the ongoing management of the resulting contract. ",
+                           "page":  8,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Experience of managing  projects or programmes with multi-million pound budgets.",
+                           "page":  8,
+                           "yPt":  360
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Ability to work with senior figures either across government or within the private sector including ministers and CEOs. ",
+                           "page":  8,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Desirable criteria",
+                           "page":  8,
+                           "yPt":  409.15
+                       },
+                       {
+                           "index":  100,
+                           "text":  "A good understanding of the political environment in NI and associated community sensitivities.",
+                           "page":  8,
+                           "yPt":  465.75
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Previous experience of communications and marketing. ",
+                           "page":  8,
+                           "yPt":  499.15
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Benefits of working for the Northern Ireland Office",
+                           "page":  8,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Whatever your role, we take your career and development seriously, and want to enable you to build a really successful career with the Northern Ireland Office and wider Civil Service. It is crucial that our employees have the right skills to develop their careers and meet the challenges ahead, and you’ll benefit from regular performance and development reviews to ensure this development is ongoing. As a Northern Ireland Office employee, you’ll be entitled to a large range of benefits.",
+                           "page":  9,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Equality, Diversity, Inclusion and Wellbeing",
+                           "page":  9,
+                           "yPt":  205.9
+                       },
+                       {
+                           "index":  105,
+                           "text":  "The Civil Service values and supports all its employees.",
+                           "page":  9,
+                           "yPt":  313.15
+                       },
+                       {
+                           "index":  106,
+                           "text":  "We have strong and pro-active staff networks, special leave policies for hospital appointments, reasonable adjustments put in place for those who need them, and diversity talent programmes to help everyone irrespective of background, to achieve their potential. ",
+                           "page":  9,
+                           "yPt":  340.9
+                       },
+                       {
+                           "index":  107,
+                           "text":  "Pension",
+                           "page":  9,
+                           "yPt":  368.65
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Your pension is a valuable part of your total reward package.",
+                           "page":  9,
+                           "yPt":  428.25
+                       },
+                       {
+                           "index":  109,
+                           "text":  "A competitive contributory pension scheme that you can enter as soon as you join where we will make a significant contribution to the cost of your pension; where your contributions come out of your salary before any tax is taken; and where your pension will continue to provide valuable benefits for you and your family if you are too ill to continue to work or die before you retire. Visit www.civilservicepensionscheme.org.uk for more details.",
+                           "page":  9,
+                           "yPt":  456.4
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Generous Annual Leave and Bank Holiday Allowance",
+                           "page":  9,
+                           "yPt":  484.15
+                       },
+                       {
+                           "index":  111,
+                           "text":  "25 days annual leave on entry, increasing on a sliding scale to 30 days after 5 years’ service. This is in addition to 8 public holidays. ",
+                           "page":  9,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  112,
+                           "text":  "This will be complemented by one further day paid privilege entitlement to mark the Queen’s Birthday.",
+                           "page":  9,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Staff Wellbeing ",
+                           "page":  9,
+                           "yPt":  646.9
+                       },
+                       {
+                           "index":  114,
+                           "text":  "Flexible working: There may be access to Flexible Working Schemes allowing you to vary your working day as long as you work your total hours. However, you should note that this is a very busy and demanding post. Long working hours can be expected, particularly at peak times. You will need to be contactable out of office hours.",
+                           "page":  9,
+                           "yPt":  690.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Generous paid maternity and paternity leave which is notably more than the statutory minimum offered by many other employers.",
+                           "page":  9,
+                           "yPt":  718.5
+                       },
+                       {
+                           "index":  116,
+                           "text":  "Childcare benefits (policy for new employees as of 5 April 2018): The government has introduced the Tax-Free Childcare (TFC) scheme. Working parents can open an online childcare account and for every £8 they pay in, the government adds £2, up to a maximum of £2000 a year for each child or £4000 for a disabled child. Parents then use the funds to pay for registered childcare. Existing employees may be able to continue to claim childcare vouchers, so please check how the policy would work for you here.",
+                           "page":  10,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  117,
+                           "text":  "Onsite facilities Opportunity to use onsite facilities including fitness centres and staff canteens (where applicable).",
+                           "page":  10,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Onsite facilities",
+                           "page":  10,
+                           "yPt":  259.5
+                       },
+                       {
+                           "index":  119,
+                           "text":  "Opportunity to use onsite facilities including fitness centres and staff canteens (where applicable).",
+                           "page":  10,
+                           "yPt":  303.4
+                       },
+                       {
+                           "index":  120,
+                           "text":  "Season Ticket and Bicycle Loan",
+                           "page":  10,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  "Interest-free loans allowing you to spread the cost of an annual travel season ticket or a new bicycle.",
+                           "page":  10,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Sick Pay",
+                           "page":  10,
+                           "yPt":  402.75
+                       },
+                       {
+                           "index":  123,
+                           "text":  "Occupational sick pay.",
+                           "page":  10,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  124,
+                           "text":  "The Recruitment Process",
+                           "page":  10,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Application",
+                           "page":  11,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  126,
+                           "text":  "Please ensure you apply by no later than 23:55 on 16 December 2020.",
+                           "page":  11,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  127,
+                           "text":  "To apply online for this post, you will need to visit https://jobs.jobvite.com/mojscscareers, to upload your CV and supporting statement. ",
+                           "page":  11,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  128,
+                           "text":  "Document details:",
+                           "page":  11,
+                           "yPt":  239.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "A CV setting out your career history, with key responsibilities and achievements. Please ensure you have provided reasons for any gaps within the last two years.",
+                           "page":  11,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "A Statement of Suitability (no longer than two pages) explaining how you consider your personal skills, qualities and experience provide evidence of your suitability for the role, with particular reference to the criteria in the person specification.",
+                           "page":  11,
+                           "yPt":  310.9
+                       },
+                       {
+                           "index":  131,
+                           "text":  "As part of the application process you will be required to complete your diversity information. All monitoring data will be treated in the strictest confidence and will not be provided to the selection panel. We capture this information to monitor our internal vacancy filling processes with a view to ensuring that we continue to build a talented workforce with diverse perspectives and backgrounds. ",
+                           "page":  11,
+                           "yPt":  354.75
+                       },
+                       {
+                           "index":  132,
+                           "text":  "In addition to diversity information, you will be asked whether you wish to apply for the role as part of the Guaranteed Interview Scheme. For more information about the scheme, please see the FAQs section. ",
+                           "page":  11,
+                           "yPt":  414
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Please submit and complete all of the documents listed so that the panel will have all the required information on which to assess your application against the criteria in the person specification. Please note failure to submit a CV and Statement of Suitability will result in your application not being considered for this role.",
+                           "page":  11,
+                           "yPt":  505.5
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Should you encounter any issues with your application please get in touch with SCS Recruitment via: scsrecruitment@justice.gov.uk. ",
+                           "page":  11,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  135,
+                           "text":  "Selection Process",
+                           "page":  11,
+                           "yPt":  640.5
+                       },
+                       {
+                           "index":  136,
+                           "text":  "Applications will be reviewed by the panel. The panel members will be:",
+                           "page":  11,
+                           "yPt":  696.4
+                       },
+                       {
+                           "index":  137,
+                           "text":  "Andy Pike, Director of Communications; ",
+                           "page":  11,
+                           "yPt":  729.4
+                       },
+                       {
+                           "index":  138,
+                           "text":  "Clare Sloan, Deputy Director External Relations; and",
+                           "page":  11,
+                           "yPt":  757.5
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Third panel to be confirmed",
+                           "page":  12,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Shortlist",
+                           "page":  12,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "You will receive an acknowledgment of your application through the online process.",
+                           "page":  12,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  142,
+                           "text":  "The panel will then assess your application to select those demonstrating the best fit with the role by considering the evidence you have provided against the criteria set out in the \u0027Person Specification\u0027 section. Failure to address any or all of these may affect your application.",
+                           "page":  12,
+                           "yPt":  199.15
+                       },
+                       {
+                           "index":  143,
+                           "text":  "The timeline later in this pack indicates the date by which decisions are expected to be made, and shortlisted candidates will be advised of the outcome as soon as possible thereafter.",
+                           "page":  12,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Assessment",
+                           "page":  12,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  145,
+                           "text":  "If you are shortlisted, you may be invited to undertake a short technical assessment prior to your interview. This assessment will not result in a pass or fail decision. Rather, it is designed to support the panel’s decision making and highlight areas for the panel to explore further at interview.",
+                           "page":  12,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  146,
+                           "text":  "You may also have the opportunity to speak to Andy Pike prior to the final interview to learn more about the role and the organisation. Please note this is not part of the formal assessment process.",
+                           "page":  12,
+                           "yPt":  407.25
+                       },
+                       {
+                           "index":  147,
+                           "text":  "You will be asked to attend a panel interview in order to have a more in-depth discussion of your previous experience and professional competence in relation to the criteria set out in the Person Specification.",
+                           "page":  12,
+                           "yPt":  482.65
+                       },
+                       {
+                           "index":  148,
+                           "text":  "Full details of the assessment process will be made available to shortlisted candidates.",
+                           "page":  12,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Offer",
+                           "page":  12,
+                           "yPt":  601.9
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Regardless of the outcome, we will notify all candidates as soon as possible after the final interview.",
+                           "page":  12,
+                           "yPt":  641.65
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Expected Timeline",
+                           "page":  12,
+                           "yPt":  675
+                       },
+                       {
+                           "index":  152,
+                           "text":  "We will try and offer as much flexibility as we can, but it may not be possible to offer alternative dates for assessments or interviews. You are therefore asked to note the below timetable, exercising flexibility through the recruitment and selection process, in order to meet the dates given. Please note that these dates may be subject to change.",
+                           "page":  13,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  153,
+                           "text":  "The anticipated timetable is as follows:",
+                           "page":  13,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  154,
+                           "text":  "Advert Closing Date",
+                           "page":  13,
+                           "yPt":  217.15
+                       },
+                       {
+                           "index":  155,
+                           "text":  "23:55 on Wednesday, 16 December 2020",
+                           "page":  13,
+                           "yPt":  245.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "Shortlist Meeting",
+                           "page":  13,
+                           "yPt":  273
+                       },
+                       {
+                           "index":  157,
+                           "text":  "Week commencing 21 December 2020.",
+                           "page":  13,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  158,
+                           "text":  "Interviews",
+                           "page":  13,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  159,
+                           "text":  "Week commencing 4 January 2021.",
+                           "page":  13,
+                           "yPt":  356.65
+                       },
+                       {
+                           "index":  160,
+                           "text":  "FAQs",
+                           "page":  13,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  161,
+                           "text":  "Can I apply if I am not currently a civil servant?",
+                           "page":  14,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  162,
+                           "text":  "Yes. This role is open to suitably qualified people in the external market and to existing civil servants and those in accredited Non-Departmental Bodies.",
+                           "page":  14,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  163,
+                           "text":  "Is this role suitable for part-time working?",
+                           "page":  14,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  164,
+                           "text":  "This role is available for full-time or flexible working arrangements (including job share partnerships). If you wish to discuss your needs in more detail please get in touch with the named point of contact in this pack.",
+                           "page":  14,
+                           "yPt":  249.75
+                       },
+                       {
+                           "index":  165,
+                           "text":  "Will the role involve travel?",
+                           "page":  14,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  166,
+                           "text":  "Travel within Northern Ireland and occasional travel between Belfast and London will be required. ",
+                           "page":  14,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  167,
+                           "text":  "Where will the role be based?",
+                           "page":  14,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  168,
+                           "text":  "The postholder can be based in Belfast or London. Please note that currently the department is mainly working virtually.",
+                           "page":  14,
+                           "yPt":  408.75
+                       },
+                       {
+                           "index":  169,
+                           "text":  "Unfortunately, relocation costs will not be reimbursed.",
+                           "page":  14,
+                           "yPt":  436.9
+                       },
+                       {
+                           "index":  170,
+                           "text":  "Can I claim back any expenses incurred during the recruitment process?",
+                           "page":  14,
+                           "yPt":  480.4
+                       },
+                       {
+                           "index":  171,
+                           "text":  "No. Unfortunately we will not be able to reimburse you, except in exceptional circumstances and only when agreed in advance.",
+                           "page":  14,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  172,
+                           "text":  "What nationality do I need to hold in order to apply?",
+                           "page":  14,
+                           "yPt":  536.25
+                       },
+                       {
+                           "index":  173,
+                           "text":  "To be eligible for employment to this role you must be a national from the following countries:",
+                           "page":  14,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  174,
+                           "text":  "The United Kingdom",
+                           "page":  14,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  175,
+                           "text":  "The Republic of Ireland",
+                           "page":  14,
+                           "yPt":  651.75
+                       },
+                       {
+                           "index":  176,
+                           "text":  "The Commonwealth*",
+                           "page":  14,
+                           "yPt":  668.25
+                       },
+                       {
+                           "index":  177,
+                           "text":  "A European Economic Area (EEA) Member State",
+                           "page":  14,
+                           "yPt":  684.75
+                       },
+                       {
+                           "index":  178,
+                           "text":  "Switzerland",
+                           "page":  14,
+                           "yPt":  701.65
+                       },
+                       {
+                           "index":  179,
+                           "text":  "Turkey",
+                           "page":  14,
+                           "yPt":  718.15
+                       },
+                       {
+                           "index":  180,
+                           "text":  "Certain family members of EEA, Switzerland and Turkish nationals are also eligible to apply regardless of their nationality.",
+                           "page":  14,
+                           "yPt":  735
+                       },
+                       {
+                           "index":  181,
+                           "text":  "(*Commonwealth citizens not yet in the UK, who have no right of abode in the UK and who do not have leave to enter the UK are ineligible to apply.)",
+                           "page":  15,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  182,
+                           "text":  "For further information on whether you are eligible to apply, please visit Gov.UK.",
+                           "page":  15,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  183,
+                           "text":  "Reserved for UK Nationals",
+                           "page":  15,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  184,
+                           "text":  "Certain posts, notably those concerned with security and intelligence, might be reserved for British citizens, but this will not normally prevent access to a wide range of developmental opportunities within the Civil Service.",
+                           "page":  15,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "This is not a reserved post.",
+                           "page":  15,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Is security clearance required?",
+                           "page":  15,
+                           "yPt":  311.25
+                       },
+                       {
+                           "index":  187,
+                           "text":  "Yes. If successful you must hold, or be willing to obtain, security clearance to SC level. More information about the vetting process can be found here.",
+                           "page":  15,
+                           "yPt":  339.4
+                       },
+                       {
+                           "index":  188,
+                           "text":  "What reasonable adjustments can be made if I have a disability?",
+                           "page":  15,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  189,
+                           "text":  "We are committed to making reasonable adjustments in order to support disabled job applicants and ensure that you are not disadvantaged in the recruitment and assessment process. ",
+                           "page":  15,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  190,
+                           "text":  "If you feel that you may need a reasonable adjustment to be made, or you would like to discuss your requirements in more detail, please contact scsrecruitment@justice.gov.uk in the first instance.",
+                           "page":  15,
+                           "yPt":  438.75
+                       },
+                       {
+                           "index":  191,
+                           "text":  "Do you offer a Guaranteed Interview Scheme for Disabled Persons?",
+                           "page":  15,
+                           "yPt":  498.4
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Disabled applicants who meet the minimum selection criteria in the job specification are guaranteed an interview. Selection will be on merit. If you wish to claim a guaranteed interview under the Disability Commitment, you should complete the relevant section of the online application. It is not necessary to state the nature of your disability.",
+                           "page":  15,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  193,
+                           "text":  "Will this role be overseen by the Civil Service Commission?",
+                           "page":  15,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  194,
+                           "text":  "No. However, the recruitment process will still be governed by the Civil Service Commission\u0027s Recruitment Principles.",
+                           "page":  15,
+                           "yPt":  661.5
+                       },
+                       {
+                           "index":  195,
+                           "text":  "More detailed information can be found on the Civil Service Commission website.",
+                           "page":  15,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  196,
+                           "text":  "What do I do if I want to make a complaint?",
+                           "page":  15,
+                           "yPt":  732.75
+                       },
+                       {
+                           "index":  197,
+                           "text":  "The law requires that selection for appointment to the Civil Service is on merit on the basis of fair and open competition as outlined in the Civil Service Commission\u0027s Recruitment Principles.",
+                           "page":  16,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  198,
+                           "text":  "If you feel your application has not been treated in accordance with the Recruitment Principles, and you wish to make a complaint, you should contact scsrecruitment@justice.gov.uk in the first instance.",
+                           "page":  16,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  199,
+                           "text":  "If you are not satisfied with the response you receive from the Department, you can contact the Civil Service Commission. ",
+                           "page":  16,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  200,
+                           "text":  "What should I do if I think that I have a conflict of interest?",
+                           "page":  16,
+                           "yPt":  255.75
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Candidates must note the requirement to declare any interests that might cause questions to be raised about their approach to the business of the Department.",
+                           "page":  16,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  202,
+                           "text":  "If you believe that you may have a conflict of interest please contact SCS Recruitment on scsrecruitment@justice.gov.uk before submitting your application.",
+                           "page":  16,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  203,
+                           "text":  "Data Sharing",
+                           "page":  16,
+                           "yPt":  370.9
+                       },
+                       {
+                           "index":  204,
+                           "text":  "We will ensure that we will treat all personal information in accordance with data protection legislation, including the General Data Protection Regulation and Data Protection Act 2018.",
+                           "page":  17,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  205,
+                           "text":  "Data Sharing",
+                           "page":  17,
+                           "yPt":  178.15
+                       },
+                       {
+                           "index":  206,
+                           "text":  "To process your application your personal data will be shared with the Ministry of Justice SCS Recruitment Team, campaign Panel Members and anyone else necessary as part of the recruitment process.",
+                           "page":  17,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  207,
+                           "text":  "The legal basis for processing your personal data is:",
+                           "page":  17,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  208,
+                           "text":  "Processing is necessary for the performance of a task carried out in the public interest. Personal data are processed in the public interest because understanding civil servant experiences and feelings about working in the civil service can inform decision taken to improve these experiences, and ultimately organisation performance. ",
+                           "page":  17,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  209,
+                           "text":  "Sensitive personal data is personal data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs, or trade union membership, and the processing of genetic data, biometric data for the purpose of uniquely identifying a natural person, data concerning health or data concerning a natural person\u0027s sex life or sexual orientation.",
+                           "page":  17,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  210,
+                           "text":  "The legal basis for processing your sensitive personal data is:",
+                           "page":  17,
+                           "yPt":  428.65
+                       },
+                       {
+                           "index":  211,
+                           "text":  "Processing is necessary for reasons of substantial public interest for the exercise of a function of the Crown, a Minister of the Crown, or a government department: it is important to know if groups of staff with specific demographic characteristics have a better or worse experience of working for the Civil Service, so that appropriate action can be taken to level this experience;",
+                           "page":  17,
+                           "yPt":  504
+                       },
+                       {
+                           "index":  212,
+                           "text":  "Processing is of a specific category of personal data and it is necessary for the purposes of identifying or keeping under review the existence or absence of equality of opportunity or treatment between groups of people with a view to enabling such equality to be promoted or maintained.",
+                           "page":  17,
+                           "yPt":  532.15
+                       },
+                       {
+                           "index":  213,
+                           "text":  "Please note if you are successful in your application your sensitive personal data will be used as part of the on-boarding process to build your employee record.",
+                           "page":  17,
+                           "yPt":  623.25
+                       },
+                       {
+                           "index":  214,
+                           "text":  "For further information please see the GDPR Privacy Notice.",
+                           "page":  17,
+                           "yPt":  698.65
+                       },
+                       {
+                           "index":  215,
+                           "text":  "Contact us",
+                           "page":  17,
+                           "yPt":  742.5
+                       },
+                       {
+                           "index":  216,
+                           "text":  "Should candidates like to discuss the role in more detail before submitting an application, please contact SCS Recruitment on scsrecruitment@justice.gov.uk. ",
+                           "page":  18,
+                           "yPt":  108.75
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  178.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

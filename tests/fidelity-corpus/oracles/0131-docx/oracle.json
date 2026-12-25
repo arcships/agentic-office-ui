@@ -1,0 +1,279 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0131-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:10:22Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0131-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0131-docx.docx",
+                   "sha256":  "5e74f0038d18524e11eae3cbeec195ef92b84951ecf6ee8e76886275e2d03ba3",
+                   "bytes":  1488225
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  39,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  120.5,
+                         "bottomMarginPt":  78,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "REHEATING FOOD POLICY",
+                           "page":  1,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  147.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Good providers promote children’s health by taking a range of positive actions to encourage healthy eating. ",
+                           "page":  1,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  191.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "REHEATING AND CHECKING CARE CATERING FOOD ",
+                           "page":  1,
+                           "yPt":  205.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "The setting uses reference and guidance from relevant support agencies e.g. The School Food Trust and The Caroline Walker Trust when considering the nutritional content and portion control of meals, snacks and drinks.",
+                           "page":  1,
+                           "yPt":  235.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  279.4
+                       },
+                       {
+                           "index":  9,
+                           "text":  "When joining the setting, information is obtained about any special dietary requirements, preferences and food allergies that a child has, and any special health requirements that need adhering to. (3.47) This is obtained via the parents/carers completing in registration documentation upon starting at the setting. ",
+                           "page":  1,
+                           "yPt":  294
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Discussions and risk assessments where applicable are carried out with parents/carers ",
+                           "page":  1,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Documentation is completed as appropriate e.g. allergy chart, risk assessment and visual aids for the staff working with the children are completed (3.47)",
+                           "page":  1,
+                           "yPt":  382.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Food allergy and health information is shared with staff through registration documentation and discussions to enable substitute meals to be provided to the setting for the child.",
+                           "page":  1,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Fresh drinking water is available and accessible at all times (3.47)",
+                           "page":  1,
+                           "yPt":  457.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "There are suitable areas for hygienic preparation of food for children, which are suitably equipped to prepare hygienic and nutritional meals delivered to the nursery site from Care Catering.  (3.48)",
+                           "page":  1,
+                           "yPt":  472.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "There are food thermometers to be used to check the food temperature, of which are cleaned with probe wipes after each use to prevent mixing the different food items to protect children with dietary requirements and/or an allergy/intolerance. This is in compliance with the Food Standards Agency, where it states that ‘Effective cleaning gets rid of bacteria on hands, equipment and surfaces. So it helps to stop harmful bacteria from spreading onto food.’ HACCP goes onto identify that ways to ensure this is ‘Clean and disinfect food areas and equipment between different tasks.’ ",
+                           "page":  1,
+                           "yPt":  517.5
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Lunch time meals of which are delivered to the setting, are stored appropriately and according to the current guidance from the food standards agency.",
+                           "page":  1,
+                           "yPt":  635.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "The providers ensure that all staff responsible for preparing and handling food are competent to do so by ensuring that all staff involved in preparing and handling food receive training in food hygiene. (3.48)",
+                           "page":  1,
+                           "yPt":  665.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "The providers ensure that all staff are aware of the reheating and cooling of children’s meals procedure to ensure that the children are receiving meals at a safe temperature. ",
+                           "page":  1,
+                           "yPt":  709.9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Care catering meals should be temperature tested upon arrival to the setting, ensuring that this reading is at or above 63(C and recording the time of the delivery and temperature test. If this temperature is not reached, the member of staff deployed on ‘serve lunch’ is to inform the office to contact the Care Catering Company. The meals can be provided to the children providing that it is within 2 hours of the preparation time stated on the documentation delivered with the meals. For example, if Care catering record the temperature of the meal items at 10:00am , then the children are to be served the meals before 12:00noon.",
+                           "page":  2,
+                           "yPt":  120.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Care catering meals temperature requires further testing prior to serving for the children, this reading should be at 45(C or below. All recordings MUST be completed on the documentation provided from the Care Catering company. ",
+                           "page":  2,
+                           "yPt":  238.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "The providers are aware of their responsibilities within the statutory framework for the Early Years Foundation Stage to notify Ofsted of any food poisoning affecting two or more children looked after on the premises. The providers are aware that should they fail to comply with this requirement, without reasonable excuse, they are committing an offence. (3.49)",
+                           "page":  2,
+                           "yPt":  284.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  358.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "REHEATING CARE CATERING SUBSTITUTE MEALS ",
+                           "page":  2,
+                           "yPt":  372.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  387.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "At the setting, the providers are aware of the children’s dietary requirements like an intolerance or allergy. This information is shared with the Care Catering company in order for them to provide a substitution meal. These need to be heated to 75(C or above and cooled to 45(C or below before serving to the children.",
+                           "page":  2,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  27,
+                           "text":  "REHEATING CHILDREN’S OWN LUNCHES ",
+                           "page":  2,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  492
+                       },
+                       {
+                           "index":  29,
+                           "text":  "At the setting, the providers recognise that children have different preferences and dietary routines and or requirements. For this reason, the parents are able to provide the children with their own lunches prepared at home, which can be packed lunches or cooked meals cooked prior to bringing them in. The cooked lunches that the parents provide will need to be warmed to 75°C or above and cooled to 45°C or below before serving to the children. ",
+                           "page":  2,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  579.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "All packed lunches provided by the parents in their commercial packaged form will require heating by following the instructions on the packaging. ",
+                           "page":  2,
+                           "yPt":  594.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  623.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "All heated temperatures and cooled down temperatures of each meal reheated on the nursery premises is recorded. ",
+                           "page":  2,
+                           "yPt":  638.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  667.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  682.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Hazard Analysis and Critical Control Point (HACCP) Food Standards Agency: ",
+                           "page":  2,
+                           "yPt":  696.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "https://www.food.gov.uk/business-industry/food-hygiene (accessed 15.05.2017)",
+                           "page":  2,
+                           "yPt":  708
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Statutory Framework for the Early Years Foundation Stage 3.47, 3.48, 3.49",
+                           "page":  2,
+                           "yPt":  718.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  729.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

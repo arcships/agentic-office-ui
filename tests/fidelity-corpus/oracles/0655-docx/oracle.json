@@ -1,0 +1,315 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0655-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:05Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0655-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0655-docx.docx",
+                   "sha256":  "7a253cdd1352386bd846c25f5f4af224f36f613ff8feb4cb730ae446ef1b6a4d",
+                   "bytes":  25963
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  45,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Childcare and support for children, young people and families ",
+                           "page":  1,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Last updated 7 July 2020",
+                           "page":  1,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "This section relates to childcare and support available as schools and Early Learning and Childcare (ELC) settings reopen.",
+                           "page":  1,
+                           "yPt":  136.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "What will Early Learning and Childcare (ELC) be like?",
+                           "page":  1,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Will my child have the same teacher as last year?",
+                           "page":  1,
+                           "yPt":  202.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "What support is being offered for children with additional support needs? Will support plans be updated to take blended learning into account?",
+                           "page":  1,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  7,
+                           "text":  "What about children who have Child\u0027s Plans and are receiving child protection support having access to services previously provided in school? How will health professionals see children given physical distancing?",
+                           "page":  1,
+                           "yPt":  259.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "What happens if children/young people don\u0027t engage or struggle with the blended model? Is there any potential for pupils being held back a year?",
+                           "page":  1,
+                           "yPt":  308.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "How will the school day balance out academic and social aspects? Children and young people have missed the social interactions with their friends/opportunities to work with classmates on projects.",
+                           "page":  1,
+                           "yPt":  344.25
+                       },
+                       {
+                           "index":  10,
+                           "text":  "My child is worrying about going back to school - how can I help them?",
+                           "page":  1,
+                           "yPt":  393.75
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Do children have to go back in August? If one parent is at home can they choose to keep them off?",
+                           "page":  1,
+                           "yPt":  415.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "My child should be starting school in August but I\u0027d prefer they didn\u0027t - can I defer and keep them in Early Learning and Childcare centre?",
+                           "page":  1,
+                           "yPt":  451.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "How will parents who have paid deposits or full amounts for lunches/milk/ school trips, which have not materialised over Term 3, be reimbursed/credited?",
+                           "page":  1,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Back to top",
+                           "page":  1,
+                           "yPt":  544.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "What will Early Learning and Childcare (ELC) be like?",
+                           "page":  1,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Our Early Learning and Childcare (ELC) settings are acting on Scottish Government advice and putting in appropriate arrangements to support children. Parents/carers will be contacted by staff with more information when it is available. As a result of the epidemic the Scottish Government advised on 30 March 2020 that councils no longer have a duty to provide 1140 funded hours from August 2020. The national commitment to provide these funded hours remains in place, however full implementation of this is delayed at present.",
+                           "page":  1,
+                           "yPt":  591.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u000b",
+                           "page":  1,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\f",
+                           "page":  1,
+                           "yPt":  727.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Has there been any consideration of the impact of these approaches on children and young people?",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Across our schools there will be an overall focus on wellbeing and children, and we will monitor young people\u0027s responses. There is guidance and support for staff on how to explain some of the measures. Educational Psychologists and Children’s Services will also work closely with schools to support best practice to maintain wellbeing and resilience.",
+                           "page":  2,
+                           "yPt":  107.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Back to top",
+                           "page":  2,
+                           "yPt":  184.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Will my child have the same teacher as last year?",
+                           "page":  2,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Each school will make its own arrangements about staffing.",
+                           "page":  2,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "What support is being offered for children with additional support needs? Will support plans be updated to take blended learning into account?",
+                           "page":  2,
+                           "yPt":  258
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Some children, including children with additional support needs, may require more support to return to school or ELC settings, or may require additional support if they have a high level of vulnerability. In these circumstances, the child\u0027s school will be in touch with parents/carers direct to discuss how best to support their return to school. The ASL Service and Psychological Services will work with schools to plan support for children with more complex needs, involving third-sector partners as required. Parents will be included in the planning process for their child and will be consulted at each stage of the plan.",
+                           "page":  2,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Enquire has a useful web page on what all the changes caused by Coronavirus mean for children with additional support needs.",
+                           "page":  2,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Back to top",
+                           "page":  2,
+                           "yPt":  447.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "What about children who have Child\u0027s Plans and are receiving child protection support having access to services previously provided in school? How will health professionals see children given physical distancing?",
+                           "page":  2,
+                           "yPt":  473.25
+                       },
+                       {
+                           "index":  30,
+                           "text":  "All Child and Young People\u0027s Plans are regularly reviewed to make sure the most appropriate supports are in place at this time.",
+                           "page":  2,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  31,
+                           "text":  "What happens if children/young people don\u0027t engage or struggle with the blended model? Is there any potential for pupils being held back a year?",
+                           "page":  2,
+                           "yPt":  562.15
+                       },
+                       {
+                           "index":  32,
+                           "text":  "We recognise that all children and young people will require to reconnect with school, and so the curriculum will be adapted. A focus group of children, young people and teaching staff is being formed to continue to develop blended learning approaches, within the contingency plan, to fit the learning needs of all children and young people. We do not intend to take forward repeat years unless there are exceptional individual circumstances not pertinent to all children affected by school closures.",
+                           "page":  2,
+                           "yPt":  597.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Back to top",
+                           "page":  2,
+                           "yPt":  702.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "How will the school day balance out academic and social aspects? Children and young people have missed the social interactions with their friends/opportunities to work with classmates on projects.",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Pupils will work in classrooms alongside their peers and learning and social experiences will be planned by teachers and school staff in line with relevant guidance.",
+                           "page":  3,
+                           "yPt":  121.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "My child is worrying about going back to school - how can I help them?",
+                           "page":  3,
+                           "yPt":  174.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "It\u0027s understandable that your child may be worried about going back to school after spending so much time with you at home. This is normal, and the school will be expecting it. If your child is feeling worried or if you have any concerns about how they will feel going back, you should discuss this with their teachers who will be able to provide further advice and support. ",
+                           "page":  3,
+                           "yPt":  196.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Back to top",
+                           "page":  3,
+                           "yPt":  273.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Do children have to go back in August? If one parent is at home can they choose to keep them off?",
+                           "page":  3,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  40,
+                           "text":  "It is important that children return to school if they can do so safely. If you have any concerns about your child going back, you should contact their teacher or headteacher to discuss this. If they need to stay at home, they should continue with learning at home based on the advice from their teachers.",
+                           "page":  3,
+                           "yPt":  334.9
+                       },
+                       {
+                           "index":  41,
+                           "text":  "My child should be starting school in August but I\u0027d prefer they didn\u0027t - can I defer and keep them in Early Learning and Childcare centre?",
+                           "page":  3,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Schools will be doing everything they can to support children when they come back to school, no matter what year they\u0027re in. We will be working hard to make sure that children have a positive transition, so that they\u0027re ready to start school. However, if you\u0027re considering keeping your child in ELC for an extra year, please get in touch with our Schools team. Deferrals can only be considered for exceptional individual circumstances.",
+                           "page":  3,
+                           "yPt":  437.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "How will parents who have paid deposits or full amounts for lunches/milk/ school trips for Term 3 be reimbursed/credited?",
+                           "page":  3,
+                           "yPt":  532.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "We have initially focused on refunding school trips and dealing with insurance claims. Schools have a process to do this. We are only refunding meals for leavers as the balance will be carried into next year for pupils remaining at school.",
+                           "page":  3,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Back to top",
+                           "page":  3,
+                           "yPt":  617.65
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

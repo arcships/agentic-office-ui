@@ -1,0 +1,441 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0210-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:11:11Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0210-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0210-docx.docx",
+                   "sha256":  "4f5dcb1735f6363e66471061c672d6ec12944096de9fec0596f7392a2d3fe1c7",
+                   "bytes":  31573
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  66,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2017/39",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to attacks on firefighters within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "1) How many firefighters, or fire service personnel or staff, were assaulted, verbally abused or threatened in 2015, 2016 and 2017 so far?",
+                           "page":  1,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  189
+                       },
+                       {
+                           "index":  9,
+                           "text":  "A) Please break this down by where the assault or abuse took place (by districts where possible).",
+                           "page":  1,
+                           "yPt":  201.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  226.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  "B) Please break this down by month and year (e.g. January 2015, February 2016, March 2017).",
+                           "page":  1,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  252
+                       },
+                       {
+                           "index":  13,
+                           "text":  "C) Please provide a brief description of the nature of each case of assault or abuse (e.g. GBH/or whether it was racial).",
+                           "page":  1,
+                           "yPt":  264.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "2) How many of these cases led to injury?",
+                           "page":  1,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  315.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "A) Please break this down by year and include a brief description of the injury.",
+                           "page":  1,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  340.9
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  353.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  366
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  378.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "1) How many firefighters, or fire service personnel or staff, were assaulted, verbally abused or threatened in 2015, 2016 and 2017 so far?",
+                           "page":  1,
+                           "yPt":  392.25
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "2015 – 12",
+                           "page":  1,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "2016 – 5",
+                           "page":  1,
+                           "yPt":  442.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "2017 – 2",
+                           "page":  1,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  28,
+                           "text":  "A) Please break this down by where the assault or abuse took place (by districts where possible).",
+                           "page":  1,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  505.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "2015 – 5 incidents in Grimsby, 6 incidents in Hull, 1 incident in Kirton in Lindsey",
+                           "page":  1,
+                           "yPt":  518.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "2016 – 1 incident in Hull, 2 incidents in Grimsby, 1 Incident in Beverley \u0026 1 incident in Cleethorpes",
+                           "page":  1,
+                           "yPt":  531.4
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  556.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "B) Please break this down by month and year (e.g. January 2015, February 2016, and March 2017).",
+                           "page":  1,
+                           "yPt":  569.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  594.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "January 2015 x 1",
+                           "page":  1,
+                           "yPt":  607.15
+                       },
+                       {
+                           "index":  36,
+                           "text":  "March 2015 x 1",
+                           "page":  1,
+                           "yPt":  619.9
+                       },
+                       {
+                           "index":  37,
+                           "text":  "April 2015 x 2",
+                           "page":  1,
+                           "yPt":  632.25
+                       },
+                       {
+                           "index":  38,
+                           "text":  "August 2015 x 1",
+                           "page":  1,
+                           "yPt":  645
+                       },
+                       {
+                           "index":  39,
+                           "text":  "September 2015 x 1",
+                           "page":  1,
+                           "yPt":  657.75
+                       },
+                       {
+                           "index":  40,
+                           "text":  "October 2015 x 1",
+                           "page":  1,
+                           "yPt":  670.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "November 2015 x 2",
+                           "page":  1,
+                           "yPt":  682.9
+                       },
+                       {
+                           "index":  42,
+                           "text":  "December 2015 x 3",
+                           "page":  1,
+                           "yPt":  695.65
+                       },
+                       {
+                           "index":  43,
+                           "text":  "March 2016 x 1",
+                           "page":  1,
+                           "yPt":  708.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "July 2016 x 1",
+                           "page":  1,
+                           "yPt":  721.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "August 2016 x 1",
+                           "page":  1,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "November 2016 x 2",
+                           "page":  1,
+                           "yPt":  746.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "April 2017 x 1",
+                           "page":  1,
+                           "yPt":  759
+                       },
+                       {
+                           "index":  48,
+                           "text":  "May 2017 x 1",
+                           "page":  1,
+                           "yPt":  771.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  784.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  796.9
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  809.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "C) Please provide a brief description of the nature of each case of assault or abuse (e.g. GBH/or whether it was racial).",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  97.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "We have not had any actual GBH or racial incident reported, they are generally threatening violence, verbal abuse or throwing objects at appliances and or personnel.",
+                           "page":  2,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  135.4
+                       },
+                       {
+                           "index":  56,
+                           "text":  "2) How many of these cases led to injury?",
+                           "page":  2,
+                           "yPt":  147.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "One",
+                           "page":  2,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  186
+                       },
+                       {
+                           "index":  60,
+                           "text":  "A) Please break this down by year and include a brief description of the injury.",
+                           "page":  2,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  211.15
+                       },
+                       {
+                           "index":  62,
+                           "text":  "August 2015 – FF sustained injury to hand as a result of an aggressive male trying to enter an ambulance and opening the sliding door onto her hand.",
+                           "page":  2,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  249
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  261.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  2,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  350.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

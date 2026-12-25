@@ -171,7 +171,14 @@ export function mapVisibleUnitsToParagraphChildren(
       childIndex < children.length
     ) {
       const currentChild = children[childIndex];
-      if (!unitMatchesChild(unit, currentChild)) {
+      // A tab merged into the next text child ("\tHeading") still anchors that
+      // child; only a tab the model dropped entirely (numbering indents) is
+      // skipped.
+      const tabLeadsChild =
+        currentChild.type === "text" &&
+        !currentChild.noteReference &&
+        currentChild.text.startsWith("\t");
+      if (!unitMatchesChild(unit, currentChild) && !tabLeadsChild) {
         continue;
       }
     }

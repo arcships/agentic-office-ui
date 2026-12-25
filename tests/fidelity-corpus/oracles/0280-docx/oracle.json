@@ -1,0 +1,183 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0280-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:29Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0280-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0280-docx.docx",
+                   "sha256":  "ab160148a6ba1c97481a89cf174ad5962acfc590feca3f5b3396b1e7c2fd44bc",
+                   "bytes":  13172
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  23,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to   within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  99
+                       },
+                       {
+                           "index":  3,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  112.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  125.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "1. How many assaults have there been on individual firefighters for the years 2015/16 ; 2016/17; 2017/18 and 2018/19 to date?",
+                           "page":  1,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "2. How many attacks have there been on fire crews for the years as above regardless of whether individuals were physically injured or assaulted?",
+                           "page":  1,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "3. How many firefighters hours were lost to the service as a result of these assaults/attacks over the years as above, and ; 4. What is the quantification of financial loss to your service as a result of these assaults/attacks on your firefighters  or How much has this cost you over these periods ?",
+                           "page":  1,
+                           "yPt":  192.75
+                       },
+                       {
+                           "index":  8,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "The response is:   ",
+                           "page":  1,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  11,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Year\tAssaulted          Total Attacks",
+                           "page":  1,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "2015\t3\t             12",
+                           "page":  1,
+                           "yPt":  300.4
+                       },
+                       {
+                           "index":  14,
+                           "text":  "2016\t2\t             5",
+                           "page":  1,
+                           "yPt":  313.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "2017\t0\t            12",
+                           "page":  1,
+                           "yPt":  327
+                       },
+                       {
+                           "index":  16,
+                           "text":  "2018\t3\t            15",
+                           "page":  1,
+                           "yPt":  340.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "2019\t1\t            6",
+                           "page":  1,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  18,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "In response to questions 3 \u0026 4 we don\u0027t calculate the cost of individual incidents or hours lost.",
+                           "page":  1,
+                           "yPt":  381
+                       },
+                       {
+                           "index":  20,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  22,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  488.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

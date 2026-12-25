@@ -1,0 +1,105 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0732-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:29:06Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0732-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0732-docx.docx",
+                   "sha256":  "ae3dd9b0b666aa4a29b9a9203704f5a11ba6adaf8ccc7230188b30310f617a99",
+                   "bytes":  14797
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  10,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Vacancy for Chair of Newport City Council’s Fairness Commission",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Fairness Commissions are independent bodies set up by councils to advise them on the best use of resources and powers to achieve the fairest outcomes for local people.",
+                           "page":  1,
+                           "yPt":  91.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "The Newport Fairness Commission met for the first time in November 2012, becoming the first of its kind in Wales. Its role is to keep issues concerning fairness on the public agenda and to monitor and advise on how these issues are considered in the council’s decisions and policies.",
+                           "page":  1,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "The Commission is now looking for an experienced Chair to head the Commission and take our work forward. This role is unpaid and it is non-political and so does not depend on any particular political affiliation or political party membership. If you want to apply for this role then please send a one-page letter expressing your interest explaining what you can offer to the Commission, plus a full CV, by 5.00pm the 17th August 2018, to wayne.tucker@newport.gov.uk. ",
+                           "page":  1,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "More details about our work can be found on: ",
+                           "page":  1,
+                           "yPt":  234.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "http://www.newport.gov.uk/fairnessCommission/en/Homepage.aspx",
+                           "page":  1,
+                           "yPt":  254.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "We anticipate that interviews will take place sometime in late August for the appointment to commence as soon as possible thereafter. If you do not hear from us by the 28th August then you can assume that we have not called you for interview. ",
+                           "page":  1,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  317.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  337.15
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  357
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

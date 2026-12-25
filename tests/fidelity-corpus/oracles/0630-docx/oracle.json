@@ -1,0 +1,549 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0630-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:12Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0630-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0630-docx.docx",
+                   "sha256":  "5645540f99722bcc8ed24aa097e5016a973f17a0310fbb3fc7b9d37c0a569fd9",
+                   "bytes":  95024
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  81,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  841.95,
+                         "topMarginPt":  31.2,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  56.7,
+                         "rightMarginPt":  56.7
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.35,
+                         "heightPt":  841.95,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  70.85,
+                         "rightMarginPt":  70.85
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  595.35,
+                         "heightPt":  841.95,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  70.85,
+                         "rightMarginPt":  70.85
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  31.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Delegations will find attached document COM(2015) 248 final ANNEX 1.",
+                           "page":  1,
+                           "yPt":  511.15
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  549.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Encl.: COM(2015) 248 final ANNEX 1",
+                           "page":  1,
+                           "yPt":  577.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "\f/",
+                           "page":  1,
+                           "yPt":  577.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "\fANNEX",
+                           "page":  2,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Proposal for Supplement 6 to the 07 series of amendments to Regulation No. 14 (Safety-belt anchorages)",
+                           "page":  2,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/46",
+                           "page":  3,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  78
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007Proposal for Supplement 3 to the 08 series of amendments to Regulation No. 17 (Seat strength)",
+                           "page":  3,
+                           "yPt":  84
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/47",
+                           "page":  3,
+                           "yPt":  76.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  103.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007Proposal for Supplement 4 to the original series of amendments to Regulation No. 28 (Audible warning devices)",
+                           "page":  3,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/60",
+                           "page":  3,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u0007Proposal for Supplement 3 to the 03 series of amendments to Regulation No. 29 (Cabs of commercial vehicles) ",
+                           "page":  3,
+                           "yPt":  136.15
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/48",
+                           "page":  3,
+                           "yPt":  129
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  156
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Proposal for Supplement 3 to the 04 series of amendments to Regulation No. 41 (Noise emissions of motorcycles)",
+                           "page":  3,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/61",
+                           "page":  3,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  181.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007Proposal for Supplement 3 to the 06 series of amendments to Regulation No. 49 (Emissions of compression ignition and positive ignition (LPG and CNG) engines)",
+                           "page":  3,
+                           "yPt":  187.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/55",
+                           "page":  3,
+                           "yPt":  180.75
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  208.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Proposals for the 03 series of amendments to Regulation No. 51 (Noise of M and N categories of vehicles)",
+                           "page":  3,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/62",
+                           "page":  3,
+                           "yPt":  207
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  246.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u0007Proposal for Supplement 20 to Regulation No. 54 (Tyres for commercial vehicles and their trailers)",
+                           "page":  3,
+                           "yPt":  252.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/66",
+                           "page":  3,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  272.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Proposal for Supplement 1 to the 02 series of amendments to Regulation No. 59 (Replacement silencing systems)",
+                           "page":  3,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/63",
+                           "page":  3,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  298.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u0007Proposal for Supplement 1 to the 03 series of amendments to Regulation No. 80 (Strength of seats and their anchorages (buses))",
+                           "page":  3,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/49",
+                           "page":  3,
+                           "yPt":  297.75
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  324.75
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007Proposal for Supplement 5 to the 06 series of amendments to Regulation No. 83 (Emissions of M1 and N1 vehicles)",
+                           "page":  3,
+                           "yPt":  330.75
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/56",
+                           "page":  3,
+                           "yPt":  323.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u0007Proposal for Supplement 1 to the 07 series of amendments to Regulation No. 83 (Emissions of M1 and N1 vehicles)",
+                           "page":  3,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/57",
+                           "page":  3,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  378.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u0007Proposal for 5 to the 03 series of amendments to Regulation No. 95 (Lateral collision)",
+                           "page":  3,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/50",
+                           "page":  3,
+                           "yPt":  377.25
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007Proposal for Supplement 4 to the 01 series of amendments to Regulation No. 100 (Battery electric vehicle safety)",
+                           "page":  3,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/51",
+                           "page":  3,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u0007Proposal for Supplement 2 to the 02 series of amendments to Regulation No. 100 (Battery electric vehicle safety)",
+                           "page":  3,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/52",
+                           "page":  3,
+                           "yPt":  429
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  456.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007Proposal for Supplement 5 to the 01 series of amendments to Regulation No. 101 (CO2 emissions/fuel consumption)",
+                           "page":  3,
+                           "yPt":  462.4
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/58",
+                           "page":  3,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007Proposal for Supplement 2 to the 06 series of amendments to Regulation No. 107 (M2 and M3 vehicles)",
+                           "page":  3,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007ECE/TRANS/WP.29/2014/77",
+                           "page":  3,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  508.15
+                       },
+                       {
+                           "index":  58,
+                           "text":  "\u0007Proposal for Supplement 7 to the original version of Regulation No. 109 (Retreaded pneumatic tyres for commercial vehicles and their trailers)",
+                           "page":  3,
+                           "yPt":  514.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/67",
+                           "page":  3,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  534.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007Proposal for Supplement 8 to the 02 series of amendments to Regulation No. 117 (Tyre rolling resistance, rolling noise and wet grip)",
+                           "page":  3,
+                           "yPt":  540.4
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/65",
+                           "page":  3,
+                           "yPt":  533.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u0007Proposal for Supplement 1 to Regulation No. [134] (Hydrogen and fuel cell vehicles (HFCV))",
+                           "page":  3,
+                           "yPt":  566.25
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/53",
+                           "page":  3,
+                           "yPt":  559.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  586.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007Proposal for Supplement 1 to Regulation No. [135] (Pole Side Impact (PSI))",
+                           "page":  3,
+                           "yPt":  592.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/54",
+                           "page":  3,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Proposal for Supplement 1 to the 01 series of amendments to Regulation No. [135] (Pole Side Impact (PSI))",
+                           "page":  3,
+                           "yPt":  613.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/71",
+                           "page":  3,
+                           "yPt":  611.25
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  627.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "\u0007Draft Regulation on electric vehicle safety of category L",
+                           "page":  3,
+                           "yPt":  633
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/69",
+                           "page":  3,
+                           "yPt":  627.4
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007Proposal for amendments to the Consolidated Resolution on the Construction of Vehicles (R.E.3)",
+                           "page":  3,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007ECE/TRANS/WP.29/2015/35",
+                           "page":  3,
+                           "yPt":  651
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  669.75
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  675.75
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  700.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -1,0 +1,759 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0412-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:40:42Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0412-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0412-docx.docx",
+                   "sha256":  "02576ed3238f06dfa35cff4f33cd8579468f022ce48ad69bccc7bf5f2bcdc0dc",
+                   "bytes":  39437
+               },
+    "oraclePdf":  null,
+    "pageCount":  6,
+    "paragraphCount":  119,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  122.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  136.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "VACANCY REFERENCE NUMBER: 1478879",
+                           "page":  1,
+                           "yPt":  150.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  163.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Job Title:",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Assistant Director: Delivery Support",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Grade:",
+                           "page":  1,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007Grade 6",
+                           "page":  1,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  220.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007Salary:",
+                           "page":  1,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\u0007£60,460 – £70,578",
+                           "page":  1,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  243.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Location:",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u0007London",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "\u0007Directorate:",
+                           "page":  1,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u0007Children’s Services and Departmental Strategy Directorate",
+                           "page":  1,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007Division/ Team:",
+                           "page":  1,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007Delivery Unit",
+                           "page":  1,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "\u0007Type of Contract:",
+                           "page":  1,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Fixed term appointment with the possibility of conversion to permanency – 12 months ",
+                           "page":  1,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007Brief Description:",
+                           "page":  1,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u0007We are recruiting for the new role of Head of Delivery Support in the Delivery Unit. ",
+                           "page":  1,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  412.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "This position leads one half of the overall Delivery Unit and is responsible for up to 8 members of staff. In addition they will jointly (with the other Grade 6 in the team) deputise for the Head of the Unit and act as a senior leader across the team and the wider group.",
+                           "page":  1,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  495
+                       },
+                       {
+                           "index":  33,
+                           "text":  "The Delivery Unit is a small, highly collaborative, high-calibre team that supports and ensures the delivery of the Secretary of State’s priorities. ",
+                           "page":  1,
+                           "yPt":  508.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "The Delivery Unit fulfills five functions. We:",
+                           "page":  1,
+                           "yPt":  562.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Provide focused and supportive advice, assurance and challenge during the delivery planning phase of DfE’s policy cycle, to ensure the development of rigorous targets and trajectories that align to our vision.",
+                           "page":  1,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Monitor performance and risk: improve and oversee a high quality performance reporting cycle to determine which priorities are at risk of failure",
+                           "page":  1,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Report on progress and risk: ensure the SoS and permanent secretary are regularly briefed on the department’s performance and provide an evidence-based view on whether DfE is delivering its vision to escalate issues, celebrate success and inform future strategy.",
+                           "page":  1,
+                           "yPt":  736.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Unblock delivery problems: provide targeted problem solving to those priorities of particular concern to the secretary of state and permanent secretary to ensure delivery remains on track and problems are identified early.",
+                           "page":  2,
+                           "yPt":  194.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Build capacity: strengthen systems and processes across DfE to build delivery and problem solving capability to ensure teams learn to replicate DU\u0027s approach.",
+                           "page":  2,
+                           "yPt":  289.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "The Delivery Support team leads the first and fourth of these functions.",
+                           "page":  2,
+                           "yPt":  356.25
+                       },
+                       {
+                           "index":  41,
+                           "text":  "The Delivery Unit works directly with Ministers and DfE leaders from across the department. ",
+                           "page":  2,
+                           "yPt":  396
+                       },
+                       {
+                           "index":  42,
+                           "text":  "The Unit reports to the Director of Strategy, working closely with advisers, Ministers’ offices, Strategy Unit and Strategic Analysis and Research.",
+                           "page":  2,
+                           "yPt":  435.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  477
+                       },
+                       {
+                           "index":  44,
+                           "text":  "You will bring a commitment to high standards, outstanding relationship management, and clear, incisive thinking to bear on a range of projects relating to the department’s most important priorities. ",
+                           "page":  2,
+                           "yPt":  490.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  546
+                       },
+                       {
+                           "index":  46,
+                           "text":  "An analytical and team leader background is essential with experience in strategy consulting or an equivalent role, perhaps within one of the top-tier strategy consulting firms or a centre of government strategy or delivery function. ",
+                           "page":  2,
+                           "yPt":  559.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  628.9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Excellent project and people management skills are essential – you will be a self-starter and have shown an ability to initiate, lead and evaluate projects independently.",
+                           "page":  2,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "You will have experience delivering for clients high-quality, data-driven insights and interventions to demanding deadlines. You are comfortable producing PowerPoint and Word documents and have a proficiency in quantitative and qualitative analysis especially in assessing quality and commissioning work.",
+                           "page":  2,
+                           "yPt":  711.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  53,
+                           "text":  "\u0007Responsibilities:",
+                           "page":  3,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007The post-holder is responsible for ensuring the delivery of the Secretary of State’s priorities – leading a team to intervene in priority areas, tackling delivery challenges to ensure that delivery remains on track. This involves setting strategy and direction for the Delivery Support team and overseeing collaborative interactions and interventions across the Department’s top priorities.",
+                           "page":  3,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  315.4
+                       },
+                       {
+                           "index":  57,
+                           "text":  "The post-holder will hold significant corporate responsibility, leading and developing their team, deputising for the Head of Unit and taking an active role in the development and direction of the Unit and broader Group.",
+                           "page":  3,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Overseeing the Unit’s targeted interventions across the Department to ensure the delivery of priorities, you will be responsible for:",
+                           "page":  3,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Working closely across the Department with private office, advisers and policy teams to develop a project pipeline, scope and resource teams from.",
+                           "page":  3,
+                           "yPt":  453.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Overseeing the delivery of collaborative, rapid (2-3 week) analytical reviews to support policy teams planning for delivery in priority areas and longer (6-8 week) ‘deep-dive’ reviews to thoroughly scrutinise delivery in priority areas, diagnose problems and co-develop solutions to ensure the Secretary of State’s priorities remain on track.",
+                           "page":  3,
+                           "yPt":  509.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Advising Ministers and senior officials on delivery challenges and solutions.",
+                           "page":  3,
+                           "yPt":  620.65
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Responding rapidly to deploy resource against urgent delivery challenges and priorities.",
+                           "page":  3,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Reviewing and evaluating the Delivery Unit’s work, developing methodologies and communicating them across the Department.",
+                           "page":  3,
+                           "yPt":  677.65
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  719.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Leading the Delivery Support Team and Deputising for the Head of Delivery Unit you will also be responsible for:",
+                           "page":  3,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  68,
+                           "text":  "The strategic direction and involvement of the Delivery Unit across Government and the Department’s priority areas.",
+                           "page":  4,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Maintaining relationships with stakeholders across Government and promoting the role and work of the Delivery Unit.",
+                           "page":  4,
+                           "yPt":  196.9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Development, recruitment and retention of a high performing, mixed team of civil servants, ex-consultants and front line professionals.",
+                           "page":  4,
+                           "yPt":  239.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Upskilling team members and colleagues across the Department in delivery and problem-solving and promoting a culture of continuous improvement.",
+                           "page":  4,
+                           "yPt":  281.25
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Overseeing bespoke training provided by the Unit on deliver.",
+                           "page":  4,
+                           "yPt":  337.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  365.65
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  379.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007Job Criteria (ie. skills, behaviour and experience required): including specialist skills",
+                           "page":  4,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007Seeing the Big Picture",
+                           "page":  4,
+                           "yPt":  402.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "You will be comfortable taking a strategic view across the full breadth of the Department’s strategic priorities and getting to grips with the detail of new policy areas quickly.  You will be able to command the detail of complex policy and evidence, whilst keeping firmly focused on the Department’s overall aims and priorities. You will be able to anticipate developments and their implications for our strategy, and bring together views and perspectives from across government and beyond in order to inform policy development.",
+                           "page":  4,
+                           "yPt":  416.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  568.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Making Effective Decisions",
+                           "page":  4,
+                           "yPt":  581.65
+                       },
+                       {
+                           "index":  81,
+                           "text":  "You will have outstanding analytical skills and be comfortable using a wide variety of qualitative and quantitative evidence to arrive at original findings and develop robust and effective recommendations.  You will be able to identify the key issues in complex problems and demonstrate judgement in balancing trade-offs and tensions. You will have the ability to think creatively and originally about policy options.  ",
+                           "page":  4,
+                           "yPt":  595.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  706.15
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Delivering at Pace",
+                           "page":  4,
+                           "yPt":  719.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "You will have strong planning and programme management skills and strike the right balance between formal planning and responding to changing circumstances. You will set clear objectives and expectations for yourself and others, and be able to maintain high standards of performance in a fast-paced environment where short-term deadlines need to be met whilst driving forward work on ongoing responsibilities. ",
+                           "page":  4,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Leading and Communicating",
+                           "page":  5,
+                           "yPt":  237.4
+                       },
+                       {
+                           "index":  87,
+                           "text":  "You will have excellent verbal and outstanding written communication skills including the ability to structure a persuasive argument and draft clearly and succinctly at pace.  You will be able to represent the Department’s strategy across government and negotiate effectively to secure our interests whilst maintaining good working relationships.  You will be effective in managing and influencing senior stakeholders.",
+                           "page":  5,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  375.4
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  389.25
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Building Capability for All",
+                           "page":  5,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "You will be committed to learning and development and ensure that the organisation gets maximum benefit from development opportunities.  You will be keen to reflect on performance, learn from experience and play a part in helping the unit to improve its ways of working and increase its impact.",
+                           "page":  5,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u0007Additional information: ",
+                           "page":  5,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007For further information regarding this vacancy please contact David Brown, Head of Delivery Unit (david.brown@education.gsi.gov.uk)",
+                           "page":  5,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007Closing date:",
+                           "page":  5,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  98,
+                           "text":  "\u000712th February  2016",
+                           "page":  5,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  585
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u0007How to apply:",
+                           "page":  5,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "\u0007Please send completed application form to:",
+                           "page":  5,
+                           "yPt":  607.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "external.dfe@dwp.gsi.gov.uk  stating your surname, first name followed by ref 1478879,  in the subject box.",
+                           "page":  5,
+                           "yPt":  635.65
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  677.25
+                       },
+                       {
+                           "index":  104,
+                           "text":  "Applications from existing Civil Servants should have their loan opportunity endorsed by their line manager. ",
+                           "page":  5,
+                           "yPt":  690.75
+                       },
+                       {
+                           "index":  105,
+                           "text":  "No later than close of business 12th February 2016",
+                           "page":  6,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Completion of the Nationality \u0026 Immigration Status Form is mandatory for all candidates including existing DfE staff..  Please return this with your completed application form.",
+                           "page":  6,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  107,
+                           "text":  "We would like you to complete the “Diversity Monitoring Form”. The information you provide us with will be treated as confidential and will not form part of the application process. ",
+                           "page":  6,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Complaints",
+                           "page":  6,
+                           "yPt":  313.15
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  327
+                       },
+                       {
+                           "index":  112,
+                           "text":  "The Department for Education’s recruitment processes are underpinned by the recruitment principles of the Civil Service Commissioner, which outline that selection for appointment be made on merit on the basis of fair and open competition http://civilservicecommission.independent.gov.uk/civil-service-recruitment/ ",
+                           "page":  6,
+                           "yPt":  340.9
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  451.15
+                       },
+                       {
+                           "index":  114,
+                           "text":  "If you feel at any time your application has not been treated in accordance with the values in the Civil Service Code and/ or if you feel the recruitment has been conducted in such a way that conflicts with the Civil Service Commissioner’s Recruitment Principles, you may make a complaint, by contacting David Brown (david.brown@education.gsi.gov.uk) in the first instance.  If you are not satisfied with the response you receive you can contact the Civil Service Commissioners.",
+                           "page":  6,
+                           "yPt":  465
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  630.4
+                       },
+                       {
+                           "index":  117,
+                           "text":  "All Civil Servants are expected to carry out their role in accordance with the Civil Service Code and its core values of integrity, honesty, objectivity and impartiality. Further information is provided on the Civil Service website -  https://www.gov.uk/government/collections/civil-service-conduct-and-guidance",
+                           "page":  6,
+                           "yPt":  644.25
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  741
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  754.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

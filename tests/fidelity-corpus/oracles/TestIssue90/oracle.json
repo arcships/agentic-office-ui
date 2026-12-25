@@ -1,0 +1,260 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "TestIssue90",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:56:05Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "TestIssue90.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/TestIssue90.docx",
+                   "sha256":  "3db1222e130ec7d8fbb40c7e43e30081e79042f702e2360d8f7d30db53d368e0",
+                   "bytes":  572038
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  22,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  54,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  12,
+                          "paragraphs":  18
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  13,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  14,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  57,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Độc lập - Tự do - Hạnh Phúc",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  76.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  3,
+                           "text":  "----o0o----",
+                           "page":  1,
+                           "xPt":  59.25,
+                           "yPt":  96.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  553.9,
+                           "yPt":  54.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  5,
+                           "text":  "GIẤY ĐỀ NGHỊ MỞ TIỂU KHOẢN CHỨNG KHOÁN",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  128.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Kính gửi : CÔNG TY TNHH CHỨNG KHOÁN NHTMCP NGOẠI THƯƠNG VN (VCBS)",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  156.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Họ tên khách hàng: ____________",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  176.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  8,
+                           "text":  "CC/CCCD/ĐKKD/GPTL\u0002 số:____________ cấp ngày …./…./…..  tại ",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  197.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Tài khoản chứng khoán tại VCBS:  _____________",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  218.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Nay, đề nghị VCBS thực hiện mở Tiểu khoản giao dịch và lưu ký chứng khoán cho Tài khoản chứng khoán của tôi tại VCBS như sau:",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  239.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Loại tiểu khoản: API-ALGO",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  275.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Đăng ký ứng trước tiền bán chứng khoán tự động: \t\tCó\t          \t     Không",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  296.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Tôi cam kết việc đề nghị mở tiểu khoản này được thực hiện hoàn toàn tự nguyện và xin chịu toàn bộ trách nhiệm trước pháp luật cũng như VCBS đối với yêu cầu của mình.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  317.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  14,
+                           "text":  "…….., ngày        tháng       năm 20",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  351,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  15,
+                           "text":  "BÊN ĐỀ NGHỊ",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  372,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  16,
+                           "text":  "      (Ký và ghi rõ họ tên)",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  393,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  13
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  414,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  435,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  456,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  477,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  498,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  514.5,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  13
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

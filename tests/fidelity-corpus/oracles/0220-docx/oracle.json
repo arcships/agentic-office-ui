@@ -1,0 +1,753 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0220-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:12:17Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0220-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0220-docx.docx",
+                   "sha256":  "8a5f3203a2e8ba97f8c2ab909e43763a8fadcf4e07164b3f224b12516a680514",
+                   "bytes":  30774
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  118,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2017/79",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to National Joint Councils Work Streams within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  123.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "National Joint Councils (NJC) for Local Authority Fire \u0026 Rescue Services and the 5 work streams currently being undertaken across the UK Fire \u0026 Rescue Service, (UKFRS),",
+                           "page":  1,
+                           "yPt":  163.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "I would like to request information pertaining to any trials your FRS has undertaken as part of the NJC work streams as set out below.",
+                           "page":  1,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "1.      Emergency Medical Response",
+                           "page":  1,
+                           "yPt":  260.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "2.      Multi Agency Response",
+                           "page":  1,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "3.      Environmental Challenges",
+                           "page":  1,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  14,
+                           "text":  "4.      Youth and Social Engagement",
+                           "page":  1,
+                           "yPt":  301.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "5.      Inspection \u0026 Enforcement",
+                           "page":  1,
+                           "yPt":  315.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  17,
+                           "text":  "I would be grateful if you will provide answers to the following questions",
+                           "page":  1,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  19,
+                           "text":  "1.      Please state which of the above (if any) has your FRS undertaken in trials",
+                           "page":  1,
+                           "yPt":  370.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "2.      Please state the start and end dates of each trial",
+                           "page":  1,
+                           "yPt":  384.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "3.      Please state the estimated numbers of staff involved",
+                           "page":  1,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "4.      Please state which sites were involved (ie fire stations)",
+                           "page":  1,
+                           "yPt":  412.15
+                       },
+                       {
+                           "index":  23,
+                           "text":  "5.      Please provide copies of any significant operational lessons learned",
+                           "page":  1,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  24,
+                           "text":  "6.      Please provide copies of clinical outcomes achieved",
+                           "page":  1,
+                           "yPt":  439.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "7.      Please explain what funding was used to undertake the trials",
+                           "page":  1,
+                           "yPt":  453.4
+                       },
+                       {
+                           "index":  26,
+                           "text":  "8.      Please explain what if any income was raised as a result of the trials",
+                           "page":  1,
+                           "yPt":  467.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "9.      Please provide information regarding any injuries or near misses that were recorded as a result of the work undertaken.",
+                           "page":  1,
+                           "yPt":  481.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "10.     What specific additional training was given as part of the work stream trial.",
+                           "page":  1,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  522.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  535.15
+                       },
+                       {
+                           "index":  31,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  560.25
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Emergency Medical Response",
+                           "page":  1,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  586.9
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Multi Agency Response",
+                           "page":  1,
+                           "yPt":  600.75
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  614.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "N/A",
+                           "page":  1,
+                           "yPt":  627
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  640.9
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Environmental Challenges",
+                           "page":  1,
+                           "yPt":  654.75
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  41,
+                           "text":  "N/A",
+                           "page":  1,
+                           "yPt":  682.15
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  696
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Youth and Social Engagement",
+                           "page":  1,
+                           "yPt":  709.9
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  723.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "N/A",
+                           "page":  1,
+                           "yPt":  737.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  751.15
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Inspection \u0026 Enforcement",
+                           "page":  1,
+                           "yPt":  765
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  778.9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "N/A",
+                           "page":  1,
+                           "yPt":  792.75
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  806.65
+                       },
+                       {
+                           "index":  51,
+                           "text":  "I would be grateful if you will provide answers to the following questions",
+                           "page":  1,
+                           "yPt":  820.15
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Please state which of the above (if any) has your FRS undertaken in trials",
+                           "page":  2,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Emergency Medical Response",
+                           "page":  2,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Please state the start and end dates of each trial",
+                           "page":  2,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "2016 to 2017",
+                           "page":  2,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Please state the estimated numbers of staff involved",
+                           "page":  2,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  63,
+                           "text":  "80-90",
+                           "page":  2,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "Please state which sites were involved (ie fire stations)",
+                           "page":  2,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "East Hull                      -           Falls Response",
+                           "page":  2,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Beverley                      -           EMR",
+                           "page":  2,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Bridlington                   -           EMR",
+                           "page":  2,
+                           "yPt":  306.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Brough                        -           EMR",
+                           "page":  2,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Crowle                         -           EMR",
+                           "page":  2,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Driffield                        -           EMR",
+                           "page":  2,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Epworth                       -           EMR",
+                           "page":  2,
+                           "yPt":  361.9
+                       },
+                       {
+                           "index":  74,
+                           "text":  "Goole                          -           EMR",
+                           "page":  2,
+                           "yPt":  375.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Hornsea                      -           EMR",
+                           "page":  2,
+                           "yPt":  389.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "Howden                       -           EMR",
+                           "page":  2,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Market Weighton         -           EMR",
+                           "page":  2,
+                           "yPt":  417
+                       },
+                       {
+                           "index":  78,
+                           "text":  "Pocklington                 -           EMR",
+                           "page":  2,
+                           "yPt":  430.9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "Kirton in Lindsey         -           EMR",
+                           "page":  2,
+                           "yPt":  444.75
+                       },
+                       {
+                           "index":  80,
+                           "text":  "Snaith                          -           EMR",
+                           "page":  2,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  81,
+                           "text":  "Withernsea                  -           EMR",
+                           "page":  2,
+                           "yPt":  472.15
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Winterton                     -           EMR",
+                           "page":  2,
+                           "yPt":  486
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "Please provide copies of any significant operational lessons learned",
+                           "page":  2,
+                           "yPt":  513.75
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  527.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "A joint report is being drafted by EMAS, Humberside Fire and Rescue Service, Leicestershire Fire and Rescue Service, Nottinghamshire Fire and Rescue Service, Lincolnshire Fire and Rescue Service, Derbyshire Fire and Rescue Service and Northamptonshire Fire and Rescue Service.  ",
+                           "page":  2,
+                           "yPt":  541.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  596.25
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Please provide copies of clinical outcomes achieved",
+                           "page":  2,
+                           "yPt":  610.15
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  624
+                       },
+                       {
+                           "index":  90,
+                           "text":  "We do not hold this information.",
+                           "page":  2,
+                           "yPt":  637.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Please explain what funding was used to undertake the trials",
+                           "page":  2,
+                           "yPt":  665.25
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  679.15
+                       },
+                       {
+                           "index":  94,
+                           "text":  "EMR funded through Ambulance Trust paid for by call",
+                           "page":  2,
+                           "yPt":  693
+                       },
+                       {
+                           "index":  95,
+                           "text":  "Falls funded by Hull CCG",
+                           "page":  2,
+                           "yPt":  706.9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "EMR and Falls HFRS provided some of the training costs",
+                           "page":  2,
+                           "yPt":  720.4
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  734.25
+                       },
+                       {
+                           "index":  98,
+                           "text":  "Please explain what if any income was raised as a result of the trials",
+                           "page":  2,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  762
+                       },
+                       {
+                           "index":  100,
+                           "text":  "No income raised costs only covered.",
+                           "page":  2,
+                           "yPt":  775.9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  789.4
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  803.25
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Please provide information regarding any injuries or near misses that were recorded as a result of the work undertaken.",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  105,
+                           "text":  "None.",
+                           "page":  3,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  127.15
+                       },
+                       {
+                           "index":  107,
+                           "text":  "What specific additional training was given as part of the work stream trial.",
+                           "page":  3,
+                           "yPt":  141
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  154.9
+                       },
+                       {
+                           "index":  109,
+                           "text":  "EMR    -     Bespoke EMR responder training was delivered by Ambulance Trust",
+                           "page":  3,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Falls    -     EMR training by Ambulance Trusts",
+                           "page":  3,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  111,
+                           "text":  "                       Safeguarding Level 2",
+                           "page":  3,
+                           "yPt":  196.15
+                       },
+                       {
+                           "index":  112,
+                           "text":  "                       Specific Infection Control",
+                           "page":  3,
+                           "yPt":  210
+                       },
+                       {
+                           "index":  113,
+                           "text":  "                       Moving and Handling",
+                           "page":  3,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  114,
+                           "text":  "                       Basic Observations",
+                           "page":  3,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  264
+                       },
+                       {
+                           "index":  117,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  3,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  339.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

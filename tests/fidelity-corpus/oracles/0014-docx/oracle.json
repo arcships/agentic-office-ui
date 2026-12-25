@@ -1,0 +1,681 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0014-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:32Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0014-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0014-docx.docx",
+                   "sha256":  "6656b6bd86353f883ecf40d208523523de200e2c8615a78fc8c985e6d6e74a4b",
+                   "bytes":  15651
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  106,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  70.9,
+                         "bottomMarginPt":  70.9,
+                         "leftMarginPt":  63.8,
+                         "rightMarginPt":  42.55
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Appendix B",
+                           "page":  1,
+                           "yPt":  70.9
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Skills for Londoners - Stakeholder consultation event attendance                                  \t\t\t\t",
+                           "page":  1,
+                           "yPt":  89.25
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  103.15
+                       },
+                       {
+                           "index":  4,
+                           "text":  "\t",
+                           "page":  1,
+                           "yPt":  117
+                       },
+                       {
+                           "index":  5,
+                           "text":  "No",
+                           "page":  1,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "\u0007Event Title",
+                           "page":  1,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Provider specific ",
+                           "page":  1,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  8,
+                           "text":  "\u0007Business specific",
+                           "page":  1,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007Vol./com.",
+                           "page":  1,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  10,
+                           "text":  "specific",
+                           "page":  1,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007Mixed stakeholder",
+                           "page":  1,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007Attendee numbers",
+                           "page":  1,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  131.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u00071",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Presentation to Association of Colleges Principals Forum",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u000720",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u00072",
+                           "page":  1,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "\u0007Sub-regional consultation events – West (Skills Strategy launch)",
+                           "page":  1,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u000761",
+                           "page":  1,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u00073",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Skills London (Skills Strategy seminar with London First and launch)",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  "\u000713 and 61",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "\u00074",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u0007Joint event with the London Voluntary Service Council ",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u000766",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u00075",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007Presentation at London Work Based Learning Alliance Forum",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u000716",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u00076",
+                           "page":  1,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007Joint event with the Federation of Small Businesses and their members",
+                           "page":  1,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u000725",
+                           "page":  1,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u00077",
+                           "page":  1,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  63,
+                           "text":  "\u0007Presentation to HOLEX members",
+                           "page":  1,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "\u000730",
+                           "page":  1,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  327.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u00078",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007Joint event with the Employment Related Services Association ",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u000727",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u00079",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007Sub-regional consultation events –  Local London",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u000774",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  376.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u000710",
+                           "page":  1,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u0007Sub-regional consultation events – Central London Forward",
+                           "page":  1,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u000779",
+                           "page":  1,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007Total attendees",
+                           "page":  1,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u000793",
+                           "page":  1,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u000738",
+                           "page":  1,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  98,
+                           "text":  "\u000766",
+                           "page":  1,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "\u0007275",
+                           "page":  1,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  "\u0007472",
+                           "page":  1,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  425.25
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  440.25
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Note.  Mixed stakeholder events include providers, businesses, community/voluntary groups, local authorities and representative bodies.",
+                           "page":  1,
+                           "yPt":  454.15
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  481.9
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  495.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

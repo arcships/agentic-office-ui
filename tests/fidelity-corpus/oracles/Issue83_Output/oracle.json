@@ -1,0 +1,79 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "Issue83_Output",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:54:10Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "Issue83_Output.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/Issue83_Output.docx",
+                   "sha256":  "6958a536d4d489bce7580f9e598e9b7c597c205cc1cce743ee7f0338c1d3c364",
+                   "bytes":  19397
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  3,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  70.85,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  70.85,
+                         "rightMarginPt":  70.85
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Aptos",
+                          "sizePt":  12,
+                          "paragraphs":  3
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  70.9,
+                           "fontName":  "Aptos",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  2,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  96,
+                           "fontName":  "Aptos",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  70.9,
+                           "yPt":  148.5,
+                           "fontName":  "Aptos",
+                           "fontSizePt":  12
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

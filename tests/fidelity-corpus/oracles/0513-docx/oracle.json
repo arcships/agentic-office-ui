@@ -1,0 +1,2229 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0513-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:29:14Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0513-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0513-docx.docx",
+                   "sha256":  "9a13039be9a95332ba5cd504a70a65192aa4ab1f97d488c5d33fcec73e478e55",
+                   "bytes":  2736582
+               },
+    "oraclePdf":  null,
+    "pageCount":  20,
+    "paragraphCount":  364,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  841.9,
+                         "heightPt":  595.3,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  523.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Contents",
+                           "page":  2,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  146.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "A Welcome from the Department…………………………\t\t3",
+                           "page":  2,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  7,
+                           "text":  "A foreword from Lorraine Dryland ………………………….\t\t4",
+                           "page":  2,
+                           "yPt":  220.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  9,
+                           "text":  "About Department for Work and Pensions………………………..\t\t5",
+                           "page":  2,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  11,
+                           "text":  "What we are looking for \u0026 Person Specifications……………….\t\t 6-9",
+                           "page":  2,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  337.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "How to Apply, What Happens next…………………………………\t\t10-12",
+                           "page":  2,
+                           "yPt":  361.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Terms \u0026 Conditions, Benefits...…………………………………….…\t12-16",
+                           "page":  2,
+                           "yPt":  408
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Important information about the Civil Service ",
+                           "page":  2,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  18,
+                           "text":  "and Civil Service Recruitment…………………………………………..  17-20 ",
+                           "page":  2,
+                           "yPt":  478.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  501.75
+                       },
+                       {
+                           "index":  20,
+                           "text":  "A Welcome from the Department ",
+                           "page":  3,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Thank you for your interest in working at the Department for Work and Pensions and a potential career in the Civil Service. ",
+                           "page":  3,
+                           "yPt":  129
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Our department is undergoing one of the most important and exciting transformations in government, which have a direct impact on millions of people. We are proud of our achievements and want to offer you the opportunity to get involved in our ambitious agenda to improve outcomes for people throughout their lives, in the work place and into retirement.",
+                           "page":  3,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  24,
+                           "text":  "We have a number of exciting and challenging Lead Infrastructure Engineer (Cyber Security) roles available for high calibre candidates who can demonstrate they have the passion, values and ability to make a real difference. In return we can offer you the challenge and stretch you need to develop your career and reach your full potential in an interesting and supportive work environment. ",
+                           "page":  3,
+                           "yPt":  275.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "We are looking for candidates who share our values on equality and diversity and who come from a wide range of backgrounds that reflect the customers that we serve.  We know that by doing so we can better support people across the country.",
+                           "page":  3,
+                           "yPt":  391.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "We look forward to your application and the prospect of welcoming you to DWP.",
+                           "page":  3,
+                           "yPt":  465
+                       },
+                       {
+                           "index":  27,
+                           "text":  " ",
+                           "page":  3,
+                           "yPt":  496.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  29,
+                           "text":  "A foreword from Lorraine Dryland ",
+                           "page":  4,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  123.75
+                       },
+                       {
+                           "index":  31,
+                           "text":  "As a successful candidate you will be working in the newly formed Technology Services Security Function (TSSF), one of the most challenging and rewarding places to work in Technology in the UK today.  The available roles focus on 4 key areas; Risk, Solution Design, Run and Engagement.",
+                           "page":  4,
+                           "yPt":  149.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "To ensure that DWP current and new systems co-exist and Departments information assets are: secure, responsibly protected and defended a new function has been created, Technology Services Security Function (TSSF) reporting directly to Technology Services Director.",
+                           "page":  4,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "The key driver for introducing TSSF is to build and maintain DWPs security posture.  A focus on managing Security Risk consistently to balance risk and opportunity. Security Engagement to embed security culture that will ensure compliance as BaU. Secure Solution Design (build), to harmonise and standardise security tooling and Run security and perimeter controls.",
+                           "page":  4,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  391.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  422.25
+                       },
+                       {
+                           "index":  36,
+                           "text":  "  ",
+                           "page":  4,
+                           "yPt":  453.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  485.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "About DWP",
+                           "page":  5,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  92.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "The Department for Work and Pensions (DWP) is one of the largest Government Departments, with an enormously ambitious and challenging agenda, often working in partnership with the private and voluntary sector.  We provide services and support to over 20 million people, are responsible for over 730 million benefit payments each year, and manage over £180 billion per year. At the same time, we are leading a once in a generation programme of welfare reform to: ",
+                           "page":  5,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Understand and tackle the root causes of poverty rather than its symptoms ",
+                           "page":  5,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Encourage people to work and making work pay ",
+                           "page":  5,
+                           "yPt":  236.25
+                       },
+                       {
+                           "index":  44,
+                           "text":  "Encourage disabled people and those with ill health to work and be independent ",
+                           "page":  5,
+                           "yPt":  255.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Provide a decent income for people of pension age and promoting saving for retirement ",
+                           "page":  5,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Provide value for money and reducing levels of fraud and error ",
+                           "page":  5,
+                           "yPt":  294
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Reduce work-related death and serious injury in workplaces through the health and safety executive",
+                           "page":  5,
+                           "yPt":  313.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  349.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "At the heart of this massive agenda is the digital transformation of the services the DWP provides, which will radically improve how government interacts with people. The services will be easier and swifter to access; the time taken to develop new services will be decreased and the cost of delivery reduced significantly.",
+                           "page":  5,
+                           "yPt":  367.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  441.4
+                       },
+                       {
+                           "index":  51,
+                           "text":  "For further information please go to ",
+                           "page":  5,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "www.gov.uk/government/organisations/department-for-work-pensions  ",
+                           "page":  5,
+                           "yPt":  478.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  496.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "What We Are Looking For:",
+                           "page":  6,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  105.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "Role",
+                           "page":  6,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007Page",
+                           "page":  6,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u0007Job role Lead Infrastructure Engineer (Cyber Security)",
+                           "page":  6,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u00078-12",
+                           "page":  6,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  163.15
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  189
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  266.65
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  292.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  318.4
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  344.25
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  370.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  396
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  421.9
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  478.9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "JOB TITLE",
+                           "page":  7,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  92.65
+                       },
+                       {
+                           "index":  77,
+                           "text":  "Role Title",
+                           "page":  7,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u0007(Technology Security) Lead ",
+                           "page":  7,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "Location",
+                           "page":  7,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  165.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u0007London Manchester and Blackpool",
+                           "page":  7,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  182.25
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Aims of the Job",
+                           "page":  7,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u0007You will lead the teams ensuring all the capabilities, processes and skills are optimised to ensure that all services resident in DWP or 3rd party facilities, are Secured and operated to best practise standards aligned to organisation and service requirements, IT and Department strategy and policy and KPIs.",
+                           "page":  7,
+                           "yPt":  249
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  249
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  291
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Key Responsibilities:",
+                           "page":  7,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  312.4
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u0007Responsibilities will include: (will vary on each available role)",
+                           "page":  7,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "•Develop fit for purpose Management Information Reporting for areas of responsibility according to DWP and/or industry best practise standards in support of service, financial management and decision making e.g. performance, trends and capacity reporting. ",
+                           "page":  7,
+                           "yPt":  342.75
+                       },
+                       {
+                           "index":  96,
+                           "text":  "•Manage projects and programmes in own area of accountability throughout lifecycle aligned to Departmental or industry best practise standards.",
+                           "page":  7,
+                           "yPt":  384
+                       },
+                       {
+                           "index":  97,
+                           "text":  "•Understand the threat landscape and have the ability to solutionise end to end wide reaching security challenges",
+                           "page":  7,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  98,
+                           "text":  "•Have a strong cyber and or technical security background with the ability to communicate complex issues to a non- technical audience",
+                           "page":  7,
+                           "yPt":  425.65
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Skills and Experience",
+                           "page":  7,
+                           "yPt":  469.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "\u0007Essential Skills",
+                           "page":  7,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  486.4
+                       },
+                       {
+                           "index":  105,
+                           "text":  "\u0007Threat/Risk and Vulnerability Management ",
+                           "page":  7,
+                           "yPt":  502.9
+                       },
+                       {
+                           "index":  106,
+                           "text":  "•This is to operationalise the outcomes from Stuart Frost’s area, and to drive TS and wider Digital where necessary",
+                           "page":  8,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  107,
+                           "text":  "•Experienced Cyber Threat Risk Vul Manager that can face off into the wider business, drive compliance and challenge central risk.",
+                           "page":  8,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  108,
+                           "text":  "•Manage security risks consistently to balance risk and opportunity.",
+                           "page":  8,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  109,
+                           "text":  "•Embed security culture that will ensure compliance as BaU.",
+                           "page":  8,
+                           "yPt":  127.5
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  111,
+                           "text":  "Security Engagement/Champion",
+                           "page":  8,
+                           "yPt":  155.25
+                       },
+                       {
+                           "index":  112,
+                           "text":  "•Experienced all rounder that can communicate security at all levels as well as being technical",
+                           "page":  8,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  113,
+                           "text":  "•Ensure and oversee requests for TSS delivering timely assessments and manage stakeholder demand",
+                           "page":  8,
+                           "yPt":  182.65
+                       },
+                       {
+                           "index":  114,
+                           "text":  "•Consult and support PDU through the project lifecycle and manage their on boarding of security tools",
+                           "page":  8,
+                           "yPt":  196.5
+                       },
+                       {
+                           "index":  115,
+                           "text":  "•Ensure security by design in PDU, TS and wider DWP",
+                           "page":  8,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  116,
+                           "text":  "•Ensure delivery of TS technology strategy across DWP",
+                           "page":  8,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  118,
+                           "text":  "Security Solution Design",
+                           "page":  8,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  119,
+                           "text":  "•Solution design on security challenges faced across DWP",
+                           "page":  8,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  120,
+                           "text":  "•Standardising and harmonising security control sets across DWP",
+                           "page":  8,
+                           "yPt":  279.4
+                       },
+                       {
+                           "index":  121,
+                           "text":  "•Capture requirements for security problem statements",
+                           "page":  8,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  122,
+                           "text":  "•Design and implement security solutions",
+                           "page":  8,
+                           "yPt":  307.15
+                       },
+                       {
+                           "index":  123,
+                           "text":  "•Track and manage TSS budget and forecasts",
+                           "page":  8,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  125,
+                           "text":  "Security Tooling (Run)",
+                           "page":  8,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  126,
+                           "text":  "•Have key skills in cyber security on the tuning and operations of security tooling and perimeter controls line with threat landscape and stakeholder requirements",
+                           "page":  8,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  127,
+                           "text":  "•operate security tools across the DWP estate as required.",
+                           "page":  8,
+                           "yPt":  389.65
+                       },
+                       {
+                           "index":  128,
+                           "text":  "•On-board assets and services to the suite of security tools providing business visibility for TS and CRC and other stakeholders as necessary",
+                           "page":  8,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  129,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  131,
+                           "text":  "\u0007Desirable Skills",
+                           "page":  8,
+                           "yPt":  451.5
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  451.5
+                       },
+                       {
+                           "index":  133,
+                           "text":  "\u0007Depending on the role you apply for you must be able to demonstrate knowledge and or practical experience in some or all of the following: ",
+                           "page":  8,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Experience in conducting security risk and compliance assessment. ",
+                           "page":  8,
+                           "yPt":  495.75
+                       },
+                       {
+                           "index":  135,
+                           "text":  "Extensive experience in cyber security design, engineering and consultancy; ",
+                           "page":  9,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "Expert level experience and successful track record of design, build and operations of cyber security services in large scale organisations; ",
+                           "page":  9,
+                           "yPt":  86.25
+                       },
+                       {
+                           "index":  137,
+                           "text":  "Extensive experience of leading teams/departments in the design, implementation, administration and support of infrastructure solutions and services. ",
+                           "page":  9,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  138,
+                           "text":  "ITIL Master/Expert with experience in information technology strategy, planning and implementation including technical architecture design and technology assessment. ",
+                           "page":  9,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Experience of Strategic supplier management, contract negotiation and performance management. ",
+                           "page":  9,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  140,
+                           "text":  "Extensive experience of complex multiple discipline technical troubleshooting and problem analysis and a track record of management of infrastructure programmes and projects utilising project methodologies such as Agile, PRINCE2Service reporting – production and presentation of management information and reports, dashboards etc. ",
+                           "page":  9,
+                           "yPt":  182.65
+                       },
+                       {
+                           "index":  141,
+                           "text":  "Expert level experience of the products, services and techniques used to design, build, and operate cyber security services; ",
+                           "page":  9,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "Expert level experience of network security products and countermeasure techniques, including firewalls, Virtual Private Networks (VPNs), Security Infrastructure Event Management (SIEM), Advanced Persistent Threat, Vulnerability Scanning \u0026 Management, Akamai, PKI services, encryption and authentication techniques; ",
+                           "page":  9,
+                           "yPt":  238.15
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Expert in TCP/IP and security protocols; ",
+                           "page":  9,
+                           "yPt":  279.4
+                       },
+                       {
+                           "index":  144,
+                           "text":  "Significant experience in product management, developing standard/repeated services, with successful track record gained working for service-providers; ",
+                           "page":  9,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  145,
+                           "text":  "Knowledge of design and engineering techniques for cyber security services to support data at OFFICIAL protective marking level; ",
+                           "page":  9,
+                           "yPt":  320.65
+                       },
+                       {
+                           "index":  146,
+                           "text":  "Ability to troubleshoot and resolve complex problems across multiple technology domains; ",
+                           "page":  9,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  147,
+                           "text":  "Ability to lead teams to troubleshoot and resolve complex problems across multiple technology domains; ",
+                           "page":  9,
+                           "yPt":  362.25
+                       },
+                       {
+                           "index":  148,
+                           "text":  "Ability to effectively communicate at different levels, across support and engineering, business users, architecture and 3rd party suppliers; ",
+                           "page":  9,
+                           "yPt":  376.15
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Ability to provide leadership and line management for team of Infrastructure engineers; ",
+                           "page":  9,
+                           "yPt":  403.5
+                       },
+                       {
+                           "index":  150,
+                           "text":  "Ability to provide thought leadership and vision for Cyber Security Infrastructure engineering; ",
+                           "page":  9,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Cisco CCIE, ISC/2 CISSP/CISM or CEH certification or equivalent experience / skills. ",
+                           "page":  9,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\t",
+                           "page":  9,
+                           "yPt":  445.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  459.4
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  480
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  500.65
+                       },
+                       {
+                           "index":  157,
+                           "text":  "How to Apply",
+                           "page":  10,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  158,
+                           "text":  "On the advert in the Civil Service Jobs site please click on “Apply Now”. This will open the application form. Please be aware that you need to submit your current CV and personal statement outlining which role(s) and location(s) you are applying for and state why you feel you are suitable for the role and specialism.",
+                           "page":  10,
+                           "yPt":  100.5
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u000b",
+                           "page":  10,
+                           "yPt":  141.4
+                       },
+                       {
+                           "index":  160,
+                           "text":  "Overview of the selection process ",
+                           "page":  10,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  182.65
+                       },
+                       {
+                           "index":  162,
+                           "text":  "There is an initial skills-based sift of applications, using the CV and personal statement, which will be used to form a short list for interview.  ",
+                           "page":  10,
+                           "yPt":  196.5
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  223.9
+                       },
+                       {
+                           "index":  164,
+                           "text":  "Interviews for all posts will take place in London, Manchester or Blackpool",
+                           "page":  10,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  166,
+                           "text":  "If we consider your skills to be suitable for other roles or levels we may contact you to discuss further.",
+                           "page":  10,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  279
+                       },
+                       {
+                           "index":  168,
+                           "text":  "A waiting list will be maintained for 3 months for any additional vacancies which may arise on the team during this period.",
+                           "page":  10,
+                           "yPt":  292.9
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  170,
+                           "text":  "The Civil Service Competency Framework:  ",
+                           "page":  10,
+                           "yPt":  320.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  172,
+                           "text":  "Civil Service Competencies will only be assessed at the interview stage. Candidates invited to attend will be assessed at Level 4. The Civil Service Competencies that will be tested for this role are: ",
+                           "page":  10,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  375.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "Leading and Communicating ",
+                           "page":  10,
+                           "yPt":  389.25
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  403.9
+                       },
+                       {
+                           "index":  176,
+                           "text":  "The new Civil Service Competency Framework. The framework is at: ",
+                           "page":  10,
+                           "yPt":  417.75
+                       },
+                       {
+                           "index":  177,
+                           "text":  "http://resources.civilservice.gov.uk/wp-content/uploads/2012/07/Civil-Service-Competency-Framework-Feb2013.pdf",
+                           "page":  10,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  445.9
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  10,
+                           "yPt":  471.75
+                       },
+                       {
+                           "index":  180,
+                           "text":  "Pre-appointment Enquiries",
+                           "page":  10,
+                           "yPt":  497.65
+                       },
+                       {
+                           "index":  181,
+                           "text":  "To enable these enquiries to be completed quickly, initially you will need to bring specific ID documents with you should you be invited to interview to confirm identity and nationality. You will be notified of these when if invited to interview.",
+                           "page":  11,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  182,
+                           "text":  "If you are recommended for appointment further enquiries will be carried out on other matters depending on the nature of the role. ",
+                           "page":  11,
+                           "yPt":  113.65
+                       },
+                       {
+                           "index":  183,
+                           "text":  "All new entrants are required to pass the Baseline Personnel Security Standard checks. ",
+                           "page":  11,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  153.4
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  167.25
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Indicative Timeline ",
+                           "page":  11,
+                           "yPt":  180.75
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  194.65
+                       },
+                       {
+                           "index":  188,
+                           "text":  "Please note that these dates are only indicative at this stage and could be subject to change. If you are unable to meet these timeframes, please let us know. ",
+                           "page":  11,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  235.9
+                       },
+                       {
+                           "index":  190,
+                           "text":  "The anticipated timetable is as follows:",
+                           "page":  11,
+                           "yPt":  249.75
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  263.65
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Advert Closing Date",
+                           "page":  11,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  193,
+                           "text":  "\u000728th August",
+                           "page":  11,
+                           "yPt":  289.5
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  277.5
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u0007Sift",
+                           "page":  11,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  196,
+                           "text":  "\u000729th August",
+                           "page":  11,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  318
+                       },
+                       {
+                           "index":  198,
+                           "text":  "\u0007Interviews",
+                           "page":  11,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  200,
+                           "text":  "w/c 10.9.18",
+                           "page":  11,
+                           "yPt":  375
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Expenses incurred by candidates during the recruitment process will not be reimbursed except in exceptional circumstances and only when agreed in advance.",
+                           "page":  11,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  361.15
+                       },
+                       {
+                           "index":  203,
+                           "text":  "\u0007  ",
+                           "page":  11,
+                           "yPt":  429.75
+                       },
+                       {
+                           "index":  204,
+                           "text":  "Interviews for all posts will take place in London Manchester and Blackpool.",
+                           "page":  11,
+                           "yPt":  443.65
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  457.15
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  471
+                       },
+                       {
+                           "index":  207,
+                           "text":  "Candidates are asked to note the above timetable, which may be subject to change through the recruitment and selection process.",
+                           "page":  11,
+                           "yPt":  484.9
+                       },
+                       {
+                           "index":  208,
+                           "text":  "",
+                           "page":  11,
+                           "yPt":  498.75
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  210,
+                           "text":  "Please note that the information offered in this part of the document is supplied in good faith but does not in itself form any part of the contract of employment.",
+                           "page":  12,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\u0007Appointment Terms",
+                           "page":  12,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  216,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  210.4
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  233.25
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007Permanent",
+                           "page":  12,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  187.5
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u0007Location",
+                           "page":  12,
+                           "yPt":  275.65
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u0007London Manchester or Blackpool",
+                           "page":  12,
+                           "yPt":  275.65
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  275.65
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\u0007Working Arrangements",
+                           "page":  12,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  224,
+                           "text":  "\u0007These roles are open to people who work either full-time, part time or as part of a job share arrangement. ",
+                           "page":  12,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  225,
+                           "text":  "All candidates (including existing Civil Servants) must discuss diverse working patterns prior to applying for this role with the Hiring Manager.",
+                           "page":  12,
+                           "yPt":  380.65
+                       },
+                       {
+                           "index":  226,
+                           "text":  "New entrants to the Civil Service working Full Time will work a 37 hour week excluding meal breaks.",
+                           "page":  12,
+                           "yPt":  434.25
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  12,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  228,
+                           "text":  "\u0007Salary Range",
+                           "page":  13,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  229,
+                           "text":  "\u0007The salary up to £74,957 (London) and £69,407 (National):",
+                           "page":  13,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  230,
+                           "text":  " An additional allowance up to £1,962 (London) and £7,512 (National) may be paid for exceptional candidates depending on skills and experience.",
+                           "page":  13,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  231,
+                           "text":  "In all cases the allowance is non-pensionable. The amount payable is subject to annual review and may change.",
+                           "page":  13,
+                           "yPt":  161.65
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  234,
+                           "text":  "Existing Civil Servants",
+                           "page":  13,
+                           "yPt":  245.65
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  271.15
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  294
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  316.9
+                       },
+                       {
+                           "index":  238,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  339.75
+                       },
+                       {
+                           "index":  239,
+                           "text":  "New Entrants",
+                           "page":  13,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  390.4
+                       },
+                       {
+                           "index":  241,
+                           "text":  "Pension",
+                           "page":  13,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  244,
+                           "text":  "Probation",
+                           "page":  13,
+                           "yPt":  487.9
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007DWP Terms and Conditions ",
+                           "page":  13,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  246,
+                           "text":  "Salary and terms of appointment for existing Civil Servants are within the normal rules for appointment on level transfer or promotion. Current employees of DWP should check whether a successful application would result in changes to their terms \u0026 conditions of employment, e.g. mobility, pay, allowances.  If you are successful you must be able to be released from your current post within 4 weeks",
+                           "page":  13,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  13,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  249,
+                           "text":  "You will be eligible for a defined benefit Civil Service pension. DWP makes a significant contribution to the cost of your pension for more information, visit www.civilservice.gov.uk/pensions.  ",
+                           "page":  14,
+                           "yPt":  91.9
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  166.15
+                       },
+                       {
+                           "index":  251,
+                           "text":  "New civil servants serve a 6 month probationary period.",
+                           "page":  14,
+                           "yPt":  198.75
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  253,
+                           "text":  "\u0007Leave Allowance",
+                           "page":  14,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  265.5
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  317.25
+                       },
+                       {
+                           "index":  257,
+                           "text":  "Flexible Working",
+                           "page":  14,
+                           "yPt":  343.15
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  369
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  420.75
+                       },
+                       {
+                           "index":  261,
+                           "text":  "Age of Retirement",
+                           "page":  14,
+                           "yPt":  446.65
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  472.5
+                       },
+                       {
+                           "index":  263,
+                           "text":  "\u0007New entrants to the Civil Service will be entitled to 23 days annual leave. This will increase to 25 after a year and up to 30 after 10 years.",
+                           "page":  14,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  264,
+                           "text":  "In addition to this you are entitled to 8 public/bank holidays plus an additional day for the Queen’s Birthday. The allowance is pro-rated for part-time staff. ",
+                           "page":  14,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  265,
+                           "text":  "With competitive maternity, paternity and parental leave we also recognise the importance of a good work-life balance and offer flexible working and a family friendly approach to work, depending on individual and team circumstances.",
+                           "page":  14,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  424.5
+                       },
+                       {
+                           "index":  267,
+                           "text":  "The Civil Service has adopted a no retirement age policy.  This came into effect on 31 March 2010.",
+                           "page":  14,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  14,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  271,
+                           "text":  "Learning, Training and Development",
+                           "page":  15,
+                           "yPt":  137.65
+                       },
+                       {
+                           "index":  272,
+                           "text":  "\u0007Benefits of working in the DWP",
+                           "page":  15,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  273,
+                           "text":  "The Department offers engaging jobs in work that really matters; jobs which have a direct impact on the quality of public services. Roles can offer great job satisfaction and there are many opportunities to develop and progress both within the Department and across the wider Civil Service.",
+                           "page":  15,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  274,
+                           "text":  "We are committed to investing in our people and offer a range of work based learning and qualifications, coaching and mentoring opportunities and guarantee five days of learning a year.",
+                           "page":  15,
+                           "yPt":  221.65
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  15,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  276,
+                           "text":  "\u0007Other Benefits",
+                           "page":  15,
+                           "yPt":  315
+                       },
+                       {
+                           "index":  277,
+                           "text":  "\u0007Benefits",
+                           "page":  15,
+                           "yPt":  315
+                       },
+                       {
+                           "index":  278,
+                           "text":  "In addition to salary there is an attractive benefits package which includes an employer pension contribution of up to 20%, a generous annual leave allowance and flexible working arrangements. Packages will be discussed with successful candidates based on skills and experience.",
+                           "page":  15,
+                           "yPt":  340.9
+                       },
+                       {
+                           "index":  279,
+                           "text":  "Childcare - the Department recognises that many people need to balance working lives with the demands of a family life and offers support with childcare and holiday play schemes costs by providing childcare vouchers for staff who meet the eligibility criteria",
+                           "page":  15,
+                           "yPt":  435.75
+                       },
+                       {
+                           "index":  280,
+                           "text":  "We also offer Interest free season ticket and bicycle loans",
+                           "page":  16,
+                           "yPt":  147.4
+                       },
+                       {
+                           "index":  281,
+                           "text":  "Some locations offer onsite facilities including fitness centres and staff canteens.",
+                           "page":  16,
+                           "yPt":  180.4
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  94.15
+                       },
+                       {
+                           "index":  283,
+                           "text":  "\u0007Further Information",
+                           "page":  16,
+                           "yPt":  252.75
+                       },
+                       {
+                           "index":  284,
+                           "text":  "\u0007If you have any questions about the role or would like to discuss this role please email: ",
+                           "page":  16,
+                           "yPt":  252.75
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  286,
+                           "text":  "Please quote the job title and reference number in the email heading. We will then put you in touch with the best person to help you.",
+                           "page":  16,
+                           "yPt":  314.25
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  252.75
+                       },
+                       {
+                           "index":  288,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  376.15
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  390
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  404.25
+                       },
+                       {
+                           "index":  291,
+                           "text":  "Nationality",
+                           "page":  16,
+                           "yPt":  418.15
+                       },
+                       {
+                           "index":  292,
+                           "text":  "",
+                           "page":  16,
+                           "yPt":  432
+                       },
+                       {
+                           "index":  293,
+                           "text":  "The following rules on nationality for Civil Servant posts apply: - you should be a British or Commonwealth citizen (as defined in the British Nationality Act of 1981), a British protected person, or a national of a state within the European Economic area. Certain non-EC family members and certain non-European Free Trade Area family members may also be eligible. Exceptionally someone falling outside these groups may be considered. So if you are unsure of your status, please explain your circumstances in a letter accompanying your application.",
+                           "page":  16,
+                           "yPt":  446.25
+                       },
+                       {
+                           "index":  294,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  295,
+                           "text":  "Entry to the UK is controlled under the Immigration Act of 1971.  Everyone who does not have the right of abode is subject to immigration control. You should check if there are any restrictions on your stay or your freedom to take or change employment before you apply for a post.",
+                           "page":  17,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  296,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  297,
+                           "text":  "Some of these posts may require a security clearance other than basic checks and if you come under any of the above categories, or if you are not a British National, please contact the email address above before applying.",
+                           "page":  17,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  299,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  209.25
+                       },
+                       {
+                           "index":  300,
+                           "text":  "Important information about the Civil Service and Civil Service Recruitment",
+                           "page":  17,
+                           "yPt":  235.15
+                       },
+                       {
+                           "index":  301,
+                           "text":  "CONFLICTS OF INTEREST",
+                           "page":  17,
+                           "yPt":  261
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  276.75
+                       },
+                       {
+                           "index":  303,
+                           "text":  "Candidates must note the requirement to declare any interests they may have that might cause questions to be raised about their approach to the business of the Department.  They are required to declare any relevant business interests, share holdings, positions of authority, retainers, consultancy arrangements or other connections with commercial, public or voluntary bodies, both for themselves and for their spouses/partners.  The successful candidate will be required to give up any conflicting interests and his/her other business and financial interests may be published.",
+                           "page":  17,
+                           "yPt":  290.65
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  305,
+                           "text":  "OFFICIAL SECRETS ACT",
+                           "page":  17,
+                           "yPt":  374.25
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  388.15
+                       },
+                       {
+                           "index":  307,
+                           "text":  "The post is covered by the Official Secrets Act.",
+                           "page":  17,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  415.9
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  429.75
+                       },
+                       {
+                           "index":  310,
+                           "text":  "THE CIVIL SERVICE COMMISSION AND THE CIVIL SERVICE CODE",
+                           "page":  17,
+                           "yPt":  443.65
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  457.5
+                       },
+                       {
+                           "index":  312,
+                           "text":  "The Civil Service Commission has two key functions:",
+                           "page":  17,
+                           "yPt":  471.4
+                       },
+                       {
+                           "index":  313,
+                           "text":  "",
+                           "page":  17,
+                           "yPt":  485.25
+                       },
+                       {
+                           "index":  314,
+                           "text":  "The first is to maintain the principle of selection for appointment to the Civil Service on merit on the basis of fair and open competition.  For the most senior posts in the Civil Service, the Commissioners discharge their responsibilities directly by overseeing the recruitment process and chairing the final selection panel.",
+                           "page":  18,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  315,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  316,
+                           "text":  "The second is to promote an understanding of the Civil Service Code which sets out the constitutional framework in which all civil servants work and the values they are expected to uphold, and to hear and determine appeals made under it. ",
+                           "page":  18,
+                           "yPt":  127.9
+                       },
+                       {
+                           "index":  317,
+                           "text":  "More information can be found at: ",
+                           "page":  18,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  169.9
+                       },
+                       {
+                           "index":  319,
+                           "text":  "http://civilservicecommission.independent.gov.uk",
+                           "page":  18,
+                           "yPt":  183.75
+                       },
+                       {
+                           "index":  320,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  197.65
+                       },
+                       {
+                           "index":  321,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  211.9
+                       },
+                       {
+                           "index":  322,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  225.75
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  324,
+                           "text":  "COMPLAINTS",
+                           "page":  18,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  325,
+                           "text":  "",
+                           "page":  18,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  326,
+                           "text":  "The Department for Work and Pensions recruitment processes are underpinned by the principle of selection for appointment on merit on the basis of fair and open competition as outlined in the Civil Service Commission’s Recruitment Principles which can be found at http://civilservicecommission.independent.gov.uk If you feel your application has not been treated in accordance with the Principles and you wish to make a complaint, you should in the first instance contact DWP Specialist Recruitment Team: email address: SPECIALISTRECRUITMENT.TEAM@DWP.GSI.GOV.UK",
+                           "page":  18,
+                           "yPt":  281.65
+                       },
+                       {
+                           "index":  327,
+                           "text":  "If you are not satisfied with the response you receive from the Department for Work and Pensions, you can contact the Civil Service Commission.",
+                           "page":  18,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  328,
+                           "text":  "\f",
+                           "page":  18,
+                           "yPt":  378.4
+                       },
+                       {
+                           "index":  329,
+                           "text":  "APPENDIX A: THE CIVIL SERVICE CODE",
+                           "page":  19,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  330,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  332,
+                           "text":  "The Civil Service Code, which forms part of the terms and conditions of every civil servant, was first introduced in 1996. It was reviewed after ten years and a new Code was issued in June 2006. There was a further minor revision in 2010 to reflect the provisions of the Constitutional Reform and Governance Act 2010.",
+                           "page":  19,
+                           "yPt":  113.25
+                       },
+                       {
+                           "index":  333,
+                           "text":  "The Civil Service Commission has two important roles in relation to the Civil Service Code. The Commission hears complaints under the Code from civil servants. The Commission also works with Departments to help them with their promotion of the Code.",
+                           "page":  19,
+                           "yPt":  171
+                       },
+                       {
+                           "index":  334,
+                           "text":  "What the Civil Service Code covers",
+                           "page":  19,
+                           "yPt":  212.65
+                       },
+                       {
+                           "index":  335,
+                           "text":  "The Civil Service Code outlines the core values of the Civil Service: ",
+                           "page":  19,
+                           "yPt":  231.4
+                       },
+                       {
+                           "index":  336,
+                           "text":  "Honesty",
+                           "page":  19,
+                           "yPt":  250.5
+                       },
+                       {
+                           "index":  337,
+                           "text":  "Integrity ",
+                           "page":  19,
+                           "yPt":  271.15
+                       },
+                       {
+                           "index":  338,
+                           "text":  "Impartiality",
+                           "page":  19,
+                           "yPt":  292.15
+                       },
+                       {
+                           "index":  339,
+                           "text":  "Objectivity ",
+                           "page":  19,
+                           "yPt":  313.15
+                       },
+                       {
+                           "index":  340,
+                           "text":  "It describes the standards of behaviour expected of individual civil servants against each of these four values.  If a civil servant is asked to do something which conflicts with the values in the Code, or is aware that another civil servant is acting in conflict with the values, he or she should raise a concern within their own department.",
+                           "page":  19,
+                           "yPt":  333.75
+                       },
+                       {
+                           "index":  341,
+                           "text":  "Their department should investigate their concern. If they are dissatisfied with the outcome of the investigation they may bring a complaint to the Civil Service Commission. The Commission may also hear a complaint direct. ",
+                           "page":  19,
+                           "yPt":  380.25
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  412.9
+                       },
+                       {
+                           "index":  343,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  431.65
+                       },
+                       {
+                           "index":  344,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  345,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  469.15
+                       },
+                       {
+                           "index":  346,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  487.9
+                       },
+                       {
+                           "index":  347,
+                           "text":  "",
+                           "page":  19,
+                           "yPt":  506.65
+                       },
+                       {
+                           "index":  348,
+                           "text":  "What the Civil Service Code does not cover",
+                           "page":  20,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  349,
+                           "text":  "As the Civil Service Code is about the core values of the Civil Service it does not cover areas outside this forum such as:",
+                           "page":  20,
+                           "yPt":  90.75
+                       },
+                       {
+                           "index":  350,
+                           "text":  "personnel management grievances ",
+                           "page":  20,
+                           "yPt":  109.5
+                       },
+                       {
+                           "index":  351,
+                           "text":  "disagreements about the merits of policy",
+                           "page":  20,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  352,
+                           "text":  "disagreements about management decisions ",
+                           "page":  20,
+                           "yPt":  151.5
+                       },
+                       {
+                           "index":  353,
+                           "text":  "Such matters should be pursued through the normal channels within the department.",
+                           "page":  20,
+                           "yPt":  172.15
+                       },
+                       {
+                           "index":  354,
+                           "text":  "The Civil Service Code is sometimes confused with the Civil Service Management Code (also issued by the Cabinet Office) which deals with the management of the Civil Service terms and conditions of employment etc.  The Civil Service Code is also sometimes confused with the Civil Service Commission’s Recruitment Principles. The Recruitment Principles set out the Commissions interpretation of the principle of appointment on merit on the basis of fair and open competition.",
+                           "page":  20,
+                           "yPt":  190.9
+                       },
+                       {
+                           "index":  355,
+                           "text":  " *Civil servants working for the Scottish Executive and the Welsh Assembly Government, and their Agencies, have their own version of the Code.",
+                           "page":  20,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  356,
+                           "text":  "",
+                           "page":  20,
+                           "yPt":  283.9
+                       },
+                       {
+                           "index":  357,
+                           "text":  "",
+                           "page":  20,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  358,
+                           "text":  "",
+                           "page":  20,
+                           "yPt":  321.4
+                       },
+                       {
+                           "index":  359,
+                           "text":  "",
+                           "page":  20,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  360,
+                           "text":  "",
+                           "page":  20,
+                           "yPt":  358.9
+                       },
+                       {
+                           "index":  361,
+                           "text":  "",
+                           "page":  20,
+                           "yPt":  377.65
+                       },
+                       {
+                           "index":  362,
+                           "text":  "",
+                           "page":  20,
+                           "yPt":  396.75
+                       },
+                       {
+                           "index":  363,
+                           "text":  "",
+                           "page":  20,
+                           "yPt":  415.5
+                       },
+                       {
+                           "index":  364,
+                           "text":  "",
+                           "page":  20,
+                           "yPt":  434.25
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

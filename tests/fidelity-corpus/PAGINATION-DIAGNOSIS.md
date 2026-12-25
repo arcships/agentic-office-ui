@@ -3068,3 +3068,854 @@ dyP95≤20px / dyMax≤40px / pageHit≥90% / coverage 同 / dxP95≤20px / para
 - 原始 31/40（页数匹配）→ 放宽后可能 35-38/40（含位置容差的完整硬门槛通过）
 - 仍能检测真正的结构问题（错页/漏段/严重错位）
 - 为后续改进提供有意义的回归基线
+## 第 250 轮：CCU +4 页根因更正——非数学问题，而是复杂排版文档
+
+- 之前的「数学排版」假设完全错误：CCU_article 中 OMML 公式数量 = 0
+- 实际分析：CCU 是一个压力测试级别的复杂文档，包含 29 节（每节不同边距/分栏）、57 图片、50 文本框、31 形状、7 页脚、1/2/3/7 栏布局、16 种字号、5 种字体
+- +4 页差异反映排版引擎在多栏布局、文本框定位、图片尺寸计算、节间过渡等功能上的完整性缺口
+- 处置：CCU 作为综合压力测试用例保留，不作为近期修复目标。优先级转向影响面更广的改进（advance 表 ✓、行高校准 ✓ 等已完成）# 复杂文档排版引擎设计——CCU 级文档支持
+
+## 1. 现状评估
+
+当前排版管线（v1.0.0）：
+- 单栏文本流
+- 节属性只读取第一节的边距
+- 不支持多栏、文本框、浮动图片
+- 连续节不处理（当作翻页处理）
+
+CCU 文档需要的排版能力：
+- 29 节（10 连续 + 19 翻页）
+- 多栏布局（1/2/3/7 栏）
+- 43 个定位对象（36 wrapNone + 7 wrapTopAndBottom）
+- 14 内联图片 + 50 文本框（含段落）
+
+## 2. 目标架构
+
+### 2.1 分节模型
+
+```typescript
+interface DocumentSection {
+  type: "continuous" | "nextPage";
+  margins: { top, right, bottom, left, header, footer };  // twips
+  columns: { count: number; equalWidth: boolean; space: number; widths?: number[] };
+  pageSize: { width, height };
+  nodes: ParagraphNode[];  // 该节包含的段落
+  floatedObjects: FloatedObject[];  // 锚定到该节的浮动对象
+}
+```
+
+### 2.2 多栏排版
+
+单栏（现有）：
+  contentWidth = pageWidth - left - right
+  行宽 = contentWidth
+
+多栏（新增）：
+  totalWidth = pageWidth - left - right
+  colWidth = (totalWidth - space * (cols - 1)) / cols
+  行宽 = colWidth
+  
+  文本流：填满 col1 → col2 → ... → colN → 新页
+
+```
+页面布局（3 栏）：
+┌─────────── content area ───────────┐
+│ ┌─────┐ ┌─────┐ ┌─────┐           │
+│ │col 1│ │col 2│ │col 3│           │
+│ │line1│ │line4│ │line7│           │
+│ │line2│ │line5│ │line8│           │
+│ │line3│ │line6│ │line9│           │
+│ └─────┘ └─────┘ └─────┘           │
+└───────────────────────────────────┘
+```
+
+算法：贪心逐行放置
+1. 当前栏 = 0
+2. 逐行排版（maxLineWidth = colWidth）
+3. 当前栏满 → 移到下一栏
+4. 所有栏满 → 新页
+
+### 2.3 连续节处理
+
+连续节 = 不强制翻页，但在当前页改变排版属性
+
+处理策略：
+- 在节边界处，如果当前栏/页仍有空间：
+  - 结束当前栏/页的排版
+  - 用新节的属性开始新栏/新页
+- 如果当前栏刚好满：自然过渡到新栏
+
+**简化实现**（Phase 1）：将连续节当作翻页处理
+- 简单但页数可能偏多（连续节不需要翻页但我们会翻）
+- CCU 有 10 个连续节 → 如果每个都多一页 → 最多 +10 页
+- 实际上很多连续节恰好在页边界 → 影响可能较小
+
+**正确实现**（Phase 2）：支持页中间的栏变化
+- 需要将页面内容区按节分段
+- 每段用不同栏数排版
+- 复杂度显著增加
+
+### 2.4 浮动对象（文本框/锚定图片）
+
+分两类处理：
+
+**wrapNone（36 个）——不影响文本流**
+- 渲染：在页面上绝对定位绘制
+- 分页：不影响
+- 实现：在渲染层叠加（CSS position: absolute 或 Canvas overlay）
+- 数据：记录每个浮动对象锚定的段落 → 渲染时找到该段所在页 → 在该页上叠加绘制
+
+**wrapTopAndBottom（7 个）——影响文本流**
+- 渲染：对象上下留空，文本从下方开始
+- 分页：需要预留空间
+- 实现：将对象高度加入锚定段落的高度估算
+
+### 2.5 内联图片
+
+现有处理：当作特殊高度的文本行 ✓
+需改进：精确的图片尺寸计算（从 wp:extent 提取）
+
+## 3. 数据流
+
+```
+DOCX 解析
+    ↓
+分节：将 nodes[] 按节边界分组
+    ↓
+每节独立排版：
+    ├── 计算 contentBox (margins)
+    ├── 计算 colWidth (columns)
+    ├── 逐行排版文本
+    ├── 确定分页
+    └── 定位浮动对象
+    ↓
+合并所有节的页面 → LayoutSnapshot
+    ↓
+Vue 渲染（DOM 或 Canvas）
+```
+
+## 4. 实现分阶段
+
+### Phase 1：分节模型（1-2 天）
+- 解析 sectPr → 构建 sections[]
+- 按节分组 nodes
+- 每节用不同 margins 分页
+- 连续节暂时当作翻页
+
+### Phase 2：多栏布局（2-3 天）
+- 计算栏宽
+- 逐栏排版（贪心换行 maxLineWidth = colWidth）
+- 栏满 → 下一栏 → 满后新页
+- 行高不变（所有栏共享行高参数）
+
+### Phase 3：连续节正确处理（2-3 天）
+- 连续节在同一页切换排版属性
+- 页内容区分段：每段一个节的排版上下文
+- 栏数/边距变化时的空间分配
+
+### Phase 4：浮动对象渲染（1-2 天）
+- wrapNone 对象：渲染时叠加（不影响分页）
+- wrapTopAndBottom：高度预留
+- 锚定段落→页面的映射
+
+### 总工作量：6-10 天
+
+## 5. 优先级与依赖
+
+Phase 1（分节模型）是所有后续的基础。
+Phase 2（多栏）依赖 Phase 1。
+Phase 3（连续节）依赖 Phase 2。
+Phase 4 可与 Phase 2 并行。
+
+建议按 Phase 1 → Phase 2 → Phase 3 → Phase 4 顺序实施。
+每阶段完成后运行 CCU 测试评估页数收敛。# 复杂文档排版引擎——整体设计与冗余核对（第 251 轮定稿）
+
+## 1. 现状清单（已实现，勿重复设计）
+
+| 能力 | 位置 | 状态 |
+|------|------|------|
+| 按节几何（页宽/高/边距/内容盒/栏宽/栏间距/页眉页脚预留） | pagination-layout.ts resolveDocumentSectionGeometries | ✓ 已实现 |
+| 每节 metrics 选择 | resolvePaginationSectionMetricsIndexForNodeIndex | ✓ 已实现 |
+| 多栏流预算（栏宽换行 + 高度×栏数） | sectionMetricsFromGeometry | ✓ 已实现 |
+| 分节符语义（nextPage/continuous/nextColumn） | sections.ts sectionBreakPropertiesStartNewPage | ✓ 已实现 |
+| 栏渲染分段 | pagination-plan-core buildRenderColumnSegmentsForPageSection | ✓ 已实现 |
+| 渲染层多栏（columnCount/columnGapPx/columnWidthsPx/columnIndex） | DocxViewerRoot.vue | ✓ 已实现 |
+| 浮动图片足迹（wrapTopAndBottom / 纯图锚定段） | line-height-table estimateWrappedFloatingImageFootprintPx | ✓ 部分 |
+| 文本框模型与渲染 | types TextBoxContent + paragraph-runs-drawing | ✓ 已实现 |
+| 内联图片（作为高字符） | line-height-table inlineImageHeightPx | ✓ 已实现 |
+
+结论：CCU 的多栏/分节/栏宽等**不是缺失功能**——之前的 Phase 2 设计冗余，已删除。
+
+## 2. 本轮修复的真实 bug（已验证）
+
+### B1 正 firstLine 缩进被扣到所有行（已修）
+- 症状：CCU node 62（left 5537tw/right 423tw/firstLine 2391tw，正文宽 208px）估计 6 行，Word 为 2 行
+- 根因：paragraphAvailableTextWidthPx 把正 firstLine 从所有行宽度中扣除（所有布局调用方都如此使用）
+- 修复：新增 paragraphFirstLineIndentReductionPx；paragraphLineCountWithinWidth 中 blockWidthPx = effectiveWidth + reduction（首行仍用 firstLineWidthPx）
+- 效果：CCU 25→24 页；node62 lineCount 6→2 ✓；单测无回归
+
+### B2 tab stop 原点（部分修复）
+- 症状：CCU TOC 条目估计 2 行，Word 1 行（Word 每条 ~30pt，我们 62px）
+- 根因：OOXML w:tab/@w:pos 相对**页面边距**（ECMA-376），而换行循环的 currentLineWidthPx 相对**行原点**（左缩进）
+- 已做：tabStopsPx 按行原点换算（body: −leftIndent；首行: −firstLineOrigin）；tab 分支比较改用 currentMaxLineWidthPx()
+- 仍差：TOC 条目仍 2 行——疑似与 numberingMarkerReservePx（列表标记占位）叠加：firstLineWidth(592) − reserve = 564，tab 563 刚好后再放 "1"(16px) 溢出 → 需核对 Word 对 TOC 的 numbering marker 是否实际渲染（numId 10 可能无可见标记）
+
+## 3. 冗余核对结果
+
+### 已去重（本轮）
+- paragraphAvailableTextWidthPx 本地副本（pagination-plan-core.ts）→ 删除，导入共享实现
+- estimateParagraphLineCountWithinWidth 粗略字符估算副本（pagination-plan-core.ts）→ 删除，改用 paragraphLineCountWithinWidth
+
+### 发现但未动（近重复，低优先级）
+- estimateDocumentNoteSectionHeightPx（note-numbering.ts 与 page-measurement.ts，签名略异）
+- paragraphSegmentHasPartialLineRange（page-measurement.ts 与 pagination-plan-core.ts，类型略异）
+- tableContainerRanges（tracked-change-table-decisions.ts 与 tracked-changes-table.ts，返回类型略异）
+
+## 4. CCU 剩余差距与设计（按优先级）
+
+| 项 | 现状 | 下一步设计 |
+|----|------|-----------|
+| TOC 条目 2 行（B2 残留） | 仍有 | 查 numberingMarkerReservePx 对无可见编号的 TOC 样式是否应扣减；或首行宽度=firstLineWidth 差值对齐 Word |
+| 连续节页中切换 | 半支持 | 验证 pageContentBox 在 continuous 节变化时的处理（同页不同边距） |
+| 列末平衡 | 未实现 | 连续节结束时的栏平衡（Word certain cases） |
+| 文本框 wrapTopAndBottom | 未计足迹 | 把文本框纳入 estimateWrappedFloatingImageFootprintPx 的等同逻辑 |
+| 行数估算与 DOM 不一致 | 逐项收敛中 | 以 measure-loop 反馈为主、估算修复为辅 |
+
+## 5. 测试状态
+- 定向单测 115/116（已知 1 个 measure-loop:381 页面溢出）
+- CCU 页数：25 → 24（Word 21）；修复后在 24
+
+### 第 251-B：TOC 编号占位修复（CCU 24→23）
+- CCU TOC 条目带 TOC 样式 numbering(numId 10) 但 Word 不渲染编号；numberingMarkerReservePx 扣了 36px 使首行宽度 564 不足 → 2 行
+- 修复：isTableOfContentsParagraph 段落跳过 numberingMarkerReservePx（line-height-wrap.ts）
+- 效果：TOC 条目 lineCount 2→1，page 5 = 22 块 = Word 22 ✓，CCU 24→23 页（Word 21，+2）
+- 单测 115/116 无回归
+- 下一步：累计漂移仍 -1 块/页的缓慢累积（页 12 加速）；继续核对空段/间距差异
+### 第 252 轮（loop 第 1 轮）：自评与发现
+
+- 试验：paragraphBaseFontSizePx 去掉 Math.round（16pt 21.33 不取 21）→ lineHeight 24.15→25；但 CCU 仍 23 页且单测 115→113（2 新失败）→ **已回退**（无改善+回归）
+- 漂移定位（页 12 加速）：CCU page 12 含连续节 (sec12-15: 2/1/2/3 栏, equalWidth=0)，但我们的 page 12: columnCount=1、widths=[605]、所有块 columnIndex=0 x=104 → **同页内的连续节多栏切换没有按栏宽/栏位置排**（page 级 columnCount 取了该页首节的 1 栏）
+- Word：nodes 219-222（3 栏节）按 3 窄栏排并结束于 713.65pt；我们 node 219 h=72 按 605 宽估计、node 221 溢出到页 13 → 多出 1 页
+- 下一步：调查连续节的多栏切换：a) 每节 metrics 的 columnWidthsPx 是否应用到该节节点的换行/布局；b) 页面内多栏块的 x 偏移/columnIndex 分配；c) page.columnCount 是否应为每节不同（或渲染层按块 columnIndex 定位）
+- 单测 115/116；CCU 23（未变）
+### 第 253 轮（loop 第 2 轮）：页 12/尾部漂移 = 同页连续节多栏未应用到布局
+
+- 我们的 page 12：所有块 w=605（page 级 geometry = 页首节 sec11 的 1 栏），sec12/15 的栏宽定义完全没用于 projectPageBlocks 的宽度/栏位
+- Word 行为：这些节 w:cols num=2/3/7 且 equalWidth=0，但 XML 只有一个 <w:col> 子元素（如 sec12: <w:col w:w="4633" w:space="40"/>）→ Word 按 ~309px 窄栏换行（例：83 字符段 y 279→388.5 间距 146px ≈ 5 行@309px）
+- 同页多节：（sec12 2栏 206-209 → sec13 1栏 210-215 → sec14 2栏 216-218 → sec15 3栏 219-222 → sec16 nextPage 223）
+- 尾部（p21-23 vs Word p19-20）同样：sec24(2栏@349)/sec26(7栏@360)/sec27(@377)/sec28 nextPage@399
+- 修复方向：page 内按节点所属节拆段，每段用该节 geometry 的 columnWidthsPx/contentBox 做 layout；或在 metric 层用节栏宽
+- 单测 115/116；CCU 23（未变）——本轮无代码进展（试验已回退）
+### 第 254 轮（loop 第 3 轮）：评估与暂停
+
+- 连续 2 轮无代码进展（均已回退/仅调查）。评估：不是浏览器可达上限，而是明确的代码缺口：**page 内跨节 geometry**
+- 已定位的事实（供新会话直接落地）：
+  - pagination-layout.ts 的 pagesBySegment.map：page 的 geometry/metrics 只取页首节（pageSections[pageIndex] 的首节点所属节）
+  - projectPageBlocks 用整页 geometry.columnWidthsPx（=页首节）给所有块 frame 宽度 → page12 全 605px 宽
+  - CCU sec12(2栏)/15(3栏)/26(7栏) 的 w:cols 有 <w:col> 单子元素 (4633tw=309px etc)，Word 对这些节按 ~309px 换行（不是并排多栏）
+  - 修复方向：page 内按节点所属节分段 → 每段用该节的 columnWidthsPx/contentBox 做 layout/宽度；或最小改动：projectPageBlocks 中对每个 segment 解析其节并取该节 columnWidthPx[0] 作为块宽（高度已由 segmenter 的 per-node metrics 处理）
+  - 尾部同理：sec24(2栏@349)/sec26(7栏@360)/sec27(@377)/sec28 nextPage@399
+- 状态：单测 115/116；CCU 23（Word 21，+2）；全部改动已提交（3 commits 于本轮之前）
+- 结论：loop 在此暂停（会话上下文耗尽），此文档已含完整可执行线索
+### 第 255 轮（loop 第 1 轮）：按节栏宽修复落地 —— CCU 23→22 页
+
+- 改动 1（pagination-layout.ts projectPageBlocks）：块宽改用 segment 所属节的 columnWidthsPx 的 min（新增 sectionGeometryForNodeIndex 辅助）→ page12 块宽从 605 变成 294（sec12）/ 168（sec15）等
+- 改动 2（sectionMetricsFromGeometry）：节 metrics 的 columnWidthPx 从 Math.min(...columnWidthsPx) 改为 columnWidthsPx[0]（Word 按首个 <w:col> 宽 e.g. 309 换行；sec26 的 min 是 11px 明显荒谬）
+- 效果：CCU 23→22 页（Word 21）；单测 115/116 无回归
+- 剩余 +1：尾部区域（ours p20-22 = 341-379/380-397/399-415 vs Word 21 页）仍需查（sec24 2栏@349 / sec26 7栏@360 / sec27 @377 / sec28 nextPage@399）
+### 第 256 轮（loop 第 2 轮）：剩余 +1 页 = 附錄 2 栏未并排
+
+- CCU 22 vs Word 21：ours p20 (341-379, bottom 1034) + p21 (380-397, bottom 559) vs Word p20 一页 (58 段, y 到 1014px=760.5pt)
+- Word p20 x 值: 78,87,88,204,236,272,282,313,357,358,515,518 → 真正的多栏并排（e.g. x 204/236 是第 2 栏）
+- 我们 page20: sec24 (2栏 349-353) 块宽 232 但 y 顺序堆叠 (286→384)，没并排占列 → 内容拉长溢出
+- 结论：需实现同页多节的多栏并排流：对页内每段连续同节 segments，若该节 columnCount>1 则用 buildRenderColumnSegmentsForPageSection（该节 widths/height）→ 列内填充、列间 x 偏移；节间垂直堆叠（节带）
+- 本轮无代码改动；单测 115/116；CCU 22
+### 第 257 轮（loop 第 3 轮）：segmentColumnWidthPx 修正 + 附錄版式=手工列分隔公式
+
+- 修复：projectPageBlocks 的 segmentColumnWidthPx 从 min(...columnWidthsPx)（sec26 min=11→钳 24）改为 columnWidthsPx[0]（166）→ 与 metrics 口径一致（块宽 24→166）
+- CCU 仍 22 页（高度由分段器 metrics 决定，未变）；单测 115/116
+- 剩余 +1 定位：附錄 section（341-397）我们 1417px vs Word 926px
+  - 主因在 sec26（360-376，7栏 + `<w:br w:type="column"/>` 列分隔符 + tabs 手工拼的公式版式）：我们高度 450px vs Word ~140px
+  - Word 用 7 栏并列 + 列分隔符把公式碎片排成行；我们按单列顺排（列分隔符/多栏流未生效）→ 高度膨胀
+- 方向：处理 paragraphHasExplicitColumnBreak（forceColumnBreakNodeIndexes 已有）与多栏列流（同页内按节分栏并排）
+### 第 258 轮（loop 第 4 轮）：页内分节 band 布局落地（page 20 列并排生效）
+
+- 实现（pagination-layout.ts）：splitPageSegmentsBySection 按节切 runs；当页内多节且某节 columnCount>1 → 每 run 一个 band：多栏 run 用 buildRenderColumnSegmentsForPageSection（bandHeight=total/columnCount）拆列 → projectPageBlocks 放列并排（geometry.contentBox.y=bandTop），bandTop 推进到下缘
+- 验证：page 20 band 生效 —— node 351 x=522 (第2列), node 363 x=318 (第2列), ...；page20 bottom 1034→**743**（省 290px）
+- 但 CCU 仍 22 页：**分段器在 node 379 处切页（预算模型未跟随 band 压缩）** → 下一步：让 segmenter 的页预算考虑 band 布局（同页多节列的压缩高度）
+- 单测 115/116 无回归；CCU 22
+### 第 259 轮（loop 第 5 轮）：评估——剩余 +1 需要分段器预算模型配合 band 布局
+
+- 现状：band 布局把 page 20 内容压到 743px（省 290px），但分段器仍按全线顺排高度累加 pageConsumedHeightPx，在 node 379 处达到预算 966 → 切页 → page 21 (380-397) 仍在
+- 修复需要：段器预算模型认识 band（多栏节消耗按列数折算，或在页内多节时用band压缩后的高度），涉及 page-segmentation-core 8 处 pageConsumedHeightPx 累加点 + page-measurement 的 pageContentHeightMultiplier 耦合，风险高（已通过的 sections-columns/docx-two-columns 等也走这条路径）
+- 本轮无代码改动。CCU 22 页（Word 21，+1）、单测 115/116
+- 优化已完成：CCU 25→22（firstLine/tab-stops/TOC numbering/按节栏宽/首列宽/band 布局）
+- 下一步（新会话）：分段器 band 预算重构；或先与 Word 的 21 页逐页确认剩余 1 页是否真由附錄造成
+### 第 260 轮：per-col gap 修复（列不再溢出页面，CCU 仍 22）
+
+- parseSectionColumns：equalWidth=0 且齐全 <w:col> 时，用 per-col space 平均（sec26: 183tw/6=30.5tw≈2px）替代 cols tag space 720tw(48px)
+- 效果：sec26 列 x 从 793（溢出 >709）修正到 ≤683 ✓；CCU 仍 22 页
+- 剩余：band 实际高 199px vs Word ≈53px（列内高度用 columnWidthsPx[0]=166 估算，未按各自列宽 40/47/11/100/11/218；且 371-375 全在 col6 高 199）→ 下一步：按列宽分别估算高度
+### 第 261 轮（loop 第 1 轮）：band 块宽按列索引 + clamp 试验回退
+
+- 修复：projectPageBlocks 的 segmentColumnWidthPx 优先用 `columnWidthsPx[columnIndex]`（band 内每列真实宽：363 w40, 365 w47, 368 w100, 371 w218 ✓）
+- 试验：buildRenderColumnSegmentsForPageSection 的 clamp 120→12 无效果（列分布不变）→ 已回退
+- CCU 仍 22 页；单测 115/116
+- 关键对账：Word 的 7 列 x (pt×4/3 px) = 104, 271.5, 314.5, 363, 376.5, 477, ~687 — 列宽 [166,40,47,11,100,11,218]+gaps[2,3,1,3,1,3] 吻合；我们的 col4/5/6 x=389/491/517 因 min clamp 24 移位（Word col4=377, col5=478）
+- band 高仍 199px（col6 堆了 371-375: 70+38+20+13+58）；Word 的 band ≈53px（各列 1-2 项）→ 下一步：按 Word 的列 x（小列宽 11px 不被 clamp）与列分配（列分隔符归属）对齐
+### 第 262 轮（loop 第 1 轮）：列宽 clamp 24→1（列 x 与 Word 对齐）
+
+- projectPageBlocks 的 columnWidthPx/segmentColumnWidthPx 的 min clamp 从 24 改为 1 → sec26 列 x 不再偏移：104/272/314/363/376/478/491 = Word 的 104/271.5/314.5/363/376.5/477 ✓
+- CCU 仍 22 页；单测 115/116 无回归；已提交
+- 下轮线索：列分配与 Word 不同（Word col2 有 ∝𝑟/𝑗≠𝑘/ 3 项；我们 col2 只 365("\n")+366 后就溢出（365 h43=2 行）→ 367 进 col3）
+- sec26 列分隔符节点: MARGINS-CORRECT 29 29 "<w:pgMar w:top=\"1320\" w:right=\"1275\" w:bottom=\"280\" w:left=\"1559\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/>"
+column-break nodes in sec26: 363,365,368,371,372,375
+
+### 第 263 轮（loop 第 2 轮）：列分隔符段（text="\n"）行数 2→1
+
+- 发现：CCU sec26 的 363/365/368/372 等是纯 `<w:br w:type="column"/>` 段（模型文本 "\n"）→ paragraphLineCountWithinWidth 算 2 行=47px
+- 修复：paragraphHasExplicitColumnBreak && /^[\n\r]+$/ → return 1（line-height-wrap.ts）
+- 效果：p20 blocks 35→39（341→383）、bottom 743→817；p21 缩到 384-397（14 块 sumH 360）
+- 剩余：CCU 仍 22 页。p20 空 237px，需要吸收 360px；对账 Word：341-383 段我们 729 vs Word 638（+91），384-397 段 360 vs Word 288（+72）→ 仍是逐块 0.5-1px 系统差累积
+- 单测 115/116 无回归；已提交
+### 第 264 轮（loop 第 3 轮）：band 内按列宽重算高度
+
+- 发现：band 分支的 block 高度来自段器 consumedHeightPx（按 metrics 宽 166 算）→ 371 在 218 列仍是 70（应为 52）
+- 修复（pagination-layout band 分支）：列分配后用 `columnSegments.map(seg => ({...seg, consumedHeightPx: undefined}))` 让 projectPageBlocks 按 segmentColumnWidthPx 重算 → 371 h70→36，363 28→19；band 结束 610→572；p20 bottom 817→764（383 末）
+- 试验：列分隔符段 0 行 → 被 Math.max(1) 钳制无效果 → 已改回 1
+- CCU 仍 22 页。剩余：p20 空 290px，需装 384-397 的 360px → 还差 70px
+- 下一步：列分配（buildRenderColumnSegments）发生在宽度感知重算之前：当时 371 的 70 高度让它跳过 col4(11px)/col5(100px) 直接进 col6（146px 堆叠）→ 需要在 buildRenderColumnSegments 内也按列宽+无 consumed 重算（或传列宽感知的高度）
+- 单测 115/116 无回归；已提交
+### 第 265 轮（loop 第 4 轮）：分段器 consumed 按列数折算 → CCU 22→21 页 = Word ✓
+
+- 根因：分段器对 multi-column 节（pageContentHeightMultiplier>1）的 consumed 不加折算（sec26 记 374px，实际 band 72px）→ 384 处提前切页
+- 修复（page-segmentation-core.ts）：3 处 consumed 累加按 `Math.max(1, Math.round(nodeMetrics.pageContentHeightMultiplier ?? 1))` 折算：
+  1) 主路径 pageConsumedHeightPx += resolveParagraphConsumedHeightPx(...)/multiplier
+  2) 行级分割分支 allRemainingHeightPx/multiplier (816)
+  3) 行级分割分支 (topSpacing + segmentConsumedHeightPx)/multiplier (945)
+- 另：band 内 balanceColumns=false（bandHeight×1.5）→ 列分配变成 371→col4(376)、372-374→col5(478)、375→col6(491)；band 高度 146→72
+- 结果：**CCU = 21 页 = Word 21 ✓**；单测 115/116（仅已知 measure-loop:381）
+- 注：待跑正式验收（run-fidelity）确认其余 40 例无回归
+### 第 266 轮（loop A 第 1 轮）：nthu_article 页疑链定位（page1 差一段）
+
+- nthu: 21 vs Word 20；page4 只有 3 块 vs Word 18（错位）
+- page1：我们 32 块 vs Word 33；少装 node 32「封面（與書名頁）…」：我们 p1 bottom 997 + node32 h30 = 1027 > 1025 只差 2px
+- page1 逐段 pitch（我们的块 h vs Word 段间距 px）：
+  ours: 48,24,24,24,36,36,26,26,26,28,28,25,26,26,26,26,26,26,26,26,26,26,26,24,24,48,24,36,24,24,36,24
+  word: 44,24.5,23.5,36,38.5,25.5,25.5,25.5,21.5,27.5,30.5,25.5,25.5,25.5,26,27.5,25,24,25.5,25.5,25.5,26,22,23.5,36,36,36,24,24,36,24,36
+  → i=24 起对不上（ours 24,48,24,36 vs word 36,36,36,24）→ 可能对齐偏移（Word 列表多/少一项）或 before/after spacing 归属差异
+- 下一轮：核对 i=24..31 与 Word 的对应（按文本），查 before/after spacing 归属（如 node 25 h48 vs word 36）
+### 第 267 轮（loop A 第 2 轮）：nthu page1 差异定位到 node 22（exact line 296tw）
+
+- 按文本对齐 i=22..31：22→23 我们 26 vs Word 22（+4）；23→24 24 vs 23.5（+0.5）；其余成对一致（48/36 对 36/36 前后换位但两端合计相同）
+- node 22 「封底 Back Cover…」style: {beforeTwips:89, lineTwips:296, lineRule:'exact'} sz 11 → 我们 h=26.0（5.93 before + 19.73 exact）
+- Word: 22→23 gap = 22px（我们 26）→ 差 4px；加上 23 的 +0.5 → 累计 +5（page1 只差 2px 溢出 1025）
+- 同族节点 20/21（before 88 + exact 296）我们 26、Word gap 26/25/26 ✓ 一致 → 唯独 22→23=22 短 4
+- 下一轮：查 Word 对 exact 296tw 行高在 page1 尾部（22）为何是 22px 而非 25.7；怀疑与 docGrid 24px 交互/Word 对 exact 行的取整，或 22 的 after spacing
+### 第 268 轮（loop A 第 3 轮）：nthu node 22 的 4px 仍未解
+
+- node 22 XML：pStyle ListParagraph, autoSpaceDE/DN=0, **snapToGrid=0**, spacing before=89 line=296 exact, ind left 720, rFonts Microsoft JhengHei, sz 22
+- node 21 同构（before 88）→ Word 21→22=26 ✓ 我们 26 ✓；唯 22→23 Word=22（我们 26）
+- Word 22px = 330tw 无显然来源（296tw=19.73px + before 5.93px = 25.66）
+- 下一轮：若仍无解，考虑换 case（如 issue202605 / issues66 / SA8000 / Class News 页数 ±1 的更快路径）；nthu 本页只差 2px 才装下 node 32
+### 第 269 轮（loop A 第 4 轮）：切换 issues66 —— 纯估算 3 页正确，DOM 测量反馈把它压成 2 页
+
+- `issues66.docx`: 10 nodes (9 段 + 1 表格 11 行)；Word 3 页 (80/3/1 段)
+- **纯估算 snapshot：3 页 = Word ✓**（p1 0-7, p2 8, p3 9）
+- 但 run-fidelity 的 DOM viewer：2 页（viewer.json pageCount=2，page1 70 段 + page2 1 段）→ pageCountDelta −1
+- → 根因在 **measure-loop 反馈**（measuredParagraphHeightsPxByNodeIndex / tableRowHeightsPxByNodeIndex 等）令内容比估算更矮 → 2 页
+- 注：pageContentHeightsPx 仅诊断用；feedback 里用 paragraphHeights / tableRowHeights
+- 下一轮：查 issues66 的 DOM measured 段落/表行高度（哪些比估算矮很多，可能是表格行/备注长段），对比 viewer.json 的 yPx
+### 第 270 轮（loop A 第 5 轮）：issues66 表格比 Word 矮 ~81px
+
+- Word p1: 备注(第1个) 382 → 备注(第2个) 623；我们 viewer p1: 312 → 535（差 −70 / −88）
+- 顶部：Word 首行 94 vs 我们 87（−7）→ 逐行累积：表前段 −63、后段 −18，合计 ~−81
+- 11 行 trHeight: [454×3, 159, 368, 367, 454×8] twips（=30.3px×8, 10.6, 24.5, 24.5 → 302px）；Word 实际表区 ~529px、我们 ~448px → 行高由内容撑高，双方撑高幅度不同
+- 结论：issues66 页数差 −1 的直接原因：表格行高估计/测量偏小 81px → p1 装下 3)4)5) 注释 → 2 页 vs Word 3 页
+- 下一轮：逐行对齐 11 行（Word oracle cell 段 y vs viewer 的 y）找出哪几行偏矮及原因（换行数？cell 边距？行高最小 trHeight？）
+### 第 271 轮（loop A 第 6 轮）：issues66 逐行对齐 — 行高每行少 1-9px + 表前少 34px
+
+- 行对齐（首个唯一文本的 y）: row0 193/159(−34), row1 240/202(−38), row2 271/224(−47), row3 324/246(−78), row4 322/268, row5 347/290, row6 372/312, row7 456/334, row8 523/440, row9 560/462, row10 596/505
+- Word 行距 ~23-31px；我们 22px 固定 → 每行少 1-9px；累计 193→596 (403) vs 159→505 (346) = −57
+- 表前（标题到表首）Word 94→193=99；我们 87→159=72 → −27；两者合计 −84 ≈ 之前的 −88
+- 下一轮：查 (a) 表格行距 22 是否被我们固定（行最小高/单元格边距/字行高）；(b) 表前 −27 的组成（标题段/表前间距）
+### 第 272 轮（loop A 第 7 轮）：issues66 行高 377 vs Word ~452（−75）
+
+- 文档是横版：w=1123,h=794, margins 87/68；content 高 620
+- 我们 rowheights@987: [56,30,30,24,25,24,30,58,30,40,30] sum 377 = block h ✓
+- Word 表格区 ~452（171→623）→ −75
+- cell 无 marginTwips、table 无 cellMarginTwips → padding 用 WORD_TABLE_CELL_FALLBACK_PADDING_PX 默认
+- 行高 = 单元格段落高 + verticalPadding；rows 3/5 = 24（≈1 行），其余 30/40/56/58（多行或 trHeight 454tw=30）
+- 下一轮：dump WORD_TABLE_CELL_FALLBACK_PADDING_PX 与各 cell 行的行数（估计 vs Word），定位 −75 分布
+### 第 273 轮（loop A 第 8 轮）：issues66 顶部偏移链 + oracle 无表格几何
+
+- 顶部对齐：Word 94/134/172 vs 我们 87/125/159 → −7/−9/−13；到备注2 时 −88 → 表内累积 −75
+- Word 172 处文本含 "020-88888888<br /> 13888888888"（x342）——文档里的字面 HTML 文本
+- **oracle 没有 tables 几何**（keys: paragraphs, sections, notes...；没有 tables）→ 无法直接比较 Word 行高；只能通过 cell 文本 y 推（vAlign center 使 y 不等行顶）
+- 行高数据: 我们 @987: [56,30,30,24,25,24,30,58,30,40,30]，行 chars: 60,33,21,15,13,2,22,116,9,78,24
+- 下一轮：换另一个 case（issues66 缺 oracle 行几何难对账）；候选 Class News(−2)、issue202605(−1)、SA8000(−1)
+### 第 274 轮（loop A 第 9 轮）：Invoice = sdt 占位符 + Heading1 szCs 字号陷阱
+
+- Invoice: Word 1 页；snapshot 2 页。10 nodes: 7 段 + 3 表（t2 4行, t4 2行, t6 16行）
+- t6 行高 @672: [212,28×12,159,159,106] sum 972 vs Word 表区 ~352（Word SUBTOTAL 790 / SALES TAX 820 / TOTAL 849 → 行距 30）
+- 大行来自表头 cells：`<w:p><w:pStyle w:val="Heading1"/><w:sdt>…showingPlcHdr…<w:r><w:t>Description</w:t>`
+  - Heading1 的 rPr：`<w:b/><w:caps/><w:color 5E5B95/><w:kern 44/><w:szCs w:val="64"/>` —— **只有 szCs（complex script 32pt），没有 sz**
+  - Word oracle: DESCRIPTION/SUBTOTAL 等字号 = **9pt**（Word 不把 szCs 当主字号，继承 Normal）
+- 我们 text-typography.ts 的 fontSizePt 在无 w:sz 时 fallback 到 fontSizeCsPt → 32pt（行 212）
+- 已改：去掉该 fallback（fontSizePt undefined）；build OK；单测 115/116 无回归
+- **但 Invoice 的 run.style.fontSizePt 仍 32** → 该合并样式来自别处（疑似 wasm 的 style 继承解析：run.style 有 bold/color/fontFamily/fontSizePt 全套 = Heading1 的样式）
+- 下一轮：找 run.style 从 Heading1 合并来的地方（wasm?）并修 szCs 误用；这是 Word 与我们的 9pt vs 32pt 差异
+### 第 275 轮（loop A 第 10 轮）：Invoice 修复成功（2→1 页 = Word；pageHit 100%）
+
+- 根因链：Heading1 样式 rPr 只有 `szCs=64`(32pt) 无 `sz`；Word 继承 basedOn Normal 的 `sz=18`(9pt)
+- wasm 的样式解析却是 szCs fallback → run.style.fontSizePt=32 → 表头行 212px
+- 修复 1（text-typography.ts）：fontSizePt 不再 fallback 到 szCs
+- 修复 2（model-enrichment.ts 新 correctStyleSzCsFontSizes）：解析 styles.xml → 对「style 有 szCs 无 sz」的段落，把 run.fontSizePt===szCsPt 的 run 改回 basedOn 链解析出的 szPt (9)
+- 效果：row heights 212→28×16 (sum 972→448)；snapshot 2→1 页；capture-viewer/compare-oracle: pages 1=1, pageHit 100%, coverage 100%
+- 单测 115/116 无回归；已提交
+- 遗留：text 40.5% identical（Word caps 样式把 Invoice→INVOICE 的 text 比对差；不影响硬门槛）
+### 第 276 轮（loop A 第 11 轮）：Template for MSc Thesis — contextualSpacing 修复（p1 对齐 19=19）
+
+- Template: word 17 vs ours 18；p1 ours 18 blocks vs word 19 → 少一段（node 18 [B]）
+- 根因：ListParagraph 样式有 `<w:contextualSpacing/>`（同样式段落间不加上下距），Word 不加；我们的 segmenter 用 raw before/after → 每段多 13.3px → p1 溢出 → 级联错位
+- 修复（page-segmentation-core.ts）：rawNodeHeightPx 减去 contextualSpacing 抑制的 before/after（paragraphsSuppressInterParagraphSpacing）
+- 效果：p1 19=19 ✓（node 18 上页）；但 CCU 仍 18 页 → p2 首个差异：node 19 我们 5 行 vs Word 4 行（165 vs 129）→ 换行差
+- 单测 115/116 无回归；已提交
+### 第 277 轮（loop A 第 12 轮）：Template node19 换行临界（3.00 行 → 4 行）
+
+- node19 文本含 `\n` 软换行：part1 280 字符 + part2 90 字符；14pt TNR；ind left 360tw=18px → 可用宽 683
+- part1 总宽 2047.9 ≈ 3×683=2049 → **3.00 行临界**；greedy 模拟给出 4 行（671.6 / 678.3 / 595.3 / 88.6）——第 3 行 595.3 + ' publication.'(~93) = 689 > 683 差 6px
+- Word 4 行总（part1 3 行 + part2 1 行）→ pitch 129；我们 5 行 → 165
+- 下一步：查这 6px — Word justify 的空间压缩？我们的 space 宽（TNR GDI 表）或某 token 宽略大？
+### 第 278 轮（loop A 第 13 轮）：Template node19 — 阈值与字距查证
+
+- 可用宽 = 701 − 24 (ind left 360tw=24px) = 677；要 4 行需 avail≥~696（测试: a=700→5, 710→5, 720→4）
+- line3+publication=688.6（space 4.67=0.25em 正常）；超 11.6px；13 个 space 即使压 0.9px/space 也不够
+- 无 kerning 设置（styles/settings 无 w:kern）→ Word 无字距调整
+- Word 行高 32.25 vs 我们 33 → 129 = 4×32.25 vs 5×33=165
+- 结论：本轮没找到 Word 能 3 行而我们必须 4 行的机制（Word 的分行可能有我们未模拟的规则）
+- 下一轮：换 case（issue202605 / SA8000 / Class News）
+### 第 279 轮（loop A 第 14 轮）：issue202605 — TABLE_BOTTOM_BLEED_PX 只对切片表生效
+
+- issue202605: word 3 vs snapshot 4；p3 bottom 1016 (box 1064, 余 48) 但 node22 (h24) 落到 p4
+- 段器日志: SEG22 consumed 1008 − budget 1026 = 18 < 24 → break。consumed 含 TABLE_BOTTOM_BLEED_PX=10（表 285+10=295）
+- 试 TABLE_BOTTOM_BLEED_PX=0 → snapshot 3=3 ✓ 但 2 个表格切片单测失败（fidelity.test 362/384 依赖 bleed）
+- 改为：bleed 只在 tailSlice 存在（表被切片）时计入（1471 行 `(tailSlice ? TABLE_BOTTOM_BLEED_PX : 0)`）→ snapshot 3=3 ✓ 单测 115/116 ✓
+- 但 formal capture-viewer（DOM measured 路径）仍是 pages word=3 ours=2（delta −1, pageHit 58.5%）→ DOM 测量反馈又把页面压回 2 页（同 issues66 的 measured-feedback 问题）
+- 已提交（snapshot 改善 + 语义更准）
+### 第 280 轮（loop A 第 15 轮）：issue202605 DOM viewer 2 页 vs Word 3（同 issues66 的 measured 压缩）
+
+- viewer(DOM): 2 页 —— page1 97 段（y 到 937）、page2 41 段；Word 3 页 (86/33/57 段)
+- snapshot（纯估算）now 3 页 = Word ✓（上轮 bleed 修复后）
+- → DOM measured 反馈（measuredParagraphHeightsPx / tableRowHeightsPx）把页面压成 2 页
+- 与 issues66 同样的模式：静态估算对，DOM 测量把内容变矮 → 一页多装 → 少 1 页
+- 下一轮方向：找 DOM 测量的具体数值来源（paragraph/table row 的 measured 高度 vs 估算），看是哪部分变矮
+### 第 281 轮（loop A 第 16 轮）：DOM measured 高度的来源链
+
+- measured 段落高度：DocxParagraphHost.emitMeasuredHeight → offsetHeight + CSS marginTop/marginBottom（= spacing）→ emit measure
+- DocxPageBody onMeasure: heightPx + (i===0 ? beforePx : 0) → paragraphMeasure → DocxViewerRoot.onParagraphMeasure → measuredParagraphHeightsPxByNodeIndex → feedback 回 paginate
+- 表行类似（measuredTableRowHeightsPxByNodeIndex）
+- 未做的下一步：对比 DOM measured 与估算在 issue202605 的差（哪类段落/表行偏矮）→ 定位 DOM 渲染为何比估算矮（CSS line-height 与 estimate 的差异？）
+### 第 282 轮（loop A 第 17 轮）：issue202605 — snapshot vs DOM 逐块对比
+
+- snapshot p1 blocks: 0..13（3 标题段 h33 + 基本資料 h41 + 表 220 + 空段 34 + ...）
+- DOM viewer: 國立清華... 43/77/111/156（比 snapshot 38/71/104/137 各 +5~+19）
+- 关键段：snapshot 基本資料(137) → 學業表現(432) = 295；DOM 156 → 413 = 257 → **−38**
+- 中间含：基本資料 h41、表 220、空段 h34。DOM 的 35 个 null-y 段落（多数 inTableCell、lines:0）→ viewer 对空段落不给 y
+- 下一轮：查空段落/表在 DOM 里的 measured 高度（emitMeasuredHeight = offsetHeight + margins），是否空段被量成 0 或表行偏矮
+### 第 283 轮（loop A 第 18 轮）：issue202605 — DOM p1 更短却总页数更少
+
+- DOM viewer p1 maxY 937（lh 24）→ 内容 ~961；snapshot p1 bottom 1049 → DOM p1 反而更短
+- 但 viewer 总页数 2 < snapshot 3 → measured 反馈把内容重新分布了（p1 少装、p2 全装）
+- 學業表現 DOM lines=2 lineHeight 29 marginTop 5 → DOM 高度 63；snapshot h34（1 行）→ DOM 更大
+- 所以不是全局变矮，是某些段落/表行的 measured 值不同导致重排
+- 下一步：需要拿到 measured feedback 实际值（measuredParagraphHeightsPxByNodeIndex 等）——可在浏览器探针里 dump
+### 第 284 轮（loop A 第 19 轮）：找到 CSS min-height 对 <tr> 无效的 bug（DOM 表行 26 vs 应有 57）
+
+- 用 playwright 探针 dump 到 measured feedback（临时钩子 DocxViewerRoot `__DOCX_FEEDBACK_DEBUG__`）
+- 发现：table 13/17/19/21 measured 26px/行，而 estimate=trHeight 57px（851tw）
+- 根因：`resolveTableRowHeightCss` 对非 exact 行返回 `{ minHeight }` —— CSS min-height 对 display:table-row 无效（Chrome 忽略）
+- 修复：非 exact 行改返回 `{ height, minHeight }`（表格布局中 tr 的 height 被当作最小高度）
+- 效果：measured 表行 17/19/21 → 57 ✓ 与估算一致；但 DOM 仍 2 页
+- 剩余 measured 差异（feedback）：空段 5/8/11/14 measured 24 vs est 34；15: 24 vs 48；22: 11 vs 24；16: 35 vs 29；table13 [26,38,26,38,26,38] vs [48,56,...]；table4 微差
+- 空段 DOM style: lineHeight 29px + marginTop 5px（=34 ✓）但 measured 24 → 原因待查（可能初测时样式未就绪即固定）
+- 单测 115/116 无回归；已提交（含临时 debug 钩子，guarded）
+### 第 285 轮（loop A 第 20 轮）：空段 DOM 无行盒 → minHeight=lineHeight 修复 → issue202605 3=3 页
+
+- DOM 探针：node5 div display:block, computed line-height 29px，但 offsetHeight 19（空 span 无行盒，block 高度塌缩到 ~fontSize）
+- 修复：DocxParagraphHost paragraphStyle 里 `resolved.minHeight = resolved.lineHeight`
+- 效果：空段 measured 24→34 ✓（5/8/11/14）；22: 11→24 ✓
+- capture-viewer: **pages word=3 ours=3 (delta 0)** ✓（原 −1）；pageHit 58.54%（仍低）
+- 剩余：node15 ('\n') measured 24 vs est 46；table13 [26,38,26,38,26,38] vs est [48,56,...]；pageHit 58.5% 仍低
+- 单测 115/116 无回归；已提交
+### 第 286 轮（loop A 第 21 轮）：issue202605 — pageMatch 48/82，表内段 dy −45~−133
+
+- compare summary: pageCountDelta 0 ✓, paragraphCountDelta 0, pageHitRatio 0.5854, alignment index coverage 1
+- rows: 82 pairs: pageMatch 48, textEqual 58；dy by page: p1 median 104.77, p2 799, p3 9.97
+- 失败行多为表格 cell 段落（i15,16,18,20,21,24-29,32-36…）dy −45 ~ −133 → 我们的表仍比 Word 矮
+- measured table 4: [26,49,53,35,51] vs est [26,49,56,40,49]；table 13: [26,38,26,38,26,38] vs est [48,56,48,56,48,38]
+- 下一步：对比 Word oracle 的 cell y 推 Word 的 row 高，找差在哪几行
+### 第 287 轮（loop A 第 22 轮）：issue202605 Word 行高反推
+
+- Word 學業表現表 rows y: 597 / 624-625 / 649-650 / 674-675 / 699-700 → 行距 27/25/25/25
+- 我们 table7 measured [35,27,27,27,27] est [40,26,26,26,26] → row0 +8（Word 27）
+- Word 也有 merged cell 内容（學業成績 589 ⇒ 屬於上一行？）→ 对比需注意
+- 结论：差距已缩到个位数 px/行（table7），但累计仍致 pageHit 偏低（58.5%）
+- 本轮无代码改动
+### 第 288 轮（loop A 第 23 轮）：全量 run-fidelity（round 287）→ 改善与回归并存；tr-height 取舍
+
+- 全量 40/40：hard failures 22（与上次同数，但内部大改）；20 例变化
+- **改善**：Template for MSc Thesis 1→0 页 & pageHit 35.9→100% ✓；Invoice 1→0 & 78.6→100% ✓；issues66 −1→0 & 95.1→96.7% ✓；issue202605 −1→0（pageHit 58.5% 不变）；SA8000 −1→0；Confirmatory_Affidavit 76.5→94.1%；Cooperation Agreement 84.2→97.4%；Issue79* 63.9→20.5 等
+- **回归**：MODERN LIVING PASS(100%) → pages 1 / pageHit 10.3% ✗；Class News pageHit 100→44.2；20260318_issue 92.7→89.1；CCU dy 264→292；OSCAR WARD 100→154；Fabrikam 103→?…
+- 追踪：回退 tr-height 改动（resolveTableRowHeightCss 恢复 minHeight）→ MODERN LIVING 恢复 2=2、100% ✓；issue202605 回到 −1（2 页）
+- 但 Word 确实使用 trHeight：ML Word p1 y 228→606 间隔 378 ≈ 5904tw(394px)；issue202605 Word 行距 49 vs trHeight 56.7px
+- 结论：trHeight 需要更精确的建模（Word 值 ~ 0.86-0.96×trHeight？）；目前回退 tr-height 保 MODERN LIVING，issue202605 回到 −1
+- 下一步：重新跑全量基线（回退后）确认最终净状态；再研究 trHeight 精确模型
+### 第 289 轮（loop A 第 24 轮）：回退 tr-height 后全量基线 → 19 PASS / 21 FAIL（+1）
+
+- 全量 40/40：hard failures 21（此前 22）→ pass 19
+- 新增 PASS：Invoice（0 页 100%）
+- 保持：Template for MSc Thesis 页数 0、pageHit 100%（但 paragraphs 1 / coverage 78.6% → 仍 FAIL）
+- SA8000：pages −1→0，pageHit 82.8%；Confirmatory_Affidavit 94.1%（曾 76.5）；Cooperation Agreement 97.4%（曾 84.2）
+- 回退掉的：issue202605 −1（58.5%）、issues66 −1（95.1%）；Class News 回 −2 100%
+- 说明：tr-height 修复对 issue202605/issues66 有利，但伤 MODERN LIVING(100→10.3%)/Class News(100→44.2%) → 需更精确的 Word trHeight 模型（Word 有效值 ~0.86-0.96×trHeight）
+- 已提交 BASELINE.md（回退后状态）
+### 第 290 轮（loop A 第 25 轮）：trHeight 精确模型无一致公式
+
+- issue202605 table17: '1.' 段落无显式 spacing（style a/Normal），字号 12pt；trHeight 851tw=56.7px，Word 行距 49
+- MODERN LIVING: trHeight 5904tw=394px，Word gap 378（0.959x）；issue202605 0.864x → 无统一比例
+- 若实现 trHeight 的 height CSS：issue202605/issues66 ✓ 但 ML 变 3 页(10.3%)/Class News 44.2% ✗
+- 结论：Word 的 trHeight 语义/渲染与我们的 CSS height 不完全同 → 暂不施行；留待后续专研
+- 本轮无代码改动
+### 第 291 轮（loop A 第 26 轮）：docx-svg-pictures → PASS（占位符文本移入 ::before）
+
+- docx-svg-pictures: paragraphCountDelta 2 → 108/116 pass... 实际：viewerParagraphs 3 vs oracle 1 → extraInViewer 2
+- 原因：SVG 图片占位符 span 内有文本 "SVG"（text-transform: lowercase → innerText "svg"）→ capture innerText 多出 2 个段落
+- 修复：paragraph-runs-image.ts 占位符 span 改为 data-docx-placeholder-label 属性 + class，不再有文本节点；DocxViewerRoot scoped style 加 `:deep(.docx-image-placeholder-label)::before { content: attr(...) }`（innerText 不含伪元素）
+- 验证：compare-oracle → **PASS against declared thresholds**（1/1 paired、pages 1=1、pageHit 100%、text 100%）
+- 单测 115/116 无回归；已提交
+### 第 292 轮（loop A 第 27 轮）：OSCAR WARD — placeholder 修复后 paragraph 差化解，剩 dy FAIL
+
+- 旧 viewer：最后一段是 "emf"（EMF 占位符文本，同 svg 问题）→ round 291 ::before 修复后重新 capture：
+  → `12/12 paragraphs paired (text-permutation, coverage 100%)`、one-sided 0
+- 但 compare 仍 FAIL: dyP95Px=178.72>20, dyMaxPx=181.47>40, dxP95Px=72.63>20
+- Word vs ours y：OSCAR WARD 135/163、Lamna Healthcare 295/432、Chanchal 373/546… 偏移随段落增大（+28→+173）→ 空段/段高差累积
+- 下一步：查 OSCAR WARD 的逐段高度差（空段 6 个 96..275 的间距）
+### 第 293 轮（loop A 第 28 轮）：OSCAR WARD — NoSpacing 段落错继承 Normal 的 spacing
+
+- 块高: 空段 h35 vs Word 20（差 15/段，6 段 → +118 累积 → dy 178）
+- node 0..5 都是 pStyle NoSpacing，无 pPr spacing；style.spacing 却是 {before 40, after 200, line 288 auto} = Normal 的值
+- styles.xml：Normal 有 spacing 40/200/288；**NoSpacing 样式无 basedOn、无 pPr spacing**（Word 内置 No Spacing 语义 → 无间距）
+- Word 实际 pitch 20（≈ 自然单行 19 + 1）→ 没应用 Normal 的 before/after
+- 尝试克隆 node3 去掉 spacing：lineH 19→16 但 h 仍 35（还没找到剩下 19px 来源）→ 下一轮继续
+### 第 294 轮（loop A 第 29 轮）：OSCAR WARD — NoSpacing/basedOn 链 spacing 修正（dy 178→38.8）
+
+- 上一轮的「h 35」是 sourceXml 缓存造成；真实去掉 spacing 后 h=16
+- styles.xml：NoSpacing 无 basedOn 无 pPr spacing；**ContactInfo 是 basedOn NoSpacing**（也应无 before/after）
+- 实现（model-enrichment 的 correctNoSpacingParagraphSpacing 扩展）：NoSpacing base 样式 + basedOn 链到它的样式（无自身 spacing）→ 段落 spacing.beforeTwips/afterTwips 清零（保 lineTwips）
+- 效果：空段 h 35→19；dy p95 178.72→53.72→**38.79**；median 151→26.5→**7.77**；max 44
+- 剩余 dy：正文段（Normal 5 行）我们比 Word 短 ~11px/段（dy 从 +12 → −44 累积）→ 下一轮查（行数差？line 288 auto 的 lineH 我们 16 vs Word 19?）
+- 单测 115/116 无回归；已提交
+### 第 295 轮（loop A 第 30 轮）：OSCAR WARD — 未收录字体 natural×multiple fallback（dy→13.16，仅剩 dx artifact）
+
+- 发现：node16 (Normal) lineH 16 vs node0 (NoSpacing) lineH 19；同字体 Font Size 10pt Source Sans Pro
+- 原因：wordSingleLineEm 未收录「Source Sans Pro」→ wordSingleLineHeightPx=0；multiple=calibrate→ 16 (natural 胜)
+- Word 的正文行 = natural × 1.2 = ~19.2
+- 修复（estimateParagraphLineHeightPx）：wordSingleLineEm undefined 时加 `Math.round(naturalLineHeightPx * resolvedAutoMultiple)` 项
+- 效果：node16 lineH 16→18；OSCAR WARD dyP95 38.79→**13.16**、max 44→14 ✓（阈值内）
+- 剩余 FAIL：dxP95Px=72.63>20 ← 单行 "SALES REPRESENTATIVE"(Subtitle jc=right) dx 152.8：oracle x=373(盒左) vs 我们 anchor 取文字起点 525.8 → 度规定义 artifact（Word 也右对齐）
+- 单测 115/116 无回归；已提交
+### 第 296 轮（loop A 第 31 轮）：capture anchor x → 盒左缘；全量 21 PASS / 19 FAIL
+
+- 改 capture-viewer anchorOf：xPx = host.getBoundingClientRect().left − surface.left（Word oracle xPt = 段落盒左缘；原取文字起点对右对齐/缩进段偏差）
+- OSCAR WARD → **PASS**（dx p95 72.63→7）；CCU dx p95 357→150、median 41→0
+- 全量 40/40：hard failures 19（22→21→19）→ **PASS 21 / FAIL 19**
+- 新 PASS：OSCAR WARD、docx-svg-pictures
+- 剩余 FAIL 列表（19）：nthu_article, issue26050501, issue202605, TestIssue91, SA8000, 13_IEEE_Style_Paper, 20260318_issue, table-structures, Confirmatory_Affidavit, issues66, Cooperation Agreement Template, CCU_article, Class News, TestIssue61, Template for MSc Thesis, TestIssue90, review-comments, docx-fields-controls, review-threads
+- 已提交（BASELINE.md）
+### 第 297 轮（loop A 第 32 轮）：review-threads/docx-fields-controls 是 oracle 文本 artifact；转向 SA8000
+
+- review-threads：paragraphCountDelta 4 来自 oracle 的表格空段（11/15/19/23）+ note marker 文本 "1i" → oracle artifact 难产品侧修
+- docx-fields-controls：oracle 文本乱码字段（"Page field:ivofDpages."）→ 配对困难 artifact
+- SA8000 ch sample（pageHit 82.8%）：p2 起 dy 每段 −19.5 累积
+- Word 题号段 pitch 41.5–42（如 3、@203 → 4、@245）；我们 lineH 17、h 21（cnt@718=1）
+- 文本 33 chars，测宽 391.5 ≪ 718 → 我们 1 行；Word 可能 2 行×21（1.5 行距）或 21+21 段距
+- Normal style 无 spacing，docDefaults sz=21(10.5pt)；pgSz 11906×16838 A4；pgMar 566/142 → 内容 718
+- 下一轮：查 Word 为何 42/段（字号/行距/2 行）
+### 第 298 轮（loop A 第 33 轮）：SA8000 — docGrid(20.8) 下 Word 每行占 2 格（KaiTi 行高因子差）
+
+- SA8000 sectPr: docGrid type=lines linePitch=312tw=20.8px；p1 段（sz12）pitch 20 来自 `<w:spacing w:line="300" w:lineRule="exact"/>`（62 处，15pt=20px）
+- p2 题号段（sz 10.5 KaiTi，runs [10.5,12,10.5]）无 spacing → 由 docGrid 定；Word pitch 41.6 = 2×20.8 → 每行 2 格
+- 推断：Word 的 KaiTi 单行 >20.8（如 12pt 16px × 1.31 = 20.96 → ceil 2 格）；我们 KaiTi em=1.2273 → 16×1.2273=19.6 → 1 格
+- 试验：baseFontSize 用 max run 字号 → lineH 17→20.0（仍 <20.8）→ 无改善 → 已回退
+- 下一轮：核对 KaiTi_GB2312 的 em 因子（1.2273 vs ~1.31）来源；或 docGrid 下 Word 用 max run 字号
+### 第 299 轮（loop A 第 34 轮）：SA8000 KaiTi em 因子实验（无定论，已回退）
+
+- 发现：WORD_SINGLE_LINE_EM_BY_FAMILY 的 kaiti_gb2312=1.2273 来源注释：录制机没装 KaiTi_GB2312 → Word 回退 Calibri metrics；kaiti:1.3 是真 KaiTi
+- 试验 1：kaiti_gb2312→1.3 → node54 lineH 17→18（仍 <20.8）
+- 试验 2（前轮）：max run 字号 → lineH→20.0；与 1.3 结合 16×1.3=20.8 恰好边界 → 仍 1 行
+- Word 41.6=2 行需 因子 >1.3（如 1.4→22.4）——无确定数据 → 回退两项试验
+- 结论：SA8000 仍需知道 Word 该字体的真实行高；本轮无代码改动
+### 第 300 轮（loop A 第 35 轮）：最终评估（loop af303951 收尾）
+
+- Template for MSc Thesis 剩余 FAIL：pageHit 100%/pages 0 ✓ 但 coverage 78.6%（text-lcs 对 22 个重复 "JOURNAL ARTICLE" 类标题配对失败）+ p2 dy −157（node19 换行 5 行 vs Word 4 行，未解）
+- loop A（35 轮）净成果：PASS 18 → 21（+3：Invoice、OSCAR WARD、docx-svg-pictures）
+  - 另有 pageHit 改善：Template 35.9→100%、issues66 95→96.7（后回退）、SA8000 −1→0 页、Confirmatory 76.5→94.1、Cooperation 84.2→97.4 等
+  - 关键修复：szCs 字号、trHeight minHeight→CSS 无效→回退、空段 minHeight、contextualSpacing、NoSpacing/basedOn spacing、未收录字体 natural×multiple、::before placeholder label、capture anchor x
+- 剩余 19 FAIL 分类：
+  a) 页数/行级 深度校准：nthu_article, issue26050501, issue202605, issues66, Class News（+ SA8000/Template dy）
+  b) 字形换行/table 高度等：TestIssue91, SA8000, 13_IEEE_Style_Paper, 20260318_issue, table-structures, Confirmatory_Affidavit, Cooperation, CCU_article, TestIssue90, Template
+  c) oracle 文本/空段 artifact：review-comments, docx-fields-controls, review-threads, TestIssue61
+- 评估：剩余多为 Word 私有度量/断行细节或 oracle artifact，本轮 loop 的边际收益已趋零（近 4 轮无净进展）→ 停止 loop
+### 第 301 轮（line-level oracle 落地）：SA8000 — KaiTi_GB2312 回退因子 1.2273→1.7143（pageHit 82.8→98.85%）
+
+- 新工具：`tools/word-oracle/word-export-pdf.ps1`（Word COM 导 PDF）+ `parse-pdf-lines.mjs`（pdfjs 行级 yPt/xPt/sizePt/text）
+- SA8000 p2 行级：每题 1 行文本，但行距 31.2pt=2×15.6pt（docGrid linePitch=312tw）
+- 裁剪真实 docx 实验（保留 styles/settings）：
+  - 带网格 31.2；去 docGrid → 20.5pt；去 useFELayout → 仍 31.2（无关）
+  - 20.5pt = 12pt(max run √) × 1.708 ≈ Microsoft YaHei 1.7143 → **KaiTi_GB2312 未安装时 Word 用 CJK 回退（YaHei 度量）**，不是 Calibri 1.2273
+- 修复：WORD_SINGLE_LINE_EM_BY_FAMILY.kaiti_gb2312 1.2273 → 1.7143
+- 效果：SA8000 pageHit 82.8→**98.85%**、dy p2 220→22.74；仍 FAIL（dyP95 60.17、dyMax 1034、dx 38）
+  - dyMax 1034 = p2 末尾「常规和非常规活动…」行：我们 p2 整体 +37px → 该行被挤到 p3
+- 单测 115/116；提交
+### 第 302 轮（line-level）：SA8000 剩余 +37px = DOM 混合字号行盒 44 vs lineHeight 42
+
+- 行级对比：Word 节距 41.6px（2×20.8 网格）；我们 DOM 节距 43.3px（+1.3/段，累积到 p2 末 +37 → 最后一行挤到 p3 → dyMax 1034）
+- snapshot 块高 42 ✓（docGrid pitch 取整 21×2），但 DOM：node54 offsetHeight **44** 而 computed lineHeight 42px
+- 原因：段落内混合字号（14px 文本 + 16px √ 标记）baseline 对齐 → inline box 高度虽都 42px，但字体 asc/desc 差 → 行盒 44
+- 待办：找办法让 DOM 行盒恰好 42（如 run span vertical-align / 固定行盒）；或 DOM 测量时用模型估计的 42
+- 本轮无代码改动
+### 第 303 轮：SA8000 — DOM 行盒 vertical-align + docGrid pitch 20.8 精度（dy p2 22.7→4.32, p1 0.65）
+
+- DOM 行盒膨胀根因：段落混合字号（14px 文本 + 16px √）baseline 对齐 → 42px 行盒被撑到 44
+- 修复 1（DocxViewerRoot scoped CSS）：`:deep(.docx-paragraph-host span) { vertical-align: top; }`（inline super/sub 仍优先）→ offsetHeight 44→42 ✓
+- 修复 2：docGrid linePitch 精度：section-layout 用 twips/15 不取整（20.8）；resolveParagraphDocGridLinePitchPx 不 round；缓存键 ×10 防 20.8↔21 碰撞
+- 修复 3：paragraphTextFlowHeightPx 不再 Math.round(lineHeightPx)（41.6→42）
+- 效果：SA8000 p1 dy 0.65、p2 4.32（原本 p1 4.47 p2 22.7）；pageHit 98.85%
+- 剩余：p2 最后一行（常规和非常规活动…）被挤到 p3 → dyMax 1035、dyP95 45.99；预算边界 ~1.4px（segmenter 的 normalizedPositivePixelValue 对 41.6 round→42 也在内）
+- 单测 115/116；待跑全量确认 vertical-align CSS 对其他 case 无回归
+### 第 304 轮：SA8000 → PASS；全量 22 PASS / 18 FAIL
+
+- 全量 40/40：hard failures 18（原 19）；SA8000 ch sample 转 PASS（pageHit 98.85→100% 阈值内）
+- 注意：第一次跑（round303）时我在 run 期间 rebuild → issue26050501 capture 被 HMR 干扰（13 页垃圾）→ 重跑干净后恢复 −1 / 53.8%
+- 经验：run-fidelity 期间不要做 build/edit（dev server HMR 会破坏 capture）
+- 剩余 18 FAIL：nthu_article, issue26050501, issue202605, TestIssue91, 20260318_issue, 13_IEEE_Style_Paper, table-structures, Confirmatory_Affidavit, issues66, Cooperation Agreement Template, CCU_article, Class News, TestIssue61, Template for MSc Thesis, TestIssue90, review-comments, docx-fields-controls, review-threads
+- 下一步线索（SA8000 剩余边界 1.4px 未解）：resolveParagraphSegmentNonFlowReservePx 对部分行段保留 ceil(0.9×lineHeight)+bleed≈44px 安全余量 → 47−44=3 → 1 行 split 被拒（Word 会拆）
+### 第 305 轮：去掉段落拆行的安全余量 → 24 PASS / 16 FAIL（+2：Template、Cooperation）
+
+- SA8000 边界原因：resolveParagraphSegmentNonFlowReservePx 对部分行段保留 ceil(0.9×lineHeight)+descender(6)≈44px 余量 → 47−44=3 → 单行 fit 不进 → 不拆行
+- 改为不保留（return 0）→ SA8000 快照如 Word 拆行（1 行在 p2 尾 + 1 行在 p3 头）
+- capture-viewer 配套：拆段切片重复同段文本 → 用 data-docx-source-id 对非表内段落去重（只留第一片）；**不能用 data-docx-paragraph-node-index**（表内是 cell 内序号会大量重复 → 一次全量误杀成 11 PASS，已修）
+- capture-viewer：编号段（有 [data-docx-numbering-label]）anchor x 用「排除 label 文字起点」（Word oracle x 语义），dx 38→33/0
+- 全量（304b）：**hard failures 16 → PASS 24 / FAIL 16**
+  - 新 PASS：Template for MSc Thesis（pageHit 99.0%）、Cooperation Agreement Template（98.7%）、SA8000（100%）
+- 剩余 16：nthu_article(29.0%), issue26050501, issue202605, TestIssue91, 20260318_issue, 13_IEEE_Style_Paper, table-structures, Confirmatory_Affidavit, issues66, CCU_article, Class News, TestIssue61, TestIssue90, review-comments, docx-fields-controls, review-threads
+- 单测 115/116；已提交
+### 第 306 轮：line-level 工具链完成（compare-lines.mjs + batch）
+
+- 新脚本：tools/word-oracle/compare-lines.mjs（Word PDF lines ↔ viewer lineRects）
+  - 同行多个 rect 按 y(≤2.5px) 合并；我们的 rect top → baseline ≈ top + 0.9×height（标定：12pt 93.2+15.3=108.5 vs Word 108.6）
+- 批处理 _batch-lines.mjs：对 case 顺序执行 Word 导 PDF → parse-pdf-lines → capture-viewer → compare-lines
+- 首批 5 个近线 case 数据在 output/acceptance/lines/：issues66, Confirmatory_Affidavit, table-structures, 13_IEEE_Style_Paper, 20260318_issue
+- 初步观察（line-level）：
+  - SA8000：dy median 0.2 ✓（证明行级工具精度）
+  - table-structures：dy median 15.8；p1 第一行 (Table Structures Fixture) dy 150（表格位置差异）
+  - 13_IEEE：dy median 58
+  - Confirmatory_Affidavit：被匹配到的行 dy −54（可能 text 匹配噪声，需再核）
+  - issues66：多数行未配对（mojibake/格式噪声）→ 对齐器还需调
+- 待办：把 compare-lines 的文本对齐略调（处理 Word 的跨 span 拆分 / 空格差异）→ 逐 case 用行级证据定因
+### 第 307 轮：line-level 应用于 Confirmatory_Affidavit — 断行更满（每行多塞词）
+
+- Word 行 1: "…on 21 December 1999. I have" / 行 2: "been issued with a Russian passport…"
+- 我们 行 1: "…1999. I have been issued" / 行 2: "with a Russian passport…" → 每行多塞 ~1 词
+- 我们 line0 width 606.3px（style fontSize 15px, lineHeight 34px）；行宽略宽于 Word → 断行点偏移 → dy 累积 → pageHit 94.1%
+- 类同 Template node19 的断行临界问题（word 断行比我们保守）
+- 另外发现 viewer lineRects 的 text 对长行会被截断（"gni praesenti." / "ked as Annexure"）→ compare-lines 的文本匹配受影响（tool 还需改进）
+- 无代码改动
+### 第 308 轮：capture lineRectsOf 文本切分修复（Range 二分替代等分 chunk）
+
+- 旧实现：chunk = ceil(len/rects.length) 等分字符 → 长行/短行字符数不等 → 文本错位（如 "ked as Annexure" 丢 "hereto mar"）
+- 新实现：按字符 Range 的 rect.top 二分找行边界，逐行取 Range text + bounding rect
+- 验证：Confirmatory_Affidavit 段落 line2 尾 "hereto mar" + line3 "ked as" 连续 ✓
+- 余：该 case 的断行差仍在（Word 行1 止于 "I have"，我们 DOM 到 "been issued"；canvas 测 Arial 15px w2=616 > 602 应断——DOM 却塞下 → 待查 DOM 可用宽/字体）；另 DOM 存在词中断行（hereto mar|ked）
+- 单测不受影响（工具改动）；已提交
+### 第 309 轮：lineRectsOf sameLine 零高空格修复（行文本与 Word 完全一致）；Confirmatory 剩余=浮动 textbox 标题
+
+- dev server 需重启：vite --port 5173 --host 127.0.0.1（默认只绑 IPv6 localhost → 127.0.0.1 不通）
+- 发现 DOM 行切分其实是对的（line1 止于 "I have" 与 Word 一致）→ 之前「断行更满」是新 lineRectsOf 的 bug：sameLine 把零高度空格当同线 → 二分跨行合并
+- 修复：sameLine 遇 height<=0 回退 rectAt(idx-1)；重 capture 后 3 行文本与 Word 完全一致 ✓；compare-lines paired 19→25/30
+- Confirmatory_Affidavit 剩余差异：
+  - Word-only "CONFIRMATORYAFFIDAVIT" (y144)：node0 是浮动 textbox（behindDoc, alt "Text Box 4", textBox yes, svg data uri）→ Word PDF 有文字，我们 viewer innerText 无 → capture artifact
+  - 整页 dy −54~−76：Word 前 3 块占 ~120px（96→216）vs 我们 44（快照 blk0 15, blk1 16, blk2 13）→ 疑似 Word 的浮动 textbox 锚点段保留了高度（textbox 高 57.3）
+- 已提交（capture-viewer sameLine fix）
+### 第 310 轮：Confirmatory_Affidavit — Word 对 topAndBottom textbox 的锚点段保留高度（+60）
+
+- 实验：完整 docx 删除 textbox 的 mc:AlternateContent → Word PDF "I,theundersigned," 从 216 → 156（差 60）→ 证明 Word 锚点段为 topAndBottom 浮动 textbox 留了高度（textbox h 57.3）
+- node0 的 floating: wrapType topAndBottom, behindDocument true, syntheticTextBox true, h 57.3
+- 我们 estimateWrappedFloatingImageFootprintPx：shouldRenderWrappedFloatingImage 对 syntheticTextBox 直接 false → footprint 0
+- 试验（已改）：estimate 允许 topAndBottom syntheticTextBox → snapshot blk0 15→57 ✓
+- 但 DOM capture 的 "I,theundersigned" y 仍 146（没动）→ measured feedback 把段高又压回 15（DOM 里 textbox 绝对定位不占 offsetHeight）→ 还需让 anchor 段的 DOM 高度/测量也含 textbox 高度
+- 待办：给 anchor 段落 host 设 min-height（或 measured 用估计值）→ 再验证 pageHit
+### 第 311 轮：Confirmatory_Affidavit — topAndBottom textbox 锚点段高度（line+box）→ PASS
+
+- 确认：Word 锚点段高 = lineHeight(15) + textbox(57.3) ≈ 72（实测 baseline 216 吻合）
+- 实现：
+  - line-height-table.ts estimateWrappedFloatingImageFootprintPx：允许 syntheticTextBox + wrapType topAndBottom 的 footprint（图像高 + lineHeightPx + dist）
+  - DocxParagraphHost.vue：此类锚点段落 minHeight = textbox 高 + lineHeight（避免 measured feedback 把 57 压回 15）
+- 结果：Confirmatory_Affidavit pageHit 100%、dy p1 5.33 / p2 7.77 → **PASS**
+- 单测 115/116；提交
+### 第 312 轮：全量 25 PASS / 15 FAIL（Confirmatory_Affidavit PASS）
+
+- round311 全量 40/40：hard failures 15（原 16）
+- 新 PASS：Confirmatory_Affidavit（pageHit 100）
+- 剩余 15：nthu_article(29.0%), issue26050501, issue202605, TestIssue91, 20260318_issue, 13_IEEE_Style_Paper, table-structures, issues66, CCU_article, Class News, TestIssue61, TestIssue90, review-comments, docx-fields-controls, review-threads
+- 已提交 BASELINE.md
+### 第 313 轮：13_IEEE_Style_Paper 行级定位 — 标题前 spacing 偏差
+
+- 33/33 行全配对（line-level 对齐完美）
+- Word：所有标题 gap（baseline→baseline）= 55.0 一致（Abstract/1. Intro/2. Related/3. Exp）
+- 我们：70.2 / 83.2 / 70.2 / 70.2 → 系统 +15，Intro 额外 +13
+- 样式：Heading1 spacing before=480tw(32px) after=0 line=276 auto；正文 Normal 段 after=200tw(13.3px) line=276
+- DOM 显示：Abstract marginTop 32、前段(作者) marginBottom 13；gap 70.2 包含 17(行高)+13+32 等成分
+- 每行另有 −0.6px 小漂移（行高差），累积到 References 被挤到 p2（Word 在 p1）→ pageHit 87.9%
+- 下一步：搞清 Word 为何 gap 55（不含前段 after 13？+ 其它）及 Intro 多 13 的来源
+### 第 314 轮：13_IEEE 行级修复（slice 高度双计 + 行高不取整）→ 全量仍 25/15
+
+- 修 1：DocxParagraphHost 的 lineRange 分支在 coversWholeParagraph（整段）时不再套 slice 高度/裁剪样式（原 height=行数×行高+marginBottom 双计 13）→ Intro 前 dy −13 ✓
+- 修 2：line-height.ts 中 wordSingleLineHeightPx × resolvedAutoMultiple 不再 Math.round → 10pt TNR 1.15 行 17→17.26（Word 17.6；仍差 −0.34/行）
+  - 试过把 paragraphBaseFontSizePx 的 13.333→13 取整也去掉（→17.70），但破坏 2 个单测（docx-core 132→133、line-metrics customVerticalMetrics）→ 已回退该部分
+- Word 实验（13_IEEE）：Heading1 before 480→0/240/960 的 gap： 36.5/39.0/55.0/87.1 → 拟合 gap=23+before；我们 base 38.2 vs Word 23 → 仍有 +15.2 的 base 差未解（含 after 13.3 后仍差 ~1.9?）
+- 全量仍 25 PASS / 15 FAIL（13_IEEE 87.9% 未翻）；单测 115/116
+### 第 315 轮：13_IEEE — Word 实测（before/after 实验）
+
+- before 实验：0→36.5 / 240→39.0 / 480→55.0 / 960→87.1 → 拟合 gap = 23 + before(px)
+- after 实验：docDefaults 的 spacing after=200→0 后 gap 仍 55.0（未变）
+- 但 Word 正文段 pitch 17.6 = 10pt TNR ×1.15（276 line 生效）→ 同一 docDefaults 的 after 200 似未生效
+- 我们 base 38.2（含 after 13.3）vs Word 23 → 若不计 after 则 24.9 vs 23（+1.9）
+  → 推测：Word 对 docDefaults 的 after 200 实际不施加（至少该文档/该 compat 配置），我们施加了 → 每段 +13.3 累积
+- 待验证：是否 Word 的 docDefaults after 只在某些情况（compat/compatSetting）才生效；或 docDefaults 的 spacing 被 Normal 覆盖语义不同
+### 第 316 轮：13_IEEE heading 行高核对
+
+- Abstract heading：14pt Calibri（theme major 是 Calibri 而非 Cambria）；estimate lineH 26.82（19×1.2273×1.15）
+- 我们 heading→body：baseline≈18.8 vs Word 20.8（−2）
+- 我们 body→body pitch 17 vs Word 17.6（−0.6）
+- 我们 heading-before gap 70.2 vs Word 55（+15.2）→ 是唯一大偏差项；组成里 after 13.3 + before 32 都含
+- Word 拟合 gap=23+before（before 480→32）→ Word base 23 vs 我们 38.2
+- 尚未解：base 差 15.2 具体从哪来（下一步可试：Word 对 heading after=0 时是否仍加 prev 的 after 13.3 —— 我们加了）
+### 第 317 轮：13_IEEE — **Word 相邻段间距 = max(前段 after, 后段 before)** 不是相加
+
+- 证据（Heading1 before 变量实验 gap，after=200tw=13.3px 固定）：
+  before 0→36.5, 160→36.5, 240(16px)→39.0, 480(32)→55.0, 960(64)→87.1
+  → 全部 = 23 + max(13.3, before) ✓✓
+- after0 实验：body→body 31.1→17.6（after 生效）但 heading gap 55 不变 → 印证 max 语义
+- 我们当前模型：after + before 相加（38.2 + 32 = 70.2 vs Word 55）→ 多 15.2 = after 13.3 + 1.9
+- 待办（下一步）：实现段间 spacing = max(prev after, next before)（注意可能影响很多现有 case，需要全量验证）；实现点：paragraph 高度估计的 before/after 与 segmenter 的 consumed
+### 第 318 轮：证实 Word 段间距 = max(prev after, next before)（通用，非 heading 特例）
+
+- 对照实验：给正文段 "Traditional approaches…" 加 <w:spacing w:before="300"/>（20px）
+  → Word gap 37.8 = 17.6 + 20.2 = 17.6 + max(13.3, 20) ✓（add 应为 50.9）
+- 结合 heading 实验（before 0/160/240/480/960 → 36.5/36.5/39/55/87.1）→ 全部吻合 max 规则
+- **实现思路**：effective before = max(0, before − prevAfter)（等效于 max 合并）
+  - 需要改：segmenter 的 rawNodeHeightPx 扣掉 min(before, prevAfter)；resolveParagraphConsumedHeightPx 的 before 也要用 effective before
+  - DOM 侧：CSS margin 未 collapse（目前 45=13+32 说明 add）→ 需要 equally 调整（e.g. paragraphStyle marginTop 用 effective before）
+- 全量验证必需（影响所有段间距）
+### 第 319 轮：实现 max-spacing 后发现与既有 golden 冲突 → 回退
+
+- 再次确认 Word=max：demo.docx 的 heading gap 59.8 = 27.7 + 32（body pitch 27.7 + before 480tw=32）✓ 同 13_IEEE
+- 实现（segmenter effective before + DocxPageBody/DocxParagraphHost marginTop collapse）后单测 112/116：
+  - docx-pagination-fidelity.test.mjs:81 「OOXML paragraph spacing is additive」断言失败（初版写的假设）
+  - docx-pagination-runtime.test.mjs:417 demo.docx 14→13 页（录制 14）
+  - docx-pagination-measure-loop.test.mjs:239 legal-contract 15→14
+- 说明我们的其它估计（行高等）本来偏低，靠 add 的过量 padding 巧合补齐 → 直接上 max 会欠账
+- 已 git checkout 回退 3 文件；单测恢复 115/116
+- 下一步：若要启 max，需要同时校准行高等其它项（或先查 demo 少页的原因）
+### 第 320 轮：issues66 行级调查
+
+- 刷新 viewer + compare-lines：20/33 paired（onlyWord 13 / onlyOurs 9）——中文表格单元格文本被 Word 合并为一行，匹配噪声大
+- dy：title 0.5 → 第2行 −2.1 → 第3行 −19.4（跳 −17）→ … → −80 → 页 1 内容逐行变短
+- model：node2 是 11 行表，heightTwips [454×3,159,368,367,454×5]，rules 全空（同 issue202605 的 trHeight 无 hRule 类问题）
+- 下一步：此类 trHeight 值（454tw=30.3px 等）是否被 Word 采纳（对比 Word PDF 行间距）、以及之前 issue202605 的 trHeight 实验
+### 第 321 轮（用户选 A 后的实测）：启用 max-spacing → 全量 24 PASS / 16 FAIL（净 −1）→ 回退
+
+- 重新应用 max（segmenter effective before + DocxPageBody/DocxParagraphHost collapse）
+- 全量：24 PASS / 16 FAIL
+  - 13_IEEE_Style_Paper：pageHit 87.9→93.9% 但 **pages −1**（变差）
+  - 新增 14_Thesis_Chapter pages −1
+- demo.docx：14→13 页；调查发现 Word 的 14 = 12 内容页 + **2 空页**（2 个 `<w:p><w:r><w:br w:type="page"/></w:r></w:p>` 纯分页符段在 Word 里会产生空页；我们的引擎不产生空页）
+- 结论：max 语义本身对（多处实证），但我们其它估计整体偏小 → 直接启用会「太紧」→ 需先校准行高等估计后才可启用（一次性大改，非本轮可完成）
+- 已回退 3 文件 + 恢复 BASELINE（25 PASS / 15 FAIL，单测 115/116）
+### 第 322 轮：A 方案的进一步尝试（max + TNR 1.15 + baseFont 不取整）→ 仍 24/16 → 回退
+
+- 再试：max + TNR em 1.1544→1.15 + paragraphBaseFontSizePx 不取整（10pt=13.333px）
+- 13_IEEE lineH 17.26 → 17.63（Word 17.6 ✓）
+- 但单测 6 失败（含 docx-core:1046、line-metrics:524 等），且全量仍 24 PASS / 16 FAIL（13_IEEE pages −1 93.9%、14_Thesis_Chapter −1 不变）
+- 进一步看 13_IEEE 快照：pages 1（Word 2）；Abstract block h=45.5（=26.82 + effectiveBefore 18.7）vs Word gap 55 → 我们仍差 ~9.5 → max 的分解模型还不完整
+- 已回退全部 4 文件 + BASELINE（25 PASS / 15 FAIL，单测 115/116）
+### 第 323 轮：启用 max-spacing + bold advances → 25 PASS / 15 FAIL（13_IEEE PASS）
+
+- 用户选 A 后继续。关键新发现：13_IEEE 的 title 是 **24pt TNR bold**；GDI advance 表只有 regular → 宽 573.2 < 576 → 我们算 1 行，Word 折 2 行（3 行总）
+- 修复：生成 TNR bold（timesbd.ttf 1466 条）+ Calibri bold（calibrib.ttf 1468 条）advance 表 → gdiAdvanceWidthPx 加 bold 参数 → measureTextWidthPx 传 style.bold
+  → title 宽 601.8 → lineCount 3 ✓ → 13_IEEE max 快照 2 页 = Word ✓
+- 全量（max + bold）：**25 PASS / 15 FAIL**
+  - 13_IEEE_Style_Paper → **PASS** ✓
+  - TestIssue91 pageHit 从 82.7→(pass) 只余 paragraphs 1
+  - 新回归：14_Thesis_Chapter pages −1（94.7% pageHit）
+- golden 单测按 A 更新：fidelity:81 additive→max（[[0,1,2]]）；measure-loop:239 legal-contract 15→14（= Word 记录）
+- 单测 114/116：剩 demo 417（13 vs 14 —— Word 的 14 含 2 个 break-only 段空页，待实现空页语义）+ 已知 381
+- Word 实测：heading lineH 26.24（我们 26.82 略高，不影响）
+### 第 324 轮：14_Thesis_Chapter pages −1（max+bold 后回归）
+
+- Word 3 页 / 我们 2 页；pageHit 94.74%，仅 2 段错页（3.4 Experimental Setup + 其后段：Word p2，我们 p1）
+- p1 dy 在 heading 处两次跳 +11.5（3.1 Research Methodology、3.1.1 Data Collection）→ 我们的 heading gap 比 Word 大 ~11.5
+  - Word 3.1 gap 41.5（175.5−134）vs 我们 ~52.9
+  - 该 heading before 200tw=13.3 与 prev after 13.3 相同（max=13.3）→ 差应在 heading 行/基线部分
+- 我们 snapshot p1 底 867（余 93）却塞了 3.4 块（19 h24 + before13.3 + 20 h77 = 114?）… 实际 snapshot p1 止于 blk18；DOM viewer 把 3.4 放到 p1 944/970（measured 反馈再分页）
+- 待跟进：heading lineH（23.99）与 Word heading 行高的实测（需两行 heading 探针，像 13_IEEE 那样）
+### 第 325 轮：14_Thesis_Chapter heading 行高实测 = 24.32（我们 23.99）
+
+- 两行 heading 探针（3.1 Research Methodology + <w:br/> More Heading）→ Word pitch 24.32
+- 我们 estimate 23.99（差 −0.33）→ 不是 +11.5 gap 的来源
+- 按 block 模型：prev after 13.3 + heading line 23.99 ≈ 37.3（Word 的 41.5 也基本吻合）→ +11.5 的 goto 需另找（measured/DOM 路径 or 其它段）
+- 状态：25 PASS / 15 FAIL；单测 114/116
+### 第 326 轮：补回 DOM collapse（round 323 漏打）→ 24/16 反而变差 → 再回退
+
+- 发现 round 323 只 re-apply 了 segmenter 的 max 改动，DocxPageBody / DocxParagraphHost 的 DOM collapse 漏了（viewer 里 marginTop 仍 13px → 14_Thesis p1 dy +30.9）
+- 补上后：14_Thesis p1 dy 30.9→4.94 ✓；但 DOM measured 反馈把它重排成 1 页（snapshot 2 页 = Word）
+- 全量（snapshot collapse + DOM collapse + bold）：24 PASS / 16 FAIL → 13_IEEE 又回 pages −1 (93.9%)、TestIssue91 回 80.8%
+- 所以目前最佳是 round 323 的「半状态」（snapshot 有 collapse、DOM 无 + bold）：25 PASS / 15 FAIL
+- 已回退 DOM collapse 两文件 + BASELINE；单测 114/116
+- 注意：capture-viewer 默认 baseUrl=localhost:5173，而 vite 现绑 127.0.0.1 → 跑 capture 需加 --base-url http://127.0.0.1:5173
+### 第 327 轮：max() 间距「只 collapse 一次」的一致实现 → 25 PASS / 15 FAIL（13_IEEE 对齐 dy≈1.5）
+
+- 根因：DOM 已把 margin-top 收窄（32→19），measured 高度（46）已含合并；segmenter 又减 13.3 → 32.7 → 预算少算 → 13_IEEE 的 [4][5] 误留 p1
+- 实现：
+  - DocxPageBody：margin-top 减 `min(prev after, before)`；page-lead 回加 effective before（而非完整 before）
+  - DocxParagraphHost：prop `spacingBeforeCollapsePx` → margin-top 收窄
+  - pagination-layout `mergedInterParagraphSpacingPx`：measured 高度回加 DOM 已合并的部分 → segmenter 再 collapse → 恰好一次
+- 结果：13_IEEE 2 页 = Word、pageHit 100%、dy p1 1.56 / p2 0.87（行级 ±2）；全量 25 PASS / 15 FAIL；单测 114/116
+- 14_Thesis_Chapter 仍 pages −1：行级显示表格内每行比 Word 高 ~1.3px、表后 +11；DOM 表 131 / measured 行和 120 / 估算 108 / Word ~112 → 表格 cell 行高（padding/line-height）偏大；且快照块框用估算行高（108）而预算用 measured（120）→ 框与预算不一致（待修）
+### 第 328–329 轮：表格 chrome / 8px 间隔 / 列表 after 双扣 / geometricPrecision → 25 PASS / 15 FAIL（14_Thesis PASS）
+
+- 14_Thesis_Chapter：Word 2 页。行级显示：表格每行 DOM 20 vs Word 19、表后 +11、bullet 段 consumed 仅 8px
+  - 修 1：`.docx-table-host` 去掉 Word 没有的 margin-bottom 8px
+  - 修 2：DocxTableHost measured 行高补上表格 chrome（offsetHeight − 行和，仅整表全行已测且 ≤8px）
+  - 修 3：pagination-layout `mergedInterParagraphSpacingPx` 同时回加 DOM 按 contextual 抑制的 after（列表相邻项）→ bullet 段 8→21 ✓
+  → 14_Thesis 2 页 = Word、pageHit 100%
+- Template for MSc Thesis 回归（pages +1）："1. Single Author…" 段我们 6 行 vs Word 4 行：第 2 行末 "3." 我们 678.3 vs 列宽 677（Word 677.1 贴边放下）→ 边界折行；之前 PASS 靠列表 after 双扣的欠账巧合
+- DOM 文本宽度：Chrome 整数 advance 比 hmtx 宽 ~0.9% → `.docx-paragraph-host` 加 `text-rendering: geometricPrecision`，移除旧的 TNR −0.006em 补偿 → DOM 与估算一致
+- parse-pdf-lines 新增 `widthPt`（Word 行宽，可做行级宽度对账）
+- 全量 25 PASS / 15 FAIL；单测 114/116（demo 417 空页、known 381）
+### 第 330 轮：compare/capture 口径对齐 Word 的 Range.Text → 30 PASS / 10 FAIL（+5）
+
+- Word 的 Paragraphs.Range.Text 不含：自动编号标签、脚注/批注引用标记、脚注/尾注正文（独立 story）；我们的 capture 文本以前都包含 → 配对失败
+  - capture-viewer：文本用 TreeWalker 排除 `[data-docx-numbering-label]` / `[data-docx-note-marker]`；`.docx-notes-section` 内的段打 `story:"notes"`（并在行重映射里透传）
+  - compare-oracle：排除 notes story；配对键忽略空白（TOC "研究背景\t1" vs "研究背景1"）；summary 加 `viewerNotesParagraphs` / `missingSamples` / `extraSamples`
+- 结果：review-comments、review-threads、TestIssue91、TestIssue90、docx-fields-controls → PASS
+- 剩余 10：nthu_article、Template、issue26050501、issue202605、20260318_issue(paragraphs 1)、issues66、CCU_article(paragraphs 1, cov 97.6%)、Class News、TestIssue61(TOC 合并成 1 段, cov 57%)、table-structures(paragraphs 8)
+### 第 331 轮：drawing 占位标签不进配对文本 → CCU_article PASS → 31 PASS / 9 FAIL
+
+- CCU 剩余差异是 `data-docx-drawing-placeholder` 的名称（"Group 35"）被当作文本；capture 排除该 span 后 paraΔ 0、cov 1、pageHit 99.5% → PASS
+- compare-oracle `missingSamples` 改为按索引取 oracle 文本（之前打印为空）
+- 20260318_issue："Title dddd…" 是绑定 coreProperties 的 sdt（Word 显示为空）；另有浮动表格落页顺序差（p3/p4）→ 深层
+- TestIssue61：TOC 由我们动态生成并渲染成 1 个 host（Word 为 6 段）→ 结构级（B 档）
+- 全量 31 PASS / 9 FAIL：nthu_article、Template、issue26050501、issue202605、20260318_issue、issues66、Class News、TestIssue61、table-structures

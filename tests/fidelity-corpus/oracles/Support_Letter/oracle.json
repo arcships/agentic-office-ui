@@ -1,0 +1,291 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "Support_Letter",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:55:28Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "Support_Letter.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/Support_Letter.docx",
+                   "sha256":  "316f41c441051d8e76e493d7e7af960447392a0d63a0aa3d31a806bef1244e8f",
+                   "bytes":  38575
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  26,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  11,
+                          "paragraphs":  25
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  8,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "The Director General\u000bDepartment of Home Affairs\u000bHallmark Building\u000b230 Johannes Ramokhoase Street",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  72.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Pretoria",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  134.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  3,
+                           "text":  "0002",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  150,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  4,
+                           "text":  "12 March 2026",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  165.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  180.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  6,
+                           "text":  "To whom it may concern,",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  195,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  7,
+                           "text":  "RE: LETTER OF SUPPORT IN RESPECT OF THE APPLICATION FOR A RENEWAL OF A RELATIVE’S VISA IN TERMS OF SECTION 18 OF THE IMMIGRATION ACT, 2002 (ACT NO. 13 of 2002) MRS. SOFIA VERBITCKAIA PASSPORT NUMBER 770752777",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  218.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  262.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  9,
+                           "text":  "I, Pascale Donaldson, a South African national born on 09 February 2006 with South African Identification Number: 658, (a South African born on 09 February 2006 and a permanent resident of South Africa) hereby confirm that I am the life partner of Mrs. Sofia Verbitckaia (“Applicant”), a national born on 21 December 1999, and support her application for a renewal of his Relatives Visa in terms of section 18 of the Immigration Act, 2002 (Act No. 13 of 2002) (“Act”), read with the relevant Immigration Regulations made under section 7 of the Act.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  277.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  370.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  11,
+                           "text":  "I accept full responsibility of any financial costs and subsistence, including but not limited to, housing, food, medical, physical and emotional needs he may require whilst residing with me in South Africa at the following address during his entire sojourn:",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  385.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  432.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Dicta modi aut labor",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  447.75,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Voluptates alias exc",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  462.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Ut temporibus aliqui",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  476.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Qui magna fugiat cor",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  491.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  505.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  18,
+                           "text":  "I trust that this is in order, but should you require any additional information, please do not hesitate to contact me.",
+                           "page":  1,
+                           "xPt":  90,
+                           "yPt":  520.15,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  551.25,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Yours sincerely,",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  566.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  580.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  22,
+                           "text":  "___________________________",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  603.4,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Pascale Donaldson",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  618,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Contact Number: +1 (453) 727-4253",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  632.65,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  25,
+                           "text":  "E-Mail: wekygywis@mailinator.com ",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  646.9,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  11
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  661.5,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  8
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

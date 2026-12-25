@@ -1,0 +1,165 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0239-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:08Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0239-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0239-docx.docx",
+                   "sha256":  "3527b09cd616f7060e0c4755b793e89a7ff67e89dcb221fb0a6438df0da7d21b",
+                   "bytes":  30809
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  20,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2018/12",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to Emergency First Responders within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  138.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  151.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "1. Who fund and supply your Emergency First Responder Vehicles\u000b\u000b2. Who supplies the emergency driver training for your Emergency First Responders\u000b\u000b3. What Training your Emergency First Responders have\u000b\u000b4. What Equipment your Emergency First Responders Carry\u000b\u000b5. Do your Emergency First Responders use the Terrafix Responder Application in conjunction with Yorkshire Ambulance?",
+                           "page":  1,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  8,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  302.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  314.65
+                       },
+                       {
+                           "index":  10,
+                           "text":  "            ",
+                           "page":  1,
+                           "yPt":  327.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "1.     Who fund and supply your Emergency First Responder Vehicles",
+                           "page":  1,
+                           "yPt":  340.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "All EFR vehicles are ex Humberside Fire and Rescue Service fleet vehicles that are end of policy and normally would be sold at auction – they are funded by the ambulance trust who pay towards their depreciation value, mileage and servicing etc.",
+                           "page":  1,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "2. Who supplies the emergency driver training for your Emergency First Responders",
+                           "page":  1,
+                           "yPt":  414.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Emergency driver training is provided by HF\u0026RS.\u000b\u000b3. What Training your Emergency First Responders have",
+                           "page":  1,
+                           "yPt":  439.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "All Emergency First Responders are Immediate Emergency Care Trained by HF\u0026RS and receive separate bespoke Responder training from their respective ambulance trust.\u000b\u000b4. What Equipment your Emergency First Responders Carry",
+                           "page":  1,
+                           "yPt":  489.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "YAS responder carry a basic response bag: Defib, Bag valve and mask and oxygen EMAS responders carry this equipment and some additional equipment that allows them to carry out more detailed observations e.g. automatic blood pressure cuffs and pulse oximeters.\u000b\u000b5. Do your Emergency First Responders use the Terrafix Responder Application in conjunction with Yorkshire Ambulance?",
+                           "page":  1,
+                           "yPt":  552
+                       },
+                       {
+                           "index":  17,
+                           "text":  "One station responding on behalf of YAS previously used a terrafix however this is no longer the case . EMAS responders use an airwaves radio which is tracked.",
+                           "page":  1,
+                           "yPt":  652.5
+                       },
+                       {
+                           "index":  18,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  689.65
+                       },
+                       {
+                           "index":  19,
+                           "text":  "If you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  702.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  765.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

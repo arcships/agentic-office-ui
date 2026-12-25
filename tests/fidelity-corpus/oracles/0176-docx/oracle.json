@@ -1,0 +1,2187 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0176-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:25Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0176-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0176-docx.docx",
+                   "sha256":  "b8da2e5462ad8dce5d3b2eacc1ea82b3b80caeda3515cdb3ca91e33de30bdbb9",
+                   "bytes":  72600
+               },
+    "oraclePdf":  null,
+    "pageCount":  4,
+    "paragraphCount":  357,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "/",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "ADP STRATEGIC MEETING",
+                           "page":  1,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Thursday 24th Sep 2015",
+                           "page":  1,
+                           "yPt":  188.65
+                       },
+                       {
+                           "index":  5,
+                           "text":  "City Chambers East, Room G12",
+                           "page":  1,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  6,
+                           "text":  "40 John Street @ 2pm",
+                           "page":  1,
+                           "yPt":  217.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  232.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  246.75
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  261.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  275.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Present: \tSusanne Millar, Assistant Director, SW Directorate",
+                           "page":  1,
+                           "yPt":  290.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\t\t ",
+                           "page":  1,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "\t\tThomas Cunningham, South Sector Volunteer ",
+                           "page":  1,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "                        Ann Fehilly, Community Safety Glasgow Strategy Lead",
+                           "page":  1,
+                           "yPt":  334.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "                        Richard Gass, Welfare Rights Manager ",
+                           "page":  1,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  16,
+                           "text":  "                        John Goldie, Head of Addictions, South Sector  ",
+                           "page":  1,
+                           "yPt":  363
+                       },
+                       {
+                           "index":  17,
+                           "text":  "                        Carole Hunter, Addictions Pharmacy Lead NHS",
+                           "page":  1,
+                           "yPt":  377.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "                        Emelia Crighton, NHS GGC Acting Director of Public Health",
+                           "page":  1,
+                           "yPt":  392.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "                        Stevie Lydon, ADP Strategy Co-ordinator",
+                           "page":  1,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "                        Jennie McCormack, SW Commissioning Team",
+                           "page":  1,
+                           "yPt":  421.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "                        Rachel McCrae, Scottish Prison Service ",
+                           "page":  1,
+                           "yPt":  435.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "                        Kenny McCulloch, Police Scotland ",
+                           "page":  1,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "                        Gary Meek, Voluntary Sector Drug \u0026 Alcohol Agencies",
+                           "page":  1,
+                           "yPt":  465
+                       },
+                       {
+                           "index":  24,
+                           "text":  "                        Fiona Moss, Head Health Improvement and Inequality",
+                           "page":  1,
+                           "yPt":  479.25
+                       },
+                       {
+                           "index":  25,
+                           "text":  "                        Michael Robinson, ADP Senior Officer",
+                           "page":  1,
+                           "yPt":  493.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "                        Vic Walker, Voluntary Sector Drug \u0026 Alcohol Agencies",
+                           "page":  1,
+                           "yPt":  508.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "                        ",
+                           "page":  1,
+                           "yPt":  523.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\t\tJean Gill, Clerical Officer, Business Support Admin (minute)",
+                           "page":  1,
+                           "yPt":  537.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  552
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Guests:\tFrank Mellon, SW principal Officer Business Management (FMe)",
+                           "page":  1,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\t\tCatriona Milosevic, NHSGGC Consultant in Public Health",
+                           "page":  1,
+                           "yPt":  581.25
+                       },
+                       {
+                           "index":  32,
+                           "text":  "                        Saket Priyadarshi, Chair Alcohol and drug death prevention group",
+                           "page":  1,
+                           "yPt":  595.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "                        Claire Rush, Information Analyst, SW Business Development",
+                           "page":  1,
+                           "yPt":  610.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  624.75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "Apologies:\t Mike Burns, Head of Children’s Services",
+                           "page":  1,
+                           "yPt":  639.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "                        Kelda Gaffney, Head of Addictions, North East Sector",
+                           "page":  1,
+                           "yPt":  654
+                       },
+                       {
+                           "index":  37,
+                           "text":  "                        Iain Gair, NE Sector Volunteer ",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "                        Jim Harrigan, Families/ Carers ",
+                           "page":  1,
+                           "yPt":  683.25
+                       },
+                       {
+                           "index":  39,
+                           "text":  "                        Christine Laverty, Addictions Head of Service, North West Sector",
+                           "page":  1,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\t\t Susanna McCorry-Rice, Interim Head of Change Management ",
+                           "page":  1,
+                           "yPt":  712.15
+                       },
+                       {
+                           "index":  41,
+                           "text":  "                        George McGrandles, Scottish Fire and Rescue",
+                           "page":  1,
+                           "yPt":  726.75
+                       },
+                       {
+                           "index":  42,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  741.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  755.65
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  45,
+                           "text":  "1.",
+                           "page":  2,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007Welcome/ Introductions",
+                           "page":  2,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  87
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  100.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  100.15
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Introductions made and apologies noted",
+                           "page":  2,
+                           "yPt":  112.9
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  100.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  100.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u00072.",
+                           "page":  2,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007Minutes of Previous Meeting : 23 07 2015",
+                           "page":  2,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Minutes approved",
+                           "page":  2,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "       ",
+                           "page":  2,
+                           "yPt":  164.65
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  151.9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u00073.",
+                           "page":  2,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007Matters Arising ",
+                           "page":  2,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  72,
+                           "text":  "No matters arising",
+                           "page":  2,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  228.4
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  216
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  203.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u00074.",
+                           "page":  2,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\u0007ADP Executive Minutes : 04 08 2015",
+                           "page":  2,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  241.9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  83,
+                           "text":  "Minutes noted.",
+                           "page":  2,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  280.15
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  267.75
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  280.15
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  255
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u00075.",
+                           "page":  2,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007HIV Infections in Glasgow ",
+                           "page":  2,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  293.25
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  95,
+                           "text":  "CM gave an overview of the higher rates of HIV infection – from 10 per year to 37 so far this year.  Reasons not fully understood.  There had been less focus in recent years on HIV. Need to ensure increased awareness for services and service users. Increases also noted in Dublin and Lothian – possibly associated with NPS use?  ",
+                           "page":  2,
+                           "yPt":  319.15
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "The target population was not hidden and that Glasgow city had a good range of services.  However need to consider improving current approaches. Previous outbreaks in Glasgow city with both anthrax and botulism. ",
+                           "page":  2,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Need to consider lower threshold services and expansion of testing to ensure issue is fully understood and addressed.  ",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  496.15
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Updates will be provided at future meetings.",
+                           "page":  2,
+                           "yPt":  508.9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  521.25
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  104,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  319.15
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  344.25
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  357
+                       },
+                       {
+                           "index":  108,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  369.75
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  382.15
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  394.9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  407.65
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  432.75
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  445.5
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  458.25
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  470.65
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  483.4
+                       },
+                       {
+                           "index":  118,
+                           "text":  "CM/ AC ",
+                           "page":  2,
+                           "yPt":  496.15
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  306.4
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\u00076.",
+                           "page":  2,
+                           "yPt":  534.75
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  534.75
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  534.75
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  534.75
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u0007a)",
+                           "page":  2,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  125,
+                           "text":  "\u0007Alcohol and drug deaths in Glasgow",
+                           "page":  2,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  126,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  127,
+                           "text":  "SP took the meeting through a powerpoint presentation showing the trends in relation to drug related deaths.",
+                           "page":  2,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  129,
+                           "text":  "There were 114 drug deaths in 2014, an increase of 10.7% on 2013 but a 15.6 % decrease from the peak in 2009.",
+                           "page":  2,
+                           "yPt":  611.25
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  636.4
+                       },
+                       {
+                           "index":  131,
+                           "text":  "It was noted that the drug death rate in Glasgow city, when prevalence is taken into account, is below the national average.",
+                           "page":  2,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  674.25
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Alcohol deaths were not discussed - deferred to next meeting",
+                           "page":  2,
+                           "yPt":  687
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  699.75
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  560.65
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  573
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  585.75
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  598.5
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  611.25
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  623.65
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  636.4
+                       },
+                       {
+                           "index":  143,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  649.15
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  661.9
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  674.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "   SL       ",
+                           "page":  2,
+                           "yPt":  687
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  547.9
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u0007b)",
+                           "page":  2,
+                           "yPt":  712.9
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  725.65
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  738
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  750.75
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  135.75
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  198.75
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  249.4
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  262.15
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  169,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  171,
+                           "text":  "c)",
+                           "page":  3,
+                           "yPt":  312.75
+                       },
+                       {
+                           "index":  172,
+                           "text":  "\u0007Assertive Outreach pilot",
+                           "page":  2,
+                           "yPt":  712.9
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  725.65
+                       },
+                       {
+                           "index":  174,
+                           "text":  "SP presented the papers and related the context to previous items on drug deaths and the HIV infections rise.  The policy context and drive for ‘recovery capital’ was discussed too with a view that ‘health capital’ should be at the forefront of considerations.",
+                           "page":  2,
+                           "yPt":  738
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  176,
+                           "text":  "It was agreed to form a group of senior officers to consider partnership gaps including information sharing, improved service co-ordination with criminal justice and homelessness and to produce recommendations and timescales for service delivery. ",
+                           "page":  3,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  178,
+                           "text":  "Sustainable assertive outreach will include consideration of current crossover of the outreach pilot and outreach through homelessness services.  Meetings planned with Eric Steel and Jim McBride to assess best approach within overall resources. This should bring early proposal for period beyond April 2016.",
+                           "page":  3,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  249.4
+                       },
+                       {
+                           "index":  180,
+                           "text":  "It was agreed to also carry out further scoping exercise on how best to meet the need of public injectors, considering a range of changes and additions to current service provision.",
+                           "page":  3,
+                           "yPt":  262.15
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  182,
+                           "text":  "Naloxone provision",
+                           "page":  3,
+                           "yPt":  312.75
+                       },
+                       {
+                           "index":  183,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  184,
+                           "text":  "CH covered both communications on the Scottish Government funding.  The Scottish Government will reimburse the cost of Naloxone kits for 2015-16.   This is the last year of a 5 year programme to help establish local systems.  From 2016-17 the programme will be mainstreamed into NHS Board normal drug prescribing arrangements.",
+                           "page":  3,
+                           "yPt":  337.9
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  414
+                       },
+                       {
+                           "index":  186,
+                           "text":  "Support for the programme will be considered at the next ADP Executive (13 10 2015).",
+                           "page":  3,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  712.9
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  725.65
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  738
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  750.75
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  196,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  135.75
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  148.15
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  160.9
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  173.65
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  186.4
+                       },
+                       {
+                           "index":  201,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  198.75
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  211.5
+                       },
+                       {
+                           "index":  203,
+                           "text":  "    SP",
+                           "page":  3,
+                           "yPt":  224.25
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  249.4
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  262.15
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  274.9
+                       },
+                       {
+                           "index":  208,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  287.25
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  312.75
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  325.5
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  337.9
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  350.65
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  363.4
+                       },
+                       {
+                           "index":  215,
+                           "text":  "    ",
+                           "page":  3,
+                           "yPt":  376.15
+                       },
+                       {
+                           "index":  216,
+                           "text":  "   ",
+                           "page":  3,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  217,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  401.25
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  414
+                       },
+                       {
+                           "index":  219,
+                           "text":  "   SL",
+                           "page":  3,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u00077.",
+                           "page":  3,
+                           "yPt":  452.25
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  452.25
+                       },
+                       {
+                           "index":  223,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  452.25
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  452.25
+                       },
+                       {
+                           "index":  225,
+                           "text":  "\u0007a)",
+                           "page":  3,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  226,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  478.15
+                       },
+                       {
+                           "index":  227,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  503.25
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  528.75
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  541.15
+                       },
+                       {
+                           "index":  232,
+                           "text":  "b)",
+                           "page":  3,
+                           "yPt":  553.9
+                       },
+                       {
+                           "index":  233,
+                           "text":  "\u0007Health and Social Care Integration update",
+                           "page":  3,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  234,
+                           "text":  "SM gave an update on progress.  It was hoped that the Scottish Government would sign off the scheme and that the Glasgow HSCP could be legally established before the end of 2015. ",
+                           "page":  3,
+                           "yPt":  478.15
+                       },
+                       {
+                           "index":  235,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  236,
+                           "text":  "Further work was planned on sharing the draft strategic plan and communications feedback.",
+                           "page":  3,
+                           "yPt":  528.75
+                       },
+                       {
+                           "index":  237,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  553.9
+                       },
+                       {
+                           "index":  238,
+                           "text":  "ADP Strategic and SPG membership",
+                           "page":  3,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  239,
+                           "text":  "Following recommendations at the ADP Executive, it was agreed that the ADP strategic should formally take on the role of the SPG.",
+                           "page":  3,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  240,
+                           "text":  "Further actions remitted to ADP Executive to firm up memberships.",
+                           "page":  3,
+                           "yPt":  617.25
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  642.4
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  243,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  478.15
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  490.5
+                       },
+                       {
+                           "index":  245,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  503.25
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  247,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  528.75
+                       },
+                       {
+                           "index":  248,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  541.15
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  553.9
+                       },
+                       {
+                           "index":  250,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  566.65
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  579.4
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  591.75
+                       },
+                       {
+                           "index":  253,
+                           "text":  "    SL",
+                           "page":  3,
+                           "yPt":  604.5
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  255,
+                           "text":  "\u00078.",
+                           "page":  3,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  256,
+                           "text":  "\u0007Scottish Drug Misuse Database/ SMR Dataflow/ DAISy ",
+                           "page":  3,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  261,
+                           "text":  "FMe provided an update and was confident of progress, hopefully completing agreed data uploads by early October.  There will remain challenges with the SMR 25b.  SP suggested that this data could be viewed locally and FMe said this may be possible if resources are allocated to this task.  The main task was to prepare Cf6 to cope with the DAISy requirements for the future.",
+                           "page":  3,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  263,
+                           "text":  "JMcC asked about access to data by the SW commissioning team.  They will liaise over this",
+                           "page":  4,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  135.75
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  681.75
+                       },
+                       {
+                           "index":  267,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  694.15
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  706.9
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  719.65
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  732.4
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  744.75
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  85.15
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  97.5
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  276,
+                           "text":  "FMe/JMcC",
+                           "page":  4,
+                           "yPt":  123
+                       },
+                       {
+                           "index":  277,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  72.4
+                       },
+                       {
+                           "index":  278,
+                           "text":  "\u00079.",
+                           "page":  4,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\u0007Welfare update",
+                           "page":  4,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  148.9
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  174.75
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  286,
+                           "text":  "RG gave an overview on the issues of the summer Budget and that this would reduce income for working households in receipt of Tax Credits from April next year when the threshold and tapers are changed.",
+                           "page":  4,
+                           "yPt":  175.5
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  226.15
+                       },
+                       {
+                           "index":  288,
+                           "text":  "There are further tax credit changes in 2017 to limit awards to the first two children and also a reduction of benefits cap from 2017 which will impact on families with three or more children.  Full details of these and the other planned changes in the presentation at the next meeting.",
+                           "page":  4,
+                           "yPt":  238.5
+                       },
+                       {
+                           "index":  289,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  302.65
+                       },
+                       {
+                           "index":  290,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  291,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  174.75
+                       },
+                       {
+                           "index":  292,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  293,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  199.9
+                       },
+                       {
+                           "index":  294,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  212.65
+                       },
+                       {
+                           "index":  295,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  225.4
+                       },
+                       {
+                           "index":  296,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  237.75
+                       },
+                       {
+                           "index":  297,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  250.5
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  263.25
+                       },
+                       {
+                           "index":  299,
+                           "text":  "     RG",
+                           "page":  4,
+                           "yPt":  276
+                       },
+                       {
+                           "index":  300,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  162
+                       },
+                       {
+                           "index":  301,
+                           "text":  "\u000710.",
+                           "page":  4,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  302,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  304,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  305,
+                           "text":  "\u0007a)",
+                           "page":  4,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  306,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  307,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  309,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  379.5
+                       },
+                       {
+                           "index":  310,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  392.25
+                       },
+                       {
+                           "index":  311,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  312,
+                           "text":  "b)",
+                           "page":  4,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  313,
+                           "text":  "\u0007Annual report",
+                           "page":  4,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  314,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  315,
+                           "text":  "A draft has been delivered to the Scottish Government subject to any changes from the ADP strategic group.  MR took members through report overview.  Member to feedback any comments by Monday 28th September.  Approved.",
+                           "page":  4,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  316,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  317,
+                           "text":  "Delivery Plan feedback",
+                           "page":  4,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  319,
+                           "text":  "The Scottish Government ‘light touch’ feedback was helpful.",
+                           "page":  4,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  320,
+                           "text":  "Noted that most of the suggestions are covered by the annual report content.  ",
+                           "page":  4,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  321,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  322,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  341.65
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  354
+                       },
+                       {
+                           "index":  325,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  366.75
+                       },
+                       {
+                           "index":  326,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  379.5
+                       },
+                       {
+                           "index":  327,
+                           "text":  "      All",
+                           "page":  4,
+                           "yPt":  392.25
+                       },
+                       {
+                           "index":  328,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  404.65
+                       },
+                       {
+                           "index":  329,
+                           "text":  "      ",
+                           "page":  4,
+                           "yPt":  417.4
+                       },
+                       {
+                           "index":  330,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  430.15
+                       },
+                       {
+                           "index":  331,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  442.9
+                       },
+                       {
+                           "index":  332,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  455.25
+                       },
+                       {
+                           "index":  333,
+                           "text":  "      SL",
+                           "page":  4,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  334,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  328.9
+                       },
+                       {
+                           "index":  335,
+                           "text":  "\u000710.",
+                           "page":  4,
+                           "yPt":  493.9
+                       },
+                       {
+                           "index":  336,
+                           "text":  "\u0007Next Meeting",
+                           "page":  4,
+                           "yPt":  493.9
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  493.9
+                       },
+                       {
+                           "index":  338,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  493.9
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  340,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  341,
+                           "text":  "The date of the next meeting will be Thursday 19th Nov 2015, 2pm City Chambers East, Room G12",
+                           "page":  4,
+                           "yPt":  519.75
+                       },
+                       {
+                           "index":  342,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  343,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  344,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  507
+                       },
+                       {
+                           "index":  345,
+                           "text":  "\u000711.",
+                           "page":  4,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  346,
+                           "text":  "\u0007Meetings in 2016",
+                           "page":  4,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  347,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  348,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  349,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  350,
+                           "text":  "\u0007All Thursdays 2.00 - 4.00 Commonwealth House, 32 Albion Street, Glasgow G3 1LH",
+                           "page":  4,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  351,
+                           "text":  "25th Feb        21st April       16th June",
+                           "page":  4,
+                           "yPt":  596.25
+                       },
+                       {
+                           "index":  352,
+                           "text":  "11th Aug          6th Oct         1st Dec",
+                           "page":  4,
+                           "yPt":  609
+                       },
+                       {
+                           "index":  353,
+                           "text":  "Paper submissions 2 weeks before meeting; paper distribution 1 week before meeting.",
+                           "page":  4,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  354,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  646.9
+                       },
+                       {
+                           "index":  355,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  356,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  571.15
+                       },
+                       {
+                           "index":  357,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  660.4
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

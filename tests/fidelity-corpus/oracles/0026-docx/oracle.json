@@ -1,0 +1,261 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0026-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:26Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0026-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0026-docx.docx",
+                   "sha256":  "82994e7ea9cdfa052118065a0f1e3cf49859333334d48873113cb3675c47ae55",
+                   "bytes":  23852
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  36,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  56.75,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  78,
+                         "rightMarginPt":  77.9
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "HOMES FOR LONDONERS ZERO DEFECTS CONSTRUCTION QUALITY CHARTER (DRAFT)",
+                           "page":  1,
+                           "yPt":  76.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  110.25
+                       },
+                       {
+                           "index":  3,
+                           "text":  "The homebuilding industry is committed to building quality homes and making great places.  ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  5,
+                           "text":  "In London the industry has delivered some landmark schemes and world class developments but we must strive to do more and ensure the entire industry meets high standards. This includes ensuring that increasing demands in terms of delivery and density of development do not have a negative impact on Londoners’ experience of their new homes.  ",
+                           "page":  1,
+                           "yPt":  168.75
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  242.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "As homebuilders, developers, housing associations and contractors, we can drive forward the construction quality agenda in the capital through effective collaboration.",
+                           "page":  1,
+                           "yPt":  256.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  286.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "This voluntary charter commits us to working to achieve Zero Defects in new homes in London over the next five years, delivering the highest standards of construction and consumer care.",
+                           "page":  1,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  344.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "By supporting it, we will:",
+                           "page":  1,
+                           "yPt":  359.25
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  373.9
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Construction",
+                           "page":  1,
+                           "yPt":  388.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Ensure effective communication between all parties during the build process to minimise defects during construction and agree clear timescales to resolve problems, resulting in Zero Defects in new homes at the time of completion.",
+                           "page":  1,
+                           "yPt":  403.15
+                       },
+                       {
+                           "index":  15,
+                           "text":  "Invest in skills and training to create a culture where quality matters and be an active supporter of the Mayor of London\u0027s skills strategy.",
+                           "page":  1,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Explore how to improve the consistency and implementation of quality management plans, for example through the use of ISO standards.",
+                           "page":  1,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Work with the Mayor of London and the industry to explore how pre-manufacture can help to reduce defects and share best practice across the industry.",
+                           "page":  1,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Commit to a minimum level of independent, third-party inspection, such as by clerks of works.",
+                           "page":  1,
+                           "yPt":  543.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Commit to prioritising good design, attention to detail and the use of quality materials.",
+                           "page":  1,
+                           "yPt":  574.9
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Share best practice and lessons learnt regarding design, product selection, and the causes of and solutions to preventing defects.",
+                           "page":  1,
+                           "yPt":  591.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Commit to a more transparent approach to data sharing to drive industry-wide improvement in construction quality.  ",
+                           "page":  1,
+                           "yPt":  622.9
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  654.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "Compliance ",
+                           "page":  1,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Adopt only the highest standards of building warranty and commit to greater stringency in issuing cover notes and completion certificates.",
+                           "page":  1,
+                           "yPt":  683.65
+                       },
+                       {
+                           "index":  25,
+                           "text":  "Ensure compliance with the Consumer Code for Home Builders (or equivalent schemes) and relevant consumer legislation and provide appropriate staff training to facilitate this.",
+                           "page":  1,
+                           "yPt":  715.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  761.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "Consumers",
+                           "page":  2,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Work towards all consumers experiencing Zero Defects with their new homes at the time of completion.",
+                           "page":  2,
+                           "yPt":  71.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  30,
+                           "text":  "Commit to the highest standards of consumer care through the implementation of service level agreements, ensuring that any issues raised by consumers are addressed swiftly and there is an effective complaints process in place.",
+                           "page":  2,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  31,
+                           "text":  "For every scheme ensure there is a single point of contact to facilitate aftercare with purchasers, implemented from exchange of contracts onwards.",
+                           "page":  2,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Provide purchasers with a comprehensive information pack setting out in plain English details of the build and regulations complied with, information on the warranty and building control inspections, operating and maintenance instructions for technology within the home and contact information to raise issues following completion. This will be provided as early in the purchase process as possible and will be complemented by a tour of the new home in advance of completion.",
+                           "page":  2,
+                           "yPt":  195
+                       },
+                       {
+                           "index":  33,
+                           "text":  "Work together and with consumer groups to produce a model home sales contract so that Londoners, whoever they are purchasing from, benefit from the same rights and commitments.",
+                           "page":  2,
+                           "yPt":  285
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Commit to providing the highest standards of estate management, working only with partners who have a similar commitment to highest standards of quality and customer service.",
+                           "page":  2,
+                           "yPt":  331.15
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  376.9
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  391.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

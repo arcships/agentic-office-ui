@@ -1,0 +1,269 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "OSCAR WARD",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:55:09Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "OSCAR WARD.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/OSCAR WARD.docx",
+                   "sha256":  "03f81a9069e16aa4d7be503a433ed11dd6884854b2e8eae2e8b2911a6a86a672",
+                   "bytes":  33550
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  23,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  36,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "Source Sans Pro",
+                          "sizePt":  12,
+                          "paragraphs":  21
+                      },
+                      {
+                          "family":  "Impact",
+                          "sizePt":  16,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Impact",
+                          "sizePt":  26,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  72,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  86.65,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  3,
+                           "text":  "OSCAR WARD",
+                           "page":  1,
+                           "xPt":  77.25,
+                           "yPt":  101.25,
+                           "fontName":  "Impact",
+                           "fontSizePt":  26
+                       },
+                       {
+                           "index":  4,
+                           "text":  "SALES REPRESENTATIVE",
+                           "page":  1,
+                           "xPt":  279.75,
+                           "yPt":  101.25,
+                           "fontName":  "Impact",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  540,
+                           "yPt":  101.65,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  133.15,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  147.75,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  162.4,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  177,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  191.65,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  206.25,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Lamna Healthcare",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  220.9,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  13,
+                           "text":  "123 South St. Manhattan, NY 43210",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  235.5,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  14,
+                           "text":  "(324) 555-0132 ",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  250.15,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  264.75,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Chanchal Sharma",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  279.4,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  17,
+                           "text":  "123 45th Ave Chicago, IL",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  294,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Dear Chanchal,",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  344.65,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  19,
+                           "text":  "I sincerely appreciate the opportunity to interview and learn more about the role. Our conversation reinforced my enthusiasm for contributing to the team and bringing my expertise to the company’s ongoing initiatives. I found our discussion about future goals particularly inspiring, and it further solidified my excitement about this opportunity.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  372.4,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  20,
+                           "text":  "The role’s focus on impactful work aligns with my professional background, and I look forward to the possibility of applying my skills to support the company’s growth. I am eager to bring my experience in driving efficiency and innovation to the team while continuing to develop and refine my abilities in a fast-paced environment.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  452.65,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  21,
+                           "text":  "Thank you again for your time and thoughtful discussion. I appreciate the chance to be considered and look forward to next steps. Please let me know if I can provide any additional details to assist in the decision-making process.",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  532.9,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Warm regards,",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  609.75,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  23,
+                           "text":  "/",
+                           "page":  1,
+                           "xPt":  72,
+                           "yPt":  636.4,
+                           "fontName":  "Source Sans Pro",
+                           "fontSizePt":  12
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

@@ -442,7 +442,7 @@ export function measureTextWidthPx(
   const gdiFamily = resolveDocxScriptFontFamily(style, "ascii");
   const gdiSize = style?.fontSizePt;
   if (gdiFamily && gdiSize) {
-    const gdiWidth = gdiAdvanceWidthPx(gdiFamily, gdiSize, text);
+    const gdiWidth = gdiAdvanceWidthPx(gdiFamily, gdiSize, text, style?.bold === true);
     if (gdiWidth !== undefined) return gdiWidth;
   }
 
@@ -818,7 +818,7 @@ export function resolveParagraphDocGridLinePitchPx(
     return undefined;
   }
 
-  return Math.max(1, Math.round(docGridLinePitchPx as number));
+  return Math.max(1, docGridLinePitchPx as number);
 }
 
 /**
@@ -888,9 +888,10 @@ const WORD_SINGLE_LINE_EM_BY_FAMILY: Record<string, number> = {
   "dfkai-sb": 1.1875,
   "times new roman": 1.1544,
   pmingliu: 1.2955,
-  // KaiTi_GB2312 is not installed on the recording host; Word falls back to
-  // Calibri-class metrics for it (measured identical, round 234).
-  "kaiti_gb2312": 1.2273,
+  // KaiTi_GB2312 is not installed on the recording host; Word substitutes a
+  // CJK fallback with Microsoft YaHei metrics (SA8000 line-level probe: 12pt →
+  // 20.5pt line, 12 × 1.7143; round 300).
+  "kaiti_gb2312": 1.7143,
   kaiti: 1.3,
 };
 
@@ -1012,7 +1013,15 @@ export function estimateParagraphLineHeightPx(
     // line (round 228), which the canvas metrics of the rendered host under-
     // report for CJK faces. The calibrated factor replaces the blend
     // calibration — it must pair with the RAW multiple, not the blended one.
-    Math.round(wordSingleLineHeightPx * resolvedAutoMultiple)
+    // Not rounded: Word keeps sub-pixel line heights (13.333 × 1.1544 × 1.15 =
+    // 17.70 for 10pt TNR at 1.15 lines).
+    wordSingleLineHeightPx * resolvedAutoMultiple,
+    // Families outside the calibration table (e.g. Source Sans Pro in OSCAR
+    // WARD) have no em factor; Word still multiplies their natural single line
+    // by the auto multiple (10pt × 1.2 line → 19.2px, not 16px).
+    wordSingleLineEm === undefined
+      ? Math.round(naturalLineHeightPx * resolvedAutoMultiple)
+      : 0
   );
   const minimumReadableAutoLineHeightPx = paragraph.style?.numbering
     ? Math.ceil(baseFontPx)

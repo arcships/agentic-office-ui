@@ -38,10 +38,13 @@ import {
   paragraphUsesTabLeaders,
 } from "./field-helpers";
 import { formFieldDisplayValue } from "./paragraph-inspect";
+import { isTableOfContentsParagraph } from "./paragraph-toc";
+import { paragraphHasExplicitColumnBreak } from "./paragraph-tracked";
 import {
   shouldRenderAbsoluteFloatingImage,
   shouldRenderWrappedFloatingImage,
   paragraphAvailableTextWidthPx,
+  paragraphFirstLineIndentReductionPx,
 } from "./paragraph-geometry";
 import { resolveParagraphDualWrappedTextLayout } from "./pretext-measure";
 import { resolveListParagraphIndent } from "./xml-parsing-extra";
@@ -130,7 +133,27 @@ function estimateWrappedLineCountForParagraph(
       cacheKey,
       Math.max(1, Math.round(lineCount))
     );
-  const tabStopsPx = resolveParagraphTabStopsPx(paragraph);
+  const rawTabStopsPx = resolveParagraphTabStopsPx(paragraph);
+  // OOXML w:tab/@w:pos is measured from the page margin; the wrap loop
+  // measures from the line origin (left indent, or the first-line origin for
+  // line 1 after firstLine/hanging). Subtract the origin so tab stops land
+  // where Word places them (CCU TOC2: right tab 576px with left indent 49px).
+  const indentTwips = paragraph.style?.indent;
+  const tabLeftPx = Math.max(0, twipsToSignedPixels(indentTwips?.leftTwips) ?? 0);
+  const tabHangingPx = twipsToSignedPixels(indentTwips?.hangingTwips);
+  const tabFirstLinePx = twipsToSignedPixels(indentTwips?.firstLineTwips);
+  const tabFirstDeltaPx =
+    tabFirstLinePx ?? (tabHangingPx ? -tabHangingPx : 0);
+  const tabFirstOriginPx = Math.max(0, tabLeftPx + (tabFirstDeltaPx || 0));
+  const tabStopsBodyPx = rawTabStopsPx
+    .map((v) => v - tabLeftPx)
+    .filter((v) => v > 0)
+    .sort((l, r) => l - r);
+  const tabStopsFirstLinePx = rawTabStopsPx
+    .map((v) => v - tabFirstOriginPx)
+    .filter((v) => v > 0)
+    .sort((l, r) => l - r);
+  const tabStopsPx = tabStopsBodyPx;
   const wrappedLeftTabRefitPx = allowsWrappedLeftTabRefit(paragraph.style?.tabStops)
     ? Math.min(maxLineWidthPx, defaultTabStopPx)
     : 0;
@@ -158,6 +181,8 @@ function estimateWrappedLineCountForParagraph(
     const pretextPlainLineCount = (() => {
       const pretextSource = buildParagraphPretextLayoutSource(paragraph, {
         defaultTabStopPx,
+        maxLineWidthPx,
+        wrappedLeftTabRefit: allowsWrappedLeftTabRefit(paragraph.style?.tabStops),
       });
       if (!pretextSource) {
         return undefined;
@@ -275,17 +300,17 @@ function estimateWrappedLineCountForParagraph(
         // fall through to treat as regular tab for now.
         const nextTabStopPx = resolveNextTabStopPx(
           currentLineWidthPx,
-          tabStopsPx,
+          lineCount === 1 ? tabStopsFirstLinePx : tabStopsPx,
           defaultTabStopPx
         );
         if (
-          nextTabStopPx > maxLineWidthPx + PAGE_OVERFLOW_TOLERANCE_PX &&
+          nextTabStopPx > currentMaxLineWidthPx() + PAGE_OVERFLOW_TOLERANCE_PX &&
           currentLineWidthPx > 0
         ) {
           lineCount += 1;
           currentLineWidthPx = 0;
         } else {
-          currentLineWidthPx = Math.min(maxLineWidthPx, nextTabStopPx);
+          currentLineWidthPx = Math.min(currentMaxLineWidthPx(), nextTabStopPx);
         }
         return;
       }
@@ -300,11 +325,11 @@ function estimateWrappedLineCountForParagraph(
 
       const nextTabStopPx = resolveNextTabStopPx(
         currentLineWidthPx,
-        tabStopsPx,
+        lineCount === 1 ? tabStopsFirstLinePx : tabStopsPx,
         defaultTabStopPx
       );
       if (
-        nextTabStopPx > maxLineWidthPx + PAGE_OVERFLOW_TOLERANCE_PX &&
+        nextTabStopPx > currentMaxLineWidthPx() + PAGE_OVERFLOW_TOLERANCE_PX &&
         currentLineWidthPx > 0
       ) {
         lineCount += 1;
@@ -314,7 +339,7 @@ function estimateWrappedLineCountForParagraph(
         // conservative side: it never claims less width than the DOM uses.
         currentLineWidthPx = wrappedLeftTabRefitPx;
       } else {
-        currentLineWidthPx = Math.min(maxLineWidthPx, nextTabStopPx);
+        currentLineWidthPx = Math.min(currentMaxLineWidthPx(), nextTabStopPx);
       }
       return;
     }
@@ -396,6 +421,15 @@ export function paragraphLineCountWithinWidth(
   if (!textContent) {
     return 1;
   }
+  if (
+    paragraphHasExplicitColumnBreak(paragraph) &&
+    /^[\n\r]+$/.test(textContent)
+  ) {
+    // A paragraph that holds only a column break renders as the break line in
+    // the current column; Word does not add a second blank line for it
+    // (CCU sec26 column-break paragraphs: 2 lines -> 1).
+    return 1;
+  }
 
   if (!Number.isFinite(availableWidthPx) || (availableWidthPx as number) <= 0) {
     return Math.max(1, textContent.split(/\r?\n/).length);
@@ -428,8 +462,12 @@ export function paragraphLineCountWithinWidth(
     Number.isFinite(hangingIndentPx) && (hangingIndentPx as number) > 0
       ? (hangingIndentPx as number)
       : 0;
+  // TOC field entries carry a TOC style numbering reference (numId) that Word
+  // does not render; reserving a marker box would narrow the first line
+  // (CCU TOC2: 36px reserve pushed "研究背景\t1" to 2 lines vs Word 1).
   const numberingMarkerReservePx =
-    (paragraph.style?.numbering?.numId ?? 0) > 0
+    (paragraph.style?.numbering?.numId ?? 0) > 0 &&
+    !isTableOfContentsParagraph(paragraph)
       ? resolveNumberingMarkerBoxWidthPx(
           paragraph,
           numberingDefinitions
@@ -441,10 +479,20 @@ export function paragraphLineCountWithinWidth(
       effectiveWidthPx + firstLineHangingBonusPx - numberingMarkerReservePx
     )
   );
+  // Word narrows only the first line by a positive firstLine indent; lines
+  // after the first run at the full block width (CCU node 62: firstLine=159px
+  // of a 208px body made every line 49px wide and over-counted 6 lines vs 2).
+  const blockWidthPx = Math.max(
+    24,
+    Math.round(effectiveWidthPx + paragraphFirstLineIndentReductionPx(
+      paragraph,
+      numberingDefinitions
+    ))
+  );
 
   return estimateWrappedLineCountForParagraph(
     paragraph,
-    effectiveWidthPx,
+    blockWidthPx,
     firstLineWidthPx,
     layoutDefaults
   );

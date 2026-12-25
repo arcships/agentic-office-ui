@@ -1,0 +1,591 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0594-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:33Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0594-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0594-docx.docx",
+                   "sha256":  "149dc256929a3dd7ebd1475ea9ace1a9f56e4282e5081376e8f65014fe331562",
+                   "bytes":  70872
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  91,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  49.65,
+                         "leftMarginPt":  63.8,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  65.65
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Role profile",
+                           "page":  1,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Aviation Technology Specialist ",
+                           "page":  1,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "Civil Service Grade:",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Senior Executive Officer (SEO)\u0007Salary Minimum:",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  7,
+                           "text":  "£37,803 National",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  8,
+                           "text":  "£42,003 London\u0007Contract Type:",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "Fixed Term\u0007\u0007Job Type(s): ",
+                           "page":  1,
+                           "yPt":  183
+                       },
+                       {
+                           "index":  10,
+                           "text":  "Industrial",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  11,
+                           "text":  "Policy",
+                           "page":  1,
+                           "yPt":  169.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "Strategy\u0007Civil Service Profession:",
+                           "page":  1,
+                           "yPt":  154.15
+                       },
+                       {
+                           "index":  13,
+                           "text":  "Science \u0026 Engineering\u0007DfT Directorate:",
+                           "page":  1,
+                           "yPt":  197.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "Aviation\u0007\u0007Location(s):",
+                           "page":  1,
+                           "yPt":  212.25
+                       },
+                       {
+                           "index":  15,
+                           "text":  "London",
+                           "page":  1,
+                           "yPt":  226.15
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Leeds",
+                           "page":  1,
+                           "yPt":  239.65
+                       },
+                       {
+                           "index":  17,
+                           "text":  "Birmingham\u0007Reporting to Job Title:",
+                           "page":  1,
+                           "yPt":  197.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Greg Easter, Head of Innovation Strategy,",
+                           "page":  1,
+                           "yPt":  212.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Aviation and Climate Change Division.  \u0007\u0007Job description",
+                           "page":  1,
+                           "yPt":  197.25
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Job summary",
+                           "page":  1,
+                           "yPt":  211.15
+                       },
+                       {
+                           "index":  21,
+                           "text":  "The Department for Transport, (DfT) is responsible for setting national Aviation policy and encouraging the adoption of new low carbon technology.  We are working to ensure the UK leads the development of new zero emission aircraft by creating the conditions for industry to innovate and allow new aircraft to be safely brought to market. ",
+                           "page":  1,
+                           "yPt":  197.25
+                       },
+                       {
+                           "index":  22,
+                           "text":  "The role sits within a small team within DfT’s Aviation Directorate. Our focus is on encouraging the development of zero emission aircraft technology in the UK to maintain our successful aviation sector whilst decarbonising the transport system. ",
+                           "page":  1,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.9
+                       },
+                       {
+                           "index":  24,
+                           "text":  "We work across Government particularly with BEIS and non- Government organisations including the Aerospace Technology Institute and Civil Aviation Authority. ",
+                           "page":  1,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  296.25
+                       },
+                       {
+                           "index":  26,
+                           "text":  "We are seeking someone with technical knowledge of aircraft systems and industry experience to provide the team with an aviation or aerospace sector perspective on our work. ",
+                           "page":  1,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.9
+                       },
+                       {
+                           "index":  28,
+                           "text":  "The role sits at the centre of an emerging national project to develop a long haul zero emission aircraft in the UK. The post holder will work in a policy team and have opportunities to engage with senior figures in the aviation and aerospace sectors and Government Ministers.  The post holder will be able to develop a strong understanding of Government work and would suit an individual looking to develop their career in strategy or public affairs within aviation. ",
+                           "page":  1,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "The post is advertised for a 12-month period with a potential extension of 12 months.  We would consider applications from those able to commit to less than 12 months and also from those able to undertake the role on secondment with the support of their employer. ",
+                           "page":  1,
+                           "yPt":  334.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Duties and responsibilities",
+                           "page":  1,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "Provide technical expertise into aircraft technology issues providing concise written and oral briefings on technical subjects to non-expert audiences. ",
+                           "page":  1,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  453.4
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Engage with the aviation and aerospace sectors on their work to develop and prepare for the introduction of zero emission aircraft.  Identify opportunities for Government to coordinate and assist activity across airlines and airports. ",
+                           "page":  1,
+                           "yPt":  498.75
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  512.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Scope the requirements for future certification and regulation of new forms of aircraft working with DfT policy and the CAA to ensure we have a future proof and proportinate regulatory framework. ",
+                           "page":  1,
+                           "yPt":  558.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  571.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Work across DfT to identify and exploit opportunities to align decarbonisation technology work on aviation with other transport modes such as maritime and rail. ",
+                           "page":  1,
+                           "yPt":  617.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  631.15
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Represent DfT and wider Government interests in engagement with the aviation sector. The team support the Jet Zero Council through which the Secretaries of State for Business and Transport discuss Aviation and Climate Change matters with senior industry representatives. The role will support the Council’s consideration of technology matters. ",
+                           "page":  1,
+                           "yPt":  721.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Person specification",
+                           "page":  1,
+                           "yPt":  735.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Behaviours ",
+                           "page":  2,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Communicating and Influencing. ",
+                           "page":  2,
+                           "yPt":  111.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  141.75
+                       },
+                       {
+                           "index":  45,
+                           "text":  "Communicate in a straightforward, honest and engaging manner, choosing appropriate styles to maximise understanding and impact.",
+                           "page":  2,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "Encourage the use of different communication methods, including digital resources and highlight the benefits.",
+                           "page":  2,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  47,
+                           "text":  "Show positivity and enthusiasm towards work, encouraging others to do the same.",
+                           "page":  2,
+                           "yPt":  214.9
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  260.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Working together. ",
+                           "page":  2,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  304.9
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Establish professional relationships with a range of stakeholders. Collaborate with these to share information, resources and support. ",
+                           "page":  2,
+                           "yPt":  318.75
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Invest time to develop a common focus and genuine positive team spirit where colleagues feel valued and respect one another. ",
+                           "page":  2,
+                           "yPt":  418.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Actively seek and consider input of people from diverse backgrounds and perspectives.",
+                           "page":  2,
+                           "yPt":  448.15
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  469.15
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Seeing the big picture.",
+                           "page":  2,
+                           "yPt":  483.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  57,
+                           "text":  "Understand the strategic drivers for your area of work. Align activities to contribute to wider organisational priorities. ",
+                           "page":  2,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  58,
+                           "text":  "Seek out and share experiences to develop knowledge of the team’s business area. ",
+                           "page":  2,
+                           "yPt":  552.75
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Understand how the strategies and activities of the team create value and meet the diverse needs of all stakeholders.",
+                           "page":  2,
+                           "yPt":  580.15
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Experience ",
+                           "page":  2,
+                           "yPt":  594
+                       },
+                       {
+                           "index":  61,
+                           "text":  "Recent experience in the Aviation, Aerospace or related sector working in an aircraft technology based role. ",
+                           "page":  2,
+                           "yPt":  608.65
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  623.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "If applying as a secondment You will remain employed by your organisation. Evidence should be provided of how undertaking the role will support your career development and employer’s business objectives.   ",
+                           "page":  2,
+                           "yPt":  651
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Technical",
+                           "page":  2,
+                           "yPt":  678.4
+                       },
+                       {
+                           "index":  65,
+                           "text":  "A degree or higher apprenticeship in Science, Engineering, Aeronautical technology or a related field with industry experience. ",
+                           "page":  2,
+                           "yPt":  706.15
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Other helpful information you need to know",
+                           "page":  2,
+                           "yPt":  720
+                       },
+                       {
+                           "index":  67,
+                           "text":  "Level of security clearance: ",
+                           "page":  2,
+                           "yPt":  734.65
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Baseline Personnel Security Standard (BPSS)\u0007Working Pattern:",
+                           "page":  2,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "Full-time; Part-time; ",
+                           "page":  3,
+                           "yPt":  42.4
+                       },
+                       {
+                           "index":  70,
+                           "text":  "Job share; Flexible working\u0007Contact Information:",
+                           "page":  3,
+                           "yPt":  70.15
+                       },
+                       {
+                           "index":  71,
+                           "text":  "Greg Easter, ",
+                           "page":  3,
+                           "yPt":  109.9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "Greg.Easter@dft.gov.uk",
+                           "page":  3,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "07971 145166 | ",
+                           "page":  3,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  175.15
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "The details of terms and conditions, including salary and other benefits will be agreed between DfT, the post holder and their employer prior to commencement of a secondment. ",
+                           "page":  3,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  308.25
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  350.25
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  364.9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  409.5
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  423.4
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  91,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  493.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

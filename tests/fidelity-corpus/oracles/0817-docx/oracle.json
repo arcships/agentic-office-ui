@@ -1,0 +1,2079 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0817-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:31:50Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0817-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0817-docx.docx",
+                   "sha256":  "3e434b3ddf28f99bd7f97741b141235a99c33e61f8dd57307041a6694a623aeb",
+                   "bytes":  59885
+               },
+    "oraclePdf":  null,
+    "pageCount":  3,
+    "paragraphCount":  339,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  28.35,
+                         "bottomMarginPt":  28.35,
+                         "leftMarginPt":  28.35,
+                         "rightMarginPt":  28.35
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Appendix 3 - 2013/14 Revenue Budget Carry Forwards",
+                           "page":  1,
+                           "yPt":  49.15
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  66.4
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  66.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  66.4
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  66.4
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  66.75
+                       },
+                       {
+                           "index":  7,
+                           "text":  "\u0007Communities and Intelligence",
+                           "page":  1,
+                           "yPt":  79.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  80.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "\u0007No.",
+                           "page":  1,
+                           "yPt":  93.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "\u0007Unit",
+                           "page":  1,
+                           "yPt":  93.4
+                       },
+                       {
+                           "index":  11,
+                           "text":  "\u0007Item",
+                           "page":  1,
+                           "yPt":  93.4
+                       },
+                       {
+                           "index":  12,
+                           "text":  "\u0007 £000\u0027s ",
+                           "page":  1,
+                           "yPt":  93.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  93.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "\u00071",
+                           "page":  1,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  15,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  16,
+                           "text":  "\u0007London\u0027s Obesity Programme",
+                           "page":  1,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  17,
+                           "text":  "\u0007                      49",
+                           "page":  1,
+                           "yPt":  105
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  105.4
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u00072",
+                           "page":  1,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  20,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u0007Education and Youth Programme",
+                           "page":  1,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u0007                      30",
+                           "page":  1,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "\u00073",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0007Mayor\u0027s Sports Legacy Programme",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u0007                   922",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  130.15
+                       },
+                       {
+                           "index":  29,
+                           "text":  "\u00074",
+                           "page":  1,
+                           "yPt":  142.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  142.9
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u0007Youth ESF Projects",
+                           "page":  1,
+                           "yPt":  142.9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "\u0007                   608",
+                           "page":  1,
+                           "yPt":  142.9
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  142.9
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u00075",
+                           "page":  1,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  36,
+                           "text":  "\u0007Games Evaluation",
+                           "page":  1,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u0007                      60",
+                           "page":  1,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  155.65
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u00076",
+                           "page":  1,
+                           "yPt":  168.4
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  168.4
+                       },
+                       {
+                           "index":  41,
+                           "text":  "\u0007London Schools Gold Club, Annual Report and Conference",
+                           "page":  1,
+                           "yPt":  168.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u0007                      83",
+                           "page":  1,
+                           "yPt":  168.4
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  168.4
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\u00077",
+                           "page":  1,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u0007Mayors Mentoring Programme",
+                           "page":  1,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  47,
+                           "text":  "\u0007                   164",
+                           "page":  1,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  181.15
+                       },
+                       {
+                           "index":  49,
+                           "text":  "\u00078",
+                           "page":  1,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "\u0007Earn your Travel Back",
+                           "page":  1,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "\u0007                      45",
+                           "page":  1,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  193.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u00079",
+                           "page":  1,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  55,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  56,
+                           "text":  "\u0007London Curriculum",
+                           "page":  1,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  57,
+                           "text":  "\u0007                      88",
+                           "page":  1,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  206.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "\u000710",
+                           "page":  1,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  60,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  61,
+                           "text":  "\u0007You Matter",
+                           "page":  1,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  62,
+                           "text":  "\u0007                      85",
+                           "page":  1,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  64,
+                           "text":  "\u000711",
+                           "page":  1,
+                           "yPt":  231.75
+                       },
+                       {
+                           "index":  65,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  231.75
+                       },
+                       {
+                           "index":  66,
+                           "text":  "\u0007Innovative Solutions ",
+                           "page":  1,
+                           "yPt":  231.75
+                       },
+                       {
+                           "index":  67,
+                           "text":  "\u0007                      30",
+                           "page":  1,
+                           "yPt":  231.75
+                       },
+                       {
+                           "index":  68,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  231.75
+                       },
+                       {
+                           "index":  69,
+                           "text":  "\u000712",
+                           "page":  1,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u0007Academies Programme ",
+                           "page":  1,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "\u0007                   107",
+                           "page":  1,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  244.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "\u000713",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  75,
+                           "text":  "\u0007Health and Communities",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "\u0007Global City Programme",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "\u0007                      70",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  257.25
+                       },
+                       {
+                           "index":  79,
+                           "text":  "\u000714",
+                           "page":  1,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  80,
+                           "text":  "\u0007Intelligence Unit - ESF Delivery",
+                           "page":  1,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  81,
+                           "text":  "\u0007Young Volunteers",
+                           "page":  1,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  82,
+                           "text":  "\u0007                   100",
+                           "page":  1,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  270
+                       },
+                       {
+                           "index":  84,
+                           "text":  "\u000715",
+                           "page":  1,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  85,
+                           "text":  "\u0007Team London",
+                           "page":  1,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  86,
+                           "text":  "\u0007TSB micro volunteering and work",
+                           "page":  1,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  87,
+                           "text":  "\u0007                   125",
+                           "page":  1,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  282.75
+                       },
+                       {
+                           "index":  89,
+                           "text":  "\u000716",
+                           "page":  1,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  90,
+                           "text":  "\u0007Team London",
+                           "page":  1,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  91,
+                           "text":  "\u0007Visitor Welcome and Major Events",
+                           "page":  1,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  92,
+                           "text":  "\u0007                   294",
+                           "page":  1,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  295.15
+                       },
+                       {
+                           "index":  94,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  96,
+                           "text":  "\u0007Total",
+                           "page":  1,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  97,
+                           "text":  "\u0007     2,860",
+                           "page":  1,
+                           "yPt":  309.75
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  307.9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  100,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  321.75
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  322.15
+                       },
+                       {
+                           "index":  104,
+                           "text":  "\u0007Development, Enterprise and Environment",
+                           "page":  1,
+                           "yPt":  334.9
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  335.25
+                       },
+                       {
+                           "index":  106,
+                           "text":  "\u0007No.",
+                           "page":  1,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  107,
+                           "text":  "\u0007Unit",
+                           "page":  1,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  108,
+                           "text":  "\u0007Item",
+                           "page":  1,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  109,
+                           "text":  "\u0007 £000\u0027s ",
+                           "page":  1,
+                           "yPt":  348.4
+                       },
+                       {
+                           "index":  110,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348.75
+                       },
+                       {
+                           "index":  111,
+                           "text":  "\u00071",
+                           "page":  1,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  112,
+                           "text":  "\u0007EBPU",
+                           "page":  1,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  113,
+                           "text":  "\u0007Food Programme",
+                           "page":  1,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  114,
+                           "text":  "\u0007                      50",
+                           "page":  1,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  116,
+                           "text":  "\u00072",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  117,
+                           "text":  "\u0007EBPU",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  118,
+                           "text":  "\u0007Host Boroughs",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  119,
+                           "text":  "\u0007                   436",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  121,
+                           "text":  "\u00073",
+                           "page":  1,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  122,
+                           "text":  "\u0007EBPU",
+                           "page":  1,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  123,
+                           "text":  "\u0007Construction Employer Accord",
+                           "page":  1,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  124,
+                           "text":  "\u0007                   138",
+                           "page":  1,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  126,
+                           "text":  "\u00074",
+                           "page":  1,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  127,
+                           "text":  "\u0007Regeneration",
+                           "page":  1,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  128,
+                           "text":  "\u0007Crystal Palace Park (consultancy)",
+                           "page":  1,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  129,
+                           "text":  "\u0007                      25",
+                           "page":  1,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  131,
+                           "text":  "\u00075",
+                           "page":  1,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  132,
+                           "text":  "\u0007Regeneration",
+                           "page":  1,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  133,
+                           "text":  "\u0007Regeneration Funds (GPF and LEF)",
+                           "page":  1,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  134,
+                           "text":  "\u0007                5,941",
+                           "page":  1,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  411.4
+                       },
+                       {
+                           "index":  136,
+                           "text":  "\u00076",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  137,
+                           "text":  "\u0007Regeneration",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  138,
+                           "text":  "\u0007Old Street",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  139,
+                           "text":  "\u0007                      25",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  141,
+                           "text":  "\u00077",
+                           "page":  1,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  142,
+                           "text":  "\u0007Environment",
+                           "page":  1,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  143,
+                           "text":  "\u0007London Great Outdoors",
+                           "page":  1,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  144,
+                           "text":  "\u0007                   284",
+                           "page":  1,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  145,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  146,
+                           "text":  "\u00078",
+                           "page":  1,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  147,
+                           "text":  "\u0007Environment",
+                           "page":  1,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  148,
+                           "text":  "\u0007Cities Summit: Solutions Worth Sharing Event",
+                           "page":  1,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  149,
+                           "text":  "\u0007                      45",
+                           "page":  1,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  449.25
+                       },
+                       {
+                           "index":  151,
+                           "text":  "\u00079",
+                           "page":  1,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  152,
+                           "text":  "\u0007Environment",
+                           "page":  1,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  153,
+                           "text":  "\u0007Mayor of London\u0027s Business Energy Challenge",
+                           "page":  1,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  154,
+                           "text":  "\u0007                      31",
+                           "page":  1,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  462
+                       },
+                       {
+                           "index":  156,
+                           "text":  "\u000710",
+                           "page":  1,
+                           "yPt":  474.75
+                       },
+                       {
+                           "index":  157,
+                           "text":  "\u0007Environment",
+                           "page":  1,
+                           "yPt":  474.75
+                       },
+                       {
+                           "index":  158,
+                           "text":  "\u0007Building Regulation Guidance",
+                           "page":  1,
+                           "yPt":  474.75
+                       },
+                       {
+                           "index":  159,
+                           "text":  "\u0007                      37",
+                           "page":  1,
+                           "yPt":  474.75
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  474.75
+                       },
+                       {
+                           "index":  161,
+                           "text":  "\u000711",
+                           "page":  1,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  162,
+                           "text":  "\u0007LEP",
+                           "page":  1,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  163,
+                           "text":  "\u0007Strategic Plans \u0026 EU funds including LEP Core \u0026 Capacity fund",
+                           "page":  1,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  164,
+                           "text":  "\u0007                   261",
+                           "page":  1,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  487.5
+                       },
+                       {
+                           "index":  166,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  167,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  168,
+                           "text":  "\u0007Total",
+                           "page":  1,
+                           "yPt":  514.15
+                       },
+                       {
+                           "index":  169,
+                           "text":  "\u0007  7,273",
+                           "page":  1,
+                           "yPt":  514.15
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  512.25
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  174,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  525.75
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  526.15
+                       },
+                       {
+                           "index":  176,
+                           "text":  "\u0007External Affairs",
+                           "page":  1,
+                           "yPt":  539.25
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  178,
+                           "text":  "\u0007No.",
+                           "page":  1,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  179,
+                           "text":  "\u0007Unit",
+                           "page":  1,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  180,
+                           "text":  "\u0007Item",
+                           "page":  1,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  181,
+                           "text":  "\u0007 £000\u0027s ",
+                           "page":  1,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  553.15
+                       },
+                       {
+                           "index":  183,
+                           "text":  "\u00071",
+                           "page":  1,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  184,
+                           "text":  "\u0007External Relations",
+                           "page":  1,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  185,
+                           "text":  "\u0007Menuhin Competition 2016",
+                           "page":  1,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  186,
+                           "text":  "\u0007                   100",
+                           "page":  1,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  187,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  188,
+                           "text":  "\u00072",
+                           "page":  1,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  189,
+                           "text":  "\u0007External Relations",
+                           "page":  1,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  190,
+                           "text":  "\u0007Website Development",
+                           "page":  1,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  191,
+                           "text":  "\u0007                      47",
+                           "page":  1,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  192,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  193,
+                           "text":  "\u00073",
+                           "page":  1,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "\u0007External Relations",
+                           "page":  1,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  195,
+                           "text":  "\u0007Pride",
+                           "page":  1,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  196,
+                           "text":  "\u0007                      10",
+                           "page":  1,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  590.65
+                       },
+                       {
+                           "index":  198,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  200,
+                           "text":  "\u0007Total",
+                           "page":  1,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  201,
+                           "text":  "\u0007        167 ",
+                           "page":  1,
+                           "yPt":  605.25
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  603.4
+                       },
+                       {
+                           "index":  203,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  205,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  616.9
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  617.25
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007Resources",
+                           "page":  1,
+                           "yPt":  630.4
+                       },
+                       {
+                           "index":  209,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  630.75
+                       },
+                       {
+                           "index":  210,
+                           "text":  "\u0007No.",
+                           "page":  1,
+                           "yPt":  643.9
+                       },
+                       {
+                           "index":  211,
+                           "text":  "\u0007Unit",
+                           "page":  1,
+                           "yPt":  643.9
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\u0007Item",
+                           "page":  1,
+                           "yPt":  643.9
+                       },
+                       {
+                           "index":  213,
+                           "text":  "\u0007 £000\u0027s ",
+                           "page":  1,
+                           "yPt":  643.9
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  644.25
+                       },
+                       {
+                           "index":  215,
+                           "text":  "\u00071",
+                           "page":  1,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  216,
+                           "text":  "\u0007Finance ",
+                           "page":  1,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  217,
+                           "text":  "\u0007London Legacy Development Corporation",
+                           "page":  1,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  218,
+                           "text":  "\u0007              8,465",
+                           "page":  1,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  219,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  655.9
+                       },
+                       {
+                           "index":  220,
+                           "text":  "\u00072",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u0007HR and OD",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  222,
+                           "text":  "\u0007Corporate Learning and Development",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  223,
+                           "text":  "\u0007                     60 ",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  668.65
+                       },
+                       {
+                           "index":  225,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  681
+                       },
+                       {
+                           "index":  226,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  681
+                       },
+                       {
+                           "index":  227,
+                           "text":  "\u0007Total",
+                           "page":  1,
+                           "yPt":  682.9
+                       },
+                       {
+                           "index":  228,
+                           "text":  "\u0007     8,525",
+                           "page":  1,
+                           "yPt":  682.9
+                       },
+                       {
+                           "index":  229,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  681
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  694.9
+                       },
+                       {
+                           "index":  231,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  694.9
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  694.9
+                       },
+                       {
+                           "index":  233,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  694.9
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  695.25
+                       },
+                       {
+                           "index":  235,
+                           "text":  "\u0007Mayor’s Office",
+                           "page":  1,
+                           "yPt":  708
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  708.4
+                       },
+                       {
+                           "index":  237,
+                           "text":  "\u0007No.",
+                           "page":  1,
+                           "yPt":  721.5
+                       },
+                       {
+                           "index":  238,
+                           "text":  "\u0007Unit",
+                           "page":  1,
+                           "yPt":  721.5
+                       },
+                       {
+                           "index":  239,
+                           "text":  "\u0007Item",
+                           "page":  1,
+                           "yPt":  721.5
+                       },
+                       {
+                           "index":  240,
+                           "text":  "\u0007 £000\u0027s ",
+                           "page":  1,
+                           "yPt":  721.5
+                       },
+                       {
+                           "index":  241,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  721.9
+                       },
+                       {
+                           "index":  242,
+                           "text":  "\u00071",
+                           "page":  1,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  243,
+                           "text":  "\u0007Government Relations",
+                           "page":  1,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  244,
+                           "text":  "\u0007City Centred Campaign",
+                           "page":  1,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  245,
+                           "text":  "\u0007                      15",
+                           "page":  1,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  246,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  733.5
+                       },
+                       {
+                           "index":  247,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  746.25
+                       },
+                       {
+                           "index":  248,
+                           "text":  "\u0007 ",
+                           "page":  1,
+                           "yPt":  746.25
+                       },
+                       {
+                           "index":  249,
+                           "text":  "\u0007Total",
+                           "page":  1,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  250,
+                           "text":  "\u0007           15",
+                           "page":  1,
+                           "yPt":  748.15
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  746.25
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  759.75
+                       },
+                       {
+                           "index":  253,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  759.75
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  759.75
+                       },
+                       {
+                           "index":  255,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  759.75
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  760.15
+                       },
+                       {
+                           "index":  257,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  773.25
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  773.25
+                       },
+                       {
+                           "index":  259,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  773.25
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  773.25
+                       },
+                       {
+                           "index":  261,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  773.65
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  786.75
+                       },
+                       {
+                           "index":  263,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  786.75
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  786.75
+                       },
+                       {
+                           "index":  265,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  786.75
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  787.15
+                       },
+                       {
+                           "index":  267,
+                           "text":  "\u0007\f",
+                           "page":  2,
+                           "yPt":  49.15
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  49.15
+                       },
+                       {
+                           "index":  269,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  49.5
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  62.65
+                       },
+                       {
+                           "index":  271,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  63
+                       },
+                       {
+                           "index":  272,
+                           "text":  "\u0007Housing and Land",
+                           "page":  3,
+                           "yPt":  76.15
+                       },
+                       {
+                           "index":  273,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  76.5
+                       },
+                       {
+                           "index":  274,
+                           "text":  "\u0007No.",
+                           "page":  3,
+                           "yPt":  89.25
+                       },
+                       {
+                           "index":  275,
+                           "text":  "\u0007Unit",
+                           "page":  3,
+                           "yPt":  89.25
+                       },
+                       {
+                           "index":  276,
+                           "text":  "\u0007Item",
+                           "page":  3,
+                           "yPt":  89.25
+                       },
+                       {
+                           "index":  277,
+                           "text":  "\u0007 £000\u0027s ",
+                           "page":  3,
+                           "yPt":  89.25
+                       },
+                       {
+                           "index":  278,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  89.65
+                       },
+                       {
+                           "index":  279,
+                           "text":  "\u00071",
+                           "page":  3,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  280,
+                           "text":  "\u0007Programmes Policy and Services",
+                           "page":  3,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  281,
+                           "text":  "\u0007Rough Sleeping ",
+                           "page":  3,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  282,
+                           "text":  "\u0007                   230",
+                           "page":  3,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  101.25
+                       },
+                       {
+                           "index":  284,
+                           "text":  "\u00072",
+                           "page":  3,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  285,
+                           "text":  "\u0007Programmes Policy and Services",
+                           "page":  3,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  286,
+                           "text":  "\u0007First Buy",
+                           "page":  3,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  287,
+                           "text":  "\u0007                      47",
+                           "page":  3,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  288,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  114
+                       },
+                       {
+                           "index":  289,
+                           "text":  "\u00073",
+                           "page":  3,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  290,
+                           "text":  "\u0007Programmes Policy and Services",
+                           "page":  3,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  291,
+                           "text":  "\u0007Commercial sector Retrofit",
+                           "page":  3,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  292,
+                           "text":  "\u0007                      59",
+                           "page":  3,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  293,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  126.75
+                       },
+                       {
+                           "index":  294,
+                           "text":  "\u00074",
+                           "page":  3,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  295,
+                           "text":  "\u0007Programmes Policy and Services",
+                           "page":  3,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  296,
+                           "text":  "\u0007RE:NEW",
+                           "page":  3,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  297,
+                           "text":  "\u0007                   168",
+                           "page":  3,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  298,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  299,
+                           "text":  "\u00075",
+                           "page":  3,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  300,
+                           "text":  "\u0007Programmes Policy and Services",
+                           "page":  3,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  301,
+                           "text":  "\u0007DECC retrofit",
+                           "page":  3,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  302,
+                           "text":  "\u0007                      24",
+                           "page":  3,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  303,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  304,
+                           "text":  "\u00076",
+                           "page":  3,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  305,
+                           "text":  "\u0007Programmes Policy and Services",
+                           "page":  3,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  306,
+                           "text":  "\u0007Community Right to Build ",
+                           "page":  3,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  307,
+                           "text":  "\u0007                1,681",
+                           "page":  3,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  308,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  309,
+                           "text":  "\u00077",
+                           "page":  3,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  310,
+                           "text":  "\u0007Programmes Policy and Services",
+                           "page":  3,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  311,
+                           "text":  "\u0007London Rental Standard Marketing Campaign ",
+                           "page":  3,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  312,
+                           "text":  "\u0007                      48",
+                           "page":  3,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  313,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  177.75
+                       },
+                       {
+                           "index":  314,
+                           "text":  "\u00078",
+                           "page":  3,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  315,
+                           "text":  "\u0007Programmes Policy and Services",
+                           "page":  3,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  316,
+                           "text":  "\u0007Crystal Palace Park (consultancy) ",
+                           "page":  3,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  317,
+                           "text":  "\u0007                      85",
+                           "page":  3,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  318,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  190.5
+                       },
+                       {
+                           "index":  319,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  320,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  321,
+                           "text":  "\u0007Total",
+                           "page":  3,
+                           "yPt":  204.75
+                       },
+                       {
+                           "index":  322,
+                           "text":  "\u0007        2,342",
+                           "page":  3,
+                           "yPt":  204.75
+                       },
+                       {
+                           "index":  323,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  324,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  325,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  326,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  327,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  216.75
+                       },
+                       {
+                           "index":  328,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  217.15
+                       },
+                       {
+                           "index":  329,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  229.9
+                       },
+                       {
+                           "index":  330,
+                           "text":  "\u0007 ",
+                           "page":  3,
+                           "yPt":  229.9
+                       },
+                       {
+                           "index":  331,
+                           "text":  "\u0007Grand Total",
+                           "page":  3,
+                           "yPt":  231.75
+                       },
+                       {
+                           "index":  332,
+                           "text":  "\u0007        21,182",
+                           "page":  3,
+                           "yPt":  231.75
+                       },
+                       {
+                           "index":  333,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  230.25
+                       },
+                       {
+                           "index":  334,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  243.75
+                       },
+                       {
+                           "index":  335,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  256.9
+                       },
+                       {
+                           "index":  336,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  337,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  288.75
+                       },
+                       {
+                           "index":  338,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  306
+                       },
+                       {
+                           "index":  339,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  322.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

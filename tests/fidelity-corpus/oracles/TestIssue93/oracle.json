@@ -1,0 +1,1040 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "TestIssue93",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:56:27Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "TestIssue93.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/TestIssue93.docx",
+                   "sha256":  "6344c12d731e7485ece2cf81de29ba9215160eeeb98c84f0273af95e5759a2ae",
+                   "bytes":  47773
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  107,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.35,
+                         "heightPt":  841.95,
+                         "topMarginPt":  42.55,
+                         "bottomMarginPt":  42.55,
+                         "leftMarginPt":  42.55,
+                         "rightMarginPt":  42.55
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "宋体",
+                          "sizePt":  9,
+                          "paragraphs":  50
+                      },
+                      {
+                          "family":  "Arial",
+                          "sizePt":  12,
+                          "paragraphs":  19
+                      },
+                      {
+                          "family":  "黑体",
+                          "sizePt":  8,
+                          "paragraphs":  18
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  8,
+                          "paragraphs":  15
+                      },
+                      {
+                          "family":  "黑体",
+                          "sizePt":  10.5,
+                          "paragraphs":  4
+                      },
+                      {
+                          "family":  "Arial",
+                          "sizePt":  14,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "十二月",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  51.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  2,
+                           "text":  "基本信息",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  90.75,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "使用单位名称：",
+                           "page":  1,
+                           "xPt":  50.25,
+                           "yPt":  115.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  4,
+                           "text":  "产品整机编号：",
+                           "page":  1,
+                           "xPt":  373.5,
+                           "yPt":  115.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  550.5,
+                           "yPt":  106.9,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  6,
+                           "text":  "工作危险",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  141.4,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "机房（扶梯上机舱）",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  157.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  8,
+                           "text":  "可能出现下列危险：",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  157.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  157.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  157.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  11,
+                           "text":  "□1挤压、夹",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  168.4,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  12,
+                           "text":  "□4绊、滑、落",
+                           "page":  1,
+                           "xPt":  309,
+                           "yPt":  168.4,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  168.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  157.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  15,
+                           "text":  "□2危险能量",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  179.25,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  16,
+                           "text":  "□5扭/扭伤",
+                           "page":  1,
+                           "xPt":  309,
+                           "yPt":  179.25,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  179.25,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  157.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  19,
+                           "text":  "□3打、撞击",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  190.15,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  20,
+                           "text":  "□6快口/化学品",
+                           "page":  1,
+                           "xPt":  309,
+                           "yPt":  190.15,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  190.15,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  22,
+                           "text":  "轿顶井道（扶梯倾斜段）",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  201,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  23,
+                           "text":  "可能出现下列危险：",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  201,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  201,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  201,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  26,
+                           "text":  "□1挤压、夹",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  211.9,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  27,
+                           "text":  "□4绊、滑、落",
+                           "page":  1,
+                           "xPt":  309,
+                           "yPt":  211.9,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  211.9,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  201,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  30,
+                           "text":  "□2危险能量",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  222.75,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  31,
+                           "text":  "□5扭/扭伤",
+                           "page":  1,
+                           "xPt":  309,
+                           "yPt":  222.75,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  222.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  201,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  34,
+                           "text":  "□3打、撞击",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  233.65,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  35,
+                           "text":  "□6快口/化学品",
+                           "page":  1,
+                           "xPt":  309,
+                           "yPt":  233.65,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  233.65,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  37,
+                           "text":  "底坑（扶梯下机舱）",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  244.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  38,
+                           "text":  "可能出现下列危险：",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  244.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  39,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  244.5,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  244.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  41,
+                           "text":  "□1挤压、夹",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  255.4,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  42,
+                           "text":  "□4绊、滑、落",
+                           "page":  1,
+                           "xPt":  309,
+                           "yPt":  255.4,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  255.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  244.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  45,
+                           "text":  "□2危险能量",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  266.25,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  46,
+                           "text":  "□5扭/扭伤",
+                           "page":  1,
+                           "xPt":  309,
+                           "yPt":  266.25,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  266.25,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  225.75,
+                           "yPt":  244.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  49,
+                           "text":  "□3打、撞击",
+                           "page":  1,
+                           "xPt":  250.5,
+                           "yPt":  277.15,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  50,
+                           "text":  "□6快口/化学品",
+                           "page":  1,
+                           "xPt":  309,
+                           "yPt":  277.15,
+                           "fontName":  "黑体",
+                           "fontSizePt":  8
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  369.75,
+                           "yPt":  277.15,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  52,
+                           "text":  "项目",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  298.9,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  50.65,
+                           "yPt":  315,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  54,
+                           "text":  "代码",
+                           "page":  1,
+                           "xPt":  70.5,
+                           "yPt":  315.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  55,
+                           "text":  "项目",
+                           "page":  1,
+                           "xPt":  125.65,
+                           "yPt":  315.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  56,
+                           "text":  "结果",
+                           "page":  1,
+                           "xPt":  266.25,
+                           "yPt":  315.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  307.5,
+                           "yPt":  315.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "代码",
+                           "page":  1,
+                           "xPt":  327.75,
+                           "yPt":  315.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  59,
+                           "text":  "项目",
+                           "page":  1,
+                           "xPt":  374.25,
+                           "yPt":  315.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "结果",
+                           "page":  1,
+                           "xPt":  515.25,
+                           "yPt":  315.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  550.15,
+                           "yPt":  315,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  62,
+                           "text":  "半月项",
+                           "page":  1,
+                           "xPt":  50.65,
+                           "yPt":  353.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "A-1_1",
+                           "page":  1,
+                           "xPt":  70.5,
+                           "yPt":  328.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  64,
+                           "text":  "机房、滑间境",
+                           "page":  1,
+                           "xPt":  125.65,
+                           "yPt":  328.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  266.25,
+                           "yPt":  328.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  66,
+                           "text":  "半月项",
+                           "page":  1,
+                           "xPt":  307.5,
+                           "yPt":  328.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  67,
+                           "text":  "A-1_27",
+                           "page":  1,
+                           "xPt":  327.75,
+                           "yPt":  328.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  68,
+                           "text":  "底境",
+                           "page":  1,
+                           "xPt":  374.25,
+                           "yPt":  328.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  515.25,
+                           "yPt":  328.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  550.15,
+                           "yPt":  328.15,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  50.65,
+                           "yPt":  353.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  72,
+                           "text":  "A-1_5",
+                           "page":  1,
+                           "xPt":  70.5,
+                           "yPt":  346.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  73,
+                           "text":  "制器隙",
+                           "page":  1,
+                           "xPt":  125.65,
+                           "yPt":  346.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  266.25,
+                           "yPt":  346.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  75,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  307.5,
+                           "yPt":  328.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  76,
+                           "text":  "A-1_31",
+                           "page":  1,
+                           "xPt":  327.75,
+                           "yPt":  346.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  77,
+                           "text":  "底止装置",
+                           "page":  1,
+                           "xPt":  374.25,
+                           "yPt":  346.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  515.25,
+                           "yPt":  346.5,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  550.15,
+                           "yPt":  341.65,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  50.65,
+                           "yPt":  353.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  81,
+                           "text":  "A-1_6",
+                           "page":  1,
+                           "xPt":  70.5,
+                           "yPt":  364.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  82,
+                           "text":  "制动停子系",
+                           "page":  1,
+                           "xPt":  125.65,
+                           "yPt":  364.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  266.25,
+                           "yPt":  364.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  84,
+                           "text":  "季度项",
+                           "page":  1,
+                           "xPt":  307.5,
+                           "yPt":  371.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  85,
+                           "text":  "A-2_2",
+                           "page":  1,
+                           "xPt":  327.75,
+                           "yPt":  370.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  86,
+                           "text":  "制衬",
+                           "page":  1,
+                           "xPt":  374.25,
+                           "yPt":  370.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  87,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  515.25,
+                           "yPt":  370.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  550.15,
+                           "yPt":  363.75,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  89,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  50.65,
+                           "yPt":  353.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  90,
+                           "text":  "A-1_7",
+                           "page":  1,
+                           "xPt":  70.5,
+                           "yPt":  377.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "编器",
+                           "page":  1,
+                           "xPt":  125.65,
+                           "yPt":  377.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  92,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  266.25,
+                           "yPt":  377.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  307.5,
+                           "yPt":  371.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  327.75,
+                           "yPt":  370.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  374.25,
+                           "yPt":  370.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  515.25,
+                           "yPt":  370.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  550.15,
+                           "yPt":  376.9,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  50.65,
+                           "yPt":  353.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "A-1_8",
+                           "page":  1,
+                           "xPt":  70.5,
+                           "yPt":  396.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  100,
+                           "text":  "各部位",
+                           "page":  1,
+                           "xPt":  125.65,
+                           "yPt":  396.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  266.25,
+                           "yPt":  396.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  102,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  307.5,
+                           "yPt":  371.25,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  103,
+                           "text":  "A-2_9",
+                           "page":  1,
+                           "xPt":  327.75,
+                           "yPt":  396.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  104,
+                           "text":  "层中传动钢丝绳、链号条、传动带",
+                           "page":  1,
+                           "xPt":  374.25,
+                           "yPt":  390.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  515.25,
+                           "yPt":  396.4,
+                           "fontName":  "宋体",
+                           "fontSizePt":  9
+                       },
+                       {
+                           "index":  106,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  550.15,
+                           "yPt":  390.4,
+                           "fontName":  "Arial",
+                           "fontSizePt":  12
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  42.4,
+                           "yPt":  425.25,
+                           "fontName":  "黑体",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

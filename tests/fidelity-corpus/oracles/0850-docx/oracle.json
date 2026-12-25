@@ -1,0 +1,1767 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0850-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:56Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0850-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0850-docx.docx",
+                   "sha256":  "f371a1d23f4c0924fa01a968550ca0835d38f67a921abe63fa44d077ec77a28c",
+                   "bytes":  177892
+               },
+    "oraclePdf":  null,
+    "pageCount":  8,
+    "paragraphCount":  287,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595,
+                         "heightPt":  842,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  56.7,
+                         "leftMarginPt":  70.9,
+                         "rightMarginPt":  70.9
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "//",
+                           "page":  1,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  144.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "North and South Lanarkshire Adult Protection Committee – Joint Seminar 23 October 2015",
+                           "page":  1,
+                           "yPt":  158.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  185.65
+                       },
+                       {
+                           "index":  6,
+                           "text":  "Adult Support and Protection and Self Neglect",
+                           "page":  1,
+                           "yPt":  199.5
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Professor Michael Preston-Shoot, University of Bedfordshire",
+                           "page":  1,
+                           "yPt":  213.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  227.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "A report of the above seminar is attached.",
+                           "page":  1,
+                           "yPt":  254.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  268.5
+                       },
+                       {
+                           "index":  12,
+                           "text":  "In taking into account the research into self neglect presented by Professor Michael Preston Shoot, and the many references he made to a number of Significant Case Reviews (SCRs) which have been carried out in England and Wales following concerns regarding responses to situations of self neglect, members may wish to consider any further actions that could be agreed to further raise awareness of this area of work within adult protection.",
+                           "page":  1,
+                           "yPt":  282.4
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  378.75
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "Recommendations:",
+                           "page":  1,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  18,
+                           "text":  "Arrangements are being made for a further series of multi agency adult protection practitioners forums, which will take place between February and March 2016.  It is suggested that the theme of the forums on this occasion should be adult protection and self neglect, focusing on one of the Significant Case Reviews cited by Michael.",
+                           "page":  1,
+                           "yPt":  434.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  514.15
+                       },
+                       {
+                           "index":  20,
+                           "text":  "Until recently, Michael was an Independent Chair of his local Adult Safeguarding Board, and had been for 7 years.  He advised that regularly the Board had held ‘Learning Sessions’ to consider published SCRs.  The focus of the learning sessions was to consider:",
+                           "page":  1,
+                           "yPt":  528
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  592.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "Could this happen here?",
+                           "page":  1,
+                           "yPt":  606
+                       },
+                       {
+                           "index":  23,
+                           "text":  "How would we respond?",
+                           "page":  1,
+                           "yPt":  622.15
+                       },
+                       {
+                           "index":  24,
+                           "text":  "What is the learning?",
+                           "page":  1,
+                           "yPt":  637.9
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  653.65
+                       },
+                       {
+                           "index":  26,
+                           "text":  "Consideration could be given to holding such learning sessions.",
+                           "page":  1,
+                           "yPt":  667.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  681.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Should an audit of current policies and procedures be carried out to identify the guidance and requirements for staff when involved with adults who are self neglecting, and could be considered as ‘adults at risk of harm.’  (From discussions at the workshop, there was some debate on whether adults in such situations would be considered to be an ‘adult at risk of harm.’)",
+                           "page":  1,
+                           "yPt":  695.25
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  30,
+                           "text":  "To consider how information in respect of self neglect is gathered – is it the case that currently such situations would be incorporated into the global term of ‘self harm’",
+                           "page":  2,
+                           "yPt":  70.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  118.9
+                       },
+                       {
+                           "index":  32,
+                           "text":  "To consider how to ensure that the information from the workshop can be disseminated to a wider audience.  It is intended to circulate copies of the attached report to those who attended the event for their information.  Perhaps a wider circulation of the report, along with a copy of the slides which were presented, would help raise awareness.",
+                           "page":  2,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  222.75
+                       },
+                       {
+                           "index":  34,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  236.65
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  250.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  264.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "Kaye MacGregor\t\t\t\t\tAlistair Walker ",
+                           "page":  2,
+                           "yPt":  277.9
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Adult Protection Co-ordinator       \t\tAdult Protection Co-ordinator ",
+                           "page":  2,
+                           "yPt":  291.75
+                       },
+                       {
+                           "index":  39,
+                           "text":  "North Lanarkshire APC \t\t\t\tSouth Lanarkshire APC",
+                           "page":  2,
+                           "yPt":  305.65
+                       },
+                       {
+                           "index":  40,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  319.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  333.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "13 November 2015",
+                           "page":  2,
+                           "yPt":  346.9
+                       },
+                       {
+                           "index":  43,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  360.75
+                       },
+                       {
+                           "index":  44,
+                           "text":  "\f",
+                           "page":  2,
+                           "yPt":  374.65
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u0001",
+                           "page":  3,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  46,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  130.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  144.75
+                       },
+                       {
+                           "index":  48,
+                           "text":  "Workshop Report",
+                           "page":  3,
+                           "yPt":  163.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  181.9
+                       },
+                       {
+                           "index":  50,
+                           "text":  "  Adult Support and Protection and Self Neglect",
+                           "page":  3,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Professor Michael Preston-Shoot, University of Bedfordshire",
+                           "page":  3,
+                           "yPt":  216.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  232.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Banqueting Suite, Almada Street, Hamilton ML3 0AA",
+                           "page":  3,
+                           "yPt":  248.65
+                       },
+                       {
+                           "index":  54,
+                           "text":  "Friday, 23 October 2015         ",
+                           "page":  3,
+                           "yPt":  264.4
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  280.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  294.75
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  310.9
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  324
+                       },
+                       {
+                           "index":  59,
+                           "text":  "Self-neglect as a safeguarding concern: building the evidence base",
+                           "page":  3,
+                           "yPt":  337.9
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  351.4
+                       },
+                       {
+                           "index":  61,
+                           "text":  "North and South Lanarkshire Adult Protection Committees invited Professor Michael Preston Shoot to lead a workshop on adult protection and self neglect.  Staff members from across the public bodies in North and South Lanarkshire were invited to attend, and on the day 107 staff were in attendance.  Michael was welcomed by Safaa Baxter, Independent Chair, South Lanarkshire Adult Protection Committee.",
+                           "page":  3,
+                           "yPt":  365.25
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  428.65
+                       },
+                       {
+                           "index":  63,
+                           "text":  "Michael’s workshop was based on the premis that despite strong and effective developments in interagency working, self neglect remains a challenge for practitioners.  Risks are often high, yet the scope for professionals to respond is limited, particularly where a person whose behaviour is self neglectful has mental capacity and rejects interventions.",
+                           "page":  3,
+                           "yPt":  441.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  492
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  504.4
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Research evidence",
+                           "page":  3,
+                           "yPt":  517.15
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  529.9
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Michael cited a number of reports and articles which present a wide range of research, focusing not just on the adults, but on the impact on staff who have a responsibility to intervene.  ",
+                           "page":  3,
+                           "yPt":  542.25
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "(See Appendix 1 for Links to research cited)",
+                           "page":  3,
+                           "yPt":  592.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  605.65
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  618.4
+                       },
+                       {
+                           "index":  73,
+                           "text":  "Challenges of self neglect",
+                           "page":  3,
+                           "yPt":  631.15
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  643.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Michael spoke of the challenges of self neglect, which included",
+                           "page":  3,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  669
+                       },
+                       {
+                           "index":  77,
+                           "text":  "i) Definitional complexity",
+                           "page":  3,
+                           "yPt":  681.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  694.15
+                       },
+                       {
+                           "index":  79,
+                           "text":  "What is meant by the term ‘self neglect’, and where does it ‘fit’ with adult protection responsibilities.",
+                           "page":  3,
+                           "yPt":  706.9
+                       },
+                       {
+                           "index":  80,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  732
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  744.75
+                       },
+                       {
+                           "index":  82,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  757.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "ii) Competing moral imperatives ",
+                           "page":  4,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  84,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  69.4
+                       },
+                       {
+                           "index":  85,
+                           "text":  "The respect for autonomy and self determination, when considered alongside a duty of care and promotion of dignity is likely to present challenges in such situations.",
+                           "page":  4,
+                           "yPt":  82.15
+                       },
+                       {
+                           "index":  86,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  107.25
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Further, the consideration of the adult’s mental capacity, and how that may affect their perception of risk and suggested interventions, was highlighted.  Michael reminded the audience that capacity involves not only weighing up information and being able to understand consequences of decisions, but also the need to ACT on those decisions.  Michael suggested that it was not sufficient for an assessor to hear the person stating that they could carry out certain actions – they should be asked to ‘show me.’",
+                           "page":  4,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  88,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Michael went on to speak of ‘workflow patterns’ – making reference to",
+                           "page":  4,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  90,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  91,
+                           "text":  "care management models based on a time-limited journey through a series of stages that does not allow for work that will secure engagement, ",
+                           "page":  4,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  92,
+                           "text":  "staff caught between differing thresholds/eligibility criteria across agencies, and",
+                           "page":  4,
+                           "yPt":  259.9
+                       },
+                       {
+                           "index":  93,
+                           "text":  "a short-term, rehabilitative, independence orientation",
+                           "page":  4,
+                           "yPt":  273.4
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  286.5
+                       },
+                       {
+                           "index":  95,
+                           "text":  "iii) Learning from Significant Case Reviews (SCRs)",
+                           "page":  4,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  312
+                       },
+                       {
+                           "index":  97,
+                           "text":  "Throughout the workshop, Michael made reference to a number of SCRsd which have been undertaken in respect of self neglect.  Common themes emanating from the SCRs included:",
+                           "page":  4,
+                           "yPt":  324.4
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  349.9
+                       },
+                       {
+                           "index":  99,
+                           "text":  "Guidance/procedures – either missing, incomplete, not read or not used",
+                           "page":  4,
+                           "yPt":  362.65
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Failures to challenge the adult; failures to challenge the worker in supervision, case discussions",
+                           "page":  4,
+                           "yPt":  375.75
+                       },
+                       {
+                           "index":  101,
+                           "text":  "Poor understanding of legal rules – including powers and duties",
+                           "page":  4,
+                           "yPt":  402
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Lack of co-ordination between agencies",
+                           "page":  4,
+                           "yPt":  415.5
+                       },
+                       {
+                           "index":  103,
+                           "text":  "Issues of information sharing",
+                           "page":  4,
+                           "yPt":  428.65
+                       },
+                       {
+                           "index":  104,
+                           "text":  "An unclear interface with safeguarding",
+                           "page":  4,
+                           "yPt":  442.15
+                       },
+                       {
+                           "index":  105,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  455.65
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Michael suggested that it would be beneficial for Adult Protection Committees to hold Learning Sessions from SCRs – to consider",
+                           "page":  4,
+                           "yPt":  468
+                       },
+                       {
+                           "index":  107,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  493.5
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Could this happen here?",
+                           "page":  4,
+                           "yPt":  506.25
+                       },
+                       {
+                           "index":  109,
+                           "text":  "How would we respond?",
+                           "page":  4,
+                           "yPt":  519.4
+                       },
+                       {
+                           "index":  110,
+                           "text":  "What is the learning?",
+                           "page":  4,
+                           "yPt":  532.9
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  546.4
+                       },
+                       {
+                           "index":  112,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  558.75
+                       },
+                       {
+                           "index":  113,
+                           "text":  "Achieving positive outcomes",
+                           "page":  4,
+                           "yPt":  571.5
+                       },
+                       {
+                           "index":  114,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  584.25
+                       },
+                       {
+                           "index":  115,
+                           "text":  "Michael went on to speak of",
+                           "page":  4,
+                           "yPt":  597
+                       },
+                       {
+                           "index":  116,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  609.4
+                       },
+                       {
+                           "index":  117,
+                           "text":  "i) Understanding self neglect from the service users’ perspectives, and their views on what would help achieve positive outcomes",
+                           "page":  4,
+                           "yPt":  622.15
+                       },
+                       {
+                           "index":  118,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  647.65
+                       },
+                       {
+                           "index":  119,
+                           "text":  "ii) Achieving positive outcomes from practitioners’ views - Michael highlighted that self neglect work for practitioners can lead to them feeling lonely, helpless, frustrated and that the situation remains high risk.  Again – emphasising that collaborative work is essential.",
+                           "page":  4,
+                           "yPt":  660
+                       },
+                       {
+                           "index":  120,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  697.9
+                       },
+                       {
+                           "index":  121,
+                           "text":  "Michael spoke of the use of ‘motivational interviewing’ as a suggested approach to guide practitioners.",
+                           "page":  4,
+                           "yPt":  710.65
+                       },
+                       {
+                           "index":  122,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  736.15
+                       },
+                       {
+                           "index":  123,
+                           "text":  "Reference was also made to integrating negotiated and imposed interventions – that there will be situations where practitioners will require to consider taking actions not agreed by the adults – for example arranging enforced house cleaning – considering that such actions will enable the adult to take action of their own volition.  Consideration also may need to give to interventions using legal approaches, including use of Mental Health or Adults with Incapacity legislation.  Michael’s term for this approach was ‘carefrontational.’",
+                           "page":  4,
+                           "yPt":  748.5
+                       },
+                       {
+                           "index":  124,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  107.25
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  126,
+                           "text":  "iii) Referencing managers’ views on achieving positive outcomes, Michael highlighted the importance of shared strategic ownership and interagency governance, along with workforce development, including guidance, training, supervision and support.",
+                           "page":  5,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  127,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  170.65
+                       },
+                       {
+                           "index":  128,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  129,
+                           "text":  "Conclusion",
+                           "page":  5,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  208.5
+                       },
+                       {
+                           "index":  131,
+                           "text":  "Michael concluded the workshop by asking what the evidence as presented meant for the Adult Protection Committees.",
+                           "page":  5,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  133,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  259.15
+                       },
+                       {
+                           "index":  134,
+                           "text":  "Closing remarks",
+                           "page":  5,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  135,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  284.25
+                       },
+                       {
+                           "index":  136,
+                           "text":  "Rab Murray, Independent Chair, North Lanarkshire Adult Protection Committee, thanked Michael for leading the workshop, and identifying key areas for further consideration.",
+                           "page":  5,
+                           "yPt":  297
+                       },
+                       {
+                           "index":  137,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  322.5
+                       },
+                       {
+                           "index":  138,
+                           "text":  "Rab said that a review of current procedures and policies to ensure references to self neglect are robust and appropriate should be carried out.",
+                           "page":  5,
+                           "yPt":  334.9
+                       },
+                       {
+                           "index":  139,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  360.4
+                       },
+                       {
+                           "index":  140,
+                           "text":  "He also concluded that a review of how work is progressed in this area, with the inclusion of the views of front line staff, should also be considered.",
+                           "page":  5,
+                           "yPt":  372.75
+                       },
+                       {
+                           "index":  141,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  143,
+                           "text":  "Feedback ",
+                           "page":  5,
+                           "yPt":  423.4
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  145,
+                           "text":  "Almost everyone attending the event completed the feedback from.  Appendix 2 gives an account of some of the comments made.",
+                           "page":  5,
+                           "yPt":  448.9
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  474
+                       },
+                       {
+                           "index":  147,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  486.75
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  499.5
+                       },
+                       {
+                           "index":  149,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  524.65
+                       },
+                       {
+                           "index":  151,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  550.15
+                       },
+                       {
+                           "index":  153,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  562.5
+                       },
+                       {
+                           "index":  154,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  155,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  156,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  600.75
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  613.15
+                       },
+                       {
+                           "index":  158,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  625.9
+                       },
+                       {
+                           "index":  159,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  638.65
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  161,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  663.75
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  676.5
+                       },
+                       {
+                           "index":  163,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  689.25
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  703.9
+                       },
+                       {
+                           "index":  165,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  717
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  730.9
+                       },
+                       {
+                           "index":  167,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  745.15
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  759
+                       },
+                       {
+                           "index":  169,
+                           "text":  "Appendix 1",
+                           "page":  6,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  69.4
+                       },
+                       {
+                           "index":  171,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  82.15
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  94.5
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  107.25
+                       },
+                       {
+                           "index":  174,
+                           "text":  "Research Reports",
+                           "page":  6,
+                           "yPt":  120
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  176,
+                           "text":  "Braye, S., Orr, D. and Preston-Shoot, M. (2011) Self-Neglect and Adult Safeguarding: Findings from Research. London: SCIE.http://www.scie.org.uk/publications/reports/report46.pdf ",
+                           "page":  6,
+                           "yPt":  145.15
+                       },
+                       {
+                           "index":  177,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  178,
+                           "text":  "Braye, S., Preston-Shoot, M. and Orr, D. (2011) The Governance of Adult Safeguarding: Findings from Research into Safeguarding Adults Boards. London: Social Care Institute for Excellence.  ",
+                           "page":  6,
+                           "yPt":  195.75
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  233.65
+                       },
+                       {
+                           "index":  180,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  246.4
+                       },
+                       {
+                           "index":  181,
+                           "text":  "Braye, S., Orr, D. and Preston-Shoot, M. (2013) A Scoping Study of Workforce Development for Self-Neglect. London: Skills for Care. http://www.skillsforcare.org.uk/NMDS-SC-intelligence-research-and-innovation/Research/Research-reports/Workforce-development-for-self-neglect.aspx ",
+                           "page":  6,
+                           "yPt":  259.15
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  322.5
+                       },
+                       {
+                           "index":  183,
+                           "text":  "Braye. S., Orr, D. and Preston-Shoot, M. (2014) Self-Neglect Policy \u0026 Practice: Building an Evidence Base for Adult Social Care. London: SCIE.http://www.scie.org.uk/publications/reports/69-self-neglect-policy-practice-building-an-evidence-base-for-adult-social-care/ ",
+                           "page":  6,
+                           "yPt":  334.9
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  385.5
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  398.25
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  187,
+                           "text":  "Journal Articles:",
+                           "page":  6,
+                           "yPt":  423.4
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  436.15
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  448.9
+                       },
+                       {
+                           "index":  190,
+                           "text":  "Braye, S., Orr, D. and Preston-Shoot, M. (2011) ‘Conceptualising and responding to self-neglect: challenges for adult safeguarding’, Journal of Adult Protection, 13, 4, 182-193.",
+                           "page":  6,
+                           "yPt":  461.65
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  499.5
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Braye, S., Preston-Shoot, M. and Orr, D (2012) The governance of adult safeguarding: findings from research’, Journal of Adult Protection, 14, 2, 55-72. ",
+                           "page":  6,
+                           "yPt":  511.9
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  537.4
+                       },
+                       {
+                           "index":  194,
+                           "text":  "Braye, S., Orr, D. and Preston-Shoot, M. (2015) ‘Learning lessons about self-neglect? An analysis of serious case reviews’, Journal of Adult Protection, 17, 1, 3-18.",
+                           "page":  6,
+                           "yPt":  550.15
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  575.25
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Braye, S., Orr, D. and Preston-Shoot, M. (2015) ‘Serious case review findings on the challenges of self-neglect: indicators for good practice’, Journal of Adult Protection, 17, 2, (in press).",
+                           "page":  6,
+                           "yPt":  588
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  625.9
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  638.65
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  651.4
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  663.75
+                       },
+                       {
+                           "index":  201,
+                           "text":  "\f",
+                           "page":  6,
+                           "yPt":  676.5
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  56.65
+                       },
+                       {
+                           "index":  203,
+                           "text":  "Appendix 2",
+                           "page":  7,
+                           "yPt":  70.5
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  84.4
+                       },
+                       {
+                           "index":  205,
+                           "text":  "Comments from evaluations:",
+                           "page":  7,
+                           "yPt":  98.25
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  111.75
+                       },
+                       {
+                           "index":  207,
+                           "text":  "What worked well?",
+                           "page":  7,
+                           "yPt":  126
+                       },
+                       {
+                           "index":  208,
+                           "text":  "\u0007What could have been altered or added?",
+                           "page":  7,
+                           "yPt":  126
+                       },
+                       {
+                           "index":  209,
+                           "text":  "\u0007How will attending the workshop impact on your practice?",
+                           "page":  7,
+                           "yPt":  126
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  163.9
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  126
+                       },
+                       {
+                           "index":  212,
+                           "text":  "\u0007Group discussions",
+                           "page":  7,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  189.75
+                       },
+                       {
+                           "index":  214,
+                           "text":  "Opportunity to have ‘time out’ to discuss a specific element of adult protection, and recognise the difficulties experienced in decision making",
+                           "page":  7,
+                           "yPt":  202.15
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  278.25
+                       },
+                       {
+                           "index":  216,
+                           "text":  "\u0007Would have liked more time for group discussions",
+                           "page":  7,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  217,
+                           "text":  "\u0007Encourage more discussions within team re cases of non engagement",
+                           "page":  7,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  218,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  177
+                       },
+                       {
+                           "index":  219,
+                           "text":  "\u0007The discussions on feelings of the practitioners, and also the barriers",
+                           "page":  7,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  220,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  221,
+                           "text":  "\u0007Importance of being persistent in approach",
+                           "page":  7,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  222,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  316.5
+                       },
+                       {
+                           "index":  223,
+                           "text":  "Will think about intervention differently, ie don’t give up, ‘carefrontation’; will access reference material",
+                           "page":  7,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  224,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  225,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  226,
+                           "text":  "\u0007Interesting to hear comparisons of approaches (legal and practice) across UK",
+                           "page":  7,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  227,
+                           "text":  "\u0007Would be helpful to have specific policies and procedures; setting out the legislative framework",
+                           "page":  7,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  228,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  443.65
+                       },
+                       {
+                           "index":  229,
+                           "text":  "More practice guidance from NLC/AP Committees",
+                           "page":  7,
+                           "yPt":  456.4
+                       },
+                       {
+                           "index":  230,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  231,
+                           "text":  "Be good to hear Scottish case studies (though intimated very few SCRs in Scotland)",
+                           "page":  7,
+                           "yPt":  494.25
+                       },
+                       {
+                           "index":  232,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  544.9
+                       },
+                       {
+                           "index":  233,
+                           "text":  "\u0007Where are our policies and procedures ",
+                           "page":  7,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  234,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  393
+                       },
+                       {
+                           "index":  235,
+                           "text":  "\u0007Recognised the challenges in this area of work;",
+                           "page":  7,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  236,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  583.15
+                       },
+                       {
+                           "index":  237,
+                           "text":  "Challenging idea of capacity",
+                           "page":  7,
+                           "yPt":  595.9
+                       },
+                       {
+                           "index":  238,
+                           "text":  "\u0007Some examples of positive interventions",
+                           "page":  7,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  239,
+                           "text":  "\u0007Will be reflecting on current caseload;",
+                           "page":  7,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  240,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  583.15
+                       },
+                       {
+                           "index":  241,
+                           "text":  "More confidence to delve into a case",
+                           "page":  7,
+                           "yPt":  595.9
+                       },
+                       {
+                           "index":  242,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  621.4
+                       },
+                       {
+                           "index":  243,
+                           "text":  "Will be seeking more reflective supervision",
+                           "page":  7,
+                           "yPt":  633.75
+                       },
+                       {
+                           "index":  244,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  659.25
+                       },
+                       {
+                           "index":  245,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  558
+                       },
+                       {
+                           "index":  246,
+                           "text":  "\u0007The opportunity for discussion with a range of professionals from different backgrounds",
+                           "page":  7,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  247,
+                           "text":  "\u0007Presentation should be available for wider group of staff including home support, care home and day service staff",
+                           "page":  7,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  248,
+                           "text":  "\u0007I will be sharing with colleagues and practitioners",
+                           "page":  7,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  249,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  697.5
+                       },
+                       {
+                           "index":  250,
+                           "text":  "Should not just be left with social work, and then becoming frustrated at perceived inaction/outcome",
+                           "page":  7,
+                           "yPt":  710.25
+                       },
+                       {
+                           "index":  251,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  760.9
+                       },
+                       {
+                           "index":  252,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  672.4
+                       },
+                       {
+                           "index":  253,
+                           "text":  "\u0007Well planned and delivered material, directly relevant to practice – good learning materials",
+                           "page":  8,
+                           "yPt":  57
+                       },
+                       {
+                           "index":  254,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  57
+                       },
+                       {
+                           "index":  255,
+                           "text":  "\u0007Will seek out any further training for myself, and staff I manage",
+                           "page":  8,
+                           "yPt":  57
+                       },
+                       {
+                           "index":  256,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  94.9
+                       },
+                       {
+                           "index":  257,
+                           "text":  "Will be considering different approaches",
+                           "page":  8,
+                           "yPt":  107.65
+                       },
+                       {
+                           "index":  258,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  132.75
+                       },
+                       {
+                           "index":  259,
+                           "text":  "I will exploring the literature to gain a clearer understanding",
+                           "page":  8,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  260,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  171
+                       },
+                       {
+                           "index":  261,
+                           "text":  "Give staff the opportunity and time out to think and discuss cases involving self neglect",
+                           "page":  8,
+                           "yPt":  183.4
+                       },
+                       {
+                           "index":  262,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  221.25
+                       },
+                       {
+                           "index":  263,
+                           "text":  "Allow me to support my team in challenging the implications of not intervening;",
+                           "page":  8,
+                           "yPt":  234
+                       },
+                       {
+                           "index":  264,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  271.9
+                       },
+                       {
+                           "index":  265,
+                           "text":  "Will be challenging perceptions of self neglect",
+                           "page":  8,
+                           "yPt":  284.65
+                       },
+                       {
+                           "index":  266,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  310.15
+                       },
+                       {
+                           "index":  267,
+                           "text":  "Treat each case differently – be more prepared to ask/challenge service users who are reluctant to engage",
+                           "page":  8,
+                           "yPt":  322.5
+                       },
+                       {
+                           "index":  268,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  373.15
+                       },
+                       {
+                           "index":  269,
+                           "text":  "Taking more time to understand seemingly illogical behaviours",
+                           "page":  8,
+                           "yPt":  385.9
+                       },
+                       {
+                           "index":  270,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  423.75
+                       },
+                       {
+                           "index":  271,
+                           "text":  "Had not previously linked to adult protection",
+                           "page":  8,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  272,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  461.65
+                       },
+                       {
+                           "index":  273,
+                           "text":  "Will be making use of ‘show me’, rather than just ‘tell me’",
+                           "page":  8,
+                           "yPt":  474.4
+                       },
+                       {
+                           "index":  274,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  499.9
+                       },
+                       {
+                           "index":  275,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  57
+                       },
+                       {
+                           "index":  276,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  277,
+                           "text":  "\u0007Would have liked a longer session",
+                           "page":  8,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  278,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  538.15
+                       },
+                       {
+                           "index":  279,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  280,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  513
+                       },
+                       {
+                           "index":  281,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  551.65
+                       },
+                       {
+                           "index":  282,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  565.15
+                       },
+                       {
+                           "index":  283,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  579
+                       },
+                       {
+                           "index":  284,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  592.9
+                       },
+                       {
+                           "index":  285,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  606.75
+                       },
+                       {
+                           "index":  286,
+                           "text":  "November 2015",
+                           "page":  8,
+                           "yPt":  620.65
+                       },
+                       {
+                           "index":  287,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  634.15
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

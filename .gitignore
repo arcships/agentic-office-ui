@@ -39,6 +39,9 @@ __pycache__/
 # Generated artifacts
 output/
 
+# Fidelity harness staging: case DOCX copies served to the reference app
+tools/extend-reference/public/fidelity/
+
 # Dev-only WASM copies prepared by apps/demo/vite.config.ts
 packages/xlsx-core/src/assets/duke_sheets_wasm_bg.wasm
 packages/vue-pdf/src/pdf/pdfium.wasm

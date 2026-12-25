@@ -1,0 +1,477 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0221-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:06Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0221-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0221-docx.docx",
+                   "sha256":  "28bbc9ea1f30b47697bf8d39616aab7e9f0a72977f0344a257eb6bc7e31aeb35",
+                   "bytes":  42203
+               },
+    "oraclePdf":  null,
+    "pageCount":  2,
+    "paragraphCount":  72,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2017/78",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to fire service training within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  98.65
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  123.75
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  137.25
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  150
+                       },
+                       {
+                           "index":  7,
+                           "text":  "1) What was the gross cost of operational training in your fire service in the previous ten financial years? (please separate by financial year: 2007/08, 2008/09, 2009/10, 2010/11, 2011/12, 2012/13, 2013/14, 2014/15, 2015/16, 2016/17)",
+                           "page":  1,
+                           "yPt":  162.4
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  200.25
+                       },
+                       {
+                           "index":  9,
+                           "text":  "2) How many a) full time fire fighters and b) retained firefighters were employed in the previous ten financial years (please separate by financial year: 2007/08, 2008/09, 2009/10, 2010/11, 2011/12, 2012/13, 2013/14, 2014/15, 2015/16, 2016/17)",
+                           "page":  1,
+                           "yPt":  213.75
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  251.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "3) How many days did a) full time fire fighters and b) retained firefighters spend on operational training in the previous ten financial years? (please separate by financial year: 2007/08, 2008/09, 2009/10, 2010/11, 2011/12, 2012/13, 2013/14, 2014/15, 2015/16, 2016/17)",
+                           "page":  1,
+                           "yPt":  265.15
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  303
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  14,
+                           "text":  "The response is: ",
+                           "page":  1,
+                           "yPt":  328.5
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  341.25
+                       },
+                       {
+                           "index":  16,
+                           "text":  "1) What was the gross cost of operational training in your fire service in the previous ten financial years? (please separate by financial year: 2007/08, 2008/09, 2009/10, 2010/11, 2011/12, 2012/13, 2013/14, 2014/15, 2015/16, 2016/17)",
+                           "page":  1,
+                           "yPt":  354.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  18,
+                           "text":  "2016/17",
+                           "page":  1,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  19,
+                           "text":  "\u00071,632,457.40",
+                           "page":  1,
+                           "yPt":  406.5
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  405.4
+                       },
+                       {
+                           "index":  21,
+                           "text":  "\u00072015/16",
+                           "page":  1,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "\u00071,956,123.69",
+                           "page":  1,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  420.4
+                       },
+                       {
+                           "index":  24,
+                           "text":  "\u00072014/15",
+                           "page":  1,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "\u00072,098,052.85",
+                           "page":  1,
+                           "yPt":  436.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  435.4
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u00072013/14",
+                           "page":  1,
+                           "yPt":  451.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "\u00072,127,928.31",
+                           "page":  1,
+                           "yPt":  451.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  450.4
+                       },
+                       {
+                           "index":  30,
+                           "text":  "\u00072012/13",
+                           "page":  1,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "\u00072,079,275.73",
+                           "page":  1,
+                           "yPt":  466.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  465.4
+                       },
+                       {
+                           "index":  33,
+                           "text":  "\u00072011/12",
+                           "page":  1,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "\u00071,866,586.62",
+                           "page":  1,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  480.4
+                       },
+                       {
+                           "index":  36,
+                           "text":  "\u00072010/11",
+                           "page":  1,
+                           "yPt":  496.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "\u00072,213,334.88",
+                           "page":  1,
+                           "yPt":  496.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  495.4
+                       },
+                       {
+                           "index":  39,
+                           "text":  "\u00072009/10",
+                           "page":  1,
+                           "yPt":  511.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "\u00072,039,958.27",
+                           "page":  1,
+                           "yPt":  511.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  510.4
+                       },
+                       {
+                           "index":  42,
+                           "text":  "\u00072008/09",
+                           "page":  1,
+                           "yPt":  526.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "\u00071,744,073.27",
+                           "page":  1,
+                           "yPt":  526.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  525.4
+                       },
+                       {
+                           "index":  45,
+                           "text":  "\u00072007/08",
+                           "page":  1,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\u00071,806,738.81",
+                           "page":  1,
+                           "yPt":  541.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  540.4
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  555
+                       },
+                       {
+                           "index":  49,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  567.75
+                       },
+                       {
+                           "index":  50,
+                           "text":  "2) How many a) full time fire fighters and b) retained firefighters were employed in the previous ten financial years (please separate by financial year: 2007/08, 2008/09, 2009/10, 2010/11, 2011/12, 2012/13, 2013/14, 2014/15, 2015/16, 2016/17)",
+                           "page":  1,
+                           "yPt":  580.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  618.4
+                       },
+                       {
+                           "index":  52,
+                           "text":  "Please see attached spreadsheet.",
+                           "page":  1,
+                           "yPt":  631.15
+                       },
+                       {
+                           "index":  53,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  643.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "\u0001",
+                           "page":  1,
+                           "yPt":  656.25
+                       },
+                       {
+                           "index":  55,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  705.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  719.25
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  732.75
+                       },
+                       {
+                           "index":  58,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  746.25
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  759.4
+                       },
+                       {
+                           "index":  60,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  772.9
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  786.4
+                       },
+                       {
+                           "index":  62,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  799.9
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  813.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  826.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  66,
+                           "text":  "3) How many days did a) full time fire fighters and b) retained firefighters spend on operational training in the previous ten financial years? (please separate by financial year: 2007/08, 2008/09, 2009/10, 2010/11, 2011/12, 2012/13, 2013/14, 2014/15, 2015/16, 2016/17)",
+                           "page":  2,
+                           "yPt":  85.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  123.4
+                       },
+                       {
+                           "index":  68,
+                           "text":  "We do not hold this information.",
+                           "page":  2,
+                           "yPt":  136.15
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  148.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  161.25
+                       },
+                       {
+                           "index":  71,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review. A request for an internal review should be made within 2 months of the date of this email. If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner. The address is: Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  2,
+                           "yPt":  174
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  249.75
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

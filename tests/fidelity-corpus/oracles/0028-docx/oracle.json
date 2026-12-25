@@ -1,0 +1,1380 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0028-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T17:09:42Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0028-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0028-docx.docx",
+                   "sha256":  "82366ba8beb873fe9af5e180f4680e30924f32eb464a0c0bdc91b893be96b5a0",
+                   "bytes":  109385
+               },
+    "oraclePdf":  null,
+    "pageCount":  9,
+    "paragraphCount":  215,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  56.25,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  35.35
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  3,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  56.7,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  72
+                     },
+                     {
+                         "index":  4,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  60.35,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     },
+                     {
+                         "index":  5,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  60.35,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     },
+                     {
+                         "index":  6,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  76.65,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  70.8
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  84
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  97.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  111.4
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  125.25
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  139.15
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  153
+                       },
+                       {
+                           "index":  7,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  166.9
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  208.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "                       DRAFT",
+                           "page":  1,
+                           "yPt":  249.4
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  290.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  331.9
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  348
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  364.15
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  378
+                       },
+                       {
+                           "index":  15,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  391.9
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  405.75
+                       },
+                       {
+                           "index":  17,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  419.25
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  433.15
+                       },
+                       {
+                           "index":  19,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  447
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  460.9
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  474.75
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  488.25
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  502.15
+                       },
+                       {
+                           "index":  24,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  516
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  529.9
+                       },
+                       {
+                           "index":  26,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  543.4
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\f",
+                           "page":  1,
+                           "yPt":  543.4
+                       },
+                       {
+                           "index":  28,
+                           "text":  "Audit Team",
+                           "page":  2,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  30,
+                           "text":  "David Esling, Head of Audit and Assurance",
+                           "page":  2,
+                           "yPt":  102
+                       },
+                       {
+                           "index":  31,
+                           "text":  "Phil Drysdale, Audit Manager",
+                           "page":  2,
+                           "yPt":  117.75
+                       },
+                       {
+                           "index":  32,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  131.65
+                       },
+                       {
+                           "index":  33,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "Report Distribution List",
+                           "page":  2,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  35,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  36,
+                           "text":  "Jeff Jacobs, Head of Paid Service and Executive Director",
+                           "page":  2,
+                           "yPt":  189.4
+                       },
+                       {
+                           "index":  37,
+                           "text":  "David Lunts, Executive Director - Housing and Land",
+                           "page":  2,
+                           "yPt":  205.15
+                       },
+                       {
+                           "index":  38,
+                           "text":  "Simon Powell, Assistant Director – Strategic Projects and Property",
+                           "page":  2,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  39,
+                           "text":  "Daniel Bridge, Principal Development Manager",
+                           "page":  2,
+                           "yPt":  232.9
+                       },
+                       {
+                           "index":  40,
+                           "text":  "Paul Guest, Senior Development Manager",
+                           "page":  2,
+                           "yPt":  246.75
+                       },
+                       {
+                           "index":  41,
+                           "text":  "Martin Clarke, Executive Director - Resources",
+                           "page":  2,
+                           "yPt":  260.65
+                       },
+                       {
+                           "index":  42,
+                           "text":  "Doug Wilson, Head of Financial Services ",
+                           "page":  2,
+                           "yPt":  274.15
+                       },
+                       {
+                           "index":  43,
+                           "text":  "Tom Middleton, Head of Governance and Performance ",
+                           "page":  2,
+                           "yPt":  288
+                       },
+                       {
+                           "index":  44,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  301.9
+                       },
+                       {
+                           "index":  45,
+                           "text":  "",
+                           "page":  2,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  46,
+                           "text":  "\f\t\t\t\t\t\t\t\t\t     \t      Page",
+                           "page":  2,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  47,
+                           "text":  "EXECUTIVE SUMMARY",
+                           "page":  2,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  48,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  49,
+                           "text":  "Background\t\t\t\t\t\t\t\t\t1",
+                           "page":  3,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  50,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "Review Objectives\t\t\t\t\t\t\t\t1",
+                           "page":  3,
+                           "yPt":  122.65
+                       },
+                       {
+                           "index":  52,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  53,
+                           "text":  "Scope\t\t\t\t\t\t\t\t\t\t2",
+                           "page":  3,
+                           "yPt":  154.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  170.65
+                       },
+                       {
+                           "index":  55,
+                           "text":  "Audit Opinion\t\t\t\t\t\t\t\t\t2",
+                           "page":  3,
+                           "yPt":  186.75
+                       },
+                       {
+                           "index":  56,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  57,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  219
+                       },
+                       {
+                           "index":  58,
+                           "text":  "FINDINGS",
+                           "page":  3,
+                           "yPt":  235.15
+                       },
+                       {
+                           "index":  59,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  251.25
+                       },
+                       {
+                           "index":  60,
+                           "text":  "Mayoral Approval and Funding Agreement\t\t \t\t\t3",
+                           "page":  3,
+                           "yPt":  267
+                       },
+                       {
+                           "index":  61,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  283.15
+                       },
+                       {
+                           "index":  62,
+                           "text":  "Agreement to the General Ledger\t\t\t\t\t\t3",
+                           "page":  3,
+                           "yPt":  299.25
+                       },
+                       {
+                           "index":  63,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  315.4
+                       },
+                       {
+                           "index":  64,
+                           "text":  "Award of Contracts \t\t\t\t\t\t\t\t3",
+                           "page":  3,
+                           "yPt":  331.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  347.65
+                       },
+                       {
+                           "index":  66,
+                           "text":  "Eligibility of Expenditure \t\t\t\t\t\t\t4",
+                           "page":  3,
+                           "yPt":  363.4
+                       },
+                       {
+                           "index":  67,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  379.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "Avoidance of Duplication in Claims\t\t\t\t\t\t4",
+                           "page":  3,
+                           "yPt":  395.65
+                       },
+                       {
+                           "index":  69,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  411.75
+                       },
+                       {
+                           "index":  70,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  427.9
+                       },
+                       {
+                           "index":  71,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  444
+                       },
+                       {
+                           "index":  72,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  459.75
+                       },
+                       {
+                           "index":  73,
+                           "text":  "APPENDICES",
+                           "page":  3,
+                           "yPt":  475.9
+                       },
+                       {
+                           "index":  74,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  492
+                       },
+                       {
+                           "index":  75,
+                           "text":  "Appendix 1\tGrant Declaration\t\t\t\t\t\t5",
+                           "page":  3,
+                           "yPt":  508.15
+                       },
+                       {
+                           "index":  76,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  524.25
+                       },
+                       {
+                           "index":  77,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  540.4
+                       },
+                       {
+                           "index":  78,
+                           "text":  "\fBackground",
+                           "page":  3,
+                           "yPt":  556.15
+                       },
+                       {
+                           "index":  79,
+                           "text":  "",
+                           "page":  3,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  80,
+                           "text":  "This review has been carried out at the request of the Directorate of Housing and Land and is in addition to the Greater London Authority (GLA) 2015/16 audit plan.",
+                           "page":  3,
+                           "yPt":  572.25
+                       },
+                       {
+                           "index":  81,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  82,
+                           "text":  "The GLA successfully bid for Department for Communities and Local Government (DCLG) funding under its Building Foundations for Growth (BFG) capital grant fund, receiving a grant of £12m in 2014/15.",
+                           "page":  4,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  83,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  84,
+                           "text":  "The aim of the BFG capital grant fund is to accelerate delivery of projects and schemes within Enterprise Zones by addressing specific needs, which include:",
+                           "page":  4,
+                           "yPt":  132
+                       },
+                       {
+                           "index":  85,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  145.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "Addressing barriers identified within Enterprise Zone action plans;",
+                           "page":  4,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  87,
+                           "text":  "Tackling specific market failures that are holding back site development;",
+                           "page":  4,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  88,
+                           "text":  "Unlocking sustainable private investment and employment within Enterprise Zones sites that would otherwise not see development before 2015;",
+                           "page":  4,
+                           "yPt":  228.4
+                       },
+                       {
+                           "index":  89,
+                           "text":  "Providing value for money investment proposals that can be accelerated or scaled up;",
+                           "page":  4,
+                           "yPt":  242.25
+                       },
+                       {
+                           "index":  90,
+                           "text":  "Providing evidence of demand for the site from both developers and occupiers;",
+                           "page":  4,
+                           "yPt":  256.9
+                       },
+                       {
+                           "index":  91,
+                           "text":  "Claiming and legally committing funding in 2014/15;",
+                           "page":  4,
+                           "yPt":  271.5
+                       },
+                       {
+                           "index":  92,
+                           "text":  "Demonstrating physical progress by 2015; and",
+                           "page":  4,
+                           "yPt":  300
+                       },
+                       {
+                           "index":  93,
+                           "text":  "Demonstrating long term financial sustainability with a clear understanding of risks.",
+                           "page":  4,
+                           "yPt":  328.15
+                       },
+                       {
+                           "index":  94,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  342.75
+                       },
+                       {
+                           "index":  95,
+                           "text":  " GLA funds were specifically intended to accelerate the redevelopment of Millennium Mills which is in the Royal Docks Enterprise Zone.  The Silvertown Quays site, which Millennium Mills is a part of, is under a Development Agreement with the Silvertown Partnership (TSP).  The GLA agreed to pay TSP, via a funding agreement, for asbestos removal, demolition, strip out and piling works at Millennium Mills.",
+                           "page":  4,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  372
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  400.5
+                       },
+                       {
+                           "index":  98,
+                           "text":  "The GLA Head of Paid Service is required by the grant conditions set out in Enterprise Zones (London Royal Docks) Building Foundations for Growth CAPITAL GRANT DETERMINATION (2014/15) No 31/2411 to submit a signed declaration to DCLG certifying that BFG funds have been spent appropriately. Prior to signing the declaration, GLA Head of Paid Service is required to obtain assurances from Internal Audit that the grant has been spent in accordance with the conditions set out in the Grant Determination.",
+                           "page":  4,
+                           "yPt":  414.4
+                       },
+                       {
+                           "index":  99,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  497.25
+                       },
+                       {
+                           "index":  100,
+                           "text":  "Review Objectives ",
+                           "page":  4,
+                           "yPt":  510.75
+                       },
+                       {
+                           "index":  101,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  524.65
+                       },
+                       {
+                           "index":  102,
+                           "text":  "Our overall objective is to provide assurance that the control framework supporting compliance with the conditions attached to Building Foundations for Growth Capital Grant Determination (2014/15) No 31/2411 is effective.  In particular, we are looking to provide assurance that:",
+                           "page":  4,
+                           "yPt":  621.4
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  4,
+                           "yPt":  634.9
+                       },
+                       {
+                           "index":  104,
+                           "text":  "There is Mayoral approval for the use of BFG funds and a signed funding agreement is in place.",
+                           "page":  4,
+                           "yPt":  651
+                       },
+                       {
+                           "index":  105,
+                           "text":  "Grant income and expenditure per DCLG remittances and TSP claims agree with the GLA expenditure and income accounts.",
+                           "page":  4,
+                           "yPt":  664.9
+                       },
+                       {
+                           "index":  106,
+                           "text":  "Contracts have been fairly awarded and there are signed contracts in place.",
+                           "page":  4,
+                           "yPt":  720
+                       },
+                       {
+                           "index":  107,
+                           "text":  "There is an adequate and effective control framework in place to ensure that only eligible expenditure as specified in the Grant Determination is paid to TSP.",
+                           "page":  4,
+                           "yPt":  733.9
+                       },
+                       {
+                           "index":  108,
+                           "text":  "Duplication with other claims and returns has been avoided.",
+                           "page":  5,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  109,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  102.75
+                       },
+                       {
+                           "index":  110,
+                           "text":  "Scope",
+                           "page":  5,
+                           "yPt":  117.4
+                       },
+                       {
+                           "index":  111,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  145.9
+                       },
+                       {
+                           "index":  112,
+                           "text":  "We reviewed the adequacy and effectiveness of the control framework in place including a review of the governance and monitoring arrangements with TSP for ensuring that BFG funds were spent in accordance with the conditions attached to the Grant Determination. We checked appropriate authorisations and supporting documentation to support claims by TSP and we tested the eligibility of expenditure. We also reviewed the award of key contracts supporting the grant. ",
+                           "page":  5,
+                           "yPt":  160.5
+                       },
+                       {
+                           "index":  113,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  174.4
+                       },
+                       {
+                           "index":  114,
+                           "text":  "Audit Opinion",
+                           "page":  5,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  115,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  204
+                       },
+                       {
+                           "index":  116,
+                           "text":  "We have reviewed the BFG expenditure and carried out appropriate checks and concluded that there is an adequate and effective control framework in place to ensure that, in all significant respects, the conditions attached to Building Foundations for Growth Capital Grant Determination (2014/15) No 31/2411 have been complied with.",
+                           "page":  5,
+                           "yPt":  286.9
+                       },
+                       {
+                           "index":  117,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  300.75
+                       },
+                       {
+                           "index":  118,
+                           "text":  "A Grant Declaration, signed by the Chief Internal Auditor, has been included at Appendix 1. Once the Head of Paid Service has concluded his review and is happy to sign the Declaration we will arrange submission to the DCLG. ",
+                           "page":  5,
+                           "yPt":  316.9
+                       },
+                       {
+                           "index":  119,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  330.4
+                       },
+                       {
+                           "index":  120,
+                           "text":  "\fMayoral Approval and Funding Agreement",
+                           "page":  5,
+                           "yPt":  399.4
+                       },
+                       {
+                           "index":  121,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  413.25
+                       },
+                       {
+                           "index":  122,
+                           "text":  "Following DCLG award of BFG funds to the GLA in September 2014 the application of funds to the Millennium Mills project was approved by GLA’s Investment and Performance Board in September 2014, the London Enterprise Panel in October 2014 and by the Mayor via MD1410 in November 2014.",
+                           "page":  5,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  123,
+                           "text":  "",
+                           "page":  5,
+                           "yPt":  454.9
+                       },
+                       {
+                           "index":  124,
+                           "text":  "MD 1410 approved the following:",
+                           "page":  6,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  125,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  90.4
+                       },
+                       {
+                           "index":  126,
+                           "text":  "The GLA entering into a Funding Agreement with DCLG, acting as the Accountable Body on behalf of the London Enterprise Panel (LEP) for the monitoring and delivery of the project to achieve the agreed outputs.",
+                           "page":  6,
+                           "yPt":  104.25
+                       },
+                       {
+                           "index":  127,
+                           "text":  "The GLA and GLAP entering into a Funding Agreement with TSP who will be responsible for the design, gaining planning consent and management of the works to Millennium Mills.",
+                           "page":  6,
+                           "yPt":  159.4
+                       },
+                       {
+                           "index":  128,
+                           "text":  "The receipt of £12m from DCLG’s Building Foundations for Growth Enterprise Zones Capital Grant fund",
+                           "page":  6,
+                           "yPt":  173.25
+                       },
+                       {
+                           "index":  129,
+                           "text":  "The expenditure of £12m towards the enhancement of Millennium Mills, on the Silvertown Quays site.",
+                           "page":  6,
+                           "yPt":  187.15
+                       },
+                       {
+                           "index":  130,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  201
+                       },
+                       {
+                           "index":  131,
+                           "text":  "A Funding Agreement between GLA, TSP and GLAP was signed November 2014 for the removal of asbestos, demolition, strip out and piling work at Millennium Mills",
+                           "page":  6,
+                           "yPt":  243
+                       },
+                       {
+                           "index":  132,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  285.4
+                       },
+                       {
+                           "index":  133,
+                           "text":  "Agreement to the General Ledger",
+                           "page":  6,
+                           "yPt":  313.5
+                       },
+                       {
+                           "index":  134,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  135,
+                           "text":  "We confirmed that grant income totalling £12m, made up of three receipts from DCLG of £3.9m, £3.6m and £4.5m respectively, and actual expenditure totalling £4.326m at 31 March 2015 agreed to the GLA’s General Ledger, SAP. The balance of £7,674m is held on account for the future completion of the works at Millennium Mills.",
+                           "page":  6,
+                           "yPt":  355.9
+                       },
+                       {
+                           "index":  136,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  397.15
+                       },
+                       {
+                           "index":  137,
+                           "text":  "Award of Contracts",
+                           "page":  6,
+                           "yPt":  411
+                       },
+                       {
+                           "index":  138,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  427.15
+                       },
+                       {
+                           "index":  139,
+                           "text":  "Millennium Mills works were foreseen under the scope of the Silver Quays project awarded to TSP under a Master Development Agreement (MDA), which was approved by the Mayor via MD1205 in June 2013. The MDA with TSP followed an OJEU compliant competition and, as such, a separate OJEU compliant competition for subsidiary works at Millennium Mills was not required. Legal advice to support this decision was sought and acted on. ",
+                           "page":  6,
+                           "yPt":  441
+                       },
+                       {
+                           "index":  140,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  510
+                       },
+                       {
+                           "index":  141,
+                           "text":  "Clause 15 of the Funding Agreement requires all procurement by TSP to be",
+                           "page":  6,
+                           "yPt":  523.9
+                       },
+                       {
+                           "index":  142,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  539.65
+                       },
+                       {
+                           "index":  143,
+                           "text":  "“..based on value for money and suitable skills and experience and conducted using a fair and transparent documented decision making process taking account of public sector accountability and probity.”",
+                           "page":  6,
+                           "yPt":  553.5
+                       },
+                       {
+                           "index":  144,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  636.4
+                       },
+                       {
+                           "index":  145,
+                           "text":  " TSP invited tenders for two contracts for asbestos removal and demolition works in October 2014 and January 2015 respectively. The tendering process was managed by an independent consultant.  A list of tenders for each procurement was agreed with the GLA prior to them being invited to tender.  Four compliant tenders were received for the asbestos contract and five for the demolition contract. On completion of the tender evaluation process the Consultants submitted tender reports for each contract which evaluated the bidders against a set of agreed criteria that included price, work methodology, health and safety and financial stability. On the basis of the independent consultant’s evaluation, as documented in the tender reports, both contracts were awarded by TSP to Rhodar Ltd.  The asbestos removal works commenced on site in November 2014 following the signing of contract.  The demolition and piling contract was signed on February 2015 and is due to start on site in August 2015.  Both contracts were subject to GLA approval prior to completion.",
+                           "page":  6,
+                           "yPt":  650.25
+                       },
+                       {
+                           "index":  146,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  664.15
+                       },
+                       {
+                           "index":  147,
+                           "text":  "The asbestos removal works do not require planning permission but are being monitored by the LB Newham’s environmental team.  TSP will require a licence to carry out the demolition and piling works.  An application has been submitted to the LB Newham’s planning department and an approval is expected in July 2015.",
+                           "page":  6,
+                           "yPt":  677.65
+                       },
+                       {
+                           "index":  148,
+                           "text":  "",
+                           "page":  6,
+                           "yPt":  719.25
+                       },
+                       {
+                           "index":  149,
+                           "text":  "Our review of the procurement process for works at Millennium Mills confirms that it was compliant with the requirements of Clause 15 of the Funding Agreement and that the process was fair and transparent, and used a documented decision making process that took into account public sector accountability and probity requirements. ",
+                           "page":  6,
+                           "yPt":  733.15
+                       },
+                       {
+                           "index":  150,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  240
+                       },
+                       {
+                           "index":  151,
+                           "text":  "Controls to Ensure the Eligibility of Expenditure ",
+                           "page":  7,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  152,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  309
+                       },
+                       {
+                           "index":  153,
+                           "text":  "The Funding Agreement sets out the governance framework for Millennium Mills and specifies that the GLA:",
+                           "page":  7,
+                           "yPt":  325.15
+                       },
+                       {
+                           "index":  154,
+                           "text":  "has final approval over contracts entered into by TSP",
+                           "page":  7,
+                           "yPt":  394.15
+                       },
+                       {
+                           "index":  155,
+                           "text":  "is to receive monthly progress reports and independently certified Statements of Funding Usage",
+                           "page":  7,
+                           "yPt":  410.25
+                       },
+                       {
+                           "index":  156,
+                           "text":  "will attend project meetings",
+                           "page":  7,
+                           "yPt":  426
+                       },
+                       {
+                           "index":  157,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  439.9
+                       },
+                       {
+                           "index":  158,
+                           "text":  "Our review of the six payment applications submitted up till May 2015 confirmed that Monthly Statements of Funding Usage reports, including payment applications, were made to the GLA by TSP in accordance with the Funding Agreement.  These were supported by invoices from Rhodar, supported by independent valuation certificates from TSP’s quantity surveyor together with invoices from the consultant team.  ",
+                           "page":  7,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  159,
+                           "text":  "A senior development manager within Housing and Land’s Strategic Property and Projects team is responsible for monitoring the performance of TSP, reviewing and authorising payment requests and providing regular update reports via Dashboards to Housing and Land Senior Management Team. We reviewed the project dashboards for the period November 2014 to May 2015 and found that they reported relevant and up-to-date information on Delivery Progress, Project Risks, Project Milestone and Financial Performance.",
+                           "page":  7,
+                           "yPt":  482.25
+                       },
+                       {
+                           "index":  160,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  510.4
+                       },
+                       {
+                           "index":  161,
+                           "text":  "GLA Finance provide monthly budget monitoring reports which feed into the Dashboards and enable the Senior Development Manager to effectively monitor and scrutinise financial performance.",
+                           "page":  7,
+                           "yPt":  525
+                       },
+                       {
+                           "index":  162,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  538.9
+                       },
+                       {
+                           "index":  163,
+                           "text":  "Fortnightly asbestos works progress meetings are held, which are attended by the GLA Senior Development Manager and representatives of TSP, Rhodar and the consultant team as required.  We reviewed the meeting minutes and action notes for the period January to May 2015 and found that it provides an effective forum for the GLA to challenge and scrutinise project progress.",
+                           "page":  7,
+                           "yPt":  621.75
+                       },
+                       {
+                           "index":  164,
+                           "text":  "",
+                           "page":  7,
+                           "yPt":  718.5
+                       },
+                       {
+                           "index":  165,
+                           "text":  "Our review concluded there is an adequate and effective framework in place to ensure that BFG funds have been spent on goods and services that are eligible per the DCLG Grant Determination.",
+                           "page":  8,
+                           "yPt":  74.25
+                       },
+                       {
+                           "index":  166,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  115.9
+                       },
+                       {
+                           "index":  167,
+                           "text":  "Avoidance of Duplication in Claims",
+                           "page":  8,
+                           "yPt":  129.4
+                       },
+                       {
+                           "index":  168,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  198.4
+                       },
+                       {
+                           "index":  169,
+                           "text":  "We examined the coding structure on SAP to determine whether expenditure relevant to the BFG is clearly matched to income and that controls are in place to prevent and detect duplication. We found that expenditure is coded to a separate capital cost centre for BFG and as a result can be separately identified.",
+                           "page":  8,
+                           "yPt":  212.25
+                       },
+                       {
+                           "index":  170,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  253.9
+                       },
+                       {
+                           "index":  171,
+                           "text":  "Our reviews confirmed that each transaction has a clear description and purchase order number, which is matched to a related invoice and supporting documentation.  Regular review by GLA Finance ensures that where duplicate transactions are recorded they are detected and adjusted accordingly.",
+                           "page":  8,
+                           "yPt":  267.4
+                       },
+                       {
+                           "index":  172,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  283.5
+                       },
+                       {
+                           "index":  173,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  297.4
+                       },
+                       {
+                           "index":  174,
+                           "text":  "\f ##ISA4D87D77654C404A9A924F78FE705525##Finding",
+                           "page":  8,
+                           "yPt":  352.5
+                       },
+                       {
+                           "index":  175,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  366.4
+                       },
+                       {
+                           "index":  176,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  421.5
+                       },
+                       {
+                           "index":  177,
+                           "text":  "Enterprise Zones (London Royal Docks) Building Foundations for Growth CAPITAL GRANT DETERMINATION (2014/15) No 31/2411",
+                           "page":  8,
+                           "yPt":  435.4
+                       },
+                       {
+                           "index":  178,
+                           "text":  "",
+                           "page":  8,
+                           "yPt":  435.4
+                       },
+                       {
+                           "index":  179,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  76.5
+                       },
+                       {
+                           "index":  180,
+                           "text":  "DECLARATION",
+                           "page":  9,
+                           "yPt":  79.15
+                       },
+                       {
+                           "index":  181,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  92.65
+                       },
+                       {
+                           "index":  182,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  106.5
+                       },
+                       {
+                           "index":  183,
+                           "text":  "To the best of our knowledge and belief, and having carried out appropriate investigations and checks, in our opinion there is an adequate and effective control framework in place to ensure that, in all significant respects, the conditions attached to London Royal Docks Enterprise Zone Building Foundations for Growth Capital Grant Determination (2014/15): No 31/2411 have been complied with.",
+                           "page":  9,
+                           "yPt":  138.75
+                       },
+                       {
+                           "index":  184,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  152.65
+                       },
+                       {
+                           "index":  185,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  166.5
+                       },
+                       {
+                           "index":  186,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  180
+                       },
+                       {
+                           "index":  187,
+                           "text":  "Name of Local Authority:\t\tGreater London Authority",
+                           "page":  9,
+                           "yPt":  192.75
+                       },
+                       {
+                           "index":  188,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  205.5
+                       },
+                       {
+                           "index":  189,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  274.5
+                       },
+                       {
+                           "index":  190,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  288.4
+                       },
+                       {
+                           "index":  191,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  301.9
+                       },
+                       {
+                           "index":  192,
+                           "text":  "Chief Internal Auditor Name:\t\tJulie Norgrove.",
+                           "page":  9,
+                           "yPt":  315.75
+                       },
+                       {
+                           "index":  193,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  329.65
+                       },
+                       {
+                           "index":  194,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  343.5
+                       },
+                       {
+                           "index":  195,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  357.4
+                       },
+                       {
+                           "index":  196,
+                           "text":  "Chief Internal Auditor Signature: .………………………………..…  Date: ………………",
+                           "page":  9,
+                           "yPt":  370.9
+                       },
+                       {
+                           "index":  197,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  384.75
+                       },
+                       {
+                           "index":  198,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  398.65
+                       },
+                       {
+                           "index":  199,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  412.5
+                       },
+                       {
+                           "index":  200,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  426.4
+                       },
+                       {
+                           "index":  201,
+                           "text":  "Chief Executive Name:\t\t\tJeff Jacobs",
+                           "page":  9,
+                           "yPt":  439.9
+                       },
+                       {
+                           "index":  202,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  453.75
+                       },
+                       {
+                           "index":  203,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  467.65
+                       },
+                       {
+                           "index":  204,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  481.5
+                       },
+                       {
+                           "index":  205,
+                           "text":  "Chief Executive Signature: ………………………………………….  Date: ………………",
+                           "page":  9,
+                           "yPt":  495.4
+                       },
+                       {
+                           "index":  206,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  508.9
+                       },
+                       {
+                           "index":  207,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  522.75
+                       },
+                       {
+                           "index":  208,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  536.65
+                       },
+                       {
+                           "index":  209,
+                           "text":  "REPLACE WITH COPY OF SIGNED ORIGINAL",
+                           "page":  9,
+                           "yPt":  550.5
+                       },
+                       {
+                           "index":  210,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  564.4
+                       },
+                       {
+                           "index":  211,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  577.9
+                       },
+                       {
+                           "index":  212,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  591.75
+                       },
+                       {
+                           "index":  213,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  605.65
+                       },
+                       {
+                           "index":  214,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  619.5
+                       },
+                       {
+                           "index":  215,
+                           "text":  "",
+                           "page":  9,
+                           "yPt":  637.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

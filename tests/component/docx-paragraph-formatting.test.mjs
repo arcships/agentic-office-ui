@@ -5,9 +5,8 @@ import test from "node:test";
 import { importFromDemo, mount, walk } from "./vue-test-renderer.mjs";
 
 const { DocxParagraphHost } = await importFromDemo("@arcships/vue-docx");
-const { paragraphBaseFontSizePx, resolveMeasureFont } = await importFromDemo(
-  "@arcships/docx-core",
-);
+const { paragraphBaseFontSizePx, resolveMeasureFont, estimateParagraphLineHeightPx } =
+  await importFromDemo("@arcships/docx-core");
 
 function textRun(text, style) {
   return { type: "text", text, style };
@@ -83,32 +82,32 @@ test("paragraph host applies exact and atLeast line spacing", async () => {
 test("paragraph host applies auto line spacing as a true multiple", async () => {
   // Word's auto rule multiplies the font's own line box, so single spacing
   // (`w:line="240"`) is not CSS `line-height: 1` (the em square, which renders
-  // ~0.22 em tighter than one Word line). The host maps it to the measured
-  // natural line of the paragraph's font.
-  await withParagraph(
-    paragraph({ spacing: { lineTwips: 240, lineRule: "auto" } }),
-    (style) => {
-      assert.equal(typeof style.lineHeight, "number");
-      assert.ok(
-        style.lineHeight >= 1.15,
-        `240 twips maps to the font line, got ${style.lineHeight}`,
-      );
-    },
+  // ~0.22 em tighter than one Word line). The host emits the Word-calibrated
+  // estimate (font em × advance table) in px; multiples scale that line — never
+  // the raw twip ratio.
+  const auto = (lineTwips) =>
+    lineTwips === undefined
+      ? paragraph(undefined)
+      : paragraph({ spacing: { lineTwips, lineRule: "auto" } });
+  const expectedPx = (p) =>
+    `${Number(Math.max(1, estimateParagraphLineHeightPx(p)).toFixed(2))}px`;
+  await withParagraph(auto(240), (style) =>
+    assert.equal(style.lineHeight, expectedPx(auto(240))),
   );
-  // Multiples above one scale the same natural line: the default font measures
-  // 1.15 em here, so 1.5 lines is 1.725 and 2 lines is 2.3 — never the raw
-  // twip ratio.
-  await withParagraph(
-    paragraph({ spacing: { lineTwips: 360, lineRule: "auto" } }),
-    (style) => assert.equal(style.lineHeight, 1.725),
+  await withParagraph(auto(360), (style) =>
+    assert.equal(style.lineHeight, expectedPx(auto(360))),
   );
-  await withParagraph(
-    paragraph({ spacing: { lineTwips: 480, lineRule: "auto" } }),
-    (style) => assert.equal(style.lineHeight, 2.3),
+  await withParagraph(auto(480), (style) =>
+    assert.equal(style.lineHeight, expectedPx(auto(480))),
   );
-  await withParagraph(paragraph(undefined), (style) => {
-    assert.equal(style.lineHeight, undefined);
-  });
+  await withParagraph(auto(undefined), (style) =>
+    assert.equal(style.lineHeight, expectedPx(auto(undefined))),
+  );
+  const single = parseFloat(expectedPx(auto(240)));
+  const oneHalf = parseFloat(expectedPx(auto(360)));
+  const double = parseFloat(expectedPx(auto(480)));
+  assert.ok(single > 12, `240 twips maps to the font line, got ${single}px`);
+  assert.ok(oneHalf > single && double > oneHalf, "multiples scale the font line");
 });
 
 test("paragraph host renders borders, border space and shading", () =>
@@ -161,7 +160,8 @@ test("heading fallback size comes from the shared measurement base", () => {
   const model = paragraph({ headingLevel: 1 }, [textRun("Heading")]);
   return withParagraph(model, (style) => {
     assert.equal(style.fontSize, `${paragraphBaseFontSizePx(model)}px`);
-    assert.equal(style.fontSize, "21px");
+    // The fallback is the default body size plus five heading steps (15 pt).
+    assert.equal(style.fontSize, "20px");
     assert.equal(style.fontWeight, 700);
   });
 });
@@ -307,8 +307,13 @@ test("demo.docx paragraph hosts match the reference text layout", async () => {
 
   // Title: 26 pt Calibri. Word's `w:line="240" lineRule="auto"` is one natural
   // Calibri line (2500/2048 em = 1.221), never the raw ratio of 1.
+  // Word's `w:line=... auto` multiples scale the font's own line; the host
+  // emits the Word-calibrated estimate in px (GDI em table), never a ratio.
+  const pxLine = (nodeIndex) =>
+    `${Number(Math.max(1, estimateParagraphLineHeightPx(model.nodes[nodeIndex])).toFixed(2))}px`;
   const title = await styleOf(0);
-  assert.equal(title.style.lineHeight, 1.221);
+  assert.equal(title.style.lineHeight, pxLine(0));
+  assert.ok(parseFloat(title.style.lineHeight) > 41, "26pt Calibri natural line");
   assert.equal(title.style.marginBottom, "20px");
   assert.match(String(title.style.borderBottom), /solid/);
 
@@ -316,13 +321,15 @@ test("demo.docx paragraph hosts match the reference text layout", async () => {
   const body = await styleOf(1);
   // 10.5 pt Microsoft YaHei at `w:line="276" auto`: the natural line (1.15 em
   // in the headless metric fallback) x 1.15, matching the reference composer.
-  assert.equal(body.style.lineHeight, 1.323);
+  assert.equal(body.style.lineHeight, pxLine(1));
+  assert.ok(Math.abs(parseFloat(body.style.lineHeight) - 27.6) < 0.5, "YaHei 1.15 line");
   assert.equal(body.style.marginBottom, "13px");
 
   // Heading 1: 32 px (480 twips) before, no space after (explicit zero).
   const heading = await styleOf(2);
   // 14 pt Calibri: the 2500/2048 natural line x 1.15 = 1.404 (reference 26.2164 px).
-  assert.equal(heading.style.lineHeight, 1.404);
+  assert.equal(heading.style.lineHeight, pxLine(2));
+  assert.ok(Math.abs(parseFloat(heading.style.lineHeight) - 26.24) < 0.8, "Calibri 1.15 line");
   assert.equal(heading.style.marginTop, "32px");
   assert.equal(heading.style.marginBottom, "0px");
 

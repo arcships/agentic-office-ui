@@ -1,0 +1,1028 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "Cooperation Agreement Template",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:53:01Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "Cooperation Agreement Template.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/tests/fidelity-corpus/sources/external/Cooperation Agreement Template.docx",
+                   "sha256":  "d1e5950fdd39a4e7067bd01ee89fe1a307a7e30da1113a362b5dffd02bf0798c",
+                   "bytes":  16066
+               },
+    "oraclePdf":  null,
+    "pageCount":  7,
+    "paragraphCount":  103,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  104.9,
+                         "bottomMarginPt":  99.2,
+                         "leftMarginPt":  79.35,
+                         "rightMarginPt":  73.7
+                     },
+                     {
+                         "index":  2,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  72,
+                         "leftMarginPt":  90,
+                         "rightMarginPt":  90
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "宋体",
+                          "sizePt":  10.5,
+                          "paragraphs":  45
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  10.5,
+                          "paragraphs":  37
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  16,
+                          "paragraphs":  12
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  14,
+                          "paragraphs":  4
+                      },
+                      {
+                          "family":  "仿宋_GB2312",
+                          "sizePt":  14,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  16,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "宋体",
+                          "sizePt":  36,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "黑体",
+                          "sizePt":  16,
+                          "paragraphs":  1
+                      },
+                      {
+                          "family":  "Times New Roman",
+                          "sizePt":  14,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "附件1",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  105,
+                           "fontName":  "黑体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  135,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  3,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  162.4,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  4,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  190.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  5,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  217.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  245.25,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  7,
+                           "text":  "XXXXXXX项目",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  273,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  8,
+                           "text":  "合作协议",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  304.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  36
+                       },
+                       {
+                           "index":  9,
+                           "text":  "（模板）",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  373.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  10,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  403.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  11,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  433.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  12,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  463.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  13,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  482.65,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  501,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       },
+                       {
+                           "index":  15,
+                           "text":  "甲    方：                            ",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  531,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  16,
+                           "text":  "乙    方：                            ",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  561,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  17,
+                           "text":  "丙    方：                            ",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  591,
+                           "fontName":  "仿宋_GB2312",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  18,
+                           "text":  "签约地点：                            ",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  621,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  19,
+                           "text":  "签订日期：       年    月     日",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  651,
+                           "fontName":  "宋体",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  681,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  14
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "xPt":  79.5,
+                           "yPt":  711,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  22,
+                           "text":  "",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  105,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  23,
+                           "text":  "甲    方：                      ",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  117,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  24,
+                           "text":  "电    话：                  地  址：",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  147,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  25,
+                           "text":  "乙    方：                       ",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  177,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "电    话：                  地  址：",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  207,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  27,
+                           "text":  "丙    方：                       ",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  237,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  28,
+                           "text":  "电    话：                  地  址：   ",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  267,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "   ",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  297,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  30,
+                           "text":  "经各主体单位友好协商，各主体单位本着互相合作的精神，自愿组成联合体，就《XXXXX项目》（以下简称本项目）申报和执行中涉及的内容一致同意签订本协议如下：",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  325.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  31,
+                           "text":  "一、合作模式",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  381,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  32,
+                           "text":  "由   （甲方）      作为承担单位，     （乙方、丙方）         作为合作单位，组成联合体进行联合申报本项目。承担单位负责本项目的一切组织、协调、申报工作，合作单位授权承担单位牵头申报本项目并协助提供申报所需的相关材料。承担单位在申报和执行本项目过程中，与本项目主办单位签署的一切文件和处理本项目有关的一切事务，联合体各方均予以承认并承担法律责任。承担单位成功申报本项目后，由联合体各方按照本协议各主体单位职责执行，项目经费由承担单位向本项目主办单位申请，再由联合体各方按照本协议约定进行分配。",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  409.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  33,
+                           "text":  "二、任务分工",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  577.15,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  34,
+                           "text":  "联合体各方同意本项目按照如下分工：",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  604.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  35,
+                           "text":  "（一）甲方负责：",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  633,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  36,
+                           "text":  "1.",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  661.15,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  37,
+                           "text":  "2.",
+                           "page":  2,
+                           "xPt":  79.5,
+                           "yPt":  688.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  38,
+                           "text":  "3.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  105,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  39,
+                           "text":  "......",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  132.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  40,
+                           "text":  "乙方负责",
+                           "page":  3,
+                           "xPt":  111,
+                           "yPt":  160.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  41,
+                           "text":  "1.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  189,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  42,
+                           "text":  "2.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  216.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  43,
+                           "text":  "3.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  244.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  44,
+                           "text":  "......",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  273,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  45,
+                           "text":  "丙方负责",
+                           "page":  3,
+                           "xPt":  111,
+                           "yPt":  300.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  46,
+                           "text":  "1.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  328.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  47,
+                           "text":  "2.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  357,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  48,
+                           "text":  "3.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  384.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  49,
+                           "text":  "......",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  412.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  50,
+                           "text":  "三、项目经费分配方式",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  441,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  51,
+                           "text":  "联合体各方同意本项目经费按照如下分配：",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  468.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  52,
+                           "text":  "甲方........；乙方........；丙方.......。",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  496.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  53,
+                           "text":  "四、权利和义务",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  525,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  54,
+                           "text":  "（一）甲方的权利和义务",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  552.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  55,
+                           "text":  "1.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  580.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  56,
+                           "text":  "2.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  609,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  57,
+                           "text":  "3.",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  636.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  58,
+                           "text":  "......",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  664.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  59,
+                           "text":  "（二）乙方的权利和义务",
+                           "page":  3,
+                           "xPt":  79.5,
+                           "yPt":  693,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  60,
+                           "text":  "1.",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  105,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  61,
+                           "text":  "2.",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  132.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  62,
+                           "text":  "3.",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  160.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  63,
+                           "text":  "......",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  189,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  64,
+                           "text":  "（三）丙方的权利和义务",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  216.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  65,
+                           "text":  "1.",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  244.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  66,
+                           "text":  "2.",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  273,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  67,
+                           "text":  "3.",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  300.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  68,
+                           "text":  "......",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  328.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  69,
+                           "text":  "五、付款方式",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  357,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  70,
+                           "text":  "（一）款项支付：",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  384.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  71,
+                           "text":  "1.......",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  412.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  72,
+                           "text":  "2.付款方式：采用支票、银行汇票、电汇三种形式。",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  441,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  73,
+                           "text":  "（二）乙方指定以下账号为唯一收款账号：",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  468.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  74,
+                           "text":  "户    名：",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  496.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  75,
+                           "text":  "账    号：",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  525,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  76,
+                           "text":  "开户银行：",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  552.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  77,
+                           "text":  "（三）丙方指定以下账号为唯一收款账号：",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  580.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  78,
+                           "text":  "户    名：",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  609,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  79,
+                           "text":  "账    号：",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  636.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  80,
+                           "text":  "开户银行：",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  664.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  81,
+                           "text":  "甲方向上述账号汇出款项即视为甲方已履行付款义务，在协议履行过程中，因乙方、丙方账户的原因（包括但不限于账号被注销、被冻结等）导致乙方、丙方无法收取款项的，由乙方、丙方承担相应后果。",
+                           "page":  4,
+                           "xPt":  79.5,
+                           "yPt":  693,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  82,
+                           "text":  "六、保密约定",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  160.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  83,
+                           "text":  "联合体各方均应对因协商、签订及执行本协议而了解的其他方的商业秘密承担保密责任。未经披露其他方事先书面许可，不得向任何第三人或公众泄露也不得从中牟利。如因一方泄露其他方商业秘密，则泄露方因承担相应责任，包括但不限于由此造成的损失以及律师费、保全费、诉讼费等合理维权费用。",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  189,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  84,
+                           "text":  "七、争议解决和适用法律",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  300.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  85,
+                           "text":  "（一）本协议适用于中华人民共和国法律。联合体各方同意，在本协议履行过程中如发生争议，应本着平等友好、相互理解的精神协商解决。如不能通过友好协商解决，任何一方应提交至广州仲裁委员会申请仲裁。",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  328.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  86,
+                           "text":  "八、不可抗力",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  412.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  87,
+                           "text":  "任何一方由于不可抗力原因不能履行协议时，应在不可抗力事件发生后1日内向联合体各方通报，以减轻可能给联合体各方造成的损失，在取得有关机构的不可抗力证明或联合体各方谅解确认后，根据情况可部分或全部免于承担违约责任。",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  441,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  88,
+                           "text":  "九、合同生效",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  525,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  89,
+                           "text":  "1）本合同在甲、乙、丙方法人代表或其授权代表签字盖章后生效。",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  552.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  90,
+                           "text":  "2）合同一式 陆 份，其中甲方 贰 份，乙方 贰 份，丙方 贰 份。",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  580.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  91,
+                           "text":  "  ",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  609,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  92,
+                           "text":  "甲方（盖章）：                          乙方（盖章）：",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  636.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  93,
+                           "text":  "法定代表/授权代表（签字）：             法定代表/授权代表（签字）：",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  664.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  94,
+                           "text":  "日期：                                  日期：",
+                           "page":  5,
+                           "xPt":  79.5,
+                           "yPt":  693,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  95,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  79.5,
+                           "yPt":  105,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  96,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  79.5,
+                           "yPt":  132.75,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  97,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  79.5,
+                           "yPt":  160.9,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  98,
+                           "text":  "",
+                           "page":  6,
+                           "xPt":  79.5,
+                           "yPt":  189,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  99,
+                           "text":  "丙方（盖章）：                         ",
+                           "page":  6,
+                           "xPt":  79.5,
+                           "yPt":  216.75,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  100,
+                           "text":  "法定代表/授权代表（签字）：             ",
+                           "page":  6,
+                           "xPt":  79.5,
+                           "yPt":  244.9,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  101,
+                           "text":  "日期：                                  ",
+                           "page":  6,
+                           "xPt":  79.5,
+                           "yPt":  273,
+                           "fontName":  "宋体",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  102,
+                           "text":  "\f",
+                           "page":  6,
+                           "xPt":  209.25,
+                           "yPt":  273,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  103,
+                           "text":  "",
+                           "page":  7,
+                           "xPt":  90,
+                           "yPt":  72,
+                           "fontName":  "Times New Roman",
+                           "fontSizePt":  16
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

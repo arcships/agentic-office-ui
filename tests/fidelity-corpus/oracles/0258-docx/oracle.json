@@ -1,0 +1,225 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "0258-docx",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-10T01:32:14Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "0258-docx.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/output/corpus/napierone/0258-docx.docx",
+                   "sha256":  "63e46b2dda134f90da5358f46966e081041601a224b2cde4f2311a1cf16ffb3b",
+                   "bytes":  112902
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  30,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  595.3,
+                         "heightPt":  841.9,
+                         "topMarginPt":  72,
+                         "bottomMarginPt":  0,
+                         "leftMarginPt":  72,
+                         "rightMarginPt":  56.65
+                     }
+                 ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "FREEDOM OF INFORMATION – APPLICATION REFERENCE 2018/70",
+                           "page":  1,
+                           "yPt":  72
+                       },
+                       {
+                           "index":  2,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  85.9
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Thank you for your application under the Freedom of Information Act 2000 (\"the Act\") in relation to fires on grassland, woodland or crops within Humberside Fire and Rescue Service.",
+                           "page":  1,
+                           "yPt":  99.75
+                       },
+                       {
+                           "index":  4,
+                           "text":  " ",
+                           "page":  1,
+                           "yPt":  124.9
+                       },
+                       {
+                           "index":  5,
+                           "text":  "The request is:",
+                           "page":  1,
+                           "yPt":  139.5
+                       },
+                       {
+                           "index":  6,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  152.25
+                       },
+                       {
+                           "index":  7,
+                           "text":  "Any and all fires recorded by the fire service as taking place on grassland, woodland or crops during the periods:",
+                           "page":  1,
+                           "yPt":  165
+                       },
+                       {
+                           "index":  8,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  190.15
+                       },
+                       {
+                           "index":  9,
+                           "text":  "May 1 - July 31 2014",
+                           "page":  1,
+                           "yPt":  202.9
+                       },
+                       {
+                           "index":  10,
+                           "text":  "May 1 - July 31 2015",
+                           "page":  1,
+                           "yPt":  215.65
+                       },
+                       {
+                           "index":  11,
+                           "text":  "May 1 - July 31 2016",
+                           "page":  1,
+                           "yPt":  228
+                       },
+                       {
+                           "index":  12,
+                           "text":  "May 1 - July 31 2017",
+                           "page":  1,
+                           "yPt":  240.75
+                       },
+                       {
+                           "index":  13,
+                           "text":  "May 1 - July 31 2018",
+                           "page":  1,
+                           "yPt":  253.5
+                       },
+                       {
+                           "index":  14,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  265.9
+                       },
+                       {
+                           "index":  15,
+                           "text":  "For each incident please also provide:",
+                           "page":  1,
+                           "yPt":  278.65
+                       },
+                       {
+                           "index":  16,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  291.4
+                       },
+                       {
+                           "index":  17,
+                           "text":  "The main cause of the fire, the ignition source, the main action by the fire service, any damage to property, any injury to persons.",
+                           "page":  1,
+                           "yPt":  304.15
+                       },
+                       {
+                           "index":  18,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  329.25
+                       },
+                       {
+                           "index":  19,
+                           "text":  "Please provide the information in the form of a .xls spreadsheet file.",
+                           "page":  1,
+                           "yPt":  342
+                       },
+                       {
+                           "index":  20,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  354.75
+                       },
+                       {
+                           "index":  21,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  367.15
+                       },
+                       {
+                           "index":  22,
+                           "text":  "The response is:    ",
+                           "page":  1,
+                           "yPt":  379.9
+                       },
+                       {
+                           "index":  23,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  392.65
+                       },
+                       {
+                           "index":  24,
+                           "text":  "Please see attached spreadsheet.",
+                           "page":  1,
+                           "yPt":  406.15
+                       },
+                       {
+                           "index":  25,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  418.5
+                       },
+                       {
+                           "index":  26,
+                           "text":  "\u0001",
+                           "page":  1,
+                           "yPt":  431.25
+                       },
+                       {
+                           "index":  27,
+                           "text":  "\u000bIf you are unhappy with the handling of your request, you have the right to ask for an internal review.  A request for an internal review should be made within 2 months of the date of this email.  If you are not happy with the outcome of the internal review, you have the right to apply direct to the Information Commissioner.  The address is:  Information Commissioner’s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF.",
+                           "page":  1,
+                           "yPt":  480.75
+                       },
+                       {
+                           "index":  28,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  556.5
+                       },
+                       {
+                           "index":  29,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  570
+                       },
+                       {
+                           "index":  30,
+                           "text":  "",
+                           "page":  1,
+                           "yPt":  583.9
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start.",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}

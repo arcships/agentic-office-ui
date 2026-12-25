@@ -1,0 +1,93 @@
+{
+    "schemaVersion":  1,
+    "caseId":  "review-comments",
+    "provider":  {
+                     "id":  "microsoft-word-desktop",
+                     "displayName":  "Microsoft Word Desktop",
+                     "version":  "16.0",
+                     "build":  "16.0.20625"
+                 },
+    "environment":  {
+                        "platform":  "win32",
+                        "locale":  "en-US",
+                        "timezone":  "China Standard Time",
+                        "capturedAt":  "2026-12-09T15:56:39Z",
+                        "fontPolicy":  "host"
+                    },
+    "source":  {
+                   "path":  "review-comments.docx",
+                   "recordedPath":  "D:/code/agentic-office-ui/apps/demo/public/samples/review-comments.docx",
+                   "sha256":  "9e8d1852f7cde12e83bd91d0452a2941fff5b4b55f901235d1ba5c22f1f60e09",
+                   "bytes":  36885
+               },
+    "oraclePdf":  null,
+    "pageCount":  1,
+    "paragraphCount":  4,
+    "sections":  [
+                     {
+                         "index":  1,
+                         "widthPt":  612,
+                         "heightPt":  792,
+                         "topMarginPt":  50.4,
+                         "bottomMarginPt":  50.4,
+                         "leftMarginPt":  57.6,
+                         "rightMarginPt":  57.6
+                     }
+                 ],
+    "fontUsage":  [
+                      {
+                          "family":  "微软雅黑",
+                          "sizePt":  10.5,
+                          "paragraphs":  3
+                      },
+                      {
+                          "family":  "Calibri",
+                          "sizePt":  26,
+                          "paragraphs":  1
+                      }
+                  ],
+    "paragraphs":  [
+                       {
+                           "index":  1,
+                           "text":  "Supplier Review Notes",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  54,
+                           "fontName":  "Calibri",
+                           "fontSizePt":  26
+                       },
+                       {
+                           "index":  2,
+                           "text":  "Monthly operational report\u0002",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  105.75,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  3,
+                           "text":  "Response time changed from five business days to two business days.\u0002",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  136.5,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       },
+                       {
+                           "index":  4,
+                           "text":  "Use the 修订 and 批注 switches to compare the reviewed document state.",
+                           "page":  1,
+                           "xPt":  57.75,
+                           "yPt":  167.25,
+                           "fontName":  "微软雅黑",
+                           "fontSizePt":  10.5
+                       }
+                   ],
+    "notes":  [
+                  "Positions are points relative to the page area top-left (Word object model).",
+                  "CSS px = pt * 4/3 at 96 DPI and 100% zoom.",
+                  "Paragraph anchors use a collapsed range at the paragraph start (first glyph box).",
+                  "fontPolicy=host: comparisons are only valid on a machine with the same font set."
+              ]
+}
