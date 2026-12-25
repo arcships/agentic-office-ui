@@ -468,3 +468,35 @@ test("stale mid-paragraph lastRenderedPageBreak on a nearly empty page is ignore
   });
   assert.equal(pages.length, 1);
 });
+
+test("style-suffixed font family names resolve to matching GDI bold/italic metrics", () => {
+  assert.equal(gdiHasFontMetrics("Arial Bold"), true);
+  assert.equal(gdiHasFontMetrics("Arial Unicode MS"), true);
+  assert.equal(gdiHasFontMetrics("Times New Roman Bold"), true);
+  assert.equal(gdiHasFontMetrics("Times New Roman Italic"), true);
+  const wExplicitBold = gdiAdvanceWidthPx("Arial", 11, "Hello World", true, false);
+  const wSuffixedBold = gdiAdvanceWidthPx("Arial Bold", 11, "Hello World", false, false);
+  assert.ok(wExplicitBold && wSuffixedBold);
+  assert.ok(Math.abs(wExplicitBold - wSuffixedBold) < 1e-6);
+});
+
+test("negative w:tblInd declared-width tables expand into left margin instead of shrinking columns", () => {
+  const table = {
+    type: "table",
+    style: {
+      widthTwips: 9527,
+      indentTwips: -601,
+      columnWidthsTwips: [563, 483, 1677, 2298, 1582, 939, 1985],
+    },
+    rows: [
+      {
+        style: {},
+        cells: Array.from({ length: 7 }, () => ({
+          nodes: [{ type: "paragraph", children: [] }],
+        })),
+      },
+    ],
+  };
+  const metrics = resolveTableRenderMetricsPx(table, 554);
+  assert.ok(metrics.tableWidthPx >= 590, `expected left-margin bleed width >= 590px, got ${metrics.tableWidthPx}`);
+});

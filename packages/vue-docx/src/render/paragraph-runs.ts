@@ -527,6 +527,22 @@ export function renderParagraphRuns(
     trackedVisibleChildCursor += 1
   }
 
+  // An `mc:AlternateContent` wrapper in `w:p` causes some importers to emit
+  // both `mc:Choice` and `mc:Fallback` copies of the same `<w:sdt>` field;
+  // deduplicate by `w:id` so visible text is not rendered twice (20260318_issue).
+  const hasAlternateContent = /<mc:AlternateContent\b/i.test(paragraph.sourceXml ?? "")
+  const seenAlternateContentSdtIds = hasAlternateContent ? new Set<string>() : undefined
+  const isDuplicateAlternateContentFormField = (
+    child: ParagraphNode["children"][number]
+  ): boolean => {
+    if (!seenAlternateContentSdtIds || child.type !== "form-field") return false
+    const sdtId = child.sourceXml?.match(/<w:id\b[^>]*\bw:val="([^"]+)"/i)?.[1]
+    if (!sdtId) return false
+    if (seenAlternateContentSdtIds.has(sdtId)) return true
+    seenAlternateContentSdtIds.add(sdtId)
+    return false
+  }
+
   const trackTextAdvance = (
     text: string,
     style?: TextRunNode["style"] | FormFieldRunNode["style"]
@@ -650,6 +666,9 @@ export function renderParagraphRuns(
 
     // form-field
     if (child.type === "form-field") {
+      if (isDuplicateAlternateContentFormField(child)) {
+        return
+      }
       renderFormFieldInline(
         target, child, key, textOverride, annotationAttributes,
         trackedInlineChange, childIndex

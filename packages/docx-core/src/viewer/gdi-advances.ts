@@ -6,6 +6,11 @@ const FONT_FAMILY_ALIASES: Readonly<Record<string, string>> = {
   "times roman": "times new roman",
   "times": "times new roman",
   "helvetica": "arial",
+  "helvetica neue": "arial",
+  "helvetica neue lt std": "arial",
+  "helvetica neue lt com": "arial",
+  "arial unicode ms": "arial",
+  "arialmt": "arial",
   "宋体": "simsun",
   "新宋体": "nsimsun",
   "黑体": "simhei",
@@ -29,10 +34,40 @@ const FONT_FAMILY_ALIASES: Readonly<Record<string, string>> = {
   "標楷體": "kaiti",
 };
 
-function normalizeFamily(fontFamily: string): string {
+function parseStyleSuffixedFamily(
+  fontFamily: string,
+  bold: boolean,
+  italic: boolean
+): { family: string; bold: boolean; italic: boolean } {
   const first = fontFamily.split(",")[0] ?? fontFamily;
-  const normalized = first.toLowerCase().trim().replace(/^["']+|["']+$/g, "");
-  return FONT_FAMILY_ALIASES[normalized] ?? normalized;
+  let normalized = first.toLowerCase().trim().replace(/^["']+|["']+$/g, "");
+  let inferredBold = bold;
+  let inferredItalic = italic;
+
+  if (!GDI_FONT_METRICS[FONT_FAMILY_ALIASES[normalized] ?? normalized]) {
+    const suffixMatch = normalized.match(
+      /^(.+?)(?:\s+|[-_])(bold\s*italic|bolditalic|bi|bold|bd|italic|ital|oblique|regular|roman|mt)$/
+    );
+    if (suffixMatch) {
+      const base = suffixMatch[1]!.trim();
+      const suffix = suffixMatch[2]!.replace(/\s+/g, "");
+      if (suffix === "bolditalic" || suffix === "bi") {
+        inferredBold = true;
+        inferredItalic = true;
+      } else if (suffix === "bold" || suffix === "bd") {
+        inferredBold = true;
+      } else if (suffix === "italic" || suffix === "ital" || suffix === "oblique") {
+        inferredItalic = true;
+      }
+      normalized = base;
+    }
+  }
+
+  return {
+    family: FONT_FAMILY_ALIASES[normalized] ?? normalized,
+    bold: inferredBold,
+    italic: inferredItalic,
+  };
 }
 
 export function resolveGdiFontMetricRecord(
@@ -40,7 +75,10 @@ export function resolveGdiFontMetricRecord(
   bold = false,
   italic = false
 ): GdiFontMetricRecord | undefined {
-  const family = normalizeFamily(fontFamily);
+  const parsed = parseStyleSuffixedFamily(fontFamily, bold, italic);
+  const { family } = parsed;
+  bold = parsed.bold;
+  italic = parsed.italic;
   if (!family) return undefined;
   if (bold && italic) {
     return (

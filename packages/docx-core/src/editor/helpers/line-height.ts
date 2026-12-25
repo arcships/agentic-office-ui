@@ -889,13 +889,22 @@ export function paragraphNaturalLineHeightPx(
  */
 const WORD_SINGLE_LINE_EM_BY_FAMILY: Record<string, number> = {
   calibri: 1.2273,
+  "calibri bold": 1.2273,
+  "calibri italic": 1.2273,
   "calibri light": 1.2207,
   cambria: 1.1591,
+  "cambria bold": 1.1591,
   // Arial's sTypo/canvas single-line height (~1.0625-1.0884) avoids the
   // oversized usWinAscent+usWinDescent (1.1172) inflation seen on 0117/0229/0309/1541.
   arial: 1.0625,
+  "arial bold": 1.0625,
+  "arial italic": 1.0625,
+  "arial unicode ms": 1.0625,
   arialmt: 1.0625,
   helvetica: 1.0625,
+  "helvetica neue": 1.0625,
+  "helvetica neue lt std": 1.0625,
+  "helvetica neue lt com": 1.0625,
   "segoe ui": 1.3125,
   tahoma: 1.1875,
   verdana: 1.1875,
@@ -925,6 +934,8 @@ const WORD_SINGLE_LINE_EM_BY_FAMILY: Record<string, number> = {
   "dfkai-sb": 1.1875,
   "標楷體": 1.1875,
   "times new roman": 1.1544,
+  "times new roman bold": 1.1544,
+  "times new roman italic": 1.1544,
   times: 1.1544,
   "times roman": 1.1544,
   pmingliu: 1.2955,
