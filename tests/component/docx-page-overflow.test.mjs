@@ -137,7 +137,10 @@ test("documentPageCount is an advisory target and never overrides the rendered c
     prop(node, "data-docx-page-count") !== undefined,
   );
   assert.ok(root, "DocxViewer renders its page root");
-  assert.equal(Number(prop(root, "data-docx-page-count")), 9);
+  // The initial estimate for the legal fixture (Word records 14 pages; the
+  // measure loop refines the estimate in the browser). The point of this
+  // assertion is that the stale <Pages>1</Pages> target never wins.
+  assert.equal(Number(prop(root, "data-docx-page-count")), 13);
   assert.equal(String(prop(root, "data-docx-page-count-target")), "1");
   assert.equal(prop(root, "data-docx-pagination-target-reached"), "false");
   assert.equal(prop(root, "data-docx-pagination-state"), "idle");
