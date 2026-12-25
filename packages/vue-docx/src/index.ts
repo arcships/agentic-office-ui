@@ -168,6 +168,12 @@ export {
 } from "./composables/docx-file-types"
 export { useDocxEditor } from "./composables/useDocxEditor"
 export {
+  useDocxAgentSession,
+  type DocxAgentSession,
+  type DocxSourceBytesInput,
+  type UseDocxAgentSessionOptions,
+} from "./composables/useDocxAgentSession"
+export {
   useDocxDocumentTheme,
   useDocxParagraphStyles,
   useDocxImageWrapMenu,

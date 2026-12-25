@@ -58,3 +58,6 @@ export * from "./docx-object-index";
 
 // Document blocks/words: addressable content and page geometry.
 export * from "./blocks";
+
+// In-memory L1 agent layer and dirty-block byte-preserving export.
+export * from "./agent";

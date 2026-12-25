@@ -5,6 +5,7 @@ export default defineConfig({
   entry: [
     "src/index.ts",
     "src/core.ts",
+    "src/agent/index.ts",
     "src/runtime.ts",
     "src/wasm-url.ts",
     "src/viewer/docx-import-worker.ts",
