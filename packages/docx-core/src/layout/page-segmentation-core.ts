@@ -539,22 +539,12 @@ export function buildDocumentPageNodeSegments(
     );
     const nodeMetrics = metricsBySection[currentMetricsIndex] ?? fallbackMetrics;
 
-    // Word ignores a page break at the top of a page. A break-only paragraph
-    // that overflowed onto a fresh page must not push the next node onto yet
-    // another page (demo.docx: two such paragraphs otherwise add a blank page).
-    const breakAtTopOfPage =
-      currentPageSegments.length === 1 &&
-      currentPageSegments[0].nodeIndex === nodeIndex - 1 &&
-      model.nodes[nodeIndex - 1]?.type === "paragraph" &&
-      paragraphExplicitPageBreakStartsNextNode(
-        model.nodes[nodeIndex - 1] as ParagraphNode
-      ) &&
-      paragraphHasNoVisibleContent(model.nodes[nodeIndex - 1] as ParagraphNode);
-
+    // A break-only paragraph that itself overflowed onto a fresh page still
+    // breaks: Word leaves that page blank and starts the next node on the
+    // following page (demo.docx pages 5 and 14 are exactly such blank pages).
     if (
       hardBreakStartNodeIndexes.has(nodeIndex) &&
-      currentPageSegments.length > 0 &&
-      !breakAtTopOfPage
+      currentPageSegments.length > 0
     ) {
       startNextPageForSection(sectionStartPageParityByNodeIndex.get(nodeIndex));
       pageConsumedHeightPx = 0;
@@ -658,13 +648,6 @@ export function buildDocumentPageNodeSegments(
           1,
           rawNodeHeightPx - (rawBeforeSpacingPx - effectiveBeforeSpacingPx)
         );
-      }
-      if ((globalThis as any).__PAG_DEBUG__ && nodeIndex < 8) {
-        console.log(
-          "[pe] idx=" + nodeIndex +
-          " est=" + Math.round(rawNodeHeightPx) +
-          " len=" + String((node as any).children?.map((c: any) => c.text ?? "").join("") ?? "").length
-        )
       }
       const paragraphTooTallForSinglePage =
         rawNodeHeightPx > nodeMetrics.pageContentHeightPx + pageOverflowTolerancePx;
@@ -830,8 +813,6 @@ export function buildDocumentPageNodeSegments(
             nextForcedBreakLineIndex === undefined &&
             allRemainingHeightPx + allRemainingSegmentReservePx <= remainingHeightPx
           ) {
-            if (nodeIndex === undefined) console.log(803, pageConsumedHeightPx, lineCursor);
-
             currentPageSegments.push({
               nodeIndex,
               consumedHeightPx: allRemainingHeightPx,
@@ -843,8 +824,7 @@ export function buildDocumentPageNodeSegments(
               }
             });
             pageConsumedHeightPx +=
-              allRemainingHeightPx /
-              Math.max(1, Math.round(nodeMetrics.pageContentHeightMultiplier ?? 1));
+              allRemainingHeightPx;
             lineCursor = paragraphLineCount;
             break;
           }
@@ -960,8 +940,6 @@ export function buildDocumentPageNodeSegments(
               nextForcedBreakLineIndex ?? paragraphLineCount
             );
           }
-          if (nodeIndex === undefined) console.log(929, pageConsumedHeightPx, lineCursor);
-
           currentPageSegments.push({
             nodeIndex,
             consumedHeightPx: topSpacingPx + segmentConsumedHeightPx(lineCursor, segmentEndLineIndex),
@@ -975,8 +953,7 @@ export function buildDocumentPageNodeSegments(
 
           pageConsumedHeightPx +=
             (topSpacingPx +
-              segmentConsumedHeightPx(lineCursor, segmentEndLineIndex)) /
-            Math.max(1, Math.round(nodeMetrics.pageContentHeightMultiplier ?? 1));
+              segmentConsumedHeightPx(lineCursor, segmentEndLineIndex));
           lineCursor = segmentEndLineIndex;
           isFirstSegment = false;
 
@@ -1082,8 +1059,7 @@ export function buildDocumentPageNodeSegments(
           rawNodeHeightPx,
           effectiveBeforeSpacingPx,
           pageConsumedHeightPx <= 0
-        ) /
-        Math.max(1, Math.round(nodeMetrics.pageContentHeightMultiplier ?? 1));
+        );
       continue;
     }
 

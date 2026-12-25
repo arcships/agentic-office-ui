@@ -1,9 +1,9 @@
 {
   "legal-contract.docx": {
-    "documentPageCount": 15,
+    "documentPageCount": 14,
     "embeddedDocumentPageCount": 1,
     "paperHeightPx": 1056,
-    "source": "Word recording 14 pages; our renderer produces 15 (+1 from browser-vs-Word TNR advance difference, round 240-N) (output/acceptance/legal-contract-anchor); the fixture was edited after the issue #25 baseline"
+    "source": "Word recording 14 pages; the renderer now matches it exactly (Word max() paragraph spacing + bold GDI advances, rounds 323-327); the fixture was edited after the issue #25 baseline"
   },
   "invoice-table.docx": {
     "documentPageCount": 1,

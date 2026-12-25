@@ -71,7 +71,6 @@ function attachSectionMarginsFromRawDocument(
   const sectPrs = [...documentXml.matchAll(/<w:sectPr[\s\S]*?<\/w:sectPr>/g)].map((m) => m[0]);
   if (sectPrs.length === 0) return model;
   const pgMarBySect = sectPrs.map((sectPr) => sectPr.match(/<w:pgMar[^>]*>/)?.[0]);
-  console.log("MARGINS-CORRECT", sectPrs.length, (model.metadata.sections ?? []).length, JSON.stringify(pgMarBySect[0]));
   const metadata = { ...model.metadata };
   const sections = (metadata.sections ?? []).map((section, index) => {
     const pg = pgMarBySect[index] ?? pgMarBySect[pgMarBySect.length - 1];

@@ -181,6 +181,8 @@ function estimateWrappedLineCountForParagraph(
     const pretextPlainLineCount = (() => {
       const pretextSource = buildParagraphPretextLayoutSource(paragraph, {
         defaultTabStopPx,
+        maxLineWidthPx,
+        wrappedLeftTabRefit: allowsWrappedLeftTabRefit(paragraph.style?.tabStops),
       });
       if (!pretextSource) {
         return undefined;
