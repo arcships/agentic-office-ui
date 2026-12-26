@@ -2,8 +2,9 @@
  * Clean-room pure TypeScript PDF 1.4 generator for OFD documents.
  * Produces standards-compliant `%PDF-1.4` bytes with exact mm->pt page sizes,
  * vector paths, CTM transforms, clip paths, raster/sub-OFD seal stamps,
- * full Unicode/CJK Type0 CIDFont text operators (Identity-H + embedded ToUnicode
- * CMap — zero `?` replacements, zero external cMapUrl required), and PDF annotations.
+ * full Unicode/CJK Type0 CIDFont text operators (ASCII & `¥` on Helvetica `/F1`,
+ * CJK/non-ASCII on `STSong-Light` `/F2` with predefined `/Encoding /UniGB-UTF16-H`
+ * + embedded `/ToUnicode` CMap — zero `?`, zero wrong CIDs, zero external cMapUrl).
  */
 
 import { decode as decodePng } from "fast-png"
@@ -63,10 +64,13 @@ function parseCssColor(css: string | undefined): [number, number, number] {
   return [0.95, 0.85, 0.2]
 }
 
+function isWinAnsiByteChar(code: number): boolean {
+  return (code >= 0x20 && code <= 0x7e) || code === 0x00a5
+}
+
 function hasNonAsciiChars(text: string): boolean {
   for (let i = 0; i < text.length; i += 1) {
-    const code = text.charCodeAt(i)
-    if (code < 0x20 || code > 0x7e) return true
+    if (!isWinAnsiByteChar(text.charCodeAt(i))) return true
   }
   return false
 }
@@ -75,7 +79,10 @@ function escapePdfLiteralString(text: string): string {
   const bytes: string[] = []
   for (let i = 0; i < text.length; i += 1) {
     const code = text.charCodeAt(i)
-    if (code >= 0x20 && code <= 0x7e) {
+    if (code === 0x00a5) {
+      // WinAnsiEncoding (ISO 32000-1 Annex D): 0xA5 (octal 245) is `yen` (¥).
+      bytes.push("\\245")
+    } else if (code >= 0x20 && code <= 0x7e) {
       const ch = text[i]
       if (ch === "\\" || ch === "(" || ch === ")") {
         bytes.push(`\\${ch}`)
@@ -144,17 +151,80 @@ function encodePdfTextHexOrLiteral(text: string): { isUnicode: boolean; encoded:
   return { isUnicode: true, encoded: encodePdfUtf16BeHexWithBom(text) }
 }
 
-function emitTextDrawOps(text: string, fontSizePt: number, usedCids: Set<number>): string[] {
-  if (!hasNonAsciiChars(text)) {
-    return [
-      `/F1 ${fmt(fontSizePt)} Tf`,
-      `${escapePdfLiteralString(text)} Tj`,
-    ]
+interface PdfTextRun {
+  font: "F1" | "F2"
+  text: string
+}
+
+/**
+ * Split a mixed string into contiguous WinAnsi/ASCII runs (`/F1` Helvetica)
+ * and non-ASCII/CJK runs (`/F2` STSong-Light `/UniGB-UTF16-H`) so digits,
+ * invoice codes, punctuation, and `¥` never pass through Adobe-GB1 CID mapping.
+ */
+export function splitPdfTextRuns(text: string): PdfTextRun[] {
+  const runs: PdfTextRun[] = []
+  if (!text) return runs
+  let curFont: "F1" | "F2" = isWinAnsiByteChar(text.charCodeAt(0)) ? "F1" : "F2"
+  let start = 0
+  for (let i = 1; i < text.length; i += 1) {
+    const nextFont: "F1" | "F2" = isWinAnsiByteChar(text.charCodeAt(i)) ? "F1" : "F2"
+    if (nextFont !== curFont) {
+      runs.push({ font: curFont, text: text.slice(start, i) })
+      curFont = nextFont
+      start = i
+    }
   }
-  return [
-    `/F2 ${fmt(fontSizePt)} Tf`,
-    `${encodeCidHex(text, usedCids)} Tj`,
-  ]
+  runs.push({ font: curFont, text: text.slice(start) })
+  return runs
+}
+
+function estimateHelveticaCharWidthEm(code: number): number {
+  if (code === 0x20) return 0.278
+  if (code === 0x2e || code === 0x2c || code === 0x3a || code === 0x3b || code === 0x21 || code === 0x69 || code === 0x6c) {
+    return 0.278
+  }
+  if (code === 0x2d || code === 0x28 || code === 0x29 || code === 0x66 || code === 0x74 || code === 0x72) {
+    return 0.333
+  }
+  if (code === 0x00a5 || (code >= 0x30 && code <= 0x39)) return 0.556
+  if (code >= 0x41 && code <= 0x5a) return 0.667
+  if (code === 0x6d || code === 0x77 || code === 0x4d || code === 0x57) return 0.833
+  return 0.52
+}
+
+function estimateRunAdvancePt(run: PdfTextRun, fontSizePt: number): number {
+  if (run.font === "F2") {
+    return run.text.length * fontSizePt
+  }
+  let em = 0
+  for (let i = 0; i < run.text.length; i += 1) {
+    em += estimateHelveticaCharWidthEm(run.text.charCodeAt(i))
+  }
+  return em * fontSizePt
+}
+
+function emitTextDrawOps(text: string, fontSizePt: number, usedCids: Set<number>): string[] {
+  const runs = splitPdfTextRuns(text)
+  if (runs.length === 0) return []
+  const ops: string[] = []
+  for (let i = 0; i < runs.length; i += 1) {
+    const run = runs[i]
+    if (run.font === "F1") {
+      ops.push(`/F1 ${fmt(fontSizePt)} Tf`)
+      ops.push(`${escapePdfLiteralString(run.text)} Tj`)
+    } else {
+      ops.push(`/F2 ${fmt(fontSizePt)} Tf`)
+      ops.push(`${encodeCidHex(run.text, usedCids)} Tj`)
+    }
+    if (i < runs.length - 1) {
+      const adv = estimateRunAdvancePt(run, fontSizePt)
+      if (adv > 0) {
+        // Explicit inline positioning keeps ASCII/CJK runs cleanly aligned.
+        ops.push(`${fmt(adv)} 0 Td`)
+      }
+    }
+  }
+  return ops
 }
 
 function pathCommandsToPdfOps(
@@ -362,10 +432,10 @@ function renderLayersToPdfOps(
           ops.push(`${fmt(a)} ${fmt(b)} ${fmt(c)} ${fmt(d)} ${fmt(mmToPt(e) * scaleX)} ${fmt(mmToPt(f) * scaleY)} cm`)
           for (const tc of obj.textCodes) {
             const drawOps = emitTextDrawOps(tc.text, fontSizePt, usedCids)
+            if (drawOps.length === 0) continue
             ops.push("BT")
-            ops.push(drawOps[0])
             ops.push(`1 0 0 -1 ${fmt(mmToPt(tc.x) * scaleX)} ${fmt(mmToPt(tc.y) * scaleY)} Tm`)
-            ops.push(drawOps[1])
+            ops.push(...drawOps)
             ops.push("ET")
           }
         } else {
@@ -373,10 +443,10 @@ function renderLayersToPdfOps(
             const textX = bx + mmToPt(tc.x) * scaleX
             const textY = pageHeightPt - (by + mmToPt(tc.y) * scaleY)
             const drawOps = emitTextDrawOps(tc.text, fontSizePt, usedCids)
+            if (drawOps.length === 0) continue
             ops.push("BT")
-            ops.push(drawOps[0])
             ops.push(`1 0 0 1 ${fmt(textX)} ${fmt(textY)} Tm`)
-            ops.push(drawOps[1])
+            ops.push(...drawOps)
             ops.push("ET")
           }
         }
@@ -403,9 +473,10 @@ function renderLayersToPdfOps(
 
 /**
  * Clean-room pure TypeScript export of an `OfdDocument` to standard `%PDF-1.4` bytes.
- * Uses Helvetica (`/F1`) for pure ASCII strings and a self-contained Type0 CIDFont
- * (`/F2`, `Identity-H` + embedded `/ToUnicode` CMap) for CJK/Unicode strings so
- * extracted text retains 100% exact Unicode characters with zero `?` corruption.
+ * Uses Helvetica (`/F1`, `WinAnsiEncoding`) for ASCII & `¥` runs and a predefined
+ * Adobe-GB1 Type0 CIDFont (`/F2`, `STSong-Light`, `/Encoding /UniGB-UTF16-H` +
+ * embedded `/ToUnicode` CMap) for CJK/non-ASCII runs so both rasterizers (PDFium,
+ * Chrome, Acrobat) and text extractors (`pdfjs-dist` without `cMapUrl`) match 100%.
  */
 export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
   const objects: PdfObjectEntry[] = []
@@ -548,7 +619,9 @@ export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
         ops.push(`q ${fmt(cr)} ${fmt(cg)} ${fmt(cb)} RG 1 w ${fmt(ax)} ${fmt(ay)} ${fmt(aw)} ${fmt(ah)} re S Q`)
       } else if (annot.type === "FreeText" && annot.remark) {
         const drawOps = emitTextDrawOps(annot.remark, 10, usedCids)
-        ops.push(`q 0.06 0.09 0.16 rg BT ${drawOps[0]} 1 0 0 1 ${fmt(ax + 2)} ${fmt(ay + ah - 11)} Tm ${drawOps[1]} ET Q`)
+        if (drawOps.length > 0) {
+          ops.push(`q 0.06 0.09 0.16 rg BT 1 0 0 1 ${fmt(ax + 2)} ${fmt(ay + ah - 11)} Tm ${drawOps.join(" ")} ET Q`)
+        }
       }
 
       if (annot.remark) {
@@ -617,7 +690,7 @@ export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
     setObject(
       cjkFontId,
       enc.encode(
-        `<< /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /Identity-H /DescendantFonts [${cjkDescendantId} 0 R] /ToUnicode ${cjkToUnicodeId} 0 R >>`,
+        `<< /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /UniGB-UTF16-H /DescendantFonts [${cjkDescendantId} 0 R] /ToUnicode ${cjkToUnicodeId} 0 R >>`,
       ),
     )
   } else {
