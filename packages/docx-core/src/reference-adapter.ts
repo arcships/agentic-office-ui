@@ -396,18 +396,37 @@ export function createDocxTextReferenceDraft(
   };
 }
 
+export interface DocxAnchorReferenceOptions {
+  /** Optional text quote anchor so the reference can re-resolve after pagination reflow. */
+  anchorText?: { exactText: string; prefix?: string; suffix?: string };
+}
+
+function buildAnchorFingerprint(
+  anchorText?: DocxAnchorReferenceOptions["anchorText"],
+): OfficeObjectFingerprint | undefined {
+  if (!anchorText?.exactText) return undefined;
+  return {
+    exactText: anchorText.exactText,
+    ...(anchorText.prefix ? { prefixText: anchorText.prefix } : {}),
+    ...(anchorText.suffix ? { suffixText: anchorText.suffix } : {}),
+  };
+}
+
 export function createDocxPageReferenceDraft(
   context: DocxReferenceContext,
   pageIndex: number,
+  options?: DocxAnchorReferenceOptions,
 ): DocxOfficeReferenceDraft {
   assertDocxContext(context);
   assertPageIndex(pageIndex, context.pageCount);
+  const fingerprint = buildAnchorFingerprint(options?.anchorText);
   return {
     schemaVersion: 1,
     document: context.revision,
     kind: "page",
     source: "native",
     locator: { type: "format", format: "docx", value: { kind: "page", pageIndex } },
+    ...(fingerprint ? { fingerprint } : {}),
     reliability: copyReliability(DOCX_PAGE_RELIABILITY),
   };
 }
@@ -415,15 +434,18 @@ export function createDocxPageReferenceDraft(
 export function createDocxRegionReferenceDraft(
   context: DocxReferenceContext,
   region: Extract<ManualRegionLocator, { space: "page" }>,
+  options?: DocxAnchorReferenceOptions,
 ): DocxOfficeReferenceDraft {
   assertDocxContext(context);
   assertPageRegion(region, context.pageCount);
+  const fingerprint = buildAnchorFingerprint(options?.anchorText);
   return {
     schemaVersion: 1,
     document: context.revision,
     kind: "region",
     source: "manual",
     locator: { type: "manual-region", format: "docx", value: region },
+    ...(fingerprint ? { fingerprint } : {}),
     fallbackRegion: region,
     reliability: copyReliability(DOCX_REGION_RELIABILITY),
   };
@@ -1513,11 +1535,50 @@ export function resolveDocxReference(
     const pageIndex = docxReference.locator.type === "manual-region"
       ? docxReference.locator.value.pageIndex
       : docxReference.locator.value.kind === "page" ? docxReference.locator.value.pageIndex : -1;
-    if (pageIndex < 0 || context.pageCount !== undefined && pageIndex >= context.pageCount) {
+    if (pageIndex < 0) {
       return { status: "not-found", reasonCode: "docx.page-not-found" };
     }
     if (!sameRevision(docxReference.document, context.revision)) {
+      if (docxReference.fingerprint?.exactText) {
+        const index = buildTextIndex(context.model);
+        const candidates = textCandidates(context, docxReference, index);
+        if (candidates.length === 1) {
+          const candidate = candidates[0]!;
+          const relocated: DocxOfficeReference = {
+            ...candidate.reference,
+            kind: "text-range",
+            source: "native",
+          };
+          return {
+            status: "relocated",
+            reference: relocated,
+            descriptor: textDescriptor(relocated, candidate.range, candidate.text),
+            reasonCodes: ["docx.revision-changed", "docx.reflow-anchor-relocated"],
+          };
+        }
+        if (candidates.length > 1) {
+          return {
+            status: "ambiguous",
+            candidates: candidates.map((candidate) => {
+              const relocated: DocxOfficeReference = {
+                ...candidate.reference,
+                kind: "text-range",
+                source: "native",
+              };
+              return textDescriptor(relocated, candidate.range, candidate.text);
+            }),
+            reasonCodes: ["docx.multiple-text-matches"],
+          };
+        }
+        return { status: "not-found", reasonCode: "docx.text-not-found" };
+      }
+      if (context.pageCount !== undefined && pageIndex >= context.pageCount) {
+        return { status: "not-found", reasonCode: "docx.page-not-found" };
+      }
       return { status: "unsupported", reasonCode: "docx.reflow-requires-reselection" };
+    }
+    if (context.pageCount !== undefined && pageIndex >= context.pageCount) {
+      return { status: "not-found", reasonCode: "docx.page-not-found" };
     }
     return {
       status: "exact",

@@ -149,6 +149,48 @@ test("DOCX page and manual region stay exact only within the same pagination rev
   assert.equal(docx.resolveDocxReference(context("docx-v2", fixtures.original), region).status, "unsupported")
 })
 
+test("DOCX page and region references with anchorText re-resolve across reflow", () => {
+  const regionRect = { space: "page", pageIndex: 1, rect: { x: 0.1, y: 0.2, width: 0.4, height: 0.1 } }
+  const anchorText = { exactText: "quarterly revenue", prefix: "Our ", suffix: " grew" }
+  const anchoredRegion = reference(
+    docx.createDocxRegionReferenceDraft(originalContext, regionRect, { anchorText }),
+    "ref-anchored-region",
+  )
+  const anchoredPage = reference(
+    docx.createDocxPageReferenceDraft(originalContext, 1, { anchorText }),
+    "ref-anchored-page",
+  )
+
+  // Same revision stays exact without using the text anchor.
+  assert.equal(docx.resolveDocxReference(originalContext, anchoredRegion).status, "exact")
+  assert.equal(docx.resolveDocxReference(originalContext, anchoredPage).status, "exact")
+
+  // After paragraph insertion and page reflow (even shrinking pageCount), anchor relocates.
+  const movedContext = context("docx-v2", fixtures.relocated, 1)
+  for (const candidate of [anchoredRegion, anchoredPage]) {
+    const moved = docx.resolveDocxReference(movedContext, candidate)
+    assert.equal(moved.status, "relocated")
+    assert.equal(moved.reference.referenceId, candidate.referenceId)
+    assert.equal(moved.reference.document.revision, "docx-v2")
+    assert.equal(moved.reference.kind, "text-range")
+    assert.equal(moved.reference.source, "native")
+    assert.equal(moved.reference.locator.value.start.path[0].index, 2)
+    assert.equal(moved.descriptor.content.text, "quarterly revenue")
+    assert.deepEqual(moved.reasonCodes, ["docx.revision-changed", "docx.reflow-anchor-relocated"])
+    assert.equal(interaction.parseOfficeObjectReference(moved.reference).kind, "text-range")
+  }
+
+  // Ambiguous duplicate anchors report ambiguous without guessing.
+  const ambiguous = docx.resolveDocxReference(context("docx-v2", fixtures.ambiguous), anchoredRegion)
+  assert.equal(ambiguous.status, "ambiguous")
+  assert.equal(ambiguous.candidates.length, 2)
+  assert.deepEqual(ambiguous.reasonCodes, ["docx.multiple-text-matches"])
+
+  // Deleted anchor reports not-found.
+  const deleted = docx.resolveDocxReference(context("docx-v2", fixtures.deleted), anchoredPage)
+  assert.deepEqual(deleted, { status: "not-found", reasonCode: "docx.text-not-found" })
+})
+
 test("DOCX image, table and comment locators round-trip and relocate across structural revisions", () => {
   const model = {
     nodes: [

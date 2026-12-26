@@ -590,7 +590,7 @@
                 type="button"
                 class="office-ui office-button office-button--ghost office-button--size-sm docx-toolbar-btn docx-toolbar-border-trigger"
                 data-testid="editor-borders"
-                :aria-label="m.docx.editor.borders"
+                :aria-label="borderTriggerLabel && borderTriggerLabel !== m.docx.editor.borders ? `${m.docx.editor.borders}: ${borderTriggerLabel}` : m.docx.editor.borders"
                 :disabled="readOnly"
               >
                 <OfficeIcon :hugeicon="borderTriggerIcon" />
